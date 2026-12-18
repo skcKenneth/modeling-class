@@ -48,6 +48,14 @@ try {
       assert.equal(url.searchParams.get('seed'),'11')
       assert(!url.searchParams.has('session'))
       assert.equal(url.hash,'#main')
+      if(dst===base){
+        assert.equal(await page.locator('main#main .hero').count(),1)
+        await page.goto(host+src,{waitUntil:'commit'})
+        await page.waitForURL(host+base,{waitUntil:'load'})
+        await page.goto(host+src+'#learning-map',{waitUntil:'commit'})
+        await page.waitForURL(host+base+'legacy'+src+'#learning-map',{waitUntil:'load'})
+        assert.equal(await page.locator('#learning-map').count(),1)
+      }
       assert.equal(await page.locator('.mc-archive a').getAttribute('href'),base)
       const wide = await page.evaluate(()=>document.documentElement.scrollWidth - innerWidth)
       if(wide>2) problems.push([src,'overflow '+wide+' at '+width])
@@ -66,12 +74,30 @@ try {
       if(width>800 && src.endsWith('/modeling-workshop/')){
         const alt = src.startsWith('/zh/') ? src.slice(3) : '/zh' + src
         await page.locator('[data-language-switch]').click()
-        await page.waitForURL(url=>url.pathname===manifest.redirects[alt])
+        await page.waitForURL(url=>url.pathname===base+'legacy'+alt)
       }
     }
     await page.close()
   }
   await Promise.all([test(390),test(1280),test(390),test(1280)])
+  for(const width of [390,1280]){
+    const page=await browser.newPage({viewport:{width,height:870}})
+    for(const lang of ['','zh/']){
+      for(const route of ['','search/']){
+        await page.goto(host+'/'+lang+route)
+        if(!route)assert.equal(await page.locator('#modelling .kc-entry').getAttribute('href'),base)
+        if(await page.locator('.kc-toggle').isVisible())await page.click('.kc-toggle')
+        await page.locator('#primary-nav a').filter({hasText:/Mathematical modelling|數學建模/}).click()
+        await page.waitForURL(host+base)
+        assert.equal(await page.locator('main .hero').count(),1)
+      }
+      for(const suffix of ['#modeling-workshop','?audience=modeling','?audience=modelling']){
+        await page.goto(host+'/'+lang+'teaching/'+suffix,{waitUntil:'commit'})
+        await page.waitForURL(host+base)
+      }
+    }
+    await page.close()
+  }
   assert.deepEqual(problems,[])
   console.log('All 92 legacy redirects loaded twice. Language, query, anchor, workshop editor and slider checks passed.')
   if (process.env.CHECK_DRAFTS==='1') {

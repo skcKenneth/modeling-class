@@ -48,12 +48,14 @@ def local_link(page, raw):
 
 def scan_page(page, text):
     old = "/" + page.removeprefix("legacy/").removesuffix("index.html")
-    need(routes.get(old) == BASE + page.removesuffix("index.html"), old)
-    canonical = ORIGIN + routes[old]
+    archive = BASE + page.removesuffix("index.html")
+    landing = old in ("/teaching/modeling-workshop/", "/zh/teaching/modeling-workshop/")
+    need(routes.get(old) == (BASE if landing else archive), old)
+    canonical = ORIGIN + archive
     need('<link rel="canonical" href="' + canonical + '"' in text, old)
     need('class="mc-archive" data-pagefind-ignore><a href="/modeling-class/"' in text, old)
     other = old[3:] if old.startswith("/zh/") else "/zh" + old
-    need('href="' + routes[other] + '"' in text, (old, "missing language switch"))
+    need('href="' + BASE + 'legacy' + other + '"' in text, (old, "missing language switch"))
     for raw in re.findall(r'''(?:\s(?:href|src|poster|action|data-src|data-href|data-pdf)=["'])([^"']+)["']''', text):
         if not raw.startswith(("#", "data:", "mailto:", "tel:", "blob:")):
             local_link(page, raw)
@@ -70,7 +72,11 @@ def test_stub(old, text):
 
 def hub_check(read):
     for lang in ("", "zh/"):
-        need('href="/modeling-class/"' in read("/" + lang), lang + "hub link")
+        home = read("/" + lang)
+        need('<a class="kc-entry" href="/modeling-class/">' in home, lang + "hub card")
+        for path in ("", "search/"):
+            nav = (read("/" + lang + path) if path else home).split('id="primary-nav"', 1)[1].split('</nav>', 1)[0]
+            need('href="/modeling-class/"' in nav and '#modelling' not in nav, lang + path + "hub nav")
         rows = json.loads(read("/" + lang + "teaching/math/map.json"))
         dest = {r[2][0] for r in rows if r[3] == "workshop"}
         need(len(dest) == 6 and dest.issubset(set(routes.values())), lang + "workshop links")

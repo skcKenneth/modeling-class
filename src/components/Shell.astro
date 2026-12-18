@@ -19,7 +19,7 @@ const {title,chapter=0}=Astro.props
 <div class="navlinks"><a href={url('core/')}>共同課程<small>Core</small></a><a href={url('#tracks')}>進階方向<small>Tracks</small></a><a href={url('library/')}>教材庫<small>Library</small></a></div>
 <a class="back" href="https://skckenneth.github.io/zh/">返回個人網誌 ↗<small>Back to blog</small></a>
 </nav></header>
-<main><slot /></main>
+<main id="main"><slot /></main>
 <footer><div>數學建模班　 /　 Mathematical Modeling</div><a href={url('library/')}>原有教材及工坊 · Archive & workshops ↗</a><a href="https://github.com/skcKenneth/modeling-class">GitHub ↗</a></footer>
 </body>
 </html>

@@ -132,7 +132,7 @@ entries.append({"path": "legacy/archive.css", "bytes": len(css), "sha256": hashl
 write("docs/migration-manifest.json", jdump({
     "source": "https://github.com/skcKenneth/skcKenneth.github.io/tree/" + REV + "/public/",
     "pages": len(pages), "assets": len(resources), "entries": entries,
-    "redirects": {"/" + p[:-10]: BASE + "/legacy/" + p[:-10] for p in pages},
+    "redirects": {"/" + p[:-10]: (BASE + "/" if p[:-10] in ("teaching/modeling-workshop/", "zh/teaching/modeling-workshop/") else BASE + "/legacy/" + p[:-10]) for p in pages},
 }))
 print(f"Imported {len(pages)} pages, {len(resources)} resources and {len(items)} bilingual entries.")
 

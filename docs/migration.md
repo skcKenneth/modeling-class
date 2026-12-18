@@ -4,8 +4,8 @@
 
 ## 可保留的連結 · Stable addresses
 
-- 主站兩語入口連往 [建模班](https://skckenneth.github.io/modeling-class/)。92 條舊頁保留語言和錨點。公開課堂參數按主站原有白名單傳送。新站的舊版頁各有返回課程連結。
-- Both hub languages link to the course. All 92 old page URLs retain their language and fragment. The hub forwards allowlisted classroom parameters. Every archive page links back to the course.
+- 中英文主站的首頁卡片、選單及兩個舊工坊總入口均直達[建模班](https://skckenneth.github.io/modeling-class/)。其餘 90 條教材網址及工坊目錄內的指定段落保留原來的對應頁面。公開課堂參數按主站白名單傳送。
+- The hub cards, navigation and two former workshop landing pages open the new bilingual course. The other 90 addresses and named sections of the original workshop index preserve their archive destinations. The hub forwards allowlisted classroom parameters.
 - 課程公開目錄以 `src/data/legacy.json` 列出 11 個雙語入口。舊有混合槽公開教案及工坊的示範程式屬原版教學內容。獨立練習詳解、私人筆記及原書均不在移植範圍。
 - The eleven bilingual entries include the published mixing-tank teaching guide and six guided workshops with reference implementations. The archive excludes private notes, new independent exercise solutions and the source textbook.
 
