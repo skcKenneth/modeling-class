@@ -9,7 +9,7 @@ const j=list.indexOf(l),prev=list[j-1],next=list[j+1],garden=id==='0.8',river=id
 const slides=[
  {cap:'想一想 · Predict',pair:l.lead},
  ...l.steps.map((pair,i)=>({cap:'步驟 · Step '+(i+1),pair})),
- ...l.sub.map(s=>({cap:s.id+'　'+s.title.join(' · '),pair:s.text})),
+ ...l.sub.flatMap(s=>[{cap:s.id+'　'+s.title.join(' · '),pair:s.text},{cap:s.id+'　進一步分析 · Take a closer look',pair:s.depth}]),
  {cap:'例題 · Worked example',pair:l.example},
  {cap:'獨立練習 · Independent practice',pair:l.exercise},
  {cap:'提示 · Hint',pair:l.hint}
@@ -32,7 +32,7 @@ const labels=['模型與假設 · Model & assumptions','初稿或預測 · First
 {l.checks&&<div class="checks"><h3>自主檢視 · Check for yourself</h3>{l.checks.map((x,i)=><label><input type="checkbox" data-check={i}/>{x.join(' · ')}</label>)}</div>}
 {l.sub.length>0&&<div class="toc">{l.sub.map(s=><a href={'#s-'+s.id}>{s.id}　{s.title.join(' · ')}</a>)}</div>}
 {l.steps.map((pair,i)=><div class="step"><b>{String(i+1).padStart(2,'0')}</b><Pair pair={pair}/></div>)}
-{l.sub.map(s=><section class="sub" id={'s-'+s.id}><h3>{s.id}　{s.title[0]}<small>{s.title[1]}</small></h3><small>Rao　p. {index[s.id]?.page} / PDF {index[s.id]?.pdf}</small><Pair pair={s.text}/></section>)}
+{l.sub.map(s=><section class="sub" id={'s-'+s.id}><h3>{s.id}　{s.title[0]}<small>{s.title[1]}</small></h3><small>Rao　p. {index[s.id]?.page} / PDF {index[s.id]?.pdf}</small><Pair pair={s.text}/><Pair pair={s.depth}/></section>)}
 <div class="example" id="example"><h3>例題 · Worked example</h3><Pair pair={l.example}/></div>
 <div id="readviz"></div>
 <div class="practice"><h3>獨立練習 · Independent practice</h3><Pair pair={l.exercise}/><details><summary>需要提示 · Show a hint</summary><Pair pair={l.hint}/></details></div>
@@ -50,6 +50,7 @@ const labels=['模型與假設 · Model & assumptions','初稿或預測 · First
 <h2>實驗室 <small>{writing?'Writing lab':'Modeling lab'}</small></h2>
 <Pair pair={l.lead}/>
 <details><summary>重讀例題 · Review example</summary><Pair pair={l.example}/></details>
+{l.sub.length>0&&<details><summary>分節推演 · Subsection reasoning</summary>{l.sub.map(s=><div class="sub"><h3>{s.id}　{s.title.join(' · ')}</h3><Pair pair={s.text}/><Pair pair={s.depth}/></div>)}</details>}
 <div id="labviz"></div>
 {writing&&<div class="checks"><h3>配對主張與證據 · Match claims to evidence</h3><p>單日模擬輪候時間由 8 分鐘降至 6 分鐘。<small>A one-day simulation reduced waiting time from 8 to 6 minutes.</small></p>
 <select id="claim" aria-label="主張 Claim"><option value="">選出可支持的主張 · Select a warranted claim</option><option value="a">每日必定縮短 · Faster every day</option><option value="b">該情境減少四分之一 · A quarter less in this scenario</option></select><output id="feedback"/></div>}

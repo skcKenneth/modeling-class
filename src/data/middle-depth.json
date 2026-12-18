@@ -1,0 +1,194 @@
+{
+  "7.7.1": [
+    "設方向 $d=(u,v)$，分量介乎 $-1$ 與 1，成本斜率為 $u$，活躍限制斜率為 $v-u$。要令兩者都不大於 $z$，相加後得 $v\\le2z$，故 $z\\ge-1/2$。取 $u=-1/2,v=-1$ 正好達界，兩個斜率都等於 $-1/2$。",
+    "Let $d=(u,v)$ have components between $-1$ and 1. Suppose the cost slope is $u$ and the active constraint slope is $v-u$. If both are at most $z$, adding gives $v\\le2z$ and hence $z\\ge-1/2$. Taking $u=-1/2,v=-1$ attains the bound with both slopes equal to $-1/2$."
+  ],
+  "7.7.2": [
+    "從 $(1,1)$ 沿 $(2,1)$ 走 $t$ 步，限制 $x+y\\le8$ 給 $3t\\le6$，而 $x\\le4$ 給 $2t\\le3$。因此首個接觸邊界的步長為 1.5。即使沿線成本在 $t=1.8$ 最低，搜尋也須限於 $[0,1.5]$。",
+    "Move from $(1,1)$ along $(2,1)$ by step $t$. The condition $x+y\\le8$ gives $3t\\le6$, while $x\\le4$ gives $2t\\le3$. The first boundary is reached at 1.5. Even if the line cost is lowest at $t=1.8$, restrict the search to $[0,1.5]$."
+  ],
+  "7.7.3": [
+    "考慮最小化 $-x^2$ 且 $0\\le x\\le1$。在 $x=0$，成本斜率為零，沒有方向使線性預測嚴格下降。然而走到 0.1 便把成本由 0 降至 $-0.01$。若一階測試停下，可另查曲率及鄰點。",
+    "Minimize $-x^2$ on $0\\le x\\le1$. At zero the cost slope vanishes, so no direction gives strict linearized descent. Moving to 0.1 still lowers cost from 0 to $-0.01$. If the first-order test stops, examine curvature and nearby points."
+  ],
+  "7.8.1": [
+    "在單位圓的 $(1,0)$，方向 $(0,1)$ 與半徑垂直。沿切線走 0.2 得 $(1,0.2)$，半徑平方已是 1.04。兩個分量同除以 $\\sqrt{1.04}$ 可回到圓上。修正後須用新點重算成本。",
+    "At $(1,0)$ on the unit circle, $(0,1)$ is perpendicular to the radius. A tangent step of 0.2 reaches $(1,0.2)$ with squared radius 1.04. Divide both components by $\\sqrt{1.04}$ to restore the circle, then evaluate cost at the corrected point."
+  ],
+  "7.10.1": [
+    "對 $f=(x-3)^2$ 和 $g=x^2-4$，拉格朗日函數 $L=f+\\lambda g$ 的二階導數為 $2+2\\lambda$。在 $x=1$ 取估計乘子 $\\lambda=1$，二次模型變成 $-4d+2d^2$。令其斜率為零得 $d=1$，亦滿足 $2d\\le3$。",
+    "For $f=(x-3)^2$ and $g=x^2-4$, the second derivative of $L=f+\\lambda g$ is $2+2\\lambda$. At $x=1$ with estimated multiplier $\\lambda=1$, the quadratic model is $-4d+2d^2$. Setting its slope to zero gives $d=1$, which satisfies $2d\\le3$."
+  ],
+  "7.10.2": [
+    "試用評分 $M(x)=(x-3)^2+2\\max(0,x^2-4)$。起點 1 得 4。若候選步為 1.5，全步達 2.5，得 $0.25+2(2.25)=4.75$。半步達 1.75，得 1.5625。若只要求評分下降，便接受半步。",
+    "Use merit score $M(x)=(x-3)^2+2\\max(0,x^2-4)$. Starting at 1 gives 4. For a proposed step of 1.5, the full move to 2.5 scores $0.25+2(2.25)=4.75$. Half a step reaches 1.75 and scores 1.5625. A simple decrease test accepts the half step."
+  ],
+  "7.16.1": [
+    "當 $t=0.4,0.2$ 時，兩次設計分別為 $(2,3)$、$(1.2,3.6)$。線性外推至零給 $2(1.2,3.6)-(2,3)=(0.4,4.2)$。若第二個分量上限為 4，原來兩點均合格，外推點卻超出 0.2。",
+    "At $t=0.4,0.2$ suppose the designs are $(2,3)$ and $(1.2,3.6)$. Linear extrapolation to zero gives $2(1.2,3.6)-(2,3)=(0.4,4.2)$. A cap of 4 on the second coordinate admits both samples but the extrapolated point exceeds it by 0.2."
+  ],
+  "7.16.2": [
+    "若成本序列符合 $q(t)=a+bt+ct^2$，計算 $2q(t/2)-q(t)$，一次項消去，只剩 $a-ct^2/2$。當 $c=2,t=0.2$，截距誤差為 $-0.04$。把 $t$ 減半，誤差便縮至 $-0.01$。",
+    "For costs $q(t)=a+bt+ct^2$, form $2q(t/2)-q(t)$. The linear term cancels, leaving $a-ct^2/2$. At $c=2,t=0.2$ the intercept error is $-0.04$. Halving $t$ reduces it to $-0.01$."
+  ],
+  "7.17.1": [
+    "取接點餘量 $e=0.5$。原屏障 $1/s$ 在接點的值為 2、斜率為 $-4$，故切線為 $2-4(s-0.5)=4-4s$。即使 $s=-0.1$ 也能算出 4.4，但該點仍違反原限制。",
+    "Use joining slack $e=0.5$. The barrier $1/s$ has value 2 and slope $-4$ there, giving tangent $2-4(s-0.5)=4-4s$. Even $s=-0.1$ has a finite score of 4.4, though the original constraint is violated."
+  ],
+  "7.17.2": [
+    "由 $B(s)=1/s$ 得 $B''(e)=2/e^3$。泰勒二次項須再除以 $2!=2$，所以係數為 $1/e^3$。取 $e=0.5$ 和 $s=0.25$，切線值為 3，二次項補上 $8(0.25)^2=0.5$，較接近原屏障值 4。",
+    "For $B(s)=1/s$ we have $B''(e)=2/e^3$. The Taylor quadratic divides by $2!=2$, giving coefficient $1/e^3$. At $e=0.5$ and $s=0.25$ the tangent gives 3. Adding $8(0.25)^2=0.5$ moves the estimate toward the original barrier value 4."
+  ],
+  "7.18.1": [
+    "固定試點的殘差 $g=-2,h=0.3$。當 $r=1$，附加成本為 $1/2+0.09=0.59$。當 $r=0.1$，變成 $0.05+0.9=0.95$。即使離不等式邊界很遠，未修正的等式偏差也會逐輪主導成本。",
+    "Hold residuals at $g=-2,h=0.3$. For $r=1$ the surcharge is $1/2+0.09=0.59$. At $r=0.1$ it becomes $0.05+0.9=0.95$. Even far from the inequality boundary, an unchanged equality error eventually dominates."
+  ],
+  "7.18.2": [
+    "令 $R=100$。試點 A 的 $(h,g)=(0.1,-0.5)$，外罰為 1。試點 B 的殘差為 $(0,0.08)$，外罰為 0.64。若等式容差 0.12、不等式容差 0.05，只有 A 合格。合併評分以外仍要逐項核對。",
+    "With $R=100$, point A has $(h,g)=(0.1,-0.5)$ and penalty 1. Point B has $(0,0.08)$ and penalty 0.64. For equality tolerance 0.12 and inequality tolerance 0.05, only A passes. Check individual limits alongside the combined score."
+  ],
+  "7.19.1": [
+    "校園場地在 $0\\le t\\le2$ 小時內的預測人數為 $80+20t(2-t)$。若整段只安排同一容量 $x$，兩端各需 80，中央卻需 100。用 $t(2-t)=1-(t-1)^2$ 可證明任何固定容量至少要 100。",
+    "Predicted attendance is $80+20t(2-t)$ for $0\\le t\\le2$ hours. A fixed capacity $x$ must cover 80 at either endpoint and 100 in the middle. Using $t(2-t)=1-(t-1)^2$ proves every fixed capacity must be at least 100."
+  ],
+  "7.19.2": [
+    "若已知整段 $\\lvert\\partial g/\\partial t\\rvert\\le 3$，且均勻網格包含兩端、間距為 0.1，每個時刻距最近樣本最多 0.05。故真正峰值不超過樣本最大值加 0.15。若樣本最大值為 $-0.2$，便可保證全段 $g\\le-0.05$。",
+    "Suppose $\\lvert\\partial g/\\partial t\\rvert\\le 3$ throughout. A uniform grid including both endpoints with spacing 0.1 leaves every time within 0.05 of a sample. The true peak is at most the sampled maximum plus 0.15. A sampled maximum of $-0.2$ therefore guarantees $g\\le-0.05$ throughout."
+  ],
+  "7.20.1": [
+    "對 $f=(x-4)^2/2$、$h=x-2$，精確解內層得 $x^+=(4+2\\rho-\\lambda)/(1+\\rho)$。代回乘子更新式，整理得 $\\lambda^+-2=(\\lambda-2)/(1+\\rho)$。當 $\\rho=1$，乘子與目標 2 的距離每輪減半。",
+    "For $f=(x-4)^2/2$ and $h=x-2$, the exact inner solution is $x^+=(4+2\\rho-\\lambda)/(1+\\rho)$. Substituting into the multiplier update gives $\\lambda^+-2=(\\lambda-2)/(1+\\rho)$. With $\\rho=1$ the distance to the target multiplier 2 halves each round."
+  ],
+  "7.20.2": [
+    "從 $\\mu=0.6$、$\\rho=2$ 起步。若本輪 $g=0.4$，更新為 $0.6+2(0.4)=1.4$。下輪若 $g=-1$，更新前的數為 $-0.6$，截至零。這樣有足夠餘量的限制會逐漸解除額外代價。",
+    "Start at $\\mu=0.6$ and $\\rho=2$. A violation $g=0.4$ raises the multiplier to $0.6+2(0.4)=1.4$. If the next residual is $g=-1$, the raw update is $-0.6$ and is clipped to zero. Sufficient slack thus removes the extra price."
+  ],
+  "7.20.3": [
+    "令 $h=x+y-6$，$g=x-3$，取 $\\rho=2$ 並把兩個乘子初始化為零。在 $(4,1)$，$h=-1$ 而 $g=1$，所以更新後 $\\lambda=-2,\\mu=2$。兩個殘差即使相加為零，也不能互相抵銷。",
+    "Let $h=x+y-6$, $g=x-3$ and $\\rho=2$ with both multipliers initially zero. At $(4,1)$ we get $h=-1$ and $g=1$, hence $\\lambda=-2,\\mu=2$ after updating. Residuals must be tracked separately even when they sum to zero."
+  ],
+  "7.21.1": [
+    "在 $x+y=4$ 上測試 $(2,2)$，單獨改動任何一個座標都破壞等式。改用 $d=(1,-1)$，若成本為 $x^2+2y^2$，走 0.1 步便由 12 降至 $2.1^2+2(1.9)^2=11.63$，足以排除該候選。",
+    "At $(2,2)$ on $x+y=4$, changing a single coordinate breaks the equality. Use $d=(1,-1)$ instead. For cost $x^2+2y^2$, a 0.1 step lowers 12 to $2.1^2+2(1.9)^2=11.63$, ruling out the candidate."
+  ],
+  "7.21.2": [
+    "最小化 $x^2+y^2$ 且 $2-x-y\\le0$。在 $(1,1)$，成本梯度 $(2,2)$ 加上限制梯度 $(-1,-1)$ 的兩倍恰為零。乘子 2 非負，限制取等且互補成立。成本凸、限制仿射，所以這組條件亦足以證明全域最優。",
+    "Minimize $x^2+y^2$ under $2-x-y\\le0$. At $(1,1)$ the cost gradient $(2,2)$ plus twice the constraint gradient $(-1,-1)$ vanishes. The multiplier 2 is nonnegative and the binding constraint gives complementarity. Convex cost and affine constraint make these conditions sufficient for global optimality."
+  ],
+  "7.22.1": [
+    "對稱教具中，兩斜桿與垂直方向夾角為 $\\theta$。結點向下移 $u$ 時，斜桿伸長約 $u\\cos\\theta$。再把軸力投回垂直方向，兩斜桿合計剛度為 $2EA\\cos^2\\theta/L$，另加中桿 $EB/H$。只有小變形線彈性時才用這個近似。",
+    "In a symmetric model the inclined bars make angle $\\theta$ to the vertical. A downward joint movement $u$ extends each by about $u\\cos\\theta$. Projecting axial force back onto the vertical gives combined inclined stiffness $2EA\\cos^2\\theta/L$, plus $EB/H$ from the middle bar. This assumes small deformation and linear elasticity."
+  ],
+  "7.22.2": [
+    "把每根桿的應力除以該桿的容許值，再按工況取最大比值。假設兩工況的最大應力比分別為 0.93、1.04，最大位移比為 0.98、0.90。雖然位移都合格，第二工況的應力仍超出 4%。要保存造成峰值的桿號。",
+    "Divide each member stress magnitude by its allowable value and take the maximum per load case. Suppose peak stress ratios are 0.93 and 1.04 while displacement ratios are 0.98 and 0.90. Both displacement tests pass but stress exceeds the second-case limit by 4%. Retain the governing member index."
+  ],
+  "7.22.3": [
+    "以矩形梁身為例，寬 $b$、高 $h$，截面二次矩 $I=bh^3/12$。若只把高度增加 20%，梁身用料乘 1.2，端部撓度卻乘 $1/1.2^3\\approx0.579$。這只比較梁身變形，焊縫承載能力要另外建模。",
+    "For a rectangular beam of width $b$ and height $h$, the second moment of area is $I=bh^3/12$. Increasing height alone by 20% multiplies material use by 1.2 but tip deflection by $1/1.2^3\\approx0.579$. This compares beam deformation only. Weld capacity needs a separate model."
+  ],
+  "7.22.4": [
+    "在簡化的標準直齒輪模型中，兩軸中心距為 $a=m(z_1+z_2)/2$。取模數 $m=2$ 毫米，齒數 $(12,36)$ 和 $(15,45)$ 都給減速比 3，但中心距分別為 48 和 60 毫米。若空間上限是 55 毫米，第二組便被排除。",
+    "In a simplified standard spur-gear model, center distance is $a=m(z_1+z_2)/2$. With module $m=2$ mm, tooth counts $(12,36)$ and $(15,45)$ both give reduction 3, but center distances are 48 and 60 mm. A 55 mm space limit rules out the second pair."
+  ],
+  "7.22.5": [
+    "若兩端正溫差為 40 和 20 K，在理想逆流模型中用對數平均溫差 $(40-20)/\\ln(40/20)\\approx28.85$ K。若以算術平均 30 K 代替，按相同 $Q,U$ 推算的面積只及所需的 $28.85/30\\approx96.2\\%$。",
+    "With positive terminal differences of 40 and 20 K, an ideal counterflow model uses log mean difference $(40-20)/\\ln(40/20)\\approx28.85$ K. Substituting the arithmetic mean of 30 K at fixed $Q,U$ gives only $28.85/30\\approx96.2\\%$ of the required area."
+  ],
+  "9.2.1": [
+    "假設每週一早上訂貨，當天到貨。原有 2 件，本週需求 5 件，收貨後倉庫最多放 8 件。要避免斷貨又不超容量，訂量 $a$ 須同時滿足 $2+a\\ge5$、$2+a\\le8$，故本階段只有 3 至 6 件可選。",
+    "Suppose orders arrive on Monday morning. Opening stock is 2, weekly demand is 5 and capacity after delivery is 8. Avoiding both shortage and overflow requires $2+a\\ge5$ and $2+a\\le8$. The available actions this stage are orders of 3 through 6."
+  ],
+  "9.2.2": [
+    "假設週初庫存 3 件、需求 4 件。訂 1 件把狀態由 3 轉到 0，訂 3 件則由 3 轉到 2。若每次訂貨固定費 5，週末每件存貨費 1，這兩條邊分別標 5、7。選路前還要加上各終點的後續費用。",
+    "Start with 3 units and demand 4. Ordering 1 moves from 3 to 0, while ordering 3 moves from 3 to 2. With a fixed ordering fee of 5 and a closing storage fee of 1 per unit, label these edges 5 and 7. Add future costs at their respective destinations before choosing."
+  ],
+  "9.2.3": [
+    "每小時有 80 件新物料進站，處理後有 20% 要回流再處理。穩態下每小時總處理量 $q$ 滿足 $q=80+0.2q$，故 $q=100$，淨輸出為 $0.8q=80$。站外傳遞 80，站內機器容量卻要按 100 核算。",
+    "A station receives 80 new items per hour and recycles 20% of processed items. At steady state gross throughput $q$ satisfies $q=80+0.2q$, giving $q=100$ and net output $0.8q=80$. Pass 80 downstream but check machine capacity against 100."
+  ],
+  "9.2.4": [
+    "若需求在下單後才揭曉，需求 1、3 的機率各半，現有 2 件而不訂貨，便各有一半機會剩 1 件或缺 1 件。若允許欠交，後續價值取 $[V(1)+V(-1)]/2$。若禁止欠交，這個動作須在比較前剔除。",
+    "Suppose demand is revealed after ordering and is equally likely to be 1 or 3. With 2 units and no order, closing stock is either 1 or a shortage of 1. If backlogging is allowed, use continuation value $[V(1)+V(-1)]/2$. If shortages are forbidden, remove the action before comparison."
+  ],
+  "9.10.1": [
+    "考慮沒有外加力矩的中間接點，兩跨端力矩採用相同正方向。若左跨傳來 $+6$，右跨便須提供 $-6$，才滿足接點平衡。兩個方案即使費用相同，只要端部轉角不同，右跨的可選集合也可能不同。",
+    "At an intermediate joint with no applied couple use a common sign convention for both end moments. If the left span contributes $+6$, the right must supply $-6$ for equilibrium. Two equally costly options with different end rotations can leave different admissible choices for the next span."
+  ],
+  "9.10.2": [
+    "一格水平長 4，兩端高度差為 3，斜桿長 $\\sqrt{4^2+3^2}=5$。若高度差變成 0，桿長減到 4，但軸力的垂直分量由原來的 $3N/5$ 變成零。只按桿長選擇，可能丟掉承受垂直載荷所需的方向。",
+    "For a panel of width 4 and height difference 3, diagonal length is $\\sqrt{4^2+3^2}=5$. Reducing the height difference to zero shortens the member to 4, but the vertical component of axial force drops from $3N/5$ to zero. Minimizing length alone can remove a needed load path."
+  ],
+  "9.10.3": [
+    "目標比率 24，分三級，每級可取 2 或 3。先選 3，餘下兩級需乘出 8，但它們只能乘出 4、6 或 9。先選 2 則餘下需 12，也不可行。若先計算後兩級可達比率，就可在首級排除整個配置。",
+    "Target ratio 24 over three stages, each allowing 2 or 3. Starting with 3 requires the remaining two to produce 8, yet they can only make 4, 6 or 9. Starting with 2 requires 12, also impossible. Precomputing attainable two-stage ratios rules out the configuration immediately."
+  ],
+  "9.10.4": [
+    "上游流量為每秒 12 公升，本段另匯入每秒 5 公升，故下段至少要接收每秒 17 公升。若本段長 30 米、坡度 0.01，管底標高下降 0.3 米。把新流量和新標高一併傳給下一段，再比較可行規格的總費用。",
+    "Upstream flow is 12 liters per second and a local branch adds 5, so at least 17 liters per second reach the next section. A 30-meter section at slope 0.01 lowers the invert by 0.3 meters. Pass both flow and elevation onward before comparing total costs of feasible choices."
+  ],
+  "10.3.1": [
+    "把 $2x+y\\le5$ 和 $x+2y\\le5$ 相加除以 3，得 $x+y\\le10/3$。若兩者均為整數，可把右邊向下取整至 3。兩直線交點 $(5/3,5/3)$ 被切去，而格點 $(1,2)$ 仍在邊界上。",
+    "Add $2x+y\\le5$ and $x+2y\\le5$ and divide by 3 to get $x+y\\le10/3$. When both variables are integral, round the right side down to 3. The intersection $(5/3,5/3)$ is removed while lattice point $(1,2)$ remains on the boundary."
+  ],
+  "10.3.2": [
+    "從整數行 $x_B+1.4u+0.6v=2.8$ 抽出整數部分，得 $0.4u+0.6v-0.8=2-x_B-u$。右邊必為整數，左邊至少為 $-0.8$，所以它只能非負。清除小數後便得到割 $2u+3v\\ge4$。",
+    "Remove integral parts from $x_B+1.4u+0.6v=2.8$ to obtain $0.4u+0.6v-0.8=2-x_B-u$. The right side is integral and the left is at least $-0.8$, forcing nonnegativity. Clearing decimals gives cut $2u+3v\\ge4$."
+  ],
+  "10.3.3": [
+    "在 $x_B+0.3u-0.2v=2.6$ 中，只有 $x_B$ 必須整數，$u,v$ 為非負實數。若 $x_B\\le2$，則 $0.3u\\ge0.6$，即 $u\\ge2$。若 $x_B\\ge3$，則 $0.2v\\ge0.4$，即 $v\\ge2$。兩支都滿足 $u+v\\ge2$，從而排除原點。",
+    "In $x_B+0.3u-0.2v=2.6$, only $x_B$ is integral and $u,v$ are nonnegative reals. If $x_B\\le2$, then $0.3u\\ge0.6$ and $u\\ge2$. If $x_B\\ge3$, then $0.2v\\ge0.4$ and $v\\ge2$. Both branches imply $u+v\\ge2$, excluding the origin."
+  ],
+  "10.5.1": [
+    "若 $7\\le x\\le16$ 且取整數，先令 $y=x-7$。由於有 10 個可能值，三位元的 8 種組合不足，要用四位元。寫 $y=b_0+2b_1+4b_2+8b_3$，保留 $y\\le9$。例如 $x=12$ 對應 $y=5$，由最低位起為 $(1,0,1,0)$。",
+    "For integral $7\\le x\\le16$, set $y=x-7$. Ten values exceed the eight patterns available with three bits, so use four. Write $y=b_0+2b_1+4b_2+8b_3$ and retain $y\\le9$. For example $x=12$ means $y=5$ with bits $(1,0,1,0)$ from least significant upward."
+  ],
+  "10.5.2": [
+    "三個二元變數的乘積 $z=uvw$ 可直接加入 $z\\ge0$、$z\\le u$、$z\\le v$、$z\\le w$ 及 $z\\ge u+v+w-2$。若三者全為 1，下界正好升到 1。若至少一個為 0，相應上界便降至 0。因此 $z$ 本身可用連續變數。",
+    "For three binary variables, impose $z\\ge0$, $z\\le u$, $z\\le v$, $z\\le w$ and $z\\ge u+v+w-2$ to model $z=uvw$. Three ones raise the lower bound to 1. Any zero lowers a corresponding upper bound to 0. Thus $z$ itself may be continuous."
+  ],
+  "11.2.1": [
+    "40 天的記錄中，有 12 天下雨、8 天遲到，其中 5 天同時發生。以相對頻率估計，出現至少一件事的機率為 $(12+8-5)/40=0.375$。若已知下雨，遲到機率則按 12 個雨天估算為 $5/12$。",
+    "Among 40 recorded days, 12 were rainy, 8 had late arrivals and 5 had both. Relative frequency estimates the probability of at least one event as $(12+8-5)/40=0.375$. Given rain, estimate lateness among the 12 rainy days as $5/12$."
+  ],
+  "11.2.2": [
+    "若等車時間在 0 至 8 分鐘均勻分布，密度高度是每分鐘 $1/8$，令整個長方形面積為 1。等候 2 至 5 分鐘的機率為 $(5-2)/8=0.375$。指定剛好 3 分鐘則區間寬度為零，單點機率也為零。",
+    "For a wait uniform from 0 to 8 minutes, density is $1/8$ per minute so the full rectangle has area 1. Waiting 2 to 5 minutes has probability $(5-2)/8=0.375$. Exactly 3 minutes has zero interval width and therefore zero probability."
+  ],
+  "11.2.3": [
+    "兩條路線平均同為 15 分鐘。甲固定 15 分鐘，乙有相同機會用 9 或 21 分鐘。乙的方差是 $[(9-15)^2+(21-15)^2]/2=36$，標準差為 6 分鐘。若限時 18 分鐘，甲必定趕及，乙只有一半機會。",
+    "Both routes average 15 minutes. A always takes 15, while B takes 9 or 21 with equal probability. B has variance $[(9-15)^2+(21-15)^2]/2=36$ and standard deviation 6 minutes. With an 18-minute deadline A always arrives on time and B succeeds half the time."
+  ],
+  "11.2.4": [
+    "需求 $X$ 等機率為 6 或 10，庫存 8。缺貨函數 $g(X)=\\max(0,X-8)$ 分別給 0、2，故 $E[g(X)]=1$。若只把平均需求 8 代入，卻得到 $g(E[X])=0$，漏算了高需求情境的短缺。",
+    "Demand $X$ equals 6 or 10 with equal probability against stock 8. Shortage $g(X)=\\max(0,X-8)$ takes values 0 and 2, giving $E[g(X)]=1$. Using mean demand 8 instead gives $g(E[X])=0$, missing shortages in the high-demand scenario."
+  ],
+  "11.2.5": [
+    "兩段路各以 1 表示遲到、0 表示準時。若 $(0,0),(0,1),(1,0),(1,1)$ 的機率為 0.6、0.1、0.1、0.2，兩段各自遲到機率都為 0.3。同時遲到機率 0.2 大於 $0.3^2=0.09$，故兩者不獨立。",
+    "Code lateness on two legs as 1 and punctuality as 0. Suppose $(0,0),(0,1),(1,0),(1,1)$ have probabilities 0.6, 0.1, 0.1, 0.2. Each marginal lateness probability is 0.3. Joint lateness 0.2 exceeds $0.3^2=0.09$, so the events are dependent."
+  ],
+  "11.2.6": [
+    "令 $X$ 等機率為 $-1,0,1$，並令 $Y=X^2$。由對稱性 $E[X]=E[X^3]=0$，所以協方差 $E[XY]-E[X]E[Y]=0$。然而只要知道 $X=0$，便能確定 $Y=0$，而原本 $Y=0$ 的機率僅為 $1/3$。",
+    "Let $X$ be uniform over $-1,0,1$ and $Y=X^2$. Symmetry gives $E[X]=E[X^3]=0$, hence covariance $E[XY]-E[X]E[Y]=0$. Yet knowing $X=0$ makes $Y=0$ certain, whereas the original probability of $Y=0$ was only $1/3$."
+  ],
+  "11.2.7": [
+    "若兩個計時器都受同一時鐘偏差 $B$ 影響，讀數可寫成 $X=8+B$、$Y=5+B$。相減時 $X-Y=3$ 完全沒有波動，相加時 $X+Y=13+2B$ 的方差卻為 $4\\operatorname{Var}(B)$。共享誤差在兩種運算中的作用相反。",
+    "If two timers share clock error $B$, write $X=8+B$ and $Y=5+B$. The difference $X-Y=3$ has no variability, while the sum $X+Y=13+2B$ has variance $4\\operatorname{Var}(B)$. Shared errors have opposite effects in the two operations."
+  ],
+  "11.2.8": [
+    "每名學生獨立以 0.8 機率出席。三人中剛好兩人到場有三種組合，合計機率為 $3(0.8)^2(0.2)=0.384$。若三人乘同一班車，車程延誤可能令三人一起缺席，原來的獨立假設便要重查。",
+    "Each student attends independently with probability 0.8. Exactly two out of three attending can happen in three ways, giving $3(0.8)^2(0.2)=0.384$. If all three share a bus, one delay could keep everyone away, so recheck independence."
+  ],
+  "11.2.9": [
+    "獨立同分布的包裝時間平均 6 分鐘，標準差 2 分鐘。100 件的平均時間標準差為 $2/\\sqrt{100}=0.2$ 分鐘。若常態近似合適，平均超過 6.4 分鐘相當於超過兩個標準差，機率約 2.3%。",
+    "For independent identically distributed packing times with mean 6 and standard deviation 2 minutes, the mean of 100 has standard deviation $2/\\sqrt{100}=0.2$ minutes. Under a suitable normal approximation, exceeding 6.4 minutes means exceeding two standard deviations, with probability about 2.3%."
+  ],
+  "11.4.1": [
+    "兩方案的平均損失與標準差分別為 A $(10,4)$、B $(12,1)$。若用平均加 $\\lambda$ 倍標準差，解 $10+4\\lambda=12+\\lambda$ 得分界 $\\lambda=2/3$。權重較小時選 A，較大時選 B，報告應說明權重的選取理由。",
+    "Mean loss and standard deviation are A $(10,4)$ and B $(12,1)$. For mean plus $\\lambda$ standard deviations, equating $10+4\\lambda=12+\\lambda$ gives a threshold of $\\lambda=2/3$. Smaller weights favor A and larger weights favor B. Explain the weight choice in the report."
+  ],
+  "11.4.2": [
+    "若限制殘差近似常態，平均 $-3$、標準差 2，單側 95% 檢查得到 $-3+1.645(2)=0.29>0$。即使平均值合格，這個近似仍未達標。固定標準差時，須把平均降至 $-3.29$ 或以下，再核對實際尾部。",
+    "Suppose a constraint residual is approximately normal with mean $-3$ and standard deviation 2. A one-sided 95% test gives $-3+1.645(2)=0.29>0$. The mean passes yet the approximation misses the target. At fixed spread lower the mean to $-3.29$ or less, then check the actual tail."
+  ]
+}

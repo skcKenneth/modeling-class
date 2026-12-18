@@ -1,0 +1,202 @@
+{
+  "12.2.1": [
+    "令 $y=t^2$、$\\eta=t(1-t)$，取區間 $[0,1]$ 及 $F=(y')^2$。一階變化為 $\\int_0^1 4t(1-2t)\\,dt=-2/3$，故小幅增加 $\\epsilon$ 可減少成本。只需找到一個下降方向，便能否定這條曲線的極小性。",
+    "On $[0,1]$ take $y=t^2$, $\\eta=t(1-t)$ and $F=(y')^2$. The first variation is $\\int_0^1 4t(1-2t)\\,dt=-2/3$. A small positive $\\epsilon$ reduces cost. Finding one descent direction rules out a local minimum."
+  ],
+  "12.2.2": [
+    "設兩端值為 0 和 2，區間為 $[0,1]$。因 $\\int_0^1 y'\\,dt=2$，展開平方得 $J[y]-4=\\int_0^1(y'-2)^2dt\\ge0$。這便驗證直線在所有光滑候選中達到全局最小值。",
+    "For endpoint values 0 and 2 on $[0,1]$, $\\int_0^1 y'\\,dt=2$. Expand the square to get $J[y]-4=\\int_0^1(y'-2)^2dt\\ge0$. This verifies global minimality of the line among all smooth candidates."
+  ],
+  "12.2.3": [
+    "兩端固定為零，在 $[0,1]$ 要求 $\\int_0^1 y\\,dt=1$。取 $F=(y')^2$，則 $2y''=\\lambda$。由端點得 $y=\\lambda(t^2-t)/4$，積分為 $-\\lambda/24$，因此 $\\lambda=-24$，曲線為 $6t(1-t)$。",
+    "Fix both endpoints at zero and require $\\int_0^1 y\\,dt=1$. With $F=(y')^2$, we have $2y''=\\lambda$. The endpoints give $y=\\lambda(t^2-t)/4$, whose integral is $-\\lambda/24$. Thus $\\lambda=-24$ and $y=6t(1-t)$."
+  ],
+  "12.2.4": [
+    "若 $F=(y'-3)^2$、$y(0)=1$ 且 $y(2)$ 自由，內部方程給出 $y''=0$。自然邊界條件為 $2(y'(2)-3)=0$，所以 $y=1+3t$。自由端點在此取值 7。",
+    "Take $F=(y'-3)^2$, fix $y(0)=1$ and leave $y(2)$ free. The interior equation gives $y''=0$. The natural condition $2(y'(2)-3)=0$ gives $y=1+3t$, placing the free endpoint at 7."
+  ],
+  "12.3.1": [
+    "若 $H=u^2/2+\\lambda u$，配方得到 $(u+\\lambda)^2/2-\\lambda^2/2$。當 $0\\le u\\le3$ 時，最優控制是距 $-\\lambda$ 最近的可行值。取 $\\lambda=-4$ 得 $u=3$，此時 $H_u=-1$，邊界解毋須使導數為零。",
+    "Complete the square in $H=u^2/2+\\lambda u$ to get $(u+\\lambda)^2/2-\\lambda^2/2$. On $0\\le u\\le3$ select the feasible value nearest to $-\\lambda$. With $\\lambda=-4$ this gives $u=3$, where $H_u=-1$. A boundary optimum need not have zero derivative."
+  ],
+  "12.3.2": [
+    "設 $\\dot x=u$、$x(0)=0$、$T=1$、$L=u^2/2$，並用 $\\Phi=(x(1)-6)^2/2$ 懲罰偏差。常數控制滿足 $x(1)=u$ 和 $u=-\\lambda=6-x(1)$，故 $u=3$。終點罰款容許偏離目標。",
+    "Set $\\dot x=u$, $x(0)=0$, $T=1$ and $L=u^2/2$, with terminal penalty $\\Phi=(x(1)-6)^2/2$. The constant control satisfies $x(1)=u$ and $u=-\\lambda=6-x(1)$, hence $u=3$. The terminal penalty permits a miss."
+  ],
+  "12.4.1": [
+    "沿用 $a=(1,4)$、$c=(1,1)$、$D=3$，若另設 $x_1\\ge2$，原解違規。固定 $x_1=2$ 後，剩餘位移額度為 $3-1/2=2.5$。令 $4/x_2=2.5$ 得 $x_2=1.6$，新成本為 3.6。",
+    "Use $a=(1,4)$, $c=(1,1)$ and $D=3$ but add $x_1\\ge2$. This excludes the original solution. Setting $x_1=2$ leaves displacement allowance $3-1/2=2.5$. Solving $4/x_2=2.5$ gives $x_2=1.6$ and new cost 3.6."
+  ],
+  "12.4.2": [
+    "最小化 $x_1+x_2$，兩項位移限制為 $1/x_1+3/x_2\\le2$ 及 $3/x_1+1/x_2\\le2$。令兩式同時取等號，相減得 $x_1=x_2=2$。代回平穩式，兩個乘子均為 1，符合非負要求。",
+    "Minimize $x_1+x_2$ subject to $1/x_1+3/x_2\\le2$ and $3/x_1+1/x_2\\le2$. Set both limits active. Subtraction gives equal areas, and substitution gives $x_1=x_2=2$. The stationarity equations yield two nonnegative multipliers, both 1."
+  ],
+  "12.4.3": [
+    "在 $x_0$ 附近，把位移 $d(x)$ 視為 $z=1/x$ 的函數。鏈式法則給出 $\\mathrm{d}d/\\mathrm{d}z=-x_0^2d'(x_0)$。若 $d(x)=4/x$，在 $x_0=2$ 得近似式 $2+4(1/x-1/2)$，化簡後恰好等於原式。",
+    "Near $x_0$ write displacement $d(x)$ as a function of $z=1/x$. The chain rule gives $\\mathrm{d}d/\\mathrm{d}z=-x_0^2d'(x_0)$ there. For $d(x)=4/x$ at $x_0=2$ the approximation $2+4(1/x-1/2)$ simplifies to the exact function."
+  ],
+  "13.2.1": [
+    "四個個體代表 $x=2,7,10,13$。按 $(x-10)^2$ 評分，成本是 64、9、0、9。若只複製 10，下一代的交叉操作無法產生新值，可保留一個精英並讓其他位置繼續探索。",
+    "For $x=2,7,10,13$, the costs $(x-10)^2$ are 64, 9, 0 and 9. Copying only 10 leaves crossover unable to produce a new value. Keep one elite and let the remaining positions explore."
+  ],
+  "13.2.2": [
+    "在 $[2,8]$，四位編碼的間距為 $6/15=0.4$，所以 1011 對應 6.4。若要求間距不超過 0.1，需有 $2^m-1\\ge60$，取六位即可。",
+    "On $[2,8]$ four bits give spacing $6/15=0.4$, so 1011 represents 6.4. For spacing at most 0.1 we need $2^m-1\\ge60$. Six bits suffice."
+  ],
+  "13.2.3": [
+    "加上限制 $x\\le8$，比較 8、9、10。三者成本分別為 4、1、0，違規量為 0、1、2。先按違規量排序，8 便勝出。若限制單位不同，合計前要先尺度化。",
+    "Under $x\\le8$, compare 8, 9 and 10. Their costs are 4, 1 and 0, while violations are 0, 1 and 2. Sorting first by violation selects 8. Scale violations before combining constraints with different units."
+  ],
+  "13.2.4": [
+    "若四個位元各自獨立以 0.05 機率翻轉，完全不變的機率為 $0.95^4$。至少翻轉一位的機率約 18.55%。把 1000 的第三位翻轉便得到 1010。",
+    "If each of four bits flips independently with probability 0.05, the chance of no change is $0.95^4$. At least one flip occurs with probability about 18.55%. Flipping the third bit of 1000 gives 1010."
+  ],
+  "13.2.5": [
+    "族群有 8 個位置時，先複製兩名精英，再進行三次配對，每次產生兩個子代。只對六個子代做突變。若目標固定而且確定，可沿用兩名精英原有的分數。",
+    "For eight positions copy two elites and perform three matings with two offspring each. Mutate only the six offspring. With a fixed deterministic objective, reuse the two elite scores."
+  ],
+  "13.2.6": [
+    "把族群從 $(7,9,11,13)$ 變成 $(9,9,9,9)$。平均成本由 5 降至 1，最佳成本仍為 1，不同取值卻由四個減至一個。只看平均數會誤以為已找到目標 10。",
+    "Change the population from $(7,9,11,13)$ to $(9,9,9,9)$. Mean cost drops from 5 to 1, best cost stays at 1 and distinct values fall from four to one. The improved mean alone cannot establish that 10 was found."
+  ],
+  "13.3.1": [
+    "若希望成本上升 3 時仍有一半機會接受，可解 $e^{-3/T}=0.5$，得到 $T=3/\\ln2\\approx4.33$。用代表性的成本差設定起始溫度，能把抽象參數連到模型尺度。",
+    "To accept a cost rise of 3 half the time, solve $e^{-3/T}=0.5$. This gives $T=3/\\ln2\\approx4.33$. Calibrating with a typical cost difference ties initial temperature to the model scale."
+  ],
+  "13.3.2": [
+    "在整數 0 至 6，每步只加減 2 時，從 0 永遠到不了 3。加入加減 1 的操作即可連通所有點。越界的提議可直接拒絕並留在原位。",
+    "On the integers 0 through 6, moves of two units can never take 0 to 3. Allowing unit moves connects all points. An out-of-bounds proposal can be rejected while retaining the current state."
+  ],
+  "13.3.3": [
+    "取 $T_0=8,\\alpha=0.5$，每個溫度試 4 次，降到 1 前停止。實際使用的溫度依次為 8、4、2，共 12 次提議。即使某次被拒絕，仍計入該層的運算預算。",
+    "Set $T_0=8,\\alpha=0.5$, with four trials per temperature and stop before using 1. The levels 8, 4 and 2 give twelve proposals. Rejected proposals still consume the trial budget."
+  ],
+  "13.3.4": [
+    "假設跨出局部低谷須先增加成本 4。在 $T=2$，若連續五次都提出此步且抽樣獨立，至少接受一次的機率為 $1-(1-e^{-2})^5\\approx0.517$。若很少提出此步，實際機會更低。",
+    "Suppose escaping a basin first costs 4. At $T=2$, five independent chances to accept this move give probability $1-(1-e^{-2})^5\\approx0.517$ of at least one acceptance. Rare proposals reduce the actual chance."
+  ],
+  "13.3.5": [
+    "假設接受後的成本依次是 6、4、7、3、5。每次用舊紀錄和目前成本中的較小值更新，得到 6、4、4、3、3。結束時要回傳第 4 次的方案，故須同時保存位置。",
+    "For accepted costs 6, 4, 7, 3, 5, update the record with the smaller of the old record and current cost. The running sequence is 6, 4, 4, 3, 3. Save positions too so the fourth design can be returned."
+  ],
+  "13.4.1": [
+    "設 $x=5,b=3,g=7,v=0$，兩個有效吸引係數均為 0.5。兩股作用分別是 $-1$ 和 $1$，粒子暫時停下。下一輪重新抽樣後，兩者可能不再抵消。",
+    "Let $x=5,b=3,g=7,v=0$ with both effective attraction factors equal to 0.5. Contributions of $-1$ and $1$ cancel, so the particle pauses. New random draws may break the balance next round."
+  ],
+  "13.4.2": [
+    "以 $(x-4)^2$ 評分。個人最佳位置為 3，移到 6 後成本從 1 變為 4，故最佳位置仍為 3。下一次移到 4，才把最佳位置與分數一同更新為 4 和 0。",
+    "Score positions with $(x-4)^2$. If the personal best is 3, moving to 6 changes cost from 1 to 4, so retain 3. A subsequent visit to 4 updates the stored position and cost together to 4 and 0."
+  ],
+  "13.4.3": [
+    "若先前速度為 6，兩項吸引合計 1，取 $\\omega=0.8$，未限速前為 5.8。設定速度區間 $[-2,2]$ 後只移動 2。先合併所有速度項，再限制總速度。",
+    "With previous velocity 6, total attraction 1 and $\\omega=0.8$, the raw velocity is 5.8. Clipping to $[-2,2]$ limits movement to 2. Apply the cap after combining all velocity terms."
+  ],
+  "13.4.4": [
+    "在 $[0,5]^2$ 另加 $x_1+x_2\\le6$。將 $(7,4)$ 逐項裁至 $(5,4)$ 仍超出 3。可沿原點方向乘以 $6/9$ 修復，再以修復後的位置計分。",
+    "Inside $[0,5]^2$ impose $x_1+x_2\\le6$. Clipping $(7,4)$ to $(5,4)$ still exceeds the cap by 3. Scale both coordinates by $6/9$ toward the origin, then score the repaired position."
+  ],
+  "13.5.1": [
+    "巡迴路線從 A 出發到 B，若只餘 C 和 D 未訪問，下一步便只在這兩站之間選。完成訪問後才加上返回 A 的邊，計算整圈總長。",
+    "After moving from A to B on a tour, suppose only C and D remain unvisited. Choose the next stop between those two. Once all have been visited, add the return edge to A when computing total length."
+  ],
+  "13.5.2": [
+    "兩條候選邊長為 2 和 4，信息素均為 1。將 $\\beta$ 從 1 提至 2，權重變為 $1/4$ 和 $1/16$，短邊機率從 $2/3$ 升至 $4/5$。",
+    "With lengths 2 and 4 and unit trails, raising $\\beta$ from 1 to 2 changes weights to $1/4$ and $1/16$. The shorter edge’s probability increases from $2/3$ to $4/5$."
+  ],
+  "13.5.3": [
+    "令 $Q=12$，兩隻螞蟻分別完成長度 6 和 4 的路線。共用邊收到 $12/6+12/4=5$，只有第一隻經過的邊收到 2。各邊的增量須按路線分開累計。",
+    "Set $Q=12$ for two completed routes of lengths 6 and 4. A shared edge receives $12/6+12/4=5$. An edge used only by the first ant receives 2. Accumulate contributions route by route."
+  ],
+  "13.5.4": [
+    "若 $\\rho=0.25$，初值 8 連續兩輪沒有補充，剩下 $8(0.75)^2=4.5$。若每輪固定補充 2，平衡值滿足 $\\tau=0.75\\tau+2$，解為 8。",
+    "At $\\rho=0.25$, an initial 8 falls to $8(0.75)^2=4.5$ after two rounds without deposits. A constant deposit of 2 per round gives equilibrium $\\tau=0.75\\tau+2$, hence 8."
+  ],
+  "13.5.5": [
+    "兩條路長 2 和 4，初值均為 1。取 $\\rho=0.5,Q=2$，這輪各有一隻螞蟻通過。更新後信息素為 1.5 和 1。若兩個指數均為 1，下輪短路線機率為 $0.75/(0.75+0.25)=0.75$。",
+    "Routes of lengths 2 and 4 start with unit trails. With $\\rho=0.5,Q=2$ and one ant per route, the updated trails are 1.5 and 1. With unit exponents the next short-route probability is $0.75/(0.75+0.25)=0.75$."
+  ],
+  "13.6.1": [
+    "成本 $c$ 在 10 至 20 之間時，令 $\\mu(c)=(20-c)/10$。成本 13 得 0.7。若把不可接受門檻改為 16，分數便成 $(16-13)/6=0.5$，同一成本可以反映不同標準。",
+    "For cost $c$ between 10 and 20, take $\\mu(c)=(20-c)/10$. Cost 13 scores 0.7. Reducing the unacceptable threshold to 16 gives $(16-13)/6=0.5$, illustrating how standards affect the same cost."
+  ],
+  "13.6.2": [
+    "若要求共同滿意度至少 0.4，則 $x/10\\ge0.4$ 及 $1-x/10\\ge0.4$，合併得 $4\\le x\\le6$。另加硬限制 $x\\le4.5$ 後，只剩 $[4,4.5]$。",
+    "Requiring shared satisfaction at least 0.4 gives $x/10\\ge0.4$ and $1-x/10\\ge0.4$, hence $4\\le x\\le6$. Adding the hard limit $x\\le4.5$ leaves $[4,4.5]$."
+  ],
+  "13.6.3": [
+    "把兩個條件改寫為 $10\\lambda\\le x\\le10(1-\\lambda)$。要有可行點，左端不能超過右端，所以 $\\lambda\\le0.5$。取 $x=5$ 達到上界，便證明最優。",
+    "Rewrite the two requirements as $10\\lambda\\le x\\le10(1-\\lambda)$. Feasibility requires the left endpoint to be no larger than the right, hence $\\lambda\\le0.5$. Choosing $x=5$ attains this bound and proves optimality."
+  ],
+  "13.6.4": [
+    "若把第二項從 0.4 提至 0.8，第一項仍為 0.9，共同分數升至 0.8。再把第二項提至 1，整體只能升至 0.9，這時第一項成為新的限制。",
+    "Raise the second score from 0.4 to 0.8 while the first stays at 0.9. Shared satisfaction rises to 0.8. Raising the second to 1 then lifts the total only to 0.9 because the first score now limits it."
+  ],
+  "14.2.1": [
+    "令 $x_0=(4,4,4)$，兩個方向為 $(1,1,1)$ 和 $(-1,0,1)$。取 $q=(0,2)$ 便重建 $(2,4,6)$。所有這類設計都滿足 $x_1+x_3=2x_2$，所以不能表示中段單獨凸起的形狀。",
+    "Let $x_0=(4,4,4)$ and use directions $(1,1,1)$ and $(-1,0,1)$. The coordinates $q=(0,2)$ recover $(2,4,6)$. All such designs satisfy $x_1+x_3=2x_2$, so an isolated rise at the middle is excluded."
+  ],
+  "14.2.2": [
+    "連結後的兩項誤差可配方為 $(q-2)^2+(q-6)^2=2(q-4)^2+8$。若零件還須滿足 $x_1\\ge5$，則共用尺寸也要至少為 5，最小誤差增至 10。",
+    "Complete the square in the linked error to get $(q-2)^2+(q-6)^2=2(q-4)^2+8$. If $x_1\\ge5$ is also required, the shared dimension must be at least 5. The minimum error rises to 10."
+  ],
+  "14.3.1": [
+    "彈簧例中每項修正都是上一項的 $-1/10$ 倍。取 $u=1.82$，力平衡殘差為 $20-11(1.82)=-0.02$。將殘差除以新剛度 11，得到尚欠的修正量約 $-0.00182$。",
+    "Each spring correction is $-1/10$ times its predecessor. For $u=1.82$ the force residual is $20-11(1.82)=-0.02$. Dividing by the new stiffness 11 gives the remaining correction of about $-0.00182$."
+  ],
+  "14.3.2": [
+    "設 $K=\\mathrm{diag}(2,4)$、$F=(2,8)^T$，只取 $B=(1,1)^T$。縮減式為 $6q=10$，殘差為 $(-4/3,4/3)^T$。雖然它與基底正交，兩個分量仍有誤差，應加入另一獨立方向。",
+    "Take $K=\\mathrm{diag}(2,4)$, $F=(2,8)^T$ and only $B=(1,1)^T$. The reduced equation $6q=10$ gives residual $(-4/3,4/3)^T$. It is orthogonal to the basis but both components remain nonzero. Add another independent direction."
+  ],
+  "14.5.1": [
+    "固定剛度 $k=18$，改為對質量 $m$ 微分。由 $\\lambda=k/m$ 得 $\\lambda'=-k/m^2$。在 $m=2$ 時為 $-4.5$，角頻率導數為 $-4.5/(2\\times3)=-0.75$。負號表示加重會降低頻率。",
+    "Hold stiffness $k=18$ fixed and differentiate with respect to mass $m$. From $\\lambda=k/m$ obtain $\\lambda'=-k/m^2$. At $m=2$ this is $-4.5$ and the angular frequency derivative is $-4.5/(2\\times3)=-0.75$. Added mass lowers the frequency."
+  ],
+  "14.5.2": [
+    "將正規化條件 $y_i^TMy_i=1$ 微分。由 $M$ 對稱，左右兩項合成 $2y_i^TMy_i'$，再加 $y_i^TM'y_i$ 應為零。若質量矩陣固定，導數便與原模態在質量內積下正交。",
+    "Differentiate $y_i^TMy_i=1$. Symmetry of $M$ combines the outer terms into $2y_i^TMy_i'$, and adding $y_i^TM'y_i$ must give zero. With fixed mass matrix, the derivative is orthogonal to the mode in the mass inner product."
+  ],
+  "14.7.1": [
+    "當 $b<5$，有效限制為 $x=b$，平穩式為 $2(x-5)+\\lambda=0$。一同微分得 $x'=1$、$\\lambda'=-2$。在 $b=3$ 時，乘子為 4，恰好等於放寬上限時成本下降的瞬時速率。",
+    "For $b<5$ the active equation is $x=b$ and stationarity gives $2(x-5)+\\lambda=0$. Differentiating both yields $x'=1$ and $\\lambda'=-2$. At $b=3$ the multiplier 4 equals the instantaneous rate of cost reduction as the bound relaxes."
+  ],
+  "14.7.2": [
+    "沿 $x-b=0$，令 $d_b=1$，須有 $d_x\\le1$。在 $x=3$，成本的一階變化是 $-4d_x$，所以選 $d_x=1$。將上限增加 0.1，預測成本減少 0.4，重算得減少 0.39。",
+    "On $x-b=0$, taking $d_b=1$ requires $d_x\\le1$. At $x=3$ the first-order cost change is $-4d_x$, so choose $d_x=1$. Raising the bound by 0.1 predicts a cost drop of 0.4. Re-solving gives 0.39."
+  ],
+  "14.8.1": [
+    "若甲組至少要 2 小時，乙組至少要 1 小時，分配須滿足 $y\\ge2$ 及 $6-y\\ge1$。上層只在 $[2,5]$ 中搜尋，便能避開已知不可行的子問題。",
+    "If team A needs two hours and B at least one, allocations satisfy $y\\ge2$ and $6-y\\ge1$. Restricting the upper search to $[2,5]$ avoids known infeasible subproblems."
+  ],
+  "14.8.2": [
+    "在六小時例中令 $F=0$，合計下層最小成本為 $(y-4)^2+(3-y)^2=2(y-3.5)^2+0.5$。連續最小成本為 0.5，若只允許整小時，最接近的兩個選項都多付 0.5。",
+    "Set $F=0$ in the six-hour case. The lower optimal costs sum to $(y-4)^2+(3-y)^2=2(y-3.5)^2+0.5$. The continuous minimum costs 0.5. With whole hours the nearest two allocations each cost an extra 0.5."
+  ],
+  "14.10.1": [
+    "把成本 $c$ 和時間 $t$ 轉為 $U_1=(10-c)/10$、$U_2=(10-t)/10$。權重各半時 A 得 0.4、B 得 0.45。把成本權重提高至 0.8，時間權重降至 0.2，A 得 0.52、B 得 0.42，選擇隨之反轉。",
+    "Convert cost $c$ and time $t$ to $U_1=(10-c)/10$ and $U_2=(10-t)/10$. Equal weights give A 0.4 and B 0.45. Changing the weights to 0.8 for cost and 0.2 for time gives A 0.52 and B 0.42, reversing the choice."
+  ],
+  "14.10.2": [
+    "比較效用組合 $(0.9,0.1)$ 與 $(0.5,0.5)$。兩者總效用均為 1，但倒數和約為 11.11 和 4，故選較均衡的第二組。若某效用可取零，須先處理除零問題。",
+    "Compare utilities $(0.9,0.1)$ and $(0.5,0.5)$. Both sum to 1, yet their reciprocal sums are about 11.11 and 4, so the balanced second option wins. Address possible zero utilities before taking reciprocals."
+  ],
+  "14.10.3": [
+    "三個方案的理想點是 $(4,5)$。以尺度 $(2,3)$ 計算，A 的平方距離為 $0^2+1^2=1$，B 為 $1^2+0^2=1$。若把時間尺度改成 1，A 變成 9，B 仍是 1。",
+    "The ideal point is $(4,5)$. With scales $(2,3)$, A has squared distance $0^2+1^2=1$ and B has $1^2+0^2=1$. Reducing the time scale to 1 raises A to 9 while B stays at 1."
+  ],
+  "14.10.4": [
+    "把時間上限記為 $b$。若 $b<5$，沒有可行方案。若 $5\\le b<8$，最低成本是 6。當 $b\\ge8$，最低成本降到 4。逐步放寬限制可找出改變決策的臨界值。",
+    "Denote the time cap by $b$. Below 5 no plan is feasible. For $5\\le b<8$ minimum cost is 6. Once $b\\ge8$, minimum cost falls to 4. A sweep of the cap identifies the decision thresholds."
+  ],
+  "14.10.5": [
+    "若成本優先，先得最低成本 4。容許多付 1 時，只有 A 入選。容許多付 2 時，A 和 B 都可進入第二輪，B 以時間 5 勝出。這個容忍額直接表示願意支付的代價。",
+    "With cost first, the optimum is 4. Allowing one extra unit retains only A. Allowing two admits A and B to the second stage, where B wins with time 5. The tolerance directly states the acceptable sacrifice."
+  ],
+  "14.10.6": [
+    "以成本 5、時間 6 為目標，只懲罰超標。A 的正偏差為 $(0,2)$，B 的為 $(1,0)$。兩項每單位罰款相同時選 B。若成本超標每單位罰 3，時間仍罰 1，則選 A。",
+    "Target cost 5 and time 6, penalizing excess only. Positive deviations are $(0,2)$ for A and $(1,0)$ for B. Equal unit penalties favor B. Charging 3 per excess cost unit and 1 per excess time unit favors A."
+  ],
+  "14.10.7": [
+    "目標為 $(5,6)$、權重為 $(1,3)$。固定 A 時，最小可行 $\\gamma=\\max(-1,2/3)=2/3$。固定 B 時為 $\\max(1,-1/3)=1$。A 的最壞尺度化超額較小，較大的時間權重代表容許更多時間偏差。",
+    "With targets $(5,6)$ and weights $(1,3)$, fixing A gives minimum feasible $\\gamma=\\max(-1,2/3)=2/3$. For B it is $\\max(1,-1/3)=1$. A has the smaller worst scaled excess. The larger time weight permits greater time deviation."
+  ]
+}

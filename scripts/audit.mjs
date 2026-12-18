@@ -44,7 +44,7 @@ for(const l of lessons){
  for(const id of ['lab','present','read','code','run','result'])assert(body.includes('id="'+id+'"'),l.id+' '+id)
  for(const s of l.sub){
   assert(index[s.id]&&s.id.startsWith(l.id+'.')&&!cover.has(s.id)&&body.includes('id="s-'+s.id+'"'),s.id)
-  cover.add(s.id);pair(s.title,s.id);pair(s.text,s.id)
+  cover.add(s.id);pair(s.title,s.id);pair(s.text,s.id);pair(s.depth,s.id)
  }
  if(l.book)for(const d of Object.values(l.book.documents)){
   assert.equal(createHash('sha256').update(read('dist/resources/mathematical-modeling-lecture-materials/'+d.file)).digest('hex'),d.sha256)
@@ -79,5 +79,5 @@ for(const l of lessons){
 }
 write('dist/sitemap.xml','<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+urlset.map(u=>'<url><loc>'+u+'</loc></url>').join('\n')+'\n</urlset>')
 const counts={lessons:lessons.length,core:collections.core.length,units:books.length,prep:collections[0].length,sections:146,subsections:160,reviews:14,appendix:collections.appendix.length,bilingual,refs,snippets,pages:html.length}
-write('dist/release.json',JSON.stringify({counts,lessons:record},null,2))
+write('dist/release.json',JSON.stringify({revision:process.env.GITHUB_SHA||'local',counts,lessons:record},null,2))
 console.log('Release checks passed',counts)

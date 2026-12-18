@@ -1,0 +1,250 @@
+{
+  "1.4.1": [
+    "把 $X=(6,4)^T$ 改成 $(5,5)^T$，變化量是 $(-1,1)^T$。周長的改變為 $2(-1)+2(1)=0$，面積卻由 24 升至 25。方向向量可以表示「保持資源不變的交換」。",
+    "Move from $X=(6,4)^T$ to $(5,5)^T$ by adding $(-1,1)^T$. Perimeter changes by $2(-1)+2(1)=0$, yet area rises from 24 to 25. A direction can encode a resource-neutral trade."
+  ],
+  "1.4.2": [
+    "若另有通道最少闊 3 米，寫 $g_1=3-y$、$g_2=2x+2y-20$。在 (7,2) 兩個殘差是 1、−2。即使還有兩米圍欄，通道仍欠一米，兩項限制不可互相抵銷。",
+    "Require a passage at least 3 meters wide and write $g_1=3-y$ and $g_2=2x+2y-20$. At (7,2) the residuals are 1 and −2. Two spare meters of fencing cannot cancel a one-meter width shortfall."
+  ],
+  "1.4.3": [
+    "沿直線從原點走向 (8,4)，位置為 $(8t,4t)$。把它代入圍欄邊界得 $24t=20$，故在 $t=5/6$ 首次碰到限制。越過這點就會超支。",
+    "From the origin toward (8,4), positions have form $(8t,4t)$. Substitution into the fence boundary gives $24t=20$, so first contact occurs at $t=5/6$. Continuing exceeds the budget."
+  ],
+  "1.4.4": [
+    "若最大化可以使用的面積，還須扣除設備所佔位置。若設備固定佔 2 平方米，最小化 $2-xy$ 與最小化 $-xy$ 的排名相同。若設備面積跟 x 改變，排名則須重算。",
+    "Usable area excludes equipment. For a fixed footprint of 2 square meters, minimizing $2-xy$ ranks designs like minimizing $-xy$. A footprint varying with x can change that ranking."
+  ],
+  "1.4.5": [
+    "令面積為 k，並用盡圍欄，則 $x(10-x)=k$。判別式為 $100-4k$。當 k 從 24 增至 25，兩個交點合併為 (5,5)。再提高 k 就沒有實交點。",
+    "For area k using all fencing, $x(10-x)=k$ has discriminant $100-4k$. Raising k from 24 to 25 merges two intersections at (5,5). Higher levels have no real intersections."
+  ],
+  "1.5.1": [
+    "若先求無限制的最低值 0，再檢驗解 x=0，就會發現它違反下界。受限問題可令 $x=1+s,\\ s\\ge0$，展開為 $1+2s+s^2$，直接看出 s=0 最好。",
+    "The unconstrained minimum 0 occurs at x=0, violating the lower bound. Set $x=1+s,\\ s\\ge0$ in the constrained problem. The expansion $1+2s+s^2$ shows directly that s=0 is best."
+  ],
+  "1.5.2": [
+    "把兩米長的樑分為兩段，每段一米，截面面積取 0.01 和 0.02 平方米。兩段體積相加為 0.03 立方米。分段越細，設計向量越長，這就是以有限個參數逼近面積函數。",
+    "Divide a two-meter beam into one-meter segments with areas 0.01 and 0.02 square meters. Their volumes sum to 0.03 cubic meters. Finer segments give a longer design vector approximating the area function with finitely many parameters."
+  ],
+  "1.5.3": [
+    "儲能系統中，電量 $s_{k+1}=s_k+u_k-d_k$，u 為充電量，d 為消耗。若起始 5、充 2、耗 4，下一期剩 3。決策 u 的代價不只看當期電價，還要考慮下一期能否供電。",
+    "For stored energy $s_{k+1}=s_k+u_k-d_k$, u is charging and d consumption. Starting at 5, charging 2 and using 4 leaves 3. Judging u requires both the current tariff and the ability to supply the next period."
+  ],
+  "1.5.4": [
+    "只看目標容易誤判。例如最小化 $x+y$ 看似線性，但限制 $xy\\ge4$ 含兩變量相乘。若兩者均正，可改寫為 $4x^{-1}y^{-1}\\le1$，符合幾何規劃的限制形式。",
+    "The objective alone can mislead. Minimizing $x+y$ looks linear, but $xy\\ge4$ multiplies two variables. For positive variables write $4x^{-1}y^{-1}\\le1$, a geometric programming constraint."
+  ],
+  "1.5.5": [
+    "設只售 2、4、7 毫米厚的板材。用三個二元量表示選擇，要求 $z_1+z_2+z_3=1$，再令 $t=2z_1+4z_2+7z_3$。這樣恰好選一款，且不會誤選 5 毫米。",
+    "For catalog thicknesses 2, 4 and 7 mm, introduce three binary choices satisfying $z_1+z_2+z_3=1$ and define $t=2z_1+4z_2+7z_3$. Exactly one model is selected and 5 mm cannot slip in."
+  ],
+  "1.5.6": [
+    "某方案晴天成本 10、雨天成本 30。若雨天概率為四分之一，期望成本為 $0.75(10)+0.25(30)=15$。另一方案固定成本 16。追求平均成本與限制最壞成本可能得到不同選擇。",
+    "A plan costs 10 in dry weather and 30 in rain. A quarter chance of rain gives expected cost $0.75(10)+0.25(30)=15$. Another costs 16 for certain. Mean and worst-case criteria can favor different plans."
+  ],
+  "1.5.7": [
+    "對 $x^2+y^2$，若兩變量各自在 [0,3]，可以分別取零。加上 $x+y=4$ 後，兩個個別最低點不能同時使用。代入得 $2(x-2)^2+8$，故聯合解是 (2,2)。",
+    "For $x^2+y^2$ on independent intervals [0,3], choose both zeros. Adding $x+y=4$ makes these separate minima incompatible. Substitution gives $2(x-2)^2+8$ and joint solution (2,2)."
+  ],
+  "1.5.8": [
+    "三方案的「成本、排放」為 (8,5)、(10,3)、(11,6)，兩項都求小。第三個在兩項都輸給第一個，可先淘汰。若排放上限是 4，餘下只能選第二個。",
+    "Three plans have cost and emissions (8,5), (10,3) and (11,6), both minimized. The first dominates the third on both measures. With emissions capped at 4 only the second remains."
+  ],
+  "2.3.1": [
+    "對 $f=(y-x^2)^2-x^6$，原點的 Hessian 對角為 (0,2)。沿兩座標軸附近值都非負，然而沿 $y=x^2$ 得 $-x^6$。半定時連測試座標軸也可能漏掉彎曲的下降路徑。",
+    "For $f=(y-x^2)^2-x^6$ the Hessian at zero is diagonal (0,2). Nearby values on both axes are nonnegative, but along $y=x^2$ we obtain $-x^6$. A semidefinite test supplemented by axis checks can miss curved descent paths."
+  ],
+  "2.3.2": [
+    "沿另一條直線 $y=x$，原函數給 $6x^2$。令 x=0.01，兩條方向分別產生 0.0006 與 −0.0002。把 x 繼續縮小仍保持異號，故任何小鄰域都有較高和較低點。",
+    "Along $y=x$ the original function gives $6x^2$. At x=0.01 the two directions give 0.0006 and −0.0002. Shrinking x preserves opposite signs, proving that every neighborhood contains higher and lower values."
+  ],
+  "2.4.1": [
+    "將 $y=6-x$ 代入成本得 $x^2+2(6-x)^2=3(x-4)^2+24$。平方項非負，而且 4 在 [0,6] 內，故可直接判定全域極小，不必先假設解在內部。",
+    "Substitute $y=6-x$ into cost to obtain $x^2+2(6-x)^2=3(x-4)^2+24$. The square is nonnegative and 4 is in [0,6], proving global minimality without assuming an interior solution."
+  ],
+  "2.4.2": [
+    "在 (3,3) 把 t 批由第二台轉往第一台。成本增加量為 $-6t+3t^2$。當 $0<t<2$ 它為負，而最有利的轉移量是 1。這也說明一階下降只保證小步有利。",
+    "At (3,3) transfer t batches from machine two to one. Cost changes by $-6t+3t^2$, negative for $0<t<2$, with best transfer 1. First-order descent guarantees improvement only for small steps."
+  ],
+  "2.4.3": [
+    "任意正需求 b 下，解 $2x=4y,\\ x+y=b$ 得 $x=2b/3,\\ y=b/3$。最優值為 $2b^2/3$，導數為 $4b/3$，與由駐點方程算得的負乘子吻合。",
+    "For positive demand b solve $2x=4y,\\ x+y=b$ to obtain $x=2b/3,\\ y=b/3$. Optimal cost $2b^2/3$ has derivative $4b/3$, matching the negative multiplier from stationarity."
+  ],
+  "2.5.1": [
+    "考慮最小化 $(x-2)^2$ 且 $x\\le2$。在 x=2 時邊界剛好用盡，目標斜率已是零，故乘子也是零。互補條件只保證「有餘量則乘子為零」，反過來不能斷定有餘量。",
+    "Minimize $(x-2)^2$ with $x\\le2$. At x=2 the bound is tight, yet zero objective slope gives a zero multiplier. Slack implies a zero multiplier, but the converse need not hold."
+  ],
+  "2.5.2": [
+    "把同一個可行集改寫為等式 $x=0$，約束梯度變為 1。最小化 x 時乘子取 −1 就能令拉格朗日函數的導數為零。這說明方程的寫法會影響能否直接使用必要條件。",
+    "Rewrite the same feasible set as $x=0$. The constraint gradient becomes 1. A multiplier of −1 makes the Lagrangian derivative vanish when minimizing x. The representation affects whether necessary conditions apply directly."
+  ],
+  "3.9.1": [
+    "假設終表為 $z=12-3s+0t$，兩個非基本量均非負，立即知道 12 是上界。若 s=0 時 t 可由 0 增至 2，整段的收益都等於 12。若 t 只能為零，就不能由零檢驗數推出另一解。",
+    "A final row $z=12-3s+0t$ with nonnegative nonbasics gives upper bound 12. If t can move from 0 to 2 at s=0, the entire segment earns 12. If t must stay zero, zero reduced cost alone cannot prove another solution."
+  ],
+  "3.9.2": [
+    "若原基值 (6,4,3)，方向 (2,−1,3)，步長 t 後為 $(6-2t,4+t,3-3t)$。第二行只會增加，比值只比較 3 和 1，第三行先離基。若檢驗數 5，收益增加 5。",
+    "Basic values (6,4,3) and direction (2,−1,3) give $(6-2t,4+t,3-3t)$ after step t. The second row grows. Compare only ratios 3 and 1, so row three leaves. Reduced cost 5 raises profit by 5."
+  ],
+  "4.3.1": [
+    "工場的總工時、甲線、乙線分別定價 u、v、w。兩種產品要求 $u+v\\ge3,\\ u+w\\ge2$，總報價 $4u+2v+3w$。第一行只用到甲線，故其中沒有 w。",
+    "Price total hours and lines A and B at u, v and w. Products require $u+v\\ge3,\\ u+w\\ge2$ and the total quote is $4u+2v+3w$. The first product uses only line A, so its inequality omits w."
+  ],
+  "4.3.2": [
+    "若最大化 $2x$，且 $1\\le x\\le3$，給下限價格 v 非正、上限價格 u 非負。乘入限制後得 $(u+v)x\\le3u+v$。取 u=2、v=0 便有上界 6。",
+    "For maximum $2x$ under $1\\le x\\le3$, use nonpositive v for the lower bound and nonnegative u for the upper. Multiplication gives $(u+v)x\\le3u+v$. Taking u=2 and v=0 bounds the objective by 6."
+  ],
+  "4.3.3": [
+    "以 $x+y=5$、x 和 y 非負、成本 $2x+3y$ 為例。對偶要求 $u\\le2,\\ u\\le3$。最大化 5u 得 10，由原始方案 (5,0) 實現。",
+    "Take $x+y=5$ with nonnegative variables and cost $2x+3y$. Dual bounds are $u\\le2,\\ u\\le3$. Maximizing 5u gives 10, attained by primal plan (5,0)."
+  ],
+  "4.3.4": [
+    "若生產方案賺 96，資源價格證明上界 100，則最優值在 [96,100]。尚可改善的絕對幅度至多 4。只有當上下界相遇，才用這對數值確證最優。",
+    "A feasible profit of 96 and certified price bound of 100 enclose the optimum in [96,100]. Improvement cannot exceed 4. Matching bounds certify optimality."
+  ],
+  "4.3.5": [
+    "只有一條基行 $s=-2+x+2y$，目標 $z=10-3x-2y$。兩個比值為 3 和 1，故選 y 入基。代回得 $z=8-2x-s$，令 x=s=0 時 y=1，恢復可行並達最優。",
+    "With sole basic row $s=-2+x+2y$ and objective $z=10-3x-2y$ the ratios are 3 and 1. Enter y. Substitution gives $z=8-2x-s$. At x=s=0, y=1 restores feasibility and achieves optimality."
+  ],
+  "4.5.1": [
+    "在容許區間內代入產量，得到 $z=3(2)+2(b-2)=2b+2$。當 b 由 4 減至 3.5，收益由 10 減至 9。若 b 降至 1，原基會要求 y=−1，必須換基。",
+    "Within the allowable range substitution gives $z=3(2)+2(b-2)=2b+2$. Dropping b from 4 to 3.5 reduces profit from 10 to 9. At b=1 the basis would require y=−1 and must change."
+  ],
+  "4.5.2": [
+    "比較 (2,2) 與 (1,3)，前者收益減後者為 $(2k+4)-(k+6)=k-2$。k=2 時兩點之間可任意混合。低於 2 時，將工時轉給第二線較有利。",
+    "Subtract profit at (1,3) from profit at (2,2) to get $(2k+4)-(k+6)=k-2$. At k=2 every blend ties. Below 2, reallocating toward line two is profitable."
+  ],
+  "4.5.3": [
+    "新產品做 t 批時，可把舊產量改為 $x=2-t,\\ y=2-t$。總工時 $x+y+2t=4$ 沒有超支，利潤變 $10+t$。當 t=2，兩項原產量同時用盡。",
+    "For t new batches adjust old outputs to $x=2-t,\\ y=2-t$. Hours $x+y+2t=4$ respect capacity and profit becomes $10+t$. At t=2 both old quantities reach zero."
+  ],
+  "4.5.4": [
+    "若第二線仍有餘量，總工時價格是 2。第一線正產量要求 $2a+v=3$，故 $v=3-2a$。即使 a=1.6 時 y=0.8 可行，價格 v 為負，原基卻已失去最優性。",
+    "With spare line-two capacity the hour price is 2. Positive first-line output requires $2a+v=3$, hence $v=3-2a$. At a=1.6, y=0.8 is feasible but negative v destroys basis optimality."
+  ],
+  "4.5.5": [
+    "增加 $y\\le1$ 後，原來的 $x\\le2$ 仍在，所以 $3x+2y\\le8$。取 (2,1) 達到上界，總工時只用 3 小時。新限制令舊瓶頸不再起作用。",
+    "After adding $y\\le1$ the old $x\\le2$ still holds, so $3x+2y\\le8$. Plan (2,1) attains the bound with only three hours. The new restriction releases the old bottleneck."
+  ],
+  "4.7.1": [
+    "取三變量、等式 $x_1-x_2=0$，分量非負且和為 1。中心各為 1/3，滿足等式。若最小化 $x_1+x_2$，點 (0,0,1) 達零，故已核對兩個關鍵假設。",
+    "Take three nonnegative components summing to one with $x_1-x_2=0$. Equal thirds satisfy the equation. Minimizing $x_1+x_2$ gives zero at (0,0,1), checking both key assumptions."
+  ],
+  "4.7.2": [
+    "以 $x+2y=6$ 示範齊次化。引入正尺度 t，寫成 $X+2Y-6t=0$，再要求 $X+Y+t=1$。原來的點 (2,2) 變成 (0.4,0.4,0.2)，除以 t 可還原。此步本身尚未保證中心可行。",
+    "Homogenize $x+2y=6$ with positive scale t as $X+2Y-6t=0$ and normalize by $X+Y+t=1$. The pair (2,2) becomes (0.4,0.4,0.2). Divide by t to recover it. This step alone does not ensure a feasible center."
+  ],
+  "4.7.3": [
+    "若只限制兩分量和為 1，投影會從每個分量減去其平均。向量 (0.5,0) 變為 (0.25,−0.25)。取負方向就能減少第一分量，同時保持兩者之和不變。",
+    "With only a unit-sum constraint, projection subtracts the mean from each entry. Vector (0.5,0) becomes (0.25,−0.25). Its negative reduces the first component while preserving the sum."
+  ],
+  "5.3.1": [
+    "對 $f=(x-3.4)^2$ 由零起每次加 1。在 2、3、4 的值為 1.96、0.16、0.36。首次回升在 4，保留 [2,4]。即使樣本中 3 最好，也不能直接當它是精確谷底。",
+    "For $f=(x-3.4)^2$ step by 1 from zero. Values at 2, 3 and 4 are 1.96, 0.16 and 0.36. The first rise at 4 brackets [2,4]. Best sample 3 need not be the exact minimum."
+  ],
+  "5.3.2": [
+    "若從零出發、初始步長 1，走 k 步到 $2^k-1$。谷底在 10 時，試 1、3、7、15 得平方距離 81、49、9、25，四步便能保留 [3,15]。",
+    "From zero with initial step 1, k moves reach $2^k-1$. For a minimum at 10, trials 1, 3, 7 and 15 give squared distances 81, 49, 9 and 25, bracketing [3,15] in four moves."
+  ],
+  "5.12.1": [
+    "求 $f=x^4$ 的最低點時，牛頓更新為 $x^+=x-4x^3/(12x^2)=2x/3$，只在 x 非零時使用。根處二階導數為零，誤差每步只縮到三分之二。",
+    "Minimizing $f=x^4$ gives Newton update $x^+=x-4x^3/(12x^2)=2x/3$ for nonzero x. The second derivative vanishes at the root, so each step only multiplies error by two-thirds."
+  ],
+  "5.12.2": [
+    "取 $f=(x-3)^2$，在 x=1 以 h=0.5 測得左右值 6.25、2.25，中間為 4。中心差分給一階 −4、二階 2，故建議步長 $-(-4)/2=2$。",
+    "For $f=(x-3)^2$ at x=1 with h=0.5 the side values are 6.25 and 2.25, with center 4. Centered differences give derivatives −4 and 2, suggesting step $-(-4)/2=2$."
+  ],
+  "5.12.3": [
+    "假設在 1 和 4 的斜率為 −2 和 1，連線斜率是 1，因此割線根為 3。若實測 3 處斜率為 0.4，便以 3 替換右端 4，保留 [1,3]。",
+    "Suppose slopes at 1 and 4 are −2 and 1. Their secant has slope 1 and root 3. If measured slope at 3 is 0.4, replace right endpoint 4 with 3 to retain [1,3]."
+  ],
+  "5.13.1": [
+    "例如已有 [0,10]，若插值連續建議 0.001 附近的點，最壞情況只削去 0.001。改以 3.82 和 6.18 作比較，即使選較不利的一側，寬度也可縮至約 6.18。",
+    "On [0,10] repeated interpolated proposals near 0.001 may remove only 0.001. Comparing 3.82 and 6.18 instead reduces even the worst retained width to about 6.18."
+  ],
+  "5.13.2": [
+    "從 (2,1) 沿 (−1,2) 走 0.5 到 (1.5,2)。改沿 (−10,20) 只走 0.05 也到同一點。兩次實際距離都是 $\\sqrt5/2$，應採用相同的位置誤差判定。",
+    "From (2,1), stepping 0.5 along (−1,2) reaches (1.5,2). Step 0.05 along (−10,20) reaches the same point. Both travel $\\sqrt5/2$ and deserve the same positional stopping test."
+  ],
+  "5.13.3": [
+    "若一次函數求值需 1 秒，而一階、二階導數合計需 8 秒，三輪各算一次函數和兩階導數要 27 秒。即使另一法要 15 次函數求值，按相同誤差比較仍可能較快。",
+    "If a value takes one second and the two derivatives together take eight, three rounds evaluating all three cost 27 seconds. A competing method using 15 values may be faster at the same error."
+  ],
+  "6.1.1": [
+    "以四個變量為例，正負座標各試一次需 8 次量測，中心差分梯度也需 8 次。前者直接比較可接受的點，後者把資料合成一個方向，通常還需再做線搜尋。",
+    "With four variables, testing positive and negative coordinate moves takes eight measurements, as does a centered gradient. The former compares candidate points directly. The latter combines observations into a direction and usually requires another line search."
+  ],
+  "6.1.2": [
+    "若 $f=x^2+y^2$，從 (1,2) 沿 (−2,−4) 走一步到 (−1,−2)，成本仍為 5。改走半步到 (0,0)，成本為零。試步失敗時，先檢查步長再捨棄方向。",
+    "For $f=x^2+y^2$ a full step from (1,2) along (−2,−4) reaches (−1,−2), still costing 5. Half a step reaches (0,0) at zero cost. Check step size before rejecting a direction."
+  ],
+  "6.1.3": [
+    "若知道答案是 2，估值 2.1、2.01、2.0001 的絕對誤差為 0.1、0.01、0.0001。相鄰誤差比由 0.1 降至 0.01，後項除以前項平方則兩次都是 1。",
+    "With known answer 2, estimates 2.1, 2.01 and 2.0001 have absolute errors 0.1, 0.01 and 0.0001. Successive ratios fall from 0.1 to 0.01, while dividing by the preceding squared error gives 1 twice."
+  ],
+  "6.1.4": [
+    "一個旋鈕通常改動 1000 毫米，另一個只改 0.01 秒。令 $x=1000u,\\ y=0.01v$，則 u、v 都改 0.1 時，實際改變為 100 毫米和 0.001 秒，都是典型尺度的一成。",
+    "One control typically moves 1000 mm and another 0.01 seconds. With $x=1000u,\\ y=0.01v$ a 0.1 change in each normalized coordinate means 100 mm and 0.001 seconds, both one-tenth of their typical scales."
+  ],
+  "6.2.1": [
+    "在長方形 $2\\le x\\le6,\\ 10\\le y\\le20$，抽到 (0.25,0.8) 就映成 (3,18)。兩個亂數要獨立，否則共用同一個數只會抽到長方形對角線上的點。",
+    "In rectangle $2\\le x\\le6,\\ 10\\le y\\le20$ draws (0.25,0.8) map to (3,18). Use independent draws. Reusing one number for both coordinates samples only the rectangle’s diagonal."
+  ],
+  "6.2.2": [
+    "從 (1,2) 抽到向量 (−3,−4)，先除以長度 5，再乘步長 0.5，得到新點 (0.7,1.6)。對平方和目標，成本由 5 降至 3.05，可以接受。",
+    "From (1,2) draw vector (−3,−4). Divide by its length 5 and scale by 0.5 to reach (0.7,1.6). Sum-of-squares cost falls from 5 to 3.05, so accept."
+  ],
+  "6.2.3": [
+    "從 (0,0) 沿 (1,0) 搜尋 $(x-2)^2+y^2$。連走三次的成本為 1、0、1。第三次試探失敗時，仍保留第二次的 (2,0)，並在那裡改抽方向。",
+    "From (0,0) search $(x-2)^2+y^2$ along (1,0). Three successive trials cost 1, 0 and 1. After the third fails, keep the second point (2,0) and draw the next direction there."
+  ],
+  "6.2.4": [
+    "若低成本區只佔總面積 1%，100 次獨立跳躍至少命中一次的概率為 $1-0.99^{100}\\approx0.634$。這說明即使抽樣很多，仍應報告沒有找到目標區的比例。",
+    "If the low-cost region covers only 1%, a hundred independent jumps hit it at least once with probability $1-0.99^{100}\\approx0.634$. Even with many draws, report the fraction of runs missing the target."
+  ],
+  "6.6.1": [
+    "若兩方向 u、v 共軛，將 $au+bv=0$ 左乘 $u^TH$，得到 $a(u^THu)=0$。由正定性和 u 非零可知 a=0，同理 b=0，故這兩個方向沒有重複。",
+    "For conjugate u and v, left-multiply $au+bv=0$ by $u^TH$ to obtain $a(u^THu)=0$. Positive definiteness and nonzero u imply a=0. Similarly b=0, so the directions are independent."
+  ],
+  "6.6.2": [
+    "以 $f=(x-y-1)^2+(y-4)^2$ 為例，從 (0,0) 先沿 x 再沿 y 最小化，到達 (1,2)。沿本輪位移 (1,2) 再走 t，成本為 $8-4t+5t^2$，配方得最適 t=0.4。",
+    "For $f=(x-y-1)^2+(y-4)^2$, minimize along x then y from (0,0) to reach (1,2). Another step t along the sweep displacement (1,2) costs $8-4t+5t^2$, minimized at t=0.4 by completing the square."
+  ],
+  "6.7.1": [
+    "若三點是 (0,0)、(2,0)、(3,2)，且最後一點最差，排除它後中心為 (1,0)。反射得 (−1,−2)，與原最差點的中點正好是中心，可用作程式檢查。",
+    "For vertices (0,0), (2,0) and worst (3,2), excluding the last gives centroid (1,0). Reflection yields (−1,−2). Its midpoint with the old worst is exactly the centroid, an implementation check."
+  ],
+  "6.7.2": [
+    "若中心為 (1,0)，反射點為 (2,1)，擴張點就是 (3,2)。假設目前最低成本 7、反射成本 5、擴張成本 6。新點應選反射點，因為擴張雖有改善，仍輸給反射。",
+    "For centroid (1,0) and reflection (2,1), expansion gives (3,2). Suppose the current best costs 7, reflection 5 and expansion 6. Keep reflection, since expansion improves on 7 but loses to 5."
+  ],
+  "6.7.3": [
+    "若收縮仍失敗，保留最佳點 (1,1)，將其餘兩點 (5,1)、(1,3) 各移至與最佳點的中點，得到 (3,1)、(1,2)。邊長減半，三角形面積變成四分之一。",
+    "If contraction fails, retain best (1,1) and move (5,1) and (1,3) halfway toward it, reaching (3,1) and (1,2). Side lengths halve and triangle area drops to one quarter."
+  ],
+  "6.8.1": [
+    "在 (1,1) 取 h=0.1，沿 x 正負方向的函數值為 3.21、2.81，差 0.40。除以間距 0.2 得偏導 2。沿 y 方向則以 3.42、2.62 算出偏導 4。",
+    "At (1,1) take h=0.1. Values 3.21 and 2.81 on either side in x differ by 0.40. Dividing by spacing 0.2 gives partial 2. Values 3.42 and 2.62 along y give partial 4."
+  ],
+  "6.8.2": [
+    "若梯度為 (2,4)，沿 d=(3,4) 的參數變化率為 22。參數每增一單位會走 5 個長度單位，因此每單位距離的變化率為 4.4。兩個斜率的分母不同。",
+    "For gradient (2,4) and direction d=(3,4), the rate per unit parameter is 22. Each parameter unit travels 5 length units, giving 4.4 per unit distance. The rates have different denominators."
+  ],
+  "6.10.1": [
+    "在二次例子中，H 的對角是 (1,2)。把新方向 (−8/9,4/9) 乘 H 得 (−8/9,8/9)，再與舊方向 (−2,−2) 取內積得到零，直接驗證共軛性。",
+    "For the quadratic example H has diagonal (1,2). Multiplying the new direction (−8/9,4/9) by H gives (−8/9,8/9). Its dot product with the old direction (−2,−2) is zero, directly checking conjugacy."
+  ],
+  "6.10.2": [
+    "每輪先查舊梯度是否已接近零，避免計算 β 時除以極小值。若新梯度為 (1,0)，候選方向為 (0.2,−1)，內積 0.2 表示上升。此時重啟為 (−1,0)，內積便是 −1。",
+    "First check for a nearly zero old gradient to avoid a tiny denominator in β. With new gradient (1,0) and candidate (0.2,−1), the product 0.2 indicates ascent. Restarting with (−1,0) gives product −1."
+  ],
+  "6.13.1": [
+    "若 M 為單位矩陣、s=(1,1)、y=(1,0)，則 v=(0,1)，分母為零而 v 非零。此時舊矩陣也未滿足割線式，須跳過這個不穩定的更新或改用另一種修正。",
+    "For identity M, s=(1,1) and y=(1,0), we get v=(0,1), a zero denominator with nonzero v. The old matrix fails the secant test too. Skip this unstable update or choose another correction."
+  ],
+  "6.13.2": [
+    "為何要檢查曲率？若正定矩陣 $M_+$ 滿足 $M_+y=s$，則對非零 y 有 $y^Ts=y^TM_+y>0$。若量得 s=(1,0)、y=(−1,2)，內積 −1，兩個要求無法同時達成。",
+    "Why check curvature? If positive definite $M_+$ satisfies $M_+y=s$ then for nonzero y we have $y^Ts=y^TM_+y>0$. Measured s=(1,0) and y=(−1,2) give product −1, making the two requirements incompatible."
+  ]
+}
