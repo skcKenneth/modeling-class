@@ -1,0 +1,346 @@
+[
+  {
+    "id": "core-01",
+    "title": [
+      "讀題與假設",
+      "From a brief to assumptions"
+    ],
+    "lead": [
+      "午膳時間應否多開一個櫃位？請先界定你要幫誰做決定。",
+      "Should the canteen open an extra counter? Start by identifying the decision maker."
+    ],
+    "steps": [
+      [
+        "把題目拆成可控量、外來量及評價指標。校方可以調動人手，未必能改變學生到達時間。記下窗口數、每分鐘到達人數和收銀速度。",
+        "Separate choices, inputs and outcomes. The school can reassign staff but may have little control over arrivals. Record counters, arrivals per minute and service rate."
+      ],
+      [
+        "把每分鐘視為一格，先到達再服務，假設共用一條隊、沒有人離開。令 $q_t$ 為第 t 分鐘結束時尚未獲服務的人數，$a_t$ 為該分鐘到達量，c 為每分鐘總容量。",
+        "Use one-minute intervals with arrivals before service. Assume one line and no abandonment. Let $q_t$ be the queue at the end of minute t, $a_t$ arrivals during it, and c total service capacity per minute."
+      ],
+      [
+        "由守恆得到 $q_t=\\max(0,q_{t-1}+a_t-c)$。多出的服務能力不能儲起。比較峰值、最後清隊時間及新增人手成本，切勿把人數當分鐘。",
+        "Conservation gives $q_t=\\max(0,q_{t-1}+a_t-c)$. Unused capacity expires. Compare peak queue, clearance time and staffing cost. Distinguish people from minutes."
+      ],
+      [
+        "交一頁模型簡報，寫低決策對象、輸入來源、兩條假設、可能失效的情況和需要補量的資料。",
+        "Submit a one-page brief identifying decision maker, data sources, two assumptions, failure cases and missing measurements."
+      ]
+    ],
+    "sub": [],
+    "example": [
+      "空隊開始，每分鐘到達 6、2、5 人，容量 4。首分鐘餘 2，第二分鐘剛好清空，第三分鐘餘 1。峰值是 2 人，不能單靠這三格推斷全日平均等候時間。",
+      "From an empty queue with arrivals 6, 2, 5 and capacity 4, the end counts are 2, 0, 1. Peak queue is 2. Three intervals do not establish a daily mean wait."
+    ],
+    "code": "p = 4\nq=0\nfor minute,a in enumerate([6,2,5],1):\n    q=max(0,q+a-p)\n    print(\"xy\",minute,q)",
+    "exercise": [
+      "若開始時已有 3 人，重新計算並指出一項會令模型偏低的假設。",
+      "Start with three waiting. Recalculate and identify an assumption that could bias the model low."
+    ],
+    "hint": [
+      "把初值改在迴圈前。",
+      "Set the initial value before the loop."
+    ]
+  },
+  {
+    "id": "core-02",
+    "title": [
+      "數量、單位與圖像",
+      "Quantities, units and graphs"
+    ],
+    "lead": [
+      "排隊人數相同，是否代表輪候時間相同？",
+      "Do equal queue lengths imply equal waits?"
+    ],
+    "steps": [
+      [
+        "先建量表，列出符號、意義、單位、來源與合理範圍。隊長 q 以人計，服務速率 s 以人每分鐘計，櫃位數 k 是正整數。",
+        "Create a table of symbols, meanings, units, sources and plausible ranges. Measure q in people, s in people per minute per counter and k as a positive integer."
+      ],
+      [
+        "若 k 個櫃位一直忙碌，且每個速度一致，清走前面 q 人約需 $q/(ks)$ 分鐘。這是連續近似，整批服務可能需要向上取整。",
+        "If k identical counters remain busy, clearing q people ahead takes roughly $q/(ks)$ minutes. This is a fluid approximation. Batch service may require rounding up."
+      ],
+      [
+        "把 q 放橫軸，時間放縱軸。斜率 $1/(ks)$ 的單位是分鐘每人。速度變成兩倍，斜率減半。先看零隊長會否得到零。",
+        "Plot q horizontally and time vertically. Slope $1/(ks)$ is minutes per person. Doubling the rate halves the slope. Check the zero-queue case."
+      ],
+      [
+        "把清隊時間、個人開始受服務的時間及完成付款的時間分欄。若混合定義，模型和紀錄即使數值接近也難以比較。",
+        "Keep clearance time, start of service and completion of payment distinct. Similar numbers with different definitions are hard to compare."
+      ]
+    ],
+    "sub": [],
+    "example": [
+      "12 人在前，每個櫃位每 30 秒服務 1 人，即每分鐘 2 人。兩個櫃位合計每分鐘 4 人，清走 12 人需 3 分鐘。",
+      "Twelve people are ahead. One per 30 seconds means two per minute per counter. Two counters clear four per minute, so twelve take three minutes."
+    ],
+    "code": "p = 2\ns=60/30\nif p>0:\n    for q in range(0,17,2): print(\"xy\",q,q/(p*s))",
+    "exercise": [
+      "每人 40 秒、三個櫃位，估算清走 10 人的連續時間與同步整批時間。",
+      "At 40 seconds per person with three counters, estimate fluid and synchronous batch times for ten people."
+    ],
+    "hint": [
+      "整批計算先找需要幾輪。",
+      "Count service rounds for the batch model."
+    ]
+  },
+  {
+    "id": "core-03",
+    "title": [
+      "從讀表到獨立寫 Python",
+      "From a table to your own Python function"
+    ],
+    "lead": [
+      "不用安裝軟件，怎樣把手算的隊長表變成可重跑的分析？",
+      "How can we turn hand calculations into a reproducible analysis without installing software?"
+    ],
+    "steps": [
+      [
+        "打開實驗室按執行。先試在最後一行加 print(2+3)。用 = 把結果存進變數，用 == 比較是否相等。乘除寫 * 和 /，縮排表示同一組動作。",
+        "Open the lab and run the code. Append print(2+3). Use = for assignment and == for equality. Use * and / for multiplication and division. Indentation groups actions."
+      ],
+      [
+        "csv.reader 將逗號分隔的每行拆成文字。next 略過標題，int 把文字變成整數。列表用方括號，第一項索引是 0。列印 data 核對原表。",
+        "csv.reader splits rows into text fields. next skips the header. int converts text to integers. Lists use square brackets, with the first item at index 0. Print data to check the source."
+      ],
+      [
+        "def queue 定義計算規則。若 c 小於零，if 讓程式停下。for 逐分鐘更新，append 保存每一步，return 把整張表交回。先用 [6,2] 手算測試。",
+        "Define the rule with def queue. An if guard stops negative capacity. The for loop updates each minute, append saves the result and return sends back the table. First test [6,2] by hand."
+      ],
+      [
+        "assert 核對已知例子。輸出 xy、分鐘、隊長即可畫圖。之後清空編輯器，只看新表自己重寫，下載程式，交給同學重跑。",
+        "Use assert on a known case. Print xy, minute and queue to draw the plot. Then clear the editor, rewrite from a fresh table, download the file and ask a peer to rerun it."
+      ]
+    ],
+    "sub": [],
+    "example": [
+      "容量 4，人數 6、2、5、1，輸出 2、0、1、0。刻意把更新式的減號改成加號，測試應失敗。復原後才做新題。",
+      "With capacity 4 and arrivals 6, 2, 5, 1 the output is 2, 0, 1, 0. Deliberately replace subtraction by addition. The test should fail. Restore it before independent work."
+    ],
+    "code": "p = 4\nimport csv, io\nrows=csv.reader(io.StringIO(\"minute,a\\n1,6\\n2,2\\n3,5\\n4,1\"))\nnext(rows)\ndata=[int(row[1]) for row in rows]\ndef queue(arrivals,c):\n    if c<0: raise ValueError(\"容量 Capacity\")\n    q=0\n    result=[]\n    for a in arrivals:\n        q=max(0,q+a-c)\n        result.append(q)\n    return result\nassert queue([6,2],4)==[2,0]\nfor t,q in enumerate(queue(data,p),1):\n    print(\"xy\",t,q)",
+    "exercise": [
+      "獨立寫函式處理 3、8、2、0 人，容量 3。傳回峰值及首次出現的分鐘，附圖和測試。",
+      "Write a function for arrivals 3, 8, 2, 0 and capacity 3. Return the peak and first minute it occurs. Include a plot and test."
+    ],
+    "hint": [
+      "先列每分鐘餘下人數，再找最大值的索引。",
+      "List the end counts, then find the maximum’s index."
+    ]
+  },
+  {
+    "id": "core-04",
+    "title": [
+      "搜尋、溯源與清理",
+      "Search, provenance and cleaning"
+    ],
+    "lead": [
+      "兩份資料都寫「等候時間」，可否直接合併？",
+      "Can two tables labelled waiting time be combined?"
+    ],
+    "steps": [
+      [
+        "寫低查詢詞、日期和篩選依據。試以 queue service time school canteen 和「學校食堂 服務時間」分別找資料，沿引用追至實際量度方法與原表。",
+        "Record queries, dates and inclusion criteria. Try queue service time school canteen and 學校食堂 服務時間. Trace citations to the measurement protocol and original table."
+      ],
+      [
+        "來源卡要列作者、年份、完整網址或識別碼、表或頁、單位、樣本範圍及使用條件。找不到本校數據時可用情境值，清楚標示模擬。",
+        "A source card needs author, year, URL or identifier, table or page, units, sample scope and use conditions. Mark hypothetical inputs as simulated when local data are absent."
+      ],
+      [
+        "保留原表，另建清理表及更改日誌。先統一秒與分鐘，再檢查重複、負值及空白。空白表示未知，零表示實際不用等。",
+        "Keep the raw table and a separate cleaning log. Standardize seconds and minutes, then inspect duplicates, negatives and blanks. Missing means unknown. Zero means no wait."
+      ],
+      [
+        "並列刪去缺失列及填補後的結果。若繁忙時較易漏記，完整列平均可能偏低。記下須再收集的欄位。",
+        "Compare complete cases with imputation. If busy periods are missed, complete-case averages may be low. Identify fields to collect next."
+      ]
+    ],
+    "sub": [],
+    "example": [
+      "模擬秒數 60、空白、120、0。三個有效值平均 60 秒，填 90 秒後四個值平均 67.5 秒。把 0 一併刪去就改變了樣本。",
+      "Simulated seconds are 60, missing, 120 and 0. Three valid values average 60 seconds. Imputing 90 gives 67.5 seconds over four. Dropping zero changes the sample."
+    ],
+    "code": "p = 90\nraw=[60,None,120,0]\nclean=[x for x in raw if x is not None]\nfilled=[p if x is None else x for x in raw]\nfor v in (clean,filled): print(len(v),sum(v)/len(v)/60)",
+    "exercise": [
+      "若缺漏值在 0 至 180 秒之間，四人平均是多少分鐘至多少分鐘？另填一張真實來源卡，解釋適用性。",
+      "If the missing value is between 0 and 180 seconds, bound the mean in minutes. Add a genuine source card and explain applicability."
+    ],
+    "hint": [
+      "用上下界各算一次。",
+      "Substitute each bound."
+    ]
+  },
+  {
+    "id": "core-05",
+    "title": [
+      "建立基準與比較方案",
+      "Baselines and alternatives"
+    ],
+    "lead": [
+      "若只能增加兩個服務名額，何時加最有效？",
+      "When should two additional service slots be used?"
+    ],
+    "steps": [
+      [
+        "先寫基準，固定每分鐘容量 4。比較時保持同一組到達量、初始隊長、事件次序及評價期間。",
+        "Define a baseline of four slots per minute. Hold arrivals, starting queue, event order and evaluation period fixed across policies."
+      ],
+      [
+        "一次只改一項假設。新方案可將額外兩個名額安排在同一分鐘，或分兩次各一個。每個方案記錄總容量，避免資源不同卻混作時機比較。",
+        "Change one assumption at a time. Add two slots together or one in each of two minutes. Track total capacity to separate timing from resource differences."
+      ],
+      [
+        "用各分鐘末隊長總和當作延誤指標，另報峰值及最後剩餘。若結尾仍有人，延長觀察或明確只比較觀察窗內的延誤。",
+        "Sum end queues as a delay proxy, and report peak and final backlog. If anyone remains, extend the horizon or explicitly compare only within-window delay."
+      ],
+      [
+        "列出可行的排班時間。若調動需預先通知，按當天事後最高峰選人手會偷用未來資訊。",
+        "Specify feasible staffing times. When advance notice is required, scheduling with a peak observed only afterwards uses future information."
+      ]
+    ],
+    "sub": [],
+    "example": [
+      "到達 6、2、5、1，固定 4 得隊長 2、0、1、0，總和 3。首分鐘加 2 則為 0、0、1、0，總和 1。第二分鐘加 2 對首分鐘的等候沒有幫助。",
+      "For 6, 2, 5, 1 and capacity 4, counts 2, 0, 1, 0 sum to 3. Adding two first gives 0, 0, 1, 0 totalling 1. Extra slots in minute two cannot remove an earlier wait."
+    ],
+    "code": "p = 1\ndef test(extra):\n    q=0\n    v=[]\n    for i,a in enumerate([6,2,5,1],1):\n        q=max(0,q+a-4-(2 if i==extra else 0))\n        v.append(q)\n    return v,sum(v),max(v),q\nprint(test(0),test(p))",
+    "exercise": [
+      "每次只可加一個名額，必須選兩個不同分鐘。比較所有組合對總和及峰值的影響。",
+      "Add one slot in each of two distinct minutes. Compare all pairs on total and peak."
+    ],
+    "hint": [
+      "四選二共有六組。",
+      "There are six pairs."
+    ]
+  },
+  {
+    "id": "core-06",
+    "title": [
+      "驗證與敏感度",
+      "Validation and sensitivity"
+    ],
+    "lead": [
+      "程式符合手算，是否就足以預測另一天的情況？",
+      "If code agrees with hand calculations, will it predict another day?"
+    ],
+    "steps": [
+      [
+        "先核對程式。零到達且空隊應一直空，零容量時隊長是累積到達量。用短序列逐步比對，找出錯一分鐘的索引。",
+        "Verify implementation first. Zero arrivals from empty stay empty. Zero capacity yields cumulative arrivals. Compare a short trace to catch off-by-one errors."
+      ],
+      [
+        "保留另一日資料作驗證，事前固定容量。殘差定義為預測減觀察，用平均絕對誤差 $\\mathrm{MAE}=\\sum_t\\lvert e_t\\rvert/n$ 防止正負抵消。",
+        "Reserve a different day for validation and fix capacity beforehand. Define residuals as prediction minus observation. Mean absolute error $\\mathrm{MAE}=\\sum_t\\lvert e_t\\rvert/n$ prevents cancellation."
+      ],
+      [
+        "把容量上下改一個名額，畫容量對峰值的曲線。若改動後建議反轉，報告臨界條件。用驗證資料選參數後須另留新資料再測。",
+        "Change capacity by one each way and plot peak against capacity. Report thresholds where the recommendation flips. If validation informed tuning, reserve fresh data for testing."
+      ],
+      [
+        "組員互換輸入、程式及預期輸出。核對每欄定義、重跑環境及圖表版本，留下一份差異紀錄。",
+        "Exchange inputs, code and expected outputs. Check field definitions, environment and chart versions. Keep a discrepancy log."
+      ]
+    ],
+    "sub": [],
+    "example": [
+      "另一組模擬到達 5、5、2，容量 4，預測 1、2、0，模擬觀察 1、3、1。誤差為 0、−1、−1，MAE 為 2/3 人，後兩格偏低。",
+      "For another simulated day with arrivals 5, 5, 2 and capacity 4, predictions 1, 2, 0 versus observations 1, 3, 1 give errors 0, −1, −1. MAE is 2/3 person, low in the last two intervals."
+    ],
+    "code": "p = 4\ndef predict(c):\n    q=0\n    v=[]\n    for a in [5,5,2]:\n        q=max(0,q+a-c)\n        v.append(q)\n    return v\nobs=[1,3,1]\nprint(predict(p),sum(abs(a-b) for a,b in zip(predict(p),obs))/3)\nfor c in range(2,7): print(\"xy\",c,max(predict(c)))",
+    "exercise": [
+      "若要求預測峰值不多於 2 人，在整數容量 2 至 6 中找最小可行值。觀察值帶來甚麼警告？",
+      "Find the smallest integer capacity from 2 to 6 giving a predicted peak at most two. What warning do observations give?"
+    ],
+    "hint": [
+      "列出五個峰值。",
+      "List five peaks."
+    ]
+  },
+  {
+    "id": "core-07",
+    "title": [
+      "由計算到論證",
+      "From computation to an argument"
+    ],
+    "lead": [
+      "怎樣用一段文字把模型、證據和決策串起來？",
+      "How does a paragraph connect a model, evidence and decision?"
+    ],
+    "steps": [
+      [
+        "先寫判斷，再指向具體圖表。標明變數、比較對象、單位和觀察窗。圖說讓讀者即使跳讀也知道兩條曲線相差甚麼。",
+        "Make a claim and point to a specific exhibit. Identify variable, comparator, units and window. A stand-alone caption should distinguish the curves."
+      ],
+      [
+        "解釋差異的機制。首分鐘若有閒置容量，之後不能補用。避免把假設產生的結果描述成真實因果效果。",
+        "Explain the mechanism. Spare capacity in minute one cannot be carried forward. Keep simulated consequences separate from empirical causal effects."
+      ],
+      [
+        "同儕先圈出主張，底線標出證據，再指出一個缺失條件。保留初稿，在修訂稿標出改動原因和最可能反例。",
+        "Have a peer circle the claim, underline evidence and identify a missing condition. Keep the original draft. Record the reason for the revision and a plausible counterexample."
+      ],
+      [
+        "回到論文架構，檢查摘要的每個數字可否追到結果表，方法能否重跑，結論有否回答所有子問題。",
+        "Return to the paper. Trace each abstract number to a results table, rerun the method and check that every subquestion has an answer."
+      ]
+    ],
+    "sub": [],
+    "example": [
+      "初稿「加人很有效」。修訂「在四分鐘模擬中，首分鐘多兩個名額令隊長總和由 3 降至 1 人分鐘。這個結果取決於首分鐘到達高峰，尚未計算成本。」",
+      "Draft “Extra staff help.” Revision “In the four-minute simulation two extra slots in minute one lowered cumulative queue from 3 to 1 person-minutes. This depends on the early peak and excludes staffing costs.”"
+    ],
+    "code": "p = 1\nbaseline=3\nprint(\"差額 Difference\",baseline-p)\nprint(\"相對減幅 Reduction %\",100*(baseline-p)/baseline)",
+    "exercise": [
+      "用第六課的另一日結果寫兩句建議，包含驗證誤差及一個修訂條件。",
+      "Write a two-sentence recommendation using the other day in lesson six. Include validation error and a revision trigger."
+    ],
+    "hint": [
+      "把觀察和預測分開寫。",
+      "Separate predictions and observations."
+    ]
+  },
+  {
+    "id": "core-08",
+    "title": [
+      "團隊模擬賽 · 雨水儲存",
+      "Team challenge · Rainwater storage"
+    ],
+    "lead": [
+      "校園有三個水箱方案，應如何平衡成本、缺水和溢流？這是獨立的模擬題。",
+      "Which of three campus tanks best balances cost, shortages and overflow? This is a separate mock challenge."
+    ],
+    "steps": [
+      [
+        "題目資料全屬模擬。六天收水量依次為 7、0、2、9、0、1 立方米，每天需水 3。初始水量 1。候選容量 4、7、10，六天固定費用 2、5、9 點。每缺一立方米罰 3 點，每溢出一立方米罰 1 點。",
+        "All data are simulated. Harvest over six days is 7, 0, 2, 9, 0, 1 m³. Daily demand is 3 and initial storage 1. Capacities 4, 7, 10 have six-day fixed costs 2, 5, 9 points. Each m³ of shortage costs 3 points and overflow costs 1."
+      ],
+      [
+        "每日先收集，超出容量立即流失，再供水。不可欠水至下一日。先算現有 4 立方米水箱，再比較所有方案。校方另問第四天收水減半時是否要改變選擇。",
+        "Collect before serving demand. Spill excess immediately. Unmet demand expires daily. Evaluate the current 4 m³ tank and compare all options. Would halving day-four harvest change the decision?"
+      ],
+      [
+        "各人先獨立畫流程、寫首兩日程式和短結論。再按專長安排建模、資料、運算和寫作。交接表需記錄輸入版本、單位、指令、預期輸出、接手人及重跑差異。",
+        "Individually draw the process, code two days and write a short conclusion. Assign modeling, data, computing and writing by strength. Log input version, units, command, expected output, reviewer and rerun discrepancies."
+      ],
+      [
+        "提交摘要、問題重述、假設與符號、來源、模型、算法、結果圖表、驗證、敏感度、限制、建議、引用與可重跑附錄。每位成員須解釋一個假設如何影響結論。",
+        "Submit a summary, restatement, assumptions and notation, sources, model, algorithm, figures, verification, sensitivity, limitations, recommendation, references and reproducible appendix. Each member explains how an assumption affects the result."
+      ]
+    ],
+    "sub": [],
+    "example": [
+      "先用另一個單日例子測試事件次序。容量 5、初始 2、收水 6、需求 4，則溢流 3、實供 4、日終 1。守恆核對 $2+6=3+4+1$。",
+      "Test event order on a separate one-day example. Capacity 5, initial 2, harvest 6 and demand 4 give spill 3, supply 4 and final storage 1. Balance is $2+6=3+4+1$."
+    ],
+    "code": "p = 5\nstart,rain,demand=2,6,4\nstored=min(p,start+rain)\nspill=start+rain-stored\nsupply=min(demand,stored)\nend=stored-supply\nprint(spill,supply,end)\nassert start+rain==spill+supply+end",
+    "exercise": [
+      "完成六天決策，測試另一種缺水罰則，指出結論反轉或維持的原因。交一頁給校方的建議及完整團隊論文。",
+      "Complete the six-day decision. Test another shortage penalty and explain any change or stability. Deliver a one-page school memo and the full team paper."
+    ],
+    "hint": [
+      "每天記錄期初、收水、溢流、實供、缺水及期末。核對守恆和費用後才排序。",
+      "Record opening stock, inflow, spill, supply, shortage and close. Check conservation and costs before ranking."
+    ]
+  }
+]

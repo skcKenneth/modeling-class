@@ -1,0 +1,160 @@
+{
+  "stage": "pre-cutover, local builds and synthetic browser tests",
+  "sourceHub": "45597c2c4d3031a8ccf720654b3d526905652af5",
+  "candidateHub": "f9ea9dd422df22aff666641ba49e98c9e7e44c91",
+  "manifestSha256": "f1f6245f1b372dcc02e1b91bf020343277f258afdc2d7f438545c3132b6a016f",
+  "runtime": {
+    "node": "24.18.0",
+    "python": "3.14.6",
+    "chromium": "149.0.7827.55",
+    "workshopPyodide": "314.0.6"
+  },
+  "hub": {
+    "beforeBytesExcludingRelease": 42948186,
+    "afterBytesExcludingRelease": 38635942,
+    "savedBytes": 4312244,
+    "redirects": 5802,
+    "htmlPages": 5809,
+    "links": 17541,
+    "unchangedDownloadPaths": 139
+  },
+  "archive": {
+    "files": 330,
+    "bytes": 39244904,
+    "pages": 92,
+    "linksChecked": 3156,
+    "downloads": 139,
+    "originalDownloadsUnchanged": 136,
+    "metadataIndexesUpdated": 3,
+    "pdfCollections": 3,
+    "libraryBatches": [
+      {
+        "group": "lecture",
+        "ids": [
+          "lecture-01",
+          "lecture-02",
+          "lecture-03",
+          "lecture-04",
+          "lecture-05",
+          "lecture-06",
+          "lecture-07",
+          "lecture-08",
+          "lecture-09",
+          "lecture-10",
+          "lecture-11",
+          "lecture-12"
+        ],
+        "units": 12,
+        "listingPages": 24,
+        "documents": 36,
+        "pages": 896,
+        "bytes": 7173671
+      },
+      {
+        "group": "supplementary",
+        "ids": [
+          "supplementary-01",
+          "supplementary-02",
+          "supplementary-03",
+          "supplementary-04",
+          "supplementary-05",
+          "supplementary-06",
+          "supplementary-07",
+          "supplementary-08",
+          "supplementary-09",
+          "supplementary-10"
+        ],
+        "units": 10,
+        "listingPages": 20,
+        "documents": 30,
+        "pages": 716,
+        "bytes": 5657506
+      },
+      {
+        "group": "writing",
+        "ids": [
+          "writing-01",
+          "writing-02",
+          "writing-03",
+          "writing-04",
+          "writing-05"
+        ],
+        "units": 5,
+        "listingPages": 10,
+        "documents": 15,
+        "pages": 394,
+        "bytes": 3294962
+      }
+    ],
+    "pagesField": "PDF page counts as listed in the original release manifest"
+  },
+  "browser": {
+    "widths": [
+      390,
+      1280
+    ],
+    "height": 870,
+    "oldAddressesTestedPerWidth": 92,
+    "features": [
+      "query allowlist",
+      "fragment",
+      "language switch",
+      "code editor",
+      "model sliders"
+    ]
+  },
+  "workshops": {
+    "records": "synthetic in a clean browser context, original English page to migrated Traditional Chinese page on one loopback origin",
+    "features": [
+      "save",
+      "JSON export",
+      "lesson reset with automatic backup",
+      "import",
+      "restore previous code",
+      "reference run",
+      "compare",
+      "reload",
+      "restore draft"
+    ],
+    "deltaFormula": "max(abs(observed - baseline) / max(1, abs(baseline))) over metrics",
+    "threshold": 1e-05,
+    "results": [
+      {
+        "slug": "mixing-tank",
+        "checks": 6,
+        "metrics": 7,
+        "delta": 0
+      },
+      {
+        "slug": "population-inference",
+        "checks": 4,
+        "metrics": 7,
+        "delta": 2.6788011330451318e-08
+      },
+      {
+        "slug": "sir-dynamics",
+        "checks": 5,
+        "metrics": 6,
+        "delta": 1.1368683772161603e-13
+      },
+      {
+        "slug": "agent-simulation",
+        "checks": 4,
+        "metrics": 5,
+        "delta": 0
+      },
+      {
+        "slug": "resource-allocation",
+        "checks": 5,
+        "metrics": 7,
+        "delta": 0
+      },
+      {
+        "slug": "diffusion",
+        "checks": 5,
+        "metrics": 7,
+        "delta": 3.552713678800501e-15
+      }
+    ]
+  }
+}

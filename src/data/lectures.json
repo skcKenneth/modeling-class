@@ -1,0 +1,530 @@
+[
+  {
+    "id": "lecture-01",
+    "title": [
+      "變化的建模",
+      "Modeling Change"
+    ],
+    "lead": [
+      "學校儲水缸每晚漏去一部分水，清晨再補水。用一星期的讀數，怎樣判斷水量會否一直增加？",
+      "A school tank loses some water each night and is refilled at dawn. How can a week of readings tell us whether the level will keep rising?"
+    ],
+    "steps": [
+      [
+        "每天只在補水後讀一次，把第 n 天的水量記為 $W_n$ 升。假定夜間損失當時水量的 20%，翌晨固定加入 8 升。先把每天會變的水量和固定的參數分開。",
+        "Read the tank once a day after filling. Let $W_n$ be liters on day n. Assume 20% is lost overnight and 8 liters added at dawn. Separate the changing state from fixed parameters."
+      ],
+      [
+        "下一天的量等於留下的量再加補充量，故 $W_{n+1}=0.8W_n+8$。兩天相減得 $W_{n+1}-W_n=8-0.2W_n$。這條差分方程可以只靠乘加逐天預測。",
+        "The amount retained plus refill gives $W_{n+1}=0.8W_n+8$. Subtract successive levels to obtain $W_{n+1}-W_n=8-0.2W_n$. This difference equation predicts each day using only multiplication and addition."
+      ],
+      [
+        "平衡指明天跟今天相同。把兩天都寫成 w，得到 $w=0.8w+8$，即 w=40。水量低於 40 就增加，超過就減少。每過一天，與 40 的距離只餘原本的八成。",
+        "At equilibrium tomorrow equals today. Writing both as w gives $w=0.8w+8$, so w=40. Lower levels rise and higher ones fall. Each day leaves 80% of the previous distance to 40."
+      ],
+      [
+        "若容量是 50 升，更新要取補水後數值與 50 中較小者。用實測比較漏水比例是否固定，另記溢出日。實驗中 p 是每天補水量，先試 8 再試 12。",
+        "At 50 liters of capacity keep the smaller of the refilled amount and 50. Check the assumed loss fraction with readings and record overflows. The experiment uses p liters of refill. Compare 8 and 12."
+      ]
+    ],
+    "sub": [],
+    "example": [
+      "由 10 升開始，第二次讀數為 16，第三次為 20.8。兩次增量由 6 降至 4.8，剛好是八成。若先補後漏，第一步會變成 $0.8(10+8)=14.4$，事件順序因此很重要。",
+      "Start at 10 liters. The next readings are 16 and 20.8. Increments fall from 6 to 4.8, a factor of 0.8. Refilling before leakage would give $0.8(10+8)=14.4$ at the first step, so event order matters."
+    ],
+    "code": "p = 8\nw = 10\nfor day in range(16):\n    print('xy',day,round(w,4))\n    w = min(50,0.8*w+max(0,p))",
+    "exercise": [
+      "改為每日補 11 升，容量維持 50 升，起點 40 升。求下兩天讀數及長期水量，並指出無容量模型何時會誤導。",
+      "Refill 11 liters daily in the same 50-liter tank, starting from 40. Find the next two readings and the long-run level. When would the unlimited model mislead?"
+    ],
+    "hint": [
+      "先算沒有容量限制的平衡，再看 50 升滿缸時翌日會發生甚麼。",
+      "Find the unconstrained equilibrium first, then check the day after a full tank."
+    ]
+  },
+  {
+    "id": "lecture-02",
+    "title": [
+      "建模流程與尺度分析",
+      "The Modeling Process and Scaling"
+    ],
+    "lead": [
+      "社團要把立方體禮盒的容量加倍。邊長、包裝紙與材料費是否也要加倍？",
+      "A club wants twice the capacity in a cubic gift box. Must side length, wrapping paper and material cost double too?"
+    ],
+    "steps": [
+      [
+        "先界定決策。內容物要求至少 V 立方厘米，盒子有六面，暫時忽略紙厚及摺邊。拆成容量、表面積、採購費三個小問題，各小組交接時附上單位。",
+        "Define the decision. The contents require at least V cubic centimeters, with six faces and initially negligible thickness and flaps. Separate capacity, surface area and purchasing cost. Pass units along with each result."
+      ],
+      [
+        "邊長 a 厘米，體積 $V=a^3$，紙面積 $A=6a^2$。若紙價為每平方厘米 c 元，則 $C=cA$ 的單位是元。把體積誤乘紙價會多出一個長度單位。",
+        "For side a centimeters, volume $V=a^3$ and paper area $A=6a^2$. With price c per square centimeter, $C=cA$ has currency units. Multiplying volume by paper price would leave a stray length unit."
+      ],
+      [
+        "把所有長度放大 k 倍，面積變 $k^2$ 倍，體積變 $k^3$ 倍。消去邊長後 $A=6V^{2/3}$，適用於形狀不變的盒子。",
+        "Scaling every length by k multiplies area by $k^2$ and volume by $k^3$. Eliminating side length gives $A=6V^{2/3}$ for geometrically similar boxes."
+      ],
+      [
+        "實際設計須把摺邊加回模型。例如每條接縫另留固定寬度，附加面積近似跟長度成比例。實驗中的 p 是新舊容量比，圖顯示不同容量比所需的紙面積比。",
+        "Restore flaps for a production design. A fixed allowance along each seam adds area roughly proportional to length. In the experiment p is the target capacity ratio. The graph compares area and capacity ratios."
+      ]
+    ],
+    "sub": [],
+    "example": [
+      "原邊長 10 厘米，面積 600 平方厘米。容量加倍時，邊長約 12.60 厘米，面積約 952.44 平方厘米，只多約 58.7%。",
+      "A 10-centimeter cube needs 600 square centimeters of paper. Doubling capacity increases the side to about 12.60 centimeters and area to 952.44 square centimeters, about 58.7% more."
+    ],
+    "code": "p = 2\nif p>0: print('side, area',10*p**(1/3),600*p**(2/3))\nfor i in range(1,33):\n    v=i/4\n    print('xy',v,v**(2/3))",
+    "exercise": [
+      "原邊長 10 厘米，容量要增至 8 倍，每平方米紙費 30 元。若只買剛好足夠包六面的紙，新盒每個紙費多少？",
+      "Start with side 10 centimeters and increase capacity eightfold. At 30 per square meter, what does enough paper for six faces of each new box cost?"
+    ],
+    "hint": [
+      "先把新邊長化為米再平方。",
+      "Convert the new side to meters before squaring."
+    ]
+  },
+  {
+    "id": "lecture-03",
+    "title": [
+      "模型擬合與殘差分析",
+      "Model Fitting and Residual Analysis"
+    ],
+    "lead": [
+      "速遞費跟路程是否近似一條直線？一個好看的擬合圖，仍要經過未用來擬合的訂單測試。",
+      "Is delivery cost nearly linear in distance? A convincing fitted line still needs testing on orders held out from fitting."
+    ],
+    "steps": [
+      [
+        "用五筆教學訂單，公里數依次是 1 至 5，收費依次 3、7、8、12、13 元。先封存最後兩筆。前三筆估計模型 $\\hat y=a+bx$，a 是起步費，b 是每公里增量。",
+        "Use five illustrative trips of 1 through 5 km with fees 3, 7, 8, 12 and 13. Hold out the last two first. Estimate $\\hat y=a+bx$ on the first three. Here a is the initial fee and b the rate per kilometer."
+      ],
+      [
+        "殘差是實際減預測 $r_i=y_i-\\hat y_i$。平方和會加重較大偏差。固定斜率 b 時，讓殘差的平均為零可使平方和最小，故 $a=\\bar y-b\\bar x$。",
+        "Residual $r_i=y_i-\\hat y_i$ subtracts prediction from observation. A sum of squares penalizes large misses. For fixed slope b, zero mean residual minimizes that sum, giving $a=\\bar y-b\\bar x$."
+      ],
+      [
+        "把中心化資料相乘求和，以 $b=\\sum (x_i-\\bar x)(y_i-\\bar y)/\\sum (x_i-\\bar x)^2$ 求斜率。此公式來自把平方和看成 b 的二次式，配方找頂點。若所有 x 一樣，分母為零，不能估斜率。",
+        "Use centered products to compute slope $b=\\sum (x_i-\\bar x)(y_i-\\bar y)/\\sum (x_i-\\bar x)^2$. This formula comes from treating the sum of squares as a quadratic in b and completing the square. Identical x values leave zero denominator and no slope estimate."
+      ],
+      [
+        "驗證時保持 a、b 不變。比較平均絕對誤差與平方平均誤差的平方根，並畫每筆殘差。用 p 改斜率，截距只由訓練資料重算。反覆看驗證結果來選參數後，另留新資料作最後評估。",
+        "Freeze a and b for validation. Compare mean absolute error and root mean square error, then plot residuals. Vary slope p and recalculate the intercept from training only. After tuning against validation, reserve fresh data for final assessment."
+      ]
+    ],
+    "sub": [],
+    "example": [
+      "前三筆平均為 (2,6)，分子 5，分母 2，得到 $b=2.5,\\ a=1$。訓練殘差為 −0.5、1、−0.5。後兩筆預測 11 和 13.5，平均絕對誤差為 0.75 元。",
+      "Training means are (2,6) with numerator 5 and denominator 2, yielding $b=2.5,\\ a=1$. Training residuals are −0.5, 1 and −0.5. Held-out predictions 11 and 13.5 give mean absolute error 0.75."
+    ],
+    "code": "p = 2.5\ny=[3,7,8,12,13]\na=sum(y[:3])/3-2*p\nr=[v-(a+p*x) for x,v in enumerate(y,1)]\nfor i,e in enumerate(r,1): print('xy',i,e)\nprint('MAE',sum(abs(e) for e in r[3:])/2)\nprint('RMSE',(sum(e*e for e in r[3:])/2)**.5)",
+    "exercise": [
+      "另一個模型用固定每公里 2 元，起步費由前三筆估計。算兩筆驗證殘差和平均絕對誤差，與例子比較。",
+      "A second model fixes the rate at 2 per kilometer and estimates its intercept on the training trips. Compute both validation residuals and mean absolute error. Compare with the example."
+    ],
+    "hint": [
+      "起步費要讓前三筆殘差的平均為零。",
+      "Choose the intercept to make the first three residuals average zero."
+    ]
+  },
+  {
+    "id": "lecture-04",
+    "title": [
+      "經驗模型、插值與樣條",
+      "Empirical Models, Interpolation, and Splines"
+    ],
+    "lead": [
+      "每小時記下累計注水量 0、4、4 升。若有人問中途有多少水，用光滑曲線會否產生不合理答案？",
+      "Cumulative inflow readings at hourly intervals are 0, 4 and 4 liters. Could a smooth curve give an impossible intermediate estimate?"
+    ],
+    "steps": [
+      [
+        "把樣本時間記成 0、1、2。區間內估值是插值，超過資料範圍則是外推。先查物理限制，本題假設只入水，因此累計量不可減少。",
+        "Use times 0, 1 and 2. Estimation between readings is interpolation and beyond the range is extrapolation. Only inflow is allowed, so cumulative volume cannot decrease."
+      ],
+      [
+        "線性插值用 $t=(x-a)/(b-a)$ 計算已走比例，再取 $(1-t)y_a+ty_b$。權重非負且和為 1，結果必在兩讀數之間。區間交界的斜率可以突變。",
+        "Linear interpolation takes fractional progress $t=(x-a)/(b-a)$ and returns $(1-t)y_a+ty_b$. Nonnegative weights summing to 1 keep the estimate within both readings. Slopes can jump at a knot."
+      ],
+      [
+        "三次樣條在各段用不同三次式，接縫處對齊高度、斜率和彎曲程度。自然樣條還要求最外兩端的二階導數為零。這些條件追求平滑，未必保持遞增。",
+        "A cubic spline uses separate cubic polynomials and matches value, slope and curvature at knots. A natural spline also has zero second derivatives at both outer ends. Such smoothness need not preserve monotonicity."
+      ],
+      [
+        "本例的自然樣條首段為 $5x-x^3$。後段令 u=x−1，使用 $4+2u-3u^2+u^3$。實驗 p 表示第一小時的總入水量，改變它可測試平滑曲線超出量測範圍多少。",
+        "This natural spline starts with $5x-x^3$. On the second interval use u=x−1 and $4+2u-3u^2+u^3$. The experiment’s p is first-hour inflow. Vary it to measure how far a smooth curve overshoots."
+      ]
+    ],
+    "sub": [],
+    "example": [
+      "在 1.5 小時，線性插值是 4，樣條是 4.375，若兩小時終值只有 4 就必須出現倒退。另用通過三點的 $6x-2x^2$ 外推至 3 小時會得到 0。兩種警號都提示應保留單調限制。",
+      "At 1.5 hours linear interpolation gives 4 and the spline 4.375, forcing a decline before the final 4. Extrapolating the three-point polynomial $6x-2x^2$ to hour 3 gives 0. Both warnings favor enforcing monotonicity."
+    ],
+    "code": "p = 4\nfor i in range(21):\n    x=i/10\n    u=x-1\n    q=5*x-x**3 if x<=1 else 4+2*u-3*u*u+u**3\n    print('xy',x,q*p/4)\nprint('linear at 1.5',p)",
+    "exercise": [
+      "在 0.5 小時比較線性插值和本例樣條值。兩者是否都在鄰近讀數範圍內？",
+      "Compare the linear and spline values at 0.5 hours. Are both within the neighboring readings?"
+    ],
+    "hint": [
+      "在第一段套用相應公式。",
+      "Use the formulas for the first interval."
+    ]
+  },
+  {
+    "id": "lecture-05",
+    "title": [
+      "蒙地卡羅與離散事件模擬",
+      "Monte Carlo and Discrete-Event Simulation"
+    ],
+    "lead": [
+      "午飯時小食部得一個收銀台。增加一分鐘服務時間，排隊等候可能增加多少？",
+      "A canteen has one lunch cashier. How much might a one-minute service increase affect waiting?"
+    ],
+    "steps": [
+      [
+        "先畫事件時間線。第 i 位的到達時間為 $A_i$，服務長度為 $S_i$，上位離開時間為 $D_{i-1}$。服務開始 $B_i=\\max(A_i,D_{i-1})$，離開 $D_i=B_i+S_i$，等候 $W_i=B_i-A_i$。",
+        "Draw an event timeline. Customer i arrives at $A_i$, needs $S_i$ and follows a departure at $D_{i-1}$. Service begins at $B_i=\\max(A_i,D_{i-1})$, departure is $D_i=B_i+S_i$ and waiting is $W_i=B_i-A_i$."
+      ],
+      [
+        "用確定時間手算排隊，核證無人提早開始、收銀台沒同時服務兩人。如果上一位早已走，下一位不用等。時間線只在事件時更新，毋須每秒掃描。",
+        "Check a fixed queue by hand. Nobody starts before arrival or overlaps another service. If the last customer already left, the next does not wait. Update the timeline only at events."
+      ],
+      [
+        "蒙地卡羅實驗把服務時間抽成 1 或 3 分鐘，取 3 的概率為 p，每 2 分鐘來一人。每次模擬 80 人。研究長時間表現時可略去前 20 人作暖機，再以不同長度重試。若研究午市開門本身，就應保留開頭。",
+        "In the Monte Carlo experiment service takes 1 or 3 minutes with probability p for 3. Customers arrive two minutes apart. Simulate 80 customers. For long-run performance omit 20 for warm-up and test other lengths. Keep the opening period if that is the actual study target."
+      ],
+      [
+        "重複 100 次，先求每次的平均等待，再用這 100 個獨立重複值的樣本標準差 s 算近似 95% 信賴區間 $\\bar W\\pm1.96s/\\sqrt{100}$。同一條隊中的等待互相影響。此區間只反映抽樣波動。",
+        "Run 100 replications. First average waits within each run. Use sample deviation s across independent run means to estimate a 95% interval $\\bar W\\pm1.96s/\\sqrt{100}$. Waits within one queue are dependent. This interval reflects only sampling variation."
+      ],
+      [
+        "平均服務時間 $1+2p$ 若追上或超過 2 分鐘，有限模擬仍有平均值，卻不能把它當作穩定長期平均。",
+        "When mean service $1+2p$ reaches or exceeds two minutes, the finite simulation still yields a mean, but it cannot represent a stable long-run average."
+      ]
+    ],
+    "sub": [],
+    "example": [
+      "三人於 0、1、4 分鐘到達，服務 2、4、1 分鐘。開始時間 0、2、6，離開 2、6、7，等候 0、1、2，平均 1 分鐘。",
+      "Three customers arrive at 0, 1 and 4 and require 2, 4 and 1 minutes. Starts 0, 2 and 6 give departures 2, 6 and 7. Waiting times 0, 1 and 2 average one minute."
+    ],
+    "code": "p = .3\nimport random\nrng=random.Random(31)\nmeans=[]\nif 0<=p<=1:\n    for trial in range(100):\n        end=0\n        waits=[]\n        for i in range(80):\n            start=max(2*i,end)\n            end=start+(3 if rng.random()<p else 1)\n            if i>=20: waits.append(start-2*i)\n        means.append(sum(waits)/len(waits))\n        if trial<20: print('xy',trial+1,sum(means)/len(means))\n    m=sum(means)/100\n    se=(sum((v-m)**2 for v in means)/99/100)**.5\n    print(m,m-1.96*se,m+1.96*se)\nelse: print('0 <= p <= 1')",
+    "exercise": [
+      "例中的第二位服務由 4 增至 5 分鐘，其他不變。三人的等候和平均等候各是多少？",
+      "Raise the second customer’s service from 4 to 5 minutes in the example. Find all waits and their mean."
+    ],
+    "hint": [
+      "上一位延遲離開才會影響下一位開始。",
+      "A later departure can delay the next start."
+    ]
+  },
+  {
+    "id": "lecture-06",
+    "title": [
+      "線性規劃與決策最佳化",
+      "Linear Programming and Decision Optimization"
+    ],
+    "lead": [
+      "校園義賣有四小時工場時間。甲組烘曲奇，乙組做蛋糕，每批都佔用同一焗爐一小時。如何安排才賺得最多？",
+      "A school fundraiser has four workshop hours. Team A bakes cookies and team B makes cakes. Each batch uses the same oven for an hour. What schedule earns most?"
+    ],
+    "steps": [
+      [
+        "設 x 為曲奇批數、y 為蛋糕批數。曲奇材料只夠兩批，蛋糕材料只夠三批，所以 $0\\le x\\le2,\\ 0\\le y\\le3$。兩組不能同時用焗爐，因此 $x+y\\le4$。",
+        "Let x count cookie batches and y cake batches. Ingredients permit two cookie batches and three cake batches, so $0\\le x\\le2,\\ 0\\le y\\le3$. Both teams share one oven, hence $x+y\\le4$."
+      ],
+      [
+        "每批淨賺 3 元和 2 元，總收益為 $3x+2y$。先假定半批也能做，圖中的每個可行點都代表一個安排。把每條界線外不合格的一側劃去。",
+        "Net returns of 3 and 2 per batch give $3x+2y$. First allow partial batches so every feasible point represents a schedule. Cross out the invalid side of each boundary."
+      ],
+      [
+        "畫出橫軸 x、縱軸 y。先畫長方形，再用 $x+y=4$ 削去右上角。將 x=2 及 y=3 分別代入斜線方程，就會得到兩個新角。沿任一條直邊，收益是一次式，至少有一個端點不比中間差。",
+        "Draw x horizontally and y vertically. Start with a rectangle and cut the upper right using $x+y=4$. Substitute x=2 and y=3 separately into the sloped line for two new corners. Profit is linear along an edge, so some endpoint is at least as good as its interior."
+      ],
+      [
+        "逐角算出收益，保留所有同分點。若必須整批生產，檢查最高收益角是否整數。當角有小數時，直接四捨五入可能違反工時限制。實驗 p 表示曲奇每批淨收益。",
+        "Evaluate each corner and keep ties. If only whole batches are allowed, check that the best corner is integral. Rounding a fractional corner may violate hours. The experiment uses p for the net return per cookie batch."
+      ]
+    ],
+    "sub": [],
+    "example": [
+      "五個角 (0,0)、(2,0)、(2,2)、(1,3)、(0,3) 收益依次為 0、6、10、9、6 元。各做兩批最高，工時用盡，蛋糕材料仍可做多一批。",
+      "Corners (0,0), (2,0), (2,2), (1,3) and (0,3) earn 0, 6, 10, 9 and 6. Two batches of each win, filling the hours and leaving ingredients for one cake batch."
+    ],
+    "code": "p = 3\nV=[(0,0),(2,0),(2,2),(1,3),(0,3)]\nprint([(x,y,p*x+2*y) for x,y in V])",
+    "exercise": [
+      "曲奇每批收益降至 1.5 元，蛋糕仍為 2 元。只能做整批，應怎樣排四小時？比沿用原安排多賺多少？",
+      "Cookie profit drops to 1.5 per batch while cakes still earn 2. With whole batches only, how should four hours be scheduled? How much does switching gain?"
+    ],
+    "hint": [
+      "先查哪種產品每小時收益較高，以及其材料上限。",
+      "Compare earnings per oven hour and check the ingredient limit for the better product."
+    ]
+  },
+  {
+    "id": "lecture-07",
+    "title": [
+      "決策理論與風險",
+      "Decision Theory and Risk"
+    ],
+    "lead": [
+      "義賣選擇露天還是室內？露天晴天能賺 100 元，下雨則虧 50 元。室內不論天氣都賺 40 元。付款前值得購買一份額外預報嗎？",
+      "Should the fundraiser run outdoors or indoors? Outdoors earns 100 in dry weather and loses 50 in rain. Indoors always earns 40. Is an extra forecast worth buying before committing?"
+    ],
+    "steps": [
+      [
+        "先畫決策樹。方框表示可選行動，圓點表示未知天氣，葉端寫淨收益。由右向左，機會節點用概率加權，決策節點按已知資訊選較佳行動。",
+        "Draw a decision tree with squares for actions, circles for uncertain weather and net returns at leaves. Work backward. Weight chance branches by probability and choose the best action using information available at each decision."
+      ],
+      [
+        "設下雨概率為 p。露天期望值 $100(1-p)-50p=100-150p$，室內是 40。兩者在 p=0.4 打和。即使平均回報較高，露天仍有一次虧 50 的可能，先檢查班費能否承受。",
+        "With rain probability p the outdoor expectation is $100(1-p)-50p=100-150p$ against 40 indoors. They tie at p=0.4. Even with higher expected profit an outdoor loss of 50 is possible. Check whether the club can absorb it."
+      ],
+      [
+        "設 p=0.3。假設雨天有八成發出警告，晴天有兩成誤報。想像 100 次相似日子，30 個雨天中有 24 次警告，70 個晴天有 14 次。收到警告後下雨概率為 $24/(24+14)$，這是貝葉斯更新。",
+        "Set p=0.3. Assume warnings on 80% of rainy days and false alarms on 20% of dry days. In 100 comparable days expect 24 warnings among 30 wet days and 14 among 70 dry days. With a warning the rain probability becomes $24/(24+14)$ by Bayes’ rule."
+      ],
+      [
+        "有警告選室內，無警告時 62 天只有 6 天下雨，可選露天。預報的價值等於容許按訊號改變行動後的期望收益，減去未購買時最佳期望收益。實驗圖把下雨概率改變時的資訊價值畫出。",
+        "Choose indoors on a warning. Without one only 6 of 62 days are wet, favoring outdoors. The forecast value is the expected payoff from adapting to its signal minus the best payoff without it. The graph varies the prior rain probability."
+      ]
+    ],
+    "sub": [],
+    "example": [
+      "不購買時露天平均賺 55。按預報選擇後，平均為 $0.38(40)+0.56(100)-0.06(50)=68.2$，因此只按期望值衡量，最多值得付 13.2 元。",
+      "Without the forecast outdoors earns 55 on average. Adapting to the signal earns $0.38(40)+0.56(100)-0.06(50)=68.2$. Under an expected-payoff criterion the forecast is worth at most 13.2."
+    ],
+    "code": "p = .3\ndef gain(r):\n    warn=max(40*(.8*r+.2*(1-r)),100*.2*(1-r)-50*.8*r)\n    clear=max(40*(.2*r+.8*(1-r)),100*.8*(1-r)-50*.2*r)\n    return warn+clear-max(40,100-150*r)\nif 0<=p<=1: print('gain',round(gain(p),4))\nfor i in range(21): print('xy',i/20,round(gain(i/20),4))",
+    "exercise": [
+      "若有完全準確的預報，仍以 p=0.3 計算，最多值得付多少？再說明它為何是普通預報價值的上界。",
+      "At p=0.3 what is the maximum fee for a perfectly accurate forecast? Explain why it bounds the value of an ordinary forecast."
+    ],
+    "hint": [
+      "先分別決定已知晴天及已知雨天會選哪裡。",
+      "Decide separately where to operate on a known dry or wet day."
+    ]
+  },
+  {
+    "id": "lecture-08",
+    "title": [
+      "博弈論與策略建模",
+      "Game Theory and Strategic Modeling"
+    ],
+    "lead": [
+      "兩隊玩尋寶對抗賽。甲選上路或下路，乙同時選左路或右路堵截。若對手會針對你的習慣調整，固定策略有甚麼弱點？",
+      "Two teams play a treasure contest. A chooses upper or lower and B simultaneously blocks left or right. What can go wrong with a fixed strategy against an adapting rival?"
+    ],
+    "steps": [
+      [
+        "把甲的得分排成兩行，上路 (3,−1)、下路 (−2,2)，每行依次為左、右。乙的得分是甲的相反數，因此乙要令甲分數最小。先固定一方，圈出另一方的最佳反應。",
+        "Use A’s payoff rows upper (3,−1) and lower (−2,2), with columns left and right. B earns the opposite, so B minimizes A’s score. Hold one player fixed and mark the other’s best responses."
+      ],
+      [
+        "乙選左時甲喜歡上路，選右時甲喜歡下路。甲走上路時乙選右，走下路時乙選左。沒有一格雙方都不想單獨偏離，所以沒有純策略納殊均衡。",
+        "A prefers upper against left and lower against right. B prefers right against upper and left against lower. No cell leaves both unwilling to deviate alone, so no pure Nash equilibrium exists."
+      ],
+      [
+        "甲以上路概率 p 隨機化。若乙守左，甲期望得分 $3p-2(1-p)=5p-2$。若乙守右則 $-p+2(1-p)=2-3p$。兩線較低的一條是甲能保證的期望得分。",
+        "A randomizes with probability p of upper. Against left the expected score is $3p-2(1-p)=5p-2$. Against right it is $-p+2(1-p)=2-3p$. The lower line shows A’s guaranteed expected payoff."
+      ],
+      [
+        "令兩線相等可求甲的最優混合。再令乙守左概率為 q，使甲走上下路的期望相同，就得到乙的策略。若重複對局且對手能讀出規律，每局獨立隨機化與交替出招的效果可不同。",
+        "Equalize the lines for A’s best mix. Then choose B’s left probability q to make A indifferent between rows. In repeated rounds with observable patterns, independent randomization may perform differently from alternating moves."
+      ]
+    ],
+    "sub": [],
+    "example": [
+      "由 $5p-2=2-3p$ 得 p=0.5。再由 $4q-1=2-4q$ 得 q=3/8。雙方使用這組概率時，甲的期望得分為 0.5，單方面改用任何一條固定路線都沒有額外好處。",
+      "Solving $5p-2=2-3p$ gives p=0.5. Solving $4q-1=2-4q$ gives q=3/8. Together they give A expected payoff 0.5. Neither player gains by unilaterally switching to a single route."
+    ],
+    "code": "p = .5\ndef floor_score(t): return min(5*t-2,2-3*t)\nif 0<=p<=1: print('guaranteed',floor_score(p))\nfor i in range(21): print('xy',i/20,floor_score(i/20))",
+    "exercise": [
+      "若上路遇左守的得分由 3 增至 5，其餘不變，甲應如何改變上路概率？新的保證期望得分是多少？",
+      "Raise the upper-left payoff from 3 to 5 with all others fixed. How should A adjust the upper probability? What is the new guaranteed expectation?"
+    ],
+    "hint": [
+      "只重寫乙守左時的期望式，再求交點。",
+      "Rewrite only the expectation against left and find the crossing."
+    ]
+  },
+  {
+    "id": "lecture-09",
+    "title": [
+      "微分方程與動態模型",
+      "Differential Equations and Dynamic Models"
+    ],
+    "lead": [
+      "一杯熱茶由 80°C 放在 20°C 房間。每分鐘降溫是否都一樣？用短時間的變化規律猜測整段曲線。",
+      "Tea starts at 80°C in a 20°C room. Will it lose the same temperature every minute? Build a whole curve from a short-time rule."
+    ],
+    "steps": [
+      [
+        "把短時間內的溫度變化除以分鐘數，得到平均變化率。時間段縮得很短時，用 $dT/dt$ 表示當刻每分鐘變化多少度。先估當刻斜率，毋須背積分公式。",
+        "Divide temperature change by elapsed minutes for an average rate. Over a shrinking interval $dT/dt$ describes the instantaneous degrees per minute. Estimate the slope before learning any integration formulas."
+      ],
+      [
+        "假設冷卻率跟溫差成正比，寫成 $dT/dt=-0.2(T-20)$，0.2 的單位為每分鐘。畫一條溫度數線，20 以上箭頭向左，20 以下向右。兩邊都向 20，稱為穩定平衡。",
+        "Assume cooling rate is proportional to temperature difference, giving $dT/dt=-0.2(T-20)$, with 0.2 per minute. On a temperature line draw arrows left above 20 and right below. Both point toward 20, a stable equilibrium."
+      ],
+      [
+        "歐拉法把當刻斜率暫當常數，走 h 分鐘得 $T_{\\text{new}}=T-0.2h(T-20)$。比較步長 h、h/2、h/4 在同一時刻的預測。若差距變小，表示數值結果逐漸穩定。",
+        "Euler’s method holds the current slope for h minutes to give $T_{\\text{new}}=T-0.2h(T-20)$. Compare h, h/2 and h/4 at the same time. Shrinking discrepancies indicate numerical stabilization."
+      ],
+      [
+        "要描述兩個互相影響的族群，可寫 $X'=aX-bXY,\\ Y'=cXY-dY$。相遇項 XY 使獵物減少、捕食者增加。每步都要用同一時刻的舊 X、Y 同時更新，並檢查負數等不合理結果。",
+        "For interacting populations use $X'=aX-bXY,\\ Y'=cXY-dY$. Encounters XY reduce prey and support predators. Update both using old X and Y from the same instant. Check for impossible results such as negative populations."
+      ]
+    ],
+    "sub": [],
+    "example": [
+      "茶的初始斜率為 −12°C/分鐘。一步 2 分鐘得 56°C，兩步各 1 分鐘得 68°C 再到 58.4°C。步長不同造成的差異已有 2.4°C。實驗 p 是每分鐘的步數。",
+      "Initial slope is −12°C/minute. One two-minute step gives 56°C. Two one-minute steps give 68°C then 58.4°C, a 2.4°C discrepancy from step size. The experiment uses p steps per minute."
+    ],
+    "code": "p = 2\nn=max(1,min(100,int(p)))\ndef solve(m,show=False):\n    T=80\n    for i in range(10*m+1):\n        if show and i%m==0: print('xy',i/m,T)\n        if i<10*m: T-=.2*(T-20)/m\n    return T\nprint('at 10 min',solve(n,True),solve(2*n),solve(4*n))",
+    "exercise": [
+      "用每步 0.5 分鐘求兩分鐘時的溫度。與 1 分鐘步長的差距是否比上次小？",
+      "Use half-minute steps to estimate temperature after two minutes. Is the difference from one-minute steps smaller than the previous discrepancy?"
+    ],
+    "hint": [
+      "每步餘下的溫差乘以同一個比例。",
+      "The excess above room temperature is multiplied by one factor per step."
+    ]
+  },
+  {
+    "id": "lecture-10",
+    "title": [
+      "連續最佳化與模型設計",
+      "Continuous Optimization and Model Design"
+    ],
+    "lead": [
+      "用 20 米圍欄沿圍牆建一個長方形花圃。貼牆的一邊無需圍欄，另外三邊如何分配，才能圍出最大面積？",
+      "Build a rectangular garden against a wall using 20 meters of fencing. The wall side needs no fence. How should the three remaining sides be chosen for maximum area?"
+    ],
+    "steps": [
+      [
+        "設兩條垂直牆的邊各為 x 米，平行牆的邊為 y 米。目標面積 $A=xy$，限制 $2x+y\\le20$ 且邊長非負。邊長可量至小數，這是連續決策。",
+        "Let the two sides perpendicular to the wall each measure x meters and the parallel side y. Maximize $A=xy$ subject to $2x+y\\le20$ and nonnegative lengths. Fractional lengths make this a continuous decision."
+      ],
+      [
+        "正邊長時若圍欄有餘，增加 y 便會增大面積。故最大面積一定用盡圍欄。代入 $y=20-2x$ 得 $A=20x-2x^2$，可行 x 在 0 至 10 之間。",
+        "For positive lengths, spare fencing could extend y and increase area. Thus the maximum uses all fencing. Substitute $y=20-2x$ for $A=20x-2x^2$ on x between 0 and 10."
+      ],
+      [
+        "配方得 $A=50-2(x-5)^2$。平方最小為零，x=5、y=10 時面積最大 50 平方米。代回原式，2×5+10 正好 20。",
+        "Complete the square to get $A=50-2(x-5)^2$. The squared term vanishes at x=5, giving y=10 and maximum area 50 square meters. Substitution gives 2×5+10=20."
+      ],
+      [
+        "一般總長 L 對應最佳面積 $L^2/8$。多添少量 h 米，面積變化是 $Lh/4+h^2/8$，每米的局部價值約 L/4 平方米。這是限制資源的影子價格。",
+        "For total length L the best area is $L^2/8$. Adding h meters increases it by $Lh/4+h^2/8$. The local gain per meter is about L/4 square meters, the resource shadow price."
+      ],
+      [
+        "用網格步距 p 試算會錯過兩格中間的最佳值，這是求解誤差。若牆只有八米可用卻沒有寫入限制，則屬模型誤差，縮小步距無法修正。",
+        "Grid spacing p may miss a best point between nodes, creating solver error. Omitting an eight-meter usable wall limit creates model error that finer spacing cannot fix."
+      ]
+    ],
+    "sub": [],
+    "example": [
+      "若網格只試偶數米，x=4 和 x=6 同得 48，少了 2 平方米。若圍欄由 20 米加至 21 米，最佳面積變 55.125，多了 5.125 平方米，與局部估計 5 接近。",
+      "Even-meter trials give 48 at both x=4 and x=6, losing 2 square meters. Extending fencing from 20 to 21 gives optimum 55.125, a gain of 5.125 close to the local estimate of 5."
+    ],
+    "code": "p = 2\nh=max(.05,abs(p))\nxs=[i*h for i in range(int(10/h)+1)]\nif xs[-1]<10: xs.append(10)\nfor x in xs: print('xy',x,x*(20-2*x))\nprint('best area',max(x*(20-2*x) for x in xs))",
+    "exercise": [
+      "牆只有 8 米可以用，總圍欄仍是 20 米。重寫限制並求最佳長寬，解釋為何原答案不再可行。",
+      "Only 8 meters of wall can be used. With 20 meters of fencing, revise the constraints, find the best dimensions and explain why the former solution fails."
+    ],
+    "hint": [
+      "指定 y 後，兩條 x 邊仍可用盡剩餘圍欄。",
+      "With y fixed, the two x sides can still use all remaining fencing."
+    ]
+  },
+  {
+    "id": "lecture-11",
+    "title": [
+      "量綱分析與相似理論",
+      "Dimensional Analysis and Similitude"
+    ],
+    "lead": [
+      "用細小擺錘模型預測大型鐘擺的來回時間。若擺長縮至四分之一，時間也縮至四分之一嗎？",
+      "Use a small pendulum to predict the period of a large clock. Does a quarter-length model also have a quarter of the period?"
+    ],
+    "steps": [
+      [
+        "量綱描述一個量屬於哪種物理類別。用 L、T、M 代表長度、時間和質量。擺長的量綱是 L，重力加速度 g 是 $LT^{-2}$，週期 P 是 T。等式兩邊的量綱必須一致。",
+        "Dimensions describe physical categories. Use L, T and M for length, time and mass. Pendulum length has dimension L, gravitational acceleration g has $LT^{-2}$ and period P has T. Both sides of an equation need compatible dimensions."
+      ],
+      [
+        "先假設擺幅相同，忽略空氣阻力及線重，候選變量為 P、擺長 l、g、擺錘質量 m。四個變量用到三個獨立量綱，白金漢 π 定理給出一個獨立無量綱組合。",
+        "Fix the release angle and ignore drag and string mass. Candidates are P, length l, g and bob mass m. Four quantities spanning three independent dimensions give one independent dimensionless group by Buckingham’s Pi theorem."
+      ],
+      [
+        "令組合為 $Pl^ag^bm^c$。時間指數要有 $1-2b=0$，長度指數 $a+b=0$，質量指數 c=0。得到 $\\Pi=P\\sqrt{g/l}$。相同假設下此組合保持不變，常數值仍須實驗或理論決定。",
+        "Try $Pl^ag^bm^c$. Time gives $1-2b=0$, length gives $a+b=0$ and mass gives c=0. Hence $\\Pi=P\\sqrt{g/l}$. Under matching assumptions the group stays constant. Its value still needs experiment or theory."
+      ],
+      [
+        "在同一地點 g 相同，週期比例等於長度比例的平方根。實驗要同步控制擺幅，量十個完整週期再除十，重複數次。模型太小時，阻力和摩擦的相對影響可能改變。",
+        "At one site g is unchanged, so the period ratio is the square root of the length ratio. Match release angle, time ten full cycles and divide by ten. Repeat. Drag and friction may matter relatively more in a very small model."
+      ]
+    ],
+    "sub": [],
+    "example": [
+      "若原擺週期 2.0 秒，長度縮至 1/4，模型週期預測為 $2\\sqrt{1/4}=1$ 秒。實驗 p 是長度比，圖的縱軸是週期比。",
+      "For period 2.0 seconds and quarter length, the predicted model period is $2\\sqrt{1/4}=1$ second. The experiment uses length ratio p and plots the period ratio."
+    ],
+    "code": "p = .25\nif p>0: print('period',2*p**.5)\nfor i in range(1,41):\n    ratio=i/10\n    print('xy',ratio,ratio**.5)",
+    "exercise": [
+      "同一地點的模型長度是原型的 1/9，量到 10 個完整週期共用 8 秒。估計原型週期並指出一項應控制的條件。",
+      "A same-site model has one-ninth the original length. Ten model cycles take 8 seconds. Predict the full period and state one condition to control."
+    ],
+    "hint": [
+      "先算每個模型週期，再反向使用比例。",
+      "Compute one model period before reversing the ratio."
+    ]
+  },
+  {
+    "id": "lecture-12",
+    "title": [
+      "圖像與定性建模",
+      "Graphical and Qualitative Modeling"
+    ],
+    "lead": [
+      "午市價格上升，想買的人減少，願意供應的份數增加。沒有完整方程時，只靠兩條曲線的走向可以推斷甚麼？",
+      "At lunch a higher price lowers demand and raises planned supply. What can two curve shapes reveal before exact equations are available?"
+    ],
+    "steps": [
+      [
+        "橫軸畫價格 P，縱軸畫份數。需求 D 向下，供應 S 向上。若兩者連續且嚴格按相反方向變化，並在兩端交換高低，就只有一個交點。這是供需相等的靜態均衡。",
+        "Put price P horizontally and quantity vertically. Demand D slopes down and supply S up. If continuous, strictly opposite in direction and reversing order across endpoints, they cross once. This is a static market equilibrium."
+      ],
+      [
+        "看超額需求 $E=D-S$ 的正負。若缺貨便加價，過剩便減價，價格在交點左邊會升，右邊會跌。這給出調整方向，但大幅度調價可能越過均衡。",
+        "Inspect excess demand $E=D-S$. With price increases for shortages and decreases for surplus, prices rise left of the crossing and fall to its right. This gives direction, but large adjustments can overshoot."
+      ],
+      [
+        "比較靜態是先後各求一次均衡。若學生人數增加令整條需求線上移，供應曲線不變，新的交點會較高且靠右。這個結論還沒有預測調整要多久。",
+        "Comparative statics solves two equilibria. More students shift demand upward with supply fixed, moving the crossing upward and rightward. That alone gives no adjustment time."
+      ],
+      [
+        "實驗用 $D=100-2P,\\ S=10+P$，每日更新 $P_{\\text{new}}=P+pE$。因為 $E=90-3P$，跟均衡的距離每次乘以 $\\lvert1-3p\\rvert$。試 p=0.2、0.5、0.7，觀察單調接近、交替接近及放大。",
+        "The experiment uses $D=100-2P,\\ S=10+P$ and daily rule $P_{\\text{new}}=P+pE$. Since $E=90-3P$, distance to equilibrium multiplies by $\\lvert1-3p\\rvert$ each time. Try p=0.2, 0.5 and 0.7 for one-sided approach, alternating approach and amplification."
+      ],
+      [
+        "有更多資料時，可用分段線性或單調擬合代替直線，留起部分日期比較預測。若預測出負份數，應查資料範圍及調整規則。課堂模型只描述價格附近的反應。",
+        "With more data fit piecewise linear or monotone responses and hold out days for validation. Negative quantities require checking the data range and adjustment rule. The classroom model describes local responses near the price."
+      ]
+    ],
+    "sub": [],
+    "example": [
+      "由 $100-2P=10+P$ 得 P=30，供需各 40 份。若由 P=20 開始，超額需求 30，p=0.2 時次日價格 26，再下一日 28.4。",
+      "Solving $100-2P=10+P$ gives P=30 with 40 portions supplied and demanded. Starting at P=20, excess demand is 30. At p=0.2 the next prices are 26 and 28.4."
+    ],
+    "code": "p = .2\nprice=20\nfor day in range(13):\n    print('xy',day,price)\n    if price<0 or price>50:\n        print('outside model range')\n        break\n    price+=p*(90-3*price)",
+    "exercise": [
+      "需求變成 $112-2P$，供應不變。找新均衡價格與份數，再判斷以 p=0.5 調整時會否收斂。",
+      "Demand changes to $112-2P$ while supply stays fixed. Find the new price and quantity, then decide whether p=0.5 gives convergence."
+    ],
+    "hint": [
+      "先求交點，再檢查每次相對新均衡的偏差倍數。",
+      "Find the crossing, then examine the multiplier of deviation from the new equilibrium."
+    ]
+  }
+]

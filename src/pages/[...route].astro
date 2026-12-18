@@ -1,0 +1,82 @@
+---
+import Shell from '../components/Shell.astro'
+import Pair from '../components/Pair.astro'
+import {byId,pages,url,link,opt,index,collections,lessons} from '../lib/course.mjs'
+export function getStaticPaths(){return pages}
+const l=byId[Astro.props.id], {id,book,group,section,chapter}=l
+const list=book?lessons.filter(x=>x.book):group==='core'?collections.core:lessons.filter(x=>!x.book&&x.group!=='core')
+const j=list.indexOf(l),prev=list[j-1],next=list[j+1],garden=id==='0.8',river=id==='supplementary-06',lp=id==='3.4'||id==='lecture-06',writing=group==='writing'||id==='core-07'
+const slides=[
+ {cap:'想一想 · Predict',pair:l.lead},
+ ...l.steps.map((pair,i)=>({cap:'步驟 · Step '+(i+1),pair})),
+ ...l.sub.map(s=>({cap:s.id+'　'+s.title.join(' · '),pair:s.text})),
+ {cap:'例題 · Worked example',pair:l.example},
+ {cap:'獨立練習 · Independent practice',pair:l.exercise},
+ {cap:'提示 · Hint',pair:l.hint}
+]
+const chapterPath=book?'library/':group==='core'?'core/':opt+(group==='appendix'?'':'#ch-'+chapter)
+const p=l.code.match(/^p\s*=\s*([-+.\deE]+)\s*(?:#.*)?$/m)?.[1]
+const labels=['模型與假設 · Model & assumptions','初稿或預測 · First draft or prediction','同儕回饋與證據 · Peer feedback & evidence','修訂稿與限制 · Revision & limitations']
+---
+<Shell chapter={chapter} title={l.title.join(' · ')}>
+<div class="lesson" data-id={id} data-flavor={garden?'garden':lp?'lp':river?'river':'plain'}>
+<div class="crumb"><a href={url(chapterPath)}>← {l.label.join(' · ')}</a><a id="return" hidden></a><span>{id}</span></div>
+<div class="heading compact"><h1>{l.title[0]}<small>{l.title[1]}</small></h1>
+{section&&<p class="source">Rao 4e　§{id}　{section.en}　·　印刷頁 p. {section.page} / PDF {section.pdf}</p>}</div>
+<div class="tabs" aria-label="學習模式 Study mode">{[['read','電子教科書','Read'],['present','課堂投影','Present'],['lab','實驗室','Lab']].map(([m,z,e],i)=><button data-mode={m} aria-pressed={i===0?'true':'false'}>{z}<small>{e}</small></button>)}</div>
+<div id="station"/>
+<section id="read" class="panel">
+<Pair pair={l.lead}/>
+{l.related.length>0&&<div class="see">延伸與先修 · Connections　{l.related.map(k=><a href={link(k)+'?from='+id}>{k}　{byId[k].title.join(' · ')} ↗</a>)}</div>}
+{book&&<details><summary>原有學習目標 · Original learning goals</summary><Pair pair={[book.objectives['zh-Hant'].join('、'),book.objectives.en.join(' · ')]}/></details>}
+{l.checks&&<div class="checks"><h3>自主檢視 · Check for yourself</h3>{l.checks.map((x,i)=><label><input type="checkbox" data-check={i}/>{x.join(' · ')}</label>)}</div>}
+{l.sub.length>0&&<div class="toc">{l.sub.map(s=><a href={'#s-'+s.id}>{s.id}　{s.title.join(' · ')}</a>)}</div>}
+{l.steps.map((pair,i)=><div class="step"><b>{String(i+1).padStart(2,'0')}</b><Pair pair={pair}/></div>)}
+{l.sub.map(s=><section class="sub" id={'s-'+s.id}><h3>{s.id}　{s.title[0]}<small>{s.title[1]}</small></h3><small>Rao　p. {index[s.id]?.page} / PDF {index[s.id]?.pdf}</small><Pair pair={s.text}/></section>)}
+<div class="example" id="example"><h3>例題 · Worked example</h3><Pair pair={l.example}/></div>
+<div id="readviz"></div>
+<div class="practice"><h3>獨立練習 · Independent practice</h3><Pair pair={l.exercise}/><details><summary>需要提示 · Show a hint</summary><Pair pair={l.hint}/></details></div>
+{id.endsWith('.review')&&<p>用原書重溫方法並自選習題。Choose further reading and practice in your book.<br/>參考文獻 · References　p. {index[chapter+'.references'].page} / PDF {index[chapter+'.references'].pdf}　練習 · Problems　p. {index[chapter+'.problems'].page} / PDF {index[chapter+'.problems'].pdf}</p>}
+{book&&<section><h3>原檔 · Original files</h3><div class="actions">{Object.entries(book.documents).map(([k,d])=><a href={url('resources/mathematical-modeling-lecture-materials/'+d.file)}>{({notes_en:'English notes',notes_zh_hant:'繁中講義',slides_en:'English slides'})[k]} · {d.pages} pp. ↓</a>)}</div>
+{book.further_reading.map(r=><p><a href={r.url}>{r.title['zh-Hant']} · {r.title.en} ↗</a></p>)}</section>}
+<button class="btn" data-switch="lab">動手實驗 · Open the lab →</button>
+</section>
+<section id="present" class="panel" hidden>
+<div class="control"><button id="earlier">← 上一步 · Back</button><output id="number"/><button id="later">下一步 · Next →</button><button id="full">全螢幕 · Fullscreen</button></div>
+<div class="slides">{slides.map((s,i)=><article hidden={i!==0}><small>{id}　/　{s.cap}</small><Pair pair={s.pair}/></article>)}</div>
+<div id="presentviz"></div>
+</section>
+<section id="lab" class="panel" hidden>
+<h2>實驗室 <small>{writing?'Writing lab':'Modeling lab'}</small></h2>
+<Pair pair={l.lead}/>
+<details><summary>重讀例題 · Review example</summary><Pair pair={l.example}/></details>
+<div id="labviz"></div>
+{writing&&<div class="checks"><h3>配對主張與證據 · Match claims to evidence</h3><p>單日模擬輪候時間由 8 分鐘降至 6 分鐘。<small>A one-day simulation reduced waiting time from 8 to 6 minutes.</small></p>
+<select id="claim" aria-label="主張 Claim"><option value="">選出可支持的主張 · Select a warranted claim</option><option value="a">每日必定縮短 · Faster every day</option><option value="b">該情境減少四分之一 · A quarter less in this scenario</option></select><output id="feedback"/></div>}
+<p>先預測，再執行示例。只改一項輸入，記錄差異及可行範圍。程式在此瀏覽器運行，首次載入需時。<small>Predict, run the example, then change one input. Explain the difference and valid range. Python loads in your browser on first use.</small></p>
+{p!==undefined&&!garden&&!river&&!lp&&<label class="param">參數 · Parameter p <input type="number" step="any" id="p" value={p}/></label>}
+<label class="code">Python<textarea id="code" rows={Math.min(22,l.code.split('\n').length+2)} spellcheck="false">{l.code}</textarea></label>
+<div class="control"><button class="btn" id="run">執行 · Run ▷</button><button id="stop" disabled>停止 · Stop</button><button id="reset">重設例子 · Reset code</button><button data-down="py">Python ↓</button><button data-down="ipynb">Notebook ↓</button></div>
+<pre id="result" aria-live="polite">未執行 · Not run</pre>
+<div id="chart" hidden></div>
+{(garden||id==='core-03')&&<details><summary>延伸 · NumPy & Matplotlib</summary><p>在已安裝 NumPy 和 Matplotlib 的 Notebook 新增一格。陣列把相同運算套到每個寬度。<small>Add a cell in a notebook with NumPy and Matplotlib installed. The array applies the calculation to every width.</small></p><pre>{'import numpy as np\nimport matplotlib.pyplot as plt\nw = np.arange(1, 10)\nplt.plot(w, w*(10-w), "o-")\nplt.xlabel("Width (m)")\nplt.ylabel("Area (m²)")\nplt.show()'}</pre></details>}
+<div class="practice"><h3>試一試 · Your turn</h3><Pair pair={l.exercise}/><details><summary>提示 · Hint</summary><Pair pair={l.hint}/></details></div>
+<h3>學習紀錄 · Lab journal</h3>
+<p>草稿留在本機瀏覽器。另存備份，僅匯入自己信任的程式。<small>Drafts stay in this browser. Save a backup and import only trusted code.</small></p>
+<div class="twoup">{labels.map((t,i)=><label>{t}<textarea class="note" rows="5" data-note={i}></textarea></label>)}</div>
+<div class="control"><button data-down="md">報告 · Report ↓</button><button data-down="json">備份 · JSON ↓</button><label class="upload">重開 · Import ↑<input id="upload" type="file" accept=".json"/></label><output id="save"/></div>
+</section>
+{(garden||river||lp)&&<div id="viz">
+<div class="control">
+{river&&<label>圍欄邊數 · Fenced sides　<select id="sides"><option value="3">3</option><option value="4">4</option></select></label>}
+<label>{lp?'每件利潤 · Profit p':'寬度 · Width (m)'}　<input type="range" id="slider" min="0" max={lp?6:river?100:10} step={river?1:0.5} value={p}/></label>
+<input type="number" id="p" step="any" aria-label="數值 Value" value={p}/>
+</div><div class="visual"><svg id="diagram" viewBox="0 0 340 180" role="img" aria-label="模型圖 Model plot"></svg><output id="values"></output></div>
+</div>}
+<nav class="adjacent">{prev?<a href={link(prev.id)}>← {prev.id}　{prev.title[0]}<small>{prev.title[1]}</small></a>:<span/>}{next?<a href={link(next.id)}>{next.id}　{next.title[0]} →<small>{next.title[1]}</small></a>:<a href={url('#tracks')}>學習路線 · Tracks →</a>}</nav>
+<script id="routes" type="application/json" set:html={JSON.stringify(Object.fromEntries(lessons.map(x=>[x.id,link(x.id)])))}/>
+</div>
+</Shell>
+<script>
+import '../lib/student.js'
+</script>

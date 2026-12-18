@@ -1,0 +1,446 @@
+[
+  {
+    "id": "0.1",
+    "title": [
+      "函數與圖像",
+      "Functions and graphs"
+    ],
+    "lead": [
+      "在圖上見到最高點之前，怎樣知道哪些點可以選？",
+      "Before finding the highest point, how do we know which points are allowed?"
+    ],
+    "steps": [
+      [
+        "把輸入配上一個輸出。以闊度 $w$ 表示長方形，周界固定 20 米，故長 $10-w$，面積函數 $A(w)=w(10-w)$。橫軸標米，縱軸標平方米。",
+        "A function gives one output per input. For a rectangle of perimeter 20 m, width $w$ implies length $10-w$ and area $A(w)=w(10-w)$. Label the axes in m and m²."
+      ],
+      [
+        "兩邊都要正，所以 $0<w<10$。若長至少 6 米，$10-w\\ge6$ 給出 $w\\le4$。乘負數時不等號反向。用兩段範圍的交集。",
+        "Positive sides require $0<w<10$. A minimum length of 6 m gives $10-w\\ge6$, so $w\\le4$. Multiplication by a negative reverses an inequality. Intersect the ranges."
+      ],
+      [
+        "配方得 $A=25-(w-5)^2$。平方非負，故完整拋物線的頂點在 5。受限後找最接近 5 的可行值。開區間的端點可能只能趨近。",
+        "Complete the square to get $A=25-(w-5)^2$. A square is nonnegative, so the full parabola peaks at 5. Find the feasible width closest to 5. Open endpoints may only be approached."
+      ],
+      [
+        "若成本每年乘 1.1，$C(t)=100(1.1)^t$。對數還原指數，$\\log_b x=y$ 表示 $b^y=x$，要求 $x>0,b>0,b\\ne1$。當 $0<b<1$ 函數遞減。",
+        "For yearly multiplication by 1.1, $C(t)=100(1.1)^t$. Logs undo powers. $\\log_b x=y$ means $b^y=x$ for $x>0,b>0,b\\ne1$. Bases below 1 give a decreasing function."
+      ]
+    ],
+    "sub": [],
+    "example": [
+      "長至少 6 米時，闊 4 米可得 24 平方米，闊 5 米雖有 25 卻不可行。成本翻倍需要 $\\ln 2/\\ln 1.1\\approx7.27$ 年，逐年結算首次在第 8 年。",
+      "With length at least 6 m, width 4 m gives 24 m². Width 5 gives 25 but is infeasible. Doubling takes $\\ln 2/\\ln 1.1\\approx7.27$ years, first reached at annual settlement in year 8."
+    ],
+    "code": "p = 6\nimport math\nfor w in range(1,10):\n    if 10-w >= p: print(\"xy\", w, w*(10-w))\nprint(math.log(2)/math.log(1.1))",
+    "exercise": [
+      "長要大於 7 米，面積有沒有最大值？另求闊度限整數時的答案。",
+      "If length must exceed 7 m, is there a maximum area? What changes for integer widths?"
+    ],
+    "hint": [
+      "分辨嚴格及非嚴格不等式。",
+      "Distinguish strict and weak inequalities."
+    ],
+    "checks": [
+      [
+        "我能在圖上標出可行區間。",
+        "I can mark a feasible interval."
+      ],
+      [
+        "我能用對數還原指數。",
+        "I can invert an exponential with a log."
+      ]
+    ]
+  },
+  {
+    "id": "0.2",
+    "title": [
+      "向量、矩陣與聯立方程",
+      "Vectors, matrices and systems"
+    ],
+    "lead": [
+      "兩項產品同時佔用兩種資源，怎樣一行寫出兩條限制？",
+      "How can one line describe two products sharing two resources?"
+    ],
+    "steps": [
+      [
+        "向量是有次序的量。列向量 $x=(a,b)^T$ 由橫排轉為直排，轉置再做一次回到原形。內積 $(2,1)x=2a+b$ 表示工時。",
+        "A vector is an ordered list. Transpose the row into a column $x=(a,b)^T$. Transposing twice restores it. The dot product $(2,1)x=2a+b$ represents labour."
+      ],
+      [
+        "矩陣按行記資源，按列記產品。相加要求形狀相同。乘法把左邊每行和右邊每列做內積，$m\\times n$ 乘 $n\\times k$ 得 $m\\times k$。",
+        "Rows index resources and columns products. Addition needs equal shapes. Multiply by taking row–column dot products. An $m\\times n$ matrix times an $n\\times k$ matrix gives shape $m\\times k$."
+      ],
+      [
+        "設 $A=\\begin{pmatrix}2&1\\\\1&2\\end{pmatrix}$，則 $Ax\\le(8,7)^T$ 逐項比較。若兩項資源恰好耗盡，改用等號。消元時把一行的倍數從另一行減去。",
+        "For $A=\\begin{pmatrix}2&1\\\\1&2\\end{pmatrix}$ compare $Ax\\le(8,7)^T$ entrywise. Equalities mean both resources are exhausted. Elimination subtracts a multiple of one row from another."
+      ],
+      [
+        "若存在非零 $v$ 令 $Av=\\lambda v$，方向只被伸縮或反向。由 $(A-\\lambda I)v=0$ 得 $\\det(A-\\lambda I)=0$，二階行列式為主對角乘積減副對角乘積。",
+        "For nonzero $v$, $Av=\\lambda v$ scales or reverses its direction, possibly to zero. A nontrivial solution of $(A-\\lambda I)v=0$ requires zero determinant. For a 2×2 matrix subtract the off-diagonal product from the diagonal product."
+      ]
+    ],
+    "sub": [],
+    "example": [
+      "$2a+b=8,\\ a+2b=7$。第二式乘二減第一式得 $3b=6$，故 $x=(3,2)^T$。另有 $(2-\\lambda)^2-1=0$，特徵值為 1 和 3，向量 $(1,1)^T$ 對應 3。",
+      "For $2a+b=8,\\ a+2b=7$, twice the second equation minus the first gives $3b=6$, so $x=(3,2)^T$. The characteristic equation $(2-\\lambda)^2-1=0$ gives 1 and 3. The vector $(1,1)^T$ belongs to 3."
+    ],
+    "code": "p = 8\nimport numpy as np\nA=np.array([[2,1],[1,2]])\nx=np.linalg.solve(A,[p,7])\nprint(x,A@x,np.linalg.eigvalsh(A))",
+    "exercise": [
+      "把資源改為 (10,8)，解兩式並找出原矩陣另一條特徵方向。",
+      "Change resources to (10,8). Solve and identify the other eigen-direction."
+    ],
+    "hint": [
+      "試把兩分量設為相反數。",
+      "Try opposite components."
+    ],
+    "checks": [
+      [
+        "我能把限制寫成矩陣不等式。",
+        "I can express constraints in matrix form."
+      ],
+      [
+        "我能用乘法驗證特徵向量。",
+        "I can check an eigenvector by multiplication."
+      ]
+    ]
+  },
+  {
+    "id": "0.3",
+    "title": [
+      "從割線到泰勒近似",
+      "From secants to Taylor approximation"
+    ],
+    "lead": [
+      "在寬度只變一點時，怎樣預計面積會改變多少？",
+      "How much area will a small change in width add?"
+    ],
+    "steps": [
+      [
+        "兩點之間的斜率是 $\\frac{f(x+h)-f(x)}h$，其中 $h\\ne0$。若從正負兩邊令 h 趨向零都逼近同一有限值，該極限就是導數 $f'(x)$。",
+        "The secant slope is $\\frac{f(x+h)-f(x)}h$ for $h\\ne0$. If both sides approach the same finite limit as h tends to zero, that limit is the derivative $f'(x)$."
+      ],
+      [
+        "把 $f(x)=x^2$ 代入，分子展開為 $2xh+h^2$，先除才取極限，得 $2x$。一般冪次法則為 $(x^n)'=nx^{n-1}$。常數項的導數是零。",
+        "For $f(x)=x^2$ the numerator expands to $2xh+h^2$. Divide before taking the limit to get $2x$. In general $(x^n)'=nx^{n-1}$ on its differentiable domain. Constants have derivative zero."
+      ],
+      [
+        "逐項微分和式。乘積用 $(uv)'=u'v+uv'$，商用 $(u/v)'=(u'v-uv')/v^2$。複合函數由外到內相乘，故 $(e^{x^2})'=2xe^{x^2}$，$(\\ln x)'=1/x$。",
+        "Differentiate sums termwise. Use $(uv)'=u'v+uv'$ and $(u/v)'=(u'v-uv')/v^2$. Multiply outer and inner derivatives, so $(e^{x^2})'=2xe^{x^2}$ and $(\\ln x)'=1/x$."
+      ],
+      [
+        "再微分描述斜率變化。內部可微極值必有 $f'=0$，此處 $f''<0$ 表示嚴格局部最大。若二階為零需另查左右。受限時還要查端點。",
+        "Differentiate again for slope changes. An interior differentiable extremum requires $f'=0$. There $f''<0$ gives a strict local maximum. Zero is inconclusive. Check boundaries separately."
+      ],
+      [
+        "對光滑函數，用值、斜率及曲率配出二階近似 $f(a+h)\\approx f(a)+f'(a)h+f''(a)h^2/2$。第三導數在區間內有界 M 時，誤差至多 $M\\lvert h\\rvert^3/6$。",
+        "For a smooth function match value, slope and curvature to get $f(a+h)\\approx f(a)+f'(a)h+f''(a)h^2/2$. A third derivative bounded in magnitude by M on the interval gives error at most $M\\lvert h\\rvert^3/6$."
+      ]
+    ],
+    "sub": [],
+    "example": [
+      "$A=10w-w^2$ 的導數為 $10-2w$，在 5 為零且二階為 −2。由 4 到 4.2，一階預測 24.4，二階再減 0.04 得精確的 24.36。",
+      "Area $A=10w-w^2$ has derivative $10-2w$, zero at 5 with second derivative −2. From 4 to 4.2 the linear estimate is 24.4. Subtracting 0.04 gives the exact quadratic value 24.36."
+    ],
+    "code": "p = 0.2\ndef A(x): return x*(10-x)\nprint(24+2*p,24+2*p-p*p,A(4+p))\nfor h in [1,.1,.01,-.01]: print(h,(A(4+h)-A(4))/h)",
+    "exercise": [
+      "在 2 附近用二階式估計 $2.1^3$，找出實際誤差。",
+      "Use a quadratic at 2 to estimate $2.1^3$ and find the error."
+    ],
+    "hint": [
+      "比較二項式展開。",
+      "Compare with the binomial expansion."
+    ],
+    "checks": [
+      [
+        "我能用割線驗證導數。",
+        "I can check a derivative with secants."
+      ],
+      [
+        "我能比較一階及二階近似。",
+        "I can compare first and second order."
+      ]
+    ]
+  },
+  {
+    "id": "0.4",
+    "title": [
+      "從分段累積到積分",
+      "Accumulation and integration"
+    ],
+    "lead": [
+      "樑的截面沿途改變，怎樣由每米質量求總質量？",
+      "How can a varying mass per metre give the total mass of a beam?"
+    ],
+    "steps": [
+      [
+        "把區間 $[a,b]$ 分成 n 份，每份 $\\Delta x=(b-a)/n$。以左端值乘寬，再求和。連續函數在分段趨細時得到定積分 $\\int_a^b f(x)\\,dx$。",
+        "Divide $[a,b]$ into n pieces of width $\\Delta x=(b-a)/n$. Sum left heights times width. For continuous functions the limit as pieces shrink is $\\int_a^b f(x)\\,dx$."
+      ],
+      [
+        "讓上限移動，$F(x)=\\int_a^x f(t)\\,dt$。小段的平均高度趨向 $f(x)$，故 $F'=f$。若 $G'=f$，則積分為 $G(b)-G(a)$。",
+        "Move the upper bound in $F(x)=\\int_a^x f(t)\\,dt$. The mean height of the added strip tends to $f(x)$, so $F'=f$. For any antiderivative $G$, the integral is $G(b)-G(a)$."
+      ],
+      [
+        "反向使用冪次法則，$x^n$ 的原函數是 $x^{n+1}/(n+1)$ 加常數，$n=-1$ 另用 $\\ln\\lvert x\\rvert$。跨越零點先查定義域。",
+        "Reverse the power rule using $x^{n+1}/(n+1)$ plus a constant. For $n=-1$ use $\\ln\\lvert x\\rvert$. Check domains when crossing zero."
+      ],
+      [
+        "積分乘積微分法則得到 $\\int u\\,dv=uv-\\int v\\,du$。例如取 $u=x,dv=e^x dx$，故 $\\int_0^1 xe^x dx=[(x-1)e^x]_0^1=1$。",
+        "Integrating the product rule gives $\\int u\\,dv=uv-\\int v\\,du$. Taking $u=x,dv=e^x dx$ gives $\\int_0^1 xe^x dx=[(x-1)e^x]_0^1=1$."
+      ]
+    ],
+    "sub": [],
+    "example": [
+      "線密度 $2+x$ kg/m，長 2 m。兩段左和為 2+3=5 kg，精確值 $[2x+x^2/2]_0^2=6$ kg。乘重力加速度 9.81 得重量 58.86 N。",
+      "A 2 m beam has density $2+x$ kg/m. Two left strips give 5 kg versus $[2x+x^2/2]_0^2=6$ kg. Multiplying by 9.81 gives weight 58.86 N."
+    ],
+    "code": "p = 8\nn=max(1,int(p))\nh=2/n\nm=sum((2+i*h)*h for i in range(n))\nprint(m,6-m,9.81*m)",
+    "exercise": [
+      "長度仍為 2，線密度改為 $1+x^2$，比較兩段右和與精確值。",
+      "For length 2 and density $1+x^2$, compare two right strips with the integral."
+    ],
+    "hint": [
+      "右端點為 1 和 2。",
+      "Use endpoints 1 and 2."
+    ],
+    "checks": [
+      [
+        "我能解釋積分的單位。",
+        "I can explain the units of an integral."
+      ],
+      [
+        "我能用分部積分核對結果。",
+        "I can check a result by parts."
+      ]
+    ]
+  },
+  {
+    "id": "0.5",
+    "title": [
+      "等高線、梯度與海森矩陣",
+      "Contours, gradients and the Hessian"
+    ],
+    "lead": [
+      "在有兩個設計變數的地圖上，怎樣分辨谷底與山口？",
+      "On a map with two design variables, how can we tell a valley from a pass?"
+    ],
+    "steps": [
+      [
+        "固定高度 c，滿足 $f(x,y)=c$ 的點連成等高線。對 $f=x^2+2y^2$，同一高度沿 y 方向較窄，顯示變化較快。",
+        "Points satisfying $f(x,y)=c$ form a level set. For $f=x^2+2y^2$, contours are narrower along y, reflecting faster variation there."
+      ],
+      [
+        "固定 y 求 x 的導數就是偏導 $f_x=2x$。同理 $f_y=4y$。梯度 $\\nabla f=(f_x,f_y)^T$ 與光滑等高線垂直，非零時指向最陡上升。",
+        "Hold y fixed to get the partial derivative $f_x=2x$. Similarly $f_y=4y$. The gradient $\\nabla f=(f_x,f_y)^T$ is normal to a regular contour. When nonzero it points uphill most steeply."
+      ],
+      [
+        "對小位移 $(h,k)$，一階改變由全微分 $df=f_x h+f_y k$ 給出。單位方向 u 的方向導數是 $\\nabla f^Tu$，所以要先正規化。",
+        "For a small step $(h,k)$ the differential $df=f_x h+f_y k$ is the first-order change. The directional derivative along a unit vector u is $\\nabla f^Tu$, so normalize first."
+      ],
+      [
+        "再次偏微分組成 $H=\\begin{pmatrix}f_{xx}&f_{xy}\\\\f_{yx}&f_{yy}\\end{pmatrix}$。二階連續時混合項相同。駐點附近主要二階變化為 $d^THd/2$，其中 $d=(h,k)^T$。",
+        "Differentiate again for $H=\\begin{pmatrix}f_{xx}&f_{xy}\\\\f_{yx}&f_{yy}\\end{pmatrix}$. Continuous second partials make the mixed terms equal. At a stationary point the second-order term is $d^THd/2$ for $d=(h,k)^T$."
+      ],
+      [
+        "內部駐點若 H 的特徵值全正，所有非零方向的二次型均正，有嚴格局部極小。全負則極大，有正有負是鞍點。只有半定時再查高階項。",
+        "At an interior stationary point positive eigenvalues make the quadratic form positive in all nonzero directions, giving a strict local minimum. All negative gives a maximum. Mixed signs give a saddle. A semidefinite test may require higher terms."
+      ]
+    ],
+    "sub": [],
+    "example": [
+      "在 $(1,1)$ 往 $(0.1,-0.1)$ 移動，$df=0.2-0.4=-0.2$，真改變為 −0.17。原點的 H 對角是 2、4。改用 $x^2-2y^2$ 則沿兩軸一升一降。",
+      "At $(1,1)$ take step $(0.1,-0.1)$. The estimate is −0.2 versus actual −0.17. At the origin H has diagonal 2 and 4. Switching to $x^2-2y^2$ gives opposite signs on the axes."
+    ],
+    "code": "p = 2\ndef f(x,y): return x*x+p*y*y\nprint(2,2*p)\nfor t in [-1,0,1]: print(t,f(t,0),f(0,t))\nprint(f(1.1,.9)-f(1,1))",
+    "exercise": [
+      "判別 $f=x^2+4xy+y^2$ 在原點的性質。",
+      "Classify the origin for $f=x^2+4xy+y^2$."
+    ],
+    "hint": [
+      "試兩條對角線。",
+      "Try both diagonals."
+    ],
+    "checks": [
+      [
+        "我能用偏導估計小改變。",
+        "I can estimate small changes with partials."
+      ],
+      [
+        "我能用兩條截線展示鞍點。",
+        "I can demonstrate a saddle with two slices."
+      ]
+    ]
+  },
+  {
+    "id": "0.6",
+    "title": [
+      "二重積分與隨機變數",
+      "Double integrals and random variables"
+    ],
+    "lead": [
+      "兩個時段的需求同時變化，怎樣求其中一段的分布？",
+      "If demand varies in two periods, how do we recover the distribution for one?"
+    ],
+    "steps": [
+      [
+        "有限情境用權重平均 $E[X]=\\sum_i p_i x_i$，要求 $p_i\\ge0$ 且總和為一。對連續變數，區間概率是密度下的面積，單點概率為零。",
+        "Use $E[X]=\\sum_i p_i x_i$ with nonnegative weights summing to one. For a continuous variable integrate the density over an interval. Single points have zero probability."
+      ],
+      [
+        "平面分成小格，密度乘 $\\Delta x\\Delta y$ 是近似概率。先對 y 累加，再對 x 累加，就得到 $\\int_a^b\\int_c^d f(x,y)\\,dy\\,dx$。非矩形區域的內層界限可隨 x 改變。",
+        "Density times $\\Delta x\\Delta y$ approximates cell probability. Accumulate down y then along x to obtain $\\int_a^b\\int_c^d f(x,y)\\,dy\\,dx$. Inner limits can depend on x for nonrectangular regions."
+      ],
+      [
+        "聯合密度非負且總積分為一。固定 x 對所有 y 積分便得邊際密度 $f_X(x)$，再積分 $x f_X(x)$ 得均值。僅在獨立時聯合密度才等於兩邊際的乘積（幾乎處處）。",
+        "A joint density is nonnegative and integrates to one. Integrate out y to obtain $f_X(x)$, then integrate $x f_X(x)$ for the mean. Independence corresponds to factorisation into marginals almost everywhere."
+      ],
+      [
+        "無窮上限用極限定義。$\\int_0^\\infty e^{-t}dt=\\lim_{b\\to\\infty}(1-e^{-b})=1$。截在 b 遺漏的概率是 $e^{-b}$。並非每個無窮積分都收斂。",
+        "Define improper integrals by limits. $\\int_0^\\infty e^{-t}dt=\\lim_{b\\to\\infty}(1-e^{-b})=1$. Truncation at b misses probability $e^{-b}$. Some improper integrals diverge."
+      ]
+    ],
+    "sub": [],
+    "example": [
+      "在 $0<y<x<1$ 取密度 2，區域外為零。$f_X(x)=\\int_0^x2dy=2x$，故 $P(X<0.5)=0.25$，$E[X]=\\int_0^1 2x^2dx=2/3$。",
+      "Put density 2 on $0<y<x<1$ and zero outside. Then $f_X(x)=\\int_0^x2dy=2x$, so $P(X<0.5)=0.25$ and $E[X]=\\int_0^1 2x^2dx=2/3$."
+    ],
+    "code": "p = 50\nn=max(1,int(p))\nx=[(i+.5)/n for i in range(n)]\nprint(sum(2*t/n for t in x),sum(2*t*t/n for t in x))",
+    "exercise": [
+      "在同一三角形求 $f_Y$ 和 $P(Y>1/2)$。",
+      "Find $f_Y$ and $P(Y>1/2)$ on the same triangle."
+    ],
+    "hint": [
+      "固定 y 看水平方向的界限。",
+      "Fix y and look across the horizontal slice."
+    ],
+    "checks": [
+      [
+        "我能從聯合密度求邊際。",
+        "I can find a marginal from a joint density."
+      ],
+      [
+        "我能指出截斷的誤差。",
+        "I can identify truncation error."
+      ]
+    ]
+  },
+  {
+    "id": "0.7",
+    "title": [
+      "由變化率建立微分方程",
+      "Differential equations from rates of change"
+    ],
+    "lead": [
+      "如何從當刻的變化規則推算整條軌跡？",
+      "How can an instantaneous rule determine a trajectory?"
+    ],
+    "steps": [
+      [
+        "把狀態寫作 $y(t)$。若每單位時間按現有量的 k 倍流失，$y'=-ky$。用鏈式法則驗證 $y=Ce^{-kt}$，再用初值 $y(0)$ 確定 C。",
+        "Let $y(t)$ be the state. Loss at k times the current amount gives $y'=-ky$. Verify $y=Ce^{-kt}$ by the chain rule and determine C from $y(0)$."
+      ],
+      [
+        "加上常數輸入 u 後，$y'=u-ky$。令右邊為零得平衡 $u/k$。若 $k>0$，偏差 $z=y-u/k$ 滿足 $z'=-kz$，會衰減。",
+        "With constant input u, $y'=u-ky$. Setting the right side to zero gives equilibrium $u/k$. For $k>0$ the deviation $z=y-u/k$ satisfies $z'=-kz$ and decays."
+      ],
+      [
+        "用現時斜率前進一步得歐拉法 $y_{i+1}=y_i+h(u-ky_i)$。比較 h 和 h/2 在同一時刻的值；若 $\\lvert1-kh\\rvert$ 太大可能出現數值不穩定。",
+        "Euler steps use the current slope, $y_{i+1}=y_i+h(u-ky_i)$. Compare h with half steps at the same time. A large $\\lvert 1-kh\\rvert$ can destabilize the calculation."
+      ],
+      [
+        "二階常係數方程 $y''-y=0$ 嘗試 $e^{rt}$，代入後 $r^2-1=0$。兩個獨立解 $e^t,e^{-t}$ 可以線性組合，需要兩個足夠獨立的條件。",
+        "Try $e^{rt}$ for $y''-y=0$. Substitution gives $r^2-1=0$. Combine independent solutions $e^t,e^{-t}$ using two sufficiently independent conditions."
+      ],
+      [
+        "定義 $\\cosh t=(e^t+e^{-t})/2$ 和 $\\sinh t=(e^t-e^{-t})/2$，兩者互為導數。同一時刻給值和斜率是初值問題，在兩端給值是邊值問題。",
+        "Define $\\cosh t=(e^t+e^{-t})/2$ and $\\sinh t=(e^t-e^{-t})/2$. Each differentiates to the other. A value and slope at one time give initial data. Values at opposite ends give boundary data."
+      ]
+    ],
+    "sub": [],
+    "example": [
+      "若 $y(0)=0,y(1)=2$，寫 $y=A\\cosh t+B\\sinh t$。第一個條件令 A 為零，第二個給 $B=2/\\sinh1$，在中點約 0.887。",
+      "For $y(0)=0,y(1)=2$ write $y=A\\cosh t+B\\sinh t$. The first condition sets A to zero. The second gives $B=2/\\sinh1$, yielding about 0.887 at the midpoint."
+    ],
+    "code": "p = 10\nfrom math import sinh,exp\nn=max(1,int(p))\nfor m in [n,2*n]: print(m,(1-1/m)**m,exp(-1))\nfor i in range(n+1): print(\"xy\",i/n,2*sinh(i/n)/sinh(1))",
+    "exercise": [
+      "改解 $y''=y,\\ y(0)=3,\\ y'(0)=-1$，求 $y(1)$。",
+      "Solve $y''=y$ with $y(0)=3,\\ y'(0)=-1$ and find $y(1)$."
+    ],
+    "hint": [
+      "在零點代入雙曲函數及其導數。",
+      "Evaluate hyperbolic functions and derivatives at zero."
+    ],
+    "checks": [
+      [
+        "我能代回微分方程及條件核對解。",
+        "I can check the equation and its conditions."
+      ],
+      [
+        "我能用減半步長檢查數值。",
+        "I can compare half steps."
+      ]
+    ]
+  },
+  {
+    "id": "0.8",
+    "title": [
+      "第一行 Python 與 20 米圍欄",
+      "First Python program · A 20 m garden"
+    ],
+    "lead": [
+      "用 20 米圍欄圍起四邊。把闊度由 4 米改成 5 米，面積會增加多少？",
+      "Fence all four sides with 20 metres. How much area is gained by changing the width from 4 to 5 m?"
+    ],
+    "steps": [
+      [
+        "先畫長方形，標上長 L 和闊 w。由 $2L+2w=20$ 消去 L 得 $L=10-w$。只有 $0<w<10$ 兩邊才會是正數。",
+        "Sketch a rectangle with length L and width w. Eliminate L from $2L+2w=20$ to get $L=10-w$. Both sides are positive only for $0<w<10$."
+      ],
+      [
+        "開啟實驗室，先按「執行」。第一行 p = 4 把數值存入變數，等號作賦值。減法用 -，乘法用 *，除法用 /，乘方用 **。print 會把括號中的值寫到輸出區。",
+        "Open the lab and press Run. The first line p = 4 assigns a number to a variable. Use - for subtraction, * for multiplication, / for division and ** for powers. print writes its arguments to the output."
+      ],
+      [
+        "用 def 定義函式 area，括號內 w 接收輸入。冒號下一行縮排四格屬於函式。if 檢查條件，無效時 return None，否則 return 回傳面積。呼叫 area(p) 時 p 的數值成為 w。",
+        "Define area with def. The parameter w receives the input. Lines indented four spaces after the colon belong to the function. The if guard returns None for invalid widths. Otherwise return the area. Calling area(p) passes the value of p to w."
+      ],
+      [
+        "for 逐項讀取 range(1,10) 產生的 1 至 9，不含右端點。每次比較目前面積和已知最大值，只在較大時更新 best。輸出 xy 的兩欄是闊度與面積，實驗室會把它們連成圖。",
+        "The for loop reads 1 through 9 from range(1,10), excluding the upper bound. Compare each area with the best so far and update only on improvement. After xy the two columns give width and area. The lab plots them."
+      ],
+      [
+        "先試幾個整數只能確定候選中的優勝者。對任意實數，$A=25-(w-5)^2$，所以 5 是全域最大點。也可用 $A'=10-2w$ 在 5 左正右負來核對。",
+        "Integer trials establish the best sampled choice. For every real width $A=25-(w-5)^2$, so 5 is globally optimal. Also $A'=10-2w$ changes from positive to negative there."
+      ]
+    ],
+    "sub": [],
+    "example": [
+      "闊 4 米時另一邊 6 米，面積 24 平方米。闊 5 米時長亦為 5 米，面積 25 平方米，增加 1 平方米。把闊度改為 0 或 10，檢查程式有否拒絕。",
+      "At width 4 m, length is 6 m and area 24 m². At 5 m both sides are 5 m and area is 25 m², a gain of 1 m². Check that widths 0 and 10 are rejected."
+    ],
+    "code": "p = 4\ndef area(w):\n    if not 0 < w < 10:\n        return None\n    return w * (10-w)\n\nif area(p) is None:\n    print(\"兩邊須為正 Both sides must be positive\")\nelse:\n    print(\"長 Length (m)\", 10-p)\n    print(\"面積 Area (m^2)\", area(p))\nbest = 1\nfor w in range(1,10):\n    print(\"xy\", w, area(w))\n    if area(w) > area(best):\n        best = w\nprint(\"最佳整數闊度 Best integer width\", best)",
+    "exercise": [
+      "加入一道與闊邊平行的內欄，用料仍是 20 米。比較連續最佳闊度和只試整數闊度的結果。",
+      "Add a divider parallel to the width with the same 20 m total. Compare the continuous optimum with integer trials."
+    ],
+    "hint": [
+      "重新數長邊和闊邊，先改長度公式再改迴圈範圍。",
+      "Recount lengths and widths. Update the formula before changing the loop range."
+    ],
+    "checks": [
+      [
+        "我能寫出四邊的限制式並排除零邊長。",
+        "I can formulate the constraint and reject zero lengths."
+      ],
+      [
+        "我能修改輸入、執行、解讀及下載程式。",
+        "I can edit, run, interpret and download code."
+      ],
+      [
+        "我能分辨抽樣最佳和全域最佳。",
+        "I can distinguish sampled and global optima."
+      ]
+    ]
+  }
+]

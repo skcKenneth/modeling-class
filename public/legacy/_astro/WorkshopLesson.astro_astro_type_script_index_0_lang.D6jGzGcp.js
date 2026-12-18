@@ -1,0 +1,1 @@
+import{n as e}from"./workshop-client.toBb3M-C.js";document.querySelectorAll(`[data-workshop-lesson]`).forEach(e);

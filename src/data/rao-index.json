@@ -1,0 +1,1922 @@
+{
+ "1": {
+  "en": "Introduction to Optimization",
+  "page": 1,
+  "pdf": 19
+ },
+ "1.1": {
+  "en": "Introduction",
+  "page": 1,
+  "pdf": 19
+ },
+ "1.2": {
+  "en": "Historical Development",
+  "page": 3,
+  "pdf": 21
+ },
+ "1.3": {
+  "en": "Engineering Applications of Optimization",
+  "page": 5,
+  "pdf": 23
+ },
+ "1.4": {
+  "en": "Statement of an Optimization Problem",
+  "page": 6,
+  "pdf": 24
+ },
+ "1.4.1": {
+  "en": "Design Vector",
+  "page": 6,
+  "pdf": 24
+ },
+ "1.4.2": {
+  "en": "Design Constraints",
+  "page": 7,
+  "pdf": 25
+ },
+ "1.4.3": {
+  "en": "Constraint Surface",
+  "page": 8,
+  "pdf": 26
+ },
+ "1.4.4": {
+  "en": "Objective Function",
+  "page": 9,
+  "pdf": 27
+ },
+ "1.4.5": {
+  "en": "Objective Function Surfaces",
+  "page": 9,
+  "pdf": 27
+ },
+ "1.5": {
+  "en": "Classification of Optimization Problems",
+  "page": 14,
+  "pdf": 32
+ },
+ "1.5.1": {
+  "en": "Classification Based on the Existence of Constraints",
+  "page": 14,
+  "pdf": 32
+ },
+ "1.5.2": {
+  "en": "Classification Based on the Nature of the Design Variables",
+  "page": 15,
+  "pdf": 33
+ },
+ "1.5.3": {
+  "en": "Classification Based on the Physical Structure of the Problem",
+  "page": 16,
+  "pdf": 34
+ },
+ "1.5.4": {
+  "en": "Classification Based on the Nature of the Equations Involved",
+  "page": 19,
+  "pdf": 37
+ },
+ "1.5.5": {
+  "en": "Classification Based on the Permissible Values of the Design Variables",
+  "page": 28,
+  "pdf": 46
+ },
+ "1.5.6": {
+  "en": "Classification Based on the Deterministic Nature of the Variables",
+  "page": 29,
+  "pdf": 47
+ },
+ "1.5.7": {
+  "en": "Classification Based on the Separability of the Functions",
+  "page": 30,
+  "pdf": 48
+ },
+ "1.5.8": {
+  "en": "Classification Based on the Number of Objective Functions",
+  "page": 32,
+  "pdf": 50
+ },
+ "1.6": {
+  "en": "Optimization Techniques",
+  "page": 35,
+  "pdf": 53
+ },
+ "1.7": {
+  "en": "Engineering Optimization Literature",
+  "page": 35,
+  "pdf": 53
+ },
+ "1.8": {
+  "en": "Solution of Optimization Problems Using MATLAB",
+  "page": 36,
+  "pdf": 54
+ },
+ "1.references": {
+  "en": "References and Bibliography",
+  "page": 39,
+  "pdf": 57
+ },
+ "1.review": {
+  "en": "Review Questions",
+  "page": 45,
+  "pdf": 63
+ },
+ "1.problems": {
+  "en": "Problems",
+  "page": 46,
+  "pdf": 64
+ },
+ "2": {
+  "en": "Classical Optimization Techniques",
+  "page": 63,
+  "pdf": 81
+ },
+ "2.1": {
+  "en": "Introduction",
+  "page": 63,
+  "pdf": 81
+ },
+ "2.2": {
+  "en": "Single-Variable Optimization",
+  "page": 63,
+  "pdf": 81
+ },
+ "2.3": {
+  "en": "Multivariable Optimization with No Constraints",
+  "page": 68,
+  "pdf": 86
+ },
+ "2.3.1": {
+  "en": "Semidefinite Case",
+  "page": 73,
+  "pdf": 91
+ },
+ "2.3.2": {
+  "en": "Saddle Point",
+  "page": 73,
+  "pdf": 91
+ },
+ "2.4": {
+  "en": "Multivariable Optimization with Equality Constraints",
+  "page": 75,
+  "pdf": 93
+ },
+ "2.4.1": {
+  "en": "Solution by Direct Substitution",
+  "page": 76,
+  "pdf": 94
+ },
+ "2.4.2": {
+  "en": "Solution by the Method of Constrained Variation",
+  "page": 77,
+  "pdf": 95
+ },
+ "2.4.3": {
+  "en": "Solution by the Method of Lagrange Multipliers",
+  "page": 85,
+  "pdf": 103
+ },
+ "2.5": {
+  "en": "Multivariable Optimization with Inequality Constraints",
+  "page": 93,
+  "pdf": 111
+ },
+ "2.5.1": {
+  "en": "Kuhn–Tucker Conditions",
+  "page": 98,
+  "pdf": 116
+ },
+ "2.5.2": {
+  "en": "Constraint Qualification",
+  "page": 98,
+  "pdf": 116
+ },
+ "2.6": {
+  "en": "Convex Programming Problem",
+  "page": 104,
+  "pdf": 122
+ },
+ "2.references": {
+  "en": "References and Bibliography",
+  "page": 105,
+  "pdf": 123
+ },
+ "2.review": {
+  "en": "Review Questions",
+  "page": 105,
+  "pdf": 123
+ },
+ "2.problems": {
+  "en": "Problems",
+  "page": 106,
+  "pdf": 124
+ },
+ "3": {
+  "en": "Linear Programming I: Simplex Method",
+  "page": 119,
+  "pdf": 137
+ },
+ "3.1": {
+  "en": "Introduction",
+  "page": 119,
+  "pdf": 137
+ },
+ "3.2": {
+  "en": "Applications of Linear Programming",
+  "page": 120,
+  "pdf": 138
+ },
+ "3.3": {
+  "en": "Standard Form of a Linear Programming Problem",
+  "page": 122,
+  "pdf": 140
+ },
+ "3.4": {
+  "en": "Geometry of Linear Programming Problems",
+  "page": 124,
+  "pdf": 142
+ },
+ "3.5": {
+  "en": "Definitions and Theorems",
+  "page": 127,
+  "pdf": 145
+ },
+ "3.6": {
+  "en": "Solution of a System of Linear Simultaneous Equations",
+  "page": 133,
+  "pdf": 151
+ },
+ "3.7": {
+  "en": "Pivotal Reduction of a General System of Equations",
+  "page": 135,
+  "pdf": 153
+ },
+ "3.8": {
+  "en": "Motivation of the Simplex Method",
+  "page": 138,
+  "pdf": 156
+ },
+ "3.9": {
+  "en": "Simplex Algorithm",
+  "page": 139,
+  "pdf": 157
+ },
+ "3.9.1": {
+  "en": "Identifying an Optimal Point",
+  "page": 140,
+  "pdf": 158
+ },
+ "3.9.2": {
+  "en": "Improving a Nonoptimal Basic Feasible Solution",
+  "page": 141,
+  "pdf": 159
+ },
+ "3.10": {
+  "en": "Two Phases of the Simplex Method",
+  "page": 150,
+  "pdf": 168
+ },
+ "3.11": {
+  "en": "MATLAB Solution of LP Problems",
+  "page": 156,
+  "pdf": 174
+ },
+ "3.references": {
+  "en": "References and Bibliography",
+  "page": 158,
+  "pdf": 176
+ },
+ "3.review": {
+  "en": "Review Questions",
+  "page": 158,
+  "pdf": 176
+ },
+ "3.problems": {
+  "en": "Problems",
+  "page": 160,
+  "pdf": 178
+ },
+ "4": {
+  "en": "Linear Programming II: Additional Topics and Extensions",
+  "page": 177,
+  "pdf": 195
+ },
+ "4.1": {
+  "en": "Introduction",
+  "page": 177,
+  "pdf": 195
+ },
+ "4.2": {
+  "en": "Revised Simplex Method",
+  "page": 177,
+  "pdf": 195
+ },
+ "4.3": {
+  "en": "Duality in Linear Programming",
+  "page": 192,
+  "pdf": 210
+ },
+ "4.3.1": {
+  "en": "Symmetric Primal–Dual Relations",
+  "page": 192,
+  "pdf": 210
+ },
+ "4.3.2": {
+  "en": "General Primal–Dual Relations",
+  "page": 193,
+  "pdf": 211
+ },
+ "4.3.3": {
+  "en": "Primal–Dual Relations When the Primal Is in Standard Form",
+  "page": 193,
+  "pdf": 211
+ },
+ "4.3.4": {
+  "en": "Duality Theorems",
+  "page": 195,
+  "pdf": 213
+ },
+ "4.3.5": {
+  "en": "Dual Simplex Method",
+  "page": 195,
+  "pdf": 213
+ },
+ "4.4": {
+  "en": "Decomposition Principle",
+  "page": 200,
+  "pdf": 218
+ },
+ "4.5": {
+  "en": "Sensitivity or Postoptimality Analysis",
+  "page": 207,
+  "pdf": 225
+ },
+ "4.5.1": {
+  "en": "Changes in the Right-Hand-Side Constants bi",
+  "page": 208,
+  "pdf": 226
+ },
+ "4.5.2": {
+  "en": "Changes in the Cost Coefficients cj",
+  "page": 212,
+  "pdf": 230
+ },
+ "4.5.3": {
+  "en": "Addition of New Variables",
+  "page": 214,
+  "pdf": 232
+ },
+ "4.5.4": {
+  "en": "Changes in the Constraint Coefficients aij",
+  "page": 215,
+  "pdf": 233
+ },
+ "4.5.5": {
+  "en": "Addition of Constraints",
+  "page": 218,
+  "pdf": 236
+ },
+ "4.6": {
+  "en": "Transportation Problem",
+  "page": 220,
+  "pdf": 238
+ },
+ "4.7": {
+  "en": "Karmarkar’s Interior Method",
+  "page": 222,
+  "pdf": 240
+ },
+ "4.7.1": {
+  "en": "Statement of the Problem",
+  "page": 223,
+  "pdf": 241
+ },
+ "4.7.2": {
+  "en": "Conversion of an LP Problem into the Required Form",
+  "page": 224,
+  "pdf": 242
+ },
+ "4.7.3": {
+  "en": "Algorithm",
+  "page": 226,
+  "pdf": 244
+ },
+ "4.8": {
+  "en": "Quadratic Programming",
+  "page": 229,
+  "pdf": 247
+ },
+ "4.9": {
+  "en": "MATLAB Solutions",
+  "page": 235,
+  "pdf": 253
+ },
+ "4.references": {
+  "en": "References and Bibliography",
+  "page": 237,
+  "pdf": 255
+ },
+ "4.review": {
+  "en": "Review Questions",
+  "page": 239,
+  "pdf": 257
+ },
+ "4.problems": {
+  "en": "Problems",
+  "page": 239,
+  "pdf": 257
+ },
+ "5": {
+  "en": "Nonlinear Programming I: One-Dimensional Minimization Methods",
+  "page": 248,
+  "pdf": 266
+ },
+ "5.1": {
+  "en": "Introduction",
+  "page": 248,
+  "pdf": 266
+ },
+ "5.2": {
+  "en": "Unimodal Function",
+  "page": 253,
+  "pdf": 271
+ },
+ "5.elimination": {
+  "en": "ELIMINATION METHODS",
+  "page": 254,
+  "pdf": 272
+ },
+ "5.3": {
+  "en": "Unrestricted Search",
+  "page": 254,
+  "pdf": 272
+ },
+ "5.3.1": {
+  "en": "Search with Fixed Step Size",
+  "page": 254,
+  "pdf": 272
+ },
+ "5.3.2": {
+  "en": "Search with Accelerated Step Size",
+  "page": 255,
+  "pdf": 273
+ },
+ "5.4": {
+  "en": "Exhaustive Search",
+  "page": 256,
+  "pdf": 274
+ },
+ "5.5": {
+  "en": "Dichotomous Search",
+  "page": 257,
+  "pdf": 275
+ },
+ "5.6": {
+  "en": "Interval Halving Method",
+  "page": 260,
+  "pdf": 278
+ },
+ "5.7": {
+  "en": "Fibonacci Method",
+  "page": 263,
+  "pdf": 281
+ },
+ "5.8": {
+  "en": "Golden Section Method",
+  "page": 267,
+  "pdf": 285
+ },
+ "5.9": {
+  "en": "Comparison of Elimination Methods",
+  "page": 271,
+  "pdf": 289
+ },
+ "5.interpolation": {
+  "en": "INTERPOLATION METHODS",
+  "page": 271,
+  "pdf": 289
+ },
+ "5.10": {
+  "en": "Quadratic Interpolation Method",
+  "page": 273,
+  "pdf": 291
+ },
+ "5.11": {
+  "en": "Cubic Interpolation Method",
+  "page": 280,
+  "pdf": 298
+ },
+ "5.12": {
+  "en": "Direct Root Methods",
+  "page": 286,
+  "pdf": 304
+ },
+ "5.12.1": {
+  "en": "Newton Method",
+  "page": 286,
+  "pdf": 304
+ },
+ "5.12.2": {
+  "en": "Quasi-Newton Method",
+  "page": 288,
+  "pdf": 306
+ },
+ "5.12.3": {
+  "en": "Secant Method",
+  "page": 290,
+  "pdf": 308
+ },
+ "5.13": {
+  "en": "Practical Considerations",
+  "page": 293,
+  "pdf": 311
+ },
+ "5.13.1": {
+  "en": "How to Make the Methods Efficient and More Reliable",
+  "page": 293,
+  "pdf": 311
+ },
+ "5.13.2": {
+  "en": "Implementation in Multivariable Optimization Problems",
+  "page": 293,
+  "pdf": 311
+ },
+ "5.13.3": {
+  "en": "Comparison of Methods",
+  "page": 294,
+  "pdf": 312
+ },
+ "5.14": {
+  "en": "MATLAB Solution of One-Dimensional Minimization Problems",
+  "page": 294,
+  "pdf": 312
+ },
+ "5.references": {
+  "en": "References and Bibliography",
+  "page": 295,
+  "pdf": 313
+ },
+ "5.review": {
+  "en": "Review Questions",
+  "page": 295,
+  "pdf": 313
+ },
+ "5.problems": {
+  "en": "Problems",
+  "page": 296,
+  "pdf": 314
+ },
+ "6": {
+  "en": "Nonlinear Programming II: Unconstrained Optimization Techniques",
+  "page": 301,
+  "pdf": 319
+ },
+ "6.1": {
+  "en": "Introduction",
+  "page": 301,
+  "pdf": 319
+ },
+ "6.1.1": {
+  "en": "Classification of Unconstrained Minimization Methods",
+  "page": 304,
+  "pdf": 322
+ },
+ "6.1.2": {
+  "en": "General Approach",
+  "page": 305,
+  "pdf": 323
+ },
+ "6.1.3": {
+  "en": "Rate of Convergence",
+  "page": 305,
+  "pdf": 323
+ },
+ "6.1.4": {
+  "en": "Scaling of Design Variables",
+  "page": 305,
+  "pdf": 323
+ },
+ "6.direct": {
+  "en": "DIRECT SEARCH METHODS",
+  "page": 309,
+  "pdf": 327
+ },
+ "6.2": {
+  "en": "Random Search Methods",
+  "page": 309,
+  "pdf": 327
+ },
+ "6.2.1": {
+  "en": "Random Jumping Method",
+  "page": 311,
+  "pdf": 329
+ },
+ "6.2.2": {
+  "en": "Random Walk Method",
+  "page": 312,
+  "pdf": 330
+ },
+ "6.2.3": {
+  "en": "Random Walk Method with Direction Exploitation",
+  "page": 313,
+  "pdf": 331
+ },
+ "6.2.4": {
+  "en": "Advantages of Random Search Methods",
+  "page": 314,
+  "pdf": 332
+ },
+ "6.3": {
+  "en": "Grid Search Method",
+  "page": 314,
+  "pdf": 332
+ },
+ "6.4": {
+  "en": "Univariate Method",
+  "page": 315,
+  "pdf": 333
+ },
+ "6.5": {
+  "en": "Pattern Directions",
+  "page": 318,
+  "pdf": 336
+ },
+ "6.6": {
+  "en": "Powell’s Method",
+  "page": 319,
+  "pdf": 337
+ },
+ "6.6.1": {
+  "en": "Conjugate Directions",
+  "page": 319,
+  "pdf": 337
+ },
+ "6.6.2": {
+  "en": "Algorithm",
+  "page": 323,
+  "pdf": 341
+ },
+ "6.7": {
+  "en": "Simplex Method",
+  "page": 328,
+  "pdf": 346
+ },
+ "6.7.1": {
+  "en": "Reflection",
+  "page": 328,
+  "pdf": 346
+ },
+ "6.7.2": {
+  "en": "Expansion",
+  "page": 331,
+  "pdf": 349
+ },
+ "6.7.3": {
+  "en": "Contraction",
+  "page": 332,
+  "pdf": 350
+ },
+ "6.descent": {
+  "en": "INDIRECT SEARCH (DESCENT) METHODS",
+  "page": 335,
+  "pdf": 353
+ },
+ "6.8": {
+  "en": "Gradient of a Function",
+  "page": 335,
+  "pdf": 353
+ },
+ "6.8.1": {
+  "en": "Evaluation of the Gradient",
+  "page": 337,
+  "pdf": 355
+ },
+ "6.8.2": {
+  "en": "Rate of Change of a Function along a Direction",
+  "page": 338,
+  "pdf": 356
+ },
+ "6.9": {
+  "en": "Steepest Descent (Cauchy) Method",
+  "page": 339,
+  "pdf": 357
+ },
+ "6.10": {
+  "en": "Conjugate Gradient (Fletcher–Reeves) Method",
+  "page": 341,
+  "pdf": 359
+ },
+ "6.10.1": {
+  "en": "Development of the Fletcher–Reeves Method",
+  "page": 342,
+  "pdf": 360
+ },
+ "6.10.2": {
+  "en": "Fletcher–Reeves Method",
+  "page": 343,
+  "pdf": 361
+ },
+ "6.11": {
+  "en": "Newton’s Method",
+  "page": 345,
+  "pdf": 363
+ },
+ "6.12": {
+  "en": "Marquardt Method",
+  "page": 348,
+  "pdf": 366
+ },
+ "6.13": {
+  "en": "Quasi-Newton Methods",
+  "page": 350,
+  "pdf": 368
+ },
+ "6.13.1": {
+  "en": "Rank 1 Updates",
+  "page": 351,
+  "pdf": 369
+ },
+ "6.13.2": {
+  "en": "Rank 2 Updates",
+  "page": 352,
+  "pdf": 370
+ },
+ "6.14": {
+  "en": "Davidon–Fletcher–Powell Method",
+  "page": 354,
+  "pdf": 372
+ },
+ "6.15": {
+  "en": "Broyden–Fletcher–Goldfarb–Shanno Method",
+  "page": 360,
+  "pdf": 378
+ },
+ "6.16": {
+  "en": "Test Functions",
+  "page": 363,
+  "pdf": 381
+ },
+ "6.17": {
+  "en": "MATLAB Solution of Unconstrained Optimization Problems",
+  "page": 365,
+  "pdf": 383
+ },
+ "6.references": {
+  "en": "References and Bibliography",
+  "page": 366,
+  "pdf": 384
+ },
+ "6.review": {
+  "en": "Review Questions",
+  "page": 368,
+  "pdf": 386
+ },
+ "6.problems": {
+  "en": "Problems",
+  "page": 370,
+  "pdf": 388
+ },
+ "7": {
+  "en": "Nonlinear Programming III: Constrained Optimization Techniques",
+  "page": 380,
+  "pdf": 398
+ },
+ "7.1": {
+  "en": "Introduction",
+  "page": 380,
+  "pdf": 398
+ },
+ "7.2": {
+  "en": "Characteristics of a Constrained Problem",
+  "page": 380,
+  "pdf": 398
+ },
+ "7.direct": {
+  "en": "DIRECT METHODS",
+  "page": 383,
+  "pdf": 401
+ },
+ "7.3": {
+  "en": "Random Search Methods",
+  "page": 383,
+  "pdf": 401
+ },
+ "7.4": {
+  "en": "Complex Method",
+  "page": 384,
+  "pdf": 402
+ },
+ "7.5": {
+  "en": "Sequential Linear Programming",
+  "page": 387,
+  "pdf": 405
+ },
+ "7.6": {
+  "en": "Basic Approach in the Methods of Feasible Directions",
+  "page": 393,
+  "pdf": 411
+ },
+ "7.7": {
+  "en": "Zoutendijk’s Method of Feasible Directions",
+  "page": 394,
+  "pdf": 412
+ },
+ "7.7.1": {
+  "en": "Direction-Finding Problem",
+  "page": 395,
+  "pdf": 413
+ },
+ "7.7.2": {
+  "en": "Determination of Step Length",
+  "page": 398,
+  "pdf": 416
+ },
+ "7.7.3": {
+  "en": "Termination Criteria",
+  "page": 401,
+  "pdf": 419
+ },
+ "7.8": {
+  "en": "Rosen’s Gradient Projection Method",
+  "page": 404,
+  "pdf": 422
+ },
+ "7.8.1": {
+  "en": "Determination of Step Length",
+  "page": 407,
+  "pdf": 425
+ },
+ "7.9": {
+  "en": "Generalized Reduced Gradient Method",
+  "page": 412,
+  "pdf": 430
+ },
+ "7.10": {
+  "en": "Sequential Quadratic Programming",
+  "page": 422,
+  "pdf": 440
+ },
+ "7.10.1": {
+  "en": "Derivation",
+  "page": 422,
+  "pdf": 440
+ },
+ "7.10.2": {
+  "en": "Solution Procedure",
+  "page": 425,
+  "pdf": 443
+ },
+ "7.indirect": {
+  "en": "INDIRECT METHODS",
+  "page": 428,
+  "pdf": 446
+ },
+ "7.11": {
+  "en": "Transformation Techniques",
+  "page": 428,
+  "pdf": 446
+ },
+ "7.12": {
+  "en": "Basic Approach of the Penalty Function Method",
+  "page": 430,
+  "pdf": 448
+ },
+ "7.13": {
+  "en": "Interior Penalty Function Method",
+  "page": 432,
+  "pdf": 450
+ },
+ "7.14": {
+  "en": "Convex Programming Problem",
+  "page": 442,
+  "pdf": 460
+ },
+ "7.15": {
+  "en": "Exterior Penalty Function Method",
+  "page": 443,
+  "pdf": 461
+ },
+ "7.16": {
+  "en": "Extrapolation Techniques in the Interior Penalty Function Method",
+  "page": 447,
+  "pdf": 465
+ },
+ "7.16.1": {
+  "en": "Extrapolation of the Design Vector X",
+  "page": 448,
+  "pdf": 466
+ },
+ "7.16.2": {
+  "en": "Extrapolation of the Function f",
+  "page": 450,
+  "pdf": 468
+ },
+ "7.17": {
+  "en": "Extended Interior Penalty Function Methods",
+  "page": 451,
+  "pdf": 469
+ },
+ "7.17.1": {
+  "en": "Linear Extended Penalty Function Method",
+  "page": 451,
+  "pdf": 469
+ },
+ "7.17.2": {
+  "en": "Quadratic Extended Penalty Function Method",
+  "page": 452,
+  "pdf": 470
+ },
+ "7.18": {
+  "en": "Penalty Function Method for Problems with Mixed Equality and Inequality Constraints",
+  "page": 453,
+  "pdf": 471
+ },
+ "7.18.1": {
+  "en": "Interior Penalty Function Method",
+  "page": 454,
+  "pdf": 472
+ },
+ "7.18.2": {
+  "en": "Exterior Penalty Function Method",
+  "page": 455,
+  "pdf": 473
+ },
+ "7.19": {
+  "en": "Penalty Function Method for Parametric Constraints",
+  "page": 456,
+  "pdf": 474
+ },
+ "7.19.1": {
+  "en": "Parametric Constraint",
+  "page": 456,
+  "pdf": 474
+ },
+ "7.19.2": {
+  "en": "Handling Parametric Constraints",
+  "page": 457,
+  "pdf": 475
+ },
+ "7.20": {
+  "en": "Augmented Lagrange Multiplier Method",
+  "page": 459,
+  "pdf": 477
+ },
+ "7.20.1": {
+  "en": "Equality-Constrained Problems",
+  "page": 459,
+  "pdf": 477
+ },
+ "7.20.2": {
+  "en": "Inequality-Constrained Problems",
+  "page": 462,
+  "pdf": 480
+ },
+ "7.20.3": {
+  "en": "Mixed Equality–Inequality-Constrained Problems",
+  "page": 463,
+  "pdf": 481
+ },
+ "7.21": {
+  "en": "Checking the Convergence of Constrained Optimization Problems",
+  "page": 464,
+  "pdf": 482
+ },
+ "7.21.1": {
+  "en": "Perturbing the Design Vector",
+  "page": 465,
+  "pdf": 483
+ },
+ "7.21.2": {
+  "en": "Testing the Kuhn–Tucker Conditions",
+  "page": 465,
+  "pdf": 483
+ },
+ "7.22": {
+  "en": "Test Problems",
+  "page": 467,
+  "pdf": 485
+ },
+ "7.22.1": {
+  "en": "Design of a Three-Bar Truss",
+  "page": 467,
+  "pdf": 485
+ },
+ "7.22.2": {
+  "en": "Design of a Twenty-Five-Bar Space Truss",
+  "page": 468,
+  "pdf": 486
+ },
+ "7.22.3": {
+  "en": "Welded Beam Design",
+  "page": 470,
+  "pdf": 488
+ },
+ "7.22.4": {
+  "en": "Speed Reducer (Gear Train) Design",
+  "page": 472,
+  "pdf": 490
+ },
+ "7.22.5": {
+  "en": "Heat Exchanger Design",
+  "page": 473,
+  "pdf": 491
+ },
+ "7.23": {
+  "en": "MATLAB Solution of Constrained Optimization Problems",
+  "page": 474,
+  "pdf": 492
+ },
+ "7.references": {
+  "en": "References and Bibliography",
+  "page": 476,
+  "pdf": 494
+ },
+ "7.review": {
+  "en": "Review Questions",
+  "page": 478,
+  "pdf": 496
+ },
+ "7.problems": {
+  "en": "Problems",
+  "page": 480,
+  "pdf": 498
+ },
+ "8": {
+  "en": "Geometric Programming",
+  "page": 492,
+  "pdf": 510
+ },
+ "8.1": {
+  "en": "Introduction",
+  "page": 492,
+  "pdf": 510
+ },
+ "8.2": {
+  "en": "Posynomial",
+  "page": 492,
+  "pdf": 510
+ },
+ "8.3": {
+  "en": "Unconstrained Minimization Problem",
+  "page": 493,
+  "pdf": 511
+ },
+ "8.4": {
+  "en": "Solution of an Unconstrained Geometric Programming Program Using Differential Calculus",
+  "page": 493,
+  "pdf": 511
+ },
+ "8.5": {
+  "en": "Solution of an Unconstrained Geometric Programming Problem Using Arithmetic–Geometric Inequality",
+  "page": 500,
+  "pdf": 518
+ },
+ "8.6": {
+  "en": "Primal–Dual Relationship and Sufficiency Conditions in the Unconstrained Case",
+  "page": 501,
+  "pdf": 519
+ },
+ "8.7": {
+  "en": "Constrained Minimization",
+  "page": 508,
+  "pdf": 526
+ },
+ "8.8": {
+  "en": "Solution of a Constrained Geometric Programming Problem",
+  "page": 509,
+  "pdf": 527
+ },
+ "8.9": {
+  "en": "Primal and Dual Programs in the Case of Less-Than Inequalities",
+  "page": 510,
+  "pdf": 528
+ },
+ "8.10": {
+  "en": "Geometric Programming with Mixed Inequality Constraints",
+  "page": 518,
+  "pdf": 536
+ },
+ "8.11": {
+  "en": "Complementary Geometric Programming",
+  "page": 520,
+  "pdf": 538
+ },
+ "8.12": {
+  "en": "Applications of Geometric Programming",
+  "page": 525,
+  "pdf": 543
+ },
+ "8.references": {
+  "en": "References and Bibliography",
+  "page": 537,
+  "pdf": 555
+ },
+ "8.review": {
+  "en": "Review Questions",
+  "page": 539,
+  "pdf": 557
+ },
+ "8.problems": {
+  "en": "Problems",
+  "page": 540,
+  "pdf": 558
+ },
+ "9": {
+  "en": "Dynamic Programming",
+  "page": 544,
+  "pdf": 562
+ },
+ "9.1": {
+  "en": "Introduction",
+  "page": 544,
+  "pdf": 562
+ },
+ "9.2": {
+  "en": "Multistage Decision Processes",
+  "page": 545,
+  "pdf": 563
+ },
+ "9.2.1": {
+  "en": "Definition and Examples",
+  "page": 545,
+  "pdf": 563
+ },
+ "9.2.2": {
+  "en": "Representation of a Multistage Decision Process",
+  "page": 546,
+  "pdf": 564
+ },
+ "9.2.3": {
+  "en": "Conversion of a Nonserial System to a Serial System",
+  "page": 548,
+  "pdf": 566
+ },
+ "9.2.4": {
+  "en": "Types of Multistage Decision Problems",
+  "page": 548,
+  "pdf": 566
+ },
+ "9.3": {
+  "en": "Concept of Suboptimization and Principle of Optimality",
+  "page": 549,
+  "pdf": 567
+ },
+ "9.4": {
+  "en": "Computational Procedure in Dynamic Programming",
+  "page": 553,
+  "pdf": 571
+ },
+ "9.5": {
+  "en": "Example Illustrating the Calculus Method of Solution",
+  "page": 555,
+  "pdf": 573
+ },
+ "9.6": {
+  "en": "Example Illustrating the Tabular Method of Solution",
+  "page": 560,
+  "pdf": 578
+ },
+ "9.7": {
+  "en": "Conversion of a Final Value Problem into an Initial Value Problem",
+  "page": 566,
+  "pdf": 584
+ },
+ "9.8": {
+  "en": "Linear Programming as a Case of Dynamic Programming",
+  "page": 569,
+  "pdf": 587
+ },
+ "9.9": {
+  "en": "Continuous Dynamic Programming",
+  "page": 573,
+  "pdf": 591
+ },
+ "9.10": {
+  "en": "Additional Applications",
+  "page": 576,
+  "pdf": 594
+ },
+ "9.10.1": {
+  "en": "Design of Continuous Beams",
+  "page": 576,
+  "pdf": 594
+ },
+ "9.10.2": {
+  "en": "Optimal Layout (Geometry) of a Truss",
+  "page": 577,
+  "pdf": 595
+ },
+ "9.10.3": {
+  "en": "Optimal Design of a Gear Train",
+  "page": 579,
+  "pdf": 597
+ },
+ "9.10.4": {
+  "en": "Design of a Minimum-Cost Drainage System",
+  "page": 579,
+  "pdf": 597
+ },
+ "9.references": {
+  "en": "References and Bibliography",
+  "page": 581,
+  "pdf": 599
+ },
+ "9.review": {
+  "en": "Review Questions",
+  "page": 582,
+  "pdf": 600
+ },
+ "9.problems": {
+  "en": "Problems",
+  "page": 583,
+  "pdf": 601
+ },
+ "10": {
+  "en": "Integer Programming",
+  "page": 588,
+  "pdf": 606
+ },
+ "10.1": {
+  "en": "Introduction",
+  "page": 588,
+  "pdf": 606
+ },
+ "10.linear": {
+  "en": "INTEGER LINEAR PROGRAMMING",
+  "page": 589,
+  "pdf": 607
+ },
+ "10.2": {
+  "en": "Graphical Representation",
+  "page": 589,
+  "pdf": 607
+ },
+ "10.3": {
+  "en": "Gomory’s Cutting Plane Method",
+  "page": 591,
+  "pdf": 609
+ },
+ "10.3.1": {
+  "en": "Concept of a Cutting Plane",
+  "page": 591,
+  "pdf": 609
+ },
+ "10.3.2": {
+  "en": "Gomory’s Method for All-Integer Programming Problems",
+  "page": 592,
+  "pdf": 610
+ },
+ "10.3.3": {
+  "en": "Gomory’s Method for Mixed-Integer Programming Problems",
+  "page": 599,
+  "pdf": 617
+ },
+ "10.4": {
+  "en": "Balas’ Algorithm for Zero–One Programming Problems",
+  "page": 604,
+  "pdf": 622
+ },
+ "10.nonlinear": {
+  "en": "INTEGER NONLINEAR PROGRAMMING",
+  "page": 606,
+  "pdf": 624
+ },
+ "10.5": {
+  "en": "Integer Polynomial Programming",
+  "page": 606,
+  "pdf": 624
+ },
+ "10.5.1": {
+  "en": "Representation of an Integer Variable by an Equivalent System of Binary Variables",
+  "page": 607,
+  "pdf": 625
+ },
+ "10.5.2": {
+  "en": "Conversion of a Zero–One Polynomial Programming Problem into a Zero–One LP Problem",
+  "page": 608,
+  "pdf": 626
+ },
+ "10.6": {
+  "en": "Branch-and-Bound Method",
+  "page": 609,
+  "pdf": 627
+ },
+ "10.7": {
+  "en": "Sequential Linear Discrete Programming",
+  "page": 614,
+  "pdf": 632
+ },
+ "10.8": {
+  "en": "Generalized Penalty Function Method",
+  "page": 619,
+  "pdf": 637
+ },
+ "10.9": {
+  "en": "Solution of Binary Programming Problems Using MATLAB",
+  "page": 624,
+  "pdf": 642
+ },
+ "10.references": {
+  "en": "References and Bibliography",
+  "page": 625,
+  "pdf": 643
+ },
+ "10.review": {
+  "en": "Review Questions",
+  "page": 626,
+  "pdf": 644
+ },
+ "10.problems": {
+  "en": "Problems",
+  "page": 627,
+  "pdf": 645
+ },
+ "11": {
+  "en": "Stochastic Programming",
+  "page": 632,
+  "pdf": 650
+ },
+ "11.1": {
+  "en": "Introduction",
+  "page": 632,
+  "pdf": 650
+ },
+ "11.2": {
+  "en": "Basic Concepts of Probability Theory",
+  "page": 632,
+  "pdf": 650
+ },
+ "11.2.1": {
+  "en": "Definition of Probability",
+  "page": 632,
+  "pdf": 650
+ },
+ "11.2.2": {
+  "en": "Random Variables and Probability Density Functions",
+  "page": 633,
+  "pdf": 651
+ },
+ "11.2.3": {
+  "en": "Mean and Standard Deviation",
+  "page": 635,
+  "pdf": 653
+ },
+ "11.2.4": {
+  "en": "Function of a Random Variable",
+  "page": 638,
+  "pdf": 656
+ },
+ "11.2.5": {
+  "en": "Jointly Distributed Random Variables",
+  "page": 639,
+  "pdf": 657
+ },
+ "11.2.6": {
+  "en": "Covariance and Correlation",
+  "page": 640,
+  "pdf": 658
+ },
+ "11.2.7": {
+  "en": "Functions of Several Random Variables",
+  "page": 640,
+  "pdf": 658
+ },
+ "11.2.8": {
+  "en": "Probability Distributions",
+  "page": 643,
+  "pdf": 661
+ },
+ "11.2.9": {
+  "en": "Central Limit Theorem",
+  "page": 647,
+  "pdf": 665
+ },
+ "11.3": {
+  "en": "Stochastic Linear Programming",
+  "page": 647,
+  "pdf": 665
+ },
+ "11.4": {
+  "en": "Stochastic Nonlinear Programming",
+  "page": 652,
+  "pdf": 670
+ },
+ "11.4.1": {
+  "en": "Objective Function",
+  "page": 652,
+  "pdf": 670
+ },
+ "11.4.2": {
+  "en": "Constraints",
+  "page": 653,
+  "pdf": 671
+ },
+ "11.5": {
+  "en": "Stochastic Geometric Programming",
+  "page": 659,
+  "pdf": 677
+ },
+ "11.references": {
+  "en": "References and Bibliography",
+  "page": 661,
+  "pdf": 679
+ },
+ "11.review": {
+  "en": "Review Questions",
+  "page": 662,
+  "pdf": 680
+ },
+ "11.problems": {
+  "en": "Problems",
+  "page": 663,
+  "pdf": 681
+ },
+ "12": {
+  "en": "Optimal Control and Optimality Criteria Methods",
+  "page": 668,
+  "pdf": 686
+ },
+ "12.1": {
+  "en": "Introduction",
+  "page": 668,
+  "pdf": 686
+ },
+ "12.2": {
+  "en": "Calculus of Variations",
+  "page": 668,
+  "pdf": 686
+ },
+ "12.2.1": {
+  "en": "Introduction",
+  "page": 668,
+  "pdf": 686
+ },
+ "12.2.2": {
+  "en": "Problem of Calculus of Variations",
+  "page": 669,
+  "pdf": 687
+ },
+ "12.2.3": {
+  "en": "Lagrange Multipliers and Constraints",
+  "page": 675,
+  "pdf": 693
+ },
+ "12.2.4": {
+  "en": "Generalization",
+  "page": 678,
+  "pdf": 696
+ },
+ "12.3": {
+  "en": "Optimal Control Theory",
+  "page": 678,
+  "pdf": 696
+ },
+ "12.3.1": {
+  "en": "Necessary Conditions for Optimal Control",
+  "page": 679,
+  "pdf": 697
+ },
+ "12.3.2": {
+  "en": "Necessary Conditions for a General Problem",
+  "page": 681,
+  "pdf": 699
+ },
+ "12.4": {
+  "en": "Optimality Criteria Methods",
+  "page": 683,
+  "pdf": 701
+ },
+ "12.4.1": {
+  "en": "Optimality Criteria with a Single Displacement Constraint",
+  "page": 683,
+  "pdf": 701
+ },
+ "12.4.2": {
+  "en": "Optimality Criteria with Multiple Displacement Constraints",
+  "page": 684,
+  "pdf": 702
+ },
+ "12.4.3": {
+  "en": "Reciprocal Approximations",
+  "page": 685,
+  "pdf": 703
+ },
+ "12.references": {
+  "en": "References and Bibliography",
+  "page": 689,
+  "pdf": 707
+ },
+ "12.review": {
+  "en": "Review Questions",
+  "page": 689,
+  "pdf": 707
+ },
+ "12.problems": {
+  "en": "Problems",
+  "page": 690,
+  "pdf": 708
+ },
+ "13": {
+  "en": "Modern Methods of Optimization",
+  "page": 693,
+  "pdf": 711
+ },
+ "13.1": {
+  "en": "Introduction",
+  "page": 693,
+  "pdf": 711
+ },
+ "13.2": {
+  "en": "Genetic Algorithms",
+  "page": 694,
+  "pdf": 712
+ },
+ "13.2.1": {
+  "en": "Introduction",
+  "page": 694,
+  "pdf": 712
+ },
+ "13.2.2": {
+  "en": "Representation of Design Variables",
+  "page": 694,
+  "pdf": 712
+ },
+ "13.2.3": {
+  "en": "Representation of Objective Function and Constraints",
+  "page": 696,
+  "pdf": 714
+ },
+ "13.2.4": {
+  "en": "Genetic Operators",
+  "page": 697,
+  "pdf": 715
+ },
+ "13.2.5": {
+  "en": "Algorithm",
+  "page": 701,
+  "pdf": 719
+ },
+ "13.2.6": {
+  "en": "Numerical Results",
+  "page": 702,
+  "pdf": 720
+ },
+ "13.3": {
+  "en": "Simulated Annealing",
+  "page": 702,
+  "pdf": 720
+ },
+ "13.3.1": {
+  "en": "Introduction",
+  "page": 702,
+  "pdf": 720
+ },
+ "13.3.2": {
+  "en": "Procedure",
+  "page": 703,
+  "pdf": 721
+ },
+ "13.3.3": {
+  "en": "Algorithm",
+  "page": 704,
+  "pdf": 722
+ },
+ "13.3.4": {
+  "en": "Features of the Method",
+  "page": 705,
+  "pdf": 723
+ },
+ "13.3.5": {
+  "en": "Numerical Results",
+  "page": 705,
+  "pdf": 723
+ },
+ "13.4": {
+  "en": "Particle Swarm Optimization",
+  "page": 708,
+  "pdf": 726
+ },
+ "13.4.1": {
+  "en": "Introduction",
+  "page": 708,
+  "pdf": 726
+ },
+ "13.4.2": {
+  "en": "Computational Implementation of PSO",
+  "page": 709,
+  "pdf": 727
+ },
+ "13.4.3": {
+  "en": "Improvement to the Particle Swarm Optimization Method",
+  "page": 710,
+  "pdf": 728
+ },
+ "13.4.4": {
+  "en": "Solution of the Constrained Optimization Problem",
+  "page": 711,
+  "pdf": 729
+ },
+ "13.5": {
+  "en": "Ant Colony Optimization",
+  "page": 714,
+  "pdf": 732
+ },
+ "13.5.1": {
+  "en": "Basic Concept",
+  "page": 714,
+  "pdf": 732
+ },
+ "13.5.2": {
+  "en": "Ant Searching Behavior",
+  "page": 715,
+  "pdf": 733
+ },
+ "13.5.3": {
+  "en": "Path Retracing and Pheromone Updating",
+  "page": 715,
+  "pdf": 733
+ },
+ "13.5.4": {
+  "en": "Pheromone Trail Evaporation",
+  "page": 716,
+  "pdf": 734
+ },
+ "13.5.5": {
+  "en": "Algorithm",
+  "page": 717,
+  "pdf": 735
+ },
+ "13.6": {
+  "en": "Optimization of Fuzzy Systems",
+  "page": 722,
+  "pdf": 740
+ },
+ "13.6.1": {
+  "en": "Fuzzy Set Theory",
+  "page": 722,
+  "pdf": 740
+ },
+ "13.6.2": {
+  "en": "Optimization of Fuzzy Systems",
+  "page": 725,
+  "pdf": 743
+ },
+ "13.6.3": {
+  "en": "Computational Procedure",
+  "page": 726,
+  "pdf": 744
+ },
+ "13.6.4": {
+  "en": "Numerical Results",
+  "page": 727,
+  "pdf": 745
+ },
+ "13.7": {
+  "en": "Neural-Network-Based Optimization",
+  "page": 727,
+  "pdf": 745
+ },
+ "13.references": {
+  "en": "References and Bibliography",
+  "page": 730,
+  "pdf": 748
+ },
+ "13.review": {
+  "en": "Review Questions",
+  "page": 732,
+  "pdf": 750
+ },
+ "13.problems": {
+  "en": "Problems",
+  "page": 734,
+  "pdf": 752
+ },
+ "14": {
+  "en": "Practical Aspects of Optimization",
+  "page": 737,
+  "pdf": 755
+ },
+ "14.1": {
+  "en": "Introduction",
+  "page": 737,
+  "pdf": 755
+ },
+ "14.2": {
+  "en": "Reduction of Size of an Optimization Problem",
+  "page": 737,
+  "pdf": 755
+ },
+ "14.2.1": {
+  "en": "Reduced Basis Technique",
+  "page": 737,
+  "pdf": 755
+ },
+ "14.2.2": {
+  "en": "Design Variable Linking Technique",
+  "page": 738,
+  "pdf": 756
+ },
+ "14.3": {
+  "en": "Fast Reanalysis Techniques",
+  "page": 740,
+  "pdf": 758
+ },
+ "14.3.1": {
+  "en": "Incremental Response Approach",
+  "page": 740,
+  "pdf": 758
+ },
+ "14.3.2": {
+  "en": "Basis Vector Approach",
+  "page": 743,
+  "pdf": 761
+ },
+ "14.4": {
+  "en": "Derivatives of Static Displacements and Stresses",
+  "page": 745,
+  "pdf": 763
+ },
+ "14.5": {
+  "en": "Derivatives of Eigenvalues and Eigenvectors",
+  "page": 747,
+  "pdf": 765
+ },
+ "14.5.1": {
+  "en": "Derivatives of λi",
+  "page": 747,
+  "pdf": 765
+ },
+ "14.5.2": {
+  "en": "Derivatives of Yi",
+  "page": 748,
+  "pdf": 766
+ },
+ "14.6": {
+  "en": "Derivatives of Transient Response",
+  "page": 749,
+  "pdf": 767
+ },
+ "14.7": {
+  "en": "Sensitivity of Optimum Solution to Problem Parameters",
+  "page": 751,
+  "pdf": 769
+ },
+ "14.7.1": {
+  "en": "Sensitivity Equations Using Kuhn–Tucker Conditions",
+  "page": 752,
+  "pdf": 770
+ },
+ "14.7.2": {
+  "en": "Sensitivity Equations Using the Concept of Feasible Direction",
+  "page": 754,
+  "pdf": 772
+ },
+ "14.8": {
+  "en": "Multilevel Optimization",
+  "page": 755,
+  "pdf": 773
+ },
+ "14.8.1": {
+  "en": "Basic Idea",
+  "page": 755,
+  "pdf": 773
+ },
+ "14.8.2": {
+  "en": "Method",
+  "page": 756,
+  "pdf": 774
+ },
+ "14.9": {
+  "en": "Parallel Processing",
+  "page": 760,
+  "pdf": 778
+ },
+ "14.10": {
+  "en": "Multiobjective Optimization",
+  "page": 761,
+  "pdf": 779
+ },
+ "14.10.1": {
+  "en": "Utility Function Method",
+  "page": 763,
+  "pdf": 781
+ },
+ "14.10.2": {
+  "en": "Inverted Utility Function Method",
+  "page": 764,
+  "pdf": 782
+ },
+ "14.10.3": {
+  "en": "Global Criterion Method",
+  "page": 764,
+  "pdf": 782
+ },
+ "14.10.4": {
+  "en": "Bounded Objective Function Method",
+  "page": 764,
+  "pdf": 782
+ },
+ "14.10.5": {
+  "en": "Lexicographic Method",
+  "page": 765,
+  "pdf": 783
+ },
+ "14.10.6": {
+  "en": "Goal Programming Method",
+  "page": 765,
+  "pdf": 783
+ },
+ "14.10.7": {
+  "en": "Goal Attainment Method",
+  "page": 766,
+  "pdf": 784
+ },
+ "14.11": {
+  "en": "Solution of Multiobjective Problems Using MATLAB",
+  "page": 767,
+  "pdf": 785
+ },
+ "14.references": {
+  "en": "References and Bibliography",
+  "page": 768,
+  "pdf": 786
+ },
+ "14.review": {
+  "en": "Review Questions",
+  "page": 771,
+  "pdf": 789
+ },
+ "14.problems": {
+  "en": "Problems",
+  "page": 772,
+  "pdf": 790
+ },
+ "A": {
+  "en": "Convex and Concave Functions",
+  "page": 779,
+  "pdf": 797
+ },
+ "B": {
+  "en": "Some Computational Aspects of Optimization",
+  "page": 784,
+  "pdf": 802
+ },
+ "B.1": {
+  "en": "Choice of Method",
+  "page": 784,
+  "pdf": 802
+ },
+ "B.2": {
+  "en": "Comparison of Unconstrained Methods",
+  "page": 784,
+  "pdf": 802
+ },
+ "B.3": {
+  "en": "Comparison of Constrained Methods",
+  "page": 785,
+  "pdf": 803
+ },
+ "B.4": {
+  "en": "Availability of Computer Programs",
+  "page": 786,
+  "pdf": 804
+ },
+ "B.5": {
+  "en": "Scaling of Design Variables and Constraints",
+  "page": 787,
+  "pdf": 805
+ },
+ "B.6": {
+  "en": "Computer Programs for Modern Methods of Optimization",
+  "page": 788,
+  "pdf": 806
+ },
+ "B.references": {
+  "en": "References and Bibliography",
+  "page": 789,
+  "pdf": 807
+ },
+ "C": {
+  "en": "Introduction to MATLAB",
+  "page": 791,
+  "pdf": 809
+ },
+ "C.1": {
+  "en": "Features and Special Characters",
+  "page": 791,
+  "pdf": 809
+ },
+ "C.2": {
+  "en": "Defining Matrices in MATLAB",
+  "page": 792,
+  "pdf": 810
+ },
+ "C.3": {
+  "en": "CREATING m-FILES",
+  "page": 793,
+  "pdf": 811
+ },
+ "C.4": {
+  "en": "Optimization Toolbox",
+  "page": 793,
+  "pdf": 811
+ }
+}

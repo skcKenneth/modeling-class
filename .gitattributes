@@ -1,0 +1,7 @@
+* text=auto eol=lf
+public/legacy/** -text
+public/resources/** -text
+public/math-shared/** -text
+*.pdf -text
+*.zip -text
+*.wasm -text

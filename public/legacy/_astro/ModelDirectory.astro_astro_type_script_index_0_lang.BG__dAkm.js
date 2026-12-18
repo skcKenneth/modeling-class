@@ -1,0 +1,1 @@
+import{t as e}from"./catalog-filter-controller.CyNFfFJy.js";document.querySelectorAll(`[data-catalog-kind="model"]`).forEach(e);

@@ -1,0 +1,53 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="用於模擬、數值方法、最佳化及圖像生成的可重現實驗課。"><meta name="theme-color" content="#f5f3ed"><link rel="icon" href="/modeling-class/legacy/favicon.ico?v=woven-c2" sizes="16x16 32x32 48x48 64x64"><link rel="icon" href="/modeling-class/legacy/favicon-32x32.png?v=woven-c2" sizes="32x32" type="image/png"><link rel="icon" href="/modeling-class/legacy/favicon.svg?v=woven-c2" type="image/svg+xml" sizes="any"><link rel="apple-touch-icon" href="/modeling-class/legacy/apple-touch-icon.png?v=woven-c2" sizes="180x180"><meta data-pagefind-filter="type[content]" content="教學"><meta data-pagefind-filter="search-kind[content]" content="teaching"><meta data-pagefind-filter="archived[content]" content="false"><meta data-pagefind-filter="topic[content]" content="computation-code"><link rel="canonical" href="https://skckenneth.github.io/modeling-class/legacy/zh/teaching/python-labs/"><link rel="alternate" hreflang="zh-Hant" href="https://skckenneth.github.io/modeling-class/legacy/zh/teaching/python-labs/"><link rel="alternate" hreflang="en" href="https://skckenneth.github.io/modeling-class/legacy/teaching/python-labs/"><meta property="og:title" content="建模者的 Python 實驗室 — Kenneth Cheng"><meta property="og:description" content="用於模擬、數值方法、最佳化及圖像生成的可重現實驗課。"><meta property="og:image" content="https://skckenneth.github.io/research-blog/images/og-reader.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Kenneth Cheng — Mathematics, models, and ideas"><meta property="og:type" content="website"><meta property="og:url" content="https://skckenneth.github.io/modeling-class/legacy/zh/teaching/python-labs/"><meta property="og:site_name" content="Kenneth Cheng"><meta property="og:locale" content="zh_TW"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="建模者的 Python 實驗室"><meta name="twitter:description" content="用於模擬、數值方法、最佳化及圖像生成的可重現實驗課。"><meta name="twitter:image" content="https://skckenneth.github.io/research-blog/images/og-reader.png"><meta name="twitter:image:alt" content="Kenneth Cheng — Mathematics, models, and ideas"><script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Kenneth Cheng","url":"https://skckenneth.github.io","inLanguage":"zh-Hant"}</script><title>建模者的 Python 實驗室 — Kenneth Cheng</title><link rel="stylesheet" href="/modeling-class/legacy/_astro/BaseLayout.RtEEHXwi.css"><link rel="stylesheet" href="/modeling-class/legacy/_astro/WorkshopCallout.CoHFqGXO.css"><link rel="stylesheet" href="/modeling-class/legacy/_astro/DownloadMetadata.ZvMtOSNb.css"><link rel="stylesheet" href="/modeling-class/legacy/_astro/LectureLibrary.CzzBIdAY.css"><link rel="alternate" type="application/rss+xml" title="Kenneth Cheng · 繁體中文" href="/zh/rss.xml"><link rel="stylesheet" href="/modeling-class/legacy/directory/directory.css"><link rel="stylesheet" href="/modeling-class/legacy/archive.css"></head><body data-site-refresh="reader-20261011"><a class="skip-link" href="#main">跳至主要內容</a><header class="site-header kc-head" data-pagefind-ignore>
+<div class="kc-bar">
+<a class="kc-brand" href="/zh/"><img src="/modeling-class/legacy/images/kenneth-woven-knot.svg" width="42" height="42" alt=""><span><strong>Kenneth Cheng</strong><small>網站目錄</small></span></a>
+
+<button class="menu-button kc-toggle" type="button" aria-controls="primary-nav" aria-expanded="false" aria-label="選單"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 5h20M2 12h20M2 19h20"/></svg></button>
+<nav class="kc-nav" id="primary-nav" aria-label="主要導覽"><a href="/zh/#research">學術研究</a><a href="/zh/#education">教育分享</a><a href="/zh/#teaching">數學教學</a><a href="/modeling-class/">數學建模</a><a href="/zh/#competitions">數學競賽</a></nav>
+<a class="kc-search" aria-label="選站搜尋" title="選站搜尋" href="/zh/search/"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85"><circle cx="10" cy="10" r="6.8"/><path d="M15 15l6 6"/></svg><span>搜尋</span></a>
+<a class="kc-lang language-switch" data-language-switch href="/modeling-class/legacy/teaching/python-labs/" lang="en" aria-label="Read in English">EN</a>
+</div></header><div class="mc-archive" data-pagefind-ignore><a href="/modeling-class/">← 返回建模班 · Modelling class</a><span>舊版教材 · Archive</span></div><main id="main" data-pagefind-body><nav class="breadcrumbs container" aria-label="所在位置" data-pagefind-ignore><a href="/zh/">首頁</a><span aria-hidden="true">/</span><a href="/zh/">教學</a><span aria-hidden="true">/</span><span aria-current="page">建模者的 Python 實驗室</span></nav><header class="page-head"><div class="container"><p class="eyebrow">進階 · Python 實驗</p><h1>建模者的 Python 實驗室</h1><p class="lead">用於模擬、數值方法、最佳化及圖像生成的可重現實驗課。</p></div></header><div class="container content-shell teaching-detail"><aside><dl class="metadata"><div><dt>程度</dt><dd>進階</dd></div><div><dt>形式</dt><dd>Python 實驗</dd></div><div><dt>更新</dt><dd>2026年7月28日</dd></div></dl><p class="small"><strong>共同證據循環</strong><br>問題 → 假設 → 基線 → 計算 → 驗證 → 表達。</p><div class="tag-list"><span class="tag">Python</span><span class="tag">計算</span><span class="tag">可重現性</span></div><div class="actions"><a class="button secondary" href="/zh/">返回教學總覽</a></div></aside><article class="prose"><p>這些實驗把 Python 當成測試數學論證的工具。程式從來不是起點；每個實驗先提出問題、預期的小結果，以及一項可以清楚失敗的檢查。</p>
+<h2 id="標準實驗結構">標準實驗結構</h2>
+<p>每個實驗包含七項：</p>
+<ol>
+<li><strong>問題：</strong> 用一段文字交代數學或決策問題。</li>
+<li><strong>模型卡：</strong> 變數、單位、方程、假設與預期輸出。</li>
+<li><strong>起步實驗：</strong> 所有人都可重現的確定性或固定種子運行。</li>
+<li><strong>檢查點：</strong> 手算、極限情況、守恆檢查或已知解。</li>
+<li><strong>延伸：</strong> 每次只改一個參數、假設或演算法。</li>
+<li><strong>證據產物：</strong> 由程式生成並完整標示的表或圖。</li>
+<li><strong>反思：</strong> 計算支持甚麼、在哪裡失效、下一步需甚麼資料。</li>
+</ol>
+<h2 id="實驗序列">實驗序列</h2>
+<h3 id="數值思維">數值思維</h3>
+<p>插值與簡單微分方程引入離散化、誤差、收斂，以及「曲線平滑」與「近似準確」之間的差別。<a href="/educational-blog/zh/writing/interpolation-guide/">插值導讀</a>提供概念配套。</p>
+<h3 id="動態系統">動態系統</h3>
+<p>遞推及時間步進模型展示局部規則如何形成軌跡。學生比較步長、檢查穩定性，並解釋數值結果為何改變。</p>
+<h3 id="模擬">模擬</h3>
+<p>交通或排隊案例引入隨機種子、重複試驗、分布與信賴區間。一次運行只是一個例子；聲稱需要預先設計的一組運行。</p>
+<h3 id="空間模型">空間模型</h3>
+<p>網格環境案例引入邊界條件、擴散、參數場與數值加密。<a href="/educational-blog/zh/writing/climate-driven-dengue/">謹慎閱讀空間登革熱實驗</a>展示模型邊界如何跟隨結果。</p>
+<h3 id="最佳化與取捨">最佳化與取捨</h3>
+<p>學生把基準政策與候選改善比較，繪製取捨曲面，再測試改變假設後首選是否仍然相同。</p>
+<h2 id="三種支架">三種支架</h2>
+<ul>
+<li><strong>引導：</strong> 補全表達式並重現指定檢查。</li>
+<li><strong>結構化：</strong> 選擇參數並設計一項敏感度測試。</li>
+<li><strong>獨立：</strong> 定義延伸、論證評估指標並撰寫驗證備忘。</li>
+</ul>
+<h2 id="可重現性清單">可重現性清單</h2>
+<ul>
+<li>輸入與單位可見；</li>
+<li>程式及輸出沒有本機絕對路徑；</li>
+<li>確定性設定或種子已記錄；</li>
+<li>先保存結果，再繪圖；</li>
+<li>座標、圖例與說明交代量度內容；</li>
+<li>一條命令或清楚 notebook 次序可重生產物；</li>
+<li>README 說明預期輸出及已知限制。</li>
+</ul>
+<h2 id="評核">評核</h2>
+<p>程式風格服務於數學清晰度。最強作品未必最長，而是讓讀者可由假設追到方程、由方程追到輸出、再由輸出追到有界結論。</p><h2>繼續探索</h2><ul class="related-list"><li><a href="/modeling-class/legacy/zh/teaching/beginner-pathway/">數學建模基礎</a><span>初階 · 課程路徑</span></li><li><a href="/modeling-class/legacy/zh/teaching/competition-pathway/">建模競賽工作室</a><span>競賽 · 課程路徑</span></li><li><a href="/modeling-class/legacy/zh/teaching/instructor-resources/">教師資源與評核</a><span>教師 · 教師資源</span></li><li><a href="/math-olympiad/zh/teaching/macau-school-math-competition/">澳門校際／學界數學比賽題解資源庫（2019–2026）</a><span>競賽 · 競賽資源庫</span></li></ul></article></div></main><footer class="site-footer kc-foot" data-pagefind-ignore><div class="kc-wrap">
+<div><strong>Kenneth Cheng</strong><span>數學・模型・思考</span></div>
+<div><a href="/zh/rss.xml">綜合 RSS</a><a href="/research-blog/zh/rss.xml">Research Blog RSS</a><a href="/educational-blog/zh/rss.xml">Educational Blog RSS</a></div>
+<div><a href="mailto:sokkincheng@gmail.com">電郵</a><a href="https://github.com/skcKenneth">GitHub</a><a href="https://github.com/skcKenneth/skcKenneth.github.io">網站原始碼</a></div>
+</div></footer><script type="module" src="/modeling-class/legacy/_astro/BaseLayout.astro_astro_type_script_index_0_lang.Bnvw3UKw.js"></script></body></html>

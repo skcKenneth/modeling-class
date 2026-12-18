@@ -1,0 +1,79 @@
+[
+  {
+    "id": "beginner-pathway",
+    "zh": "數學建模基礎",
+    "en": "Foundations of Mathematical Modeling",
+    "zhPath": "legacy/zh/teaching/beginner-pathway/",
+    "enPath": "legacy/teaching/beginner-pathway/"
+  },
+  {
+    "id": "mathematical-modeling-lecture-programme",
+    "zh": "數學建模雙語教材庫",
+    "en": "Mathematical Modeling Lecture Library",
+    "zhPath": "legacy/zh/teaching/mathematical-modeling-lecture-programme/",
+    "enPath": "legacy/teaching/mathematical-modeling-lecture-programme/"
+  },
+  {
+    "id": "modeling-workshop",
+    "zh": "數學建模學習工坊",
+    "en": "Mathematical Modeling Workshop",
+    "zhPath": "legacy/zh/teaching/modeling-workshop/",
+    "enPath": "legacy/teaching/modeling-workshop/"
+  },
+  {
+    "id": "python-labs",
+    "zh": "建模者的 Python 實驗室",
+    "en": "Python Laboratories for Modelers",
+    "zhPath": "legacy/zh/teaching/python-labs/",
+    "enPath": "legacy/teaching/python-labs/"
+  },
+  {
+    "id": "model-laboratory",
+    "zh": "互動數學模型實驗室",
+    "en": "Interactive Model Laboratory",
+    "zhPath": "legacy/zh/teaching/model-laboratory/",
+    "enPath": "legacy/teaching/model-laboratory/"
+  },
+  {
+    "id": "competition-pathway",
+    "zh": "建模競賽工作室",
+    "en": "Competition Modeling Studio",
+    "zhPath": "legacy/zh/teaching/competition-pathway/",
+    "enPath": "legacy/teaching/competition-pathway/"
+  },
+  {
+    "id": "ventilation-case-clinic",
+    "zh": "案例診所：錯誤時間表下的課室通風",
+    "en": "Case Clinic: Ventilation Under a Wrong Timetable",
+    "zhPath": "legacy/zh/teaching/ventilation-case-clinic/",
+    "enPath": "legacy/teaching/ventilation-case-clinic/"
+  },
+  {
+    "id": "frontier-model-studio",
+    "zh": "前沿模型工作室",
+    "en": "Frontier Model Studio",
+    "zhPath": "legacy/zh/teaching/frontier-model-studio/",
+    "enPath": "legacy/teaching/frontier-model-studio/"
+  },
+  {
+    "id": "student-research-studio",
+    "zh": "學生研究工作室",
+    "en": "Student Research Studio",
+    "zhPath": "legacy/zh/teaching/student-research-studio/",
+    "enPath": "legacy/teaching/student-research-studio/"
+  },
+  {
+    "id": "mixing-tank",
+    "zh": "混合槽：平滑曲線就可信？",
+    "en": "Mixing tank: can a smooth curve be trusted?",
+    "zhPath": "legacy/zh/teaching/classroom-packs/mixing-tank/",
+    "enPath": "legacy/teaching/classroom-packs/mixing-tank/"
+  },
+  {
+    "id": "instructor-resources",
+    "zh": "教師資源與評核",
+    "en": "Instructor Resources and Assessment",
+    "zhPath": "legacy/zh/teaching/instructor-resources/",
+    "enPath": "legacy/teaching/instructor-resources/"
+  }
+]

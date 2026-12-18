@@ -1,0 +1,25 @@
+---
+import {url,base,palette} from '../lib/course.mjs'
+import '../styles/site.css'
+import 'katex/dist/katex.min.css'
+const {title,chapter=0}=Astro.props
+---
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8" /><meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>{title} · 數學建模班</title>
+<meta name="description" content="由高中數學起步，親自動手做建模、Python 和最優化。Bilingual modeling and optimization lessons with interactive Python labs."/>
+<link rel="canonical" href={new URL(Astro.url.pathname,Astro.site)}/>
+<link rel="icon" href={url('mark.svg')} type="image/svg+xml"/>
+</head>
+<body style={palette(chapter)} data-base={base}>
+<header><nav>
+<a class="brand" href={base}><img src={url('mark.svg')} width="40" height="40" alt=""/><span>數學建模班<small>Mathematical Modeling</small></span></a>
+<div class="navlinks"><a href={url('core/')}>共同課程<small>Core</small></a><a href={url('#tracks')}>進階方向<small>Tracks</small></a><a href={url('library/')}>教材庫<small>Library</small></a></div>
+<a class="back" href="https://skckenneth.github.io/zh/">返回個人網誌 ↗<small>Back to blog</small></a>
+</nav></header>
+<main><slot /></main>
+<footer><div>數學建模班　 /　 Mathematical Modeling</div><a href={url('library/')}>原有教材及工坊 · Archive & workshops ↗</a><a href="https://github.com/skcKenneth/modeling-class">GitHub ↗</a></footer>
+</body>
+</html>

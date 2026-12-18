@@ -1,0 +1,1 @@
+import{t as e}from"./workshop-client.toBb3M-C.js";document.querySelectorAll(`[data-workshop-index]`).forEach(e);

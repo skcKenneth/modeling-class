@@ -1,0 +1,104 @@
+// node scripts/legacy-browser.mjs <hub/dist> [course/dist | public]
+// Uses the existing Playwright Chromium install, or set CHROMIUM_PATH.
+import {chromium} from 'playwright-core'
+import {createServer} from 'node:http'
+import {readFile, stat} from 'node:fs/promises'
+import {resolve, sep, extname} from 'node:path'
+import assert from 'node:assert/strict'
+import {fileURLToPath} from 'node:url'
+const root = fileURLToPath(new URL('../', import.meta.url))
+const hub = resolve('dist')
+const course = resolve('dist')
+const base = '/modeling-class/'
+const manifest = JSON.parse(await readFile(root + 'docs/migration-manifest.json'))
+const types = {'.html':'text/html; charset=utf-8','.js':'text/javascript','.mjs':'text/javascript',
+  '.json':'application/json','.css':'text/css','.svg':'image/svg+xml','.png':'image/png',
+  '.woff2':'font/woff2','.pdf':'application/pdf','.wasm':'application/wasm'}
+const server = createServer(async (req,res)=>{
+  try {
+    const path = decodeURIComponent(new URL(req.url,'http://localhost').pathname)
+    const inCourse = path.startsWith(base)
+    const dir = inCourse ? course : hub
+    let file = resolve(dir, inCourse ? path.slice(base.length) : path.slice(1))
+    if(file!==dir && !file.startsWith(dir+sep)) throw Error('Invalid path')
+    if((await stat(file)).isDirectory()) file=resolve(file,'index.html')
+    const data = await readFile(file)
+    res.writeHead(200,{'Content-Type':types[extname(file)]||'application/octet-stream'})
+    res.end(data)
+  } catch { res.writeHead(404);res.end() }
+})
+await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve))
+const host = 'http://127.0.0.1:'+server.address().port
+
+const origin=process.env.PUBLIC_URL||host+base
+const out=process.env.ARTIFACTS
+const browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH}).catch(e=>{server.close();throw e})
+try{
+const page=await browser.newPage({viewport:{width:1366,height:870}})
+page.setDefaultTimeout(12000)
+page.on('pageerror',e=>{console.error('Page:',String(e));process.exitCode=1})
+page.on('console',m=>{if(m.type()==='error')console.log(m.text().slice(0,200))})
+const go=async u=>{const r=await page.goto(origin+u);assert(r.ok(),String(r.status())+u)}
+const snap=async name=>{if(out)await page.screenshot({path:out+'/'+name+'.png'})}
+const check=async()=>assert(await page.evaluate(()=>document.body.scrollWidth<=innerWidth+1),page.url())
+const tab=m=>page.click('[data-mode='+m+']')
+await go('')
+await snap('home');await check()
+const garden='courses/optimization/0.8/'
+await go(garden)
+await tab('present');await page.keyboard.press('ArrowRight');assert.match(await page.textContent('#number'),/^2 /)
+await snap('present')
+await tab('lab')
+await page.click('#run')
+const result=async()=>{await page.waitForSelector('#run:enabled',{timeout:100000});return page.textContent('#result')}
+assert.match(await result(),/Area \(m\^2\) 24/)
+await page.fill('#p','5')
+assert.match(await page.textContent('#result'),/Run again/)
+await page.click('#run');assert.match(await result(),/Area \(m\^2\) 25/)
+await tab('read');assert.match(await page.textContent('#values'),/25 m²/)
+await tab('lab')
+for(const n of ['0','10']){await page.fill('#p',n);assert(await page.isDisabled('#run'));assert.match(await page.textContent('#values'),/positive/)}
+await page.fill('#p','4')
+await page.fill('[data-note="1"]','Initial 草稿')
+const getFile=async ext=>{
+ const waiting=page.waitForEvent('download')
+ await page.click('[data-down="'+ext+'"]')
+ return (await waiting).path()
+}
+const notebook=JSON.parse(await readFile(await getFile('ipynb'),'utf8'))
+assert.equal(notebook.cells[1].outputs.length,0)
+assert.equal(notebook.cells[1].source.join(''),await page.inputValue('#code'))
+if(out)await (await import('node:fs/promises')).writeFile(out+'/trial.ipynb',JSON.stringify(notebook))
+const backup=await getFile('json')
+await page.fill('[data-note="1"]','replace')
+page.once('dialog',d=>d.accept())
+await page.setInputFiles('#upload',backup)
+await page.waitForFunction(()=>document.querySelector('[data-note="1"]').value==='Initial 草稿')
+await page.reload()
+assert.equal(await page.inputValue('[data-note="1"]'),'Initial 草稿')
+await page.route('**/engine/pyodide.mjs',r=>r.abort())
+await page.click('#run');assert.match(await result(),/Retry/)
+await getFile('py')
+await page.unroute('**/engine/pyodide.mjs')
+await page.click('#run');assert.match(await result(),/Area \(m\^2\) 24/)
+await snap('lab')
+await go('courses/optimization/1.4/')
+await page.click('.see a[href*="0.2/"]')
+await page.click('#return');await page.waitForURL('**/1.4/#example')
+await go('courses/optimization/3.4/#lab');await page.fill('#p','2')
+assert.match(await page.textContent('#values'),/Tied/)
+await page.setViewportSize({width:375,height:812})
+for(const path of ['',garden,'courses/optimization/','courses/optimization/2.3/','core/','library/']){
+ await go(path);await check()
+ if(path===garden){await snap('mobile');for(const m of ['present','lab','read']){await tab(m);await check()}}
+}
+if(process.env.FULL){
+ for(const p of ['core/core-03/','library/writing-02/','library/supplementary-06/','courses/optimization/14.review/','courses/optimization/C.4/']){
+  await go(p);await check();await tab('lab');await check()
+  if(p.includes('writing')){await page.selectOption('#claim','b');assert.match(await page.textContent('#feedback'),/25%/)}
+  if(p.includes('supplementary')){await page.selectOption('#sides','4');assert.match(await page.inputValue('#code'),/sides = 4/)}
+  await page.click('#run');assert.match(await result(),/Current output/)
+ }
+}
+console.log('Browser OK',origin)
+}finally{await browser.close();server.close()}

@@ -1,0 +1,1 @@
+import{t as e}from"./model-language.BrYJiv7t.js";e(document);

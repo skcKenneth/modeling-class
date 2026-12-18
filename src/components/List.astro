@@ -1,0 +1,6 @@
+---
+import {link,palette} from '../lib/course.mjs'
+const {items}=Astro.props
+---
+<div class="listing">{items.map(l=><a style={palette(l.chapter)} href={link(l.id)} data-find={[l.id,...l.title,...l.sub.flatMap(s=>[s.id,...s.title])].join(' ')}>
+<b>{l.id}</b><span>{l.title[0]}<small lang="en">{l.title[1]}</small></span><em>{l.section?'p. '+l.section.page:''}</em><strong>→</strong></a>)}</div>

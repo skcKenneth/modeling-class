@@ -1,0 +1,773 @@
+{
+ "source": "public release snapshot",
+ "source_of_truth": "ScienceProject release/public allowlist only",
+ "editorial_policy": "Published resource files are limited to the reviewed manifest. Edit page bodies separately.",
+ "resource": {
+  "slug": "mathematical-modeling-lecture-materials",
+  "revision_date": "2026-08-20",
+  "unit_count": 27
+ },
+ "assets": [
+  {
+   "filename": "manifest.json",
+   "public_path": "/modeling-class/resources/mathematical-modeling-lecture-materials/manifest.json",
+   "sha256": "20d8406a0c49430ec2fe5638044cd7d7a0b6cb050f12a4df3c223b711f780c8b",
+   "bytes": 78161,
+   "status": "current",
+   "managed": true
+  },
+  {
+   "filename": "documents/notes-en/lecture-01-notes-en.pdf",
+   "public_path": "/modeling-class/resources/mathematical-modeling-lecture-materials/documents/notes-en/lecture-01-notes-en.pdf",
+   "sha256": "6ed6b1fc4ab46c5ced46f6eb1608c639655f06766b25bf2fe2af1da0754efc8c",
+   "bytes": 106854,
+   "status": "current",
+   "managed": true
+  },
+  {
+   "filename": "documents/notes-zh-hant/lecture-01-notes-zh-hant.pdf",
+   "public_path": "/modeling-class/resources/mathematical-modeling-lecture-materials/documents/notes-zh-hant/lecture-01-notes-zh-hant.pdf",
+   "sha256": "66f70e40fd8e9b6e5cd4e521d0a3babf9962136bfde1a60562788482a1adeff4",
+   "bytes": 363948,
+   "status": "current",
+   "managed": true
+  },
+  {
+   "filename": "documents/slides-en/lecture-01-slides-en.pdf",
+   "public_path": "/modeling-class/resources/mathematical-modeling-lecture-materials/documents/slides-en/lecture-01-slides-en.pdf",
+   "sha256": "d4d3acbd131bc6dbd2aaea10360df8857c6c70466b1317b1ff8bf251eb755f22",
+   "bytes": 110497,
+   "status": "current",
+   "managed": true
+  },
+  {
+   "filename": "documents/notes-en/lecture-02-notes-en.pdf",
+   "public_path": "/modeling-class/resources/mathematical-modeling-lecture-materials/documents/notes-en/lecture-02-notes-en.pdf",
+   "sha256": "39f570eab505cfd22afcc6d4a7e98756bafb7168c0a1c45f52f53abca354e8b1",
+   "bytes": 110990,
+   "status": "current",
+   "managed": true
+  },
+  {
+   "filename": "documents/notes-zh-hant/lecture-02-notes-zh-hant.pdf",
+   "public_path": "/modeling-class/resources/mathematical-modeling-lecture-materials/documents/notes-zh-hant/lecture-02-notes-zh-hant.pdf",
+   "sha256": "e0f726d26586c493314fa35068e38fbf61abded28d502614e0a97dbf1f541a5b",
+   "bytes": 360834,
+   "status": "current",
+   "managed": true
+  },
+  {
+   "filename": "documents/slides-en/lecture-02-slides-en.pdf",
+   "public_path": "/modeling-class/resources/mathematical-modeling-lecture-materials/documents/slides-en/lecture-02-slides-en.pdf",
+   "sha256": "ea73877767ccf720d71ce0c10a83d1ed32c77679935c3c072f8527f1d9474ed2",
+   "bytes": 102101,
+   "status": "current",
+   "managed": true
+  },
+  {
+   "filename": "documents/notes-en/lecture-03-notes-en.pdf",
+   "public_path": "/modeling-class/resources/mathematical-modeling-lecture-materials/documents/notes-en/lecture-03-notes-en.pdf",
+   "sha256": "631bed31efc25cde085b4d7a700549966c453d701e660a327de0678aa26d0b41",
+   "bytes": 120052,
+   "status": "current",
+   "managed": true
+  },
+  {
+   "filename": "documents/notes-zh-hant/lecture-03-notes-zh-hant.pdf",
+   "public_path": "/modeling-class/resources/mathematical-modeling-lecture-materials/documents/notes-zh-hant/lecture-03-notes-zh-hant.pdf",
+   "sha256": "0afcddf0a8be1e1e4481a4f9082f5b87670fe6edf9dfd4f4838157600781c030",
+   "bytes": 358459,
+   "status": "current",
+   "managed": true
+  },
+  {
+   "filename": "documents/slides-en/lecture-03-slides-en.pdf",
+   "public_path": "/modeling-class/resources/mathematical-modeling-lecture-materials/documents/slides-en/lecture-03-slides-en.pdf",
+   "sha256": "46edee9f8caeb68f2bf2da3021e1479c4f13ffc6aa67a5754f931bd18a85e778",
+   "bytes": 114108,
+   "status": "current",
+   "managed": true
+  },
+  {
+   "filename": "documents/notes-en/lecture-04-notes-en.pdf",
+   "public_path": "/modeling-class/resources/mathematical-modeling-lecture-materials/documents/notes-en/lecture-04-notes-en.pdf",
+   "sha256": "08d4921f844ad17ae7f41876b28a336df6489c849a0926f7b7f6b03f3c26d6f9",
+   "bytes": 113154,
+   "status": "current",
+   "managed": true
+  },
+  {
+   "filename": "documents/notes-zh-hant/lecture-04-notes-zh-hant.pdf",
+   "public_path": "/modeling-class/resources/mathematical-modeling-lecture-materials/documents/notes-zh-hant/lecture-04-notes-zh-hant.pdf",
+   "sha256": "203f73a549b9fa9cda92dad97cf407cd9051fcf02339cdc0b69dace8f6963794",
+   "bytes": 346537,
+   "status": "current",
+   "managed": true
+  },
+  {
+   "filename": "documents/slides-en/lecture-04-slides-en.pdf",
+   "public_path": "/modeling-class/resources/mathematical-modeling-lecture-materials/documents/slides-en/lecture-04-slides-en.pdf",
+   "sha256": "fd90f9357192ee6b67d0e08c174b92077fe1eedfe32e4c9d1edc864726761b63",
+   "bytes": 114423,
+   "status": "current",
+   "managed": true
+  },
+  {
+   "filename": "documents/notes-en/lecture-05-notes-en.pdf",
+   "public_path": "/modeling-class/resources/mathematical-modeling-lecture-materials/documents/notes-en/lecture-05-notes-en.pdf",
+   "sha256": "60e6079b9a96b3733ce3900789ef4f72b8a6b5483b7ed4df4924b57f6c9f609d",
+   "bytes": 103093,
+   "status": "current",
+   "managed": true
+  },
+  {
+   "filename": "documents/notes-zh-hant/lecture-05-notes-zh-hant.pdf",
+   "public_path": "/modeling-class/resources/mathematical-modeling-lecture-materials/documents/notes-zh-hant/lecture-05-notes-zh-hant.pdf",
+   "sha256": "ed5e98f7378625a22555b7da781d090f739023a8a7e7dae8e3763986f336ab3f",
+   "bytes": 341899,
+   "status": "current",
+   "managed": true
+  },
+  {
+   "filename": "documents/slides-en/lecture-05-slides-en.pdf",
+   "public_path": "/modeling-class/resources/mathematical-modeling-lecture-materials/documents/slides-en/lecture-05-slides-en.pdf",
+   "sha256": "da33e0524e6540bb03e8f6af46d5db99886cfdd3c25716475ed5babc4cb5225f",
+   "bytes": 98736,
+   "status": "current",
+   "managed": true
+  },
+  {
+   "filename": "documents/notes-en/lecture-06-notes-en.pdf",
+   "public_path": "/modeling-class/resources/mathematical-modeling-lecture-materials/documents/notes-en/lecture-06-notes-en.pdf",
+   "sha256": "89ae3c2da3ca6bde54552dad958fd1121659927cd38b71b45ad3d1c5a1dc89f8",
+   "bytes": 115457,
+   "status": "current",
+   "managed": true
+  },
+  {
+   "filename": "documents/notes-zh-hant/lecture-06-notes-zh-hant.pdf",
+   "public_path": "/modeling-class/resources/mathematical-modeling-lecture-materials/documents/notes-zh-hant/lecture-06-notes-zh-hant.pdf",
+   "sha256": "569fd161eb106f294a7f79c7b99f4341d4506e03c85514de12803a7b9038d16a",
+   "bytes": 373306,
+   "status": "current",
+   "managed": true
+  },
+  {
+   "filename": "documents/slides-en/lecture-06-slides-en.pdf",
+   "public_path": "/modeling-class/resources/mathematical-modeling-lecture-materials/documents/slides-en/lecture-06-slides-en.pdf",
+   "sha256": "f850d655dd5f8fdb1df16d907d6cd71beb561796e170ebaf522256568baeeed4",
+   "bytes": 109951,
+   "status": "current",
+   "managed": true
+  },
+  {
+   "filename": "documents/notes-en/lecture-07-notes-en.pdf",
+   "public_path": "/modeling-class/resources/mathematical-modeling-lecture-materials/documents/notes-en/lecture-07-notes-en.pdf",
+   "sha256": "6a0216ecb1b7df2c75b87d6cfa490a922829cc7713d2c412de4a14cea1f390ab",
+   "bytes": 114977,
+   "status": "current",
+   "managed": true
+  },
+  {
+   "filename": "documents/notes-zh-hant/lecture-07-notes-zh-hant.pdf",
+   "public_path": "/modeling-class/resources/mathematical-modeling-lecture-materials/documents/notes-zh-hant/lecture-07-notes-zh-hant.pdf",
+   "sha256": "0c5e85ba192152fc73a9c9039c5d9fc1b6521d0b4068201d1e10791193b3454f",
+   "bytes": 387310,
+   "status": "current",
+   "managed": true
+  },
+  {
+   "filename": "documents/slides-en/lecture-07-slides-en.pdf",
+   "public_path": "/modeling-class/resources/mathematical-modeling-lecture-materials/documents/slides-en/lecture-07-slides-en.pdf",
+   "sha256": "690e1aae4ddf0c08d4863b62df7000c7358d03c16384f31820d5e772f3486d43",
+   "bytes": 108942,
+   "status": "current",
+   "managed": true
+  },
+  {
+   "filename": "documents/notes-en/lecture-08-notes-en.pdf",
+   "public_path": "/modeling-class/resources/mathematical-modeling-lecture-materials/documents/notes-en/lecture-08-notes-en.pdf",
+   "sha256": "9045d14f0fa4472b0f0fe804f2458373ba1723e508e49c37b335301efa779fd0",
+   "bytes": 100931,
+   "status": "current",
+   "managed": true
+  },
+  {
+   "filename": "documents/notes-zh-hant/lecture-08-notes-zh-hant.pdf",
+   "public_path": "/modeling-class/resources/mathematical-modeling-lecture-materials/documents/notes-zh-hant/lecture-08-notes-zh-hant.pdf",
+   "sha256": "9ae32d606573c39bb384712845e1c81e17a433fb1725d5d312f20f168db4affd",
+   "bytes": 380399,
+   "status": "current",
+   "managed": true
+  },
+  {
+   "filename": "documents/slides-en/lecture-08-slides-en.pdf",
+   "public_path": "/modeling-class/resources/mathematical-modeling-lecture-materials/documents/slides-en/lecture-08-slides-en.pdf",
+   "sha256": "a7c1f1249e4f16e17b4380637819db22663aff7b5fe416ef84d7b606fd57de3b",
+   "bytes": 102128,
+   "status": "current",
+   "managed": true
+  },
+  {
+   "filename": "documents/notes-en/lecture-09-notes-en.pdf",
+   "public_path": "/modeling-class/resources/mathematical-modeling-lecture-materials/documents/notes-en/lecture-09-notes-en.pdf",
+   "sha256": "cac0002248ae83c45cc40dcd247e9d846c6c0ae208a945c07c50bcaec2fe2d6c",
+   "bytes": 128731,
+   "status": "current",
+   "managed": true
+  },
+  {
+   "filename": "documents/notes-zh-hant/lecture-09-notes-zh-hant.pdf",
+   "public_path": "/modeling-class/resources/mathematical-modeling-lecture-materials/documents/notes-zh-hant/lecture-09-notes-zh-hant.pdf",
+   "sha256": "664bc953bdd00920d1be00262e221c48f6c5db1af4268101d9306be44fafe490",
+   "bytes": 412957,
+   "status": "current",
+   "managed": true
+  },
+  {
+   "filename": "documents/slides-en/lecture-09-slides-en.pdf",
+   "public_path": "/modeling-class/resources/mathematical-modeling-lecture-materials/documents/slides-en/lecture-09-slides-en.pdf",
+   "sha256": "79533c6e8227cde5572968579dd0f0ec5a26a58990e6259fd2bd7a1c82162da8",
+   "bytes": 133564,
+   "status": "current",
+   "managed": true
+  },
+  {
+   "filename": "documents/notes-en/lecture-10-notes-en.pdf",
+   "public_path": "/modeling-class/resources/mathematical-modeling-lecture-materials/documents/notes-en/lecture-10-notes-en.pdf",
+   "sha256": "997c50e0240e3759b321896aab7061520ee7b9e3176f6a0a55081fb86b0f1612",
+   "bytes": 130730,
+   "status": "current",
+   "managed": true
+  },
+  {
+   "filename": "documents/notes-zh-hant/lecture-10-notes-zh-hant.pdf",
+   "public_path": "/modeling-class/resources/mathematical-modeling-lecture-materials/documents/notes-zh-hant/lecture-10-notes-zh-hant.pdf",
+   "sha256": "b7ded001690d189109370d9fac99edb38cc9ca9213fc56f32709411beac41540",
+   "bytes": 410312,
+   "status": "current",
+   "managed": true
+  },
+  {
+   "filename": "documents/slides-en/lecture-10-slides-en.pdf",
+   "public_path": "/modeling-class/resources/mathematical-modeling-lecture-materials/documents/slides-en/lecture-10-slides-en.pdf",
+   "sha256": "498b281b711f0166c6f3a8113fa2c9a7f0785dc86665a2e4086052434dfa4bc4",
+   "bytes": 128085,
+   "status": "current",
+   "managed": true
+  },
+  {
+   "filename": "documents/notes-en/lecture-11-notes-en.pdf",
+   "public_path": "/modeling-class/resources/mathematical-modeling-lecture-materials/documents/notes-en/lecture-11-notes-en.pdf",
+   "sha256": "db66167ce25570ad3b90ed2230c3914b707b67b0c544d8a5152fe67aea43c51f",
+   "bytes": 110203,
+   "status": "current",
+   "managed": true
+  },
+  {
+   "filename": "documents/notes-zh-hant/lecture-11-notes-zh-hant.pdf",
+   "public_path": "/modeling-class/resources/mathematical-modeling-lecture-materials/documents/notes-zh-hant/lecture-11-notes-zh-hant.pdf",
+   "sha256": "902f4678214bc497cea3d33aae74799044926ed80caba3ce6013386d7ec4ba11",
+   "bytes": 348515,
+   "status": "current",
+   "managed": true
+  },
+  {
+   "filename": "documents/slides-en/lecture-11-slides-en.pdf",
+   "public_path": "/modeling-class/resources/mathematical-modeling-lecture-materials/documents/slides-en/lecture-11-slides-en.pdf",
+   "sha256": "90b99cd93038e7b4315060a68d29bc5928671e7407d62c9b55c9190cf8ec47cd",
+   "bytes": 107375,
+   "status": "current",
+   "managed": true
+  },
+  {
+   "filename": "documents/notes-en/lecture-12-notes-en.pdf",
+   "public_path": "/modeling-class/resources/mathematical-modeling-lecture-materials/documents/notes-en/lecture-12-notes-en.pdf",
+   "sha256": "e8021058f102fee1898b1b056416e6105f9708880ee19572ef07379cc91d07b1",
+   "bytes": 114212,
+   "status": "current",
+   "managed": true
+  },
+  {
+   "filename": "documents/notes-zh-hant/lecture-12-notes-zh-hant.pdf",
+   "public_path": "/modeling-class/resources/mathematical-modeling-lecture-materials/documents/notes-zh-hant/lecture-12-notes-zh-hant.pdf",
+   "sha256": "6c48cfaf5879a3f3a7469cde83efbc3cfef7ebbfc23cd112b2c76bf6bd01a9fa",
+   "bytes": 380668,
+   "status": "current",
+   "managed": true
+  },
+  {
+   "filename": "documents/slides-en/lecture-12-slides-en.pdf",
+   "public_path": "/modeling-class/resources/mathematical-modeling-lecture-materials/documents/slides-en/lecture-12-slides-en.pdf",
+   "sha256": "75f7e6111cd7b7de4c6ba17d922cba665837280517c6032a2bc10c5583e09281",
+   "bytes": 109233,
+   "status": "current",
+   "managed": true
+  },
+  {
+   "filename": "documents/notes-en/supplementary-01-notes-en.pdf",
+   "public_path": "/modeling-class/resources/mathematical-modeling-lecture-materials/documents/notes-en/supplementary-01-notes-en.pdf",
+   "sha256": "ae04dbbe529b934588b96daf24a674f34430e9359beb0356c5ea228bf3eefaf2",
+   "bytes": 101654,
+   "status": "current",
+   "managed": true
+  },
+  {
+   "filename": "documents/notes-zh-hant/supplementary-01-notes-zh-hant.pdf",
+   "public_path": "/modeling-class/resources/mathematical-modeling-lecture-materials/documents/notes-zh-hant/supplementary-01-notes-zh-hant.pdf",
+   "sha256": "632fabcc4938db05b33933fbfa682e55ae357334630c5054deab81301750569b",
+   "bytes": 324036,
+   "status": "current",
+   "managed": true
+  },
+  {
+   "filename": "documents/slides-en/supplementary-01-slides-en.pdf",
+   "public_path": "/modeling-class/resources/mathematical-modeling-lecture-materials/documents/slides-en/supplementary-01-slides-en.pdf",
+   "sha256": "c5d54b025ca4e82d06df7ce0b64a1ef76b3f66ac8a3c960661961e4eb9694d07",
+   "bytes": 99521,
+   "status": "current",
+   "managed": true
+  },
+  {
+   "filename": "documents/notes-en/supplementary-02-notes-en.pdf",
+   "public_path": "/modeling-class/resources/mathematical-modeling-lecture-materials/documents/notes-en/supplementary-02-notes-en.pdf",
+   "sha256": "ae8bb6dd40688037bb91e58e6ac260db750f56bcb0b551ac88dc70240e374333",
+   "bytes": 104343,
+   "status": "current",
+   "managed": true
+  },
+  {
+   "filename": "documents/notes-zh-hant/supplementary-02-notes-zh-hant.pdf",
+   "public_path": "/modeling-class/resources/mathematical-modeling-lecture-materials/documents/notes-zh-hant/supplementary-02-notes-zh-hant.pdf",
+   "sha256": "a0b053e8a601f1f52facedd56b361e83b50e872ee9685a99d75512db36a50eb2",
+   "bytes": 340544,
+   "status": "current",
+   "managed": true
+  },
+  {
+   "filename": "documents/slides-en/supplementary-02-slides-en.pdf",
+   "public_path": "/modeling-class/resources/mathematical-modeling-lecture-materials/documents/slides-en/supplementary-02-slides-en.pdf",
+   "sha256": "3bd46e1f823e0372a468ef8f89a6eeb132a0857e42efbd67ad1fe6a9b8cdef11",
+   "bytes": 101003,
+   "status": "current",
+   "managed": true
+  },
+  {
+   "filename": "documents/notes-en/supplementary-03-notes-en.pdf",
+   "public_path": "/modeling-class/resources/mathematical-modeling-lecture-materials/documents/notes-en/supplementary-03-notes-en.pdf",
+   "sha256": "860961c0aeec4c00eaa486b5b294d245d99618272363e0ba306ba16e5c8b7ce8",
+   "bytes": 102880,
+   "status": "current",
+   "managed": true
+  },
+  {
+   "filename": "documents/notes-zh-hant/supplementary-03-notes-zh-hant.pdf",
+   "public_path": "/modeling-class/resources/mathematical-modeling-lecture-materials/documents/notes-zh-hant/supplementary-03-notes-zh-hant.pdf",
+   "sha256": "101781a7d639920bb0b110ba725b2518bca3346908a1aa22c9b48bd78d6b1b3d",
+   "bytes": 353454,
+   "status": "current",
+   "managed": true
+  },
+  {
+   "filename": "documents/slides-en/supplementary-03-slides-en.pdf",
+   "public_path": "/modeling-class/resources/mathematical-modeling-lecture-materials/documents/slides-en/supplementary-03-slides-en.pdf",
+   "sha256": "4fdecea32834c067e451e49df8dde2ccd1cc83651477e6dc625f841d05dd769d",
+   "bytes": 102683,
+   "status": "current",
+   "managed": true
+  },
+  {
+   "filename": "documents/notes-en/supplementary-04-notes-en.pdf",
+   "public_path": "/modeling-class/resources/mathematical-modeling-lecture-materials/documents/notes-en/supplementary-04-notes-en.pdf",
+   "sha256": "6783d45f0d5de6790812c7d91b65ddbf1237d5cac4bd37b9812a869cea505a5d",
+   "bytes": 118060,
+   "status": "current",
+   "managed": true
+  },
+  {
+   "filename": "documents/notes-zh-hant/supplementary-04-notes-zh-hant.pdf",
+   "public_path": "/modeling-class/resources/mathematical-modeling-lecture-materials/documents/notes-zh-hant/supplementary-04-notes-zh-hant.pdf",
+   "sha256": "4a025f261b5a5f8c21209310335e814fb75d1518f989313e41ef71d20e7f7e22",
+   "bytes": 341144,
+   "status": "current",
+   "managed": true
+  },
+  {
+   "filename": "documents/slides-en/supplementary-04-slides-en.pdf",
+   "public_path": "/modeling-class/resources/mathematical-modeling-lecture-materials/documents/slides-en/supplementary-04-slides-en.pdf",
+   "sha256": "4285c664696efebc75404fa1987f0dfeed96801de558cc803ddf37248753c3ad",
+   "bytes": 119865,
+   "status": "current",
+   "managed": true
+  },
+  {
+   "filename": "documents/notes-en/supplementary-05-notes-en.pdf",
+   "public_path": "/modeling-class/resources/mathematical-modeling-lecture-materials/documents/notes-en/supplementary-05-notes-en.pdf",
+   "sha256": "9d370b85fd91c8e3eafe5bb809ed59c38561afbdf74f2c6c473451545b2d6018",
+   "bytes": 119932,
+   "status": "current",
+   "managed": true
+  },
+  {
+   "filename": "documents/notes-zh-hant/supplementary-05-notes-zh-hant.pdf",
+   "public_path": "/modeling-class/resources/mathematical-modeling-lecture-materials/documents/notes-zh-hant/supplementary-05-notes-zh-hant.pdf",
+   "sha256": "e56c58cc2b24c690c6ceae02e88b93bab241f130988dee3bed561ea03470907c",
+   "bytes": 336450,
+   "status": "current",
+   "managed": true
+  },
+  {
+   "filename": "documents/slides-en/supplementary-05-slides-en.pdf",
+   "public_path": "/modeling-class/resources/mathematical-modeling-lecture-materials/documents/slides-en/supplementary-05-slides-en.pdf",
+   "sha256": "afcb65106c1a0908667815600f0b3a57f30f22cdfc5156a3f98c730f2c21f992",
+   "bytes": 121331,
+   "status": "current",
+   "managed": true
+  },
+  {
+   "filename": "documents/notes-en/supplementary-06-notes-en.pdf",
+   "public_path": "/modeling-class/resources/mathematical-modeling-lecture-materials/documents/notes-en/supplementary-06-notes-en.pdf",
+   "sha256": "1566f6ea11616b478f6b02fda7a06a5de22565b31347bfdca379e3f1b5899343",
+   "bytes": 123734,
+   "status": "current",
+   "managed": true
+  },
+  {
+   "filename": "documents/notes-zh-hant/supplementary-06-notes-zh-hant.pdf",
+   "public_path": "/modeling-class/resources/mathematical-modeling-lecture-materials/documents/notes-zh-hant/supplementary-06-notes-zh-hant.pdf",
+   "sha256": "1e649ab5f0618a117b6514eae3b1f4184cb6e648ddad27475f3018ed29ba2c58",
+   "bytes": 337788,
+   "status": "current",
+   "managed": true
+  },
+  {
+   "filename": "documents/slides-en/supplementary-06-slides-en.pdf",
+   "public_path": "/modeling-class/resources/mathematical-modeling-lecture-materials/documents/slides-en/supplementary-06-slides-en.pdf",
+   "sha256": "7e06040b0d8ec035ed810a98eee5c136d521283e2024df266ef9986a6630bf77",
+   "bytes": 132703,
+   "status": "current",
+   "managed": true
+  },
+  {
+   "filename": "documents/notes-en/supplementary-07-notes-en.pdf",
+   "public_path": "/modeling-class/resources/mathematical-modeling-lecture-materials/documents/notes-en/supplementary-07-notes-en.pdf",
+   "sha256": "a5dd1b0a5b44a9bab5962cca76414ebe68a3db4cff48ee909164342ac0c42057",
+   "bytes": 106848,
+   "status": "current",
+   "managed": true
+  },
+  {
+   "filename": "documents/notes-zh-hant/supplementary-07-notes-zh-hant.pdf",
+   "public_path": "/modeling-class/resources/mathematical-modeling-lecture-materials/documents/notes-zh-hant/supplementary-07-notes-zh-hant.pdf",
+   "sha256": "cd776d53b66b41af25eb1accfd771b9d4515233f5329ec46ab5d13f12f62abae",
+   "bytes": 303718,
+   "status": "current",
+   "managed": true
+  },
+  {
+   "filename": "documents/slides-en/supplementary-07-slides-en.pdf",
+   "public_path": "/modeling-class/resources/mathematical-modeling-lecture-materials/documents/slides-en/supplementary-07-slides-en.pdf",
+   "sha256": "069b1878c46264669d8f0862cd37baf0adc566bebe69b4ffae198edec9957d81",
+   "bytes": 110942,
+   "status": "current",
+   "managed": true
+  },
+  {
+   "filename": "documents/notes-en/supplementary-08-notes-en.pdf",
+   "public_path": "/modeling-class/resources/mathematical-modeling-lecture-materials/documents/notes-en/supplementary-08-notes-en.pdf",
+   "sha256": "1b391cfde20dcdd36837bd11320b5c1a6ce0e2cdc874a774ff375d6d117cb7fc",
+   "bytes": 116205,
+   "status": "current",
+   "managed": true
+  },
+  {
+   "filename": "documents/notes-zh-hant/supplementary-08-notes-zh-hant.pdf",
+   "public_path": "/modeling-class/resources/mathematical-modeling-lecture-materials/documents/notes-zh-hant/supplementary-08-notes-zh-hant.pdf",
+   "sha256": "8024c72b6df3490a233848f06536c21acc3fb7212cca3aa738295f981b9521fc",
+   "bytes": 360911,
+   "status": "current",
+   "managed": true
+  },
+  {
+   "filename": "documents/slides-en/supplementary-08-slides-en.pdf",
+   "public_path": "/modeling-class/resources/mathematical-modeling-lecture-materials/documents/slides-en/supplementary-08-slides-en.pdf",
+   "sha256": "87f07e63e6e82f51df25cd9c8e42094cc605f9c98dfa87f220dc537ca2a57dfa",
+   "bytes": 119051,
+   "status": "current",
+   "managed": true
+  },
+  {
+   "filename": "documents/notes-en/supplementary-09-notes-en.pdf",
+   "public_path": "/modeling-class/resources/mathematical-modeling-lecture-materials/documents/notes-en/supplementary-09-notes-en.pdf",
+   "sha256": "8650cc9f35e64e40d99c1b4fdefb11030fff60c50fe0b3aec6a54793d45d3eba",
+   "bytes": 110223,
+   "status": "current",
+   "managed": true
+  },
+  {
+   "filename": "documents/notes-zh-hant/supplementary-09-notes-zh-hant.pdf",
+   "public_path": "/modeling-class/resources/mathematical-modeling-lecture-materials/documents/notes-zh-hant/supplementary-09-notes-zh-hant.pdf",
+   "sha256": "1037ceb57884dc47853841fd97b458db159d2b215ddf35bbef613c49ffad3067",
+   "bytes": 342367,
+   "status": "current",
+   "managed": true
+  },
+  {
+   "filename": "documents/slides-en/supplementary-09-slides-en.pdf",
+   "public_path": "/modeling-class/resources/mathematical-modeling-lecture-materials/documents/slides-en/supplementary-09-slides-en.pdf",
+   "sha256": "f545ffd10bd20dd362a923417a4dd22231fa0a8444067521949aabc88cf57373",
+   "bytes": 111128,
+   "status": "current",
+   "managed": true
+  },
+  {
+   "filename": "documents/notes-en/supplementary-10-notes-en.pdf",
+   "public_path": "/modeling-class/resources/mathematical-modeling-lecture-materials/documents/notes-en/supplementary-10-notes-en.pdf",
+   "sha256": "1a6f3e596225c966dd94cd60c01075056ce619837c688eba47a4d5e9c01346c4",
+   "bytes": 123461,
+   "status": "current",
+   "managed": true
+  },
+  {
+   "filename": "documents/notes-zh-hant/supplementary-10-notes-zh-hant.pdf",
+   "public_path": "/modeling-class/resources/mathematical-modeling-lecture-materials/documents/notes-zh-hant/supplementary-10-notes-zh-hant.pdf",
+   "sha256": "b90198645aa83644670c5877f3234fe742f0fbc0f265be745f68ccdf05d986d8",
+   "bytes": 347127,
+   "status": "current",
+   "managed": true
+  },
+  {
+   "filename": "documents/slides-en/supplementary-10-slides-en.pdf",
+   "public_path": "/modeling-class/resources/mathematical-modeling-lecture-materials/documents/slides-en/supplementary-10-slides-en.pdf",
+   "sha256": "777ec3ca15819520b50c36584c60c41a56167d0f742769d0a85ca2e70c2f673e",
+   "bytes": 124400,
+   "status": "current",
+   "managed": true
+  },
+  {
+   "filename": "documents/notes-en/writing-01-notes-en.pdf",
+   "public_path": "/modeling-class/resources/mathematical-modeling-lecture-materials/documents/notes-en/writing-01-notes-en.pdf",
+   "sha256": "bcb3ad3c460c807a4806bc66148433c85a75b69886dee5d691f9d63e45f00932",
+   "bytes": 88526,
+   "status": "current",
+   "managed": true
+  },
+  {
+   "filename": "documents/notes-zh-hant/writing-01-notes-zh-hant.pdf",
+   "public_path": "/modeling-class/resources/mathematical-modeling-lecture-materials/documents/notes-zh-hant/writing-01-notes-zh-hant.pdf",
+   "sha256": "1000e98388b5186bff5c69ea637e3162f06329b91544be98229f9dc134828eea",
+   "bytes": 384938,
+   "status": "current",
+   "managed": true
+  },
+  {
+   "filename": "documents/slides-en/writing-01-slides-en.pdf",
+   "public_path": "/modeling-class/resources/mathematical-modeling-lecture-materials/documents/slides-en/writing-01-slides-en.pdf",
+   "sha256": "a0566dd21aa44efc6e324f34279330e9319742f73d52d94e7289cf8e4e40c668",
+   "bytes": 90061,
+   "status": "current",
+   "managed": true
+  },
+  {
+   "filename": "documents/notes-en/writing-02-notes-en.pdf",
+   "public_path": "/modeling-class/resources/mathematical-modeling-lecture-materials/documents/notes-en/writing-02-notes-en.pdf",
+   "sha256": "a959a098fa32ea24af8dfb5e428d839785cef873e638a560ff859e693b6c59f0",
+   "bytes": 102822,
+   "status": "current",
+   "managed": true
+  },
+  {
+   "filename": "documents/notes-zh-hant/writing-02-notes-zh-hant.pdf",
+   "public_path": "/modeling-class/resources/mathematical-modeling-lecture-materials/documents/notes-zh-hant/writing-02-notes-zh-hant.pdf",
+   "sha256": "4c3718f4566ac29795d9b2eac5afad1bb7502b3de8726747644a285cada1d29e",
+   "bytes": 452346,
+   "status": "current",
+   "managed": true
+  },
+  {
+   "filename": "documents/slides-en/writing-02-slides-en.pdf",
+   "public_path": "/modeling-class/resources/mathematical-modeling-lecture-materials/documents/slides-en/writing-02-slides-en.pdf",
+   "sha256": "22d33759bfcab4393654fac4f6f6493064daddf8641ddfebdc05bc5531a43763",
+   "bytes": 98658,
+   "status": "current",
+   "managed": true
+  },
+  {
+   "filename": "documents/notes-en/writing-03-notes-en.pdf",
+   "public_path": "/modeling-class/resources/mathematical-modeling-lecture-materials/documents/notes-en/writing-03-notes-en.pdf",
+   "sha256": "444e47ea9932c27bd8f6843a16ad87d48a4390f78d6cb26d6edd1c1c50dc691f",
+   "bytes": 110159,
+   "status": "current",
+   "managed": true
+  },
+  {
+   "filename": "documents/notes-zh-hant/writing-03-notes-zh-hant.pdf",
+   "public_path": "/modeling-class/resources/mathematical-modeling-lecture-materials/documents/notes-zh-hant/writing-03-notes-zh-hant.pdf",
+   "sha256": "6eeb3aadbb0a625a9fb16c3b0fcc16bb0c9b56eb94997e25828867fa283fa1fe",
+   "bytes": 449281,
+   "status": "current",
+   "managed": true
+  },
+  {
+   "filename": "documents/slides-en/writing-03-slides-en.pdf",
+   "public_path": "/modeling-class/resources/mathematical-modeling-lecture-materials/documents/slides-en/writing-03-slides-en.pdf",
+   "sha256": "007ebee5b8244f93a72c9e25b07b9b6e1b14c0358f30cb0d601daee883baa261",
+   "bytes": 113485,
+   "status": "current",
+   "managed": true
+  },
+  {
+   "filename": "documents/notes-en/writing-04-notes-en.pdf",
+   "public_path": "/modeling-class/resources/mathematical-modeling-lecture-materials/documents/notes-en/writing-04-notes-en.pdf",
+   "sha256": "2baa2180a4dc99c7210d9ce1c0b94148d5ab3591305ddb11debd69359e1eff46",
+   "bytes": 106189,
+   "status": "current",
+   "managed": true
+  },
+  {
+   "filename": "documents/notes-zh-hant/writing-04-notes-zh-hant.pdf",
+   "public_path": "/modeling-class/resources/mathematical-modeling-lecture-materials/documents/notes-zh-hant/writing-04-notes-zh-hant.pdf",
+   "sha256": "103505ec0f7992cb299b28e21a6d8130f432ae716bf631d7f67c0a74b614f73d",
+   "bytes": 423382,
+   "status": "current",
+   "managed": true
+  },
+  {
+   "filename": "documents/slides-en/writing-04-slides-en.pdf",
+   "public_path": "/modeling-class/resources/mathematical-modeling-lecture-materials/documents/slides-en/writing-04-slides-en.pdf",
+   "sha256": "1b5771e5e4eb14c5d778d2c0b9e29d079b9c438d28e605f588a6bc19aca79429",
+   "bytes": 109800,
+   "status": "current",
+   "managed": true
+  },
+  {
+   "filename": "documents/notes-en/writing-05-notes-en.pdf",
+   "public_path": "/modeling-class/resources/mathematical-modeling-lecture-materials/documents/notes-en/writing-05-notes-en.pdf",
+   "sha256": "3961d2a9a17c6d4426b9b0b95d20d2b52ca895bf70d5f634c0981b0282206e3b",
+   "bytes": 153220,
+   "status": "current",
+   "managed": true
+  },
+  {
+   "filename": "documents/notes-zh-hant/writing-05-notes-zh-hant.pdf",
+   "public_path": "/modeling-class/resources/mathematical-modeling-lecture-materials/documents/notes-zh-hant/writing-05-notes-zh-hant.pdf",
+   "sha256": "7fa319230751a1c1c18d3989fbc3e8d9d09f0dccede6e924005b572550587a3b",
+   "bytes": 481154,
+   "status": "current",
+   "managed": true
+  },
+  {
+   "filename": "documents/slides-en/writing-05-slides-en.pdf",
+   "public_path": "/modeling-class/resources/mathematical-modeling-lecture-materials/documents/slides-en/writing-05-slides-en.pdf",
+   "sha256": "b682ab2aaa04c5c38f89f2090a619db14e4706cca3b345e28eda29f871571725",
+   "bytes": 130941,
+   "status": "current",
+   "managed": true
+  },
+  {
+   "filename": "collections/mathematical-modeling-notes-en.pdf",
+   "public_path": "/modeling-class/resources/mathematical-modeling-lecture-materials/collections/mathematical-modeling-notes-en.pdf",
+   "sha256": "5eb00bfe1a0807fb62e4566438d6a1ece6f357ab3513ea39d352761a94b3d1c2",
+   "bytes": 3269638,
+   "status": "current",
+   "managed": true
+  },
+  {
+   "filename": "collections/mathematical-modeling-notes-zh-hant.pdf",
+   "public_path": "/modeling-class/resources/mathematical-modeling-lecture-materials/collections/mathematical-modeling-notes-zh-hant.pdf",
+   "sha256": "2cd6ad6d73b9bfca741f20416e00376b57e34e30985062287a286ce78e176982",
+   "bytes": 10249815,
+   "status": "current",
+   "managed": true
+  },
+  {
+   "filename": "collections/mathematical-modeling-slides-en.pdf",
+   "public_path": "/modeling-class/resources/mathematical-modeling-lecture-materials/collections/mathematical-modeling-slides-en.pdf",
+   "sha256": "f5471c734e61ee46d230d60c34bc3431ddc14f6343bba59d8fb01a487d447db2",
+   "bytes": 3698847,
+   "status": "current",
+   "managed": true
+  },
+  {
+   "filename": "datasets/student-datasets.zip",
+   "public_path": "/modeling-class/resources/mathematical-modeling-lecture-materials/datasets/student-datasets.zip",
+   "sha256": "bd063aa85c43aa5146590b09e94fa039db604ca6a5f2eb2000019799a73320aa",
+   "bytes": 4349,
+   "status": "current",
+   "managed": true
+  },
+  {
+   "filename": "datasets/data-dictionary.json",
+   "public_path": "/modeling-class/resources/mathematical-modeling-lecture-materials/datasets/data-dictionary.json",
+   "sha256": "0ffff156f21c75ee84087a6369dd429e2eac7fca1c3f81bbf9f9f69127f2e234",
+   "bytes": 4723,
+   "status": "current",
+   "managed": true
+  },
+  {
+   "filename": "datasets/spring-mass.csv",
+   "public_path": "/modeling-class/resources/mathematical-modeling-lecture-materials/datasets/spring-mass.csv",
+   "sha256": "9190c3ea97740d74f03572f968527a77ebe1e80ab039bf910420b27e27cbfd02",
+   "bytes": 113,
+   "status": "current",
+   "managed": true
+  },
+  {
+   "filename": "datasets/logistic-yeast.csv",
+   "public_path": "/modeling-class/resources/mathematical-modeling-lecture-materials/datasets/logistic-yeast.csv",
+   "sha256": "2cc5e579a6bff42af21a0e280c48ac0c00becb34f0eb3b0f7d67abe5804643dd",
+   "bytes": 281,
+   "status": "current",
+   "managed": true
+  },
+  {
+   "filename": "datasets/sir-baseline.csv",
+   "public_path": "/modeling-class/resources/mathematical-modeling-lecture-materials/datasets/sir-baseline.csv",
+   "sha256": "55f4fc0d85e310bd57134cb855f0c97230717593eb412abe568391015e543b51",
+   "bytes": 1404,
+   "status": "current",
+   "managed": true
+  },
+  {
+   "filename": "datasets/sir-intervention.csv",
+   "public_path": "/modeling-class/resources/mathematical-modeling-lecture-materials/datasets/sir-intervention.csv",
+   "sha256": "988e074fd7e6cdd0c2b1c264dd0bc104df6dddad1007cdfa33d0573c6929bfdc",
+   "bytes": 1310,
+   "status": "current",
+   "managed": true
+  },
+  {
+   "filename": "datasets/braking-fit.csv",
+   "public_path": "/modeling-class/resources/mathematical-modeling-lecture-materials/datasets/braking-fit.csv",
+   "sha256": "a8386eb9e672df589ebe413589b6e612336fbafdf551fbf81b3685bc75d59da5",
+   "bytes": 74,
+   "status": "current",
+   "managed": true
+  },
+  {
+   "filename": "datasets/sensor-fit.csv",
+   "public_path": "/modeling-class/resources/mathematical-modeling-lecture-materials/datasets/sensor-fit.csv",
+   "sha256": "efc99938aef7ce89e857922bed7777775a7a6b845acfa5b418ed6a45397f0667",
+   "bytes": 46,
+   "status": "current",
+   "managed": true
+  },
+  {
+   "filename": "datasets/capacity-fit.csv",
+   "public_path": "/modeling-class/resources/mathematical-modeling-lecture-materials/datasets/capacity-fit.csv",
+   "sha256": "042f81c6abb12022a03cd8ff4249c2b2f4416baea421cf5f39d40bfaf0cc74e2",
+   "bytes": 42,
+   "status": "current",
+   "managed": true
+  },
+  {
+   "filename": "datasets/kepler-selected.csv",
+   "public_path": "/modeling-class/resources/mathematical-modeling-lecture-materials/datasets/kepler-selected.csv",
+   "sha256": "b1515ce556d1b5c9f357ad78342a575f045508cc9efee0530be4d85bd4522f92",
+   "bytes": 168,
+   "status": "current",
+   "managed": true
+  }
+ ],
+ "stale": []
+}

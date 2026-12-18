@@ -1,0 +1,5 @@
+---
+import {fmt} from '../lib/course.mjs'
+const {pair}=Astro.props
+---
+<div class="pair"><div set:html={fmt(pair[0])}/><div lang="en" set:html={fmt(pair[1])}/></div>

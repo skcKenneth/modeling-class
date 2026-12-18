@@ -1,0 +1,3332 @@
+[
+  {
+    "id": "1.1",
+    "title": [
+      "最優化入門",
+      "Introduction"
+    ],
+    "lead": [
+      "小食部應預備幾多份午餐？先說清楚甚麼叫「好」。",
+      "How many lunches should the canteen prepare? First define what counts as good."
+    ],
+    "steps": [
+      [
+        "把可選份數記作 $x$，成本記作 $f(x)$。可行集合 $S$ 要反映庫存、整數及最低供應量。",
+        "Write $x$ for portions and $f(x)$ for cost. The feasible set $S$ must reflect stocks, integrality and minimum service."
+      ],
+      [
+        "最小化要求 $x^*\\in S$，且每個可行 $x$ 都有 $f(x^*)\\le f(x)$。如要最大化收益，可改為最小化負收益。",
+        "A minimizer satisfies $x^*\\in S$ and, for every feasible $x$, $f(x^*)\\le f(x)$. Maximize revenue by minimizing its negative."
+      ]
+    ],
+    "sub": [],
+    "example": [
+      "讓需求為 5，短缺每份罰 3，剩餘罰 1。備 4、5、6 份的成本為 3、0、1。若最多備 4 份，最小成本變成 3。",
+      "With demand 5, a shortage costs 3 per portion and surplus costs 1. Preparing 4, 5 or 6 costs 3, 0 or 1. A capacity of 4 raises the minimum to 3."
+    ],
+    "code": "p = 5\n# p · 午餐需求量 · lunch demand\n# 份數與成本 · portions vs cost\nfor x in range(9):\n    print('xy',x, 3*max(p-x,0)+max(x-p,0))",
+    "exercise": [
+      "需求為 6、容量為 5，求最優份數及成本。",
+      "Find the best quantity and cost for demand 6 and capacity 5."
+    ],
+    "hint": [
+      "先列出可行整數。",
+      "List feasible integers first."
+    ]
+  },
+  {
+    "id": "1.2",
+    "title": [
+      "方法的歷史發展",
+      "Historical Development"
+    ],
+    "lead": [
+      "為甚麼已有微分，仍需要迭代演算法？",
+      "Why do we still need iterative algorithms when we have calculus?"
+    ],
+    "steps": [
+      [
+        "費馬的極值思想和牛頓、萊布尼茲的微積分帶來局部判別。拉格朗日乘子把等式限制納入駐點方程。",
+        "Fermat's extremum ideas and the calculus of Newton and Leibniz enabled local tests. Lagrange multipliers brought equalities into stationarity equations."
+      ],
+      [
+        "二十世紀，Dantzig 的單純形法處理線性資源分配，Bellman 的動態規劃分解多階段決策。兩法利用不同結構。",
+        "In the twentieth century, Dantzig's simplex method tackled linear resource allocation. Bellman's dynamic programming decomposed sequential decisions. Each exploits a different structure."
+      ]
+    ],
+    "sub": [],
+    "example": [
+      "$f(x)=(x-2.4)^2$ 的導數在 2.4 為零。若只售整件，比較 2 和 3 的損失 0.16 和 0.36，應選 2。",
+      "The derivative of $f(x)=(x-2.4)^2$ vanishes at 2.4. For whole items, compare losses 0.16 and 0.36 at 2 and 3. Choose 2."
+    ],
+    "code": "p = 2.4\n# p · 連續最佳位置 · continuous optimum\n# 位置與損失 · position vs loss\nfor x in range(6): print('xy',x,round((x-p)**2,3))",
+    "exercise": [
+      "中心改為 2.5，正整數最小點有幾個？",
+      "How many positive integer minimizers are there if the center becomes 2.5?"
+    ],
+    "hint": [
+      "比較中心兩旁最近的可行點。",
+      "Compare the nearest feasible points on both sides."
+    ]
+  },
+  {
+    "id": "1.3",
+    "title": [
+      "工程應用",
+      "Engineering Applications of Optimization"
+    ],
+    "lead": [
+      "薄板做無蓋方底箱，如何把材料面積連到容量？",
+      "How does sheet area depend on capacity for an open box with a square base?"
+    ],
+    "steps": [
+      [
+        "以米為單位，底邊 $a>0$，高度 $h>0$。固定容積 $a^2h=V$，材料面積 $A=a^2+4ah$。",
+        "In meters, use base side $a>0$ and height $h>0$. Fixed volume gives $a^2h=V$ and sheet area is $A=a^2+4ah$."
+      ],
+      [
+        "消去高度得到 $A(a)=a^2+4V/a$。底邊太小會令側面很高，太大則底板昂貴。模型未計摺邊及板厚。",
+        "Elimination gives $A(a)=a^2+4V/a$. A narrow base needs tall sides, while a wide one wastes base material. Seams and thickness are omitted."
+      ]
+    ],
+    "sub": [],
+    "example": [
+      "容積 2 立方米時，底邊 1、2 米分別需要 9、8 平方米。這只比較了兩個方案。",
+      "At volume 2 cubic meters, sides 1 and 2 meters require 9 and 8 square meters. This compares only two designs."
+    ],
+    "code": "p = 2\n# p · 箱子容積，立方米 · box volume in cubic meters\n# 底邊與用料面積 · base side vs area\nfor a in [1,1.5,2,2.5]:\n    print('xy',a,a*a+4*p/a)",
+    "exercise": [
+      "若加一塊相同底面的蓋，容積仍為 2，底邊 2 米需要多少材料？",
+      "Add a matching lid. How much material is needed at volume 2 and side 2?"
+    ],
+    "hint": [
+      "從原來的面積另加一個正方形。",
+      "Add one square to the previous area."
+    ]
+  },
+  {
+    "id": "1.4",
+    "title": [
+      "寫出最優化問題",
+      "Statement of an Optimization Problem"
+    ],
+    "lead": [
+      "把口頭規則翻譯成可逐項核對的數學模型。",
+      "Translate a verbal specification into a model that can be checked line by line."
+    ],
+    "steps": [
+      [
+        "一般形式為 $\\min f(X)$，限制 $g_i(X)\\le0$ 和 $h_j(X)=0$。下界 $x\\ge a$ 可改寫成 $a-x\\le0$。",
+        "Use $\\min f(X)$ with $g_i(X)\\le0$ and $h_j(X)=0$. A lower bound $x\\ge a$ becomes $a-x\\le0$."
+      ],
+      [
+        "先以候選點試算所有殘差，再比較目標。殘差為零表示落在該條邊界上，仍須核對其他限制。",
+        "Evaluate all residuals at a candidate before comparing objectives. Zero puts it on that boundary. Other constraints must still be checked."
+      ]
+    ],
+    "sub": [
+      {
+        "id": "1.4.1",
+        "title": [
+          "設計向量",
+          "Design Vector"
+        ],
+        "text": [
+          "將長、闊依序寫成 $X=(x,y)^T$，並為各分量列單位。給定圍欄總長是參數。",
+          "Pack length and width into $X=(x,y)^T$ and give each component a unit. Total fencing is a parameter."
+        ]
+      },
+      {
+        "id": "1.4.2",
+        "title": [
+          "設計限制",
+          "Design Constraints"
+        ],
+        "text": [
+          "外在尺寸上限屬設計空間限制。承載力等由性能要求導出的條件屬行為限制。",
+          "Bounds on dimensions restrict the design space. Load capacity is a behavioral constraint derived from performance."
+        ]
+      },
+      {
+        "id": "1.4.3",
+        "title": [
+          "限制曲面",
+          "Constraint Surface"
+        ],
+        "text": [
+          "$2x+2y=20$ 是邊界。代入原點得 0 小於 20，可識別允許的一側。",
+          "The boundary is $2x+2y=20$. At the origin the left side is 0, below 20, identifying the allowed side."
+        ]
+      },
+      {
+        "id": "1.4.4",
+        "title": [
+          "目標函數",
+          "Objective Function"
+        ],
+        "text": [
+          "要最大化面積，可設 $f(X)=-xy$ 供最小化器使用。報告時把符號轉回。",
+          "For maximum area give $f(X)=-xy$ to a minimizer. Restore the sign when reporting."
+        ]
+      },
+      {
+        "id": "1.4.5",
+        "title": [
+          "等值面",
+          "Objective Function Surfaces"
+        ],
+        "text": [
+          "面積等於 24 時 $y=24/x$。把等值曲線移到最後仍碰到可行域的位置，尋找最大面積。",
+          "Area 24 gives $y=24/x$. Increase the contour level to the last one meeting the feasible region."
+        ]
+      }
+    ],
+    "example": [
+      "長 6 米、闊 4 米用盡 20 米圍欄，面積 24。長 6 米、闊 5 米面積較大，卻超出 2 米。",
+      "Dimensions 6 by 4 use all 20 meters for area 24. The larger area at 6 by 5 needs 2 extra meters."
+    ],
+    "code": "p = 20\n# p · 可用圍欄長度 · available fencing length\nfor x,y in [(6,4),(6,5),(5,5)]:\n    r=2*x+2*y-p\n    print(x,y,r,r<=0,x*y)",
+    "exercise": [
+      "用 18 米圍欄，判斷 5×4 和 6×4 哪個可行。",
+      "Which of 5 by 4 and 6 by 4 is feasible with 18 meters?"
+    ],
+    "hint": [
+      "先看周長，再看面積。",
+      "Check perimeter before area."
+    ]
+  },
+  {
+    "id": "1.5",
+    "title": [
+      "辨認問題類型",
+      "Classification of Optimization Problems"
+    ],
+    "lead": [
+      "同一問題可以同時屬於多種類別。分類前先寫出每一項限制。",
+      "One problem can have several labels. List all constraints before classifying it."
+    ],
+    "steps": [
+      [
+        "檢視未知量是數值、選項還是函數，再檢視方程的形式與不確定性。",
+        "Decide whether the unknowns are numbers, choices or functions. Then inspect the equations and uncertainty."
+      ],
+      [
+        "連續模型的可行域若包含整數模型的全部方案，最小化時連續最優值可作整數最優值的下界。",
+        "If a continuous feasible set contains every integer design, its minimum is a lower bound for the integer minimum."
+      ]
+    ],
+    "sub": [
+      {
+        "id": "1.5.1",
+        "title": [
+          "有無限制",
+          "Classification Based on the Existence of Constraints"
+        ],
+        "text": [
+          "$\\min x^2$ 與加上 $x\\ge1$ 的版本，最小點分別為 0 和 1。",
+          "For $\\min x^2$ and its version with $x\\ge1$, the minimizers are 0 and 1 respectively."
+        ]
+      },
+      {
+        "id": "1.5.2",
+        "title": [
+          "設計變數的性質",
+          "Classification Based on the Nature of the Design Variables"
+        ],
+        "text": [
+          "等截面樑可選兩個截面參數。變截面樑要選面積函數 $A(s)$，質量為 $\\int_0^L\\rho A(s)\\,ds$。",
+          "A uniform beam can use two section parameters. A tapered beam needs area function $A(s)$ and has mass $\\int_0^L\\rho A(s)\\,ds$."
+        ]
+      },
+      {
+        "id": "1.5.3",
+        "title": [
+          "物理結構",
+          "Classification Based on the Physical Structure of the Problem"
+        ],
+        "text": [
+          "若控制 $u(t)$ 經 $\\dot x=F(x,u,t)$ 改變系統狀態，就要連同運動方程求最優控制。",
+          "When control $u(t)$ drives the state through $\\dot x=F(x,u,t)$, optimize the control subject to the dynamics."
+        ]
+      },
+      {
+        "id": "1.5.4",
+        "title": [
+          "方程類型",
+          "Classification Based on the Nature of the Equations Involved"
+        ],
+        "text": [
+          "線性目標配線性限制為線性規劃。二次目標配線性限制為二次規劃。正變數上的正項式可形成幾何規劃。",
+          "Linear cost with linear constraints gives an LP. Quadratic cost with linear constraints gives a QP. Posynomials on positive variables can form a geometric program."
+        ]
+      },
+      {
+        "id": "1.5.5",
+        "title": [
+          "容許值",
+          "Classification Based on the Permissible Values of the Design Variables"
+        ],
+        "text": [
+          "厚度可以連續設計，也可限選目錄中的規格。二元量 $z\\in\\{0,1\\}$ 表示啟用與否。",
+          "Thickness may vary continuously or use catalog choices. A binary $z\\in\\{0,1\\}$ represents activation."
+        ]
+      },
+      {
+        "id": "1.5.6",
+        "title": [
+          "不確定性",
+          "Classification Based on the Deterministic Nature of the Variables"
+        ],
+        "text": [
+          "需求固定可直接求利潤。需求隨機時，要指明分布及風險準則，例如最小化期望損失。",
+          "For fixed demand, compute profit directly. With random demand, specify a distribution and risk criterion such as expected loss."
+        ]
+      },
+      {
+        "id": "1.5.7",
+        "title": [
+          "可分離性",
+          "Classification Based on the Separability of the Functions"
+        ],
+        "text": [
+          "$x^2+y^2$ 可拆成單變量和，$xy$ 一般不可。共用預算仍會把兩個決策聯繫起來。",
+          "The sum $x^2+y^2$ separates, while $xy$ generally does not. A shared budget still couples decisions."
+        ]
+      },
+      {
+        "id": "1.5.8",
+        "title": [
+          "目標數目",
+          "Classification Based on the Number of Objective Functions"
+        ],
+        "text": [
+          "若同時追求低成本與低排放，可固定排放上限後最小化成本，再改上限觀察取捨。",
+          "For low cost and emissions, minimize cost under an emissions cap and vary that cap to see tradeoffs."
+        ]
+      }
+    ],
+    "example": [
+      "最少需要 11 個座位，每輛車有 4 席。連續下界為 2.75 輛，整數解為 3 輛。",
+      "For 11 seats with four seats per vehicle, the relaxation gives 2.75 vehicles. The integer solution uses 3."
+    ],
+    "code": "p = 11\n# p · 座位需求 · seats required\nimport math\nprint(p/4,math.ceil(p/4))",
+    "exercise": [
+      "若每輛有 5 席，需求 12 席，四捨五入可行嗎？",
+      "With five seats per vehicle and demand 12, is nearest rounding feasible?"
+    ],
+    "hint": [
+      "把車輛數換回座位數。",
+      "Convert the vehicle count back to seats."
+    ]
+  },
+  {
+    "id": "1.6",
+    "title": [
+      "方法選擇",
+      "Optimization Techniques"
+    ],
+    "lead": [
+      "同一個選址問題，改一條限制就可能要換方法。",
+      "One new constraint can change the method for a location problem."
+    ],
+    "steps": [
+      [
+        "先查決策域。選項少可枚舉，連續可微可考慮梯度法，線性模型可用單純形法。",
+        "Check the domain first. Enumerate small sets, consider gradient methods for smooth continuous models, and use simplex for LPs."
+      ],
+      [
+        "把小規模問題完全算一次作基準，記錄求解次數、可行性與最佳值。大型近似解應交代仍未知的差距。",
+        "Solve a small case completely as a benchmark and track work, feasibility and value. State what gap remains unknown for a large approximation."
+      ]
+    ],
+    "sub": [],
+    "example": [
+      "位置 0 和 6 的平方距離和為 $2(x-3)^2+18$。任意位置選 3。只准選 0、2、6 時，選 2，代價 20。",
+      "The squared distances to 0 and 6 sum to $2(x-3)^2+18$. Choose 3 freely. Among 0, 2 and 6, choose 2 at cost 20."
+    ],
+    "code": "p = 6\n# p · 第二個地點的位置 · location of the second site\nfor x in [0,2,p,p/2]:\n    print(x,x**2+(p-x)**2)",
+    "exercise": [
+      "位置 0 和 8，只可選 2、5，應選哪個？",
+      "For endpoints 0 and 8, choose between 2 and 5."
+    ],
+    "hint": [
+      "比較兩個平方和。",
+      "Compare both sums of squares."
+    ]
+  },
+  {
+    "id": "1.7",
+    "title": [
+      "閱讀最優化文獻",
+      "Engineering Optimization Literature"
+    ],
+    "lead": [
+      "看到「成本下降 20%」時，如何核對？",
+      "How can you check a claim of a 20% cost reduction?"
+    ],
+    "steps": [
+      [
+        "追到原方法、數據、限制和停止條件。把每個資料值的單位、頁碼和適用範圍寫入來源表。",
+        "Trace methods, data, constraints and stopping criteria. Record units, page and scope for every input."
+      ],
+      [
+        "相同任務下相對降幅為 $(C_0-C_1)/C_0$，要求基準 $C_0>0$。基準為零只報絕對差。",
+        "For matched tasks the relative drop is $(C_0-C_1)/C_0$ with $C_0>0$. At zero baseline report the absolute difference."
+      ]
+    ],
+    "sub": [],
+    "example": [
+      "教學假設成本從 120 降至 96，下降 24 即 20%。若同時減少服務量，還需比較每份成本與質素。",
+      "Illustrative costs fall from 120 to 96, a drop of 24 or 20%. If service volume fell too, compare unit costs and quality."
+    ],
+    "code": "p = 96\n# p · 新方案的總成本 · new total cost\nfor base in [100,120]:\n    print(base,round(100*(base-p)/base,2))",
+    "exercise": [
+      "甲案花 100 服務 50 人，乙案花 90 服務 40 人。每人成本有下降嗎？",
+      "Plan A spends 100 for 50 people. B spends 90 for 40. Did cost per person fall?"
+    ],
+    "hint": [
+      "先把兩案換成同一單位。",
+      "Use comparable units first."
+    ]
+  },
+  {
+    "id": "1.8",
+    "title": [
+      "MATLAB 求解流程",
+      "Solution of Optimization Problems Using MATLAB"
+    ],
+    "lead": [
+      "如何把紙上的限制交給軟件？",
+      "How can a solver use a constraint written on paper?"
+    ],
+    "steps": [
+      [
+        "按原書的 MATLAB 工作流程，將設計向量、目標函式、限制及初值分開。線性不等式按 $AX\\le b$ 填列，非線性限制函式分開回傳不等式和等式殘差。",
+        "In the book's MATLAB workflow, separate design, objective, constraints and start. Encode linear inequalities as $AX\\le b$. Return nonlinear inequality and equality residuals separately."
+      ],
+      [
+        "求解後重算目標和各項殘差，檢查終止訊息。下列 Python 小網格只作獨立核對，網格精度會限制結論。",
+        "Recompute cost and residuals, then inspect the exit message. The small Python grid is an independent check limited by its spacing."
+      ]
+    ],
+    "sub": [],
+    "example": [
+      "最大化 $xy$，限制 $x+y\\le6$ 及非負。傳入負乘積、係數行 $[1,1]$。網格點 (3,3) 的最小化目標為 −9，報告面積 9。",
+      "Maximize $xy$ subject to $x+y\\le6$ and nonnegativity. Pass the negative product and row $[1,1]$. At (3,3) the minimized value is −9, reporting area 9."
+    ],
+    "code": "p = 6\n# p · 兩邊長度和的上限 · maximum sum of side lengths\nn=max(0,int(p))\nprint(min((-x*y,x,y) for x in range(n+1) for y in range(n+1-x)))",
+    "exercise": [
+      "兩邊為非負整數，邊長和上限改成 5，列出所有最佳方案。",
+      "For nonnegative integer sides with sum at most 5, list all optimal pairs."
+    ],
+    "hint": [
+      "保留乘積相同的組合。",
+      "Keep ties in the product."
+    ]
+  },
+  {
+    "id": "1.review",
+    "title": [
+      "章末研習：冷藏箱選型",
+      "Chapter studio · Choosing a cooler"
+    ],
+    "lead": [
+      "用本章參考文獻的分類尋找一個容積設計案例，抄錄出處、單位及假設，再以這組教學數據練習。",
+      "Use the chapter bibliography to locate a volume design case. Record source, units and assumptions, then practice with these illustrative data."
+    ],
+    "steps": [
+      [
+        "複習時先分清目標、決策及已給參數。型號是決策，容積需求是參數，合格後才比較價格。",
+        "Identify objective, decision and given data. Choose a model, take required volume as given and compare prices only after screening."
+      ],
+      [
+        "習作要交可行型號清單和一張需求變化表。無合格型號時要指出不可行，並說明需補充哪些資料。",
+        "Submit feasible models and a demand sensitivity table. Report infeasibility and specify missing data when no model qualifies."
+      ]
+    ],
+    "sub": [],
+    "example": [
+      "甲為 20 升、100 元，乙為 30 升、120 元。需求 21 升時只可選乙。",
+      "A holds 20 liters for 100 and B holds 30 for 120. A 21-liter request leaves only B."
+    ],
+    "code": "p = 21\n# p · 所需容量，升 · required capacity in liters\nprint(min([(price,v) for v,price in [(20,100),(30,120)] if v>=p], default=None))",
+    "exercise": [
+      "只能買一個，需求 31 升時，為何不能報乙為最佳？",
+      "With one purchase allowed and 31 liters required, why cannot B be reported as optimal?"
+    ],
+    "hint": [
+      "先檢查集合是否為空。",
+      "Check for an empty feasible set."
+    ]
+  },
+  {
+    "id": "2.1",
+    "title": [
+      "從附近最小到全域最小",
+      "Introduction"
+    ],
+    "lead": [
+      "替設備找最低耗電設定，先說清楚要跟附近設定比較，還是跟所有可行設定比較。",
+      "For a low-power machine setting, specify whether to compare with neighbors or every feasible setting."
+    ],
+    "steps": [
+      [
+        "在某個半徑內，若每個可行點都滿足 $f(x)\\ge f(a)$，則 a 是局部極小點。拿掉半徑限制得到全域定義。",
+        "If every feasible point within some positive radius satisfies $f(x)\\ge f(a)$, a is a local minimum. Drop the radius restriction for a global minimum."
+      ],
+      [
+        "連續函數在非空、閉且有界的有限維可行集上取得最小值。端點、折角及內部駐點都要考慮。",
+        "A continuous function attains its minimum on a nonempty closed bounded feasible set in finite dimensions. Consider endpoints, corners and interior stationary points."
+      ]
+    ],
+    "sub": [],
+    "example": [
+      "對 $f=x^3-3x$，$f'=3(x^2-1)$ 在 1 左負右正，所以 1 是局部極小點。但區間 [−3,2] 上，左端值 −18 小於 −2。",
+      "For $f=x^3-3x$, $f'=3(x^2-1)$ changes from negative to positive at 1, a local minimum. On [−3,2], the left endpoint gives −18, below −2."
+    ],
+    "code": "p = -3\n# p · 搜尋區間的左端 · left search endpoint\nprint([(x,x**3-3*x) for x in (p,-1,1,2) if p<=x<=2])",
+    "exercise": [
+      "同一函數改在 [−2,2]，找出所有全域最小點。",
+      "For the same function on [−2,2], find every global minimizer."
+    ],
+    "hint": [
+      "要保留同分的端點。",
+      "Keep tied endpoints."
+    ]
+  },
+  {
+    "id": "2.2",
+    "title": [
+      "單變量最優化",
+      "Single-Variable Optimization"
+    ],
+    "lead": [
+      "把生產設定略增及略減，觀察成本是否兩邊都升高。",
+      "Perturb production settings both ways and see whether cost rises on each side."
+    ],
+    "steps": [
+      [
+        "在可微內部極小點，右差商非負、左差商非正，取相同極限得 $f'(a)=0$。邊界上未必能雙向試探。",
+        "At a differentiable interior minimum the right quotient is nonnegative and the left nonpositive. Their common limit yields $f'(a)=0$. A boundary may prevent one perturbation."
+      ],
+      [
+        "若泰勒展開首個非零變化是 $c h^m$，奇數次會變號。偶數次且 c 正則為嚴格極小，c 負則為嚴格極大。所有項都為零時另查函數值。",
+        "If the first nonzero Taylor change is $c h^m$, odd order changes sign. Even order with positive c gives a strict minimum, negative c a strict maximum. If all vanish, inspect function values separately."
+      ]
+    ],
+    "sub": [],
+    "example": [
+      "$f=(x-3)^4+7$ 在 3 的前三級導數都為零。代入 $x=3+h$，變化 $h^4$ 在兩側都正。",
+      "For $f=(x-3)^4+7$ the first three derivatives vanish at 3. Substituting $x=3+h$ gives the change $h^4$, positive on both sides."
+    ],
+    "code": "p = 4\n# p · 第一個非零冪次 · first nonzero power\nfor h in (-0.5,0.5): print(h,h**max(1,int(p)))",
+    "exercise": [
+      "$g=8-(x-2)^6$ 在 2 是哪類駐點？",
+      "What kind of stationary point does $g=8-(x-2)^6$ have at 2?"
+    ],
+    "hint": [
+      "找出增量的首項符號。",
+      "Check the sign of the leading change."
+    ]
+  },
+  {
+    "id": "2.3",
+    "title": [
+      "多變量無約束最優化",
+      "Multivariable Optimization with No Constraints"
+    ],
+    "lead": [
+      "兩個旋鈕可能互相影響。逐個旋鈕試出的谷底，還要沿斜向檢查。",
+      "Two controls may interact. A low point found along each axis still needs a diagonal check."
+    ],
+    "steps": [
+      [
+        "令梯度為零求候選點。二次可微時沿方向 d 的二次項是 $\\tfrac12 t^2 d^T H d$，其中 H 是二階偏導數矩陣。",
+        "Solve for zero gradient. For a twice differentiable function the quadratic term along d is $\\tfrac12 t^2 d^T H d$, where H collects second partials."
+      ],
+      [
+        "二維對稱矩陣若 $H_{11}>0$ 且 $\\det H>0$，配方後兩項均正，駐點為嚴格局部極小。行列式負表示鞍點。",
+        "For a symmetric two-dimensional matrix with $H_{11}>0$ and $\\det H>0$, completing the square leaves two positive terms, giving a strict local minimum at a stationary point. Negative determinant means a saddle."
+      ]
+    ],
+    "sub": [
+      {
+        "id": "2.3.1",
+        "title": [
+          "半定的情況",
+          "Semidefinite Case"
+        ],
+        "text": [
+          "$x^2+y^4$ 與 $x^2-y^4$ 在原點有同一半正定 Hessian。沿 y 軸比較四次項才分出極小和鞍點。",
+          "$x^2+y^4$ and $x^2-y^4$ share a positive semidefinite Hessian at the origin. Compare fourth powers on the y-axis to distinguish a minimum from a saddle."
+        ]
+      },
+      {
+        "id": "2.3.2",
+        "title": [
+          "鞍點",
+          "Saddle Point"
+        ],
+        "text": [
+          "$x^2+4xy+y^2$ 在兩座標軸上皆非負。取 $y=-x$ 卻得 $-2x^2$，故原點附近有增有減。",
+          "$x^2+4xy+y^2$ is nonnegative on both axes. Setting $y=-x$ yields $-2x^2$, so there is both increase and decrease near the origin."
+        ]
+      }
+    ],
+    "example": [
+      "$f=x^2+xy+y^2-3x-3y$ 的梯度為 $(2x+y-3,x+2y-3)$。兩式相減得 x=y，再代回得 (1,1)，H 的主子式為 2、3，且處處正定。",
+      "The gradient of $f=x^2+xy+y^2-3x-3y$ is $(2x+y-3,x+2y-3)$. Subtract to get x=y and substitute to get (1,1). The leading minors of H are 2 and 3, positive everywhere."
+    ],
+    "code": "p = 1\n# p · 交叉項 xy 的係數 · coefficient of xy\nprint(\"det H\",4-p*p)\nfor x,y in [(1,1),(1,-1)]: print(x,y,x*x+p*x*y+y*y)",
+    "exercise": [
+      "把例子的交叉項改成 $3xy$，求駐點並分類。",
+      "Change the cross term to $3xy$. Locate and classify the stationary point."
+    ],
+    "hint": [
+      "兩個偏導數相減可消去常數。",
+      "Subtract the two partial derivatives to eliminate constants."
+    ]
+  },
+  {
+    "id": "2.4",
+    "title": [
+      "含等式約束的多變量問題",
+      "Multivariable Optimization with Equality Constraints"
+    ],
+    "lead": [
+      "兩台機器分擔固定產量，每增加一台的份額，就要在另一台扣回。",
+      "Two machines share a fixed output. Any increase for one must be deducted from the other."
+    ],
+    "steps": [
+      [
+        "對等式 $h(x)=0$，沿可行曲線微分得 $\\nabla h^T d=0$。若約束梯度線性獨立，極值處目標梯度垂直於切空間。",
+        "Differentiate $h(x)=0$ along a feasible curve to get $\\nabla h^T d=0$. With independent constraint gradients the objective gradient at an extremum is perpendicular to the tangent space."
+      ],
+      [
+        "列 $L=f+\\lambda h$，聯立 $\\nabla_x L=0$ 與原等式，再以消元後的曲率或切向二階變化判別。",
+        "Form $L=f+\\lambda h$. Solve $\\nabla_x L=0$ together with feasibility, then classify by reduced curvature or the second variation along tangents."
+      ]
+    ],
+    "sub": [
+      {
+        "id": "2.4.1",
+        "title": [
+          "直接代入",
+          "Solution by Direct Substitution"
+        ],
+        "text": [
+          "若 $x+y=6$，以 $6-x$ 代 y，並把兩個產量的非負條件譯成單一區間 [0,6]。多分支方程要逐支處理。",
+          "For $x+y=6$ replace y by $6-x$ and translate nonnegative outputs into [0,6]. Treat each branch of a multivalued equation."
+        ]
+      },
+      {
+        "id": "2.4.2",
+        "title": [
+          "受限變分",
+          "Solution by the Method of Constrained Variation"
+        ],
+        "text": [
+          "允許增量為 $(t,-t)$，所以成本一階變化為 $(f_x-f_y)t$。在兩端都可小幅調配時，最適的邊際成本相等。",
+          "An admissible displacement $(t,-t)$ gives first-order cost change $(f_x-f_y)t$. Equal marginal costs follow if small transfers work both ways."
+        ]
+      },
+      {
+        "id": "2.4.3",
+        "title": [
+          "拉格朗日乘子",
+          "Solution by the Method of Lagrange Multipliers"
+        ],
+        "text": [
+          "若 $h=x+y-b$，最優成本對 b 的邊際變化是 $-\\lambda$，須沿光滑最優分支解讀。改寫等式的符號也會反轉乘子。",
+          "With $h=x+y-b$ the marginal optimal cost of b is $-\\lambda$ on a smooth optimal branch. Reversing the constraint sign reverses the multiplier too."
+        ]
+      }
+    ],
+    "example": [
+      "成本 $x^2+2y^2$ 配合總產量 6。由 $2x=4y$ 得 (4,2)，成本 24。代入後二階導數為 6，低於兩端成本 72 和 36 的是內部解。",
+      "Use cost $x^2+2y^2$ and output 6. From $2x=4y$ obtain (4,2) at cost 24. The reduced second derivative is 6 and endpoint costs are 72 and 36, both higher."
+    ],
+    "code": "p = 6\n# p · 總產量 · total output\nx=2*p/3\ny=p-x\nprint(x,y,x*x+2*y*y,-2*x)",
+    "exercise": [
+      "總產量改為 9，求最低成本及乘子，等式用 $x+y-9=0$。",
+      "For total output 9 find minimum cost and multiplier with $x+y-9=0$."
+    ],
+    "hint": [
+      "以兩個一階方程消去乘子。",
+      "Eliminate the multiplier from the stationarity equations."
+    ]
+  },
+  {
+    "id": "2.5",
+    "title": [
+      "含不等式約束的多變量問題",
+      "Multivariable Optimization with Inequality Constraints"
+    ],
+    "lead": [
+      "最低供應量或設備上限只在剛好用盡時才可能產生非零影子價格。",
+      "A minimum supply or capacity limit can have a nonzero shadow price only when tight."
+    ],
+    "steps": [
+      [
+        "最小化時把每項寫成 $g_i\\le0$，用 $L=f+\\sum_i\\mu_i g_i$。逐一假設哪些邊界起作用，在該面求候選點。",
+        "For minimization write $g_i\\le0$ and use $L=f+\\sum_i\\mu_i g_i$. Guess the binding constraints in turn and find a candidate on each face."
+      ],
+      [
+        "排除違反原限制或乘子符號的解。一般非凸問題仍要比較其他候選點。",
+        "Reject candidates with infeasible values or wrong multiplier signs. Compare other candidates in nonconvex problems."
+      ]
+    ],
+    "sub": [
+      {
+        "id": "2.5.1",
+        "title": [
+          "庫恩–塔克條件",
+          "Kuhn–Tucker Conditions"
+        ],
+        "text": [
+          "光滑且滿足適當約束規範時，局部極小必須有 $\\nabla_x L=0$、$g_i\\le0$、$\\mu_i\\ge0$、$\\mu_i g_i=0$。等式乘子可正可負。",
+          "For smooth problems with a suitable qualification, local minima require $\\nabla_x L=0$, $g_i\\le0$, $\\mu_i\\ge0$ and $\\mu_i g_i=0$. Equality multipliers are unrestricted."
+        ]
+      },
+      {
+        "id": "2.5.2",
+        "title": [
+          "約束規範",
+          "Constraint Qualification"
+        ],
+        "text": [
+          "所有等式與活躍不等式梯度線性獨立是充分規範之一。最小化 x 且 $x^2\\le0$ 唯有 0 可行，但此處約束梯度為零，無法抵消目標斜率 1。",
+          "Independent equality and active inequality gradients suffice. Minimizing x with $x^2\\le0$ leaves only 0 feasible, yet the zero constraint gradient cannot offset objective slope 1."
+        ]
+      }
+    ],
+    "example": [
+      "最小化 $(x-4)^2$ 且 $x\\le2$。無約束解 4 不可行，取 x=2 時 $-4+\\mu=0$，得正乘子 4。",
+      "Minimize $(x-4)^2$ with $x\\le2$. The unconstrained point 4 fails. At x=2, $-4+\\mu=0$ gives positive multiplier 4."
+    ],
+    "code": "p = 2\n# p · 變量上限 · upper limit\nx=min(4,p)\nmu=2*(4-x)\nprint(x,mu,mu*(x-p))",
+    "exercise": [
+      "同一目標，上限改為 5。求最小點、乘子和鬆弛量。",
+      "With the same objective and upper limit 5 find the minimizer, multiplier and slack."
+    ],
+    "hint": [
+      "先測無約束解。",
+      "Test the unconstrained point first."
+    ]
+  },
+  {
+    "id": "2.6",
+    "title": [
+      "凸規劃",
+      "Convex Programming Problem"
+    ],
+    "lead": [
+      "把兩個生產組合按任意比例混合。若始終可行且成本不超過加權平均，便能由局部推向全域。",
+      "Mix two production plans in any proportion. If every blend stays feasible and costs at most the weighted average, local optimality extends globally."
+    ],
+    "steps": [
+      [
+        "凸性要求 $f(tx+(1-t)y)\\le tf(x)+(1-t)f(y)$ 對 $0\\le t\\le1$ 成立。凸不等式與仿射等式給出凸可行域。",
+        "Convexity requires $f(tx+(1-t)y)\\le tf(x)+(1-t)f(y)$ for $0\\le t\\le1$. Convex inequalities and affine equalities yield a convex feasible set."
+      ],
+      [
+        "若有更佳可行點，向它移動任意短距離就得到更佳的混合點，與局部最小矛盾。嚴格凸目標還保證至多一個最小點。",
+        "A better feasible point would give better blends arbitrarily close to a local minimum, a contradiction. Strict convexity gives at most one minimizer."
+      ],
+      [
+        "對可微凸問題，滿足 KKT 的點最小化凸的 L。互補使該點的 L 等於目標值，其他可行點的 L 不超過其目標值，故已全域最優。",
+        "In a differentiable convex problem a KKT point minimizes the convex Lagrangian. Complementarity makes it equal to the objective there, while it bounds every feasible objective from below, proving global optimality."
+      ]
+    ],
+    "sub": [],
+    "example": [
+      "$f=x^2$ 在 0 和 4 的平均值是 8，中點函數值是 4。一般差額為 $t(1-t)(x-y)^2$，因而凸。",
+      "For $f=x^2$ the mean at 0 and 4 is 8 and the midpoint value is 4. The general gap is $t(1-t)(x-y)^2$, proving convexity."
+    ],
+    "code": "p = 4\n# p · 第二個插值端點 · second endpoint in the blend\n# 混合比例與凸性差額 · blend ratio vs convexity gap\nfor t in [0,.25,.5,.75,1]: print('xy',t,t*p*p-(t*p)**2)",
+    "exercise": [
+      "最小化 $x^2+y^2$ 且 $x+y\\ge4$。用 KKT 證明唯一解。",
+      "Minimize $x^2+y^2$ under $x+y\\ge4$. Prove uniqueness using KKT."
+    ],
+    "hint": [
+      "先把限制改成小於等於零。",
+      "Put the constraint in nonpositive form first."
+    ]
+  },
+  {
+    "id": "2.review",
+    "title": [
+      "章末研習 · 配水的邊際成本",
+      "Chapter studio · Marginal cost of water"
+    ],
+    "lead": [
+      "對照本章文獻的乘子符號，為兩個水源寫一份附成本曲線的分配建議。",
+      "Check multiplier signs against a chapter reference. Recommend an allocation between two water sources and include its cost curve."
+    ],
+    "steps": [
+      [
+        "先分析只有總量約束的模型，再加入第一水源的容量。列明無約束分配何時失效。",
+        "First use only total demand, then cap the first source. State when the uncapped allocation fails."
+      ],
+      [
+        "提交分段式、交界成本及左右斜率。用一單位的實際差額檢查邊際估計。",
+        "Submit a piecewise formula, transition cost and one-sided slopes. Check the marginal estimate against a one-unit change."
+      ]
+    ],
+    "sub": [],
+    "example": [
+      "成本 $x^2+y^2$，需求 b 非負且 $x+y=b$，第一水源上限 3。平均分配只適用於 $b\\le6$，需求 8 時取 (3,5)，成本 34。",
+      "Use cost $x^2+y^2$, nonnegative demand b with $x+y=b$ and a cap of 3 for source one. Equal sharing works for $b\\le6$. At demand 8 choose (3,5) for cost 34."
+    ],
+    "code": "p = 8\n# p · 供水需求 · water demand\n# 需求與成本 · demand vs cost\nfor b in (p,p+1):\n    x=min(3,b/2)\n    print('xy',b,x*x+(b-x)**2)",
+    "exercise": [
+      "求需求由 8 增至 9 時的成本變化，比較微分預測。",
+      "Compute the cost change from demand 8 to 9 and compare a derivative estimate."
+    ],
+    "hint": [
+      "第一水源持續滿載。",
+      "The first source remains full."
+    ]
+  },
+  {
+    "id": "3.1",
+    "title": [
+      "線性規劃的起點",
+      "Introduction"
+    ],
+    "lead": [
+      "兩條生產線共用工時。哪些假設讓我們把利潤及資源寫成一次式？",
+      "Two production lines share working hours. Which assumptions let us write profit and resource use as linear expressions?"
+    ],
+    "steps": [
+      [
+        "每增加一批的收益固定表示比例性，兩線工時可直接相加表示可加性。若允許半批，變量也可連續取值。",
+        "Constant return per batch gives proportionality. Summing hours directly gives additivity. Partial batches permit continuous variables."
+      ],
+      [
+        "最大化 $c^Tx$，條件 $Ax\\le b$、$x\\ge0$。A 每列對應一個產品，每行是一項資源。",
+        "Maximize $c^Tx$ subject to $Ax\\le b$ and $x\\ge0$. Each column of A is a product and each row a resource."
+      ]
+    ],
+    "sub": [],
+    "example": [
+      "每批收益 3、2，總工時上限 4，各線上限為 2、3。取 (1,3) 剛好用盡 4 小時，收益 9。",
+      "Returns are 3 and 2, with 4 hours total and individual limits 2 and 3. Plan (1,3) fills 4 hours and earns 9."
+    ],
+    "code": "p = 4\n# p · 總可用工時 · available hours\nprint([(x,y,3*x+2*y) for x in range(3) for y in range(4) if x+y<=p])",
+    "exercise": [
+      "第二線一開機就要付 1 元，不論產量。收益公式仍是兩變量線性式嗎？",
+      "Line two has a setup fee of 1 whenever used. Is the payoff still linear in the two outputs?"
+    ],
+    "hint": [
+      "比較由 0 開至 1 批和由 1 增至 2 批。",
+      "Compare moving from zero to one batch and one to two."
+    ]
+  },
+  {
+    "id": "3.2",
+    "title": [
+      "把應用問題寫成線性規劃",
+      "Applications of Linear Programming"
+    ],
+    "lead": [
+      "配方問題可同時有最低營養、最高預算及固定總量。每個係數都需要單位。",
+      "Blending can require minimum nutrition, a budget ceiling and fixed total mass. Every coefficient needs a unit."
+    ],
+    "steps": [
+      [
+        "設 x、y 是兩種原料的公斤數。每公斤含量乘公斤數得到總含量，需求下限寫成 $\\ge$。",
+        "Let x and y be kilograms of ingredients. Content per kilogram times kilograms yields total content, so a minimum requirement uses $\\ge$."
+      ],
+      [
+        "先以總量消去一個變量，得到可行區間。沿區間的成本斜率決定選哪一端。",
+        "Eliminate one variable using total mass to obtain a feasible interval. Cost slope selects its cheaper endpoint."
+      ]
+    ],
+    "sub": [],
+    "example": [
+      "總重 10，營養 $2x+5y\\ge32$，成本 $x+3y$。代入 x=10−y 得 y 至少 4，成本 10+2y，故最低 18。",
+      "Total mass 10, nutrient $2x+5y\\ge32$ and cost $x+3y$. With x=10−y, y must be at least 4. Cost 10+2y has minimum 18."
+    ],
+    "code": "p = 32\n# p · 最低營養需求 · minimum nutrient amount\ny=max(0,(p-20)/3)\nprint((10-y,y,10+2*y) if y<=10 else None)",
+    "exercise": [
+      "需求升為 36，可買散裝，求最便宜配方。",
+      "Demand rises to 36. Find the cheapest blend if fractions are allowed."
+    ],
+    "hint": [
+      "避免把公斤數取整。",
+      "Avoid rounding kilograms."
+    ]
+  },
+  {
+    "id": "3.3",
+    "title": [
+      "線性規劃的標準式",
+      "Standard Form of a Linear Programming Problem"
+    ],
+    "lead": [
+      "將各種限制統一寫成等式，才能用同一套換基運算。",
+      "Represent constraints by equalities for a common basis exchange procedure."
+    ],
+    "steps": [
+      [
+        "採用 $Ax=b,\\ x\\ge0$。上限加非負鬆弛量，下限減非負剩餘量。負右端可整行乘 −1，記得反轉不等號。",
+        "Use $Ax=b,\\ x\\ge0$. Add nonnegative slack at an upper limit and subtract nonnegative surplus at a lower one. Negate rows with negative right sides and reverse inequalities."
+      ],
+      [
+        "自由變量寫成 $z=z^+-z^-$，兩部分都非負。若改變目標正負號，讀取答案時還原。",
+        "Split a free variable into $z=z^+-z^-$ with nonnegative parts. Reverse any objective sign change when reporting."
+      ]
+    ],
+    "sub": [],
+    "example": [
+      "$x+y\\le4$ 變為 $x+y+s=4$。選 (2,1) 則 s=1，正好表示未用的一小時。",
+      "$x+y\\le4$ becomes $x+y+s=4$. Choosing (2,1) gives s=1, exactly the unused hour."
+    ],
+    "code": "p = 4\n# p · 可用工時 · available hours\nfor x,y in [(2,1),(2,2),(2,3)]: print(x,y,p-x-y)",
+    "exercise": [
+      "z 可正可負，y 非負。把 $-z-y\\le-3$ 化成右端為正的標準式。",
+      "For free z and nonnegative y convert $-z-y\\le-3$ to standard form with positive right side."
+    ],
+    "hint": [
+      "先把限制方向反轉，再加入剩餘量。",
+      "Reverse the inequality before introducing surplus."
+    ]
+  },
+  {
+    "id": "3.4",
+    "title": [
+      "線性規劃的幾何",
+      "Geometry of Linear Programming Problems"
+    ],
+    "lead": [
+      "把每條不等式畫成半平面，再找共同覆蓋區。",
+      "Draw each inequality as a half-plane and locate the overlap."
+    ],
+    "steps": [
+      [
+        "兩條邊界相交給出候選頂點。用所有限制逐點篩選，包括兩條座標軸上的交點。",
+        "Intersect boundary pairs for candidate vertices. Test every constraint, including candidates on both axes."
+      ],
+      [
+        "目標等值線 $3x+2y=k$ 的斜率是 −3/2，往 k 增大的方向平移到最後接觸。若與邊平行，整條邊都可能最佳。",
+        "The level line $3x+2y=k$ has slope −3/2. Translate toward larger k to last contact. Parallelism can make a whole edge optimal."
+      ]
+    ],
+    "sub": [],
+    "example": [
+      "在非負區加上 $x+y\\le4,\\ x\\le2,\\ y\\le3$，頂點依次為 (0,0)、(2,0)、(2,2)、(1,3)、(0,3)，收益為 0、6、10、9、6。",
+      "In the nonnegative quadrant with $x+y\\le4,\\ x\\le2,\\ y\\le3$, vertices (0,0), (2,0), (2,2), (1,3), (0,3) give profits 0, 6, 10, 9 and 6."
+    ],
+    "code": "p = 3\nV=[(0,0),(2,0),(2,2),(1,3),(0,3)]\nprint([(x,y,p*x+2*y) for x,y in V])",
+    "exercise": [
+      "收益改為 $2x+2y$，列出全部最佳方案。",
+      "For return $2x+2y$ list all optimal plans."
+    ],
+    "hint": [
+      "沿總工時邊界找 x 的範圍。",
+      "Bound x along the total-hours boundary."
+    ]
+  },
+  {
+    "id": "3.5",
+    "title": [
+      "基、頂點與最優解",
+      "Definitions and Theorems"
+    ],
+    "lead": [
+      "用線性代數描述「走到一個角」的意思。",
+      "Describe reaching a corner using linear algebra."
+    ],
+    "steps": [
+      [
+        "若 m 條等式獨立，選 m 個線性獨立的列組成 B，其餘變量置零，再求 $x_B=B^{-1}b$。若非負即為基可行解，若有基本量為零則退化。",
+        "For m independent equations choose m independent columns B. Zero the remaining variables and solve $x_B=B^{-1}b$. Nonnegativity gives a basic feasible solution. A zero basic value means degeneracy."
+      ],
+      [
+        "有界非空多面體上的線性目標可在頂點取最優。因為各點是頂點的凸組合，加權平均無法超越最高頂點值。",
+        "A linear objective on a bounded nonempty polytope has a vertex optimum. Every point is a convex blend of vertices and an average cannot exceed the highest value."
+      ]
+    ],
+    "sub": [],
+    "example": [
+      "$x+y+s=4$ 中取 x 為基，得 (4,0,0)。點 (2,2,0) 是它跟 (0,4,0) 的中點，並非頂點。",
+      "With $x+y+s=4$ choose x basic to get (4,0,0). The point (2,2,0) lies midway to (0,4,0) and is not a vertex."
+    ],
+    "code": "p = 4\n# p · 一條等式的右端 · right side of the equation\nfor j in range(3): print([p if i==j else 0 for i in range(3)])",
+    "exercise": [
+      "加入 $x+t=4$，取 x、t 為基，這個基可行解是否退化？",
+      "Add $x+t=4$ and choose x and t as basic. Is this basic feasible solution degenerate?"
+    ],
+    "hint": [
+      "退化要看基本變量。",
+      "Inspect basic values for degeneracy."
+    ]
+  },
+  {
+    "id": "3.6",
+    "title": [
+      "解聯立線性方程",
+      "Solution of a System of Linear Simultaneous Equations"
+    ],
+    "lead": [
+      "資源限制少於產品與鬆弛量的總數時，一個右端可以對應多個解。",
+      "With fewer equations than outputs and slacks, a right side can admit several solutions."
+    ],
+    "steps": [
+      [
+        "把變量分成基本量和自由指定的非基本量，從 $Bx_B+Nx_N=b$ 得 $x_B=B^{-1}(b-Nx_N)$。",
+        "Split variables into basic and assigned nonbasic values. From $Bx_B+Nx_N=b$ obtain $x_B=B^{-1}(b-Nx_N)$."
+      ],
+      [
+        "代回原式檢查殘差。殘差為零只代表等式成立，還要排除負值。",
+        "Substitute to check residuals. Zero residuals verify equalities, so check signs separately."
+      ]
+    ],
+    "sub": [],
+    "example": [
+      "$x+y+s=4,\\ x+t=2$。取 s=t=0 得 x=2、y=2。若固定 t=0 而 s=3，則 y=−1，不可行。",
+      "For $x+y+s=4,\\ x+t=2$ set s=t=0 to get x=2 and y=2. With t=0 and s=3, y=−1 is infeasible."
+    ],
+    "code": "p = 3\n# p · 第一項鬆弛量 · first slack\ns,t=p,0\nx=2-t\ny=4-s-x\nprint(x,y,x+y+s-4,x+t-2,min(x,y,s,t)>=0)",
+    "exercise": [
+      "固定 t=1，s 可在甚麼範圍內保持可行？",
+      "With t=1 what range of s preserves feasibility?"
+    ],
+    "hint": [
+      "由第二行先算 x。",
+      "Use the second row to solve for x first."
+    ]
+  },
+  {
+    "id": "3.7",
+    "title": [
+      "樞紐消元",
+      "Pivotal Reduction of a General System of Equations"
+    ],
+    "lead": [
+      "換基時要把新基列化成只有一個 1、其餘為 0 的單位列。",
+      "A basis exchange turns the entering column into a unit vector."
+    ],
+    "steps": [
+      [
+        "選非零樞紐，整行連右端除以樞紐值。其餘每行減去該列原係數乘新樞紐行。",
+        "Choose a nonzero pivot and divide the entire row, including the right side, by it. Subtract each remaining pivot-column coefficient times the new row."
+      ],
+      [
+        "這些運算可逆，方程的解集不變。目標行也要消去新基本量，才能讀出正確邊際收益。",
+        "Reversible row operations preserve the solution set. Eliminate the entering variable from the objective to read the new marginal gains."
+      ]
+    ],
+    "sub": [],
+    "example": [
+      "$2x+y=6,\\ x+2y=6$。首行除 2 得 $x+0.5y=3$，次行減首行得 $1.5y=3$，回代得 (2,2)。",
+      "For $2x+y=6,\\ x+2y=6$ divide row one by 2 to get $x+0.5y=3$. Subtraction gives $1.5y=3$, hence (2,2) by substitution."
+    ],
+    "code": "p = 6\n# p · 第一條方程的右端 · first row right side\nr=[v/2 for v in (2,1,p)]\nprint(r,[a-b for a,b in zip([1,2,6],r)])",
+    "exercise": [
+      "首行右端改成 8，求消元後次行及新解。",
+      "Change the first right side to 8. Find the reduced second row and solution."
+    ],
+    "hint": [
+      "把常數項一併更新。",
+      "Update the constant too."
+    ]
+  },
+  {
+    "id": "3.8",
+    "title": [
+      "為何沿邊換基",
+      "Motivation of the Simplex Method"
+    ],
+    "lead": [
+      "逐一試完所有基的代價很高。從已知可行的角出發，如何有方向地走到下一角？",
+      "Trying every basis is expensive. How can a feasible corner suggest a productive next move?"
+    ],
+    "steps": [
+      [
+        "把一個非基本量由 0 增至 t，其餘非基本量仍為零，基本量沿 $x_B(t)=x_B(0)-td$ 變動。",
+        "Raise one nonbasic value from zero to t while the others stay zero. The basic values follow $x_B(t)=x_B(0)-td$."
+      ],
+      [
+        "只看 $d_i>0$ 的行，最先耗盡的基本量限制步長。若目標嚴格改善而沒有任何正分量，就找到無界方向。",
+        "Only rows with $d_i>0$ constrain the step. The first exhausted basic variable limits travel. Strict improvement without any positive component gives an unbounded ray."
+      ]
+    ],
+    "sub": [],
+    "example": [
+      "只開第一線時，三個鬆弛量為 4−t、2−t、3。走到 t=2，第二個鬆弛量先歸零，收益由 0 變 6。",
+      "Using line one alone gives slacks 4−t, 2−t and 3. At t=2 the second slack vanishes first and profit rises from 0 to 6."
+    ],
+    "code": "p = 2\n# p · 第一線試做批數 · trial batches on line one\nfor t in (0,1,p): print(t,[4-t,2-t,3],3*t)",
+    "exercise": [
+      "從原點只開第二線 y，第一個遇到哪條邊界？收益多少？",
+      "From the origin run only line two y. Which boundary comes first and at what profit?"
+    ],
+    "hint": [
+      "比較 4−y 和 3−y。",
+      "Compare 4−y and 3−y."
+    ]
+  },
+  {
+    "id": "3.9",
+    "title": [
+      "單純形算法",
+      "Simplex Algorithm"
+    ],
+    "lead": [
+      "從可行基出發，循環檢查收益、選入基量、選離基量和消元。",
+      "Start at a feasible basis. Repeatedly check gains, choose entering and leaving variables and pivot."
+    ],
+    "steps": [
+      [
+        "以最大化為例，解 $B^T\\pi=c_B$，列 j 的檢驗數為 $r_j=c_j-\\pi^TA_j$。它是增加該變量一單位後扣除原產量損失的淨收益。",
+        "For maximization solve $B^T\\pi=c_B$ and calculate $r_j=c_j-\\pi^TA_j$. This is gain per unit after subtracting the displaced output value."
+      ],
+      [
+        "若有正檢驗數，選一列並解 $Bd=A_j$，作最小比值檢驗後換基。退化時可能零步換基，可按 Bland 規則以最小合資格索引打破循環。",
+        "Choose a positive reduced cost, solve $Bd=A_j$, apply the minimum ratio test and pivot. Degeneracy can give zero-length steps. Bland’s smallest eligible indices prevent cycling."
+      ]
+    ],
+    "sub": [
+      {
+        "id": "3.9.1",
+        "title": [
+          "識別最優點",
+          "Identifying an Optimal Point"
+        ],
+        "text": [
+          "若所有非基本檢驗數非正，則 $z=z_B+\\sum_j r_jx_j\\le z_B$。零檢驗數且能走正步長時有多個最佳點。",
+          "Nonpositive nonbasic reduced costs imply $z=z_B+\\sum_j r_jx_j\\le z_B$. Zero reduced cost with a positive allowable step gives alternate optima."
+        ]
+      },
+      {
+        "id": "3.9.2",
+        "title": [
+          "改善未達最優的基可行解",
+          "Improving a Nonoptimal Basic Feasible Solution"
+        ],
+        "text": [
+          "可走步長為 $\\min_{d_i>0}x_{B,i}/d_i$。多行同時達到最小比值時，換基後可能有基本變量為零。",
+          "The step is $\\min_{d_i>0}x_{B,i}/d_i$. Ties can leave a basic variable at zero after pivoting."
+        ]
+      }
+    ],
+    "example": [
+      "先取 x=2。此時 y 可增至 2，使收益從 6 到 10。令總工時和第一線鬆弛量為 s、t，代回得 $z=10-2s-t$，已最優。",
+      "Enter x to reach 2. Raising y to 2 lifts return from 6 to 10. With total and line-one slacks s and t, substitution gives $z=10-2s-t$, certifying optimality."
+    ],
+    "code": "p = 4\n# p · 總工時上限 · total hour limit\nx=min(2,max(0,p))\ny=min(3,max(0,p-x))\nprint((x,y),3*x+2*y,[p-x-y,2-x,3-y])",
+    "exercise": [
+      "總工時改為 3，重做上述兩步，寫出最優證明。",
+      "Repeat both steps with 3 hours and certify optimality."
+    ],
+    "hint": [
+      "仍以總工時和第一線的鬆弛量代入。",
+      "Again substitute total and first-line slacks."
+    ]
+  },
+  {
+    "id": "3.10",
+    "title": [
+      "兩階段單純形法",
+      "Two Phases of the Simplex Method"
+    ],
+    "lead": [
+      "若原點違反最低供應量，沒有現成的鬆弛基，先做一次可行性搜尋。",
+      "A minimum supply can rule out the origin and a slack basis. Start with a feasibility search."
+    ],
+    "steps": [
+      [
+        "第一階段加入非負人工量作起始基，最小化人工量總和。若最優值仍正，原問題不可行。",
+        "Phase one uses nonnegative artificial variables for a starting basis and minimizes their sum. A positive optimum proves infeasibility."
+      ],
+      [
+        "若總和為零，換出仍在基內而為零的人工量。找不到非人工樞紐的零等式可刪除。移走人工列，重新消元原目標後進入第二階段。",
+        "At zero, pivot out remaining basic artificial zeros. Drop redundant zero rows lacking a nonartificial pivot. Remove artificial columns and recanonicalize the real objective for phase two."
+      ]
+    ],
+    "sub": [],
+    "example": [
+      "在 $2\\le x\\le5$ 最大化 x。由 $x-s+a=2,\\ x+t=5$ 起步，x 增到 2 可令 a=0。第二階段再增加到 5。",
+      "Maximize x on $2\\le x\\le5$. Start from $x-s+a=2,\\ x+t=5$ and increase x to 2 to remove a. Phase two then raises x to 5."
+    ],
+    "code": "p = 2\n# p · 最低產量 · minimum output\nx=min(5,max(0,p))\na=max(0,p-x)\nprint(\"phase I\",a,\"phase II\",5 if a==0 else None)",
+    "exercise": [
+      "若下限變 7 而上限不變，第一階段最小值為何？",
+      "Raise the lower bound to 7. What is the phase-one minimum?"
+    ],
+    "hint": [
+      "以最大可能的 x 減少人工量。",
+      "Use the largest possible x to reduce the artificial variable."
+    ]
+  },
+  {
+    "id": "3.11",
+    "title": [
+      "以 MATLAB 求解線性規劃",
+      "MATLAB Solution of LP Problems"
+    ],
+    "lead": [
+      "把紙上的係數逐行對到 linprog 的輸入，再用頂點檢查程式輸出。",
+      "Map each written coefficient to linprog inputs and verify the output independently at vertices."
+    ],
+    "steps": [
+      [
+        "函數以最小化為準。收益取負列向量，限制寫成 $Ax\\le b$，下界以 lb 指定。等式另置於 Aeq 和 beq。",
+        "The objective is minimized. Negate the profit column, encode $Ax\\le b$ and give lower limits in lb. Supply equalities separately as Aeq and beq."
+      ],
+      [
+        "可輸入 [v,q,flag]=linprog([-3;-2],[1 1;1 0;0 1],[4;2;3],[],[],[0;0])。先查終止狀態，再讀 −q，核對各行餘量。",
+        "Enter [v,q,flag]=linprog([-3;-2],[1 1;1 0;0 1],[4;2;3],[],[],[0;0]). Check termination, read −q and audit each slack."
+      ]
+    ],
+    "sub": [],
+    "example": [
+      "v=(2,2)，q=−10。計得 $b-Av=(0,0,1)^T$，最後一行尚餘一批容量。",
+      "At v=(2,2), q=−10. We obtain $b-Av=(0,0,1)^T$, leaving one batch of spare capacity on the last row."
+    ],
+    "code": "p = 3\n# p · 第一線每批收益 · unit return on line one\nV=[(0,0),(2,0),(2,2),(1,3),(0,3)]\nq,x,y=min((-p*x-2*y,x,y) for x,y in V)\nprint((x,y),-q,[4-x-y,2-x,3-y])",
+    "exercise": [
+      "第一線收益改為 1，要改哪個向量？預測最優結果。",
+      "Reduce the first return to 1. Which vector changes and what optimum do you predict?"
+    ],
+    "hint": [
+      "先滿足單位工時回報較高的一線。",
+      "Favor the higher return per hour."
+    ]
+  },
+  {
+    "id": "3.review",
+    "title": [
+      "章末研習 · 工時分配報告",
+      "Chapter studio · Allocating production hours"
+    ],
+    "lead": [
+      "對照本章文獻中的單純形表記號，用一張圖和一份換基紀錄解釋同一個工場問題。",
+      "Check tableau conventions in a chapter reference. Explain one workshop problem with both a graph and a pivot log."
+    ],
+    "steps": [
+      [
+        "標出入基、離基變量及每一步的收益。讀者應能由圖上接觸點重現最後一行。",
+        "Identify entering and leaving variables and returns after each step. A reader should reconstruct the final row from the point of contact."
+      ],
+      [
+        "比較連續批量與整批生產的模型，注意把向上取整後的點放回限制檢驗。",
+        "Compare fractional and whole batches. Test any rounded-up plan against resource limits."
+      ]
+    ],
+    "sub": [],
+    "example": [
+      "工時 3.5，兩線上限 2 和 3，單價 3 和 2。連續解 (2,1.5) 得 9，整批最佳 (2,1) 得 8。",
+      "With 3.5 hours, limits 2 and 3 and returns 3 and 2, fractional (2,1.5) earns 9. The best integral plan (2,1) earns 8."
+    ],
+    "code": "p = 3.5\n# p · 總工時 · total hours\nprint(max(((3*x+2*y,x,y) for x in range(3) for y in range(4) if x+y<=p),default=None))",
+    "exercise": [
+      "改為 4.5 小時，兩模型的收益差額是多少？",
+      "With 4.5 hours what is the profit gap?"
+    ],
+    "hint": [
+      "整批問題可用工時整數部分。",
+      "Whole batches use only the integer part of available hours."
+    ]
+  },
+  {
+    "id": "4.1",
+    "title": [
+      "從求解到評估方案",
+      "Introduction"
+    ],
+    "lead": [
+      "工場主管要知道多一小時值多少，還需要判斷哪些資源已經有剩。",
+      "A workshop manager wants the value of an extra hour and a list of spare resources."
+    ],
+    "steps": [
+      [
+        "對 $3x+2y$ 採用非負產量，限制為 $x+y\\le b,\\ x\\le2,\\ y\\le3$。先用收益較高的 x，再分給 y。",
+        "Use nonnegative outputs for $3x+2y$ with $x+y\\le b,\\ x\\le2,\\ y\\le3$. Allocate first to the higher-return x, then y."
+      ],
+      [
+        "在同一組限制持續起作用的範圍內，最優收益對資源呈一次關係。遇到新的瓶頸要另算斜率。",
+        "Optimal profit is affine in resources while the same constraints bind. Recompute its slope when a new bottleneck appears."
+      ]
+    ],
+    "sub": [],
+    "example": [
+      "b=4 時 (2,2) 賺 10。b=5 時 (2,3) 賺 12。再加一小時兩線都已滿，收益維持 12。",
+      "At b=4, (2,2) earns 10. At b=5, (2,3) earns 12. Another hour leaves both lines full and return at 12."
+    ],
+    "code": "p = 4\n# p · 原有可用工時 · initial available hours\ndef value(b): return 3*min(2,b)+2*min(3,max(0,b-2))\nprint(value(p),value(p+1)-value(p))",
+    "exercise": [
+      "在 b=2 的位置，從左和從右看，每小時的價值是否一樣？",
+      "At b=2 is the value per hour the same from either side?"
+    ],
+    "hint": [
+      "比較 b=1、2、3 的收益。",
+      "Compare returns at b=1, 2 and 3."
+    ]
+  },
+  {
+    "id": "4.2",
+    "title": [
+      "修正單純形法",
+      "Revised Simplex Method"
+    ],
+    "lead": [
+      "大型問題不必每次更新整張表，保留基矩陣的分解便能算出需要的列。",
+      "For a large problem maintain a basis factorization to compute just the columns needed for each pivot."
+    ],
+    "steps": [
+      [
+        "解 $Bx_B=b$ 取得當前產量，再解 $B^T\\pi=c_B$。最大化時從 $c_j-\\pi^TA_j>0$ 的非基本列挑一列。",
+        "Solve $Bx_B=b$ for current quantities, then $B^T\\pi=c_B$. For maximization choose a nonbasic column satisfying $c_j-\\pi^TA_j>0$."
+      ],
+      [
+        "解 $Bd=A_j$。在正 d 分量中取最小 $x_{B,i}/d_i$ 決定離基量。若無正分量則無界，否則替換基列並更新分解。",
+        "Solve $Bd=A_j$. Among positive d entries minimize $x_{B,i}/d_i$ for the leaving variable. No positive entry means unboundedness. Otherwise replace the column and update the factorization."
+      ]
+    ],
+    "sub": [],
+    "example": [
+      "對 $x+y\\le4,\\ x\\le2$，基取 x 和總工時鬆弛量。解得基本值 (2,2)，價格 (0,3)。y 列為 (1,0)，淨收益 2，方向 (0,1)，可走兩步。",
+      "For $x+y\\le4,\\ x\\le2$ take x and total-hours slack as basis. Basic values are (2,2), prices (0,3). Column y is (1,0), reduced gain 2 and direction (0,1), permitting a step of two."
+    ],
+    "code": "p = 4\n# p · 總工時 · total hours\nBvals=[2,p-2]\nd=[0,1]\nif min(Bvals)>=0: print(min(v/h for v,h in zip(Bvals,d) if h>0))\nelse: print(\"infeasible basis\")",
+    "exercise": [
+      "若新列是 (2,1)，收益 5，沿用例子的基求檢驗數及可走步長。",
+      "For a new column (2,1) with return 5 compute reduced gain and step using the example basis."
+    ],
+    "hint": [
+      "基矩陣的兩列是 (1,1) 和 (1,0)。",
+      "The basis columns are (1,1) and (1,0)."
+    ]
+  },
+  {
+    "id": "4.3",
+    "title": [
+      "線性規劃的對偶",
+      "Duality in Linear Programming"
+    ],
+    "lead": [
+      "生產者找最高收益，資源買家則找足以覆蓋每種產品收益的最低總報價。",
+      "The producer seeks maximum earnings. A resource buyer seeks minimum total prices covering each product’s return."
+    ],
+    "steps": [
+      [
+        "若單位資源價格 u 非負，且 $A^Tu\\ge c$，則每個可行產量都滿足 $c^Tx\\le u^TAx\\le u^Tb$。",
+        "With nonnegative resource prices u and $A^Tu\\ge c$, every feasible output satisfies $c^Tx\\le u^TAx\\le u^Tb$."
+      ],
+      [
+        "兩邊相等便同時證明兩方案最佳。剩餘資源的價格必為零，正產量產品的估價等於單價，這是互補鬆弛。",
+        "Equality proves both plans optimal. Spare resources have zero price and positive outputs have exact price coverage, the complementary slackness conditions."
+      ]
+    ],
+    "sub": [
+      {
+        "id": "4.3.1",
+        "title": [
+          "對稱的原始與對偶關係",
+          "Symmetric Primal–Dual Relations"
+        ],
+        "text": [
+          "原始最大化用 $Ax\\le b,\\ x\\ge0$。對偶最小化 $b^Tu$ 且 $A^Tu\\ge c,\\ u\\ge0$。行列互換，資源量與單價互換角色。",
+          "The primal maximum uses $Ax\\le b,\\ x\\ge0$. Its dual minimizes $b^Tu$ with $A^Tu\\ge c,\\ u\\ge0$. Rows and columns swap, as do resources and prices."
+        ]
+      },
+      {
+        "id": "4.3.2",
+        "title": [
+          "一般原始與對偶關係",
+          "General Primal–Dual Relations"
+        ],
+        "text": [
+          "原始最大化中的等式對應自由價格，下限對應非正價格。自由產量必須對應對偶等式，因為正負兩個方向都要受上界控制。",
+          "A primal maximization equality gives a free price and a lower bound row a nonpositive price. Free output needs a dual equality to control both signs."
+        ]
+      },
+      {
+        "id": "4.3.3",
+        "title": [
+          "標準式下的原始與對偶關係",
+          "Primal–Dual Relations When the Primal Is in Standard Form"
+        ],
+        "text": [
+          "最小化 $c^Tx$ 且 $Ax=b,\\ x\\ge0$ 時，對偶最大化 $b^Tu$ 且 $A^Tu\\le c$，u 自由。把下界證明與最大化版本比較。",
+          "When minimizing $c^Tx$ with $Ax=b,\\ x\\ge0$, maximize $b^Tu$ under $A^Tu\\le c$ with free u. Compare its lower-bound proof with the maximum case."
+        ]
+      },
+      {
+        "id": "4.3.4",
+        "title": [
+          "對偶定理",
+          "Duality Theorems"
+        ],
+        "text": [
+          "有限最優值存在時，線性規劃的強對偶保證兩邊最優值相同。若一邊無界，另一邊不可行。單邊不可行本身不能推出另一邊無界。",
+          "For a finite optimum strong LP duality gives equal optimal values. Unboundedness implies infeasibility of the other side. Infeasibility alone need not imply unboundedness."
+        ]
+      },
+      {
+        "id": "4.3.5",
+        "title": [
+          "對偶單純形法",
+          "Dual Simplex Method"
+        ],
+        "text": [
+          "最大化字典 $x_B=b'-A'x_N$ 的檢驗數 r 已非正，但某行右端負。選該行離基，在負係數中最小化 $r_j/a'_{ij}$ 後換基。無負係數則該行無法修復。",
+          "In the maximum dictionary $x_B=b'-A'x_N$ with nonpositive reduced costs r but negative RHS, let that row leave. Minimize $r_j/a'_{ij}$ over negative row entries and pivot. Without such entries the row is infeasible."
+        ]
+      }
+    ],
+    "example": [
+      "工場三項上限為 (4,2,3)，價格 (2,1,0) 覆蓋 x 的 3 和 y 的 2。報價 $4(2)+2(1)=10$，剛好等於 (2,2) 收益。",
+      "Capacities (4,2,3) and prices (2,1,0) cover 3 for x and 2 for y. The quote $4(2)+2(1)=10$ matches profit at (2,2)."
+    ],
+    "code": "p = 2\n# p · 每小時估價 · price per hour\nu=[p,max(0,3-p),max(0,2-p)]\nprint(u,sum(a*b for a,b in zip([4,2,3],u)),min(u)>=0)",
+    "exercise": [
+      "上限變 (6,2,3)，找一組價格證明 (2,3) 最優。",
+      "With limits (6,2,3) find prices certifying that (2,3) is optimal."
+    ],
+    "hint": [
+      "總工時有剩，價格應為零。",
+      "Total hours have slack, so their price should vanish."
+    ]
+  },
+  {
+    "id": "4.4",
+    "title": [
+      "分解原理",
+      "Decomposition Principle"
+    ],
+    "lead": [
+      "兩間工場各有本地限制，只共用一個預算。把本地可行方案當成總部可以混合的選項。",
+      "Two workshops with local constraints share a budget. Treat local feasible plans as options headquarters can blend."
+    ],
+    "steps": [
+      [
+        "對有界的本地多面體，任一方案可寫成頂點的非負組合，且每間工場權重和為 1。主問題僅保留共用限制及這些權重等式。",
+        "For bounded local polytopes each plan is a nonnegative blend of vertices with weights summing to one per workshop. The master retains shared constraints and these weight equations."
+      ],
+      [
+        "由受限主問題取共用價格 u 與各工場等式價格 v。各工場找最大 $c^Tx-u^TAx-v$ 的新列。若無正值且主問題已可行並最優，完整問題亦已解出。",
+        "Get shared price u and local convexity price v from a restricted master. Each workshop maximizes $c^Tx-u^TAx-v$ to price a new column. With an optimal feasible restricted master and no positive column the full problem is solved."
+      ]
+    ],
+    "sub": [],
+    "example": [
+      "某工場的方案按「工時、收益」為 (0,0)、(2,7)、(4,10)。報價 u=2、v=2 時，檢驗數依次為 −2、1、0，故加入第二列。",
+      "A workshop offers (hours,profit) pairs (0,0), (2,7) and (4,10). At u=2 and v=2 reduced gains are −2, 1 and 0, so add the second."
+    ],
+    "code": "p = 2\n# p · 共用資源價格 · shared resource price\nprint([(h,z-p*h-2) for h,z in [(0,0),(2,7),(4,10)]])",
+    "exercise": [
+      "只混合後兩個方案，恰用 3 小時的權重及收益為何？",
+      "Mix only the last two plans. What weights use exactly 3 hours, and with what return?"
+    ],
+    "hint": [
+      "權重之和必須為 1。",
+      "Weights must sum to one."
+    ]
+  },
+  {
+    "id": "4.5",
+    "title": [
+      "靈敏度與最優後分析",
+      "Sensitivity or Postoptimality Analysis"
+    ],
+    "lead": [
+      "參數變動時，先問原基是否仍可行，再問原基是否仍最優。",
+      "When data change, test the old basis for feasibility and then optimality."
+    ],
+    "steps": [
+      [
+        "以最大化為例，基不變的兩個檢查是 $B^{-1}b\\ge0$ 及 $c_N-N^TB^{-T}c_B\\le0$。",
+        "For maximization check $B^{-1}b\\ge0$ and $c_N-N^TB^{-T}c_B\\le0$ to retain the basis."
+      ],
+      [
+        "只有右端變動且基保持最佳時，最優值增量為 $\\pi^T\\Delta b$。跨越區間端點後須重新求解。",
+        "When only the RHS changes and the basis stays optimal, the value changes by $\\pi^T\\Delta b$. Reoptimize beyond the interval."
+      ]
+    ],
+    "sub": [
+      {
+        "id": "4.5.1",
+        "title": [
+          "右端常數的變化",
+          "Changes in the Right-Hand-Side Constants bi"
+        ],
+        "text": [
+          "總工時為 b 時，原基的 x、y、第二線餘量依次為 2、b−2、5−b。三者同時非負給出 $2\\le b\\le5$。",
+          "With b hours, x, y and spare line-two capacity are 2, b−2 and 5−b. Simultaneous nonnegativity gives $2\\le b\\le5$."
+        ]
+      },
+      {
+        "id": "4.5.2",
+        "title": [
+          "目標係數的變化",
+          "Changes in the Cost Coefficients cj"
+        ],
+        "text": [
+          "第一線單價改成 k，原價格變成 $(2,k-2,0)$。只要 $k\\ge2$，價格非負，原基繼續最優。",
+          "Change line-one return to k. Prices become $(2,k-2,0)$. With $k\\ge2$ prices stay nonnegative and the old basis optimal."
+        ]
+      },
+      {
+        "id": "4.5.3",
+        "title": [
+          "加入新變量",
+          "Addition of New Variables"
+        ],
+        "text": [
+          "新產品的單位資源列為 (2,1,0)，按舊價格 (2,1,0) 計成本 5。回報若為 6，正檢驗數提示要重新定價。",
+          "A new column (2,1,0) costs 5 at prices (2,1,0). Return 6 gives positive reduced cost, prompting reoptimization."
+        ]
+      },
+      {
+        "id": "4.5.4",
+        "title": [
+          "改變限制係數",
+          "Changes in the Constraint Coefficients aij"
+        ],
+        "text": [
+          "第一線每批改用 a 小時，仍產兩批會令 $y=4-2a$。這會改變基矩陣，要再解價格方程，不能只查餘量。",
+          "If each first-line batch needs a hours, two batches leave $y=4-2a$. The basis matrix changes, so solve the price equations again as well as checking slack."
+        ]
+      },
+      {
+        "id": "4.5.5",
+        "title": [
+          "加入限制",
+          "Addition of Constraints"
+        ],
+        "text": [
+          "新限制若仍容許原最佳點，該點仍最優，因為可選集合只會縮小。若加入 $y\\le1$ 則原點 (2,2) 失效，要修復可行性。",
+          "If a new constraint allows the old optimum it remains optimal because the feasible set only shrinks. Adding $y\\le1$ excludes (2,2) and requires a feasibility repair."
+        ]
+      }
+    ],
+    "example": [
+      "總工時由 4 增至 4.5，原基仍可用，收益由 10 增至 11。增至 6 時舊斜率預測 14，但兩線滿載只得 12。",
+      "Raising hours from 4 to 4.5 retains the basis and raises profit from 10 to 11. At 6 the old slope predicts 14, yet both lines fill at 12."
+    ],
+    "code": "p = 4.5\n# p · 變動後的總工時 · revised total hours\nbasic=(2,p-2,5-p)\nprint(basic,min(basic)>=0,10+2*(p-4))",
+    "exercise": [
+      "第一線單價降為 1.5，總工時 4，找新解及收益。",
+      "At line-one return 1.5 and 4 hours find the new optimum and profit."
+    ],
+    "hint": [
+      "比較每小時淨收益的順序。",
+      "Reorder the per-hour returns."
+    ]
+  },
+  {
+    "id": "4.6",
+    "title": [
+      "運輸問題",
+      "Transportation Problem"
+    ],
+    "lead": [
+      "把每條運輸路線的貨量設成非負變量，總成本等於各路線單價乘貨量的總和。",
+      "Assign nonnegative flows to routes. Total cost sums unit costs times route quantities."
+    ],
+    "steps": [
+      [
+        "供給與需求總量相等時，行和為各供給量，列和為各需求量，一條等式可由其餘推出。若不等，增設虛擬供應或需求並按實際缺貨或閒置成本定價。",
+        "For balanced totals, row sums equal supplies and column sums demands, making one equation redundant. Balance unequal totals with a dummy node priced for shortage or idle capacity."
+      ],
+      [
+        "由西北角分配取得初解。對基本格求 $u_i+v_j=c_{ij}$，負的 $c_{ij}-u_i-v_j$ 表示可嘗試沿閉迴路交替加減，減號格的最小量限制步長。",
+        "Start with a northwest-corner allocation. Solve $u_i+v_j=c_{ij}$ on basic cells. Negative $c_{ij}-u_i-v_j$ suggests alternating plus and minus on a closed cycle. The smallest minus cell limits the move."
+      ]
+    ],
+    "sub": [],
+    "example": [
+      "供給 (3,2)，需求 (2,3)，費用兩行為 (4,1)、(2,5)。西北角初解 (2,1,0,2) 成本 19。把對角各減 2、另兩格各加 2，得 (0,3,2,0) 成本 7。",
+      "Supply (3,2), demand (2,3) and cost rows (4,1),(2,5) give northwest plan (2,1,0,2) costing 19. Reduce both diagonals by 2 and raise both others by 2 to get (0,3,2,0) costing 7."
+    ],
+    "code": "p = 4\n# p · 左上運輸格的單位成本 · top-left route cost\n# 左上格貨量與總成本 · first route flow vs cost\nfor t in range(3): print('xy',t,p*t+(3-t)+2*(2-t)+5*t)",
+    "exercise": [
+      "若右下角單價降到 0，最佳分配會否改變？",
+      "If the lower-right unit cost falls to zero, does the optimum change?"
+    ],
+    "hint": [
+      "以左上格 t 表示其餘三格。",
+      "Parameterize all cells by top-left flow t."
+    ]
+  },
+  {
+    "id": "4.7",
+    "title": [
+      "卡馬卡內點法",
+      "Karmarkar’s Interior Method"
+    ],
+    "lead": [
+      "把當前的正可行點重新映到單純形中心，再在內部朝成本下降方向移動。",
+      "Map the current positive feasible point to the simplex center and move inside toward decreasing cost."
+    ],
+    "steps": [
+      [
+        "在當前 x 上令 $D=\\operatorname{diag}(x)$，新座標為 $y=D^{-1}x/(\\mathbf1^TD^{-1}x)$，因此每個分量都是 1/n。",
+        "At current x set $D=\\operatorname{diag}(x)$ and use coordinates $y=D^{-1}x/(\\mathbf1^TD^{-1}x)$. Every component is then 1/n."
+      ],
+      [
+        "將 Dc 投影到可行切空間，取負投影的單位向量，步長用內切球半徑 $1/\\sqrt{n(n-1)}$ 的一個正小數倍。再按 $x^+=Dy^+/(\\mathbf1^TDy^+)$ 還原。",
+        "Project Dc onto the feasible tangent space. Follow its negative unit direction by a proper positive fraction of the inradius $1/\\sqrt{n(n-1)}$. Map back by $x^+=Dy^+/(\\mathbf1^TDy^+)$."
+      ]
+    ],
+    "sub": [
+      {
+        "id": "4.7.1",
+        "title": [
+          "問題形式",
+          "Statement of the Problem"
+        ],
+        "text": [
+          "經典形式最小化 $c^Tx$，要求 $Ax=0,\\ \\mathbf1^Tx=1,\\ x\\ge0$，中心可行且最佳值已知為零。投影為零時先檢查最優性與數值誤差。",
+          "The classical form minimizes $c^Tx$ with $Ax=0,\\ \\mathbf1^Tx=1,\\ x\\ge0$, a feasible center and known zero optimum. On zero projection check optimality and numerical error."
+        ]
+      },
+      {
+        "id": "4.7.2",
+        "title": [
+          "轉換線性規劃",
+          "Conversion of an LP Problem into the Required Form"
+        ],
+        "text": [
+          "可把原始可行性、對偶可行性及零對偶差距聯立，引入鬆弛量與齊次尺度。解回原問題前確認尺度為正，並另驗中心及零最優值要求。",
+          "Combine primal feasibility, dual feasibility and a zero gap with slacks and a homogenizing scale. Verify positive scale before recovery and separately check center and zero-optimum requirements."
+        ]
+      },
+      {
+        "id": "4.7.3",
+        "title": [
+          "算法",
+          "Algorithm"
+        ],
+        "text": [
+          "將 AD 與全 1 行堆成 M。若滿行秩，投影矩陣為 $I-M^T(MM^T)^{-1}M$。重複投影、內移及逆變換，檢查目標與可行性。",
+          "Stack AD and a row of ones into M. With full row rank the projector is $I-M^T(MM^T)^{-1}M$. Repeat projection, interior step and inverse transformation, checking cost and feasibility."
+        ]
+      }
+    ],
+    "example": [
+      "最小化 $x_1$，僅有兩分量非負、和為 1。從 (0.5,0.5) 出發，沿 (−1,1) 的單位方向走一半內切半徑到 (0.25,0.75)。",
+      "Minimize $x_1$ on the two-component unit simplex. From (0.5,0.5), take half the inradius along normalized (−1,1) to (0.25,0.75)."
+    ],
+    "code": "p = 0.5\n# p · 內切半徑的步長比例 · fraction of the inradius\n# 輪次與第一個分量 · iteration vs first coordinate\nif 0<p<1:\n    x=.5\n    for _ in range(4):\n        a,b=x*(1-p),(1-x)*(1+p)\n        x=a/(a+b)\n        print('xy',_+1,x)\nelse: print(\"0 < p < 1\")",
+    "exercise": [
+      "例中第二次仍取一半內切半徑，逆變換後第一個分量是多少？",
+      "Using half the inradius again, what is the first component after the second inverse transformation?"
+    ],
+    "hint": [
+      "把 (0.25,0.75) 與新中心移動後的座標逐項相乘再正規化。",
+      "Multiply (0.25,0.75) componentwise by the moved coordinates and normalize."
+    ]
+  },
+  {
+    "id": "4.8",
+    "title": [
+      "二次規劃",
+      "Quadratic Programming"
+    ],
+    "lead": [
+      "當產量愈高邊際成本愈大，可把線性成本加上一項二次懲罰。",
+      "For increasing marginal cost, add a quadratic penalty to linear cost."
+    ],
+    "steps": [
+      [
+        "最小化 $\\frac12x^THx+c^Tx$，H 對稱，梯度是 $Hx+c$。H 半正定加線性限制構成凸問題。",
+        "Minimize $\\frac12x^THx+c^Tx$ with symmetric H, giving gradient $Hx+c$. Positive semidefinite H and linear constraints give a convex problem."
+      ],
+      [
+        "假定起作用的行為 $A_Ix=b_I$。聯立 $Hx+c+A_I^T\\lambda=0$ 和這些行，檢查其他限制以及各上限乘子是否非負。",
+        "Assume binding rows $A_Ix=b_I$. Solve $Hx+c+A_I^T\\lambda=0$ with those rows. Test remaining constraints and nonnegative multipliers on upper limits."
+      ]
+    ],
+    "sub": [],
+    "example": [
+      "最小化 $(x-3)^2+(y-2)^2$ 且 $x+y\\le3$。無約束點超限 2，兩變量各減 1 得 (2,1)，乘子 2，目標值 2。",
+      "Minimize $(x-3)^2+(y-2)^2$ with $x+y\\le3$. The unconstrained point exceeds capacity by 2. Reduce each variable by 1 for (2,1), multiplier 2 and cost 2."
+    ],
+    "code": "p = 3\n# p · 總容量 · total capacity\nmu=max(0,5-p)\nx,y=3-mu/2,2-mu/2\nprint(x,y,mu,(x-3)**2+(y-2)**2)",
+    "exercise": [
+      "容量上限改為 4，求最小點、乘子及最小值。",
+      "At capacity 4 find the minimizer, multiplier and minimum."
+    ],
+    "hint": [
+      "兩個偏導數必須相等。",
+      "The two partials must agree."
+    ]
+  },
+  {
+    "id": "4.9",
+    "title": [
+      "用 MATLAB 核對規劃結果",
+      "MATLAB Solutions"
+    ],
+    "lead": [
+      "輸入求解器時，二次項的二分之一及被省去的常數都會影響你報告的數字。",
+      "When entering a solver, account for the quadratic half factor and any omitted constant before reporting."
+    ],
+    "steps": [
+      [
+        "把 $(x-3)^2+(y-2)^2$ 展開得 $x^2+y^2-6x-4y+13$。quadprog 的 H 要用 2I，線性列用 (−6,−4)。",
+        "Expand $(x-3)^2+(y-2)^2$ into $x^2+y^2-6x-4y+13$. Use 2I as H and (−6,−4) as the linear column for quadprog."
+      ],
+      [
+        "輸入 [v,q,flag]=quadprog(2*eye(2),[-6;-4],[1 1],3)。檢查狀態和限制後，把常數 13 加回 q。",
+        "Enter [v,q,flag]=quadprog(2*eye(2),[-6;-4],[1 1],3). Check status and constraints, then add 13 back to q."
+      ]
+    ],
+    "sub": [],
+    "example": [
+      "v=(2,1) 時 q=−11，加回 13 得 2，與直接代入一致。",
+      "At v=(2,1), q=−11. Adding 13 yields 2, matching direct substitution."
+    ],
+    "code": "p = 3\n# p · 容量上限 · capacity limit\nd=max(0,5-p)/2\nx,y=3-d,2-d\nq=x*x+y*y-6*x-4*y\nprint(q,q+13,(x-3)**2+(y-2)**2)",
+    "exercise": [
+      "若新目標是 $(x-4)^2+(y-1)^2$，H、線性列及常數是甚麼？",
+      "For new objective $(x-4)^2+(y-1)^2$, find H, the linear column and the constant."
+    ],
+    "hint": [
+      "分別展開兩個平方。",
+      "Expand the two squares separately."
+    ]
+  },
+  {
+    "id": "4.review",
+    "title": [
+      "章末研習 · 加班報價",
+      "Chapter studio · Pricing overtime"
+    ],
+    "lead": [
+      "參閱本章的靈敏度分析資料，替工場擬一份有適用範圍的加班建議。",
+      "Consult a chapter reference on sensitivity and prepare an overtime recommendation with a validity range."
+    ],
+    "steps": [
+      [
+        "先列每小時邊際收益，再扣加班費。清楚區分追加一小時及一次買整包的情況。",
+        "List marginal hourly returns and subtract overtime cost. Distinguish individual hours from a fixed bundle."
+      ],
+      [
+        "用一組對偶價格和一個生產計劃支持報告，並指出第二條線的容量何時成為瓶頸。",
+        "Support the report with dual prices and a production plan. Identify when line two reaches capacity."
+      ]
+    ],
+    "sub": [],
+    "example": [
+      "從 4 小時起，首小時收益增加 2，第二小時增加 0。每小時 1.5 元、可分開購買時，加一小時淨賺 0.5。",
+      "Starting at 4 hours the next hour earns 2 and the following hour zero. At 1.5 per separate hour, one extra hour nets 0.5."
+    ],
+    "code": "p = 1.5\n# p · 每小時加班成本 · hourly overtime cost\nprint([(h,2*min(h,1)-p*h) for h in range(3)])",
+    "exercise": [
+      "兩小時要一併買，總價 2.2，應否接受？",
+      "Should a two-hour bundle at total cost 2.2 be accepted?"
+    ],
+    "hint": [
+      "比較兩端的實際最優收益。",
+      "Compare actual optimal profits at both endpoints."
+    ]
+  },
+  {
+    "id": "5.1",
+    "title": [
+      "把搜尋縮成一維",
+      "Introduction"
+    ],
+    "lead": [
+      "多個設定一起改變時，可以先固定方向，只選沿此方向走多遠。",
+      "When several settings change together, fix the direction first and choose how far to travel."
+    ],
+    "steps": [
+      [
+        "從向量 x 沿 d 出發，令 $\\phi(t)=f(x+td)$。正 t 代表前行。把所有可行限制代入，求出 t 的允許範圍。",
+        "From vector x along d define $\\phi(t)=f(x+td)$. Positive t means forward travel. Substitute all constraints to find permissible t."
+      ],
+      [
+        "可微時有 $\\phi'(0)=\\nabla f(x)^Td$，若負，小正步必下降。即使無法求導，仍能比較多個試點。",
+        "For a differentiable function $\\phi'(0)=\\nabla f(x)^Td$. A negative value ensures decrease for small positive steps. Even without derivatives, trial values can be compared."
+      ]
+    ],
+    "sub": [],
+    "example": [
+      "$f=x^2+y^2$，從 (2,1) 沿 (−1,0) 得 $\\phi(t)=(2-t)^2+1$，最適步長 2，剩餘成本 1。",
+      "For $f=x^2+y^2$ start at (2,1) along (−1,0). Then $\\phi(t)=(2-t)^2+1$ has optimal step 2 with remaining cost 1."
+    ],
+    "code": "p = 2\n# p · 選用的試探步長 · trial step\nfor t in [0,1,p,3]: print(t,(2-t)**2+1)",
+    "exercise": [
+      "改沿 (−1,−1)，求無上限正步長的最小點。",
+      "Along (−1,−1) instead, find the optimal nonnegative step without an upper bound."
+    ],
+    "hint": [
+      "把兩項平方相加再配方。",
+      "Sum both squares and complete the square."
+    ]
+  },
+  {
+    "id": "5.2",
+    "title": [
+      "單峰函數",
+      "Unimodal Function"
+    ],
+    "lead": [
+      "要靠兩次量測安全地排除一整段，先要知道區間內只有一個谷底。",
+      "Discarding an interval from two observations requires a single valley on the search range."
+    ],
+    "steps": [
+      [
+        "本章採用嚴格單峰假設，最小點左邊嚴格下降、右邊嚴格上升。凸性足以在嚴格凸時給出這種形狀，但單峰可以有非凸的部分。",
+        "Use strict unimodality, decreasing strictly before the minimum and increasing strictly afterward. Strict convexity suffices, though a unimodal function can include nonconvex parts."
+      ],
+      [
+        "若 $u<v$ 且 $f(u)<f(v)$，谷底不能在 v 右邊，否則函數仍應下降。樣本呈單谷只是線索，要用解析式或領域假設支持。",
+        "If $u<v$ and $f(u)<f(v)$, a minimum to the right of v would require continued decrease, a contradiction. A single valley in samples is only a clue. Support it analytically or with domain assumptions."
+      ]
+    ],
+    "sub": [],
+    "example": [
+      "$f=(x-3)^2$ 的導數 $2(x-3)$ 在 3 改變符號，故 [0,6] 單峰。比較 2 和 5 得 1 小於 4，可剔除 5 右側。",
+      "The derivative of $f=(x-3)^2$ is $2(x-3)$ and changes sign at 3, proving unimodality on [0,6]. Values at 2 and 5 are 1 and 4, ruling out the region beyond 5."
+    ],
+    "code": "p = 3\n# p · 谷底位置 · valley location\n# 位置與函數值 · position vs value\nfor x in range(7): print('xy',x,(x-p)**2)",
+    "exercise": [
+      "$g=(x^2-1)^2$ 在 [−2,2] 能否用單峰保證？",
+      "Does $g=(x^2-1)^2$ on [−2,2] admit the unimodal guarantee?"
+    ],
+    "hint": [
+      "計算 −1、0、1 的值。",
+      "Evaluate at −1, 0 and 1."
+    ]
+  },
+  {
+    "id": "5.elimination",
+    "title": [
+      "消去法 · 以比較保留谷底",
+      "Elimination methods"
+    ],
+    "lead": [
+      "溫度設定只能逐個測試時，每輪要留下必含最小點的區間。",
+      "When temperatures are tested one at a time, retain a bracket that must contain the minimum."
+    ],
+    "steps": [
+      [
+        "在 $a<u<v<b$ 取兩點。嚴格單峰時，左值低就取 [a,v]，右值低取 [u,b]，相等可取 [u,v]。",
+        "Take two trials with $a<u<v<b$. Under strict unimodality keep [a,v] if the left wins, [u,b] if the right wins and [u,v] on a tie."
+      ],
+      [
+        "若最後只知道最小點在 [a,b]，用中點估計的位置誤差最多為 $(b-a)/2$。這項界限不直接限制成本誤差。",
+        "If only [a,b] is known at termination, midpoint position error is at most $(b-a)/2$. This bound does not directly control cost error."
+      ]
+    ],
+    "sub": [],
+    "example": [
+      "初始 [0,10]，測 u=4、v=6，量得 9、1。保留 [4,10]，中點 7 的最壞位置誤差為 3。",
+      "Start on [0,10]. Measurements 9 and 1 at u=4 and v=6 retain [4,10]. Its midpoint 7 has worst position error 3."
+    ],
+    "code": "p = 7\n# p · 實際谷底位置 · actual valley location\nu,v=4,6\nl,r=(u-p)**2,(v-p)**2\nprint((0,v) if l<r else (u,10) if r<l else (u,v))",
+    "exercise": [
+      "若兩值都是 1 且嚴格單峰，應取甚麼區間和估值？",
+      "For two measurements both equal to 1 and strict unimodality, what bracket and estimate should be used?"
+    ],
+    "hint": [
+      "若谷底完全在外側，兩點應嚴格有序。",
+      "An outside minimum would force strict ordering."
+    ]
+  },
+  {
+    "id": "5.3",
+    "title": [
+      "無預設區間搜尋",
+      "Unrestricted Search"
+    ],
+    "lead": [
+      "不知道最小點落在哪一段時，先找出兩側都比中間高的三點。",
+      "Without a known interval first find a triple with a lower middle value."
+    ],
+    "steps": [
+      [
+        "測起點及兩側小步。若中間已最低，就完成夾逼。否則朝較低一側走，直到成本首次回升。",
+        "Test the start and small moves on either side. A lowest middle value already brackets a minimum. Otherwise move downhill until cost first increases."
+      ],
+      [
+        "單峰下保留最後三點的外端。另設可行邊界及次數上限，持續下降時要回報未能夾住。",
+        "For a unimodal function keep the outer two of the last three points. Set domain and iteration limits, reporting failure to bracket if decrease continues."
+      ]
+    ],
+    "sub": [
+      {
+        "id": "5.3.1",
+        "title": [
+          "固定步長",
+          "Search with Fixed Step Size"
+        ],
+        "text": [
+          "以固定 h 掃描，首次回升時夾區寬 $2h$。步長太小，遠處的最低點要用很多次試驗才到達。",
+          "Scan with constant h. The first rise gives bracket width $2h$. Small steps need many evaluations for a distant minimum."
+        ]
+      },
+      {
+        "id": "5.3.2",
+        "title": [
+          "加速步長",
+          "Search with Accelerated Step Size"
+        ],
+        "text": [
+          "依次走 $h,2h,4h$ 等距離，能迅速跨越遠距離。代價是末段較寬，接著要用消去法收窄。",
+          "Successive steps $h,2h,4h$ and onward cover distance quickly. The final bracket may be wide, requiring further elimination."
+        ]
+      }
+    ],
+    "example": [
+      "$f=(x-5)^2$ 從 0 朝右加速試 1、3、7，值為 16、4、4。嚴格單峰時相等可保留 [3,7]。",
+      "For $f=(x-5)^2$ accelerate rightward from 0 to 1, 3 and 7. Values 16, 4 and 4 permit [3,7] by strict unimodality."
+    ],
+    "code": "p = 5\n# p · 目標谷底，假定在起點右側 · target minimum to the right of the start\n# 試點與函數值 · trial location vs value\nx=0\nfor i in range(10):\n    y=x+2**i\n    print('xy',y,(y-p)**2)\n    if (y-p)**2>=(x-p)**2: break\n    x=y",
+    "exercise": [
+      "谷底改為 6，依次走 1、2、4、8 單位，首次回升時保留哪三點？",
+      "With minimum 6 and steps 1, 2, 4 and 8, which triple brackets the first rise?"
+    ],
+    "hint": [
+      "試點是步長的累加和。",
+      "Locations accumulate the steps."
+    ]
+  },
+  {
+    "id": "5.4",
+    "title": [
+      "窮舉搜尋",
+      "Exhaustive Search"
+    ],
+    "lead": [
+      "一批試驗能同時進行時，可先把所有測試位置平均排開。",
+      "When trials can run simultaneously, distribute all test positions uniformly."
+    ],
+    "steps": [
+      [
+        "以 n 個內點把區間分成 n+1 份，每格 $h=(b-a)/(n+1)$。找最低內點，保留它與左右鄰點跨越的區間。",
+        "Divide the interval into n+1 parts with n interior trials, spacing $h=(b-a)/(n+1)$. Find the lowest interior value and retain the bracket spanning its neighbors."
+      ],
+      [
+        "最低樣本在首尾時，外側鄰點用原邊界。嚴格單峰下保留寬度至多 2h，中點估值誤差至多 h。",
+        "Use the original boundary for the missing neighbor of an extreme trial. Strict unimodality bounds the retained width by 2h and midpoint error by h."
+      ]
+    ],
+    "sub": [],
+    "example": [
+      "在 [0,12] 取 5 個內點 2、4、6、8、10。對 $f=(x-7.4)^2$，最低樣本為 8，保留 [6,10]。",
+      "Use five interior trials 2, 4, 6, 8 and 10 on [0,12]. For $f=(x-7.4)^2$ the lowest sample is 8, retaining [6,10]."
+    ],
+    "code": "p = 5\n# p · 內部試點數 · number of interior trials\nn=max(1,min(10000,int(p)))\nh=12/(n+1)\nx=min((i*h for i in range(1,n+1)),key=lambda t:(t-7.4)**2)\nprint(x-h,x+h)",
+    "exercise": [
+      "同一區間要求位置誤差至多 0.5，至少要幾個內點？",
+      "How many interior trials guarantee position error at most 0.5 on the same interval?"
+    ],
+    "hint": [
+      "令格距不超過容許誤差。",
+      "Bound spacing by the tolerance."
+    ]
+  },
+  {
+    "id": "5.5",
+    "title": [
+      "二分比較搜尋",
+      "Dichotomous Search"
+    ],
+    "lead": [
+      "把兩個試點放在中點兩旁，既能決定方向，又能差不多折半。",
+      "Place two trials just beside the midpoint to choose a direction and nearly halve the interval."
+    ],
+    "steps": [
+      [
+        "令中點為 m，兩點是 $m-\\delta,m+\\delta$。比較後保留包含較低點的一側直至另一試點。",
+        "With midpoint m use $m-\\delta,m+\\delta$. After comparison retain the winning side up to the other trial."
+      ],
+      [
+        "一次後最壞寬度為 $L/2+\\delta$。固定偏距時，最壞寬度逐漸趨近 $2\\delta$，目標寬度應更大，量測也要分辨兩值。",
+        "Worst width after a comparison is $L/2+\\delta$. With fixed offset it approaches $2\\delta$. Aim above this floor and ensure values remain distinguishable."
+      ]
+    ],
+    "sub": [],
+    "example": [
+      "初始 [0,8]、偏距 0.1。對 $f=(x-3)^2$，3.9 和 4.1 給 0.81 和 1.21，保留 [0,4.1]。",
+      "Start at [0,8] with offset 0.1. For $f=(x-3)^2$ the trials 3.9 and 4.1 give 0.81 and 1.21, retaining [0,4.1]."
+    ],
+    "code": "p = .1\n# p · 中點偏距 · offset from midpoint\n# 輪次與剩餘寬度 · round vs bracket width\na,b=0,8\nfor i in range(5):\n    if not 0<p<(b-a)/2: break\n    u,v=(a+b)/2-p,(a+b)/2+p\n    if (u-3)**2<(v-3)**2: b=v\n    else: a=u\n    print(a,b)\n    print('xy',i+1,b-a)",
+    "exercise": [
+      "偏距 0.1，初始寬度 8，兩輪後最壞寬度是多少？",
+      "With offset 0.1 and initial width 8 what is the worst width after two rounds?"
+    ],
+    "hint": [
+      "兩次套用寬度公式。",
+      "Apply the width recurrence twice."
+    ]
+  },
+  {
+    "id": "5.6",
+    "title": [
+      "區間折半法",
+      "Interval Halving Method"
+    ],
+    "lead": [
+      "利用四分之一點和中點，讓每輪恰好保留一半並重用舊值。",
+      "Use quarter points and the midpoint to retain exactly half each round and reuse a value."
+    ],
+    "steps": [
+      [
+        "依次考慮左四分點 u、中點 m、右四分點 v。若 $f(u)<f(m)$，保留 [a,m]。否則再查右側。",
+        "Consider left quarter u, midpoint m and right quarter v. If $f(u)<f(m)$ keep [a,m]. Otherwise check the right."
+      ],
+      [
+        "若 $f(v)<f(m)$ 則保留 [m,b]，其餘保留 [u,v]。新的中點是舊試點之一，毋須重算。",
+        "If $f(v)<f(m)$ keep [m,b], otherwise keep [u,v]. The new midpoint reuses a previous trial."
+      ]
+    ],
+    "sub": [],
+    "example": [
+      "區間 [0,8]、$f=(x-5.5)^2$，在 2、4、6 的值為 12.25、2.25、0.25，故保留 [4,8]，重用 6。",
+      "On [0,8] with $f=(x-5.5)^2$, the values at 2, 4 and 6 are 12.25, 2.25 and 0.25. Retain [4,8] and reuse 6."
+    ],
+    "code": "p = 5.5\n# p · 谷底位置 · valley location\n# 輪次與剩餘寬度 · round vs bracket width\nf=lambda x:(x-p)**2\na,b=0,8\nfor i in range(3):\n    m=(a+b)/2\n    u,v=(a+m)/2,(m+b)/2\n    a,b=(a,m) if f(u)<f(m) else (m,b) if f(v)<f(m) else (u,v)\n    print(a,b)\n    print('xy',i+1,b-a)",
+    "exercise": [
+      "若三個量測依次是 4、1、2，保留哪一半？",
+      "With readings 4, 1 and 2 which half survives?"
+    ],
+    "hint": [
+      "中間點比兩端都低。",
+      "The middle value is below both neighbors."
+    ]
+  },
+  {
+    "id": "5.7",
+    "title": [
+      "斐波那契搜尋",
+      "Fibonacci Method"
+    ],
+    "lead": [
+      "若預先知道試驗次數，便能倒推每輪兩個內點的位置，讓下一輪只需一個新值。",
+      "With a fixed evaluation budget, work backward to place two interior points so the next round needs just one new value."
+    ],
+    "steps": [
+      [
+        "定義 $F_0=0,\\ F_1=1,\\ F_k=F_{k-1}+F_{k-2}$。在寬度 L 的區間，從左端量 $LF_{k-2}/F_k$ 和 $LF_{k-1}/F_k$。",
+        "Define $F_0=0,\\ F_1=1,\\ F_k=F_{k-1}+F_{k-2}$. In an interval of width L place trials at $LF_{k-2}/F_k$ and $LF_{k-1}/F_k$ from the left."
+      ],
+      [
+        "比較後新寬為 $LF_{k-1}/F_k$，把 k 減 1。遞推關係令一個舊點剛好落在新位置。最後兩點重合時要輕微分開或直接停止。",
+        "After comparison the width is $LF_{k-1}/F_k$. Decrease k by one. The recurrence places a surviving point exactly at a new trial. Separate coincident final trials slightly or stop."
+      ]
+    ],
+    "sub": [],
+    "example": [
+      "取 k=6，區間 [0,8]，試點為 3、5。若左值較低，保留 [0,5]。下一輪試 2、3，只要新算 2。",
+      "With k=6 and [0,8], try 3 and 5. If the left wins retain [0,5]. The next pair 2 and 3 needs only a new value at 2."
+    ],
+    "code": "p = 6\n# p · 斐波那契索引 · Fibonacci index\nk=max(4,min(40,int(p)))\nF=[0,1]\nfor i in range(2,k+1): F.append(F[-1]+F[-2])\nprint(8*F[k-2]/F[k],8*F[k-1]/F[k])",
+    "exercise": [
+      "取 k=7，初始 [0,13]。若右值低，求新區間及新試點位置。",
+      "Take k=7 on [0,13]. If the right wins, find the next bracket and new trial."
+    ],
+    "hint": [
+      "下一輪以新左端為原點。",
+      "Measure the next distances from the new left endpoint."
+    ]
+  },
+  {
+    "id": "5.8",
+    "title": [
+      "黃金分割法",
+      "Golden Section Method"
+    ],
+    "lead": [
+      "如果不預設試驗次數，能否用同一個比例一直重用試點？",
+      "Without a preset number of trials, can a fixed ratio keep reusing observations?"
+    ],
+    "steps": [
+      [
+        "設長段比例 r，試點位置為 $1-r,r$。要在保留左段後重用舊左點為新右點，需要 $1-r=r^2$。",
+        "Let r be the retained fraction, with positions $1-r,r$. To reuse the left trial as the new right trial when retaining the left interval require $1-r=r^2$."
+      ],
+      [
+        "解得 $r=(\\sqrt5-1)/2\\approx0.618$。每比較一次寬度乘 r，首輪兩次求值，之後每輪只加一次。",
+        "This yields $r=(\\sqrt5-1)/2\\approx0.618$. Each comparison multiplies width by r. Evaluate twice initially, then once per further comparison."
+      ]
+    ],
+    "sub": [],
+    "example": [
+      "[0,10] 先試 3.820 及 6.180。左值低時保留 [0,6.180]，重用 3.820，新增 2.361。",
+      "On [0,10] try 3.820 and 6.180. A lower left value keeps [0,6.180], reusing 3.820 and adding 2.361."
+    ],
+    "code": "p = 3\n# p · 谷底位置 · valley location\n# 輪次與剩餘寬度 · round vs bracket width\nr=(5**.5-1)/2\na,b=0,10\nu,v=10*(1-r),10*r\nf=lambda x:(x-p)**2\nfu,fv=f(u),f(v)\nfor i in range(5):\n    if fu<fv:\n        b,v,fv=v,u,fu\n        u=a+(1-r)*(b-a)\n        fu=f(u)\n    else:\n        a,u,fu=u,v,fv\n        v=a+r*(b-a)\n        fv=f(v)\n    print(a,b)\n    print('xy',i+1,b-a)",
+    "exercise": [
+      "初始寬度 10，至少幾次比較能令寬度小於 1？",
+      "From initial width 10 how many comparisons make the width less than 1?"
+    ],
+    "hint": [
+      "比較 r 的整數次冪。",
+      "Compare integer powers of r."
+    ]
+  },
+  {
+    "id": "5.9",
+    "title": [
+      "比較消去法",
+      "Comparison of Elimination Methods"
+    ],
+    "lead": [
+      "比較效率時，要把成本單位統一成實際函數求值次數。",
+      "Measure cost in actual function evaluations when comparing methods."
+    ],
+    "steps": [
+      [
+        "記錄最終與初始寬度之比 $L_n/L_0$、重用次數及有否平行運算。此處 n 是求值數，第一輪的兩次亦計入。",
+        "Record final-to-initial ratio $L_n/L_0$, reuse count and parallelism. Here n counts evaluations including both initial trials."
+      ],
+      [
+        "黃金分割用 n 次求值有 n−1 輪比較。窮舉一次可同時完成，保證寬度比為 $2/(n+1)$，適合平行設備。",
+        "Golden section uses n−1 comparisons from n evaluations. Exhaustive search can run in parallel and guarantees width ratio $2/(n+1)$."
+      ]
+    ],
+    "sub": [],
+    "example": [
+      "n=5，窮舉比為 1/3，黃金分割約 $0.618^4=0.146$。若每次必須依序測試，後者留下較窄區間。",
+      "At n=5 exhaustive search gives 1/3 while golden section gives about $0.618^4=0.146$. For sequential trials the latter leaves a narrower bracket."
+    ],
+    "code": "p = 5\n# p · 容許的求值次數 · evaluation budget\nn=max(2,int(p))\nprint(2/(n+1),((5**.5-1)/2)**(n-1))",
+    "exercise": [
+      "若 5 台設備同時開工，每次量測 1 分鐘，兩法各用 5 次求值，要等多久？",
+      "With five parallel devices and one minute per evaluation, how long do the two methods need for five evaluations each?"
+    ],
+    "hint": [
+      "只有互不依賴的試點能同時量測。",
+      "Only independent trials can run together."
+    ]
+  },
+  {
+    "id": "5.interpolation",
+    "title": [
+      "插值法 · 以局部模型建議試點",
+      "Interpolation methods"
+    ],
+    "lead": [
+      "若成本曲線平滑，除了比較高低，數值之間的差也能幫忙預測谷底。",
+      "For a smooth cost curve, the magnitudes of differences can predict the minimum as well as ordering trials."
+    ],
+    "steps": [
+      [
+        "選擇足夠條件決定局部多項式。三個函數值可定二次式，兩個位置的值和斜率可定三次式。",
+        "Use enough conditions to determine a local polynomial. Three values determine a quadratic, while values and slopes at two locations determine a cubic."
+      ],
+      [
+        "先求模型內部最低點，再到真函數量測。若模型預測出界、太接近舊點或不夠下降，回到保證收窄的區間步。",
+        "Find the model’s interior minimum and sample the true function there. If the proposal falls outside, repeats a point or gives poor progress, revert to a bracket-reducing step."
+      ]
+    ],
+    "sub": [],
+    "example": [
+      "三點 (0,4)、(1,1)、(3,1) 符合 $q=(x-2)^2$。模型建議下一次量測 2，須用真實成本決定是否接受。",
+      "The points (0,4), (1,1) and (3,1) fit $q=(x-2)^2$. Measure next at 2 and use actual cost to decide."
+    ],
+    "code": "p = .1\n# p · 三次修正項的倍率 · cubic correction multiplier\n# 位置與修正後的成本 · position vs corrected cost\nfor i in range(31):\n    x=i/10\n    print('xy',x,(x-2)**2+p*x*(x-1)*(x-3))",
+    "exercise": [
+      "加上 $0.1x(x-1)(x-3)$ 會改變舊三點嗎？在 2 的預測誤差是多少？",
+      "Does adding $0.1x(x-1)(x-3)$ change the three old points? What prediction error occurs at 2?"
+    ],
+    "hint": [
+      "逐點檢查新增項。",
+      "Evaluate the new term at each point."
+    ]
+  },
+  {
+    "id": "5.10",
+    "title": [
+      "二次插值法",
+      "Quadratic Interpolation Method"
+    ],
+    "lead": [
+      "用三次量測畫出一條局部拋物線，頂點便是一個可驗證的建議位置。",
+      "Fit a local parabola through three observations. Its vertex becomes a testable proposal."
+    ],
+    "steps": [
+      [
+        "以 m 為中心，等距 h 兩側的函數值記作 L、R，中間為 M。對 $q(m+t)=M+bt+at^2$，左右相減得 $b=(R-L)/(2h)$。",
+        "Center at m with values L and R a distance h to either side and M at the center. For $q(m+t)=M+bt+at^2$ subtract to get $b=(R-L)/(2h)$."
+      ],
+      [
+        "相加得 $a=(L-2M+R)/(2h^2)$。只有 a 正時才取 $t=-b/(2a)$，並檢查頂點在區間內，否則改用消去法。",
+        "Addition gives $a=(L-2M+R)/(2h^2)$. Take $t=-b/(2a)$ only for positive a and verify an interior vertex, otherwise use elimination."
+      ]
+    ],
+    "sub": [],
+    "example": [
+      "m=2、h=1，三值 4、1、2。得 b=−1、a=2，頂點為 2+0.25=2.25。",
+      "With m=2, h=1 and values 4, 1, 2, we obtain b=−1 and a=2, giving vertex 2+0.25=2.25."
+    ],
+    "code": "p = 2\n# p · 右方測量值 · right measurement\nL,M,R=4,1,p\na=(L-2*M+R)/2\nb=(R-L)/2\nprint(2-b/(2*a) if a>0 and abs(b)<2*a else \"fallback\")",
+    "exercise": [
+      "三值改為 2、1、4，中心及步距不變。頂點在哪裡？",
+      "Change the values to 2, 1 and 4 with the same center and spacing. Where is the vertex?"
+    ],
+    "hint": [
+      "左右交換會改變一次項的符號。",
+      "Swapping sides reverses the linear coefficient."
+    ]
+  },
+  {
+    "id": "5.11",
+    "title": [
+      "三次插值法",
+      "Cubic Interpolation Method"
+    ],
+    "lead": [
+      "若兩端都有函數值和斜率，可以建立不必左右對稱的近似曲線。",
+      "Endpoint values and slopes define a local model that can be asymmetric."
+    ],
+    "steps": [
+      [
+        "設 $h=b-a,\\ t=(x-a)/h$，模型為 $q=A+Bt+Ct^2+Dt^3$。左端給 $A=f(a),\\ B=hf'(a)$。",
+        "Use $h=b-a,\\ t=(x-a)/h$ and model $q=A+Bt+Ct^2+Dt^3$. The left endpoint gives $A=f(a),\\ B=hf'(a)$."
+      ],
+      [
+        "設 $U=f(b)-A-B,\\ V=hf'(b)-B$。右端給 $C=3U-V,\\ D=V-2U$。解 $B+2Ct+3Dt^2=0$，比較內部極小候選及兩端。",
+        "Let $U=f(b)-A-B,\\ V=hf'(b)-B$. Right-end conditions give $C=3U-V,\\ D=V-2U$. Solve $B+2Ct+3Dt^2=0$ and compare interior minimum candidates and endpoints."
+      ]
+    ],
+    "sub": [],
+    "example": [
+      "在 [0,1] 給兩端值 0、−1，斜率 −2、1。得 $q=t^3-2t$，正根 $t=\\sqrt{2/3}$ 二階導數為正。",
+      "On [0,1] take endpoint values 0, −1 and slopes −2, 1. This gives $q=t^3-2t$ with positive second derivative at the positive stationary root $t=\\sqrt{2/3}$."
+    ],
+    "code": "p = -2\n# p · 左端斜率 · left-end slope\nA,B=0,p\nU,V=-1-A-B,1-B\nC,D=3*U-V,V-2*U\nprint(A,B,C,D)\nprint(min((A+B*t+C*t*t+D*t**3,t) for t in (i/100 for i in range(101))))",
+    "exercise": [
+      "區間 [0,1]，端值 1、1，斜率 −4、4。求模型及最低點。",
+      "On [0,1] use values 1, 1 and slopes −4, 4. Find the model and minimum."
+    ],
+    "hint": [
+      "三次係數可以為零。",
+      "The cubic coefficient may vanish."
+    ]
+  },
+  {
+    "id": "5.12",
+    "title": [
+      "直接求根法",
+      "Direct Root Methods"
+    ],
+    "lead": [
+      "把求光滑函數的內部最小點轉成解斜率方程。",
+      "Turn the search for a smooth interior minimum into a slope equation."
+    ],
+    "steps": [
+      [
+        "令 $g=f'$。若兩端 g 由負到正且連續，中間至少有一個根。多根時要檢查符號轉變及邊界。",
+        "Let $g=f'$. A continuous g negative at the left and positive at the right has at least one intervening root. With multiple roots check sign changes and boundaries."
+      ],
+      [
+        "以切線或割線的零點提出新位置。斜率分母太小或新點越界時用區間中點，並保留左右異號。",
+        "Propose the zero of a tangent or secant. For a tiny denominator or an outside trial use the midpoint and retain opposite signs."
+      ]
+    ],
+    "sub": [
+      {
+        "id": "5.12.1",
+        "title": [
+          "牛頓法",
+          "Newton Method"
+        ],
+        "text": [
+          "用 $g(x+s)\\approx g(x)+g'(x)s$，解得 $s=-f'/f''$。接近單根且充分光滑時局部可二次收斂。",
+          "Use $g(x+s)\\approx g(x)+g'(x)s$ to obtain $s=-f'/f''$. Near a simple root with sufficient smoothness, convergence can be locally quadratic."
+        ]
+      },
+      {
+        "id": "5.12.2",
+        "title": [
+          "擬牛頓法",
+          "Quasi-Newton Method"
+        ],
+        "text": [
+          "用中心差分 $[f(x+h)-f(x-h)]/(2h)$ 及 $[f(x+h)-2f(x)+f(x-h)]/h^2$ 近似兩階導數，h 過小會放大相減誤差。",
+          "Approximate the first two derivatives with centered differences $[f(x+h)-f(x-h)]/(2h)$ and $[f(x+h)-2f(x)+f(x-h)]/h^2$. A tiny h amplifies cancellation."
+        ]
+      },
+      {
+        "id": "5.12.3",
+        "title": [
+          "割線法",
+          "Secant Method"
+        ],
+        "text": [
+          "對兩個斜率值連線，其零點是 $a-g(a)(b-a)/(g(b)-g(a))$。若維持括區，替換與新斜率同符號的一端。",
+          "Join two slope values. The zero is $a-g(a)(b-a)/(g(b)-g(a))$. In a bracketed implementation replace the endpoint having the new slope’s sign."
+        ]
+      }
+    ],
+    "example": [
+      "$f=x^3/3-2x$ 在 [1,2] 有 $g=x^2-2$。由 2 牛頓一步得 1.5，兩端割線一步得 4/3，真最小點為 $\\sqrt2$。",
+      "For $f=x^3/3-2x$ on [1,2] we have $g=x^2-2$. One Newton step from 2 gives 1.5. The endpoint secant gives 4/3. The actual minimizer is $\\sqrt2$."
+    ],
+    "code": "p = 2\n# p · 牛頓起點 · Newton starting point\n# 牛頓輪次與斜率殘差 · Newton iteration vs residual\nx=p\nfor _ in range(4):\n    if abs(x)<1e-10: break\n    x-=(x*x-2)/(2*x)\n    print(x,x*x-2)\n    print('xy',_+1,x*x-2)",
+    "exercise": [
+      "承接牛頓法的 1.5，手算下一點及斜率殘差。",
+      "Continue Newton from 1.5. Compute the next point and slope residual."
+    ],
+    "hint": [
+      "保留分數直到最後。",
+      "Use fractions throughout."
+    ]
+  },
+  {
+    "id": "5.13",
+    "title": [
+      "實際搜尋的選擇",
+      "Practical Considerations"
+    ],
+    "lead": [
+      "在量測有誤差、求值有成本的情況下，把停止原因和最佳位置一同報告。",
+      "When measurements are noisy and evaluations costly, report the stopping reason together with the best position."
+    ],
+    "steps": [
+      [
+        "選位置容許量 $\\epsilon_a+\\epsilon_r\\lvert x\\rvert$，另設求值上限。記錄試點、成本及迄今最佳值，重用已算數字。",
+        "Choose a position tolerance $\\epsilon_a+\\epsilon_r\\lvert x\\rvert$ and an evaluation cap. Record trials, costs and the best so far. Reuse past evaluations."
+      ],
+      [
+        "若兩次測量的誤差範圍重疊，排序未必可靠。可重測、提高精度，或保留較寬的區間並解釋。",
+        "Overlapping measurement ranges make ordering uncertain. Remeasure, improve precision or keep and explain a wider bracket."
+      ]
+    ],
+    "sub": [
+      {
+        "id": "5.13.1",
+        "title": [
+          "效率與可靠性",
+          "How to Make the Methods Efficient and More Reliable"
+        ],
+        "text": [
+          "先夾住谷底，再試插值。若推薦點過近端點而無法有效縮窄，就改用黃金分割。",
+          "Bracket first, then interpolate. Switch to golden section when a near-endpoint proposal would barely shrink the interval."
+        ]
+      },
+      {
+        "id": "5.13.2",
+        "title": [
+          "用於多變量問題",
+          "Implementation in Multivariable Optimization Problems"
+        ],
+        "text": [
+          "把方向 d 乘 10，實際移動相同時步長要除 10。檢查 $\\lVert td\\rVert$ 可避免方向尺度造成錯誤停止。",
+          "Multiplying d by 10 requires one-tenth the step for equal movement. Test $\\lVert td\\rVert$ to account for direction scaling."
+        ]
+      },
+      {
+        "id": "5.13.3",
+        "title": [
+          "方法比較",
+          "Comparison of Methods"
+        ],
+        "text": [
+          "有可靠導數且已接近谷底時可用牛頓法。只有黑箱量測且單峰時可用黃金分割。應同時比較求值數和失敗紀錄。",
+          "Reliable derivatives close to a minimum favor Newton. A unimodal black box suits golden section. Compare both counts and failures."
+        ]
+      }
+    ],
+    "example": [
+      "兩次量測 1.20、1.23，各誤差最多 0.02。可能真值區間 [1.18,1.22] 和 [1.21,1.25] 重疊，不能保證先者較佳。",
+      "Readings 1.20 and 1.23 each have error at most 0.02. Intervals [1.18,1.22] and [1.21,1.25] overlap, so the first need not be better."
+    ],
+    "code": "p = .02\n# p · 單次測量的誤差上限 · error bound per reading\nprint(1.20+abs(p)<1.23-abs(p))",
+    "exercise": [
+      "每次誤差上限降到 0.01，能否可靠排序？",
+      "Can the readings be ordered if the error bound drops to 0.01?"
+    ],
+    "hint": [
+      "比較較低讀數的上限及較高讀數的下限。",
+      "Compare the upper limit of the lower reading with the lower limit of the higher one."
+    ]
+  },
+  {
+    "id": "5.14",
+    "title": [
+      "以 MATLAB 做一維最小化",
+      "MATLAB Solution of One-Dimensional Minimization Problems"
+    ],
+    "lead": [
+      "將一維成本和有限上下界交給 fminbnd，再用解析解及端點驗算。",
+      "Supply a scalar cost and finite bounds to fminbnd. Audit with the analytic solution and endpoints."
+    ],
+    "steps": [
+      [
+        "可輸入 [t,q,flag]=fminbnd(@(s)(s-3)^2+1,0,5)。記下位置、成本和停止狀態。",
+        "Run [t,q,flag]=fminbnd(@(s)(s-3)^2+1,0,5). Record position, cost and status."
+      ],
+      [
+        "若容許端點，也另算兩端。遇到多谷曲線可先分段，各段搜尋後一起比較，仍須說明漏掉其他谷底的可能。",
+        "Evaluate endpoints separately when allowed. For multiple valleys, split ranges and compare results while acknowledging any missed minima."
+      ]
+    ],
+    "sub": [],
+    "example": [
+      "$f=(t-3)^2+1$ 在 [0,5] 的最低點為 3，值 1。兩端分別為 10、5。下方用細網格交叉核對。",
+      "For $f=(t-3)^2+1$ on [0,5], t=3 gives minimum 1. Endpoints give 10 and 5. Cross-check below with a fine grid."
+    ],
+    "code": "p = 3\n# p · 無約束谷底位置 · unconstrained valley location\nprint(min(((i/100-p)**2+1,i/100) for i in range(501)))",
+    "exercise": [
+      "上限改成 2，報告含端點的最優解。",
+      "Reduce the upper bound to 2 and report the optimum including endpoints."
+    ],
+    "hint": [
+      "查斜率符號。",
+      "Check the slope sign."
+    ]
+  },
+  {
+    "id": "5.review",
+    "title": [
+      "章末研習 · 校準感測器",
+      "Chapter studio · Sensor calibration"
+    ],
+    "lead": [
+      "參閱本章文獻的一維搜尋方法，替只讀出偏差平方的感測器設計校準流程。",
+      "Consult a chapter reference on line search and design a calibration process for a sensor reporting squared deviation."
+    ],
+    "steps": [
+      [
+        "以 [0,16] 為初始範圍，逐行記錄新量測、重用量測、保留區間及中點誤差界。",
+        "Start on [0,16]. Log new measurements, reused measurements, retained intervals and midpoint error bounds."
+      ],
+      [
+        "先按單峰且無雜訊的條件計算保證，再說明若量測四捨五入，哪次比較最容易失效。",
+        "Establish guarantees assuming unimodality and exact readings. Identify comparisons most vulnerable to rounding."
+      ]
+    ],
+    "sub": [],
+    "example": [
+      "三次區間折半把寬度縮到 2，中點誤差至多 1。相同三次黃金比較留下約 3.78，但所需新試點較少。",
+      "Three halvings leave width 2 and midpoint error at most 1. Three golden comparisons leave about 3.78 but require fewer new trials."
+    ],
+    "code": "p = 3\n# p · 比較輪數 · comparison rounds\nfor k in range(1,min(30,int(p))+1): print(k,16*.5**k,16*((5**.5-1)/2)**k)",
+    "exercise": [
+      "要求中點誤差至多 0.25，最少要做多少次區間折半？",
+      "How many halvings guarantee midpoint error at most 0.25?"
+    ],
+    "hint": [
+      "先把位置誤差轉為容許區間寬度。",
+      "Convert position error to target bracket width first."
+    ]
+  },
+  {
+    "id": "6.1",
+    "title": [
+      "無約束多變量最小化",
+      "Introduction"
+    ],
+    "lead": [
+      "校準多個感測器時，用一個向量記下所有設定，把預測與讀數的差合成一個成本。",
+      "When calibrating sensors, collect settings in a vector and combine prediction errors into one cost."
+    ],
+    "steps": [
+      [
+        "由起點 $x_k$ 選方向 $d_k$ 和正步長 $\\alpha_k$，更新 $x_{k+1}=x_k+\\alpha_kd_k$。方向決定往哪裡走，步長決定走多遠。",
+        "At $x_k$ choose direction $d_k$ and positive step $\\alpha_k$. Update $x_{k+1}=x_k+\\alpha_kd_k$. Direction determines where to go and step size how far."
+      ],
+      [
+        "保留歷次位置、成本和求值次數。步長很小可能只因尺度失衡，還要檢查梯度或鄰域的變化。",
+        "Track positions, costs and evaluation counts. Small steps may reflect poor scaling, so also check gradients or neighboring changes."
+      ]
+    ],
+    "sub": [
+      {
+        "id": "6.1.1",
+        "title": [
+          "無約束最小化方法的分類",
+          "Classification of Unconstrained Minimization Methods"
+        ],
+        "text": [
+          "直接法只比較函數值。一階法利用梯度，二階法加入曲率。選擇時須計算取得導數的成本。",
+          "Direct methods compare values. First-order methods use gradients and second-order methods add curvature. Account for the cost of obtaining derivatives."
+        ]
+      },
+      {
+        "id": "6.1.2",
+        "title": [
+          "通用流程",
+          "General Approach"
+        ],
+        "text": [
+          "先用已知尺度設定初值，試走一步，成本未降就調步或改方向。終止時另外報告是否達到求值上限。",
+          "Use known scales to initialize. Take a trial step and adjust length or direction if cost fails to decrease. Report budget exhaustion separately."
+        ]
+      },
+      {
+        "id": "6.1.3",
+        "title": [
+          "收斂速率",
+          "Rate of Convergence"
+        ],
+        "text": [
+          "若正誤差滿足 $e_{k+1}/e_k\\to r$ 且 $0<r<1$，稱線性收斂。若 $e_{k+1}/e_k^2$ 趨向有限正數，稱二次收斂。",
+          "Positive errors with $e_{k+1}/e_k\\to r$ and $0<r<1$ converge linearly. If $e_{k+1}/e_k^2$ tends to a finite positive number, convergence is quadratic."
+        ]
+      },
+      {
+        "id": "6.1.4",
+        "title": [
+          "變量尺度",
+          "Scaling of Design Variables"
+        ],
+        "text": [
+          "將毫米轉成米會改變偏導數的數值。若 $x_i=s_i z_i$，則 $\\partial f/\\partial z_i=s_i\\partial f/\\partial x_i$。取典型尺度讓各 z 可比較。",
+          "Changing millimeters to meters changes partial derivatives numerically. If $x_i=s_i z_i$ then $\\partial f/\\partial z_i=s_i\\partial f/\\partial x_i$. Choose typical scales for comparable z values."
+        ]
+      }
+    ],
+    "example": [
+      "誤差 0.5、0.25、0.125 每次減半。誤差 0.5、0.25、0.0625 則符合每次平方。有限數列只顯示模式，不能證明漸近階。",
+      "Errors 0.5, 0.25, 0.125 halve each time. Errors 0.5, 0.25, 0.0625 follow squaring. Finite sequences illustrate patterns without proving asymptotic order."
+    ],
+    "code": "p = .5\n# p · 起始誤差，介乎零與一 · starting error between zero and one\na=b=p\nfor k in range(5):\n    print(k,a,b)\n    a,b=a/2,b*b",
+    "exercise": [
+      "若 $f=x^2+100y^2$，令 y 等於 z 的幾倍可把兩項係數配平？",
+      "For $f=x^2+100y^2$ what multiple of z should replace y to balance coefficients?"
+    ],
+    "hint": [
+      "係數要乘替換比例的平方。",
+      "The coefficient multiplies the squared scale."
+    ]
+  },
+  {
+    "id": "6.direct",
+    "title": [
+      "直接搜尋 · 不依賴導數",
+      "Direct search methods"
+    ],
+    "lead": [
+      "若模擬器只交回一個成本，可以用一組方向試探附近。",
+      "When a simulator returns only costs, probe a set of nearby directions."
+    ],
+    "steps": [
+      [
+        "先按每個變量的典型尺寸選步長。比較中心和正負座標方向，接受最好的改善點。",
+        "Choose step lengths using typical variable sizes. Compare the center with positive and negative coordinate trials. Accept the best improvement."
+      ],
+      [
+        "若沒有改善，縮小探測距離再試。只有測過的方向可支持「沒有改善」的結論。",
+        "If nothing improves, shrink the radius and retry. A no-improvement conclusion applies only to tested directions."
+      ]
+    ],
+    "sub": [],
+    "example": [
+      "成本 $(x-1)^2+(y+2)^2$ 在原點為 5。步長 1，向右為 4，向下為 2，向左為 8，向上為 10，先往下。",
+      "Cost $(x-1)^2+(y+2)^2$ is 5 at the origin. At unit distance the costs right, down, left and up are 4, 2, 8 and 10. Move down first."
+    ],
+    "code": "p = 1\n# p · 探索距離 · probe distance\nprint(sorted(((x-1)**2+(y+2)**2,x,y) for x,y in [(0,0),(p,0),(-p,0),(0,p),(0,-p)]))",
+    "exercise": [
+      "從 (0,−1) 再試四個單位方向，有多少個最佳試點？",
+      "From (0,−1) test four unit moves again. How many trials tie for best?"
+    ],
+    "hint": [
+      "分開計算 x 與 y 的平方偏差。",
+      "Compute the x and y errors separately."
+    ]
+  },
+  {
+    "id": "6.2",
+    "title": [
+      "隨機搜尋",
+      "Random Search Methods"
+    ],
+    "lead": [
+      "把確定的搜尋順序換成抽樣，觀察有限試驗預算下可達到的最好成本。",
+      "Replace a fixed search order with sampling and inspect the best cost under a finite budget."
+    ],
+    "steps": [
+      [
+        "為各變量指定合理探索範圍並保存亂數種子。保留最佳已知點，分開記錄每次抽樣和迄今最好值。",
+        "Specify practical exploration ranges and save the random seed. Keep the incumbent and log both individual draws and best-so-far costs."
+      ],
+      [
+        "若每次獨立抽樣有機率 q 命中目標區，n 次至少一次成功的機率為 $1-(1-q)^n$。相依漫步不能直接套用。",
+        "Independent trials hitting a region with probability q give success probability $1-(1-q)^n$ after n draws. Dependent walks do not directly obey this formula."
+      ]
+    ],
+    "sub": [
+      {
+        "id": "6.2.1",
+        "title": [
+          "隨機跳躍",
+          "Random Jumping Method"
+        ],
+        "text": [
+          "以均勻亂數 $u_i$ 生成 $x_i=a_i+(b_i-a_i)u_i$。每次重新抽完整向量，範圍選得太大時容易浪費試驗。",
+          "Use uniform $u_i$ to generate $x_i=a_i+(b_i-a_i)u_i$. Redraw the full vector each time. Overly wide ranges waste evaluations."
+        ]
+      },
+      {
+        "id": "6.2.2",
+        "title": [
+          "隨機漫步",
+          "Random Walk Method"
+        ],
+        "text": [
+          "從當前點加上固定長度乘隨機單位向量，只接受成本降低的移動。連續失敗後可縮步。",
+          "Add a random unit vector times a fixed length to the current point. Accept improvements and reduce length after repeated failures."
+        ]
+      },
+      {
+        "id": "6.2.3",
+        "title": [
+          "延續成功方向的漫步",
+          "Random Walk Method with Direction Exploitation"
+        ],
+        "text": [
+          "一次試探成功後沿同方向再走，直到失敗才重抽。這會利用已找到的下降趨勢。",
+          "After success continue in that direction until a failed trial triggers resampling. This exploits a known decrease."
+        ]
+      },
+      {
+        "id": "6.2.4",
+        "title": [
+          "隨機搜尋的優點",
+          "Advantages of Random Search Methods"
+        ],
+        "text": [
+          "跳躍有機會探索相隔很遠的低谷，且不需光滑函數。要以多個種子呈報結果分布，避免只選最好的一次。",
+          "Jumps can reach distant valleys without requiring smoothness. Report results across seeds to avoid selecting only the best run."
+        ]
+      }
+    ],
+    "example": [
+      "目標面積佔探索區 10%，五次獨立跳躍的命中率為 $1-0.9^5\\approx0.410$。",
+      "If the target covers 10% of the region, five independent jumps hit it with probability $1-0.9^5\\approx0.410$."
+    ],
+    "code": "p = 5\n# p · 獨立抽樣次數 · number of independent draws\nimport random\nr=random.Random(7)\nn=max(1,min(int(p),10000))\nprint(min((r.random()-.4)**2+(r.random()-.8)**2 for _ in range(n)))\nprint(1-.9**n)",
+    "exercise": [
+      "目標佔一半，最少幾次獨立抽樣可令成功機率至少 95%？",
+      "With a target covering half the domain, how many independent trials reach at least 95% success?"
+    ],
+    "hint": [
+      "先算全部落空的機率。",
+      "Compute the chance all trials miss."
+    ]
+  },
+  {
+    "id": "6.3",
+    "title": [
+      "網格搜尋",
+      "Grid Search Method"
+    ],
+    "lead": [
+      "把連續盒子分成規則格點，先粗看形狀，再集中資源重算低成本區。",
+      "Sample a continuous box on a regular grid to reveal shape before refining low-cost regions."
+    ],
+    "steps": [
+      [
+        "每維含端點取 m 個位置，n 維需 $m^n$ 次求值。縮小格距前先算預算。",
+        "With m positions per dimension including endpoints, n dimensions require $m^n$ evaluations. Check the budget before refining."
+      ],
+      [
+        "保留多個較佳區域可避免只追一個粗網格低點。若每軸格距 h，盒內任一點距最近格點至多 $h\\sqrt n/2$。",
+        "Retain several promising regions to avoid following one coarse minimum. With spacing h on each axis, any box point lies within $h\\sqrt n/2$ of the nearest node."
+      ]
+    ],
+    "sub": [],
+    "example": [
+      "在單位正方形每軸取 3 點。目標 $(x-0.4)^2+(y-0.8)^2$ 的最低格點 (0.5,1) 成本 0.05，連續最低值為零。",
+      "Use three nodes per axis on the unit square. For $(x-0.4)^2+(y-0.8)^2$ grid optimum (0.5,1) costs 0.05 while the continuous minimum is zero."
+    ],
+    "code": "p = 3\n# p · 每軸格點數 · nodes per axis\nm=max(2,min(100,int(p)))\na=[i/(m-1) for i in range(m)]\nprint(m*m,min(((x-.4)**2+(y-.8)**2,x,y) for x in a for y in a))",
+    "exercise": [
+      "每軸從 3 點增至 5 點，四維需要多做多少次求值？",
+      "Increasing from three to five nodes per axis in four dimensions adds how many evaluations?"
+    ],
+    "hint": [
+      "分別計算兩張完整網格的大小，假定不重用。",
+      "Subtract full grid sizes assuming no reuse across separate runs."
+    ]
+  },
+  {
+    "id": "6.4",
+    "title": [
+      "逐座標搜尋",
+      "Univariate Method"
+    ],
+    "lead": [
+      "每次只調一個旋鈕，其他保持不變，便可重用一維搜尋。",
+      "Adjust one control at a time, holding others fixed, to reuse line search."
+    ],
+    "steps": [
+      [
+        "按座標順序逐一最小化，每一步立即採用新值。完成所有座標算一輪，再看整輪的位移與成本改善。",
+        "Minimize along each coordinate in sequence, using fresh values immediately. After a full sweep check displacement and cost reduction."
+      ],
+      [
+        "若各變量可分離，一輪可完成。交叉項會使前一個座標的最適值在下一步後改變。",
+        "A separable cost can finish in one sweep. Cross terms can change the preceding coordinate’s optimum after the next move."
+      ]
+    ],
+    "sub": [],
+    "example": [
+      "$f=(x-y)^2+(y-2)^2$ 從 (0,0) 出發。固定 y 最適 x=y，固定 x 最適 $y=(x+2)/2$。一輪得 (0,1)，兩輪得 (1,1.5)。",
+      "For $f=(x-y)^2+(y-2)^2$ start at (0,0). Fixed y gives x=y and fixed x gives $y=(x+2)/2$. Sweeps one and two end at (0,1) and (1,1.5)."
+    ],
+    "code": "p = 2\n# p · 第二個平方項的目標值 · target of the second squared term\n# 座標搜尋輪次與成本 · sweep vs cost\ny=0\nfor k in range(5):\n    x=y\n    y=(x+p)/2\n    print(x,y)\n    print('xy',k+1,(x-y)**2+(y-p)**2)",
+    "exercise": [
+      "沿用上例，第三輪所得位置及成本為何？",
+      "For the example, find position and cost after sweep three."
+    ],
+    "hint": [
+      "先用第二輪的新 y 更新 x。",
+      "Use the updated second-sweep y for x."
+    ]
+  },
+  {
+    "id": "6.5",
+    "title": [
+      "模式方向",
+      "Pattern Directions"
+    ],
+    "lead": [
+      "把一整輪探索的淨位移視為一個新方向，試圖沿谷底加速。",
+      "Use the net motion of a full exploratory sweep as a new direction to accelerate along a valley."
+    ],
+    "steps": [
+      [
+        "記錄舊基點 a 與改善後基點 b，構造模式方向 $d=b-a$，下一個試點可取 $b+d$。",
+        "Record old base a and improved base b. Construct pattern direction $d=b-a$ and try $b+d$ next."
+      ],
+      [
+        "實測新點附近的成本，保留改善。若未成功便返回較好的基點重新探索，必要時縮步。",
+        "Probe costs near the trial point and retain improvements. On failure return to the better base, explore again and reduce the step if needed."
+      ]
+    ],
+    "sub": [],
+    "example": [
+      "由 (0,0) 到 (1,2)，試 (2,4)。對 $(x-3)^2+(y-5)^2$ 成本依次為 34、13、2，新方向有效。",
+      "Move from (0,0) to (1,2), then try (2,4). For $(x-3)^2+(y-5)^2$ the costs 34, 13 and 2 show a useful pattern direction."
+    ],
+    "code": "p = 1\n# p · 模式方向的倍數 · pattern direction multiplier\n# 模式步長與成本 · pattern step vs cost\nfor t in [0,p,2*p]:\n    x,y=1+t,2+2*t\n    print(x,y)\n    print('xy',t,(x-3)**2+(y-5)**2)",
+    "exercise": [
+      "由 (2,4) 再沿 (1,2) 走一整步和兩整步，哪個較好？",
+      "From (2,4) move along (1,2) by one and two full steps. Which is better?"
+    ],
+    "hint": [
+      "逐點代入，不要只看方向。",
+      "Evaluate each point instead of judging by direction alone."
+    ]
+  },
+  {
+    "id": "6.6",
+    "title": [
+      "鮑威爾方向集法",
+      "Powell’s Method"
+    ],
+    "lead": [
+      "沿一個方向完成最小化後，希望下一次移動不會破壞剛取得的方向最優性。",
+      "After minimizing along one direction, seek a second move preserving the first directional optimum."
+    ],
+    "steps": [
+      [
+        "對正定二次式，沿 v 移動 t 後，沿 u 的斜率增加 $tu^THv$。令交叉量為零即可保留先前的零斜率。",
+        "For a positive definite quadratic, moving t along v changes the slope along u by $tu^THv$. Zero cross term preserves the earlier zero slope."
+      ],
+      [
+        "鮑威爾法以多次一維搜尋建立有效方向，無須直接輸入 H。非二次目標需要重新學習方向。",
+        "Powell’s method builds effective directions from line searches without explicitly supplying H. Nonquadratic objectives require relearning directions."
+      ]
+    ],
+    "sub": [
+      {
+        "id": "6.6.1",
+        "title": [
+          "共軛方向",
+          "Conjugate Directions"
+        ],
+        "text": [
+          "對正定 H，若 $u^THv=0$，稱兩方向共軛。n 個互相共軛的非零方向線性獨立，精確線搜尋可在至多 n 步解正定二次式。",
+          "For positive definite H, $u^THv=0$ defines conjugate directions. Pairwise conjugate nonzero directions are independent, so exact line searches over n such directions solve a positive definite quadratic in at most n steps."
+        ]
+      },
+      {
+        "id": "6.6.2",
+        "title": [
+          "算法",
+          "Algorithm"
+        ],
+        "text": [
+          "從座標方向集開始逐向最小化。把本輪終點減起點作候選方向，沿它試搜並更新方向集。若方向退化或失去獨立性，重新以座標方向啟動。",
+          "Start with coordinate directions and minimize successively. Try the sweep displacement in another line search and update the set. Restart with coordinates if directions degenerate or lose independence."
+        ]
+      }
+    ],
+    "example": [
+      "$H=\\operatorname{diag}(1,2)$、u=(1,1)，取 v=(2,−1)。驗算 $u^THv=2-2=0$，但普通內積為 1。",
+      "With $H=\\operatorname{diag}(1,2)$ and u=(1,1), take v=(2,−1). Then $u^THv=2-2=0$ even though their ordinary dot product is 1."
+    ],
+    "code": "p = 2\n# p · 第二方向的第一分量 · first component of direction two\nu=(1,1)\nv=(p,-1)\nprint(u[0]*v[0]+2*u[1]*v[1],sum(a*b for a,b in zip(u,v)))",
+    "exercise": [
+      "H 改成對角 (3,2)，u 不變。求形如 (a,−3) 的共軛方向。",
+      "Change H to diagonal (3,2) and keep u. Find a conjugate direction (a,−3)."
+    ],
+    "hint": [
+      "先計算 Hv。",
+      "Find Hv first."
+    ]
+  },
+  {
+    "id": "6.7",
+    "title": [
+      "單純形直接搜尋",
+      "Simplex Method"
+    ],
+    "lead": [
+      "在二維用三角形探測地形。此處單純形是可移動的試點組，線性規劃中則靠交換基尋找可行頂點。",
+      "Probe two dimensions with a triangle. Here a simplex is a moving set of trials. In linear programming, basis exchanges identify feasible vertices."
+    ],
+    "steps": [
+      [
+        "n 維用 n+1 個仿射獨立點。按成本由小至大排序，排除最差點 w 後算其餘點的中心 c。",
+        "Use n+1 affinely independent points in n dimensions. Order by cost and compute centroid c excluding worst point w."
+      ],
+      [
+        "先反射，若優於最佳點便試擴張。反射落後於次差點時嘗試收縮，失敗則把其餘點向最佳點縮小。監察直徑及成本差。",
+        "Reflect first and try expansion if it beats the best. If reflection trails the second worst, try contraction. If that fails, shrink toward the best. Track diameter and cost spread."
+      ]
+    ],
+    "sub": [
+      {
+        "id": "6.7.1",
+        "title": [
+          "反射",
+          "Reflection"
+        ],
+        "text": [
+          "常用反射點 $r=2c-w$，它與 w 在中心兩側等距，能越過較佳點形成的面。",
+          "A common reflection $r=2c-w$ lies as far from c as w on the opposite side, crossing the face of better points."
+        ]
+      },
+      {
+        "id": "6.7.2",
+        "title": [
+          "擴張",
+          "Expansion"
+        ],
+        "text": [
+          "試 $e=c+2(r-c)$，比較 e 和 r 的真實成本，保留較低者。",
+          "Try $e=c+2(r-c)$. Evaluate e and r and retain the lower-cost point."
+        ]
+      },
+      {
+        "id": "6.7.3",
+        "title": [
+          "收縮",
+          "Contraction"
+        ],
+        "text": [
+          "外收縮取 $(c+r)/2$，內收縮取 $(c+w)/2$。反射雖欠佳但勝過 w 時可用外收縮。",
+          "Outside contraction uses $(c+r)/2$ and inside uses $(c+w)/2$. The outside choice suits a poor reflection that still beats w."
+        ]
+      }
+    ],
+    "example": [
+      "對 $x^2+y^2$ 用 (0,0)、(2,0)、(0,3)。最差是 (0,3)，中心 (1,0)，反射 (2,−3) 成本 13 更差，內收縮 (0.5,1.5) 成本 2.5。",
+      "For $x^2+y^2$ use (0,0), (2,0) and (0,3). Worst (0,3) reflects about (1,0) to (2,−3) at cost 13. Inside contraction gives (0.5,1.5) at cost 2.5."
+    ],
+    "code": "p = 3\n# p · 第三個頂點的高度 · third vertex height\nP=sorted([(0,0),(2,0),(0,p)],key=lambda q:q[0]**2+q[1]**2)\nc=[(a+b)/2 for a,b in zip(*P[:2])]\nfor t in (-1,.5):\n    x,y=[a+t*(b-a) for a,b in zip(c,P[2])]\n    print(x,y,x*x+y*y)",
+    "exercise": [
+      "改用最差點 (0,4)，其餘不變。求內收縮點和成本。",
+      "Replace the worst point by (0,4) and keep the others. Find the inside contraction and cost."
+    ],
+    "hint": [
+      "中心不包含最差點。",
+      "Exclude the worst point from the centroid."
+    ]
+  },
+  {
+    "id": "6.descent",
+    "title": [
+      "下降法 · 從斜率決定前進方向",
+      "Descent methods"
+    ],
+    "lead": [
+      "在平滑的成本地形上，可先檢查某個方向會否改善，再花時間找步長。",
+      "On a smooth cost landscape, check a direction for improvement before spending time on step selection."
+    ],
+    "steps": [
+      [
+        "記梯度為 g。若 $g^Td<0$，則 $f(x+td)=f(x)+tg^Td+o(t)$，充分小的正步一定能降低成本。",
+        "Write g for the gradient. With $g^Td<0$, the expansion $f(x+td)=f(x)+tg^Td+o(t)$ guarantees cost reduction for sufficiently small positive steps."
+      ],
+      [
+        "實作時先試完整步，要求 $f(x+td)\\le f(x)+ctg^Td$，其中 $0<c<1$。失敗則縮短步長再試，這稱為 Armijo 條件。",
+        "Try a full step and require $f(x+td)\\le f(x)+ctg^Td$ with $0<c<1$. Shorten the step on failure. This is the Armijo condition."
+      ]
+    ],
+    "sub": [],
+    "example": [
+      "$f=x^2$ 在 x=2 取 d=−4，內積 −16。步長 1 到 −2，成本未降。步長 0.5 到 0，對 c=0.1 通過檢查。",
+      "For $f=x^2$ at x=2 take d=−4 with product −16. A full step reaches −2 without improvement. A half step reaches 0 and passes with c=0.1."
+    ],
+    "code": "p = 1\n# p · 試探步長 · initial step\nt=p\nfor k in range(15):\n    if t<=0: break\n    print(t,(2-4*t)**2,4-1.6*t)\n    if (2-4*t)**2<=4-1.6*t: break\n    t/=2",
+    "exercise": [
+      "在同一例子，步長 0.95 是否通過 c=0.1 的檢查？",
+      "In the same example does step 0.95 pass with c=0.1?"
+    ],
+    "hint": [
+      "即使下降也要查右端門檻。",
+      "Check the threshold even if cost decreases."
+    ]
+  },
+  {
+    "id": "6.8",
+    "title": [
+      "函數的梯度",
+      "Gradient of a Function"
+    ],
+    "lead": [
+      "每個偏導數表示只改變一個變量時的局部斜率。把它們排成一列就是梯度。",
+      "Each partial gives local slope when only one variable changes. Stack these derivatives into the gradient."
+    ],
+    "steps": [
+      [
+        "沿單位方向 u 的變化率是 $g^Tu=\\lVert g\\rVert\\cos\\theta$。由餘弦的範圍可知最大上升率是梯度的長度。",
+        "The change along unit direction u is $g^Tu=\\lVert g\\rVert\\cos\\theta$. The cosine bounds give maximum ascent equal to gradient length."
+      ],
+      [
+        "與梯度垂直時，一階變化為零。仍須檢查二次項，才能知道直線移動後成本如何變化。",
+        "Perpendicular directions give zero first-order change. Check second-order effects to know the cost after a straight move."
+      ]
+    ],
+    "sub": [
+      {
+        "id": "6.8.1",
+        "title": [
+          "計算梯度",
+          "Evaluation of the Gradient"
+        ],
+        "text": [
+          "有公式時逐項求偏導。黑箱可用 $\\big(f(x+he_i)-f(x-he_i)\\big)/(2h)$，n 個分量需要 2n 次求值。",
+          "Differentiate analytic terms or estimate black-box partials by $\\big(f(x+he_i)-f(x-he_i)\\big)/(2h)$. Estimating n components uses 2n evaluations."
+        ]
+      },
+      {
+        "id": "6.8.2",
+        "title": [
+          "沿指定方向的變化率",
+          "Rate of Change of a Function along a Direction"
+        ],
+        "text": [
+          "向量 d 未必長度為 1。若要求每單位距離的變化，先令 $u=d/\\lVert d\\rVert$，d 必須非零。",
+          "The vector d need not have length one. For change per unit distance first set $u=d/\\lVert d\\rVert$ with nonzero d."
+        ]
+      }
+    ],
+    "example": [
+      "$f=x^2+2y^2$ 在 (1,1) 的梯度是 (2,4)，沿 (3,4) 的單位方向每單位上升 $22/5$。",
+      "For $f=x^2+2y^2$ at (1,1) the gradient is (2,4). The unit direction of (3,4) gives rate $22/5$."
+    ],
+    "code": "p = .01\n# p · 差分距離 · difference step\nf=lambda x,y:x*x+2*y*y\nh=abs(p) or .01\ng=((f(1+h,1)-f(1-h,1))/(2*h),(f(1,1+h)-f(1,1-h))/(2*h))\nprint(g,(3*g[0]+4*g[1])/5)",
+    "exercise": [
+      "找一個與例中梯度垂直的單位方向。",
+      "Find a unit direction perpendicular to the example gradient."
+    ],
+    "hint": [
+      "把兩分量對調並令其中一個變號。",
+      "Swap components and negate one of them."
+    ]
+  },
+  {
+    "id": "6.9",
+    "title": [
+      "最速下降法",
+      "Steepest Descent (Cauchy) Method"
+    ],
+    "lead": [
+      "固定歐氏步長時，負梯度方向令一階成本變化最負。",
+      "For fixed Euclidean travel the negative gradient gives the most negative first-order cost change."
+    ],
+    "steps": [
+      [
+        "取 $d=-g$ 後做一維最小化。對 Hessian H 正定的二次式，令線上導數為零得 $\\alpha=g^Tg/(g^THg)$。",
+        "Choose $d=-g$ and minimize along the line. For a quadratic with positive definite Hessian H, zero line derivative gives $\\alpha=g^Tg/(g^THg)$."
+      ],
+      [
+        "精確線搜尋後，新梯度垂直舊方向。狹長谷地會出現左右來回的路徑，考慮先調整尺度。",
+        "After exact line search the new gradient is orthogonal to the old direction. Long narrow valleys may cause zigzags. Consider rescaling."
+      ]
+    ],
+    "sub": [],
+    "example": [
+      "$f=(x^2+2y^2)/2$ 在 (2,1) 的 g=(2,2)，步長 8/12=2/3，到 $(2/3,-1/3)$。新梯度的兩分量互為相反數。",
+      "For $f=(x^2+2y^2)/2$ at (2,1), g=(2,2). Step 8/12=2/3 reaches $(2/3,-1/3)$. The new gradient has opposite components."
+    ],
+    "code": "p = 2\n# p · 第二軸的正曲率 · positive second-axis curvature\n# 輪次與成本 · iteration vs cost\nx,y=2,1\nif p>0:\n    for i in range(5):\n        a,b=x,p*y\n        if a*a+b*b<1e-20: break\n        t=(a*a+b*b)/(a*a+p*b*b)\n        x,y=x-t*a,y-t*b\n        print(t,x,y)\n        print('xy',i+1,(x*x+p*y*y)/2)",
+    "exercise": [
+      "例中第一步前後，成本各是多少？",
+      "What are the costs before and after the example’s first step?"
+    ],
+    "hint": [
+      "代回含二分之一的原式。",
+      "Substitute into the original expression with its factor of one-half."
+    ]
+  },
+  {
+    "id": "6.10",
+    "title": [
+      "弗萊徹–里夫斯共軛梯度法",
+      "Conjugate Gradient (Fletcher–Reeves) Method"
+    ],
+    "lead": [
+      "保留上一個方向的一部分，減少最速下降在狹谷中的折返。",
+      "Retain part of the previous direction to reduce steepest-descent zigzags in narrow valleys."
+    ],
+    "steps": [
+      [
+        "由 $d_0=-g_0$ 開始，沿 d 取得步長後更新位置及梯度。若新梯度夠小便停止，否則組合新方向。",
+        "Start from $d_0=-g_0$. Search along d, then update the point and gradient. Stop for a sufficiently small gradient or combine a new direction."
+      ],
+      [
+        "對正定二次式、精確線搜尋和精確運算，最多 n 步可解 n 維問題。一般非線性函數不具此步數保證。",
+        "For positive definite quadratics with exact line search and arithmetic, n steps suffice in n dimensions. General nonlinear functions lack this bound."
+      ]
+    ],
+    "sub": [
+      {
+        "id": "6.10.1",
+        "title": [
+          "推導共軛梯度更新",
+          "Development of the Fletcher–Reeves Method"
+        ],
+        "text": [
+          "對二次式有 $g_{k+1}-g_k=\\alpha_kHd_k$。要求新舊方向 H 共軛並利用梯度正交，可得 $\\beta_k=\\lVert g_{k+1}\\rVert^2/\\lVert g_k\\rVert^2$。",
+          "For a quadratic $g_{k+1}-g_k=\\alpha_kHd_k$. Requiring H-conjugacy and using orthogonal gradients gives $\\beta_k=\\lVert g_{k+1}\\rVert^2/\\lVert g_k\\rVert^2$."
+        ]
+      },
+      {
+        "id": "6.10.2",
+        "title": [
+          "弗萊徹–里夫斯步驟",
+          "Fletcher–Reeves Method"
+        ],
+        "text": [
+          "更新 $d_{k+1}=-g_{k+1}+\\beta_kd_k$。若與新梯度內積非負，改回負梯度重啟，以保持下降。",
+          "Update $d_{k+1}=-g_{k+1}+\\beta_kd_k$. Restart with the negative gradient if the dot product with the new gradient is nonnegative to restore descent."
+        ]
+      }
+    ],
+    "example": [
+      "沿用上一節，舊方向 (−2,−2)，新梯度 (2/3,−2/3)。$\\beta=(8/9)/8=1/9$，新方向 (−8/9,4/9)。",
+      "Continuing the previous example, the old direction is (−2,−2) and the new gradient (2/3,−2/3). $\\beta=(8/9)/8=1/9$ gives new direction (−8/9,4/9)."
+    ],
+    "code": "p = 2\n# p · 第二軸的正曲率 · positive second-axis curvature\n# 輪次與成本 · iteration vs cost\nx,y=2,1\na,b=-x,-p*y\nif p>0:\n    for k in range(2):\n        n=x*x+(p*y)**2\n        if n<1e-20: break\n        t=-(x*a+p*y*b)/(a*a+p*b*b)\n        x,y=x+t*a,y+t*b\n        beta=(x*x+(p*y)**2)/n\n        a,b=-x+beta*a,-p*y+beta*b\n        print(t,x,y,beta)\n        print('xy',k+1,(x*x+p*y*y)/2)",
+    "exercise": [
+      "例中新方向要走多長才能由 (2/3,−1/3) 到原點？",
+      "What step on the new direction takes (2/3,−1/3) to the origin?"
+    ],
+    "hint": [
+      "分別讓兩個座標變成零。",
+      "Set each coordinate to zero in turn."
+    ]
+  },
+  {
+    "id": "6.11",
+    "title": [
+      "多變量牛頓法",
+      "Newton’s Method"
+    ],
+    "lead": [
+      "用局部二次曲面同時估計斜率和曲率，把曲面最低點作為下一步。",
+      "Fit slope and curvature with a local quadratic and propose its minimum as the next iterate."
+    ],
+    "steps": [
+      [
+        "二次模型為 $m(d)=f+g^Td+d^THd/2$，對 d 微分得 $Hd=-g$。直接解線性系統即可。",
+        "Use model $m(d)=f+g^Td+d^THd/2$. Differentiate with respect to d to obtain $Hd=-g$. Solve this linear system directly."
+      ],
+      [
+        "若 H 正定且 g 非零，則 $g^Td=-d^THd<0$。若 H 不定，須修改曲率或改用下降方向。靠近非退化極小點且 Hessian 局部 Lipschitz 連續時可二次收斂。",
+        "For positive definite H and nonzero g we get $g^Td=-d^THd<0$. Indefinite H calls for curvature correction or another descent direction. Near a nondegenerate minimum a locally Lipschitz Hessian permits quadratic convergence."
+      ]
+    ],
+    "sub": [],
+    "example": [
+      "$f=x^2+xy+y^2-3x-3y$ 從原點出發，方程為 $2d_x+d_y=3,\\ d_x+2d_y=3$。解得 (1,1)，一步抵達最低點。",
+      "For $f=x^2+xy+y^2-3x-3y$ at the origin solve $2d_x+d_y=3,\\ d_x+2d_y=3$. The step (1,1) reaches the minimum immediately."
+    ],
+    "code": "p = 3\n# p · 第一條牛頓方程的右端 · first Newton equation right side\na,b=p,3\ndx,dy=(2*a-b)/3,(2*b-a)/3\nprint(dx,dy,2*dx+dy-a,dx+2*dy-b)",
+    "exercise": [
+      "若線性部分變成 $-6x-3y$，從原點的牛頓步是多少？",
+      "With linear terms $-6x-3y$ what Newton step starts from the origin?"
+    ],
+    "hint": [
+      "只改變右端第一項。",
+      "Change only the first right-hand side."
+    ]
+  },
+  {
+    "id": "6.12",
+    "title": [
+      "馬夸特阻尼法",
+      "Marquardt Method"
+    ],
+    "lead": [
+      "當局部二次曲面太平或向下彎時，給長步額外懲罰來穩定方向。",
+      "When the local quadratic is nearly flat or bends downward, penalize long steps to stabilize the direction."
+    ],
+    "steps": [
+      [
+        "在模型加入 $\\lambda\\lVert d\\rVert^2/2$，得到 $(H+\\lambda I)d=-g$。所有特徵值增加 λ，選到矩陣正定才有下降保證。",
+        "Add $\\lambda\\lVert d\\rVert^2/2$ to obtain $(H+\\lambda I)d=-g$. All eigenvalues rise by λ. Choose a positive definite shifted matrix for guaranteed descent."
+      ],
+      [
+        "試步若有充分改善，可減小阻尼，接近牛頓步。若不佳則增大阻尼再算，方向逐漸靠近負梯度。",
+        "After sufficient improvement lower damping toward Newton. Otherwise raise damping and retry. The direction approaches the negative gradient."
+      ]
+    ],
+    "sub": [],
+    "example": [
+      "H 對角為 (−1,3)，g=(2,4)。加 2 得 (1,5)，解 d=(−2,−0.8)，斜率內積為 −7.2。",
+      "Let H have diagonal (−1,3) and g=(2,4). Adding 2 gives (1,5), yielding d=(−2,−0.8) with slope −7.2."
+    ],
+    "code": "p = 2\n# p · 阻尼參數 · damping parameter\nif p>1:\n    a,b=-2/(p-1),-4/(p+3)\n    print(a,b,2*a+4*b)\nelse: print(\"increase damping\")",
+    "exercise": [
+      "若只加 1，為何不能直接用移位方程？",
+      "Why does a shift of exactly 1 fail here?"
+    ],
+    "hint": [
+      "觀察第一條對角方程。",
+      "Inspect the first diagonal equation."
+    ]
+  },
+  {
+    "id": "6.13",
+    "title": [
+      "擬牛頓法",
+      "Quasi-Newton Methods"
+    ],
+    "lead": [
+      "不直接計算二階導數，改用連續兩點的梯度差推斷曲率。",
+      "Infer curvature from a pair of successive gradients without forming second derivatives directly."
+    ],
+    "steps": [
+      [
+        "令 $s=x_{k+1}-x_k,\\ y=g_{k+1}-g_k$。對二次式有 $y=Hs$，所以逆 Hessian 近似 M 應滿足割線條件 $M_{k+1}y=s$。",
+        "Set $s=x_{k+1}-x_k,\\ y=g_{k+1}-g_k$. For quadratics $y=Hs$, so an inverse Hessian approximation M should satisfy the secant condition $M_{k+1}y=s$."
+      ],
+      [
+        "每步先沿 $-Mg$ 取下降步，再更新 M。只用一次向量對不能決定整個矩陣，還要選擇保留對稱性及正定性的方法。",
+        "Take a descent step along $-Mg$, then update M. One vector pair cannot identify a full matrix, so choose how to preserve symmetry and positive definiteness."
+      ]
+    ],
+    "sub": [
+      {
+        "id": "6.13.1",
+        "title": [
+          "秩一更新",
+          "Rank 1 Updates"
+        ],
+        "text": [
+          "令 $v=s-My$，加上 $vv^T/(v^Ty)$ 即滿足割線式。分母接近零時跳過。這種對稱秩一更新未必保正定。",
+          "With $v=s-My$ add $vv^T/(v^Ty)$ to satisfy the secant equation. Skip near-zero denominators. This symmetric rank-one update need not preserve positive definiteness."
+        ]
+      },
+      {
+        "id": "6.13.2",
+        "title": [
+          "秩二更新",
+          "Rank 2 Updates"
+        ],
+        "text": [
+          "可用兩個外積修正舊矩陣，分開移除舊曲率與加入新資訊。DFP 及 BFGS 在舊矩陣正定且 $s^Ty>0$ 時保正定。",
+          "Two outer-product corrections can remove old curvature and insert new information. DFP and BFGS preserve positive definiteness for positive definite input and $s^Ty>0$."
+        ]
+      }
+    ],
+    "example": [
+      "M 為單位矩陣，s=(1,0)，y=(2,0)。v=(−1,0)，分母 −2，修正後 M 對角為 (0.5,1)，乘 y 得 s。",
+      "With identity M, s=(1,0) and y=(2,0), v=(−1,0) has denominator −2. The new diagonal (0.5,1) maps y to s."
+    ],
+    "code": "p = 2\n# p · 梯度差的第一分量 · first gradient-difference component\nv=1-p\nif abs(v*p)>1e-10:\n    m=1+v*v/(v*p)\n    print(m,m*p)\nelse: print(\"skip\")",
+    "exercise": [
+      "s=(1,0)，y=(1,0)，M 是單位矩陣，應否使用秩一公式？",
+      "With s=(1,0), y=(1,0) and identity M should the rank-one formula be used?"
+    ],
+    "hint": [
+      "先檢查目前割線式。",
+      "Check the current secant relation first."
+    ]
+  },
+  {
+    "id": "6.14",
+    "title": [
+      "戴維登–弗萊徹–鮑威爾更新",
+      "Davidon–Fletcher–Powell Method"
+    ],
+    "lead": [
+      "用兩項低秩修正讓逆曲率矩陣 M 精確符合新量到的一個方向。",
+      "Two low-rank corrections fit a newly measured direction exactly in the inverse curvature matrix M."
+    ],
+    "steps": [
+      [
+        "取 $w=My$，令 $M_+=M+ss^T/(s^Ty)-ww^T/(y^Tw)$。要求 M 對稱正定且 $s^Ty>0$，並檢查分母尺度。",
+        "Set $w=My$ and $M_+=M+ss^T/(s^Ty)-ww^T/(y^Tw)$. Require symmetric positive definite M and $s^Ty>0$, checking denominator scales."
+      ],
+      [
+        "右乘 y，第二項變成 s，第三項變成 −w，正好抵消舊的 My。這可作實作後的殘差檢查。",
+        "Multiply by y on the right. The second term gives s and the third gives −w, canceling old My. Use this as a residual check."
+      ]
+    ],
+    "sub": [],
+    "example": [
+      "M 為單位矩陣，s=(1,0)、y=(2,1)。分母為 2、5。新矩陣兩行為 (0.7,−0.4) 和 (−0.4,0.8)，乘 y 得 (1,0)。",
+      "Use identity M, s=(1,0) and y=(2,1). Denominators 2 and 5 give rows (0.7,−0.4) and (−0.4,0.8). Multiplying by y gives (1,0)."
+    ],
+    "code": "p = 2\n# p · 梯度差的第一分量 · first gradient-difference component\nif p>1e-8:\n    q=p*p+1\n    a,b,c=1+1/p-p*p/q,-p/q,1-1/q\n    print(a,b,c,a*p+b,b*p+c)\nelse: print(\"skip\")",
+    "exercise": [
+      "把 y 改為 (1,1)，其餘不變，求更新後 M 的兩行。",
+      "With y=(1,1) and other data unchanged, find both updated rows."
+    ],
+    "hint": [
+      "兩個分母分別為 1 和 2。",
+      "The denominators are 1 and 2."
+    ]
+  },
+  {
+    "id": "6.15",
+    "title": [
+      "BFGS 逆矩陣更新",
+      "Broyden–Fletcher–Goldfarb–Shanno Method"
+    ],
+    "lead": [
+      "另一個符合割線條件的對稱更新可以透過左右相同的變換保持曲率。",
+      "Another symmetric secant update preserves curvature through paired transformations."
+    ],
+    "steps": [
+      [
+        "令 $\\rho=1/(y^Ts)$ 和 $V=I-\\rho sy^T$。逆矩陣形式為 $M_+=VMV^T+\\rho ss^T$，只在曲率條件充分為正時直接更新。",
+        "Set $\\rho=1/(y^Ts)$ and $V=I-\\rho sy^T$. The inverse form is $M_+=VMV^T+\\rho ss^T$. Apply the update directly only with sufficiently positive curvature."
+      ],
+      [
+        "由 $V^Ty=0$ 得 $M_+y=s$。若 M 正定且 ρ 正，二次型是兩個非負量之和，只有零向量能同時使兩項為零。",
+        "Because $V^Ty=0$, we have $M_+y=s$. With positive definite M and positive ρ the quadratic form sums two nonnegative terms that can vanish together only at zero."
+      ]
+    ],
+    "sub": [],
+    "example": [
+      "沿用 DFP 例子，ρ=0.5，V 的兩行是 (0,−0.5)、(0,1)。更新矩陣為 (0.75,−0.5)、(−0.5,1)。兩種更新都滿足同一割線式。",
+      "In the DFP example ρ=0.5 and V has rows (0,−0.5) and (0,1). The new rows (0.75,−0.5) and (−0.5,1) satisfy the same secant relation as DFP."
+    ],
+    "code": "p = 2\n# p · 梯度差的第一分量 · first gradient-difference component\nif p>1e-8:\n    a,b,c=1/p**2+1/p,-1/p,1\n    print(a,b,c,a*p+b,b*p+c,a*c-b*b)\nelse: print(\"skip\")",
+    "exercise": [
+      "例中的新矩陣是否正定？用兩個順序主子式說明。",
+      "Is the updated matrix positive definite? Use its two leading principal minors."
+    ],
+    "hint": [
+      "行列式要減去非對角項的平方。",
+      "Subtract the squared off-diagonal entry in the determinant."
+    ]
+  },
+  {
+    "id": "6.16",
+    "title": [
+      "測試函數與公平比較",
+      "Test Functions"
+    ],
+    "lead": [
+      "先在知道答案的地形上檢查算法，再把它用到沒有標準答案的模型。",
+      "Test on landscapes with known answers before using a method on models with no reference solution."
+    ],
+    "steps": [
+      [
+        "選可分離碗形、旋轉狹谷和尺度不均的測試。對平方和 $\\sum_i r_i(x)^2$，若能找到全部殘差為零的點，就證明全域最小值為零。",
+        "Choose separable bowls, rotated narrow valleys and poor scaling. For a sum of squares $\\sum_i r_i(x)^2$ a simultaneous zero of all residuals certifies global minimum zero."
+      ],
+      [
+        "用相同起點、停止準則和求值預算。分列函數值、梯度計算數和失敗紀錄，不可把每輪成本不同的方法只按輪數排名。",
+        "Use identical starts, stopping tests and budgets. Separate function evaluations, gradient counts and failures. Iteration counts alone ignore differing costs."
+      ]
+    ],
+    "sub": [],
+    "example": [
+      "Rosenbrock 函數 $(1-x)^2+100(y-x^2)^2$ 在 (1,1) 歸零。沿 $y=x^2$ 成本緩變，垂直偏離 0.1 卻立即增加 1。",
+      "The Rosenbrock function $(1-x)^2+100(y-x^2)^2$ vanishes at (1,1). Along $y=x^2$ cost varies slowly, yet a vertical offset of 0.1 adds 1 immediately."
+    ],
+    "code": "p = 100\n# p · 谷地偏差的懲罰係數 · penalty on valley deviation\nfor x in [-1,0,.5,1]:\n    for d in [0,.1]: print(x,x*x+d,(1-x)**2+p*d*d)",
+    "exercise": [
+      "把係數 100 改成 400，容許偏離谷底增加成本至多 1，垂直偏差最多是多少？",
+      "With coefficient 400, how far vertically may one move if added cost cannot exceed 1?"
+    ],
+    "hint": [
+      "以偏差平方寫出限制。",
+      "Write a bound on squared displacement."
+    ]
+  },
+  {
+    "id": "6.17",
+    "title": [
+      "以 MATLAB 解無約束問題",
+      "MATLAB Solution of Unconstrained Optimization Problems"
+    ],
+    "lead": [
+      "比較可以取得平滑導數的求解流程和只需成本值的直接搜尋。",
+      "Compare smooth optimization workflows with direct search using only cost values."
+    ],
+    "steps": [
+      [
+        "先定義 f=@(v)(v(1)-2)^2+4*(v(2)+1)^2。用 [v,q,flag]=fminsearch(f,[0 0]) 執行單純形直接搜尋。",
+        "Define f=@(v)(v(1)-2)^2+4*(v(2)+1)^2. Run [v,q,flag]=fminsearch(f,[0 0]) for simplex direct search."
+      ],
+      [
+        "如有相應工具箱，可用 fminunc(f,[0 0]) 比較。先核對停止狀態，記錄求值次數和梯度長度，再與解析解比較。",
+        "With the appropriate toolbox, compare fminunc(f,[0 0]). Check status, evaluation counts and gradient norm before comparing with the analytic result."
+      ]
+    ],
+    "sub": [],
+    "example": [
+      "梯度 $(2(x-2),8(y+1))$ 只在 (2,−1) 為零，兩個平方項同時消失。可用此點量度求解器的位置誤差。",
+      "The gradient $(2(x-2),8(y+1))$ vanishes only at (2,−1), where both squares disappear. Use this point to measure solver position error."
+    ],
+    "code": "p = .1\n# p · 負梯度固定步長 · fixed negative-gradient step\n# 輪次與成本 · iteration vs cost\nx=y=0\nfor i in range(10):\n    x,y=x-p*2*(x-2),y-p*8*(y+1)\n    print('xy',i+1,(x-2)**2+4*(y+1)**2)",
+    "exercise": [
+      "若重現實驗中的固定步長改成 0.3，為何 y 誤差會擴大？",
+      "Why does y error grow if the fixed step in this experiment becomes 0.3?"
+    ],
+    "hint": [
+      "寫出 y+1 的下一步倍數。",
+      "Find the next multiplier of y+1."
+    ]
+  },
+  {
+    "id": "6.review",
+    "title": [
+      "章末研習 · 兩種尺度的校準",
+      "Chapter studio · Calibrating on two scales"
+    ],
+    "lead": [
+      "參閱本章測試函數的文獻，用同一個誤差函數設計一次可重現的方法比較。",
+      "Consult a chapter reference on test functions. Design a reproducible comparison using one shared error function."
+    ],
+    "steps": [
+      [
+        "選 $f=x^2+100y^2$，從 (1,1) 出發。先做原尺度固定步長實驗，再改用 z=10y。",
+        "Use $f=x^2+100y^2$ from (1,1). First test a fixed step in original coordinates, then switch to z=10y."
+      ],
+      [
+        "同時記錄原座標的成本與梯度，寫出成功和失敗的步長。分辨尺度影響與方法本身的差異。",
+        "Log original-coordinate costs and gradients for successful and failed steps. Distinguish scaling effects from differences between methods."
+      ]
+    ],
+    "sub": [],
+    "example": [
+      "原尺度步長 0.02 令 y 誤差乘 −3，成本發散。轉成 z 後兩座標均乘 0.96，成本下降。",
+      "At original step 0.02 the y error multiplies by −3 and cost diverges. After changing to z both coordinates multiply by 0.96 and cost falls."
+    ],
+    "code": "p = .02\n# p · 固定步長 · fixed step\nx=y=1\nz=10\nfor k in range(5):\n    print(k,x*x+100*y*y,x*x+z*z)\n    x,y,z=x*(1-2*p),y*(1-200*p),z*(1-2*p)",
+    "exercise": [
+      "原尺度上，要令每個非零座標誤差的絕對值都嚴格縮小，固定步長 t 可在哪個範圍？",
+      "In original coordinates, which fixed steps t strictly shrink each nonzero coordinate error in magnitude?"
+    ],
+    "hint": [
+      "兩個更新倍數都要介乎 −1 和 1 之間。",
+      "Both multipliers must lie strictly between −1 and 1."
+    ]
+  }
+]

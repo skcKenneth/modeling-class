@@ -1,0 +1,49 @@
+---
+import Shell from '../components/Shell.astro'
+import {link,url,opt,collections} from '../lib/course.mjs'
+---
+<Shell title="建模課程 · Modeling courses">
+<section class="hero">
+<div>
+<div class="eyebrow">MODELING　 /　 01 — ∞</div>
+<h1>從問題出發<br/>用數學作決定。</h1>
+<p class="intro">Start with a question.<br/>Make a decision with mathematics.</p>
+<p>從第一行 Python 到一篇完整的建模論文，<br/>再揀一個你想深入研究的方向。<small>Write your first program, build a team paper and choose a field to explore.</small></p>
+<div class="actions"><a class="btn" href={url('core/')}>開始建模 · Start here →</a><a href={link('0.8')}>試做一題 · Try a lab ↗</a></div>
+<a hidden id="resume"></a>
+</div>
+<a class="plate" href={link('0.8')} aria-label="20 米圍欄 Garden lab">
+<svg viewBox="0 0 480 410" role="img" aria-label="面積曲線和長方形菜圃 Area curve and rectangular garden">
+<defs>
+<pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" stroke="#526879" opacity=".18" fill="none"/></pattern>
+<pattern id="lines" width="7" height="7" patternTransform="rotate(38)" patternUnits="userSpaceOnUse"><path d="M0 0V7" stroke="#713e50" opacity=".45" stroke-width="3"/></pattern>
+</defs>
+<rect width="480" height="410" fill="url(#grid)"/>
+<g fill="#526879" font-family="Georgia,serif" font-size="16"><path d="M48 28V360H451" stroke="currentColor" fill="none" stroke-width="1.5"/>
+<path d="M48 360Q240 -216 432 360" stroke="#713e50" stroke-width="4" fill="none"/>
+<path d="M48 72H240V360M202 360V84" fill="none" stroke="#526879" stroke-width="1.6" stroke-dasharray="5 5"/>
+<circle cx="240" cy="72" r="6" fill="#713e50"/><circle cx="202" cy="84" r="5" />
+<text x="15" y="76">25</text><text x="23" y="365">0</text><text x="194" y="382">4</text><text x="234" y="382">5</text><text x="423" y="382">10</text>
+<text x="262" y="48" font-size="22" fill="#713e50" font-style="italic">A = x (10 − x)</text>
+<rect x="144" y="168" width="192" height="128" fill="#faf5ee"/><rect x="144" y="168" width="192" height="128" fill="url(#lines)" stroke="#713e50" stroke-width="2.5"/>
+<text x="226" y="154">6 m</text><text x="100" y="236">4 m</text>
+<rect x="192" y="210" width="96" height="44" fill="#faf5ee"/><text x="240" y="240" font-size="25" text-anchor="middle" fill="#713e50">24 m²</text></g>
+</svg>
+<div><b>FIG. 01</b>　20 米圍欄 · The garden problem　↗</div>
+</a>
+</section>
+<section id="tracks" class="paths"><div class="eyebrow">LEARNING PATHS</div><h2>選擇學習路線 <small>Choose your path</small></h2>
+{[
+['01','建模基礎','Modeling basics','八個共同模組，由個人練習到團隊模擬賽。','Eight modules from solo practice to a team challenge.','core/'],
+['02','最優化','Optimization','自主先修課、Rao 第四版 14 章及附錄。','Open prerequisites, 14 chapters and appendices.',opt],
+['03','雙語教材庫','Bilingual library','27 個重編單元、原版講義和建模工坊。','27 redesigned units, original notes and workshops.','library/']
+].map(([n,z,en,d,s,r])=><a href={url(r)}><b>{n}</b><h3>{z}<small>{en}</small></h3><span>{d}<small>{s}</small></span><strong>↗</strong></a>)}
+</section>
+<section class="aside"><h2>其他方向導讀 <small>Explore other fields</small></h2>
+<div class="twoup"><a href={link('lecture-04')}>數值方法 · Numerical Methods ↗<small>用少量觀測估計中間值。Estimate between observations.</small></a>
+<a href={link('lecture-08')}>博弈論 · Game Theory ↗<small>當其他人也在決策。When others make decisions too.</small></a></div></section>
+</Shell>
+<script is:inline>
+try{const l=JSON.parse(localStorage.getItem('mc:v1:last')),r=document.querySelector('#resume')
+if(l&&/^\/modeling-class\/[a-z0-9./-]+\/$/i.test(l.path)){r.href=l.path;r.textContent='繼續 · Resume　'+l.title+' →';r.hidden=false}}catch{}
+</script>

@@ -1,0 +1,137 @@
+[
+ [
+  "先修課程",
+  "勃艮第灰",
+  "713E50 A56778 526879 C4CED6 E9D5DB",
+  "數學與 Python 先修課",
+  "Mathematics and Python",
+  "怎樣把手算的面積和程式輸出互相核對？",
+  "How can we check a program’s area calculation by hand?"
+ ],
+ [
+  "最優化概論",
+  "孔雀霧金",
+  "327985 84B6BE B79A57 DAC590 DFEFF0",
+  "最優化概論",
+  "Introduction to Optimization",
+  "哪些量可以改變，哪些條件必須滿足？",
+  "What can we change, and which conditions must we meet?"
+ ],
+ [
+  "古典最優化",
+  "靛紫冰橙",
+  "65588B A295BE D09565 E7BF99 E8E2F1",
+  "古典最優化方法",
+  "Classical Optimization",
+  "切線水平時，該點一定是極值點嗎？",
+  "Does a horizontal tangent always indicate an extremum?"
+ ],
+ [
+  "單純形法",
+  "孔雀霧金 × 勃艮第灰",
+  "B79A57 DAC590 526879 8FA4B3 F2EAD4",
+  "線性規劃與單純形法",
+  "Linear Programming and the Simplex Method",
+  "機器工時有限，兩種產品各應生產多少？",
+  "With limited machine hours, how many units of each product should we make?"
+ ],
+ [
+  "線性規劃進階",
+  "海鹽珊瑚",
+  "5878A6 A7C7E7 F4A7AE A6D0C6 CFEAF6",
+  "線性規劃進階",
+  "Advanced Linear Programming",
+  "增加一小時工時，最佳利潤會增加多少？",
+  "How much would another hour of machine time add to the best possible profit?"
+ ],
+ [
+  "一維極小化",
+  "桑葚煙粉",
+  "794B68 B286A1 687B87 A9BCC4 EBDAE6",
+  "一維極小化",
+  "One-Dimensional Minimization",
+  "怎樣逐步縮小搜尋最小值的區間？",
+  "How can we narrow the interval containing the minimum?"
+ ],
+ [
+  "無約束最優化",
+  "霧藍青瓷",
+  "4F6D8A 7FA6C9 6B9B8F A7C4B0 DCEDE6",
+  "無約束最優化",
+  "Unconstrained Optimization",
+  "下一步應該往哪個方向走，走多遠？",
+  "Which direction should we take, and how far should we move?"
+ ],
+ [
+  "有約束最優化",
+  "靛紫冰橙 × 勃艮第灰",
+  "D09565 E7BF99 713E50 C997A3 F6E8D9",
+  "有約束最優化",
+  "Constrained Optimization",
+  "怎樣改善方案，同時滿足所有限制？",
+  "How can we improve a solution while satisfying every constraint?"
+ ],
+ [
+  "幾何規劃",
+  "薄荷淺海藍",
+  "A7D2C1 BDE1D4 A8CBE3 EFDBB7 D9EEE7",
+  "幾何規劃",
+  "Geometric Programming",
+  "取對數後，乘積形式的限制會怎樣改變？",
+  "How do logarithms transform a product constraint?"
+ ],
+ [
+  "動態規劃",
+  "月白莓霧",
+  "9C7188 C69DB0 7F9EA8 B7CCD4 EDDCE4",
+  "動態規劃",
+  "Dynamic Programming",
+  "今天的決定會怎樣影響明天的選擇？",
+  "How does today’s decision affect tomorrow’s choices?"
+ ],
+ [
+  "整數規劃",
+  "霧藍青瓷 × 紫煙薄荷",
+  "6B9B8F A7C4B0 8F80AE B8ABD2 DCEDE6",
+  "整數規劃",
+  "Integer Programming",
+  "把連續解四捨五入，還能滿足限制嗎？",
+  "Will rounding a continuous solution preserve feasibility?"
+ ],
+ [
+  "隨機規劃",
+  "紫煙薄荷",
+  "8F80AE B8ABD2 78A69C B3D0C5 E9E1F0",
+  "隨機規劃",
+  "Stochastic Programming",
+  "需求仍未確定，應該預留多少資源？",
+  "How much capacity should we reserve when demand is uncertain?"
+ ],
+ [
+  "最優控制",
+  "勃艮第灰 × 海鹽珊瑚",
+  "A56778 C997A3 5878A6 A7C7E7 E9D5DB",
+  "最優控制與最優性準則",
+  "Optimal Control and Optimality Criteria",
+  "如何隨時間調整控制量，令系統到達目標狀態？",
+  "How should the control change over time to reach the target state?"
+ ],
+ [
+  "現代最優化",
+  "霧海玫瑰",
+  "527F94 9DBCC7 C289A0 E2B9C7 D7E5E6",
+  "現代最優化方法",
+  "Modern Optimization Methods",
+  "如何兼顧探索新區域和改良已有方案？",
+  "How can we balance exploring new regions with improving a current solution?"
+ ],
+ [
+  "最優化實務",
+  "靛紫冰橙 × 孔雀霧金",
+  "A295BE D09565 327985 84B6BE E8E2F1",
+  "最優化實務",
+  "Optimization in Practice",
+  "怎樣判斷計算所得的方案是否適合實際使用？",
+  "How can we tell if a computed solution will work in practice?"
+ ]
+]

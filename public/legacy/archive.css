@@ -1,0 +1,15 @@
+.mc-archive {
+  font: 500 .92rem/1.45 system-ui, sans-serif;
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: .4rem 1rem;
+  flex-wrap: wrap;
+  padding: .62rem max(5vw, 1rem);
+  color: #4d4144;
+  border-bottom: 1px solid #d9ccc7;
+  background: #fff8ef;
+}
+.mc-archive a { color: #7a1e3a; text-underline-offset: .2em; font-weight: 650; }
+.mc-archive a:hover { text-decoration: underline; }
+@media print { .mc-archive { display: none; } }

@@ -1,0 +1,92 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="一個涵蓋質量平衡、預測控制、衝突指標，以及研究目標與健康聲稱差別的完整教學案例。"><meta name="theme-color" content="#f5f3ed"><link rel="icon" href="/modeling-class/legacy/favicon.ico?v=woven-c2" sizes="16x16 32x32 48x48 64x64"><link rel="icon" href="/modeling-class/legacy/favicon-32x32.png?v=woven-c2" sizes="32x32" type="image/png"><link rel="icon" href="/modeling-class/legacy/favicon.svg?v=woven-c2" type="image/svg+xml" sizes="any"><link rel="apple-touch-icon" href="/modeling-class/legacy/apple-touch-icon.png?v=woven-c2" sizes="180x180"><meta data-pagefind-filter="type[content]" content="教學"><meta data-pagefind-filter="search-kind[content]" content="teaching"><meta data-pagefind-filter="archived[content]" content="false"><meta data-pagefind-filter="topic[content]" content="risk-decisions"><meta data-pagefind-filter="topic[content]" content="cities-engineering"><link rel="canonical" href="https://skckenneth.github.io/modeling-class/legacy/zh/teaching/ventilation-case-clinic/"><link rel="alternate" hreflang="zh-Hant" href="https://skckenneth.github.io/modeling-class/legacy/zh/teaching/ventilation-case-clinic/"><link rel="alternate" hreflang="en" href="https://skckenneth.github.io/modeling-class/legacy/teaching/ventilation-case-clinic/"><meta property="og:title" content="案例診所：錯誤時間表下的課室通風 — Kenneth Cheng"><meta property="og:description" content="一個涵蓋質量平衡、預測控制、衝突指標，以及研究目標與健康聲稱差別的完整教學案例。"><meta property="og:image" content="https://skckenneth.github.io/research-blog/images/og-reader.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Kenneth Cheng — Mathematics, models, and ideas"><meta property="og:type" content="website"><meta property="og:url" content="https://skckenneth.github.io/modeling-class/legacy/zh/teaching/ventilation-case-clinic/"><meta property="og:site_name" content="Kenneth Cheng"><meta property="og:locale" content="zh_TW"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="案例診所：錯誤時間表下的課室通風"><meta name="twitter:description" content="一個涵蓋質量平衡、預測控制、衝突指標，以及研究目標與健康聲稱差別的完整教學案例。"><meta name="twitter:image" content="https://skckenneth.github.io/research-blog/images/og-reader.png"><meta name="twitter:image:alt" content="Kenneth Cheng — Mathematics, models, and ideas"><script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Kenneth Cheng","url":"https://skckenneth.github.io","inLanguage":"zh-Hant"}</script><title>案例診所：錯誤時間表下的課室通風 — Kenneth Cheng</title><link rel="stylesheet" href="/modeling-class/legacy/_astro/BaseLayout.RtEEHXwi.css"><link rel="stylesheet" href="/modeling-class/legacy/_astro/WorkshopCallout.CoHFqGXO.css"><link rel="stylesheet" href="/modeling-class/legacy/_astro/DownloadMetadata.ZvMtOSNb.css"><link rel="stylesheet" href="/modeling-class/legacy/_astro/LectureLibrary.CzzBIdAY.css"><link rel="alternate" type="application/rss+xml" title="Kenneth Cheng · 繁體中文" href="/zh/rss.xml"><link rel="stylesheet" href="/modeling-class/legacy/directory/directory.css"><link rel="stylesheet" href="/modeling-class/legacy/archive.css"></head><body data-site-refresh="reader-20261011"><a class="skip-link" href="#main">跳至主要內容</a><header class="site-header kc-head" data-pagefind-ignore>
+<div class="kc-bar">
+<a class="kc-brand" href="/zh/"><img src="/modeling-class/legacy/images/kenneth-woven-knot.svg" width="42" height="42" alt=""><span><strong>Kenneth Cheng</strong><small>網站目錄</small></span></a>
+
+<button class="menu-button kc-toggle" type="button" aria-controls="primary-nav" aria-expanded="false" aria-label="選單"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 5h20M2 12h20M2 19h20"/></svg></button>
+<nav class="kc-nav" id="primary-nav" aria-label="主要導覽"><a href="/zh/#research">學術研究</a><a href="/zh/#education">教育分享</a><a href="/zh/#teaching">數學教學</a><a href="/modeling-class/">數學建模</a><a href="/zh/#competitions">數學競賽</a></nav>
+<a class="kc-search" aria-label="選站搜尋" title="選站搜尋" href="/zh/search/"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85"><circle cx="10" cy="10" r="6.8"/><path d="M15 15l6 6"/></svg><span>搜尋</span></a>
+<a class="kc-lang language-switch" data-language-switch href="/modeling-class/legacy/teaching/ventilation-case-clinic/" lang="en" aria-label="Read in English">EN</a>
+</div></header><div class="mc-archive" data-pagefind-ignore><a href="/modeling-class/">← 返回建模班 · Modelling class</a><span>舊版教材 · Archive</span></div><main id="main" data-pagefind-body><nav class="breadcrumbs container" aria-label="所在位置" data-pagefind-ignore><a href="/zh/">首頁</a><span aria-hidden="true">/</span><a href="/zh/">教學</a><span aria-hidden="true">/</span><span aria-current="page">案例診所：錯誤時間表下的課室通風</span></nav><header class="page-head"><div class="container"><p class="eyebrow">進階 · 完整例題</p><h1>案例診所：錯誤時間表下的課室通風</h1><p class="lead">一個涵蓋質量平衡、預測控制、衝突指標，以及研究目標與健康聲稱差別的完整教學案例。</p></div></header><div class="container content-shell teaching-detail"><aside><dl class="metadata"><div><dt>程度</dt><dd>進階</dd></div><div><dt>形式</dt><dd>完整例題</dd></div><div><dt>更新</dt><dd>2026年7月28日</dd></div></dl><p class="small"><strong>共同證據循環</strong><br>問題 → 假設 → 基線 → 計算 → 驗證 → 表達。</p><div class="tag-list"><span class="tag">質量平衡</span><span class="tag">控制</span><span class="tag">不確定性</span><span class="tag">證據評議</span></div><div class="actions"><a class="button secondary" href="/zh/">返回教學總覽</a></div></aside><article class="prose"><p>本案例把公開課室通風研究轉化為一組建模與評議任務。學生無需進入私人程式庫；公開文章、方程、核准圖像與已報告結果表足以完成結構化分析。</p>
+<h2 id="驅動問題">驅動問題</h2>
+<p>三間課室共用有限室外氣流容量。時間表預測佔用，但一班學生可能未通知便轉房，總風機容量也可能日間下降。應如何分配氣流？又應用哪個指標定義好決策？</p>
+<h2 id="數學概念">數學概念</h2>
+<ul>
+<li>離散時間質量平衡；</li>
+<li>單位與濃度變化；</li>
+<li>共用不等式約束；</li>
+<li>反應式與預測式控制；</li>
+<li>人員加權及最壞情況指標；</li>
+<li>配對實驗比較；</li>
+<li>敏感度與遞減回報。</li>
+</ul>
+<h2 id="教學序列">教學序列</h2>
+<h3 id="1-先讀系統後讀結果">1. 先讀系統，後讀結果</h3>
+<p>學生查看<a href="/research-blog/zh/writing/when-the-timetable-lies/">公開研究筆記</a>的共用氣流圖，辨認狀態變數、控制變數、擾動、約束與輸出，再在不引用已報告結論下寫出系統邊界。</p>
+<h3 id="2-檢查一個質量平衡步驟">2. 檢查一個質量平衡步驟</h3>
+<p>使用提供的房間體積、室外濃度、佔用與氣流指令，計算下一步濃度變化方向及約略大小，讓程式輸出重新連接到單位與守恆。</p>
+<h3 id="3-比較控制器資訊">3. 比較控制器資訊</h3>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>控制器</th><th align="right">使用時間表？</th><th align="right">使用 CO₂ 量測？</th><th align="right">前瞻？</th><th align="right">直接處理錯誤時間表？</th></tr></thead><tbody><tr><td>固定時間表</td><td align="right">是</td><td align="right">否</td><td align="right">否</td><td align="right">否</td></tr><tr><td>反應式 CO₂</td><td align="right">否</td><td align="right">是</td><td align="right">否</td><td align="right">濃度上升後</td></tr><tr><td>時間表 MPC</td><td align="right">是</td><td align="right">是</td><td align="right">是</td><td align="right">間接</td></tr><tr><td>緩衝 MPC</td><td align="right">是</td><td align="right">是</td><td align="right">是</td><td align="right">透過固定餘量</td></tr></tbody></table>
+<p>學生預測哪個控制器使用更多風機指令，以及哪個對未通報轉房反應最快。</p>
+<h3 id="4-解讀兩個衝突指標">4. 解讀兩個衝突指標</h3>
+<p>在合成基準中，預測控制器降低人員加權暴露，但不加權全日峰值較高。學生解釋共用容量目標如何改善一個指標，同時惡化另一個。</p>
+<h3 id="5-挑戰-1000-ppm-線">5. 挑戰 1000 ppm 線</h3>
+<p>學生把句子分成有支持、沒有支持或需要更多證據，尤其要分辨一致實驗目標與普遍健康或安全閾值。</p>
+<h3 id="6-設計下一個實驗">6. 設計下一個實驗</h3>
+<p>小組各提出一項現場校準及獨立評估。好答案需交代量度甚麼、估計哪些參數、哪些資料必須留出，以及預先聲明哪個成功指標。</p>
+<h2 id="證據產物">證據產物</h2>
+<ol>
+<li>系統邊界圖；</li>
+<li>一個已檢查質量平衡計算；</li>
+<li>控制器資訊表；</li>
+<li>一段雙指標解讀；</li>
+<li>聲稱分類表；</li>
+<li>一頁下一實驗協議。</li>
+</ol>
+<h2 id="評核重點">評核重點</h2>
+<p>案例重視單位一致、對控制資訊的因果推理、辨認指標衝突及有紀律的聲稱界線；不獎勵把已報告控制器當成完整樓宇方案。</p>
+<h2 id="延伸">延伸</h2>
+<p>進階小組可用不確定性分布取代固定五人緩衝，建立機會約束。延伸必須說清楚控制哪個概率，以及如何用獨立佔用紀錄校準。</p><h2>繼續探索</h2><ul class="related-list"><li><a href="/modeling-class/legacy/zh/teaching/beginner-pathway/">數學建模基礎</a><span>初階 · 課程路徑</span></li><li><a href="/modeling-class/legacy/zh/teaching/competition-pathway/">建模競賽工作室</a><span>競賽 · 課程路徑</span></li><li><a href="/modeling-class/legacy/zh/teaching/instructor-resources/">教師資源與評核</a><span>教師 · 教師資源</span></li><li><a href="/math-olympiad/zh/teaching/macau-school-math-competition/">澳門校際／學界數學比賽題解資源庫（2019–2026）</a><span>競賽 · 競賽資源庫</span></li></ul></article></div></main><footer class="site-footer kc-foot" data-pagefind-ignore><div class="kc-wrap">
+<div><strong>Kenneth Cheng</strong><span>數學・模型・思考</span></div>
+<div><a href="/zh/rss.xml">綜合 RSS</a><a href="/research-blog/zh/rss.xml">Research Blog RSS</a><a href="/educational-blog/zh/rss.xml">Educational Blog RSS</a></div>
+<div><a href="mailto:sokkincheng@gmail.com">電郵</a><a href="https://github.com/skcKenneth">GitHub</a><a href="https://github.com/skcKenneth/skcKenneth.github.io">網站原始碼</a></div>
+</div></footer><script type="module" src="/modeling-class/legacy/_astro/BaseLayout.astro_astro_type_script_index_0_lang.Bnvw3UKw.js"></script></body></html>

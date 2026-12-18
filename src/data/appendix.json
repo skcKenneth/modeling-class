@@ -1,0 +1,483 @@
+[
+  {
+    "id": "A",
+    "title": [
+      "凸函數與凹函數",
+      "Convex and Concave Functions"
+    ],
+    "lead": [
+      "把兩個時段的用電量拉近，可以降低按平方計算的損耗嗎？",
+      "Can balancing the loads in two time slots reduce a squared loss?"
+    ],
+    "steps": [
+      [
+        "設 $x,y$ 是可行方案，$0\\le t\\le1$。若整段 $z=(1-t)x+ty$ 都可行，便可沿線比較成本。每一對方案都有此性質時，可行域稱為凸集。",
+        "Take feasible plans $x,y$ and $0\\le t\\le1$. We can compare costs along the segment $z=(1-t)x+ty$ if every such $z$ is feasible. This condition for every pair defines a convex set."
+      ],
+      [
+        "若 $f(z)\\le (1-t)f(x)+tf(y)$ 永遠成立，函數便是凸的。反向不等式定義凹函數。直線同時符合兩者，$-f$ 會把凸、凹對調。",
+        "Convexity means $f(z)\\le (1-t)f(x)+tf(y)$ throughout the domain. Reverse the sign for concavity. A straight line satisfies both, and negating $f$ interchanges the two."
+      ],
+      [
+        "對 $f(x)=x^2$，右邊減左邊等於 $t(1-t)(x-y)^2\\ge0$，所以所有弦都在曲線上方或與它重合。下方程式只測試一條弦上的一點。",
+        "For $f(x)=x^2$, subtracting the left side from the right gives $t(1-t)(x-y)^2\\ge0$. Every chord lies on or above the graph. The code tests just one point on one chord."
+      ],
+      [
+        "若函數在開凸域可微，凸性等價於圖形不低於每個切平面。若二次連續可微，也可檢查各點的 Hessian 是否半正定，即任意方向 $d$ 都有 $d^\\top H d\\ge0$。一維只需檢查 $f''\\ge0$。",
+        "On an open convex domain, a differentiable function is convex precisely when it stays above every tangent plane. With continuous second derivatives, test whether the Hessian is positive semidefinite everywhere, meaning $d^\\top H d\\ge0$ for every direction $d$. In one dimension this becomes $f''\\ge0$."
+      ],
+      [
+        "凸集上的凸函數若有局部最小點，它亦是全局最小點。否則沿線向較低點移一小步，弦的不等式保證成本立即下降，與局部最小矛盾。",
+        "For a convex function on a convex set, a local minimum is global. If a lower point existed, even a tiny step along the segment towards it would lower the cost by the chord inequality, contradicting local minimality."
+      ]
+    ],
+    "sub": [],
+    "example": [
+      "兩時段負荷為 2 及 6，平均損耗為 20。調成 4 及 4，總負荷不變，平均損耗降至 16。若電力不能跨時段轉移，須先修正可行域。",
+      "Loads of 2 and 6 have mean loss 20. Balancing them at 4 and 4 keeps the total fixed and lowers mean loss to 16. If the load cannot shift between slots, revise the feasible set first."
+    ],
+    "code": "p = 0.5\nassert 0 <= p <= 1\nx, y = 2, 6\nz = (1-p)*x + p*y\nchord = (1-p)*x**2 + p*y**2\nprint(\"混合值 / mixture\", z)\nprint(\"損耗 / loss\", z**2)\nprint(\"弦與曲線差 / gap\", chord-z**2)",
+    "exercise": [
+      "收益 $r(x)=8x-x^2$。比較同樣長的兩時段各用 1、5 與各用 3 時的平均收益，再判斷凹凸性。",
+      "For revenue $r(x)=8x-x^2$, compare the mean revenue from loads 1 and 5 with equal loads of 3 in two equally long slots. Classify the curvature."
+    ],
+    "hint": [
+      "一次項的平均值怎樣改變？再看平方項前面的符號。",
+      "What happens to the average of the linear term? Examine the sign on the squared term."
+    ]
+  },
+  {
+    "id": "B.1",
+    "title": [
+      "怎樣選擇求解方法",
+      "Choice of Method"
+    ],
+    "lead": [
+      "校巴只能整架調配。計算機給出的 2.4 架應怎樣處理？",
+      "Buses can only be dispatched whole. What should we do with a solver output of 2.4 buses?"
+    ],
+    "steps": [
+      [
+        "先寫決策、可行域及目標，再分辨連續或整數、線性或非線性、有無限制。變數的物理意義會決定可用的方法。",
+        "Write the decisions, feasible set and objective first. Classify the variables as continuous or integer, the expressions as linear or nonlinear, and identify constraints. Physical meaning guides method choice."
+      ],
+      [
+        "規模小時可枚舉，既找到答案又能檢查其他方法。規模大時，若式子都是線性的，可按變數性質選線性規劃或混合整數線性規劃。",
+        "For a small case, enumeration gives an answer and a check on other methods. Larger linear models call for linear programming or mixed-integer linear programming according to their variables."
+      ],
+      [
+        "處理黑箱模擬前，記下單次運算成本、可否取得導數、誤差容忍度、軟件和準備時間。設定一個總評估次數上限。",
+        "For a black-box simulation, record the cost per evaluation, derivative availability, error tolerance, software access and setup time. Set a budget on total evaluations."
+      ],
+      [
+        "不論採用何法，代回原限制並列明餘量。把連續鬆弛解四捨五入後，可能無法滿足需求。",
+        "Substitute any candidate back into the original constraints and report slack. Rounding a continuous relaxation to the nearest integer may leave demand unmet."
+      ]
+    ],
+    "sub": [],
+    "example": [
+      "每架載 30 人，需運 72 人，每次最多派 5 架。連續下界是 2.4。枚舉 0 至 5，最少可派 3 架，可多載 18 人。",
+      "Each bus seats 30. For 72 riders and at most five buses the continuous lower bound is 2.4. Enumerating zero through five gives a minimum of three buses with 18 spare seats."
+    ],
+    "code": "p = 72\nassert p >= 0\nplans = [(n, 30*n-p) for n in range(6) if 30*n >= p]\nprint(\"車數、餘位 / buses, spare seats\")\nprint(min(plans) if plans else \"不可行 / infeasible\")",
+    "exercise": [
+      "加一款 18 座小巴，費用為 7，30 座校巴費用為 10。兩款各最多 3 架，要載 48 人。寫出模型及最低成本。",
+      "Add a minibus with 18 seats costing 7. A 30-seat bus costs 10. At most three of each type are available for 48 people. Formulate and minimize cost."
+    ],
+    "hint": [
+      "用兩個整數表示車數，先剔除容量不足的組合。",
+      "Use two integer counts and discard combinations with insufficient capacity."
+    ]
+  },
+  {
+    "id": "B.2",
+    "title": [
+      "比較無約束方法",
+      "Comparison of Unconstrained Methods"
+    ],
+    "lead": [
+      "同一個擬合問題，少走幾步是否一定比較快？",
+      "For the same fitting problem, do fewer iterations always mean a faster solution?"
+    ],
+    "steps": [
+      [
+        "固定初值、資料、誤差門檻和上限。分別記錄迭代步數、函數值、梯度及二階導數的計算次數。",
+        "Fix the initial point, data, tolerance and budget. Count iterations and evaluations of the function, gradient and second derivatives separately."
+      ],
+      [
+        "以 $f(x)=(x-3)^2$ 為例，坡度 $g=2(x-3)$。沿負坡度走一步 $x\\leftarrow x-pg$，新誤差是舊誤差的 $1-2p$ 倍。",
+        "For $f(x)=(x-3)^2$, the slope is $g=2(x-3)$. A negative-gradient step $x\\leftarrow x-pg$ multiplies the signed error by $1-2p$."
+      ],
+      [
+        "牛頓法用坡度除以曲率。本例曲率固定為 2，所以一步到達最低點。多變量時，儲存 Hessian 和解線性方程都需成本。",
+        "Newton’s method divides the slope by curvature. Here curvature is constantly 2, so one update reaches the minimum. In many dimensions, storing the Hessian and solving linear equations carry costs."
+      ],
+      [
+        "只能取得梯度時，可考慮 BFGS 近似曲率。大規模正定二次型可考慮共軛梯度。若只有函數值，可在單峰區間採用黃金分割搜尋。比較要配合手上的資訊。",
+        "When gradients are available, BFGS can approximate curvature. Conjugate gradients suit large positive definite quadratics. With values alone, use golden-section search on a unimodal interval. Match comparisons to the available information."
+      ]
+    ],
+    "sub": [],
+    "example": [
+      "由 11 出發，步長 0.25 把誤差逐次減半。要達到絕對誤差不超過 0.5，梯度法需四步，牛頓法需一步。這只是此二次型的步數比較。",
+      "Starting at 11 with step size 0.25 halves the error each time. To reach absolute error at most 0.5, gradient descent needs four steps and Newton one. These counts describe this quadratic."
+    ],
+    "code": "p = 0.25\nx = 11\nsteps = 0\nwhile abs(x-3) > 0.5 and steps < 30:\n    x -= p*2*(x-3)\n    steps += 1\nprint(\"梯度法 / gradient\", steps, x, abs(x-3) <= 0.5)\nprint(\"牛頓法 / Newton\", 1, 11-2*(11-3)/2)",
+    "exercise": [
+      "起點仍為 11，把步長改為 0.75 及 1，哪一個達到原誤差門檻？描述方向變化。",
+      "Keep the initial point at 11. Which step size, 0.75 or 1, reaches the previous tolerance? Describe the changes of direction."
+    ],
+    "hint": [
+      "只要比較有符號誤差的倍率與絕對值。",
+      "Inspect the sign and magnitude of the error multiplier."
+    ]
+  },
+  {
+    "id": "B.3",
+    "title": [
+      "比較有約束方法",
+      "Comparison of Constrained Methods"
+    ],
+    "lead": [
+      "儲水槽最多容納 3 單位。多裝一點可以換來更低的計算成本，這樣的解可以採用嗎？",
+      "A tank holds at most 3 units. A little overflow lowers the computed cost. Can that solution be implemented?"
+    ],
+    "steps": [
+      [
+        "令 $0\\le x\\le3$ 為存量，$f(x)=(x-5)^2$ 為偏離需求的成本。比較時分開列出成本與違規量 $v(x)=\\max(0,x-3,-x)$。",
+        "Let stock satisfy $0\\le x\\le3$ and use $f(x)=(x-5)^2$ for mismatch cost. Report the cost separately from the violation $v(x)=\\max(0,x-3,-x)$."
+      ],
+      [
+        "可行方向法沿着容許的方向改進。在這個一維例子，沿正方向走至 3 便不能再增加。將無約束最小點裁到區間內，在本例也會得到同一點。",
+        "A feasible-direction method improves along allowed directions. Here we can move right until 3. Clipping the unconstrained minimizer to the interval gives the same result for this particular model."
+      ],
+      [
+        "平方罰函數改為最小化 $f(x)+p\\,v(x)^2$，$p>0$。在上界外微分得 $2(x-5)+2p(x-3)=0$。解為 $x=3+2/(1+p)$，有限罰重仍有溢出。",
+        "A quadratic penalty minimizes $f(x)+p\\,v(x)^2$ for $p>0$. Beyond the upper bound, differentiating gives $2(x-5)+2p(x-3)=0$. Its solution $x=3+2/(1+p)$ still overflows for any finite weight."
+      ],
+      [
+        "多條非線性限制可考慮逐次二次規劃。每步在目前點附近把限制線性化，並以二次式近似目標。比較方法時統一可行誤差及起點，再記錄成功率與評估次數。",
+        "For several nonlinear constraints, sequential quadratic programming uses local linearized constraints and a quadratic objective model. Compare success rates and evaluation counts at common feasibility tolerances and starting points."
+      ]
+    ],
+    "sub": [],
+    "example": [
+      "罰重 9 得存量 3.2，原成本 3.24，超出容量 0.2。可行存量 3 的成本是 4。若容量是硬限制，應拒絕第一個方案。",
+      "Weight 9 gives stock 3.2 at raw cost 3.24 with overflow 0.2. Feasible stock 3 costs 4. A hard capacity rule excludes the first candidate."
+    ],
+    "code": "p = 9\nassert p > 0\nfor x in [3, 3+2/(1+p)]:\n    v = max(0, x-3, -x)\n    print(\"存量、成本、違規量 / stock, cost, violation\",\n          round(x, 6), round((x-5)**2, 6), round(v, 6))",
+    "exercise": [
+      "若數值驗收容許溢出不超過 0.01，求最小正整數罰重。實際容器仍不可超出 3，最終應填多少？",
+      "A numerical test permits overflow up to 0.01. Find the least positive integer penalty weight. How much should be placed in the real tank if it still cannot exceed 3?"
+    ],
+    "hint": [
+      "把溢出量寫成罰重的函數。區分驗算誤差與實際限制。",
+      "Write overflow as a function of weight. Separate numerical tolerance from the physical limit."
+    ]
+  },
+  {
+    "id": "B.4",
+    "title": [
+      "選用與驗證現有程式",
+      "Availability of Computer Programs"
+    ],
+    "lead": [
+      "收到同學的最佳化程式後，第一個應交給它的問題是甚麼？",
+      "What is the first problem you should give a solver from a teammate?"
+    ],
+    "steps": [
+      [
+        "原書列出當時的軟件及結構設計工具。選程式時先查它處理的變數類型、限制格式、所需導數及停止條件，再確認手邊的環境能否執行。",
+        "The book surveys software and structural design tools available at publication. Check the supported variable types, constraint format, derivatives and stopping rules, then check compatibility with your environment."
+      ],
+      [
+        "先建一個能手算的測試，讓已知答案落在邊界。這樣可發現求解器忽略上限、把最大化當成最小化，或回傳值取錯欄。",
+        "Start with a hand-solvable test whose optimum lies on a boundary. This can expose a missing bound, a reversed optimization direction or selection of the wrong return field."
+      ],
+      [
+        "換幾個起點，逐個核對輸出、原目標值與限制餘量。若結果不一致，查停止原因、初值依賴及是否有多個局部最優。",
+        "Try several initial points and check the returned decision, original objective and slack for each. When results disagree, inspect termination reasons, sensitivity to initialization and possible local optima."
+      ],
+      [
+        "記錄程式名稱、版本、參數、資料單位和測試例，讓隊友可以重做。下面用小型枚舉器核對外來候選值。",
+        "Document the program name, version, parameters, units and test cases so a teammate can reproduce the check. Below, a small enumeration verifies a proposed decision."
+      ]
+    ],
+    "sub": [],
+    "example": [
+      "只許整數 $x=0,1,2,3,4$，求 $(x-6)^2$ 的最小值。若程式報告 $x=6$、成本 0，它漏了上限。逐一代入，正確答案是 $x=4$、成本 4。",
+      "For integer $x=0,1,2,3,4$, minimize $(x-6)^2$. A report of $x=6$ with zero cost overlooks the bound. Enumeration gives $x=4$ at cost 4."
+    ],
+    "code": "p = 6\nf = lambda x: (x-6)**2\nallowed = range(5)\nbest = min(allowed, key=f)\nprint(\"可行 / feasible\", p in allowed)\nprint(\"通過核對 / verified\", p in allowed and f(p) == f(best))\nprint(\"基準 / baseline\", best, f(best))",
+    "exercise": [
+      "規格改為 $x$ 是 0 至 4 的整數，最小化 $(x-2.5)^2$。兩個初值分別回傳 2 和 3，結果是否互相矛盾？如何寫自動測試？",
+      "Keep integers from 0 to 4 and minimize $(x-2.5)^2$. Two initial points return 2 and 3. Do they contradict each other? Design an automatic check."
+    ],
+    "hint": [
+      "比較可行性和目標值。最優方案可以多於一個。",
+      "Check feasibility and objective values. More than one plan may be optimal."
+    ]
+  },
+  {
+    "id": "B.5",
+    "title": [
+      "設計變數與約束的尺度調整",
+      "Scaling of Design Variables and Constraints"
+    ],
+    "lead": [
+      "轉速以千計，厚度只有數毫米。若兩者都加 1，代表的設計改動一樣大嗎？",
+      "Speed is measured in thousands and thickness in millimetres. Does adding 1 to each represent equally large design changes?"
+    ],
+    "steps": [
+      [
+        "把界限為 $L\\le x\\le U$ 的量換成 $z=(x-L)/(U-L)$，其中 $U>L$。此時 $0\\le z\\le1$。固定變數可直接代入，避免除以零。",
+        "For a variable bounded by $L\\le x\\le U$ with $U>L$, set $z=(x-L)/(U-L)$. Now $0\\le z\\le1$. Substitute fixed variables directly to avoid division by zero."
+      ],
+      [
+        "轉速 $n$ 的範圍為 1000 至 5000 rpm，厚度 $h$ 的範圍為 2 至 6 mm。尺度化後各加 0.1，相當於分別增加 400 rpm 和 0.4 mm。",
+        "Speed $n$ ranges from 1000 to 5000 rpm and thickness $h$ from 2 to 6 mm. A scaled increase of 0.1 in each represents 400 rpm and 0.4 mm respectively."
+      ],
+      [
+        "限制 $g(x)\\le0$ 可除以正參考量 $s$，可行域不變。若停止條件是 $g/s\\le\\epsilon$，原單位下便容許 $g\\le s\\epsilon$。",
+        "Dividing a constraint $g(x)\\le0$ by a positive reference value $s$ preserves feasibility. A stopping rule $g/s\\le\\epsilon$ allows $g\\le s\\epsilon$ in the original units."
+      ],
+      [
+        "求得尺度化解後，用 $x=L+(U-L)z$ 復原，逐項檢查原單位。若兩個設計變數可以獨立改動，應給它們各自的尺度化座標。",
+        "After solving, recover $x=L+(U-L)z$ and check every constraint in original units. Use separate scaled coordinates when the design variables may change independently."
+      ]
+    ],
+    "sub": [],
+    "example": [
+      "為觀察尺度，沿兩個座標相同的路徑走到 0.75。得到 4000 rpm、5 mm。若另限轉速不超過 3600 rpm，違規 400 rpm，除以 4000 後為 0.1。",
+      "For illustration move along equal scaled coordinates to 0.75. This gives 4000 rpm and 5 mm. A separate limit of 3600 rpm is exceeded by 400 rpm, or 0.1 after division by 4000."
+    ],
+    "code": "p = 0.75\nassert 0 <= p <= 1\nn = 1000 + 4000*p\nh = 2 + 4*p\nprint(\"轉速、厚度 / rpm, mm\", n, h)\nprint(\"尺度化殘差 / scaled residual\", (n-3600)/4000)",
+    "exercise": [
+      "將 2600 rpm 和 5.2 mm 轉成各自的尺度化座標。若允許的尺度化轉速殘差為 0.002，對應多少 rpm？",
+      "Convert 2600 rpm and 5.2 mm to separate scaled coordinates. What physical tolerance corresponds to a scaled speed residual of 0.002?"
+    ],
+    "hint": [
+      "兩個分母分別是轉速和厚度的變化範圍。",
+      "Use each variable’s range as its own denominator."
+    ]
+  },
+  {
+    "id": "B.6",
+    "title": [
+      "現代最優化方法的程式實驗",
+      "Computer Programs for Modern Methods of Optimization"
+    ],
+    "lead": [
+      "一個隨機搜尋程式偶然找到好方案，怎樣判斷它是否可靠？",
+      "When a randomized search happens to find a good plan, how can you assess reliability?"
+    ],
+    "steps": [
+      [
+        "先看方案的編碼。遺傳算法可處理組合選擇，粒子群常以實數座標移動，蟻群可按路徑逐步建立方案，模擬退火則容許部分較差的鄰居。",
+        "Inspect how decisions are encoded. Genetic algorithms can search combinations, particle swarms often move in real coordinates, ant colonies build routes incrementally, and simulated annealing can accept a worse neighbour."
+      ],
+      [
+        "模糊規則可把模糊偏好轉成分數，神經網絡可近似昂貴的模擬。若成本和時間分開評分，可保留在兩者間互不支配的方案。",
+        "Fuzzy rules can turn imprecise preferences into scores. A neural network can approximate an expensive simulation. When cost and time remain separate objectives, keep mutually nondominated plans."
+      ],
+      [
+        "用簡單隨機抽樣作對照。固定目標、可行域和評估預算，改變種子重複執行，報告最好值、中位數和命中率。每次抽樣都放回原方案。",
+        "Use simple random sampling as a control. Keep the objective, feasible set and evaluation budget fixed. Vary seeds across runs and report the best cost, median cost and hit rate. Sample with replacement."
+      ],
+      [
+        "小問題可先窮舉得知最小值，再量度各方法命中它的頻率。若大問題沒有已知最優值，只能報告目前找到的最佳可行值及已知界限。",
+        "For small problems, enumerate the optimum and measure how often each search reaches it. For larger cases without a known optimum, report the best feasible value found and any established bounds."
+      ]
+    ],
+    "sub": [],
+    "example": [
+      "有 10 個編號位置，只有 1 個最優。均勻獨立地抽 5 次，全都錯過的機率是 $0.9^5$，命中機率約 41%。程式以 100 組種子觀察實際比例。",
+      "Of ten numbered sites, only one is optimal. Five independent uniform draws miss it with probability $0.9^5$, giving about a 41% hit probability. The program observes the fraction over 100 seeds."
+    ],
+    "code": "p = 5\nimport random\nfrom statistics import median\nassert int(p) == p and 1 <= p <= 1000\nscores = []\nfor seed in range(100):\n    rng = random.Random(seed)\n    scores.append(min((rng.randrange(10)-7)**2 for _ in range(int(p))))\nprint(\"最低、中位 / best, median\", min(scores), median(scores))\nprint(\"命中率、理論機率 / hit rate, probability\", scores.count(0)/100, round(1-0.9**p, 6))",
+    "exercise": [
+      "同樣 10 個位置中有 2 個最優。每次放回，獨立均勻抽 3 次，至少命中一次的機率是多少？若完全不放回呢？",
+      "Two of ten sites are optimal. What is the probability of at least one hit in three independent uniform draws with replacement? What changes without replacement?"
+    ],
+    "hint": [
+      "先算三次都錯過。抽完不放回時，餘下位置的數目會變。",
+      "Compute three misses first. Without replacement the number of remaining sites changes."
+    ]
+  },
+  {
+    "id": "C.1",
+    "title": [
+      "MATLAB 的指令與特殊符號",
+      "Features and Special Characters"
+    ],
+    "lead": [
+      "輸入一行運算後，畫面沒有顯示結果。變數真的沒有建立嗎？",
+      "After a calculation, nothing appears on screen. Was the variable created?"
+    ],
+    "steps": [
+      [
+        "MATLAB 的命令提示符號 >> 表示可以輸入指令。輸入 q = 4; 會建立數值並隱藏這次輸出。再輸入 disp(q) 可查看數值。",
+        "The MATLAB prompt >> signals that you can type a command. Enter q = 4; to store a value and suppress its display. Use disp(q) to show it."
+      ],
+      [
+        "MATLAB 區分 q 和 Q。百分號 % 開始註解，行尾的 ... 表示下一行繼續同一個運算。用 help disp 查指令說明。",
+        "MATLAB distinguishes q from Q. A percent sign % starts a comment and a trailing ... continues an expression on the next line. Enter help disp for usage."
+      ],
+      [
+        "把每日固定費 12 元、每件費 3 元寫成 MATLAB 指令 cost = 12 + 3*q; 再輸入 disp(cost)。Python 以 # 註解，用 print 顯示，乘法同樣寫成 *。",
+        "With a daily fixed fee of 12 and a unit charge of 3, enter cost = 12 + 3*q; followed by disp(cost) in MATLAB. Python uses # for a comment and print for display. Both use * for multiplication."
+      ],
+      [
+        "要把一組數逐一平方，MATLAB 的 q.^2 對每個元素運算。Python 的單個數用 q**2。先試一個熟悉的數值，再擴展至整組資料。",
+        "MATLAB uses q.^2 to square each element of a collection. In Python write q**2 for a scalar. Test a familiar value before expanding to a dataset."
+      ]
+    ],
+    "sub": [],
+    "example": [
+      "取 q = 4，總費用是 12+3×4=24 元，平均每件 6 元。當 q = 0，仍要付固定費，但平均每件費用沒有定義。",
+      "For q = 4 the total is 12+3×4=24, or 6 per item. At q = 0 the fixed charge remains, while unit average cost is undefined."
+    ],
+    "code": "p = 4\nassert p >= 0 and int(p) == p\ncost = 12 + 3*p\nprint(\"總費用 / total\", cost)\nif p > 0:\n    print(\"平均 / average\", cost/p)\nelse:\n    print(\"平均未定義 / no unit average\")",
+    "exercise": [
+      "在全新的 MATLAB 工作區先輸入 q = 6; 再輸入 disp(12+3*Q)。預測結果，改正指令，並寫出 Python 對照。",
+      "In a fresh MATLAB workspace enter q = 6; followed by disp(12+3*Q). Predict the outcome, correct the command and give the Python equivalent."
+    ],
+    "hint": [
+      "檢查字母大小寫及分號的作用。",
+      "Check letter case and what the semicolon controls."
+    ]
+  },
+  {
+    "id": "C.2",
+    "title": [
+      "在 MATLAB 建立矩陣",
+      "Defining Matrices in MATLAB"
+    ],
+    "lead": [
+      "兩種餐盒分別要用多少米和菜？怎樣用一個乘法同時計算兩項用量？",
+      "How much rice and how many vegetables do two meal types require? Can one multiplication recover both totals?"
+    ],
+    "steps": [
+      [
+        "每一橫排代表一種材料，每一直欄代表一款餐盒。單位為每盒所需的份量。MATLAB 輸入 A = [2 1; 1 3]，分號開始下一橫排。",
+        "Each row represents an ingredient and each column a meal type. Entries give portions per meal. Enter A = [2 1; 1 3] in MATLAB, where the semicolon starts a new row."
+      ],
+      [
+        "第一款做 4 盒、第二款做 2 盒，輸入 x = [4; 2]。A 有兩欄，x 有兩排，所以 A*x 會輸出兩排一欄，依次是米和菜的總量。",
+        "For four meals of type one and two of type two, enter x = [4; 2]. A has two columns and x has two rows, so A*x gives a two-row column of rice and vegetable totals."
+      ],
+      [
+        "MATLAB 的 A(2,1) 是第二排第一欄，Python 巢狀串列用 A[1][0]。MATLAB 的 0:2:6 會列出 0、2、4、6，Python 用 range(0,7,2)。",
+        "MATLAB A(2,1) selects the second row and first column. Nested Python lists use A[1][0]. MATLAB 0:2:6 gives 0, 2, 4, 6. Python uses range(0,7,2)."
+      ],
+      [
+        "用 eye(2)*x 檢查向量方向，結果應與 x 相同。zeros(2,3) 可作兩種材料、三種餐盒的空白表，ones(2,1) 則建立兩個 1 的直欄。",
+        "Use eye(2)*x to check the orientation. It should equal x. zeros(2,3) initializes an empty table for two ingredients and three meal types, and ones(2,1) makes a column of two ones."
+      ]
+    ],
+    "sub": [],
+    "example": [
+      "第一排計算 $2(4)+1(2)=10$ 份米，第二排計算 $1(4)+3(2)=10$ 份菜。把第一款多做一盒，兩項用量應分別多 2、1。",
+      "The first row gives $2(4)+1(2)=10$ rice portions. The second gives $1(4)+3(2)=10$ vegetable portions. One extra meal of the first type should add 2 and 1 respectively."
+    ],
+    "code": "p = 4\nassert p >= 0 and int(p) == p\nA = [[2, 1], [1, 3]]\nx = [p, 2]\ntotals = [sum(a*b for a, b in zip(row, x)) for row in A]\nprint(\"米、菜 / rice, vegetables\", totals)",
+    "exercise": [
+      "維持 A 不變，兩款分別做 3 盒和 5 盒。寫出 MATLAB 矩陣乘法指令，計算用量，再說明 A 的第二欄代表甚麼。",
+      "Keep A and prepare three meals of type one and five of type two. Write the MATLAB product, compute the totals and interpret the second column of A."
+    ],
+    "hint": [
+      "餐盒數要寫成直欄，每一排分別與它相乘求和。",
+      "Write the meal counts as a column. Take a dot product with each row."
+    ]
+  },
+  {
+    "id": "C.3",
+    "title": [
+      "編寫可重用的 m 檔",
+      "Creating m-Files"
+    ],
+    "lead": [
+      "隊友改過上一題的一個變數，為甚麼你再按執行時，成本也改了？",
+      "Why did the cost change when your teammate edited a variable from a previous question?"
+    ],
+    "steps": [
+      [
+        "MATLAB 腳本會依序執行檔內的指令。把 q = 5; 與 disp(q) 分行存成 tryPlan.m，在該目錄輸入 tryPlan 即可測試。先明確設定會用到的輸入。",
+        "A MATLAB script runs the commands in file order. Save q = 5; and disp(q) on separate lines in tryPlan.m, then enter tryPlan in that folder. Initialize the inputs explicitly."
+      ],
+      [
+        "若要反覆比較不同存量和需求，可使用函數。每次欠一件罰 3，剩一件罰 1。把存量 q 和需求 d 都當作輸入，費用 y 為輸出。",
+        "To compare many stock levels and demands, use a function. Missing one unit costs 3 and an excess unit costs 1. Take stock q and demand d as inputs and return cost y."
+      ],
+      [
+        "在 stockLoss.m 分三行輸入 function y = stockLoss(q,d) 、y = 3*max(d-q,0)+max(q-d,0); 及 end。檔名和主函數同名，讓隊友在同一目錄呼叫 stockLoss(5,7)。",
+        "In stockLoss.m enter three lines in order. Use function y = stockLoss(q,d) as the header, y = 3*max(d-q,0)+max(q-d,0); as the body and end as the final line. Matching the main function name to the file lets a teammate call stockLoss(5,7) in that folder."
+      ],
+      [
+        "分別測試存量少於、等於和多於需求的情況。把一個手算例子寫成自動檢查，例如 MATLAB 的 assert(stockLoss(5,7)==6)。",
+        "Test stock below, equal to and above demand. Turn one hand calculation into an automatic check, for example MATLAB assert(stockLoss(5,7)==6)."
+      ]
+    ],
+    "sub": [],
+    "example": [
+      "需求為 7，存量 5 時短缺 2，成本為 6。存量 7 時成本為 0。存量 9 時剩 2，成本為 2。三次呼叫共用同一個函數。",
+      "For demand 7, stock 5 leaves a shortage of 2 costing 6. Stock 7 costs zero. Stock 9 leaves two units costing 2. All three calls use the same function."
+    ],
+    "code": "p = 7\nassert p >= 0\ndef stock_loss(q, d):\n    return 3*max(d-q, 0) + max(q-d, 0)\nassert stock_loss(5, 7) == 6\nfor q in (5, 7, 9):\n    print(\"存量、成本 / stock, cost\", q, stock_loss(q, p))",
+    "exercise": [
+      "欠一件的罰款改為 4。用第三個輸入 k 控制這項罰款。若需求為 6，請為存量 4、6、8 各寫一個測試。",
+      "The shortage charge rises to 4. Introduce a third input k for this charge and design three tests at demand 6 with stock 4, 6 and 8."
+    ],
+    "hint": [
+      "修改計算短缺的係數，剩貨成本保持不變。",
+      "Change the coefficient for shortages and keep the surplus cost fixed."
+    ]
+  },
+  {
+    "id": "C.4",
+    "title": [
+      "將問題交給 Optimization Toolbox",
+      "Optimization Toolbox"
+    ],
+    "lead": [
+      "有 10 小時機器時間，每單位生產要 2 小時。目標產量是 6，該怎樣寫入求解器？",
+      "You have 10 machine hours and need two hours per unit. How do you express a production target of 6 to a solver?"
+    ],
+    "steps": [
+      [
+        "假設產品可分割，令 $x$ 表示產量。最小化偏差平方 $(x-6)^2$，機時限制是 $2x\\le10$，另有設備界限 $0\\le x\\le8$。",
+        "Assume divisible output $x$. Minimize squared deviation $(x-6)^2$ with the time limit $2x\\le10$ and equipment bounds $0\\le x\\le8$."
+      ],
+      [
+        "這是凸二次規劃，也可用原書介紹的 fmincon 練習介面。把線性不等式整理成 $Ax\\le b$，此處 A=2、b=10。沒有線性等式，兩個等式欄位各填 []。",
+        "This is a convex quadratic program. We can practise the book’s fmincon interface on it. Pack linear inequalities as $Ax\\le b$, with A=2 and b=10. There are no linear equalities, so supply [] for each equality argument."
+      ],
+      [
+        "MATLAB 輸入 f = @(x) (x-6)^2; 再輸入 [x,c,flag] = fmincon(f,1,2,10,[],[],0,8)。第二個參數 1 是初值。執行這段 MATLAB 指令需要 Optimization Toolbox。",
+        "In MATLAB enter f = @(x) (x-6)^2; then [x,c,flag] = fmincon(f,1,2,10,[],[],0,8). The second argument, 1, is the starting point. This MATLAB call requires Optimization Toolbox."
+      ],
+      [
+        "讀取停止標記 flag，再把 x 代回原式檢查機時和成本。若另有限制如平方耗能，應分清線性限制與非線性限制，在 MATLAB 中用 help fmincon 核對各輸入位置。",
+        "Read the termination flag, then substitute x into the original time and cost expressions. If a quadratic energy limit is added, separate nonlinear constraints from linear ones and check argument positions with help fmincon."
+      ],
+      [
+        "本題只有一個變數，Python 可直接計算可行區間內最接近目標的點，供獨立核對。若產品必須整件生產，應另外處理整數限制。",
+        "For this one-variable case, Python can independently compute the closest feasible point to the target. If output must be in whole units, include an integrality restriction separately."
+      ]
+    ],
+    "sub": [],
+    "example": [
+      "機時限制把產量上限壓到 5。目標 6 在可行區間外，最接近它的是 5，偏差平方為 1，剩餘機時為 0。",
+      "The time budget reduces the maximum output to 5. The target 6 lies outside the feasible interval. The nearest point is 5 with squared deviation 1 and no machine hours left."
+    ],
+    "code": "p = 10\nassert p >= 0\nupper = min(8, p/2)\nx = min(6, upper)\nprint(\"產量、成本 / output, cost\", x, (x-6)**2)\nprint(\"剩餘機時 / spare hours\", p-2*x)",
+    "exercise": [
+      "把機時改成 11。比較連續與整數產量的最優解及成本，並指出 fmincon 指令中要修改哪個輸入。",
+      "Change the time budget to 11. Compare the optimal continuous and integer outputs and costs. Identify which input changes in the fmincon call."
+    ],
+    "hint": [
+      "先算可行上限，再看最大可行整數。保留機時係數 2。",
+      "Find the feasible upper bound, then the largest feasible integer. Keep the time coefficient at 2."
+    ]
+  }
+]

@@ -1,0 +1,587 @@
+[
+  {
+    "id": "supplementary-01",
+    "title": [
+      "集合、函數與數學語言",
+      "Sets, Functions, and Mathematical Language"
+    ],
+    "lead": [
+      "哪些訂單才屬於模型允許的輸入？",
+      "Which orders may enter the model?"
+    ],
+    "steps": [
+      [
+        "集合列出允許元素。$\\mathbb Z$ 表示整數，$x\\in S$ 表示 x 屬於 S。訂單必須是非負整數，重量則可以連續。",
+        "Sets specify allowed elements. $\\mathbb Z$ denotes integers and $x\\in S$ means membership. Orders are nonnegative integers, whereas mass can vary continuously."
+      ],
+      [
+        "條件同時成立取交集，任一成立取聯集。用 $D=\\{x\\in\\mathbb Z:0\\le x\\le8\\}$ 表達八件上限。",
+        "Use intersection for simultaneous conditions and union for alternatives. Write $D=\\{x\\in\\mathbb Z:0\\le x\\le8\\}$ for an eight-item cap."
+      ],
+      [
+        "函數對每個輸入給唯一輸出。若開單費 5、每件 2、無訂單免收費，則 $C(0)=0$，正整數時 $C(x)=5+2x$。",
+        "A function assigns one output per input. With setup fee 5 and unit price 2, waive the fee at zero. Then $C(0)=0$ and $C(x)=5+2x$ for positive orders."
+      ]
+    ],
+    "sub": [],
+    "example": [
+      "三件花 11，四件花 13。預算 12 與八件上限相交，剩下 0、1、2、3。不能用半件填滿餘額。",
+      "Three cost 11 and four cost 13. Intersect the budget 12 with the cap to obtain 0, 1, 2, 3. Fractional items cannot use the balance."
+    ],
+    "code": "p = 12\ndef cost(x): return 5+2*x if x else 0\nprint([x for x in range(9) if cost(x)<=p])",
+    "exercise": [
+      "預算 18，正訂單只接受偶數件。列定義域及值域。",
+      "Budget is 18. Accept only even positive orders or zero. List domain and range."
+    ],
+    "hint": [
+      "保留零的特例。",
+      "Preserve the zero case."
+    ]
+  },
+  {
+    "id": "supplementary-02",
+    "title": [
+      "數系、坐標與幾何模型",
+      "Numbers, Coordinates, and Geometric Models"
+    ],
+    "lead": [
+      "網格城市的最短路和直線距離一樣嗎？",
+      "Does a street grid give straight-line distances?"
+    ],
+    "steps": [
+      [
+        "先選原點、比例尺和方向。把每個路口記為一對整數，若可在街中停留則容許實數座標。",
+        "Choose origin, scale and orientation. Intersections use integer pairs. Positions between them may require real coordinates."
+      ],
+      [
+        "直線路程由畢氏定理得 $\\sqrt{(\\Delta x)^2+(\\Delta y)^2}$。只能橫直走時，至少要走兩方向的絕對位移之和。",
+        "Pythagoras gives $\\sqrt{(\\Delta x)^2+(\\Delta y)^2}$ directly. Axis-aligned travel needs at least the sum of absolute displacements."
+      ],
+      [
+        "沒有障礙時可先橫再直，剛好達到下界。遇到封路，需把路口當節點、可通道路當邊。",
+        "Without barriers a horizontal then vertical trip attains the bound. With closures represent intersections as nodes and open roads as edges."
+      ]
+    ],
+    "sub": [],
+    "example": [
+      "從 (1,2) 到 (4,6)，位移為 (3,4)。直線 5 格，網格 7 格。每格 80 米，分別為 400 及 560 米。",
+      "From (1,2) to (4,6) displacement is (3,4). Direct distance is five blocks and grid distance seven. At 80 m per block these are 400 and 560 m."
+    ],
+    "code": "p = 80\nfrom math import hypot\ndx,dy=3,4\nprint(p*hypot(dx,dy),p*(abs(dx)+abs(dy)))",
+    "exercise": [
+      "終點改為 (−2,6)，兩個距離怎樣變化？",
+      "Move the endpoint to (−2,6). How do the distances change?"
+    ],
+    "hint": [
+      "留意位移的正負號。",
+      "Check displacement signs."
+    ]
+  },
+  {
+    "id": "supplementary-03",
+    "title": [
+      "圖像變換與週期模型",
+      "Graphs, Transformations, and Periodic Models"
+    ],
+    "lead": [
+      "怎樣用一條週期曲線預測每日高峰？",
+      "How can a periodic curve represent a daily peak?"
+    ],
+    "steps": [
+      [
+        "用 $y=m+A\\cos(2\\pi(t-h)/T)$ 表示中線 m、幅度 $A>0$、週期 T 以及峰值時刻 h。角度用弧度。",
+        "Use $y=m+A\\cos(2\\pi(t-h)/T)$ with midline m, amplitude $A>0$, period T and peak time h. Angles are radians."
+      ],
+      [
+        "上下界的平均是中線，差的一半是幅度。時間向右平移 h，整個輸出加 m 則向上移動。",
+        "The midpoint of the extremes gives the midline. Half the range gives amplitude. Shift time right by h and output up by m."
+      ],
+      [
+        "若實際數據按倍數增長，另畫對數縱軸。等高距代表相同比率，零與負數不能直接取對數。勿把長期增長誤作日週期。",
+        "For multiplicative growth also inspect a log vertical axis. Equal distances denote equal ratios. Logs require positive values. Separate trends from daily cycles."
+      ]
+    ],
+    "sub": [],
+    "example": [
+      "高低為 80 和 20，週期 24 小時，峰值在 14 時。中線 50、幅度 30。20 時相隔四分一週期，回到 50。",
+      "Extremes 80 and 20 over 24 hours with peak at 14 give midline 50 and amplitude 30. At 20, a quarter cycle later, the value is 50."
+    ],
+    "code": "p = 14\nfrom math import cos,pi\nfor t in range(25): print(\"xy\",t,50+30*cos(2*pi*(t-p)/24))",
+    "exercise": [
+      "若最低值在早上 5 時，保持週期和幅度，找峰值時刻及兩次穿過中線的時間。",
+      "Keep period and amplitude but move the minimum to 05:00. Find peak and both midline crossings."
+    ],
+    "hint": [
+      "谷底到峰值隔半個週期。",
+      "A trough and peak are half a cycle apart."
+    ]
+  },
+  {
+    "id": "supplementary-04",
+    "title": [
+      "極限、連續與漸近思維",
+      "Limits, Continuity, and Asymptotic Thinking"
+    ],
+    "lead": [
+      "公式在某點無定義，附近仍可作預測嗎？",
+      "Can nearby predictions survive a missing function value?"
+    ],
+    "steps": [
+      [
+        "極限描述輸入任意接近某點時的輸出趨勢。先從左右兩邊取值，數表只能提供線索。",
+        "A limit describes outputs arbitrarily near a point. A two-sided table suggests a conjecture."
+      ],
+      [
+        "當 $x\\ne2$，$(x^2-4)/(x-2)=x+2$。約分後可求極限，但原式在 2 仍有空點。",
+        "For $x\\ne2$, $(x^2-4)/(x-2)=x+2$. Cancellation reveals the limit while the original expression has a hole at 2."
+      ],
+      [
+        "連續要求點值存在且等於雙側極限。研究遠處走勢時，$x/(x+1)=1-1/(x+1)$ 在正方向趨向 1。",
+        "Continuity requires an actual value equal to the two-sided limit. At large positive inputs, $x/(x+1)=1-1/(x+1)$ tends to one."
+      ]
+    ],
+    "sub": [],
+    "example": [
+      "在 1.99 和 2.01 得 3.99、4.01。因誤差恰是 $\\lvert x-2\\rvert$，補上值 4 即連續。",
+      "At 1.99 and 2.01 outputs are 3.99 and 4.01. Error equals $\\lvert x-2\\rvert$, so filling in 4 makes the function continuous."
+    ],
+    "code": "p = 2\nfor h in [1,.1,.01,.001]: print(h,4-h,4+h)\nprint(p/(p+1) if p!=-1 else None)",
+    "exercise": [
+      "正整數 n 至少多大才令 $n/(n+1)$ 與 1 相差嚴格少於 0.01？",
+      "Find the least positive integer n making $n/(n+1)$ strictly within 0.01 of 1."
+    ],
+    "hint": [
+      "把差寫成分數。",
+      "Write the gap as a fraction."
+    ]
+  },
+  {
+    "id": "supplementary-05",
+    "title": [
+      "導數、變化率與局部線性模型",
+      "Derivatives, Rates, and Local Linear Models"
+    ],
+    "lead": [
+      "半徑量度差一點，圓面積會差多少？",
+      "How does a small radius error affect disk area?"
+    ],
+    "steps": [
+      [
+        "用 $\\pi(r+h)^2-\\pi r^2$ 算實際差。除以 h 得平均變率 $2\\pi r+\\pi h$，單位為平方厘米每厘米。",
+        "The actual change is $\\pi(r+h)^2-\\pi r^2$. Dividing by h gives average rate $2\\pi r+\\pi h$ in cm² per cm."
+      ],
+      [
+        "讓 h 趨零，得到導數 $2\\pi r$。在半徑 r 附近，切線預測面積 $A(r)+2\\pi rh$。",
+        "Let h tend to zero for derivative $2\\pi r$. The tangent predicts area $A(r)+2\\pi rh$ near r."
+      ],
+      [
+        "展開原式後，遺漏項為 $\\pi h^2$。半徑誤差減半，這項縮至四分之一。",
+        "Expansion leaves a missing term $\\pi h^2$. Halving the radius error quarters that term."
+      ]
+    ],
+    "sub": [],
+    "example": [
+      "$r=10,h=0.1$ 時線性增加 $2\\pi$，真增加 $2.01\\pi$。切線低估了 $0.01\\pi$ 平方厘米。",
+      "For $r=10,h=0.1$ linear change is $2\\pi$ against actual $2.01\\pi$. Underestimation is $0.01\\pi$ cm²."
+    ],
+    "code": "p = 0.1\nfrom math import pi\nprint(20*pi*p,pi*((10+p)**2-100),pi*p*p)",
+    "exercise": [
+      "若 h 改為 −0.2，切線是高估還是低估？給出差值。",
+      "For h = −0.2 does the tangent overestimate or underestimate? By how much?"
+    ],
+    "hint": [
+      "看誤差項的符號。",
+      "Look at the sign of the omitted term."
+    ]
+  },
+  {
+    "id": "supplementary-06",
+    "title": [
+      "導數應用與最佳化",
+      "Applications of Derivatives and Optimization"
+    ],
+    "lead": [
+      "河岸可代替一道圍欄，200 米材料可以圍出多大農地？",
+      "A river replaces one side. How much land can 200 m of fencing enclose?"
+    ],
+    "steps": [
+      [
+        "設 x 沿河，y 垂直河岸。三邊需圍時 $x+2y=200$，故 $A=y(200-2y)$，定義域 $0<y<100$。",
+        "Take x along the river and y perpendicular to it. Three fenced sides give $x+2y=200$, so $A=y(200-2y)$ for $0<y<100$."
+      ],
+      [
+        "微分得 $200-4y$。當 y 小於 50 時為正，超過 50 時為負。兩端趨近零，故駐點是全域最大點。",
+        "The derivative $200-4y$ is positive below 50 and negative above. Area tends to zero at both ends, so the stationary point is the global maximum."
+      ],
+      [
+        "保持總長，改為圍四邊。兩條 x 都要用料，$A=y(100-y)$。在實驗室切換邊數，藍邊表示河岸。",
+        "Keep the budget and fence all sides. Both x lengths now count, so $A=y(100-y)$. Switch sides in the lab. Blue marks the river."
+      ]
+    ],
+    "sub": [],
+    "example": [
+      "三邊的最佳尺寸為 $100\\times50$ 米，面積 5000 平方米。四邊為 $50\\times50$ 米，面積 2500 平方米。兩條曲線的頂點有相同橫座標。",
+      "Three sides give $100\\times50$ m and 5000 m². Four give $50\\times50$ m and 2500 m². The vertices share a horizontal coordinate."
+    ],
+    "code": "p = 50\nsides = 3\ndef area(y): return y*(200-2*y)/(sides-2)\nprint((200-2*p)/(sides-2),p,area(p))\nfor y in range(0,101,5): print(\"xy\",y,area(y))",
+    "exercise": [
+      "若沿河長度不可超過 80 米，三邊設計的最佳尺寸是多少？",
+      "For the three-sided design, limit river frontage to 80 m. Find the best dimensions."
+    ],
+    "hint": [
+      "把上限轉成 y 的下限。",
+      "Turn the cap into a lower bound on y."
+    ]
+  },
+  {
+    "id": "supplementary-07",
+    "title": [
+      "定積分、累積與數值積分",
+      "Definite Integrals, Accumulation, and Numerical Integration"
+    ],
+    "lead": [
+      "只有每兩分鐘一次的流量讀數，如何估計總用水？",
+      "How can readings every two minutes estimate total water use?"
+    ],
+    "steps": [
+      [
+        "流量以公升每分鐘計。積分把每段的流量乘分鐘後相加，總量單位是公升。",
+        "Flow is litres per minute. An integral sums rate times minutes, yielding litres."
+      ],
+      [
+        "假設相鄰點間線性變化，梯形面積等於兩端平均乘時間差。時間間距不一時逐段用實際間距。",
+        "Assume linear variation between neighbours. Each trapezoid uses mean endpoint rate times elapsed time. Use the actual interval for irregular samples."
+      ],
+      [
+        "比較左和、右和與梯形和。若流量上升，左和偏低、右和偏高。若曲線向上凸，連線高於曲線，梯形會高估。",
+        "Compare left, right and trapezoid sums. With rising flow the left sum is low and right high. For a convex curve chords lie above it, so trapezoids overestimate."
+      ]
+    ],
+    "sub": [],
+    "example": [
+      "在 0、2、4 分鐘讀到 1、3、5，兩段梯形為 4、8，共 12 公升。左和 8，右和 16。",
+      "At minutes 0, 2, 4 readings 1, 3, 5 give trapezoids 4 and 8, totalling 12 litres. Left and right sums are 8 and 16."
+    ],
+    "code": "p = 2\nf=[1,3,5]\nprint(p*sum(f[:-1]),p*sum(f[1:]),p*sum((a+b)/2 for a,b in zip(f,f[1:])))",
+    "exercise": [
+      "同樣的讀數改在 0、1、4 分鐘取得，重新估算。",
+      "The same readings occur at minutes 0, 1, 4. Re-estimate."
+    ],
+    "hint": [
+      "第二段長三分鐘。",
+      "The second interval spans three minutes."
+    ]
+  },
+  {
+    "id": "supplementary-08",
+    "title": [
+      "建模與模擬的概率基礎",
+      "Probability Essentials for Modeling and Simulation"
+    ],
+    "lead": [
+      "有相同平均回報的兩個方案，風險也相同嗎？",
+      "Do equal expected returns imply equal risk?"
+    ],
+    "steps": [
+      [
+        "列出互斥且完備的情境，概率總和為一。期望 $E[X]=\\sum xp(x)$ 是長期平均，單次未必取得。",
+        "List mutually exclusive, exhaustive cases with total probability one. Expectation $E[X]=\\sum xp(x)$ is a long-run mean, possibly unattainable in a single trial."
+      ],
+      [
+        "變異數 $E[(X-E[X])^2]$ 按概率加權平方偏差，標準差開平方回到原單位。另可比較低於門檻的概率。",
+        "Variance $E[(X-E[X])^2]$ weights squared deviations. Taking the square root restores the original unit. Also compare downside probabilities."
+      ],
+      [
+        "用固定種子重現抽樣，增加次數檢查估計是否接近理論值。改變種子可觀察抽樣波動。",
+        "Fix a seed for repetition and compare larger samples with the theoretical mean. Change the seed to observe sampling variability."
+      ]
+    ],
+    "sub": [],
+    "example": [
+      "方案甲固定 5，乙等機會 0 或 10，均值都是 5，標準差分別 0 和 5。若要求至少 4，乙有一半機會不達標。",
+      "A pays 5 for certain. B pays 0 or 10 equally. Both means are 5, but standard deviations are 0 and 5. B misses a threshold of 4 half the time."
+    ],
+    "code": "p = 1000\nfrom random import Random\nr=Random(7)\nx=[r.choice([0,10]) for _ in range(max(1,int(p)))]\nprint(sum(x)/len(x),x.count(0)/len(x))",
+    "exercise": [
+      "乙改為 0 的機會 0.2，10 的機會 0.8。求均值、標準差及不達標概率。",
+      "B now pays 0 with probability 0.2 and 10 otherwise. Find mean, standard deviation and downside probability."
+    ],
+    "hint": [
+      "先算均值再逐項平方偏差。",
+      "Compute the mean before squaring deviations."
+    ]
+  },
+  {
+    "id": "supplementary-09",
+    "title": [
+      "建模所需的線性代數基礎",
+      "Linear Algebra Essentials for Modeling"
+    ],
+    "lead": [
+      "兩站之間每天有車輛流動，車隊總數會否改變？",
+      "Vehicles move between two stations daily. Does the fleet size change?"
+    ],
+    "steps": [
+      [
+        "按出發站排列矩陣的列，每列是去向比例，總和應為 1。狀態向量記錄兩站的車輛數。",
+        "Use a column per origin. Each column lists destination fractions summing to one. The state vector holds vehicle counts."
+      ],
+      [
+        "若 A 站保留 80%，B 站保留 60%，明天狀態為 $x'=Mx$，其中 $M=\\begin{pmatrix}.8&.4\\\\.2&.6\\end{pmatrix}$。",
+        "If A retains 80% and B retains 60%, tomorrow is $x'=Mx$ with $M=\\begin{pmatrix}.8&.4\\\\.2&.6\\end{pmatrix}$."
+      ],
+      [
+        "平衡要求 $Mx=x$，即特徵值 1。聯同總數約束求唯一規模。模型中的小數當作期望車輛數。",
+        "Equilibrium $Mx=x$ corresponds to eigenvalue 1. Add the total to determine scale. Interpret fractional vehicles as expectations."
+      ]
+    ],
+    "sub": [],
+    "example": [
+      "由 (30,60) 得 (48,42)。平衡時 $.2a=.4b$，加 $a+b=90$ 得 (60,30)。總數始終 90。",
+      "From (30,60) obtain (48,42). At balance $.2a=.4b$ with $a+b=90$, so (60,30). The total stays 90."
+    ],
+    "code": "p = 10\na,b=30,60\nfor i in range(int(p)+1):\n    print(\"xy\",i,a)\n    a,b=.8*a+.4*b,.2*a+.6*b",
+    "exercise": [
+      "把 B 保留率改至 80%，求平衡並用一步更新核對。",
+      "Raise B retention to 80%. Solve the equilibrium and verify by one update."
+    ],
+    "hint": [
+      "相反方向的流量相等。",
+      "Opposing flows match."
+    ]
+  },
+  {
+    "id": "supplementary-10",
+    "title": [
+      "多變量微積分與拉格朗日乘子",
+      "Multivariable Calculus and Lagrange Multipliers"
+    ],
+    "lead": [
+      "總投入固定，如何將工作分配到兩台機器以減少耗能？",
+      "How should a fixed workload be split between two machines to save energy?"
+    ],
+    "steps": [
+      [
+        "令耗能 $f=x^2+2y^2$，總量 $x+y=6$，兩者非負。曲面梯度 $(2x,4y)$ 記錄邊際耗能。",
+        "Set energy $f=x^2+2y^2$, total $x+y=6$ and nonnegative loads. The gradient $(2x,4y)$ records marginal costs."
+      ],
+      [
+        "沿限制移動可取方向 $(1,-1)$。內點極值的一階變化為零，所以 $2x-4y=0$，亦即梯度平行於 $(1,1)$。",
+        "A feasible direction is $(1,-1)$. At an interior extremum its first-order change vanishes, giving $2x-4y=0$. The gradient is parallel to $(1,1)$."
+      ],
+      [
+        "令 $L=f-\\lambda(x+y-6)$，對三個量求偏導並設零。海森矩陣對角為 2、4，正定，沿限制亦嚴格凸。另查端點。",
+        "Set $L=f-\\lambda(x+y-6)$ and set all three partials to zero. The objective Hessian has diagonal 2, 4, so curvature is positive along the line. Check endpoints too."
+      ]
+    ],
+    "sub": [],
+    "example": [
+      "$2x=4y=\\lambda$，得 $(4,2)$，耗能 24。端點耗能 36、72。$\\lambda=8$ 表示總量小幅增加時的局部邊際成本。",
+      "From $2x=4y=\\lambda$ obtain (4,2) and energy 24. Endpoints cost 36 and 72. Multiplier 8 gives local marginal cost of extra workload."
+    ],
+    "code": "p = 6\nfor i in range(31):\n    x=p*i/30\n    print(\"xy\",x,x*x+2*(p-x)**2)",
+    "exercise": [
+      "若第一台最多接 3，求最佳分配及耗能。",
+      "Cap the first machine at 3. Find the optimum and energy."
+    ],
+    "hint": [
+      "在限制線上比較可行端點與駐點位置。",
+      "Compare the feasible endpoints with the stationary point."
+    ]
+  },
+  {
+    "id": "writing-01",
+    "title": [
+      "論文架構與讀者導覽",
+      "Paper Architecture and Judge Navigation"
+    ],
+    "lead": [
+      "讀者可否由摘要的主張追到原始輸入？",
+      "Can readers trace a summary claim back to its inputs?"
+    ],
+    "steps": [
+      [
+        "把每個子問題寫成一句決策句，為它指定一個輸出、一段方法和一張表。缺少對應的主張先從摘要移走。",
+        "Write each subquestion as a decision. Assign an output, method and table. Remove unsupported claims from the abstract."
+      ],
+      [
+        "先搭問題、假設、數據、模型、驗證、結果、建議的骨架，再按讀者需要增設符號表和附錄。各節首句說明它回答甚麼。",
+        "Build sections for problem, assumptions, data, model, validation, results and recommendation. Add notation and appendices where useful. Open each section with its question."
+      ],
+      [
+        "交給同學只讀標題和圖說，讓他指出最佳方案和限制。若找不到，修訂節名、圖說和交叉引用。",
+        "Ask a peer to read only headings and captions and locate the recommendation and its limits. Revise headings, captions and references if the trail breaks."
+      ]
+    ],
+    "sub": [],
+    "example": [
+      "「加櫃位有用」改為「圖 2 比較兩種排班的最高隊長」。圖說指向表 1 的同一組到達數據，正文再指向附錄 A 的計算。",
+      "Replace “More counters help” with “Figure 2 compares peak queues under two schedules.” The caption points to common arrivals in Table 1 and the text links Appendix A for calculations."
+    ],
+    "code": "p = 2\nclaims={1:\"資料 Data\",2:\"峰值 Peak\",3:\"限制 Limits\"}\nlinked={1:\"Table 1\",2:\"Figure 2\"}\nprint(claims.get(p),linked.get(p,\"缺少引用 Missing link\"))\nprint(set(claims)-set(linked))",
+    "exercise": [
+      "為「成本可接受」補寫可追查的證據鏈和一個仍欠資料的地方。",
+      "Build a traceable evidence chain for affordability and identify one missing input."
+    ],
+    "hint": [
+      "列出預算上限、單價和使用量。",
+      "Identify budget, unit price and quantity."
+    ]
+  },
+  {
+    "id": "writing-02",
+    "title": [
+      "摘要——主張、證據與決策",
+      "The Summary — Claim, Evidence, and Decision"
+    ],
+    "lead": [
+      "摘要只有兩句空間，甚麼數字最影響決策？",
+      "With two sentences available, which number matters for the decision?"
+    ],
+    "steps": [
+      [
+        "首句交代問題、選項、評價指標和資料範圍。把最影響選擇的差異移到前面，刪除不影響判斷的方法清單。",
+        "State the question, alternatives, metric and scope. Lead with the comparison that changes the choice. Trim method lists that do not affect it."
+      ],
+      [
+        "同時報告基準和改變後數值。相對減幅用原值作分母，基準為零時只報絕對差。比例本身的差可用百分點表示。",
+        "Give baseline and new value. Divide by the baseline for relative reduction. At a zero baseline use absolute difference. Differences of percentages can be reported in percentage points."
+      ],
+      [
+        "最後一句交代何時採用及甚麼會改變建議。把草稿交給同學標出欠缺的條件，再修訂。",
+        "End with the adoption condition and what would change it. Have a peer identify missing conditions before revision."
+      ]
+    ],
+    "sub": [],
+    "example": [
+      "「表現大幅改善」改為「在這次模擬，平均等候由 8 降至 6 分鐘，減幅 25%。若目標為不超過 7 分鐘，可先試行並另日驗證。」",
+      "Revise “Performance improved greatly” to “In this simulation mean wait fell from 8 to 6 minutes, a 25% reduction. For a seven-minute target, pilot the change and validate on another day.”"
+    ],
+    "code": "p = 6\nbase=8\nprint(base-p,100*(base-p)/base,p<=7)",
+    "exercise": [
+      "模擬中錯誤率從 12% 降到 9%，校方要求不高於 8%。寫兩句摘要並比較初稿。",
+      "Simulated error fell from 12% to 9% against an 8% cap. Write two sentences and compare drafts."
+    ],
+    "hint": [
+      "分開相對改善和是否達標。",
+      "Separate relative gains from target attainment."
+    ]
+  },
+  {
+    "id": "writing-03",
+    "title": [
+      "建立可信度——假設、驗證與敏感度",
+      "Building Trust — Assumptions, Validation, and Sensitivity"
+    ],
+    "lead": [
+      "模型通過一個測試後，論文可以聲稱甚麼？",
+      "What does passing one test allow a paper to claim?"
+    ],
+    "steps": [
+      [
+        "分三層記錄。程式核對要用手算或不變量，現實驗證要用獨立資料，敏感度則要改變輸入重算。",
+        "Document three layers. Verify code by hand or invariants. Validate against independent data. Assess sensitivity by varying inputs."
+      ],
+      [
+        "把假設、理由、失效方向及檢驗方法放在同一列。每個誤差數字旁標示樣本量和單位。",
+        "Place assumption, rationale, failure direction and test in one row. Give sample size and units with each error."
+      ],
+      [
+        "選一個足以反轉結論的界限。若測試範圍內未反轉，清楚標出測過的範圍。",
+        "Choose a threshold that can reverse the conclusion. If none is crossed, state exactly what range was tested."
+      ]
+    ],
+    "sub": [],
+    "example": [
+      "「模型準確」改為「三筆保留資料的預測誤差為 −1、0、2 人，平均絕對誤差為 1 人。尚未測試大型活動日。」",
+      "Replace “Our model is accurate” with “Errors of −1, 0 and 2 people in three held-out cases give a mean absolute error of one person. Event days remain untested.”"
+    ],
+    "code": "p = 2\nerrors=[-1,0,p]\nprint(len(errors),sum(map(abs,errors))/len(errors),sum(errors)/len(errors))",
+    "exercise": [
+      "只有兩次手算吻合和容量上下 10% 的測試。改寫「模型已證實適用全年」。",
+      "Only two hand checks and a ±10% capacity test are available. Revise “The model is proven for the full year.”"
+    ],
+    "hint": [
+      "列明哪些證據仍然缺少。",
+      "Identify missing evidence."
+    ]
+  },
+  {
+    "id": "writing-04",
+    "title": [
+      "學術文字——精確、連貫與證據",
+      "Academic Prose — Precision, Flow, and Evidence"
+    ],
+    "lead": [
+      "怎樣把含糊的英文結論改成讀者能核查的段落？",
+      "How do we turn vague English into an auditable paragraph?"
+    ],
+    "steps": [
+      [
+        "首句只講一個主張。把 this 或 it 換成明確的量和情境。全段用同一個名稱表示同一個變數。",
+        "Give the opening sentence one claim. Replace this or it with a named quantity and scenario. Use the same term consistently for each variable."
+      ],
+      [
+        "第二句給證據，第三句交代解釋或限制。用 predicted 表示預測，用 observed 表示觀察。因果動詞要有相應研究設計支持。",
+        "Provide evidence next, followed by explanation or limitation. Distinguish predicted from observed. Causal verbs require a supporting design."
+      ],
+      [
+        "用文字搜尋找 always、proves 等強詞。逐一回看證據，工具只能提示，判斷由作者負責。",
+        "Search for strong terms like always or proves. Check evidence for each. The tool flags candidates and authors judge them."
+      ]
+    ],
+    "sub": [],
+    "example": [
+      "「它一定較快」改為「在需求固定的模擬中，方案 B 的預測中位時間為 4 分鐘，方案 A 為 6 分鐘。需求急升時的表現仍待評估。」",
+      "Replace “It is always faster” with “Under fixed simulated demand, predicted median time was four minutes for B and six for A. Performance during surges remains untested.”"
+    ],
+    "code": "p = 1\ndrafts=[\"It always works.\",\"The test suggests a decrease.\"]\ns=drafts[int(p)-1]\nprint(s,[w for w in [\"always\",\"proves\",\"never\"] if w in s.lower()])",
+    "exercise": [
+      "將「結果證明每個人都有好處」改寫為有範圍的雙語結論，唯一資料是 20 人平均等候少 1 分鐘。",
+      "Revise “Results prove everyone benefits” bilingually. The only evidence is a one-minute mean reduction among 20 people."
+    ],
+    "hint": [
+      "平均數不表示每一個人。",
+      "An average does not describe every individual."
+    ]
+  },
+  {
+    "id": "writing-05",
+    "title": [
+      "視覺證據、LaTeX 與提交工程",
+      "Visual Evidence, LaTeX, and Submission Engineering"
+    ],
+    "lead": [
+      "隊友拿到檔案，能否重製圖表並找到它在論文中的位置？",
+      "Can a teammate rebuild the figure and find it in the paper?"
+    ],
+    "steps": [
+      [
+        "保留輸入資料、作圖程式、版本與輸出路徑。兩方案比較用同一尺度，曲線旁直接寫名稱，單位跟座標軸。",
+        "Keep input, plotting script, version and output path. Use a common scale for comparisons. Label lines directly and include axis units."
+      ],
+      [
+        "在 LaTeX 載入 graphicx，用 \\includegraphics 放圖。先 \\caption 再 \\label{fig:queue}，正文用 \\ref{fig:queue}。重新編譯直到交叉引用穩定。",
+        "In LaTeX load graphicx and insert the figure with \\includegraphics. Put \\caption before \\label{fig:queue}. Cite it with \\ref{fig:queue}. Rebuild until references settle."
+      ],
+      [
+        "由另一位隊員從空資料夾重跑。檢查圖表數字、圖例、缺字、匿名要求、引用、頁數及檔名，最後按該屆正式規則核對。",
+        "A second member reruns in a clean folder. Check figure values, legends, fonts, anonymity, references, length and filenames against the event’s own rules."
+      ]
+    ],
+    "sub": [],
+    "example": [
+      "圖說「隊長圖」改為「圖 1　模擬首四分鐘的分鐘末隊長（人）。固定容量為每分鐘 4 人，第一分鐘峰值 2 人。輸入見表 1。」",
+      "Change “Queue chart” to “Figure 1. Simulated end-of-minute queue in people over minutes 1–4. At four services per minute the peak is two people in minute one. Inputs are in Table 1.”"
+    ],
+    "code": "p = 4\nq=0\nfor t,a in enumerate([6,2,5,1],1):\n    q=max(0,q+a-p)\n    print(\"xy\",t,q)",
+    "exercise": [
+      "為容量改為 3 的圖寫可獨立閱讀的圖說，再列兩個交件前的數值核對。",
+      "Write a stand-alone caption for capacity three and give two numerical preflight checks."
+    ],
+    "hint": [
+      "檢查最高及最後一點。",
+      "Check the peak and final point."
+    ]
+  }
+]

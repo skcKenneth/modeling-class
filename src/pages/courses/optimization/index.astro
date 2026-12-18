@@ -1,0 +1,29 @@
+---
+import Shell from '../../../components/Shell.astro'
+import List from '../../../components/List.astro'
+import Search from '../../../components/Search.astro'
+import {index,colors,palette,link,collections} from '../../../lib/course.mjs'
+---
+<Shell title="最優化 · Optimization"><div class="heading"><div class="eyebrow">02　 /　 ADVANCED TRACK</div>
+<h1>最優化<small>Optimization</small></h1>
+<p>按自己的步伐選讀先修課，或直接進入原書。毋須登入、測驗或老師批准。<small>Choose any prerequisite or start the book directly. No login, test or approval required.</small></p>
+<div class="actions"><a class="btn" href={link('0.1')}>先修課 · Start Chapter 0 →</a><a href={link('1.1')}>直達第 1 章 · Go to Chapter 1 ↗</a></div>
+</div>
+<p>章節對照 · Reading companion<br/><cite>Singiresu S. Rao, Engineering Optimization: Theory and Practice, 4th ed., Wiley, 2009.</cite></p>
+<Search/>
+{colors.map(([n,sw,c,z,e,q,en],i)=><details open={i===0} class="chapter" id={'ch-'+i} style={palette(i)} data-ch>
+<summary><b>{String(i).padStart(2,'0')}</b><div>{z}<small>{e}</small></div><span class="chips" title={sw}>{c.split(' ').map(t=><i style={'background:#'+t}/>)}</span></summary>
+<div class="inset"><p>{q}<small>{en}</small></p>
+{i>0&&<p>原書 · Book　{index[i].en}　p. {index[i].page} / PDF {index[i].pdf}</p>}
+<List items={collections[i]}/>
+{i>0&& <p>參考文獻 · References　p. {index[i+'.references'].page} / PDF {index[i+'.references'].pdf}<br/>練習 · Problems　p. {index[i+'.problems'].page} / PDF {index[i+'.problems'].pdf}</p>}</div>
+</details>)}
+<section><h2>附錄及原書索引 <small>Appendices & book index</small></h2>
+{['A','B','C'].map((letter,i)=><div><h3>{letter}　{['凸函數與凹函數','最優化計算實務','MATLAB 入門'][i]}<small>{index[letter].en}　p. {index[letter].page} / PDF {index[letter].pdf}</small></h3><List items={collections.appendix.filter(l=>l.id.startsWith(letter))}/></div>)}
+<p>B 參考文獻 · References　p. 789 / PDF 807<br/>原書部分習題答案 · Selected answers　p. 795 / PDF 813<br/>索引 · Index　p. 803 / PDF 820</p>
+<p>節號、書頁及 PDF 頁序方便配合自備原書閱讀。本站的講解、活動和獨立練習另編。<small>Use the section numbers, printed pages and PDF positions with your copy. Explanations, activities and independent practice are written for this course.</small></p></section>
+</Shell>
+<script is:inline>
+function jump(){let d=document.getElementById(location.hash.slice(1));if(d?.tagName==='DETAILS'){d.open=true;d.scrollIntoView()}}
+jump();addEventListener('hashchange',jump)
+</script>

@@ -1,0 +1,10 @@
+<label class="search">⌕ <input id="filter" type="search" placeholder="搜尋課名或節號　Find a topic or section" aria-label="搜尋 Search" /></label><output id="matches"></output>
+<script is:inline>
+document.querySelector('#filter').oninput=e=>{
+ const q=e.target.value.trim().toLowerCase()
+ let count=0
+ document.querySelectorAll('[data-find]').forEach(a=>{a.hidden=!a.dataset.find.toLowerCase().includes(q);if(!a.hidden)count++})
+ document.querySelectorAll('[data-ch]').forEach(d=>{d.hidden=!d.querySelector('[data-find]:not([hidden])');d.open=!!q&&!d.hidden})
+ document.querySelector('#matches').textContent=q?count+' 課 · lessons':''
+}
+</script>

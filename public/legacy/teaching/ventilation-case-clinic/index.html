@@ -1,0 +1,94 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="A worked teaching case for mass balance, predictive control, competing metrics, and the difference between a study target and a health claim."><meta name="theme-color" content="#f5f3ed"><link rel="icon" href="/modeling-class/legacy/favicon.ico?v=woven-c2" sizes="16x16 32x32 48x48 64x64"><link rel="icon" href="/modeling-class/legacy/favicon-32x32.png?v=woven-c2" sizes="32x32" type="image/png"><link rel="icon" href="/modeling-class/legacy/favicon.svg?v=woven-c2" type="image/svg+xml" sizes="any"><link rel="apple-touch-icon" href="/modeling-class/legacy/apple-touch-icon.png?v=woven-c2" sizes="180x180"><meta data-pagefind-filter="type[content]" content="Teaching"><meta data-pagefind-filter="search-kind[content]" content="teaching"><meta data-pagefind-filter="archived[content]" content="false"><meta data-pagefind-filter="topic[content]" content="risk-decisions"><meta data-pagefind-filter="topic[content]" content="cities-engineering"><link rel="canonical" href="https://skckenneth.github.io/modeling-class/legacy/teaching/ventilation-case-clinic/"><link rel="alternate" hreflang="en" href="https://skckenneth.github.io/modeling-class/legacy/teaching/ventilation-case-clinic/"><link rel="alternate" hreflang="zh-Hant" href="https://skckenneth.github.io/modeling-class/legacy/zh/teaching/ventilation-case-clinic/"><meta property="og:title" content="Case Clinic: Ventilation Under a Wrong Timetable — Kenneth Cheng"><meta property="og:description" content="A worked teaching case for mass balance, predictive control, competing metrics, and the difference between a study target and a health claim."><meta property="og:image" content="https://skckenneth.github.io/research-blog/images/og-reader.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Kenneth Cheng — Mathematics, models, and ideas"><meta property="og:type" content="website"><meta property="og:url" content="https://skckenneth.github.io/modeling-class/legacy/teaching/ventilation-case-clinic/"><meta property="og:site_name" content="Kenneth Cheng"><meta property="og:locale" content="en_GB"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Case Clinic: Ventilation Under a Wrong Timetable"><meta name="twitter:description" content="A worked teaching case for mass balance, predictive control, competing metrics, and the difference between a study target and a health claim."><meta name="twitter:image" content="https://skckenneth.github.io/research-blog/images/og-reader.png"><meta name="twitter:image:alt" content="Kenneth Cheng — Mathematics, models, and ideas"><script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Kenneth Cheng","url":"https://skckenneth.github.io","inLanguage":"en"}</script><title>Case Clinic: Ventilation Under a Wrong Timetable — Kenneth Cheng</title><link rel="stylesheet" href="/modeling-class/legacy/_astro/BaseLayout.RtEEHXwi.css"><link rel="stylesheet" href="/modeling-class/legacy/_astro/WorkshopCallout.CoHFqGXO.css"><link rel="stylesheet" href="/modeling-class/legacy/_astro/DownloadMetadata.ZvMtOSNb.css"><link rel="stylesheet" href="/modeling-class/legacy/_astro/LectureLibrary.CzzBIdAY.css"><link rel="alternate" type="application/rss+xml" title="Kenneth Cheng · English" href="/rss.xml"><link rel="stylesheet" href="/modeling-class/legacy/directory/directory.css"><link rel="stylesheet" href="/modeling-class/legacy/archive.css"></head><body data-site-refresh="reader-20261011"><a class="skip-link" href="#main">Skip to content</a><header class="site-header kc-head" data-pagefind-ignore>
+<div class="kc-bar">
+<a class="kc-brand" href="/"><img src="/modeling-class/legacy/images/kenneth-woven-knot.svg" width="42" height="42" alt=""><span><strong>Kenneth Cheng</strong><small>Site directory</small></span></a>
+
+<button class="menu-button kc-toggle" type="button" aria-controls="primary-nav" aria-expanded="false" aria-label="Menu"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 5h20M2 12h20M2 19h20"/></svg></button>
+<nav class="kc-nav" id="primary-nav" aria-label="Primary"><a href="/#research">Research</a><a href="/#education">Education</a><a href="/#teaching">Learning maths</a><a href="/modeling-class/">Mathematical modelling</a><a href="/#competitions">Competitions</a></nav>
+<a class="kc-search" aria-label="Choose a site to search" title="Choose a site to search" href="/search/"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85"><circle cx="10" cy="10" r="6.8"/><path d="M15 15l6 6"/></svg><span>Search</span></a>
+<a class="kc-lang language-switch" data-language-switch href="/modeling-class/legacy/zh/teaching/ventilation-case-clinic/" lang="zh-Hant" aria-label="閱讀繁體中文版">中文</a>
+</div></header><div class="mc-archive" data-pagefind-ignore><a href="/modeling-class/">← Modelling class · 返回建模班</a><span>Archive · 舊版教材</span></div><main id="main" data-pagefind-body><nav class="breadcrumbs container" aria-label="Breadcrumb" data-pagefind-ignore><a href="/">Home</a><span aria-hidden="true">/</span><a href="/">Teaching</a><span aria-hidden="true">/</span><span aria-current="page">Case Clinic: Ventilation Under a Wrong Timetable</span></nav><header class="page-head"><div class="container"><p class="eyebrow">Advanced · Worked example</p><h1>Case Clinic: Ventilation Under a Wrong Timetable</h1><p class="lead">A worked teaching case for mass balance, predictive control, competing metrics, and the difference between a study target and a health claim.</p></div></header><div class="container content-shell teaching-detail"><aside><dl class="metadata"><div><dt>Level</dt><dd>Advanced</dd></div><div><dt>Format</dt><dd>Worked example</dd></div><div><dt>Updated</dt><dd>15 Jul 2026</dd></div></dl><p class="small"><strong>Common evidence cycle</strong><br>Question → assumptions → baseline → computation → validation → communication.</p><div class="tag-list"><span class="tag">mass balance</span><span class="tag">control</span><span class="tag">uncertainty</span><span class="tag">evidence critique</span></div><div class="actions"><a class="button secondary" href="/">Teaching overview</a></div></aside><article class="prose"><p>This case turns the public classroom-ventilation study into a sequence of modelling and critique tasks. Students do not need access to the private source repository: the article, equations, approved figures, and reported result tables contain enough evidence for a structured analysis.</p>
+<h2 id="driving-question">Driving question</h2>
+<p>Three classrooms share limited outdoor-air capacity. The timetable predicts occupancy, but one class may move without notice and total fan capacity may fall during the day. How should airflow be allocated, and which metric should define a good decision?</p>
+<h2 id="mathematical-ideas">Mathematical ideas</h2>
+<ul>
+<li>discrete-time mass balance;</li>
+<li>units and concentration change;</li>
+<li>shared inequality constraints;</li>
+<li>reactive versus predictive control;</li>
+<li>person-weighted and worst-case metrics;</li>
+<li>paired experimental comparison;</li>
+<li>sensitivity and diminishing returns.</li>
+</ul>
+<h2 id="lesson-sequence">Lesson sequence</h2>
+<h3 id="1-read-the-system-before-the-result">1. Read the system before the result</h3>
+<p>Students inspect the shared-airflow diagram in <a href="/research-blog/writing/when-the-timetable-lies/">the public research note</a> and identify state variables, control variables, disturbances, constraints, and outputs. They write the system boundary without quoting the reported conclusion.</p>
+<h3 id="2-check-one-mass-balance-step">2. Check one mass-balance step</h3>
+<p>Using a supplied room volume, outdoor concentration, occupancy, and airflow command, students calculate the direction and approximate size of the next concentration change. The purpose is to connect code-scale output to units and conservation.</p>
+<h3 id="3-compare-controller-information">3. Compare controller information</h3>
+<p>Students build an information table:</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Controller</th><th align="right">Uses timetable?</th><th align="right">Uses measured CO₂?</th><th align="right">Looks ahead?</th><th align="right">Handles wrong timetable directly?</th></tr></thead><tbody><tr><td>Fixed schedule</td><td align="right">yes</td><td align="right">no</td><td align="right">no</td><td align="right">no</td></tr><tr><td>Reactive CO₂</td><td align="right">no</td><td align="right">yes</td><td align="right">no</td><td align="right">after concentration rises</td></tr><tr><td>Schedule MPC</td><td align="right">yes</td><td align="right">yes</td><td align="right">yes</td><td align="right">indirectly</td></tr><tr><td>Buffered MPC</td><td align="right">yes</td><td align="right">yes</td><td align="right">yes</td><td align="right">through a fixed margin</td></tr></tbody></table>
+<p>They predict which controller will use more fan command and which will respond fastest to an unannounced move.</p>
+<h3 id="4-interpret-two-conflicting-metrics">4. Interpret two conflicting metrics</h3>
+<p>The predictive controllers reduce person-weighted occupied exposure in the reported synthetic benchmark, yet their unweighted whole-day peak is higher. Students explain how a shared-capacity objective can improve one metric while worsening another.</p>
+<h3 id="5-challenge-the-1000-ppm-line">5. Challenge the 1000 ppm line</h3>
+<p>Students classify possible statements as supported, unsupported, or requiring more evidence. In particular, they distinguish a consistent experimental target from a universal health or safety threshold.</p>
+<h3 id="6-design-the-next-experiment">6. Design the next experiment</h3>
+<p>Groups propose one field-calibration step and one independent evaluation step. A strong answer identifies what would be measured, which parameters would be estimated, what must remain held out, and which success metric would be declared in advance.</p>
+<h2 id="evidence-artefacts">Evidence artefacts</h2>
+<p>Students submit:</p>
+<ol>
+<li>a system-boundary diagram;</li>
+<li>one checked mass-balance calculation;</li>
+<li>the controller information table;</li>
+<li>a two-metric interpretation paragraph;</li>
+<li>a claim-classification table;</li>
+<li>a one-page next-experiment protocol.</li>
+</ol>
+<h2 id="assessment-focus">Assessment focus</h2>
+<p>The case rewards unit consistency, causal reasoning about controller information, recognition of metric conflict, and disciplined claim boundaries. It does not reward treating the reported controller as a complete building solution.</p>
+<h2 id="extension">Extension</h2>
+<p>An advanced group can replace the fixed five-student buffer with an uncertainty distribution and formulate a chance constraint. The extension should state what probability is being controlled and how it would be calibrated from independent occupancy records.</p><h2>Continue exploring</h2><ul class="related-list"><li><a href="/modeling-class/legacy/teaching/beginner-pathway/">Foundations of Mathematical Modeling</a><span>Beginner · Course pathway</span></li><li><a href="/modeling-class/legacy/teaching/competition-pathway/">Competition Modeling Studio</a><span>Competition · Course pathway</span></li><li><a href="/modeling-class/legacy/teaching/instructor-resources/">Instructor Resources and Assessment</a><span>Instructor · Instructor resource</span></li><li><a href="/math-olympiad/teaching/macau-school-math-competition/">Macau School Mathematics Competition Archive, 2019–2026</a><span>Competition · Competition archive</span></li></ul></article></div></main><footer class="site-footer kc-foot" data-pagefind-ignore><div class="kc-wrap">
+<div><strong>Kenneth Cheng</strong><span>Mathematics · models · ideas</span></div>
+<div><a href="/rss.xml">Combined RSS</a><a href="/research-blog/rss.xml">Research Blog RSS</a><a href="/educational-blog/rss.xml">Educational Blog RSS</a></div>
+<div><a href="mailto:sokkincheng@gmail.com">Email</a><a href="https://github.com/skcKenneth">GitHub</a><a href="https://github.com/skcKenneth/skcKenneth.github.io">Source</a></div>
+</div></footer><script type="module" src="/modeling-class/legacy/_astro/BaseLayout.astro_astro_type_script_index_0_lang.Bnvw3UKw.js"></script></body></html>

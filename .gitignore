@@ -1,0 +1,11 @@
+dist/
+.astro/
+node_modules/
+public/engine/
+.env*
+*.log
+*.bak
+.DS_Store
+playwright-report/
+*.local
+/teacher/
