@@ -1460,8 +1460,8 @@
     },
     {
       "path": "legacy/teaching/student-research-studio/index.html",
-      "bytes": 13414,
-      "sha256": "70b47f0551958cdedbe64db133c67606171ec737224f0ece2f27f703564251e2",
+      "bytes": 13947,
+      "sha256": "98714023569449ed23db189a46c191e902348baf6aafedfce85d6f006ec09460",
       "sourceSha256": "34fa7a5e1ad6b9ac0bfe073c75e7568ca0bd33f36236f1f7f602cd40b446a71e"
     },
     {
@@ -1736,8 +1736,8 @@
     },
     {
       "path": "legacy/zh/teaching/student-research-studio/index.html",
-      "bytes": 12114,
-      "sha256": "85849db6d0698a7d9d1023d3e077f981642f960bf86adeb7b574bcafb8287204",
+      "bytes": 12692,
+      "sha256": "660bd23aae4c9c402c368beb535e2f001432577643fabde45cd4343f44b82a81",
       "sourceSha256": "9aca4862a6b8ef04862dc679d8cba189925a4a9518baad64ef9e3874eec158f9"
     },
     {
