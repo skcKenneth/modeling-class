@@ -1,0 +1,380 @@
+[
+  {
+    "id": "J-05.01-Q01",
+    "parent": null,
+    "unit": "10.1",
+    "type": "practice",
+    "prompt": [
+      "校刊的模擬訂閱數由 320 在 14 個月後增至 640。若每月按固定比例 $g$ 增加，求 $g$。用 $\\ln(1+g)\\approx g$ 推出翻倍需 $n$ 個月時的「70 法則」，比較本例兩個百分率。假如只需一個月就翻倍，近似仍準確嗎？",
+      "A simulated school magazine grows from 320 to 640 subscriptions in 14 months at a constant monthly fraction $g$. Find $g$. Use $\\ln(1+g)\\approx g$ to derive the rule of 70 for doubling in $n$ months. Compare both percentages here. Does the approximation hold up for a one-month doubling?"
+    ],
+    "hint": [
+      "先把終值除以初值，再取自然對數。分清小數和百分數。",
+      "Divide final by initial size before taking natural logs. Distinguish a fraction from a percentage."
+    ]
+  },
+  {
+    "id": "J-05.01-Q02",
+    "parent": null,
+    "unit": "10.1",
+    "type": "practice",
+    "prompt": [
+      "圖書館的模擬借閱指數 $X$ 起點為 100，連續相對增長率為每月 0.06。由 $X'=0.06X$ 解釋以步長 $h$ 月更新 $X_{j+1}=X_j(1+0.06h)$ 的由來。分別用一個月和半個月步長估計 12 個月後指數，與連續解比較方向和誤差。若 6% 指每月實際增幅，連續率應如何改寫？",
+      "A simulated borrowing index starts at 100 with continuous relative growth 0.06 per month. Explain the update $X_{j+1}=X_j(1+0.06h)$ with step $h$ months from $X'=0.06X$. Use one-month and half-month steps for 12 months. Compare the direction and size of each error with the continuous solution. What continuous rate would give exactly 6% growth each month?"
+    ],
+    "hint": [
+      "用左端的斜率估算下一步增量。想想 $e^u$ 和 $1+u$ 的大小。",
+      "Estimate the increment with the slope at the start of the step. Compare $e^u$ with $1+u$."
+    ]
+  },
+  {
+    "id": "J-05.01-Q03",
+    "parent": null,
+    "unit": "10.1",
+    "type": "practice",
+    "prompt": [
+      "校園圖章集點卡的累計啟用數用連續曲線近似，$X(0)=120$，$X'=rX(1-X/K)$，時間以週計。分離變量求解並代回驗算。用 Python 畫出首 24 週的 $(K,r)=(1200,0.2),(1200,0.4),(600,0.2)$ 三條曲線。比較初始斜率、第 12 週的值和長期上限，每次只改一個參數。",
+      "Model cumulative school stamp-card activations by a continuous curve with $X(0)=120$ and $X'=rX(1-X/K)$ in weeks. Solve by separation and check by substitution. Plot weeks 0–24 in Python for $(K,r)=(1200,0.2),(1200,0.4),(600,0.2)$. Compare initial slopes, week 12 counts and long-run ceilings, changing one parameter at a time."
+    ],
+    "hint": [
+      "試把 $K/[X(K-X)]$ 分拆成兩個分式。寫一個以週數和兩個參數為輸入的函數。",
+      "Split $K/[X(K-X)]$ into two fractions. Write a function taking the week and both parameters."
+    ]
+  },
+  {
+    "id": "J-05.01-Q04",
+    "parent": null,
+    "unit": "10.1",
+    "type": "practice",
+    "prompt": [
+      "兩組同學用 $X'=rX(1-X/K)$ 預測集點卡啟用數。由開學日算起，第 0 週有 $X_0=120$ 張，甲取 $(K,r)=(1200,0.2)$，乙取 $(900,0.25)$，時間以週計。求新增速度最大的時刻，解釋這如何對應曲線拐點。分析 $r,K,X_0$ 各自的影響，並說明 $K/2\\le X_0<K$ 時開學後會看到甚麼。",
+      "Two teams use $X'=rX(1-X/K)$ for stamp-card activations starting at $X_0=120$ in opening week 0. Team A uses $(K,r)=(1200,0.2)$ and B $(900,0.25)$ with time in weeks. Find when uptake is fastest and connect this with the inflection point. Vary $r,K,X_0$ separately and explain what is visible after opening if $K/2\\le X_0<K$."
+    ],
+    "hint": [
+      "先把速度看成 $X$ 的二次式，再檢查算出的時間是否在觀察期內。",
+      "Treat speed as a quadratic in $X$ and check whether the time lies in the observation window."
+    ]
+  },
+  {
+    "id": "J-05.01-Q05",
+    "parent": null,
+    "unit": "10.1",
+    "type": "practice",
+    "prompt": [
+      "集點卡從 120 張開始按 $X'=0.2X(1-X/1200)$ 增長，時間以週計。推導達到 $x$ 張所需的時間。說明哪個比值取自然對數後對時間呈直線。何時達 960 張？若只在每個整週末點算，首次達標是哪一週？再判斷 1,200 張是否可達。",
+      "Stamp cards start at 120 and grow by $X'=0.2X(1-X/1200)$ in weeks. Derive time to $x$ cards. Which ratio becomes linear in time after taking its natural log? When does the count reach 960 and at which whole-week check is it first at least 960? Is 1,200 attainable?"
+    ],
+    "hint": [
+      "比較已啟用和未啟用的數量。取對數前先查比值是否為正。",
+      "Compare the counts activated and still available. Check the ratio is positive before taking logs."
+    ]
+  },
+  {
+    "id": "J-05.02-Q01",
+    "parent": null,
+    "unit": "10.3",
+    "type": "practice",
+    "prompt": [
+      "舞台動畫把 $M$ 點光量放進第一個虛擬緩衝區，第二區起初為空。每秒按 $X'=-aX$、$Y'=aX-2aY$ 轉移和淡出，$a=\\ln 2$。第二區平均亮度為 $Y/N$，兩款屏幕分別有 30 和 60 格。對每款屏幕，求曾達 2 點／格和 5 點／格所需的最小初值 $M$，並找出最高亮度的時刻。",
+      "A stage animation puts $M$ light points into buffer X with Y empty. Transfer and fading follow $X'=-aX$, $Y'=aX-2aY$ in seconds with $a=\\ln 2$. Mean brightness is $Y/N$ on screens of 30 or 60 tiles. Find the smallest initial $M$ for each screen ever to reach 2 and 5 points per tile, and the time of peak brightness."
+    ],
+    "hint": [
+      "先解第一區，再對第二區乘以 $e^{2at}$。用 $u=2^{-t}$ 簡化峰值問題。",
+      "Solve for X first, then multiply the Y equation by $e^{2at}$. Set $u=2^{-t}$ to study the peak."
+    ]
+  },
+  {
+    "id": "J-05.02-Q02",
+    "parent": null,
+    "unit": "10.3",
+    "type": "practice",
+    "prompt": [
+      "動畫從 $X(0)=240,Y(0)=0$ 開始，$X'=-aX$、$Y'=aX-baY$，$a=\\ln 2$，時間以秒計。原設定 $b=2$。導演在第 1 秒把 $b$ 改為 3，兩區光量都連續。求分段的 $Y$。在同圖畫出首 5 秒的 $X$、原 $Y$ 和新 $Y$，比較切換左右斜率和第 3 秒的差額。",
+      "An animation starts at $X(0)=240,Y(0)=0$ with $X'=-aX$, $Y'=aX-baY$ and $a=\\ln 2$ in seconds. The director changes $b$ from 2 to 3 at second 1, keeping both light levels continuous. Find the piecewise $Y$. Plot X and both versions of Y over five seconds. Compare slopes across the switch and the difference at second 3."
+    ],
+    "hint": [
+      "切換後改用從第 1 秒起計的時間，保留當刻的兩個狀態值。",
+      "Restart the clock at the switch and carry both state values forward."
+    ]
+  },
+  {
+    "id": "J-05.03-Q01",
+    "parent": null,
+    "unit": "12.3",
+    "type": "comprehensive",
+    "prompt": [
+      "校園遊戲的積分池可連續計點。餘額 $x$ 每回合以 $G(x)=0.4x(1-x/100)$ 自動補點，時間視為連續。比較固定派發 $h$ 點／回合與按餘額派發 $Ex$ 點／回合。到零即關閉。完成兩小題後，寫短論文，為初值可能為 40 或 60 的遊戲選擇規則，目標是兩種初值都可持續並令長期派發率盡量高。附程式、圖表，測試補點係數降至 0.32 的影響。",
+      "A school game has a divisible point pool with automatic input $G(x)=0.4x(1-x/100)$ per turn for balance $x$. Treat time as continuous. Compare constant payouts of $h$ points per turn with payments of $Ex$ per turn. Shut down at zero. After the two parts, write a short paper recommending a rule for either 40 or 60 starting points. Keep both viable and maximize long-run payout. Include code, a graph and a test with the refill coefficient reduced to 0.32."
+    ],
+    "hint": [
+      "分清某初值能否維持、平衡是否吸引附近軌跡、長期派發率是否最大。",
+      "Separate viability from a given start, attraction of nearby paths and the maximum steady payout."
+    ]
+  },
+  {
+    "id": "J-05.03-Q01-P01",
+    "parent": "J-05.03-Q01",
+    "unit": "12.3",
+    "type": "practice",
+    "prompt": [
+      "固定派發下列出所有 $h>0$ 的正平衡及兩旁方向。用 $h=9,10,11$ 和兩個初值說明。遇到重根時要檢查兩邊。",
+      "For constant payouts, find positive equilibria and flow directions for all $h>0$. Illustrate with $h=9,10,11$ and both starts. Check both sides of a double root."
+    ],
+    "hint": [
+      "將補點率配方。箭頭向左代表餘額正在減少。",
+      "Complete the square for the refill rate. A left arrow means a falling balance."
+    ]
+  },
+  {
+    "id": "J-05.03-Q01-P02",
+    "parent": "J-05.03-Q01",
+    "unit": "12.3",
+    "type": "practice",
+    "prompt": [
+      "對 $E\\ge0$ 求按餘額派發時的長期餘額和最大穩態派發率。比較兩種規則在最大派發率附近的穩定性，並比較固定派發和按餘額派發在初值 40 及 60 的可行性。",
+      "For $E\\ge0$ derive the long-run balance and maximize steady proportional payout. Compare stability near peak payout and viability of both rules from 40 and 60."
+    ],
+    "hint": [
+      "正平衡要同時滿足補點等於派發和餘額大於零。",
+      "A positive equilibrium needs both a positive balance and matched input and output."
+    ]
+  },
+  {
+    "id": "J-05.03-Q02",
+    "parent": null,
+    "unit": "12.3",
+    "type": "practice",
+    "prompt": [
+      "另一遊戲採用對數補點率 $G(x)=0.4x\\ln(100/x)$，$x>0$，在零點以連續方式補定。仍按每回合 $Ex$ 派發，$E\\ge0$。找出非負平衡，判斷吸引方向，求最大穩態派發率、相應係數和餘額。用 $E=0$ 和很大的 $E$ 核對結果。",
+      "A different game uses $G(x)=0.4x\\ln(100/x)$ for $x>0$, extended continuously at zero. Each turn pays $Ex$, $E\\ge0$. Find all nonnegative equilibria and directions of attraction. Maximize steady payout and report its coefficient and balance. Check $E=0$ and the large-$E$ limit."
+    ],
+    "hint": [
+      "先在正數範圍除以 $x$。再把平衡餘額寫成 $E$ 的函數，最後補查零點。",
+      "Divide by $x$ only for positive balances. Express the steady balance in terms of $E$, then check zero separately."
+    ]
+  },
+  {
+    "id": "J-05.04-Q01",
+    "parent": null,
+    "unit": "10.5",
+    "type": "practice",
+    "prompt": [
+      "校刊印刷遊戲把每輪產出 $Q$ 轉成名義收入 $y=pQ$，其中 $p>0$ 為換算指數。生產式是 $Q=4\\sqrt{LK}$，$K$ 為設備單位，$L$ 為當值人數。分開處理指數隨時間改變與單輪排班兩個問題，解釋為何收入增加未必表示產出增加。",
+      "A school magazine game converts output $Q$ per round into nominal revenue $y=pQ$ using index $p>0$. Production follows $Q=4\\sqrt{LK}$ with $K$ equipment units and $L$ staff. Separate the time-varying index from a one-round staffing decision. Explain why rising revenue need not mean rising output."
+    ],
+    "hint": [
+      "分析增長時列出隨時間變化的量。排班時列出保持不變的量。",
+      "Identify the time-dependent quantities for growth and the fixed inputs for staffing."
+    ]
+  },
+  {
+    "id": "J-05.04-Q01-P01",
+    "parent": "J-05.04-Q01",
+    "unit": "10.5",
+    "type": "practice",
+    "prompt": [
+      "當 $Q>0$ 時，推導 $y,p,Q$ 的瞬時相對增長率關係。若收入和指數的瞬時相對增長率分別為每月 3% 和 4%，產出如何變？若這兩個百分數指整月實際增幅，答案有何改變？",
+      "For $Q>0$, relate the instantaneous relative growth rates of $y,p,Q$. What happens to output if revenue and index grow instantaneously at 3% and 4% per month? What changes if these are realized monthly increases?"
+    ],
+    "hint": [
+      "先用乘積法則。整月資料則比較兩端的倍數。",
+      "Use the product rule first. For whole-month changes compare endpoint factors."
+    ]
+  },
+  {
+    "id": "J-05.04-Q01-P02",
+    "parent": "J-05.04-Q01",
+    "unit": "10.5",
+    "type": "practice",
+    "prompt": [
+      "某輪 $p=3,K=4$，每人費用 5 點，固定費用 8 點，即使無人亦須付。求令盈餘最大的非負實數 $L$ 及非負整數 $L$，並驗算相鄰兩個整數方案。",
+      "For one round take $p=3,K=4$, a cost of 5 credits per person and a fixed cost of 8 even with no staff. Maximize surplus first for real $L\\ge0$ and then for nonnegative integers. Check both neighbouring integers."
+    ],
+    "hint": [
+      "令 $u=\\sqrt L$，看看盈餘能否配成平方。",
+      "Try $u=\\sqrt L$ and complete the square in surplus."
+    ]
+  },
+  {
+    "id": "J-05.05-Q01",
+    "parent": null,
+    "unit": "10.1",
+    "type": "practice",
+    "prompt": [
+      "展覽動畫的彩帶長 6 格，沿長度每格均勻產生 20 點光。光往出口移動，走過 $s$ 格普通帶後剩下 $e^{-bs}$ 倍，$b=(\\ln2)/2$。額外接駁的 2 格尾段不發光，強淡出率為每格 $\\beta=\\ln2$。沿程各段的保留比例相乘。建立計算出口總光量的積分模型。",
+      "A six-tile animation ribbon emits 20 light points per tile uniformly along its length. Light travelling $s$ ordinary tiles to the exit retains the fraction $e^{-bs}$ with $b=(\\ln2)/2$. Two extra non-emitting end tiles can apply stronger fading at $\\beta=\\ln2$ per tile. Retention factors multiply. Build an integral for the total light reaching the exit."
+    ],
+    "hint": [
+      "先取距離發光段末端 $s$ 格、長度極小的一段，估算它的貢獻。",
+      "Take a very short emitting piece $s$ tiles away from the end of the emitting strip. Estimate its contribution."
+    ]
+  },
+  {
+    "id": "J-05.05-Q01-P01",
+    "parent": "J-05.05-Q01",
+    "unit": "10.1",
+    "type": "practice",
+    "prompt": [
+      "保留 6 格發光段，先把尾段設為強淡出，再設為普通淡出。計算兩次出口光量和前者對後者的比值。若發光密度加倍，比值會否改變？",
+      "Keep the six emitting tiles. Find exit totals for a strong and then an ordinary fading tail and the ratio of the first to the second. Would doubling the emission density affect the ratio?"
+    ],
+    "hint": [
+      "尾段對所有發光點施加同一倍數。",
+      "All emitting points share the same tail factor."
+    ]
+  },
+  {
+    "id": "J-05.05-Q01-P02",
+    "parent": "J-05.05-Q01",
+    "unit": "10.1",
+    "type": "practice",
+    "prompt": [
+      "把整條 8 格設為普通淡出帶，每格都能發光。若只開啟距出口最遠的 6 格，最近出口的兩格仍可透光。比較全開和只開 6 格的總光量，並解釋為何比值不同於長度比。",
+      "Make all eight tiles ordinary and capable of emitting. When only the six farthest tiles glow, the nearest two still transmit light. Compare the total for all eight with that for the six and explain why the ratio differs from the length ratio."
+    ],
+    "hint": [
+      "以出口為距離零點，為兩種情況寫出不同的積分下限。",
+      "Measure distance from the exit and set the lower integration limit for each case."
+    ]
+  },
+  {
+    "id": "J-05.06-Q01",
+    "parent": null,
+    "unit": "10.1",
+    "type": "practice",
+    "prompt": [
+      "校園遊戲的氣球圖示由靜止和高度零開始，$z'=v$。有能量時 $v'=2r-1-v$，能量用盡後 $v'=-1-v$。每秒消耗 $r$ 單位能量，初有 $B$ 單位，速度以格／秒計。對基準 $(B,r)=(4,1)$ 推導耗盡時間、當刻速度與高度、最高點時間與高度。兩小題均與基準比較。",
+      "A balloon icon in a school game starts at rest and height zero with $z'=v$. While powered $v'=2r-1-v$, then $v'=-1-v$. The icon spends $r$ energy units per second from an initial $B$. Speed is in tiles per second. Derive cutoff time, speed and height at cutoff, and time and height at the peak for $(B,r)=(4,1)$. Compare both parts against this baseline."
+    ],
+    "hint": [
+      "先解 $v'+v=C$，再積分求高度。耗盡能量時不會瞬間停下。",
+      "Solve $v'+v=C$ before integrating for height. The icon need not stop instantly at cutoff."
+    ]
+  },
+  {
+    "id": "J-05.06-Q01-P01",
+    "parent": "J-05.06-Q01",
+    "unit": "10.1",
+    "type": "practice",
+    "prompt": [
+      "能量存量保持 4，消耗率改為 2。耗盡及最高點的時間、速度和高度怎樣改變？比較總驅動量 $2r(B/r)$ 是否足以判斷高度。",
+      "Keep the energy budget at 4 and raise the spending rate to 2. How do time, speed and height at cutoff and at the peak change? Is total drive $2r(B/r)$ enough to predict height?"
+    ],
+    "hint": [
+      "比較兩個方案在驅動期間承受向下固定項的時間。",
+      "Compare the duration of the constant downward term while powered."
+    ]
+  },
+  {
+    "id": "J-05.06-Q01-P02",
+    "parent": "J-05.06-Q01",
+    "unit": "10.1",
+    "type": "practice",
+    "prompt": [
+      "存量和消耗率一同加倍。求耗盡及最高點的時間、速度和高度。最高高度是否也恰好加倍？解釋原因。",
+      "Double both budget and spending rate. Find times, speeds and heights at cutoff and at the peak. Does peak height double exactly? Explain."
+    ],
+    "hint": [
+      "把耗盡前的速度和滑行時間分開比較。",
+      "Compare powered speed and coasting duration separately."
+    ]
+  },
+  {
+    "id": "J-05.07-Q01",
+    "parent": null,
+    "unit": "10.5",
+    "type": "practice",
+    "prompt": [
+      "模擬遊戲用非負 $x,y$ 表示待解謎題量和解題隊伍活躍度。設 $x'=x(1-x-y)$，$y'=y(-1+3x)$。求所有非負平衡。用局部線性近似的跡和行列式判斷穩定性，解釋在沒有隊伍和兩者並存時，小擾動有何不同。",
+      "A simulation represents a puzzle backlog and team activity by nonnegative $x,y$ with $x'=x(1-x-y)$ and $y'=y(-1+3x)$. Find all nonnegative equilibria. Classify local stability by the trace and determinant of the linear approximation. Interpret small disturbances with no teams and with both quantities positive."
+    ],
+    "hint": [
+      "先逐項列出哪個因子為零，再配對。跡是兩個對角元素之和。",
+      "List zero factors and pair them. The trace is the sum of the diagonal entries."
+    ]
+  },
+  {
+    "id": "J-05.07-Q02",
+    "parent": null,
+    "unit": "10.5",
+    "type": "practice",
+    "prompt": [
+      "另一版遊戲改用 $x'=x(1-x-y)$，$y'=y(-1+3x-y)$，$x,y$ 仍為非負的積題量和隊伍活躍度。求平衡和局部穩定性。比較移除 $y'$ 中的 $-y^2$ 前後，正平衡有何改變？用兩條零增長直線解釋方向。",
+      "Another game uses $x'=x(1-x-y)$ and $y'=y(-1+3x-y)$ with nonnegative backlog and team activity. Find equilibria and classify local stability. How does removing $-y^2$ from $y'$ shift the positive equilibrium? Explain via the two zero-growth lines."
+    ],
+    "hint": [
+      "正平衡須在兩條直線的交點。邊界上的點要另查。",
+      "The positive equilibrium lies where the two lines meet. Check boundaries separately."
+    ]
+  },
+  {
+    "id": "J-05.08-Q01",
+    "parent": null,
+    "unit": "10.2",
+    "type": "practice",
+    "prompt": [
+      "校園遊戲的滑板速度滿足 $v'+v/\\tau=Fe^{-t/k}$，$s'=v$，兩初值均為零，$k>\\tau>0$，$F>0$。從第 1 到第 6 秒整秒的模擬速度依次是 1.64、1.88、1.69、1.40、1.12、0.88 格／秒。推導速度、路程與最快時刻。在 $\\tau=1,2$ 和 $k=3,4,6$ 秒的組合中，用首四點最小二乘估計時間參數和 $F$。畫圖並用末兩點獨立評估誤差。",
+      "A game skateboard follows $v'+v/\\tau=Fe^{-t/k}$ and $s'=v$ from two zero initial values with $k>\\tau>0$, $F>0$. Simulated speeds at seconds 1 through 6 are 1.64, 1.88, 1.69, 1.40, 1.12 and 0.88 tiles/s. Derive speed, distance and time of maximum speed. Fit $\\tau=1,2$ and $k=3,4,6$ seconds in all pairs and estimate $F$ by least squares on the first four readings. Plot and assess errors independently on the final two."
+    ],
+    "hint": [
+      "乘以 $e^{t/\\tau}$。固定兩個時間參數後，速度與 $F$ 成正比，可把殘差平方和配方。",
+      "Multiply by $e^{t/\\tau}$. For fixed timescales speed is proportional to $F$. Complete the square in the sum of squared residuals."
+    ]
+  },
+  {
+    "id": "J-05.09-Q01",
+    "parent": null,
+    "unit": "10.1",
+    "type": "practice",
+    "prompt": [
+      "天文社自製軌道動畫，橢圓半長軸為 200 格，週期為 10 秒，另設每個長度單位等於 100 格。中央物件質量為 8 質量單位，設定 $G=0.395$ 長度單位三次方／（質量單位・秒平方）。由 $4\\pi^2a^3/T^2$ 和 $GM$ 兩式估計引力參數，以 $GM$ 為基準，檢查是否在 1% 內。若週期可能為 9.95 至 10.05 秒，結論是否必然成立？",
+      "An astronomy club animation has an elliptical semimajor axis of 200 tiles and period 10 s. One length unit equals 100 tiles. Central mass is 8 mass units and $G=0.395$ cubic length units per mass unit per second squared. Compare $4\\pi^2a^3/T^2$ with $GM$ using $GM$ as reference. Is agreement within 1% guaranteed if the period could be 9.95 to 10.05 s?"
+    ],
+    "hint": [
+      "先把距離換成同一單位，再觀察週期增加時估值的方向。",
+      "Convert distances into the same units. Check which way the estimate moves with increasing period."
+    ]
+  },
+  {
+    "id": "J-05.10-Q01",
+    "parent": null,
+    "unit": "10.5",
+    "type": "practice",
+    "prompt": [
+      "展板上的圖案只沿「等待、亮起、歸檔」依序移動。其比例滿足 $w'=-aw$、$l'=aw-l$、$d'=l$，每秒計。初值 $(0.8,0.2,0)$。分別取 $a=0.5,0.1$，用程式畫出 0 至 8 秒的等待和亮起比例，核對總量，找出亮起比例的最大值和時刻。用初始流入和流出解釋差別。",
+      "Display patterns move once through waiting, lit and archived states. Their fractions follow $w'=-aw$, $l'=aw-l$, $d'=l$ in seconds from $(0.8,0.2,0)$. For $a=0.5,0.1$, plot waiting and lit fractions over eight seconds with code. Check the total and find the peak lit fraction and time. Explain with the initial inflow and outflow."
+    ],
+    "hint": [
+      "先求等待比例。亮起比例的內部最高點需要流入等於流出，還要查起點。",
+      "Solve for the waiting fraction. An interior peak requires balanced rates. Check the start too."
+    ]
+  },
+  {
+    "id": "J-05.10-Q02",
+    "parent": null,
+    "unit": "10.5",
+    "type": "practice",
+    "prompt": [
+      "另一展板只切換「暗」與「亮」。每秒把暗格按比例率 0.3 點亮，把亮格按比例率 0.2 調暗。若初始亮格比例為 0.9，列出亮格比例的方程並求解。畫出曲線，分析單調、凹凸、極值和極限，說明有限時間會否剛好到平衡。",
+      "Another display switches only between dark and lit. Dark tiles light up at proportional rate 0.3 per second and lit ones dim at 0.2 per second. Initially 0.9 are lit. Model and solve for the lit fraction. Plot it, classify monotonicity, curvature, extrema and limit, and decide whether it reaches equilibrium in finite time."
+    ],
+    "hint": [
+      "把暗格比例寫成亮格比例的補數。考慮亮格比例與平衡值的差。",
+      "Use the complementary fraction for dark tiles. Consider the deviation from equilibrium."
+    ]
+  },
+  {
+    "id": "J-05.10-Q03",
+    "parent": null,
+    "unit": "10.5",
+    "type": "open",
+    "prompt": [
+      "校慶動畫每格畫面把一批待播圖案分成「已播」和「跳過」，兩者均不返回。第 0 至 6 格的剩餘數依次為 160、120、90、72、57.6、46.08、36.864，允許小數權重。每步移出的權重有四分之三已播。只用第 0 至 4 格，對比固定保留比例和播至第 2 格後改變比例兩個模型。自選並解釋估計方法，以末兩格平均絕對誤差選模型。列出推薦模型在第 6 格的兩個累計去向，討論改變分流比例能否從剩餘數偵測。",
+      "Each frame of a school animation moves waiting patterns into played and skipped bins with no returns. Remaining weights in frames 0–6 are 160, 120, 90, 72, 57.6, 46.08 and 36.864. Three quarters of the outflow plays. Using only frames 0–4, compare a constant retention fraction with a change after reaching frame 2. Choose and justify an estimator. Select by mean absolute error on the last two frames. Give the recommended model’s two cumulative exits at frame 6. Could the remaining data detect a change in the split?"
+    ],
+    "hint": [
+      "試比較相鄰兩格的比值。由第 4 格連續預測兩步，避免偷看第 5 格。",
+      "Compare ratios of successive frames. Forecast two steps from frame 4 without peeking at frame 5."
+    ]
+  }
+]

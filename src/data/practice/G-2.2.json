@@ -1,0 +1,240 @@
+[
+  {
+    "id": "G5-2.2-P-01",
+    "parent": null,
+    "unit": "5.1",
+    "type": "practice",
+    "prompt": [
+      "校刊排版器把 u 段等長文字均分給 v 欄。忽略斷行時，每欄高度 y（格）與 u/v 成正比。12 段排成 3 欄時高 10 格。畫出 u/v 為 0、2、4、6 的關係圖，標明斜率和單位。解釋段數與欄數一起加倍會怎樣。",
+      "A newsletter splits u equal paragraphs across v columns. Ignoring line breaks, height y in grid cells is proportional to u/v. Twelve paragraphs in three columns take ten cells. Graph the cases u/v = 0, 2, 4 and 6. Label the slope with units and explain what happens when both counts double."
+    ],
+    "hint": [
+      "先寫明哪個量做橫軸，欄數能否為零？",
+      "Choose the horizontal coordinate first. Can the column count vanish?"
+    ]
+  },
+  {
+    "id": "G5-2.2-P-02",
+    "parent": null,
+    "unit": "5.1",
+    "type": "practice",
+    "prompt": [
+      "動畫的光斑面積 w（格²）與 (f/u)⁻² 成正比，f、u 為正的無量綱設定。當 f/u=2 時面積為 9。用 f/u=0.5、1、2、4 畫曲線，再換一個橫軸把點排成直線。逐一說明單獨加倍 f、單獨加倍 u 的效果。",
+      "A simulated spot has area w in square cells proportional to (f/u)⁻², with positive dimensionless settings f and u. Its area is 9 at f/u=2. Plot a curve at ratios 0.5, 1, 2 and 4, then change the horizontal axis to straighten the plot. Explain the separate effects of doubling f and doubling u."
+    ],
+    "hint": [
+      "負指數表示取倒數。兩幅圖的橫坐標分別在甚麼條件下趨近零？",
+      "Read a negative power as a reciprocal. Consider how each horizontal coordinate can approach zero."
+    ]
+  },
+  {
+    "id": "G5-2.2-P-03",
+    "parent": null,
+    "unit": "5.1",
+    "type": "practice",
+    "prompt": [
+      "虛擬彈簧原長 90 mm，施加 12 N 後長 96 mm。假設伸長與力的大小成正比，分別預測 8 N 和 20 N 的伸長及總長。哪個結果涉及外推？要取得甚麼新讀數才能檢查它？",
+      "A simulated spring measures 90 mm at rest and 96 mm under 12 N. Assume extension is proportional to force magnitude. Predict extension and total length at 8 N and 20 N. Which estimate extrapolates? What new reading could check it?"
+    ],
+    "hint": [
+      "把未加力的長度寫在數表第一行。",
+      "Enter the unloaded length in the first row."
+    ]
+  },
+  {
+    "id": "G5-2.2-P-04",
+    "parent": null,
+    "unit": "5.1",
+    "type": "practice",
+    "prompt": [
+      "展廳平面圖中 2.4 cm 代表實際 6 m。長 13.5 m 的牆要畫多長？若印表機把兩個方向都縮至原來的 80%，重印後牆會有多長，比例尺又變成多少？",
+      "On an exhibition plan 2.4 cm represents 6 m. How long should a 13.5 m wall appear? If a printer reduces both dimensions to 80%, find the reprinted length and new scale."
+    ],
+    "hint": [
+      "比例尺的兩端要先轉成相同單位。",
+      "Express both sides of a scale in the same unit."
+    ]
+  },
+  {
+    "id": "G5-2.2-P-05",
+    "parent": null,
+    "unit": "5.1",
+    "type": "practice",
+    "prompt": [
+      "校園定向地圖上 1 cm 代表 75 m。沿可行路線量得 8.4 cm，讀數最多相差 0.2 cm。報告路程及範圍。若同學只量起終點直線，所得數字有何用途？列出兩個假設。",
+      "On a campus orienteering map 1 cm represents 75 m. A traced walk is 8.4 cm with a possible reading error of 0.2 cm either way. Report the distance and its range. How could a straight line between endpoints be useful? State two assumptions."
+    ],
+    "hint": [
+      "先在圖上找最短和最長的可能讀數，再換算。",
+      "Bound the readings on the map before converting."
+    ]
+  },
+  {
+    "id": "G5-2.2-P-06",
+    "parent": null,
+    "unit": "5.1",
+    "type": "practice",
+    "prompt": [
+      "五張方形貼紙的面積 A（cm²）為 1、4、9、16、25。機器掃過兩條相鄰邊的讀數 y（cm）為 2.1、3.9、6.0、8.1、9.9。畫 y 對 √A 的圖，估計過原點且令殘差平方和最小的斜率。這條最小二乘直線的每筆絕對誤差是否都不超過 0.15 cm？上限改為 0.10 cm 時呢？",
+      "Five square stickers have areas A of 1, 4, 9, 16 and 25 cm². A scanner reports 2.1, 3.9, 6.0, 8.1 and 9.9 cm along two adjacent edges. Plot y against √A and estimate the least-squares slope through zero. Do all errors meet a 0.15 cm absolute tolerance? What changes at 0.10 cm?"
+    ],
+    "hint": [
+      "每次只用一張貼紙。橫軸與縱軸各是甚麼單位？把每個點的誤差都列出來。",
+      "Keep each pair together. What units are on each axis? List every error."
+    ]
+  },
+  {
+    "id": "G5-2.2-P-07",
+    "parent": null,
+    "unit": "5.1",
+    "type": "practice",
+    "prompt": [
+      "虛擬拉力計的伸長 x（mm）為 1、2、3、4、5，力 F（N）為 7、12、17、22、27。用前四對作 F 對 x 過原點的最小二乘擬合，再預測第五對。所有點都要在 1 N 以內。若不通過，試加入固定偏移，建議一次檢查。",
+      "Virtual gauge extensions x are 1, 2, 3, 4 and 5 mm. Corresponding forces F are 7, 12, 17, 22 and 27 N. Fit F against x through zero by least squares on the first four pairs, then predict the fifth. Every error must be at most 1 N. If it fails, try a fixed offset and propose a check."
+    ],
+    "hint": [
+      "坐標軸的次序很重要。檢查相鄰讀數的差。",
+      "Axis order matters. Inspect consecutive differences."
+    ]
+  },
+  {
+    "id": "G5-2.2-P-08",
+    "parent": null,
+    "unit": "5.1",
+    "type": "practice",
+    "prompt": [
+      "3D 像素作品邊長 x 為 1、2、3、4、5 格，儲存量 y 為 2、16、54、128、234 點。只用前四件測試 y 與 x³ 的正比例，預測第五件。驗收容差為 2 點。應否以此公式報價？提出一項追查方法。",
+      "Voxel artworks of side x = 1, 2, 3, 4 and 5 cells use 2, 16, 54, 128 and 234 storage credits. Use the first four to test proportionality of y to x³. Predict the fifth with a tolerance of 2 credits. Would you use this rule to quote a price? Propose a follow-up."
+    ],
+    "hint": [
+      "先鎖定係數才看最後一件。誤差的正負有何意思？",
+      "Fix the coefficient before looking at the last item. What does the error sign mean?"
+    ]
+  },
+  {
+    "id": "G5-2.2-P-09",
+    "parent": null,
+    "unit": "5.1",
+    "type": "practice",
+    "prompt": [
+      "遊戲角色滑行的初速 v 為每秒 1、2、3、4、5 格，滑行距離 d 為 3、6、9、12、15 格。先用前四對擬合 d 與 v² 的過原點最小二乘直線，再預測第五對。與 d 正比於 v 比較，每點容差 1 格。如何用加倍速度快速分辨？",
+      "A game sprite glides 3, 6, 9, 12 and 15 cells from initial speeds v of 1, 2, 3, 4 and 5 cells per second. Fit distance d against v² through zero by least squares on the first four cases and predict the fifth. Compare with d proportional to v at a tolerance of one cell per reading. How could doubling speed discriminate?"
+    ],
+    "hint": [
+      "比較 v=2 和 v=4。兩個假設各要求距離放大多少？",
+      "Compare v=2 and v=4. How much should distance grow under each rule?"
+    ]
+  },
+  {
+    "id": "G5-2.2-P-10",
+    "parent": null,
+    "unit": "5.1",
+    "type": "practice",
+    "prompt": [
+      "正方形布景邊長 x 為 1、2、3、4、5 m，塗料用量 y 為 3.1、11.9、27.2、47.8、75.4 L。用前四對作 y 對 x² 的過原點最小二乘擬合，預測第五對。每一點誤差須不超過 0.5 L。比較保留兩位小數及保留完整係數的影響。",
+      "Square backdrops have sides x of 1, 2, 3, 4 and 5 m and use 3.1, 11.9, 27.2, 47.8 and 75.4 L of paint. Fit y against x² through zero by least squares on the first four pairs and predict the fifth. Every error must be within 0.5 L. Compare a coefficient rounded to two decimals with full precision."
+    ],
+    "hint": [
+      "先保留分數，再四捨五入，看看最大面積會放大多少差異。",
+      "Keep a fraction before rounding. Check the amplification at the largest area."
+    ]
+  },
+  {
+    "id": "G5-2.2-P-11",
+    "parent": null,
+    "unit": "5.1",
+    "type": "practice",
+    "prompt": [
+      "立方體遊戲檔案邊長 x 為 0、1、2、3、4 格，容量 y 為 1、1.5、5、14.5、33 MB。容差 0.6 MB。先只看第一點，判斷 y 是否可能與 x³ 成正比，再用前四點擬合含固定檔頭的模型，預測第五點。為何不可刪去零點？",
+      "Cube game files with side lengths x of 0, 1, 2, 3 and 4 cells occupy 1, 1.5, 5, 14.5 and 33 MB. Tolerance is 0.6 MB. Use just the first point to test whether y can be proportional to x³. Fit a model with a fixed header to the first four and predict the fifth. Why keep the zero input?"
+    ],
+    "hint": [
+      "不能除以零，不代表不能代入零。",
+      "Division by zero is undefined. Substitution may still work."
+    ]
+  },
+  {
+    "id": "G5-2.2-P-12",
+    "parent": null,
+    "unit": "5.1",
+    "type": "practice",
+    "prompt": [
+      "合成動畫的時間指標 x 為 0、1、2、3、4，亮度 y 為 1.5、4.1、11.1、30.1、81.9 點。用前四點作 y 對 exp(x) 的過原點最小二乘擬合，再預測第五點。每點容差 0.1 點。解釋新坐標的原點和 x=0 的差別。",
+      "An animation has time indices x = 0, 1, 2, 3, 4 and brightness y = 1.5, 4.1, 11.1, 30.1, 81.9 credits. Fit y against exp(x) through zero by least squares on the first four points and predict the fifth. Test a tolerance of 0.1 per point. Distinguish the new origin from x=0."
+    ],
+    "hint": [
+      "可用 Python 的 math.exp(x)。不要先把指數值四捨五入。",
+      "Use math.exp(x) in Python. Keep full precision in the exponential."
+    ]
+  },
+  {
+    "id": "G5-2.2-P-13",
+    "parent": null,
+    "unit": "5.1",
+    "type": "practice",
+    "prompt": [
+      "同一顆模擬恆星周圍，兩行星的週期平方與各自軌道半長軸的立方成正比，比例常數相同。甲的半長軸 4 單位，週期 16 天。乙的半長軸為 9 單位，週期多少天？若乙的半長軸上調 1%，週期會上調多少百分比？",
+      "Around one simulated star, the square of each orbital period is proportional to the cube of its semimajor axis, with the same constant. A has semimajor axis 4 units and period 16 days. B has semimajor axis 9 units. Estimate its period and the percentage increase if its semimajor axis increases by 1%."
+    ],
+    "hint": [
+      "兩式相除消去未知常數，選取有物理意義的平方根。",
+      "Divide the equations to cancel the constant and select a meaningful root."
+    ]
+  },
+  {
+    "id": "G5-2.2-P-14",
+    "parent": null,
+    "unit": "5.1",
+    "type": "open",
+    "prompt": [
+      "模擬遊戲中，角色收到停止訊號後維持原速直至反應，之後再滑 v²/4 格。速度 v（格/秒）為 2、2、6、6，對應反應時間（秒）為 1、2、2、3。設計分別量度平均反應時間及平均反應距離的試驗。以平均時間、平均距離及分速度平均時間預測 v=6 的總路程。另一次 v=6、反應 2.4 秒只作驗證。你會用哪種方法？",
+      "A game sprite maintains speed until it responds to a stop cue and then glides v²/4 cells. Speeds v in cells per second are 2, 2, 6 and 6 with response times of 1, 2, 2 and 3 seconds. Design tests for mean response time and mean response distance. Predict total travel at v=6 using pooled time, pooled distance and speed-specific time. Reserve a new v=6 trial with a 2.4-second response for validation. Which method would you use?"
+    ],
+    "hint": [
+      "表中分開時間、反應段、滑行段。考慮如何隨機安排先後次序。",
+      "Separate time, response travel and glide. Consider randomizing the trial order."
+    ]
+  },
+  {
+    "id": "G5-2.2-P-15",
+    "parent": null,
+    "unit": "5.1",
+    "type": "open",
+    "prompt": [
+      "遊戲引擎的虛擬煞車以 a=min(pA,H)/m 定義最大減速。p 是設定強度，A 是方格面積，H 是驅動上限，m 是角色質量。全部量為正的遊戲數值。對 m=1、2、4 都要 a=3，且 p≤3、A≤6、H≤12。給出以固定 p 或固定 A 為主的兩套設計，列表驗證。若 H 的上限降至 10，能否保持目標？",
+      "A game defines maximum deceleration by a=min(pA,H)/m. Here p is a strength setting, A is tile area, H is actuator capacity and m is avatar mass. All are positive game values. Target a=3 for m=1, 2 and 4, with p≤3, A≤6 and H≤12. Design and tabulate two rules, one fixing p and one fixing A. Is the target feasible if the cap on H drops to 10?"
+    ],
+    "hint": [
+      "先求每個質量需要的分子，再檢查兩個限制誰先起作用。",
+      "Find the numerator required for each mass. Then identify the binding constraint."
+    ]
+  },
+  {
+    "id": "G5-2.2-J-01",
+    "parent": null,
+    "unit": "5.1",
+    "type": "comprehensive",
+    "prompt": [
+      "為虛擬展品懸架寫一份校準報告。承重 m=0、1、2、3、4、5 kg 時，彈簧長 L=88、86.2、83.9、82.0、80.1、79.0 mm。把首五筆用於校準，末筆留作驗證。畫壓縮量對質量的圖，估計比例常數，與含截距的直線比較。每點容差 0.25 mm。建議可報告的範圍，並設計下一輪虛擬觀測。",
+      "Write a calibration report for a virtual display suspension. Loads m of 0, 1, 2, 3, 4 and 5 kg give lengths L of 88, 86.2, 83.9, 82.0, 80.1 and 79.0 mm. Calibrate with the first five, reserving the last. Graph compression against mass, estimate the proportionality constant and compare an affine line. Use a 0.25 mm tolerance per point. Recommend a reporting range and design further virtual measurements."
+    ],
+    "hint": [
+      "先選壓縮量的正方向，再決定如何使用無負載讀數。兩條線共用同一保留點。",
+      "Choose a sign for compression and decide how to use the unloaded reading. Both lines must share a holdout."
+    ]
+  },
+  {
+    "id": "G5-2.2-J-02",
+    "parent": null,
+    "unit": "5.1",
+    "type": "comprehensive",
+    "prompt": [
+      "設計約十分鐘的胡克定律研究短講並附短論文。查閱可靠的大學物理教材，交代來源、回復力的方向及量綱。虛擬彈簧的位移 x（cm）為 −4、−2、0、1、3、4，回復力 F（N）為 6.1、3.9、0、−2.1、−5.9、−6。程式說明標稱剛度 2 N/cm，可能把回復力大小限制於 6 N。用每點 0.2 N 容差檢查兩種說法，配圖、列出新測試並預備一個觀眾問題。",
+      "Prepare a roughly ten-minute research talk and a short paper on Hooke’s law. Cite a reliable university physics text. Discuss restoring direction and dimensions. Virtual displacements x in cm are −4, −2, 0, 1, 3, 4 with restoring forces F in N of 6.1, 3.9, 0, −2.1, −5.9, −6. The simulator specifies nominal stiffness 2 N/cm and an optional 6 N magnitude cap. Test both rules with tolerance 0.2 N per observation. Include a graph, a new test and an audience question."
+    ],
+    "hint": [
+      "先用一對正負位移辨認方向，分開文獻的內容和模擬程式的設定。",
+      "Use opposite displacements to inspect direction. Separate published physics from the simulator settings."
+    ]
+  }
+]

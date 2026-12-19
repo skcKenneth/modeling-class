@@ -1,0 +1,324 @@
+[
+  {
+    "id": "J-05.T-Q01",
+    "parent": null,
+    "unit": "10.1",
+    "type": "practice",
+    "prompt": [
+      "美術社的虛擬色池起初有 120 格。每秒有 Q 格流入，每格帶 1 色分，同時有 Q 格按池內平均密度流出。Q 是正常數，色分即時混勻。以 t 秒時每格色分 C(t) 追蹤畫面何時變淡，再改動容量規則。",
+      "An art club simulates a pool of 120 cells. Each second Q cells enter with one colour point per cell and Q leave at the current mean density. Q is a positive constant and mixing is instant. Track the points per cell C(t) after t seconds to predict fading, then change the capacity rule."
+    ],
+    "hint": [
+      "畫兩欄，分別記錄格數及色分總量。",
+      "Track cells and total points in separate columns."
+    ]
+  },
+  {
+    "id": "J-05.T-Q01-P01",
+    "parent": "J-05.T-Q01",
+    "unit": "10.1",
+    "type": "practice",
+    "prompt": [
+      "若格數固定，C(0)=c₀>1，從一小段時間的收支推導變化率，求 C(t) 和長時間極限。",
+      "At fixed size, C(0)=c₀>1. Derive the rate from a short interval balance. Find C(t) and its long-run limit."
+    ],
+    "hint": [
+      "哪一個差值的減少率與差值本身成正比？",
+      "Which gap shrinks at a rate proportional to itself?"
+    ]
+  },
+  {
+    "id": "J-05.T-Q01-P02",
+    "parent": "J-05.T-Q01",
+    "unit": "10.1",
+    "type": "practice",
+    "prompt": [
+      "同一固定容量實驗錄得 C(4)=9、C(12)=5。求 Q、c₀ 及 C 首次降至 2 的時刻，回代檢查。",
+      "In the same fixed-size run C(4)=9 and C(12)=5. Find Q, c₀ and the first time C falls to 2. Check by substitution."
+    ],
+    "hint": [
+      "先比較兩次讀數與輸入值的距離。",
+      "Compare the two distances from the input value first."
+    ]
+  },
+  {
+    "id": "J-05.T-Q01-P03",
+    "parent": "J-05.T-Q01",
+    "unit": "10.1",
+    "type": "practice",
+    "prompt": [
+      "沿用估出的 Q、c₀，另從零時開始每秒多減 b=Q/3 格。甲只減格數，該批色分全留在池中。乙連同當時平均密度的色分一起移走。分別求兩條密度曲線及適用時段，比較臨近空池的行為。",
+      "Keep the fitted Q and c₀. From time zero remove another b=Q/3 cells per second. In A all points from these cells stay in the pool. In B they leave at the current mean density. Find both density curves and their domains. Compare behaviour just before emptying."
+    ],
+    "hint": [
+      "先寫總量的變化率，再把格數和密度的乘積展開微分。",
+      "Write the total rate first, then differentiate the product of size and density."
+    ]
+  },
+  {
+    "id": "J-05.T-Q02",
+    "parent": null,
+    "unit": "10.3",
+    "type": "open",
+    "prompt": [
+      "展品的光度紀錄從啟動值 40 開始，零時讀到 24，兩分鐘後讀到 16。瞬時變化率等於光度 y 與背景 a 的差乘以 −k，k 為正常數，時間以分鐘計。比較兩個背景模型各自推回的啟動時間，建議還要記甚麼。",
+      "A display starts at brightness 40. The log shows 24 at time zero and 16 two minutes later. The rate of change equals −k times the difference between brightness y and background a. Time is in minutes and k is a positive constant. Infer the starting time under two background models and recommend another measurement."
+    ],
+    "hint": [
+      "把兩段時間畫在同一條時間軸上。哪些量可以各自重新估計？",
+      "Put both periods on a single timeline. Which quantities can be re-estimated separately?"
+    ]
+  },
+  {
+    "id": "J-05.T-Q02-P01",
+    "parent": "J-05.T-Q02",
+    "unit": "10.3",
+    "type": "practice",
+    "prompt": [
+      "背景由啟動至第 2 分鐘一直是 8，求 k 和啟動時刻。用負時間表示零時以前。",
+      "Background stays at 8 from startup to minute 2. Find k and the starting time. Use negative times before zero."
+    ],
+    "hint": [
+      "先從兩次已知讀數求每分鐘保留的差值比例。",
+      "Use the two logged values to find the fraction of the gap remaining per minute."
+    ]
+  },
+  {
+    "id": "J-05.T-Q02-P02",
+    "parent": "J-05.T-Q02",
+    "unit": "10.3",
+    "type": "practice",
+    "prompt": [
+      "另一假設是零時前背景為 8，其後至第 2 分鐘按 a(t)=8+t 改變。重新估 k 和啟動時刻，解釋為何只知道背景兩端值仍有疑問。",
+      "Alternatively, background is 8 until time zero and follows a(t)=8+t until minute 2. Refit k and the starting time. Explain the uncertainty if only the background endpoints are known."
+    ],
+    "hint": [
+      "試把 y−a 當成新變量。它的導數包括背景的斜率。",
+      "Use y−a as a new variable. Its derivative includes the background slope."
+    ]
+  },
+  {
+    "id": "J-05.T-Q03",
+    "parent": null,
+    "unit": "10.3",
+    "type": "open",
+    "prompt": [
+      "某校繪圖社推廣一款排版工具。起初有 10 人使用，沒有人退出。以連續量 n(t) 近似第 t 週的使用人數。比較三套推廣規則達到 50 人所需時間，指出各自何時不適用。",
+      "A school design club introduces a layout tool. Ten students use it initially and nobody leaves. Use a continuous count n(t) at week t. Compare time to 50 users under three promotion rules and identify when each rule breaks down."
+    ],
+    "hint": [
+      "先問誰可以帶來新使用者，再問還有多少人可加入。",
+      "Ask who can bring in new users and how many can still join."
+    ]
+  },
+  {
+    "id": "J-05.T-Q03-P01",
+    "parent": "J-05.T-Q03",
+    "unit": "10.3",
+    "type": "practice",
+    "prompt": [
+      "假設可一直找到新同學，每週新增率為當時使用人數的 0.4 倍。求 n(t) 及達標時間。何時會超過 100？",
+      "Suppose new contacts are unlimited. The weekly addition rate is 0.4 times the current count. Find n(t) and the target time. When does the count exceed 100?"
+    ],
+    "hint": [
+      "把相對增長率寫成對數的變化率。",
+      "Express relative growth as a logarithmic rate."
+    ]
+  },
+  {
+    "id": "J-05.T-Q03-P02",
+    "parent": "J-05.T-Q03",
+    "unit": "10.3",
+    "type": "practice",
+    "prompt": [
+      "若全社只有 100 人，將上一問的速率乘以尚未使用的比例。求 n(t) 及達標時間，檢查接近全員使用時的速率。",
+      "With 100 members, multiply the first rate by the fraction who have yet to adopt. Find n(t) and time to target. Check the rate near full adoption."
+    ],
+    "hint": [
+      "試用使用人數與餘下人數的比。",
+      "Try the ratio of users to remaining members."
+    ]
+  },
+  {
+    "id": "J-05.T-Q03-P03",
+    "parent": "J-05.T-Q03",
+    "unit": "10.3",
+    "type": "practice",
+    "prompt": [
+      "保留第 2 問規則，另加每週為尚未使用人數 0.1 倍的宣傳加入率。求 n(t) 及達標時間。若改由零人起步，三個模型有何分別？",
+      "Keep the second rule and add a publicity rate of 0.1 times the remaining count per week. Find n(t) and time to target. Compare all three models if the initial count is zero."
+    ],
+    "hint": [
+      "先把速率中共同的餘下人數因子抽出。",
+      "Factor out the remaining count in the combined rate."
+    ]
+  },
+  {
+    "id": "J-05.T-Q04",
+    "parent": null,
+    "unit": "10.5",
+    "type": "open",
+    "prompt": [
+      "在長 L 的動畫中，兩條色帶每秒分別送 p、q 格。甲由左向右，左端每格 a 分。乙由右向左，右端每格 b 分，a>b≥0。各位置的穩定密度為 u、v。每秒每單位長由甲轉給乙的分數為 k(u−v)，L、p、q、k 皆正。求每秒轉分總量，處理 p=q，並與乙也從左端以 b 分進入的版本比較。用 L=2、p=q=4、k=2、a=9、b=1 核對兩個出口。",
+      "Two animated strips of length L move p and q cells per second. A moves right from the left inlet at a points per cell. B moves left from the right inlet at b points per cell, with a>b≥0. The steady densities are u and v. Transfer from A to B per second per unit length is k(u−v), with L, p, q and k positive. Find total transfer per second, including p=q. Compare a version in which B also enters from the left at b. Check both outlets using L=2, p=q=4, k=2, a=9, b=1."
+    ],
+    "hint": [
+      "為兩條色帶共用向右的座標，分別標出一小段的入端與出端。哪一個端點的密度仍未知？",
+      "Use one rightward coordinate. Identify the entrance and exit of a short piece on each strip. Which endpoint density remains unknown?"
+    ]
+  },
+  {
+    "id": "J-05.T-Q05",
+    "parent": null,
+    "unit": "10.3",
+    "type": "comprehensive",
+    "prompt": [
+      "校園遊戲最初有 100 枚虛擬圖章，每枚值 1 分。用連續量 n(t)、w(t) 表示 t 分鐘後的未兌換枚數與每枚分值。未兌換圖章自然消失的速率為當時枚數的 1 倍每分鐘。每枚每分鐘按 6w^(2/3) 加分，按 3w 減分。遊戲設計組要決定何時開始自動兌換及選用哪個檔位。交一份短論文，附可重跑表格和敏感度檢查。",
+      "A school game starts with 100 virtual stamps worth one point each. Continuous variables n(t) and w(t) represent unredeemed count and individual value after t minutes. Unredeemed stamps fade at a relative rate of 1 per minute. Each stamp gains 6w^(2/3) and loses 3w points per minute. Decide when to start automatic redemption and which setting to use. Submit a short paper with a reproducible table and a sensitivity check."
+    ],
+    "hint": [
+      "先想立即兌換和無限等候各會損失甚麼。分清每分鐘得分和累計得分。",
+      "Identify what is lost by redeeming immediately or waiting indefinitely. Distinguish points per minute from cumulative points."
+    ]
+  },
+  {
+    "id": "J-05.T-Q05-P01",
+    "parent": "J-05.T-Q05",
+    "unit": "10.3",
+    "type": "practice",
+    "prompt": [
+      "在尚未兌換時列出並解兩條速率方程，檢查初值及長時間行為。解釋為何每枚分值增加未必使總值增加。",
+      "Before redemption, formulate and solve the two rate equations. Check initial and limiting values. Explain why a rising individual value need not raise total value."
+    ],
+    "hint": [
+      "以每枚分值的立方根代表圖章邊長，研究它的變化。",
+      "Use the cube root of individual value as a stamp side length and study its change."
+    ]
+  },
+  {
+    "id": "J-05.T-Q05-P02",
+    "parent": "J-05.T-Q05",
+    "unit": "10.3",
+    "type": "practice",
+    "prompt": [
+      "在 T≥0 分鐘啟動後，除自然消失外每分鐘另兌換 En 枚，E 只能固定選 1 或 2，分值規則不變。求使啟動後全部累計得分最大的 T、E，再與只求啟動瞬間得分率最高的策略比較。",
+      "From T≥0 minutes onward, in addition to fading, redeem at rate En stamps per minute. Choose E fixed at either 1 or 2. The value rule stays unchanged. Maximise all future cumulative points over T and E. Compare with maximising the rate at activation alone."
+    ],
+    "hint": [
+      "以啟動後經過的時間為積分變量。先固定檔位，整理各個指數項。",
+      "Integrate over elapsed time since activation. Hold the setting fixed and collect exponential terms."
+    ]
+  },
+  {
+    "id": "J-05.T-Q06",
+    "parent": null,
+    "unit": "10.3",
+    "type": "comprehensive",
+    "prompt": [
+      "一幅動畫的圓從原點 O 向外擴張，t 秒時半徑為 t 格。畫筆從 A=(8,0) 出發，速率恆為 √5 格每秒。先直線走到某一時刻的圓周上一點 P，此後貼著移動圓周逆時針掃過整整一圈，讓每個方向都著色。比較允許在 P 轉角和要求方向連續的兩種方案，交一份帶路線圖、驗算和速率敏感度的短論文。",
+      "An animated circle centred at O expands to radius t cells at t seconds. A brush starts at A=(8,0) and moves at √5 cells per second. Travel straight to a point P on the circle at arrival, then stay on the moving rim for exactly one counterclockwise turn, colouring every direction. Compare a corner allowed at P with a continuous heading. Submit a short paper with a path plot, checks and sensitivity to speed."
+    ],
+    "hint": [
+      "任選一個方向。畫筆通過它時還需要符合哪一個半徑條件？",
+      "Pick a direction. What radius must the brush have when it passes that direction?"
+    ]
+  },
+  {
+    "id": "J-05.T-Q06-P01",
+    "parent": "J-05.T-Q06",
+    "unit": "10.3",
+    "type": "practice",
+    "prompt": [
+      "以 OA 為零角。證明所有可選 P 在同一圓周上，從徑向及切向速率推導著色曲線的極座標式，畫一條例線並解釋為何有限時間可完成。",
+      "Measure angles from OA. Prove the possible joining points lie on one circle. Use radial and tangential speeds to derive the polar equation, draw one path and justify completion in finite time."
+    ],
+    "hint": [
+      "到達 P 的時間同時決定了 OP 和 AP。畫一個極小的直角三角形，把弧長分成兩個方向。",
+      "The same arrival time sets OP and AP. Sketch a small right triangle to resolve the displacement into two components."
+    ]
+  },
+  {
+    "id": "J-05.T-Q06-P02",
+    "parent": "J-05.T-Q06",
+    "unit": "10.3",
+    "type": "practice",
+    "prompt": [
+      "要求在 P 的前後速度向量相同，找出接點和路線。若改順時針，接點如何改變？",
+      "Require equal velocity vectors on either side of P. Find the join and path. What changes if the turn is clockwise?"
+    ],
+    "hint": [
+      "將直線段的速度投影到 OP 方向，再檢查切向分量的正負。",
+      "Project the straight velocity onto OP and check the sign of the tangential component."
+    ]
+  },
+  {
+    "id": "J-05.T-Q06-P03",
+    "parent": "J-05.T-Q06",
+    "unit": "10.3",
+    "type": "practice",
+    "prompt": [
+      "在題定直線加一圈的路線中容許轉角，求最短總長與相應接點。與平滑路線比較總長和時間，並把速率改成每秒 √10 格再核對。",
+      "Within the stated family of a straight segment and one turn, allow a corner. Find the minimum total length and its joining point. Compare total length and duration with the smooth route. Repeat at √10 cells per second."
+    ],
+    "hint": [
+      "完成一圈後，半徑是接點半徑的多少倍？哪一點距離 O 最近？",
+      "By what factor does one turn enlarge the joining radius? Which point is closest to O?"
+    ]
+  },
+  {
+    "id": "J-05.T-Q07",
+    "parent": null,
+    "unit": "10.2",
+    "type": "open",
+    "prompt": [
+      "電子字庫上限 K=1000，初有 10 個詞條，畫面從 200 條起顯示進度。早期記錄看似每隔相近時段就加倍，後期逐漸飽和。把條目數 x 當成連續量，時間以週計。比較兩個增長模型並提出一項能區分它們的觀察。",
+      "A digital lexicon holds up to K=1000 entries and starts at 10. A progress display becomes visible at 200. Early counts seem to double at similar intervals, then level off. Treat count x as continuous and measure time in weeks. Compare two growth laws and propose an observation that could distinguish them."
+    ],
+    "hint": [
+      "先對齊兩模型的起始條件和斜率。哪一個量可從曲線的斜率讀出？",
+      "Match initial conditions and slopes. What quantity can be read from the slope of a curve?"
+    ]
+  },
+  {
+    "id": "J-05.T-Q07-P01",
+    "parent": "J-05.T-Q07",
+    "unit": "10.2",
+    "type": "practice",
+    "prompt": [
+      "分別用 logistic 方程 x′=r x(1−x/K) 和 Gompertz 方程 x′=−λ x ln(x/K)，各令初始速率為每週 5 條。求兩條曲線、首次顯示時間和增速最大的條目數，檢查初期能否近似固定間隔加倍。",
+      "Use logistic x′=r x(1−x/K) and Gompertz x′=−λ x ln(x/K). Set each initial rate to 5 entries per week. Find the curves, first display times and counts at maximum growth. Check whether initial doubling intervals are approximately constant."
+    ],
+    "hint": [
+      "試算由 10 到 20 和由 20 到 40 的時間。對第二條方程考慮對數差。",
+      "Compare times from 10 to 20 and from 20 to 40. Consider a logarithmic gap for the second equation."
+    ]
+  },
+  {
+    "id": "J-05.T-Q07-P02",
+    "parent": "J-05.T-Q07",
+    "unit": "10.2",
+    "type": "practice",
+    "prompt": [
+      "在 Usher 模型 x′=a x[1−(x/K)^α]/α 中，a>0、α>0。說明如何得到上一問兩種模型，交代 a 的選法和 α 趨近零的過程。",
+      "For the Usher model x′=a x[1−(x/K)^α]/α with a>0 and α>0, recover both laws. Explain how to choose a and handle α tending to zero."
+    ],
+    "hint": [
+      "把冪寫成含 ln(x/K) 的指數，檢查哪些步驟要求 x>0。",
+      "Express the power using an exponential with ln(x/K). Which steps require x>0?"
+    ]
+  },
+  {
+    "id": "J-05.T-Q08",
+    "parent": null,
+    "unit": "10.2",
+    "type": "practice",
+    "prompt": [
+      "另一個模擬字庫遵從 θ-logistic 方程 x′=r x[1−(x/K)^θ]，r、K、θ 均正，x(0) 在 0 與 K 之間。以 θ=1 為基準，比較 0<θ<1 和 θ>1 的增長速率圖、同一初值的時間曲線、平衡點及增速最大的位置。取 K=1000、r=0.5 每週、x(0)=10，對 θ=0.5、1、2 作圖核對。若另把 θ 設為 0，會否直接得到 Gompertz 方程？",
+      "Another simulated lexicon follows θ-logistic growth x′=r x[1−(x/K)^θ] with positive r, K and θ and a starting count strictly between 0 and K. Relative to θ=1, compare 0<θ<1 and θ>1 using rate graphs, trajectories from the same start, equilibria and peak growth locations. Plot K=1000, r=0.5 per week, x(0)=10 and θ=0.5, 1, 2. Would setting θ to zero directly give Gompertz growth?"
+    ],
+    "hint": [
+      "固定 x 比較速率，再比較達到同一條目數所需的時間。檢查方程有沒有除以形狀參數。",
+      "Hold x fixed to compare rates, then compare times to the same count. Check whether the rate is divided by the shape parameter."
+    ]
+  }
+]

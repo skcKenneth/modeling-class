@@ -1,0 +1,324 @@
+[
+  {
+    "id": "J-05.T-Q09",
+    "parent": null,
+    "unit": "10.3",
+    "type": "practice",
+    "prompt": [
+      "排印室停止收件。剩餘工作量 x（頁當量，可分割）每分鐘以 6x/(12+x) 的速率減少，x(0)=b>0。畫變化率對工作量及工作量對時間的草圖。推導由 b 降至 c（0 < c < b）所需的時間，判斷能否在有限時間內歸零。",
+      "The print room closes intake. Remaining work x in divisible page equivalents decreases at 6x/(12+x) per minute, with x(0)=b>0. Sketch rate of change against work and work against time. Derive the time from b to c for 0 < c < b. Can the backlog reach exactly zero in finite time?"
+    ],
+    "hint": [
+      "把速率倒轉成每頁所需時間，再看最後幾頁有甚麼不同。",
+      "Turn the speed into time per page and examine the last few pages."
+    ]
+  },
+  {
+    "id": "J-05.T-Q09-P01",
+    "parent": "J-05.T-Q09",
+    "unit": "10.3",
+    "type": "practice",
+    "prompt": [
+      "剩 1 頁當量時，用小工作量近似求隨時間變化的公式，估計減至 0.5 所需時間，再與原式比較。哪個預測較早？",
+      "At one page equivalent, use a small-load approximation to find work as a function of time. Estimate time to 0.5 and compare with the original. Which predicts an earlier arrival?"
+    ],
+    "hint": [
+      "比較分母兩項，再檢查近似速率的大小。",
+      "Compare the two denominator terms and check how fast the approximation runs."
+    ]
+  },
+  {
+    "id": "J-05.T-Q09-P02",
+    "parent": "J-05.T-Q09",
+    "unit": "10.3",
+    "type": "practice",
+    "prompt": [
+      "由 240 降到 120 頁當量時，推導大工作量近似的公式，核對預計時間，說明為何不能沿用至歸零。",
+      "For a fall from 240 to 120 page equivalents, derive a large-load approximation. Check the estimated time and explain why it cannot be used all the way to zero."
+    ],
+    "hint": [
+      "先把分子分母同除以工作量，再想想負值是否有意義。",
+      "Divide numerator and denominator by work and decide whether negative values have meaning."
+    ]
+  },
+  {
+    "id": "J-05.T-Q10",
+    "parent": null,
+    "unit": "10.3",
+    "type": "comprehensive",
+    "prompt": [
+      "校展模擬器先令光點由靜止作直線加速，再切換至圓軌畫圖，切換不改速率。全用虛擬單位。光點核心權重為 1，加速包權重的 1/5 是外框，其餘是可放出的亮片。放出時亮片相對光點向後速率為 2，外框脫離時無相對速度。直線段無外力，總動量守恆。寫短論文比較單包、連續移框和分包，為校展選擇方案並測試計分改變的影響。",
+      "A school exhibit simulator accelerates a dot from rest along a line, then switches to a circular drawing mode without changing speed. All units are fictional. Core weight is 1. A fifth of each pack is frame, the rest releasable glitter. Glitter leaves backwards at speed 2 relative to the dot. Frames detach with zero relative speed. On the line there is no external force and total momentum is conserved. Write a short paper comparing a single pack, continuous frame removal and separate packs. Recommend a design and test a scoring change."
+    ],
+    "hint": [
+      "畫兩張圖，一張記圓軌所需速率，一張只記直線上每次移除前後的權重。",
+      "Draw separate diagrams for the circular target speed and the weights before and after each removal on the line."
+    ]
+  },
+  {
+    "id": "J-05.T-Q10-P01",
+    "parent": "J-05.T-Q10",
+    "unit": "10.3",
+    "type": "practice",
+    "prompt": [
+      "圓軌模式在半徑 r 的向心加速度為 4(6/r)²，勻速圓周運動需要 v²/r。推導速率隨半徑的公式，在 r=9 時目標是多少？",
+      "Circular mode supplies inward acceleration 4(6/r)² at radius r. Uniform circular motion requires v²/r. Derive speed as a function of radius and find the target at r=9."
+    ],
+    "hint": [
+      "速率取非負根，代回時檢查兩個加速度。",
+      "Take the nonnegative speed and check both accelerations by substitution."
+    ]
+  },
+  {
+    "id": "J-05.T-Q10-P02",
+    "parent": "J-05.T-Q10",
+    "unit": "10.3",
+    "type": "practice",
+    "prompt": [
+      "直線段只放亮片。用「權重乘速度」記動量。設光點連餘下物品重 m、速率 v，寫出釋出微量亮片前後的平衡，推導由 m₀ 減至 m 的速率增量。指出兩個影響增量的因素。",
+      "On the line release glitter only. Momentum is weight times velocity. The dot and remaining items have weight m and speed v. Balance momentum before and after a tiny release. Derive the gain in speed from weight m₀ to m and identify two factors controlling it."
+    ],
+    "hint": [
+      "先把亮片相對速度改寫成在畫面上看到的速度。",
+      "First express the glitter velocity in screen coordinates."
+    ]
+  },
+  {
+    "id": "J-05.T-Q10-P03",
+    "parent": "J-05.T-Q10",
+    "unit": "10.3",
+    "type": "practice",
+    "prompt": [
+      "單包重 B>0，放光亮片才移框。先把核心權重暫設為 0 求移框前速率，再說明核心恢復為 1 後能否達標。",
+      "A single pack weighs B>0. The frame stays until all glitter is gone. Temporarily use zero core weight to bound speed before frame removal. Can a core of weight 1 attain the target?"
+    ],
+    "hint": [
+      "比較保留外框時的初末權重比，零核心只用作比較。",
+      "Compare initial to final weight with the frame attached. The empty core is a benchmark only."
+    ]
+  },
+  {
+    "id": "J-05.T-Q10-P04",
+    "parent": "J-05.T-Q10",
+    "unit": "10.3",
+    "type": "practice",
+    "prompt": [
+      "理想模式每移去 5 份權重，同時包含 4 份亮片、1 份外框。推導速率增量，求只餘核心時恰達標的初始總重，與單包比較。",
+      "In ideal mode each five parts removed together contain four parts glitter and one part frame. Derive the gain and find the starting weight that reaches the target with only the core left. Compare with one pack."
+    ],
+    "hint": [
+      "分別記錄兩種離開物件相對光點的動量。",
+      "Track the momentum of each released component relative to the dot."
+    ]
+  },
+  {
+    "id": "J-05.T-Q10-P05",
+    "parent": "J-05.T-Q10",
+    "unit": "10.3",
+    "type": "practice",
+    "prompt": [
+      "依次使用 n=2、3 或 4 包，每包重量是核心連尚未使用各包總重的 k 倍，各包的 k 相同且可連續調節。一包用盡即移框。各求恰達標所需 k 和初始總重。只在這三個選項中最小化「初始總重加每包 3 分」，再改為每包 1 分。何時應改選？",
+      "Use n=2, 3 or 4 packs in order. Each pack weighs k times the combined weight of the core and all packs used later, with the same continuously adjustable k. Detach each spent frame immediately. Find k and starting weight for each design at target. Among these three minimise starting weight plus 3 points per pack, then try 1 point per pack. When should the choice change?"
+    ],
+    "hint": [
+      "從最後一包往回計，分清加速結束和移框之後的重量。",
+      "Work backwards from the last pack. Distinguish weight at the end of acceleration from weight after detachment."
+    ]
+  },
+  {
+    "id": "J-05.T-Q11",
+    "parent": null,
+    "unit": "10.5",
+    "type": "open",
+    "prompt": [
+      "校刊把草稿、排版稿、刊出版面換算成非負活動量 x、y、z。每週每單位草稿自行增加 3，草稿以總率 xy 轉成排版稿。排版轉刊出的總率為 yz。排版稿和刊出版面各按本身數量等速率退出。建立兩個連續模型，第二個另扣草稿擁擠損失 x²。找齊非負平衡，說明何時三層可以並存，並設計一項可分辨兩模型的觀察。",
+      "A school magazine represents drafts, layouts and published pages by nonnegative activity levels x, y and z. Drafts grow at 3 per unit per week. Drafts convert to layouts at total rate xy and layouts to published pages at yz. Layouts and published pages each exit at a rate equal to their own level. Build two continuous models, with an additional draft congestion loss x² in the second only. Find all nonnegative equilibria. When can all three coexist? Propose an observation distinguishing the models."
+    ],
+    "hint": [
+      "先令一層為零，再試三層皆正。同一筆轉換要在兩層反向記帳。",
+      "Start with an empty layer, then try three positive layers. Every conversion appears with opposite signs."
+    ]
+  },
+  {
+    "id": "J-05.T-Q12",
+    "parent": null,
+    "unit": "10.2",
+    "type": "open",
+    "prompt": [
+      "素材總庫有 60 款圖示，分站已有 30 款。用連續量 x 表示分站款數。每週新增率為缺少款數的 0.2 倍，移除率可能為 0.1x，亦可能為 x²/300。建立兩個模型，判斷款數會否越界、長期穩定值和初期變化。只看第一刻的斜率能辨別模型嗎？另設一項有效的檢查。",
+      "A central collection holds 60 icons. A branch starts with 30. Approximate its count by a continuous x. The weekly addition rate is 0.2 times the missing count. Removal is either 0.1x or x²/300. Build both models, checking range, long-run stability and initial change. Can the initial slope alone distinguish them? Design another effective check."
+    ],
+    "hint": [
+      "在 0、30、60 代入兩個淨變化率，再比較平衡點兩側的正負。",
+      "Evaluate both net rates at 0, 30 and 60. Compare their signs on both sides of equilibrium."
+    ]
+  },
+  {
+    "id": "J-05.T-Q13",
+    "parent": null,
+    "unit": "10.3",
+    "type": "practice",
+    "prompt": [
+      "展板每小時分配 12 點亮度給 V 個等效格。每格的亮度指數 g 初值為 0，每小時增加 12/V、衰減 g/2。增加格數只改變日後分配。寫出方程，對下列三種安排區分真正的平衡與隨時間接近的極限，並解釋初值誤差會否消失。",
+      "A display shares 12 brightness points per hour among V equivalent tiles. The brightness index g per tile starts at 0. It gains 12/V and loses g/2 per hour. Extra tiles affect only future allocations. Write the equation. For the three schedules distinguish an equilibrium from a limiting value and explain what happens to initial brightness errors."
+    ],
+    "hint": [
+      "把兩條採用相同格數安排但起點不同的方程相減。",
+      "Subtract two equations with the same tile schedule but different starting values."
+    ]
+  },
+  {
+    "id": "J-05.T-Q13-P01",
+    "parent": "J-05.T-Q13",
+    "unit": "10.3",
+    "type": "practice",
+    "prompt": [
+      "若 V 固定為 4，求 g(t)、平衡及由零出發首次達平衡值一半的時間。",
+      "With V fixed at 4, find g(t), the equilibrium and the time from zero to half that value."
+    ],
+    "hint": [
+      "把未知量平移至平衡點，留意指數的時間尺度。",
+      "Shift the unknown by its equilibrium and check the exponential time scale."
+    ]
+  },
+  {
+    "id": "J-05.T-Q13-P02",
+    "parent": "J-05.T-Q13",
+    "unit": "10.3",
+    "type": "practice",
+    "prompt": [
+      "若 V(0)=4 且每小時增加 1，聯立系統有平衡嗎？證明 g 的長期極限，說明為何起初的走勢可能誤導。",
+      "If V(0)=4 and V rises by 1 per hour, does the joint system have an equilibrium? Prove the limit of g. How might its early trend mislead?"
+    ],
+    "hint": [
+      "在較晚時刻截斷，把其後的輸入以一個小常數作上界。",
+      "Choose a late cut-off and bound all subsequent input by a small constant."
+    ]
+  },
+  {
+    "id": "J-05.T-Q13-P03",
+    "parent": "J-05.T-Q13",
+    "unit": "10.3",
+    "type": "practice",
+    "prompt": [
+      "若 V(0)=4，V 每小時的增量率等於與 8 的差距的一半，求 V(t)、聯立平衡及穩定性。比較三種安排的長期亮度。",
+      "Let V(0)=4. Its hourly growth rate equals half its gap from 8. Find V(t), the joint equilibrium and its stability. Compare long-run brightness across all schedules."
+    ],
+    "hint": [
+      "先處理格數，再看輸入率與最終輸入率的差是否趨零。",
+      "Solve for the tile count first. Check whether input approaches its final rate."
+    ]
+  },
+  {
+    "id": "J-05.T-Q14",
+    "parent": null,
+    "unit": "10.2",
+    "type": "practice",
+    "prompt": [
+      "學校雲端空間總額 U 與帳戶數 N 均為正連續量。每戶配額 x=U/N，以格為單位。每月相對增長率分別為 k(x)=0.12+0.01x 和 r(x)=0.06+0.02x。由配額角度解釋擴容和開戶如何互相影響。",
+      "School cloud space U and account count N are positive continuous quantities. The allocation x=U/N is measured in slots per account. Monthly relative growth rates are k(x)=0.12+0.01x and r(x)=0.06+0.02x respectively. Explain how expansion and enrolment interact through the allocation."
+    ],
+    "hint": [
+      "同時觀察分子和分母。相對增長率是變化率除以現值。",
+      "Watch both numerator and denominator. Relative growth is the rate of change divided by the current level."
+    ]
+  },
+  {
+    "id": "J-05.T-Q14-P01",
+    "parent": "J-05.T-Q14",
+    "unit": "10.2",
+    "type": "practice",
+    "prompt": [
+      "推導 x 的變化率和嚴格上升的瞬時條件，計算 x=4 時的配額變化率。",
+      "Derive the rate of change of x and the condition for a strictly positive instantaneous slope. Evaluate the rate at x=4."
+    ],
+    "hint": [
+      "可以求 ln x 的導數，最後要換回每月格數。",
+      "Differentiate ln x and convert back to slots per month."
+    ]
+  },
+  {
+    "id": "J-05.T-Q14-P02",
+    "parent": "J-05.T-Q14",
+    "unit": "10.2",
+    "type": "practice",
+    "prompt": [
+      "畫兩條增長率曲線，求正平衡，判斷兩側流向。若交換 k 和 r 的公式，交點和穩定性有何變化？",
+      "Plot the growth rates, find the positive equilibrium and determine the directions on either side. Swap the formulas for k and r. What changes about the crossing and its stability?"
+    ],
+    "hint": [
+      "在交點左右各挑一個配額，寫出變化方向。",
+      "Test an allocation on each side of the crossing and mark its direction."
+    ]
+  },
+  {
+    "id": "J-05.T-Q14-P03",
+    "parent": "J-05.T-Q14",
+    "unit": "10.2",
+    "type": "practice",
+    "prompt": [
+      "從原正平衡出發。甲案帳戶瞬間加倍，空間不變，其後恢復原增長率。乙案不跳升，改為永久把 r 增加 0.08。比較兩案的即時及長期配額。",
+      "Start at the original positive equilibrium. In A, accounts double instantly at fixed space and the original rates then resume. In B, counts remain continuous but r increases permanently by 0.08. Compare immediate and long-term allocations."
+    ],
+    "hint": [
+      "分清改起點和改方程，勿把一次跳升當作每月增長。",
+      "Separate a changed starting point from a changed equation. A single jump is not a monthly rate."
+    ]
+  },
+  {
+    "id": "J-05.T-Q15",
+    "parent": null,
+    "unit": "10.5",
+    "type": "practice",
+    "prompt": [
+      "校園拼圖遊戲用連續量 x 記可用積分，E 為每回合兌換強度。自然回補率為 x(1−x/12)，兌換率為 Ex。玩家每回合收入 Ex 分、成本 3E 分，強度變化率為淨得分的 1/4。假設初值非負，解釋追求收益的調整會把系統帶到哪裡。",
+      "A school puzzle uses continuous credit stock x and redemption intensity E per turn. Credits replenish at x(1−x/12) and are redeemed at Ex. Players earn Ex points at cost 3E per turn. The rate of change of intensity is a quarter of the net score. With nonnegative initial states, examine the effects of adjusting play to earnings."
+    ],
+    "hint": [
+      "先讓兩個變化率分別為零，把零存量或零強度的情形保留。",
+      "Set each rate to zero separately and keep the empty-stock and zero-intensity cases."
+    ]
+  },
+  {
+    "id": "J-05.T-Q15-P01",
+    "parent": "J-05.T-Q15",
+    "unit": "10.5",
+    "type": "practice",
+    "prompt": [
+      "列聯立方程，找齊非負平衡，判斷局部穩定性。在兩者都正的平衡附近，偏差會否交替改變方向？",
+      "Form the coupled equations. Find all nonnegative equilibria and test local stability. Near the positive equilibrium, do deviations oscillate?"
+    ],
+    "hint": [
+      "先看兩條坐標軸，再把正平衡附近的兩式展開，保留一次項。",
+      "Inspect the axes. Then expand both equations around the positive equilibrium and retain linear terms."
+    ]
+  },
+  {
+    "id": "J-05.T-Q15-P02",
+    "parent": "J-05.T-Q15",
+    "unit": "10.5",
+    "type": "practice",
+    "prompt": [
+      "若固定 E≥0 且起始 x>0，分別求長期兌換量和長期淨得分最大的強度。與動態模型的正平衡比較，再解釋固定 E≥1 的後果。",
+      "Hold E≥0 fixed with positive initial stock. Find the intensities maximising long-run redemptions and long-run net score separately. Compare with the positive feedback-model equilibrium. What if fixed E≥1?"
+    ],
+    "hint": [
+      "先算固定強度下能維持的存量，代回兩個評分方式，另查邊界。",
+      "Find sustainable stock at a fixed intensity. Substitute into both scoring rules and check the boundary."
+    ]
+  },
+  {
+    "id": "J-05.T-Q16",
+    "parent": null,
+    "unit": "10.4",
+    "type": "comprehensive",
+    "prompt": [
+      "校展動畫把 48 點權重平分給 n 個相同圖標，n 可選 1 至 12 的整數。各從 y=0 靜止出發，向下為正，y′=v，v′=4−br²v/m，m=48/n。到畫面 y=6 時速率不得高於 4 格/拍。半徑 r 可選 1、2、3、4、5 格，圖面費依次 1、7、21、55、120 分，每個另加固定 8 分及四條斜線費，每條為邊長 r 的正方形對角線，每格收 1 分。校準用 m=8、r=2 的延長畫面，第 1、2、3、4 拍位移為 1.47、4.54、8.20、12.07 格。從 b=1.5、2、2.5 以首三點最小平方誤差選值，用第 4 點核對。寫短論文求最低總費用，與用終端速率作上界的選法比較，重算 b=1.8、2.2 並檢查數值精度。只屬虛擬動畫。",
+      "A school animation divides 48 weight points equally among n identical icons, with integer n from 1 to 12. Each starts at rest at y=0. Down is positive, y′=v and v′=4−br²v/m, with m=48/n. At y=6 the speed must be at most 4 slots per beat. Radii r of 1, 2, 3, 4, 5 slots cost 1, 7, 21, 55, 120 points respectively per face. Each icon also costs 8 fixed points and four lines, each a diagonal of a square of side r at 1 point per slot. An extended calibration screen with m=8 and r=2 records displacements of 1.47, 4.54, 8.20, 12.07 at beats 1 to 4. Choose b from 1.5, 2, 2.5 by least squared error on the first three readings. Check the fourth. Write a short paper minimising cost. Compare with a terminal-speed bound, repeat for b=1.8 and 2.2 and check numerical accuracy. Virtual animation only."
+    ],
+    "hint": [
+      "每組先算每個圖標的權重。在同一畫面位置比較速率，把費用乘回數量。可用縮小步長或對半搜尋核對到達時刻。",
+      "Compute per-icon weight for each choice. Compare speeds at the same position and multiply cost by count. Check arrival time by reducing the step or bisecting."
+    ]
+  }
+]
