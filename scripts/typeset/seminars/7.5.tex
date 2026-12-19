@@ -1,0 +1,35 @@
+\Cue{例一再探　兩段不同闊度的梯形}{Read trapezoids of different widths}
+\Pair{先把時間寫在橫軸。三個流量讀數只界定兩段，第一段由 0 至 2 分鐘，第二段由 2 至 5 分鐘。流量的單位是升每分鐘，每一段的代表流量必須乘上該段分鐘數才得到升。}{Put time on the horizontal axis. Three rate readings define two intervals, from zero to two minutes and from two to five. Each representative rate in litres per minute must be multiplied by the duration of its own interval to give litres.}
+\begin{center}
+\small\setlength{\tabcolsep}{4pt}
+\begin{tabular}{l r r r r}
+\toprule
+時段 / Interval & 寬 / Width & 左 / Left & 右 / Right & 梯形 / Trapezoid\\
+\midrule
+$[0,2]$ & 2 min & $2(1)=2$ L & $2(3)=6$ L & $2(1+3)/2=4$ L\\
+$[2,5]$ & 3 min & $3(3)=9$ L & $3(4)=12$ L & $3(3+4)/2=10.5$ L\\
+\midrule
+合計 / Total & 5 min & 11 L & 18 L & 14.5 L\\
+\bottomrule
+\end{tabular}
+\end{center}
+\Pair{若用每個讀數的算術平均乘總時間，三個高度會得到同樣權重。把兩段梯形展開則可見，中間讀數同時參與左右兩段，係數最大。下式每個係數的單位都是分鐘，合計正好為 5。}{Multiplying the simple average of the readings by total time gives the same weight to all three heights. Expanding the trapezoids shows why the middle reading receives the largest weight. It belongs to both intervals. The coefficients below are in minutes and sum to five.}
+\begin{equation}
+ T=\tfrac22 f(0)+\left(\tfrac22+\tfrac32\right)f(2)+\tfrac32 f(5)
+   =1(1)+2.5(3)+1.5(4)=14.5\ \mathrm{L}.
+\end{equation}
+\Pair{如果只相信流量一直不減，可用每段左端高度作下界、右端作上界。兩個梯形合計為上下界的中點，所以最壞的距離不超過 $(18-11)/2=3.5$ 升。若段內流量能突然高過兩端，這個保證便失去依據。}{If flow is known only to be nondecreasing, use the left heights as lower bounds and the right heights as upper bounds. The trapezoidal sum lies halfway between the bounds, so the largest possible miss is at most $(18-11)/2=3.5$ litres. A peak above both endpoints would invalidate this guarantee.}
+\Cue{例二再探　由命中比例還原面積}{Recover area from a hit fraction}
+\Pair{在左下角設原點，對角線通過 $(0,0)$ 和 $(2,3)$，斜率為 $3/2$。若點 $(x,y)$ 滿足 $y\le1.5x$ 就記一次命中。邊界是否計入須先說明，均勻連續抽樣落在線上的概率為零。}{Place the origin at the lower left. The diagonal through $(0,0)$ and $(2,3)$ has slope $3/2$. Count a hit for $y\le1.5x$. State the boundary convention in advance. A continuous uniform draw has zero probability of lying exactly on the line.}
+\begin{equation}
+ \widehat p=\frac{96}{200}=0.48,\qquad
+ \widehat A=2(3)\widehat p=2.88,\qquad
+ A=\frac{2(3)}{2}=3 .
+\end{equation}
+\Pair{把長方形繞中心旋轉半圈，兩個三角形互換位置，可知面積相等，命中概率為一半。200 點的期望命中數是 100。少中的 4 點每點相當於 $6/200=0.03$ 個面積單位，合計差 $-0.12$。}{Rotating the rectangle half a turn about its centre exchanges the two triangles. Their areas are equal, giving probability one half. In 200 draws the expected hit count is 100. Four fewer hits at $6/200=0.03$ area units each give an error of $-0.12$.}
+% LAB
+\Cue{循環追蹤　由區間面積走到累積圖}{Trace interval areas into the cumulative plot}
+\Pair{第一個 \texttt{print} 先印 \texttt{xy 0 0}，因為時間尚未流逝。雖然起點流量是 1 升每分鐘，但累計流入仍是零。若把兩者混淆，整條曲線便會多出一個沒有面積來源的起始量。}{The first \texttt{print} produces \texttt{xy 0 0} before any time elapses. Flow starts at one litre per minute, while accumulated inflow starts at zero. Confusing the two adds an unexplained starting volume to the curve.}
+\Pair{\texttt{len(time) - 1} 給出兩個區間，故索引 i 取 0 和 1。每輪同時讀第 i 和第 $i+1$ 個位置。\texttt{assert width > 0} 會在兩個相鄰時間相同或次序倒轉時停止。}{The expression \texttt{len(time) - 1} gives two intervals, so i takes values zero and one. Each pass uses positions i and $i+1$. The check \texttt{assert width > 0} stops at a repeated or reversed adjacent time.}
+\Pair{第一輪的 \texttt{left} 和 \texttt{right} 是 2 和 6，印出 \texttt{xy 2 4.0}。第二輪用 \texttt{+=} 把 9 和 12 加入原來兩個總和，印出 \texttt{xy 5 14.5}。相鄰累計值相減，便可還原第二段的 10.5 升。}{The first pass gives \texttt{left} and \texttt{right} of two and six, printing \texttt{xy 2 4.0}. On the second pass \texttt{+=} adds nine and twelve to those totals and prints \texttt{xy 5 14.5}. Subtract consecutive cumulative values to recover 10.5 litres for the second interval.}
+\Pair{把中間時刻向後移一分鐘，較低平均流量的第一段變長，第二段同時縮短。先預測變化方向才執行。再試把所有流量同乘一個正數，對照每個累積值的倍率。新增計算點仍然沿用原來的讀數。}{Moving the middle time one minute later lengthens the first interval with its lower average rate and shortens the second. Predict the direction before running. Next scale all rates by a positive factor and compare each cumulative value. Extra computed points still rely on the original readings.}

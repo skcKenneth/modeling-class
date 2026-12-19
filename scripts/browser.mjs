@@ -166,6 +166,34 @@ if(process.env.FULL){
    }
   }
  }
+ const release=await (await page.request.get(origin+'release.json')).json()
+ const units=release.lessons.filter(x=>x.id.startsWith('foundation-'))
+ assert(units.length>0)
+ for(const u of units){
+  const id=u.id.slice('foundation-'.length)
+  assert(u.path.startsWith(base))
+  await go(u.path.slice(base.length))
+  const docs=page.locator('.lesson-docs [download]')
+  assert.equal(await docs.count(),4,id)
+  const files=await docs.evaluateAll(links=>links.map(a=>[a.download,a.href]))
+  assert(files.some(([name])=>name==='guided-'+id+'.ipynb'),id)
+  for(const [filename,url] of files)assert.equal(url,origin+'foundation/'+id+'/'+filename)
+  for(const width of [375,768,1366]){
+   await page.setViewportSize({width,height:850})
+   for(const m of ['read','present','lab']){
+    await page.locator('[data-mode='+m+']').evaluate(btn=>btn.click())
+    await check()
+    if(m==='lab')assert(await page.isVisible('#run'),id)
+    if(m==='present')assert(await page.isVisible('#number'),id)
+    if(m==='read')assert(await docs.first().isVisible(),id)
+   }
+  }
+  if(['7.2','8.4'].includes(id)){
+   await page.click('#run');assert.match(await result(),/Current output/)
+   await snap('lab-'+id)
+  }
+ }
+ console.log('Verified all three modes and lesson links on',units.length,'units at 375, 768 and 1366 px')
 }
 console.log('Browser OK',origin)
 }finally{await browser.close();server.close()}

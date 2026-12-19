@@ -1,0 +1,122 @@
+{
+  "8.1": {
+    "theoryIndex": 1,
+    "predict": [
+      "兩個年級組的支持率分別是 40% 和 80%。若低年級佔全校七成，抽樣卻各佔一半，合併率會高估還是低估？",
+      "Support rates are 40% and 80% in two age groups. Younger students make up 70% of the school but half of the sample. Will pooling overstate or understate support?"
+    ],
+    "baseline": [
+      "原程式是隨機化回答的半寬算例。回答數從 100 到 400，半寬由 0.2 降到 0.1。擴大樣本可減少隨機波動。以下另查樣本比例與全校不同造成的偏差。",
+      "The original randomised-response example reduces the half-width from 0.2 to 0.1 as responses rise from 100 to 400. Larger samples reduce random variation. We now isolate bias from a mismatch in group composition."
+    ],
+    "control": "# 固定組內比例 / Fixed within-group support\nschool_young = 0.70\nsample_young = 0.50\nyoung_yes, senior_yes = 0.40, 0.80\nassert all(0 <= p <= 1 for p in [school_young, sample_young, young_yes, senior_yes])",
+    "change": [
+      "先只改樣本中低年級比例 sample_young 至 0.70，再試 0.90。保持全校比例不變。",
+      "Change only the sample share of younger students to 0.70 and then 0.90. Keep the school share fixed."
+    ],
+    "compute": "def mix(p):\n    return p * young_yes + (1-p) * senior_yes\n\ntarget = mix(school_young)\npooled = mix(sample_young)\ngap_pp = 100 * (pooled - target)\nassert abs(gap_pp - 100 * (sample_young-school_young)*(young_yes-senior_yes)) < 1e-9\nprint(\"全校 / School (%)\", round(100*target, 2))\nprint(\"樣本 / Sample (%)\", round(100*pooled, 2))\nprint(\"差距 / Gap (percentage points)\", round(gap_pp, 2))",
+    "plot": "shares = list(range(0, 101, 5))\nax.plot(shares, [100 * mix(p/100) for p in shares], color=ink, label=\"Pooled estimate\")\nax.axhline(100 * target, color=accent, ls=\"--\", label=\"School mix\")\nax.scatter([100*sample_young], [100*pooled], color=ink, s=55, zorder=3)\nax.set(xlabel=\"Younger students in sample (%)\", ylabel=\"Support (%)\", ylim=(-1,101))\nax.legend(loc=\"upper center\", ncol=2, bbox_to_anchor=(0.5,1.18))",
+    "interpret": [
+      "橫軸是低年級佔樣本的百分比，縱軸是支持率。預設合併率 60%，按全校比例得 52%，相差八個百分點。圖中假定組內比例準確。",
+      "The axes give the younger sample share and support, both in per cent. The default pooled rate is 60% against 52% at the school mix, an eight-point gap. Within-group rates are assumed exact."
+    ],
+    "pitfall": [
+      "程式以 0.70 表示 70%。把同一個有偏的樣本複製十次，只會保持原來比例，亦沒有增加獨立證據。",
+      "Enter 0.70 for 70%. Copying a biased sample ten times preserves its composition and adds no independent evidence."
+    ],
+    "challenge": [
+      "令兩組支持率相同。解釋此時即使比例不符，兩種加權仍然一致。這能排除組內的抽樣偏差嗎？",
+      "Set both support rates equal. Explain why the two estimates now agree even with mismatched group shares. Does this rule out bias within a group?"
+    ]
+  },
+  "8.2": {
+    "theoryIndex": 3,
+    "predict": [
+      "每班內，練習愈多，完成時間愈短。若只把難題班的全部完成時間同時減少八分鐘，合併斜率會否改變符號？",
+      "Within either class, more practice accompanies shorter times. If every time in the harder class drops by eight minutes, will the pooled slope change sign?"
+    ],
+    "baseline": [
+      "原程式得到截距 6、斜率 4.4。甲班和乙班各自的斜率都是 −2 分鐘每小時。新實驗只改乙班整體的時間水平。",
+      "The original intercept is 6 and the slope is 4.4. Each class alone has slope −2 minutes per hour. Our experiment shifts only the overall time level of class B."
+    ],
+    "control": "# 乙班共同減去的分鐘 / Minutes subtracted in class B\nreduction = 0\nassert 0 <= reduction <= 20\nhours = [1, 2, 3, 4]\ntimes = [12, 10, 24-reduction, 22-reduction]",
+    "change": [
+      "先設定 reduction 為 8，再調至 12。每次只比較合併線和兩條班內線的方向。",
+      "Set reduction to 8 and then 12. Compare the orientation of the pooled line with both within-class lines."
+    ],
+    "compute": "def slope(xs, ys):\n    mean_x = sum(xs)/len(xs)\n    mean_y = sum(ys)/len(ys)\n    return sum((x-mean_x)*(y-mean_y) for x,y in zip(xs,ys)) / sum((x-mean_x)**2 for x in xs)\npooled_b = slope(hours, times)\npooled_a = sum(times)/4 - pooled_b * sum(hours)/4\nassert slope(hours[:2],times[:2]) == slope(hours[2:],times[2:]) == -2\nassert abs(pooled_b - (22-2*reduction)/5) < 1e-9\nprint(\"班內 / Within\", -2, \"合併 / Pooled\", round(pooled_b, 3))",
+    "plot": "ax.plot(hours[:2], times[:2], **series(0), label=\"Class A\")\nax.plot(hours[2:], times[2:], **series(1), label=\"Class B\")\nax.plot(hours, [pooled_a+pooled_b*h for h in hours], color=\"#283943\", ls=\":\", label=\"Pooled\")\nax.set(xlabel=\"Practice (hours)\", ylabel=\"Completion time (min)\", xticks=hours)\nax.legend(ncol=3, loc=\"upper center\", bbox_to_anchor=(0.5,1.18))",
+    "interpret": [
+      "橫軸練習小時，縱軸完成分鐘。預設兩條班內線下降，合併線上升。難度和練習時間同時改變，不能由合併線斷言練習會拖慢完成。",
+      "Practice hours are on the horizontal axis and minutes on the vertical. Initially the two class lines fall while the pooled line rises. Difficulty varies with practice, so the pooled line does not establish a harmful effect of practice."
+    ],
+    "pitfall": [
+      "[:2] 是首兩筆，[2:] 從第三筆開始。時間減去同一數，班內差值會保留。若只減其中一人，便改變了兩個因素。",
+      "[:2] takes the first two records and [2:] starts at the third. Subtracting the same time preserves within-class differences. Changing only one pupil confounds two effects."
+    ],
+    "challenge": [
+      "找出合併線恰好水平所需減去的分鐘數。再提出一項可以減少難度混淆的新資料收集方法。",
+      "Find the reduction for a horizontal pooled line. Propose a new data collection method that reduces confounding by difficulty."
+    ]
+  },
+  "8.3": {
+    "theoryIndex": 0,
+    "predict": [
+      "當漏掉一本要修的書，比多送檢一本的代價高五倍時，應否提高送檢門檻？先預測兩種錯誤的方向。",
+      "When a missed repair costs five times as much as an unnecessary inspection, should the threshold rise? Predict how both errors change."
+    ],
+    "baseline": [
+      "原程式在門檻 4 時，有兩本誤送、一本漏檢，總損失 7。這次把兩個成本部分並排顯示。",
+      "At threshold four the original program gives two unnecessary inspections and one miss, costing seven. We now separate the contributions."
+    ],
+    "control": "# 以一次誤送作成本單位 / One unnecessary inspection costs one unit\nmiss_cost = 5\nassert 0 <= miss_cost <= 20\ndamage = [1, 2, 3, 4, 5, 6]\nneeds_repair = [False, False, True, False, False, True]",
+    "change": [
+      "只改漏檢成本，先試 1，再試 2。記下每次最低損失及所有並列的門檻。",
+      "Change the miss cost to one, then two. Record the minimum loss and all tied thresholds."
+    ],
+    "compute": "cuts = list(range(1, 8))\nextras, misses = [], []\nfor t in cuts:\n    fp = sum(s >= t and not r for s,r in zip(damage,needs_repair))\n    fn = sum(s < t and r for s,r in zip(damage,needs_repair))\n    extras.append(fp)\n    misses.append(fn * miss_cost)\nlosses = [p+q for p,q in zip(extras,misses)]\nassert losses[0] == 4 and losses[-1] == 2 * miss_cost\nprint(\"最低損失 / Best loss\", min(losses))\nprint(\"門檻 / Thresholds\", [t for t,c in zip(cuts,losses) if c == min(losses)])",
+    "plot": "ax.bar(cuts, extras, label=\"Extra inspections\", color=ink, width=.64)\nax.bar(cuts, misses, bottom=extras, label=\"Missed repairs\", color=accent, hatch=\"//\", width=.64)\nax.set(xlabel=\"Inspection threshold (score)\", ylabel=\"Loss (cost units)\", xticks=cuts)\nax.legend(ncol=2, loc=\"upper center\", bbox_to_anchor=(0.5,1.18))",
+    "interpret": [
+      "橫軸是門檻。直條總高度表示損失，斜紋部分是漏檢代價。預設門檻 3 的總損失為 2。六本書只用來選規則，還要另找書籍驗證。",
+      "The horizontal axis is the threshold. Bar height is total loss and hatching marks missed repairs. At the default, threshold three costs two units. The six books select a rule. Other books are needed for testing."
+    ],
+    "pitfall": [
+      "True 相加時算一，False 算零。misses 記錄已乘代價的損失，要還原宗數應直接看 fn，成本為零時不能除。",
+      "True counts as one and False as zero. The misses list stores weighted loss. Inspect fn to recover the count since division fails at zero cost."
+    ],
+    "challenge": [
+      "假設每天最多送檢三本，先剔除不符要求的門檻，再比較損失。哪一種新資料最有助決定漏檢成本？",
+      "Suppose at most three books can be inspected. Remove infeasible thresholds before comparing loss. What evidence would help set the miss cost?"
+    ]
+  },
+  "8.4": {
+    "theoryIndex": 2,
+    "predict": [
+      "三款裝置之中，續航和價格都居中的乙，有沒有可能成為第一？先估計一段權重。",
+      "Can device B win while ranking in the middle for both battery life and price? Predict a weight interval."
+    ],
+    "baseline": [
+      "原圖中乙的分差在權重 0.4 為零，在 0.5 為正，在 0.6 又為負。先用三條評分線判斷哪兩款交換名次。",
+      "The original gap for B is zero at 0.4, positive at 0.5 and negative at 0.6. Compare three score lines to identify which devices exchange rank."
+    ],
+    "control": "# 評分錨點固定 / Keep score anchors fixed\nbudget_hundreds = 9\nassert budget_hundreds >= 3\nprices = [9, 5, 3]\nhours_score = [1, 0.5, 0]\nsaving_score = [0, 2/3, 1]",
+    "change": [
+      "把預算由 9 百元降至 6 百元。只移走超出預算的型號，保留原有量尺。",
+      "Reduce the budget from nine to six hundreds. Remove unaffordable devices but retain the original scales."
+    ],
+    "compute": "weights = [i/100 for i in range(101)]\nallowed = [i for i in range(3) if prices[i] <= budget_hundreds]\nlines = [[w*h+(1-w)*s for w in weights] for h,s in zip(hours_score,saving_score)]\nassert all(row[0] == s and row[-1] == h for row,h,s in zip(lines,hours_score,saving_score))\nwins = [w for j,w in enumerate(weights) if 1 in allowed and\n        lines[1][j] >= max(lines[i][j] for i in allowed)-1e-10]\nprint(\"乙勝出或並列的格點範圍 / B best or tied on grid\", (min(wins),max(wins)) if wins else None)",
+    "plot": "for i in allowed:\n    ax.plot(weights, lines[i], color=[ink,accent,\"#344955\"][i],\n            linestyle=[\"-\",\"--\",\":\"][i], label=\"ABC\"[i])\nax.set(xlabel=\"Battery-life weight\", ylabel=\"Weighted score\", xlim=(0,1), ylim=(-.03,1.03))\nax.legend(ncol=3, loc=\"upper center\", bbox_to_anchor=(0.5,1.18))",
+    "interpret": [
+      "橫軸是續航權重，縱軸是無單位的總分。預設在百分之一網格上，乙由 0.40 至 0.57 勝出或並列。精確分界需要解兩條直線的交點。",
+      "The axes show the battery-life weight and the dimensionless score. At the default B wins or ties from 0.40 through 0.57 on the 0.01 grid. Exact boundaries require line intersections."
+    ],
+    "pitfall": [
+      "預算是硬限制，先篩選才比較。若刪去甲後又重新標準化，結果同時受到量尺和可選集合改變的影響。",
+      "Screen the budget first as a hard constraint. Rescaling after removing A would mix the effects of a new scale and a new choice set."
+    ],
+    "challenge": [
+      "只剩兩款可選時，寫下各自勝出的精確權重區間。解釋網格結果與代數界限相差多少。",
+      "For two affordable devices, derive the exact winning weight intervals. Quantify the discrepancy between grid and algebraic boundaries."
+    ]
+  }
+}

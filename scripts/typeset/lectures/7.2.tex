@@ -1,0 +1,18 @@
+\Pair{發出一張額外預約券後，原來的乘客可能仍然到場。若兩種政策各自重新抽人，結果便混合了政策和人流的差別。以下先確定一次試驗記錄甚麼，再以同一批到場狀態比較。}{After an extra booking is issued, the original passengers may still attend. Drawing a fresh group for each policy mixes changes in policy and attendance. First specify what a trial records, then compare both policies on the same attendance pattern.}
+\Defn{設有 $c\ge1$ 個座位。$I_j$ 是第 $j$ 位乘客的到場指標。對首 $m$ 位獲券者，到場人數為 $X_m$，上車人數為 $Y_m$，未能上車的人數為 $Z_m$。每位到場者最多用一席。}{Let there be $c\ge1$ seats. Write $I_j$ for the attendance indicator of passenger $j$. Among the first $m$ ticket holders, denote attendance by $X_m$, boardings by $Y_m$ and people denied boarding by $Z_m$. Each passenger uses at most one seat.}
+\begin{equation}
+ X_m=\sum_{j=1}^m I_j,\qquad
+ Y_m=\min(X_m,c),\qquad Z_m=\max(0,X_m-c).
+\end{equation}
+\Pair{在同一趟車的紀錄上，$X_m=Y_m+Z_m$。程式可逐次核對這條守恆式。分開保存 $Z_m$ 及 $1_{\{Z_m>0\}}$，因為「拒載人數」和「有否拒載」對決策者的意義不同。}{The identity $X_m=Y_m+Z_m$ holds on each trip and can be checked in code. Keep both $Z_m$ and $1_{\{Z_m>0\}}$ since the number affected and the occurrence of any denial answer different questions.}
+% DEVELOPMENT
+\Prop{原來 $m$ 人的到場情況不變時，加一張券最多增加一人上車。若新持券人的到場與 $X_m$ 獨立、其到場概率為 $p$，則額外上車人數的期望是 $pP(X_m<c)$。}{With the original $m$ attendance decisions unchanged, one more ticket adds at most one boarding. If the new passenger attends independently of $X_m$ with probability $p$, the expected increase in boardings equals $pP(X_m<c)$.}
+\Cue{證明　逐一比較相同車次}{Proof by matching the same trip}
+\Pair{若新乘客沒有出現，兩種政策的結果相同。若新乘客出現，舊車次仍有空位時，上車人數多一。舊車次已滿時，增加的只有拒載人數。因此逐次都有}{When the new passenger is absent, the two policies coincide. If present, the passenger adds one boarding when a seat was available and one denial when the vehicle was full. On every trial, therefore,}
+\begin{align}
+ Y_{m+1}-Y_m &= I_{m+1}1_{\{X_m<c\}},\\
+ Z_{m+1}-Z_m &= I_{m+1}1_{\{X_m\ge c\}}.
+\end{align}
+\Pair{第一行右方是「新乘客出現且原來有餘位」的指標。指標的期望等於該事件的概率。在所述獨立假設下，聯合概率便是兩個概率的乘積，得到結論。}{The first product indicates that the new passenger is present and a seat was available. The expectation of an indicator equals its event probability, which factors into the two probabilities under the stated independence assumption. \hfill\(\square\)}
+\Pair{若 $c=m$ 且原來每位乘客亦獨立地以概率 $p$ 到場，滿座須全員出現，故概率為 $p^m$。兩種增加量的期望分別是 $p(1-p^m)$ 及 $p^{m+1}$。相加回到 $p$，符合新到場人數的期望。}{If $c=m$ and the original passengers also attend independently with probability $p$, a full vehicle requires all of them, with probability $p^m$. Expected increments are $p(1-p^m)$ and $p^{m+1}$. Their sum is $p$, the expected number of new arrivals.}
+\Remark{朋友結伴到場會破壞獨立假設。兩條逐次恆等式仍可用，但計期望時須直接估計聯合事件。固定種子可讓人重跑一次實驗，抽樣誤差則要藉多個獨立批次衡量。}{Friends arriving together can violate independence. The trial identities remain valid, but expectations then require joint probabilities. A fixed seed reproduces a run. Use independent batches to assess sampling variation.}

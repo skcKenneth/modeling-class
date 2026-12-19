@@ -1,0 +1,31 @@
+\Cue{例一再探　從原始資料重建分數}{Reconstruct each score from the data}
+\Pair{先把價格統一為元。續航由 4 到 8 小時，跨度 4 小時。價格由 300 到 900 元，跨度 600 元。初次比較用這些範圍作固定參照，讓續航較長及價格較低的選項各自在該欄獲得高分。}{Convert all prices to currency units. Runtime spans four to eight hours, a range of four hours. Prices span 300 to 900, a range of 600. Use these as fixed references in the first comparison. Award larger scores for longer operation and lower prices.}
+\begin{center}
+\small\setlength{\tabcolsep}{6pt}
+\begin{tabular}{l r r l l}
+\toprule
+型號 / Model & 時數 / Hours & 價格 / Price & 續航分 / Runtime & 省錢分 / Savings\\
+\midrule
+甲 A & 8 & 900 & $(8-4)/4=1$ & $(900-900)/600=0$\\
+乙 B & 6 & 500 & $(6-4)/4=1/2$ & $(900-500)/600=2/3$\\
+丙 C & 4 & 300 & $(4-4)/4=0$ & $(900-300)/600=1$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\Pair{乙比最便宜的丙多付 200 元，佔價格跨度三分之一。因此省錢分只剩 $1-1/3=2/3$。若乙的省錢分計成三分之一，可先檢查自己是否把價格越高當成越好。}{B costs 200 more than the least expensive model C. This uses one third of the price range, leaving a savings score of $1-1/3=2/3$. A savings score of one third for B suggests the calculation rewarded higher prices.}
+\Pair{若預算只有 600 元，先按原價剔除甲。保留事前訂好的參照時，乙的兩個分數仍是 $1/2$ 和 $2/3$。若改用餘下兩款重設參照，乙的續航分變成 1，省錢分變成 0。兩次評分的原始資料完全一樣，改變的是比較範圍。}{With a budget of 600, exclude A using its original price. Keeping the agreed references leaves B at $1/2$ and $2/3$. Rebuilding the scales from the two remaining options gives B one for runtime and zero for savings. Its raw data are identical. The comparison range has changed.}
+\Cue{例二再探　把兩個勝出條件放在一起}{Combine the two comparisons}
+\Pair{暫時回到三款皆可選的情況。以 w 表示續航權重。乙有一半續航分和三分之二省錢分，故總分是 $w/2+(1-w)2/3=2/3-w/6$。逐一比較乙與甲、乙與丙的差額。}{Return to all three candidates without a budget cap. Let w be the runtime weight. B earns half for runtime and two thirds for savings. Its total is $w/2+(1-w)2/3=2/3-w/6$. Compare B's margin against A and C separately.}
+\begin{align}
+ S_B-S_A&=\tfrac23-\tfrac76w\ge0
+       &&\Longleftrightarrow\quad w\le\tfrac47,\\
+ S_B-S_C&=-\tfrac13+\tfrac56w\ge0
+       &&\Longleftrightarrow\quad w\ge\tfrac25 .
+\end{align}
+\Pair{乙要同時滿足兩個條件，所以取交集。左端與丙平手，右端與甲平手。只有在兩端之間才單獨領先。取 $w=1/2$，乙為 $7/12$，比另外兩款各多 $1/12$。}{B must meet both conditions, so intersect the intervals. It ties C on the left and A on the right. Only inside does B lead outright. At $w=1/2$ its score of $7/12$ beats each rival by $1/12$.}
+\Pair{若回到 600 元上限又沿用原參照，便只需比較乙和丙。甲不在候選之列，故乙不再需要滿足與甲比較所得的上界。這示範了為甚麼要在討論權重之前先記錄可行名單。}{Restore the 600 cap with the original references and only B and C compete. A has left the feasible set, so the upper bound from comparing B against A no longer applies. Record the feasible set before debating weights.}
+% LAB
+\Cue{追蹤分差　哪個對手最接近？}{Identify the strongest rival at each weight}
+\Pair{\texttt{range(11)} 讓 j 從 0 到 10，除以 10 得到十一種權重，包括兩端。每次重新建立 \texttt{scores = []}。內層 \texttt{zip} 必須把同款的續航分和省錢分配在一起。}{The loop \texttt{range(11)} takes j from zero through ten. Division by ten gives eleven weights including both endpoints. Start a fresh \texttt{scores = []} each time. The inner \texttt{zip} must match the two scores belonging to the same model.}
+\Pair{程式清單從索引 0 開始，因此 \texttt{scores[1]} 是乙。當 $j=4$ 時，三個分數依次為 0.4、0.6、0.6。最強對手是丙，分差為零。當 $j=6$ 時最強對手已換成甲，分差為 $17/30-3/5=-1/30$。}{List indexing starts at zero, so \texttt{scores[1]} belongs to B. At $j=4$ the scores are 0.4, 0.6 and 0.6. C is the strongest rival and the gap is zero. At $j=6$ A has become the strongest rival and the gap is $17/30-3/5=-1/30$.}
+\Pair{要搜尋更細的權重，同時把循環改為 \texttt{range(101)}，把分母改為 100。用接近零的點夾住換位區間，再與 $4/7$ 比較。電腦小數很接近零時，可代入分數式判定是否真的平手。}{To refine the weights, change the loop to \texttt{range(101)} and the divisor to 100 together. Bracket the ranking change using points near zero and compare with $4/7$. Where a decimal lies very close to zero, substitute into the fractional expression to confirm a tie.}

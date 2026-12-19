@@ -1,0 +1,24 @@
+\Pair{兩支咪高峰接到同一部擴音器。要知道加一支後備咪有多大幫助，先在圖上找出哪個元件失效時，所有傳聲路徑都會中斷。這個結構限制了任何改善咪高峰的方案。}{Both microphones feed the same amplifier. To assess a spare microphone, identify the component whose failure breaks every sound path. This structure sets a limit on what any improvement to the microphones can achieve.}
+\Defn{在同一次活動中，令 $C$ 表示擴音器正常，$M_i$ 表示第 $i$ 支咪可用。單人廣播的成功事件是 $C\cap(M_1\cup M_2)$。記 $P(C)=a$，並假設三個元件相互獨立，兩支咪的可靠度皆為 $r$。}{For one event let $C$ mean a working amplifier and $M_i$ a working microphone $i$. A solo announcement succeeds on $C\cap(M_1\cup M_2)$. Write $P(C)=a$ and assume all three components are mutually independent, with both microphones having reliability $r$.}
+\begin{equation}
+ P(C\cap M_1)=ar,\qquad
+ P(C\cap M_2)=ar,\qquad
+ P(C\cap M_1\cap M_2)=ar^2 .
+\end{equation}
+\Pair{若把兩條完整路徑的成功率相乘，得 $a^2r^2$。但實際只需同一部擴音器正常一次，故兩條路徑同時成功的概率為 $ar^2$。元件獨立仍可導致路徑相依。}{Multiplying the success rates of the complete paths gives $a^2r^2$. In reality the one shared amplifier needs to work just once, so both paths succeed with probability $ar^2$. Independent components can give dependent paths.}
+% DEVELOPMENT
+\Prop{對相互獨立、可靠度為 $r$ 的 $m\ge1$ 支咪，若任意一支可用即可，且共用一部獨立擴音器，則成功率 $R_m$ 及再加一支的增益滿足}{For $m\ge1$ mutually independent microphones of reliability $r$, any one sufficient for service, and a shared independent amplifier, the success rate $R_m$ and the gain from one more microphone satisfy}
+\begin{equation}
+ R_m=a[1-(1-r)^m]\le a,\qquad
+ R_{m+1}-R_m=ar(1-r)^m .
+\end{equation}
+\Cue{證明}{Proof}
+\Pair{先看沒有一支咪可用的情況。每支失效概率為 $1-r$，獨立性令全體失效概率為 $(1-r)^m$。取互補，再乘擴音器正常的概率 $a$。由括號內的數不超過一，可得上界。}{Each microphone fails with probability $1-r$. Independence gives $(1-r)^m$ for simultaneous failure. Take the complement and multiply by the probability $a$ that the amplifier works. The bracket is at most one, giving the upper bound.}
+\begin{align}
+ R_{m+1}-R_m
+ &=a\big[(1-r)^m-(1-r)^{m+1}\big]\\
+ &=a(1-r)^m[1-(1-r)]=ar(1-r)^m.
+\end{align}
+\Pair{最後的乘積還有直接解釋。擴音器正常、舊咪全部失效、新咪可用，三件事同時發生時新增的咪才會改變結果。}{The product also has a direct meaning. An extra microphone changes the outcome exactly when the amplifier works, every existing microphone fails and the new microphone works. \hfill\(\square\)}
+\Pair{若 $0<r<1$ 且 $a>0$，每次新增的增益都是上一次的 $1-r$ 倍。若把咪的故障排除到零，系統仍然可能因擴音器中斷。}{For $0<r<1$ and $a>0$, each successive gain is $1-r$ times the previous gain. Even perfect microphones leave the system vulnerable to amplifier failure.}
+\Remark{若訪談要求兩位講者各用一支咪，成功規則便改成兩支都能用。在器材選擇前，要先用文字寫出任務、使用時間和共同依賴，再選聯集或交集。}{If two interviewees each need a microphone, both must work. Specify the task, exposure time and shared dependencies before choosing a union or an intersection for the success rule.}

@@ -1,0 +1,31 @@
+\Cue{例一再探　同一疊回覆，兩種估計對象}{Which group does each estimate describe?}
+\Pair{從兩個年級組各抽十人。若在二十張回覆中等機會抽一張，抽到低年級和高年級的機會都是一半。若在全校名冊均勻抽一人，兩種機會則是七成和三成。先選擇要描述的群體，再決定用哪一列權重。}{Ten replies come from each age group. Drawing one of those twenty replies uniformly gives an equal chance of either group. Drawing from the school register gives chances of seven tenths and three tenths. Specify the population of interest before choosing weights.}
+\begin{center}
+\small\setlength{\tabcolsep}{5pt}
+\begin{tabular}{l r r r r}
+\toprule
+組別 / Group & 贊成 / Yes & 樣本比重 / Sample & 全校比重 / School & 貢獻 / Contribution\\
+\midrule
+低年級 / Junior & $4/10$ & $0.5$ & $0.7$ & $0.7(0.4)=0.28$\\
+高年級 / Senior & $8/10$ & $0.5$ & $0.3$ & $0.3(0.8)=0.24$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\Pair{把全校想像成具有相同年級比例的 100 人。依此估計，70 位低年級約有 28 位贊成，30 位高年級約有 24 位贊成。兩項相加得 52 位。這些是依樣本推算的人數，未曾向這 100 人實際點票。}{Imagine a group of 100 with the same school composition. Our estimated supporters are 28 of 70 juniors and 24 of 30 seniors. They total 52. This is a projection using sample rates. The only actual tallies in the example came from the twenty replies.}
+\begin{equation}
+ (0.7-0.5)(0.4)+(0.3-0.5)(0.8)=-0.08 .
+\end{equation}
+\Pair{把兩成權重由贊成率較高的一層移到另一層，總率便下降八個百分點。若兩層內都只訪問常進圖書館的人，這次重排只能修正年級比重。要檢查遺漏，還須比較各層內使用者和非使用者的入樣機會。}{Shifting a fifth of the weight away from the higher-support group reduces the estimate by eight percentage points. Reweighting corrects the grade mix. If only regular visitors were approached, compare the inclusion chances of visitors and nonvisitors within each grade as well.}
+\Cue{例二再探　把回答率轉回真實比例}{Translate the answer rate back to prevalence}
+\Pair{把每次抽卡看成三條路。概率 0.2 的一支固定答 1，概率 $1-0.5-0.2=0.3$ 的一支固定答 0，餘下的一半才按真實狀態回答。觀察到的 160 個 1 混合了兩種來源，無法逐人分辨。}{Imagine three branches per draw. A branch with probability 0.2 forces a one. Another with probability $1-0.5-0.2=0.3$ forces a zero. The remaining half answer truthfully. The 160 recorded ones combine two sources that cannot be identified individually.}
+\begin{align}
+ r&=160/400=0.4,&\widehat p&=(0.4-0.2)/0.5=0.4,\\
+ d&=1/\sqrt{4(400)(0.25)}=0.05,& d/a&=0.05/0.5=0.10 .
+\end{align}
+\Pair{這次兩個中心碰巧相同，半寬卻不同。把真實比例的兩端 0.30 和 0.50 代回 $q=0.5p+0.2$，便還原 0.35 和 0.45。涵蓋率至少 75\% 指相同規則重複抽樣時的區間表現，個別區間可能漏掉真值。}{The centres happen to coincide here, but the half-widths differ. Substitution of 0.30 and 0.50 into $q=0.5p+0.2$ recovers 0.35 and 0.45. Coverage of at least 75\% concerns repeated sampling under the stated rule. Any particular interval can miss the truth.}
+% LAB
+\Cue{循環追蹤　分清標準誤和保守半寬}{Separate standard error from the interval half-width}
+\Pair{\texttt{from math import sqrt} 讓程式使用平方根。清單給定四個回答數。每輪都指定 \texttt{r = 0.4}，目的是只研究 n 的影響。這四個點沒有重新抽卡。}{The import \texttt{from math import sqrt} provides the square root. The list specifies four sample sizes. Each pass sets \texttt{r = 0.4} to isolate the effect of n. None of the four points involves fresh card draws.}
+\Pair{首輪 $n=100$ 時，根號內是 $4(100)(0.25)=100$，開方後再乘 a 得 5，取倒數得 0.2。第二輪 $n=400$ 時，分母加倍，半寬降至 0.1。這個半寬已包括涵蓋保證所用的 $\alpha$ 及反推的比例因子。}{At $n=100$ the square root acts on $4(100)(0.25)=100$. Multiplying the root by a gives five, whose reciprocal is 0.2. At $n=400$ the denominator doubles and the half-width falls to 0.1. This half-width incorporates both the coverage parameter $\alpha$ and the inverse scaling factor.}
+\Pair{首輪輸出 \texttt{xy 100 0.2}。下一行上界可能顯示為 0.6000000000000001。這來自電腦表示小數的有限精度。可用 \texttt{round(estimate+width, 4)} 顯示四位小數，計算時保留原值。}{The first output is \texttt{xy 100 0.2}. The following upper bound may display as 0.6000000000000001 because decimals have finite precision in the computer. Use \texttt{round(estimate+width, 4)} for display and retain the original value for calculations.}
+\Pair{修改 a 前，核對 $a>0$、$b\ge0$ 和 $a+b\le1$。除了看圖上的半寬，也看 \texttt{bounds} 兩端的中點。即使回覆數增加，圖書館門口接觸不到哪些人，仍要由抽樣紀錄判斷。}{Before changing a, check $a>0$, $b\ge0$ and $a+b\le1$. Alongside the plotted half-width, inspect the midpoint of the two printed bounds. Even with many more replies, identifying whom the library entrance misses still requires sampling records.}

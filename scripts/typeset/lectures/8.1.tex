@@ -1,0 +1,23 @@
+\Pair{圖書館想知道全校學生的意見。在門口訪問的人可以仔細作答，但某些學生從不經過門口。要把受訪者的答案推廣到全校，必須說明哪些人有機會被抽到，以及各人代表多少同學。}{The library wants the opinion of the entire school. People at the entrance can answer carefully while some pupils never pass that entrance. Generalising requires an account of who can enter the sample and how much of the population each respondent represents.}
+\Defn{把全校分成兩個互不重疊的年級組。低年級在全校佔 $w$，在樣本中佔 $v$。兩組真正的支持率記作 $p_1,p_2$。在兩組都有回覆時，樣本支持率分別記作 $r_1,r_2$。}{Divide the school into two disjoint age groups. The younger group has population share $w$ and sample share $v$. Denote the population support rates by $p_1,p_2$. With responses in both groups, let their sample support rates be $r_1,r_2$.}
+\begin{equation}
+ p=wp_1+(1-w)p_2,\qquad
+ \hat p=wr_1+(1-w)r_2,\qquad
+ r=vr_1+(1-v)r_2 .
+\end{equation}
+\Pair{第一個量是想知道的答案。第二個用已知全校比例代入，第三個直接合併問卷。帽號表示由資料估計的數。即使知道 $w$，也不能預先把樣本比例當成母體比例。}{The first quantity is the target. The second uses known population shares and the third pools the questionnaires directly. A hat marks an estimate. Knowing $w$ does not make the sample rates identical to the population rates.}
+% DEVELOPMENT
+\Prop{若兩層抽樣人數固定且均為正，各層的樣本比例在重複抽樣下平均等於該層的真實比例，則按全校比例加權的估計沒有偏差。直接合併的偏差恰為 $(v-w)(p_1-p_2)$。}{Assume fixed positive sample sizes in each group and that each sample rate averages to its population rate over repeated samples. Weighting by population shares gives an unbiased estimate. The bias of the pooled estimate is exactly $(v-w)(p_1-p_2)$.}
+\Cue{證明　先分開兩個誤差來源}{Proof by separating two sources of error}
+\Pair{在 $r-p$ 中加上再減去 $vp_1+(1-v)p_2$。這個中間量採用樣本的組別比例，卻使用各組的真實支持率，因此可單獨量出比例不符的影響。}{Add and subtract $vp_1+(1-v)p_2$ in $r-p$. This intermediary uses the sample mix with the true support rates. It isolates the effect of an unrepresentative composition.}
+\begin{align}
+ r-p &=v(r_1-p_1)+(1-v)(r_2-p_2)+(v-w)(p_1-p_2),\\
+ \hat p-p&=w(r_1-p_1)+(1-w)(r_2-p_2).
+\end{align}
+\Pair{偏差是重複抽樣時估計值與真值之差的期望。因 $E[r_i-p_i]=0$，兩式中含這些差的項取期望後都消去。第一式只餘組別比例項，第二式等於零。}{Bias is the expectation of the estimate minus its target over repeated samples. As $E[r_i-p_i]=0$, all terms containing these errors vanish in expectation. Only the composition term remains in the first equation and the second has expectation zero. \hfill\(\square\)}
+\Cue{沒有回覆時仍可說甚麼？}{What can be said with no responses?}
+\Pair{若假設已知 $p_1$，但第二組完全沒有資料，只能以 $0\le p_2\le1$ 代入。區間闊度 $1-w$ 正是遺漏的全校比例。若第一組也只做了抽樣，還要另外計算該組的抽樣誤差。}{If $p_1$ were known but the second group supplied no information, all we could use is $0\le p_2\le1$. The resulting interval has width $1-w$, the missing population share. A sampled first group introduces additional sampling uncertainty.}
+\begin{equation}
+ wp_1\le p\le wp_1+1-w.
+\end{equation}
+\Remark{若同一年級中只有圖書館常客受訪，組內代表性仍有疑問。報告應分開列出抽樣框缺漏與隨機波動。下文的概率界限只在指定的獨立抽取規則下成立。}{If only regular library users respond even within an age group, representation remains doubtful. Report omissions from the sampling frame separately from random variation. The probability bound below uses the stated independent sampling rule.}

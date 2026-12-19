@@ -1,0 +1,18 @@
+\Pair{場地管理員每天早上收到天氣通知，才決定是否預留另一間課室。先在過去二十天中等機會抽一天。若通知說當天下雨，哪些日子仍符合資料？把這個篩選過程寫成概率，便能比較兩種決策所用的分母。}{A coordinator sees the weather report before deciding whether to reserve an extra room. Draw one of the twenty recorded days uniformly. Which days remain possible if we learn that it rained? Expressing this filtering step as a probability clarifies the denominators in the two decisions.}
+\Defn{以 $\Omega$ 表示全體紀錄，$A$ 代表下雨，$B$ 代表加開課室。事件 $E$ 的指標 $1_E$ 在事件發生時取一，否則取零。若每一天同樣可能，指標的平均就是事件的概率。}{Write $\Omega$ for all records, $A$ for rain and $B$ for an extra room. The indicator $1_E$ equals one when event $E$ occurs and zero otherwise. Under uniform selection its average is the probability of that event.}
+\begin{equation}
+ P(E)=\frac{1}{|\Omega|}\sum_{\omega\in\Omega}1_E(\omega),\qquad
+ P(B\mid A)=\frac{\sum_{\omega\in A}1_B(\omega)}{|A|}\quad (|A|>0).
+\end{equation}
+\Pair{直線括號 $|A|$ 在這裏表示集合內的紀錄數。雨天的加場率與加場日下雨的比例都數到六天，分母卻分別是八和七。若要提前預留場地，應先確認決策前知道哪件事。}{Here $|A|$ counts the records in a set. Extra rooms among rainy days and rain among extra-room days share a numerator of six but have denominators eight and seven. Establish what is known before the reservation is made.}
+% DEVELOPMENT
+\Prop{若雨天及無雨天的加場率分別固定為 $r$ 和 $s$，當雨天比例從 $p$ 改成 $q$，整體加場率的改變恰為 $(q-p)(r-s)$。}{If extra-room rates on rainy and dry days remain fixed at $r$ and $s$, changing the share of rainy days from $p$ to $q$ changes the overall rate by exactly $(q-p)(r-s)$.}
+\Cue{證明}{Proof}
+\Pair{先對兩類日子分開計數。在比例為 $p$ 的人造日曆中，每一百天平均有 $100p$ 天雨天，這些日子貢獻 $100pr$ 次加場。同理無雨日貢獻 $100(1-p)s$ 次。兩類互斥，故可相加。}{Count the two classes separately. In a model calendar with rain fraction $p$, each hundred days includes $100p$ rainy days on average. These contribute $100pr$ extra-room days. Dry days contribute $100(1-p)s$. The classes are disjoint, so the counts add.}
+\begin{align}
+ b(p)&=pr+(1-p)s=s+p(r-s),\\
+ b(q)-b(p)&=s+q(r-s)-s-p(r-s)=(q-p)(r-s).
+\end{align}
+\Pair{第一行把總率寫成過兩個端點 $(0,s)$、$(1,r)$ 的直線。第二行相減後，無雨日的基準率抵消，證畢。}{The first line describes the straight line through $(0,s)$ and $(1,r)$. Subtracting cancels the dry-day baseline in the second line, proving the claim. \hfill\(\square\)}
+\Pair{歷史值給出 $r=6/8,\ s=1/12,\ p=8/20$。代回後兩項貢獻依次是 $6/20$ 和 $1/20$，和恰為 $7/20$。這是用全體總數檢查分組計算的方法。}{The records give $r=6/8,\ s=1/12,\ p=8/20$. The contributions are $6/20$ and $1/20$, adding to $7/20$. Comparing this sum with the original total checks the grouping.}
+\Remark{若雨天通知會改變參與人數，或下次活動規模不同，組內加場率也可能改變。重新加權只描述固定組內概率的情境，二十天紀錄本身無法保證未來的條件相同。}{If the forecast changes attendance or the next event has a different size, the within-group rates may also change. Reweighting describes a scenario with fixed conditional probabilities. Twenty observations cannot guarantee those future conditions.}

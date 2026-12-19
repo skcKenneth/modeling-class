@@ -1,0 +1,13 @@
+{
+  "unit": "7.2",
+  "source": "2434e9cce4da18bfad544b5b0ecf5b919ee84a3c730fac024252b90a22786aa8",
+  "pages": {
+    "beamer": 26,
+    "lecture-notes": 8
+  },
+  "files": {
+    "latex-7.2.zip": "ca7db907dd2f433859fef5a4734c53b6f796f9759520d0137540c942832086a7",
+    "beamer-7.2.pdf": "bdad7ffb3fc9e32ec08ccc0e1788f43a05e5f250685183cf1aec989af601b1e3",
+    "lecture-notes-7.2.pdf": "f1bd3d6320c154e01dfee6d0b413b648f4001f380a95a0a4dfcd557b4d2116a3"
+  }
+}

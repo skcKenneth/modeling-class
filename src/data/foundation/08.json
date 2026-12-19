@@ -1,0 +1,706 @@
+[
+  {
+    "id": "8.1",
+    "title": [
+      "抽樣偏差與不確定性",
+      "Sampling bias and uncertainty"
+    ],
+    "lead": [
+      "午間在圖書館門口問了 100 人，80 人支持延長開放。若再在同一處問 900 人，會更接近全校的意見嗎？本章全部數據均為模擬。",
+      "At lunchtime 80 of 100 people at the library door favour longer hours. Will 900 more interviews there bring us closer to the whole school’s view? All chapter data are simulated."
+    ],
+    "explore": [
+      "低年級佔全校七成，高年級佔三成。各抽十人，分別有 4 人和 8 人贊成。先合計二十票，再畫十個等大的格子按全校比例分配。兩種計法各代表誰？",
+      "Juniors form 70% of the school and seniors 30%. Of ten sampled in each group, four juniors and eight seniors agree. Pool the votes, then divide ten equal squares in school proportions. Whom does each calculation represent?"
+    ],
+    "theory": [
+      [
+        "第 7 章用重複抽樣研究波動。先界定母體，即想描述的所有人。抽樣框是實際可抽的名單。若漏了長期不進圖書館的人，增加同類訪問仍會漏掉他們。",
+        "Chapter 7 explored variation across samples. The population is everyone we want to describe. The sampling frame lists those we can reach. If it excludes people who never visit the library, further interviews there still omit them."
+      ],
+      [
+        "把互不重疊的年級組稱為層。若各層內等機會抽樣且都有回覆，可先估各層支持率，再按全校人數份額加權。某層沒有回覆時，要補訪或交代未知範圍。",
+        "Call disjoint year groups strata. With equal chances within each stratum and complete response, estimate each support rate and weight by population shares. For a stratum with no replies follow up or bound the unknown rate."
+      ],
+      [
+        "獨立重複抽取答案，以 1 表示贊成，0 表示其他。設答 1 的機會為 $q$。變異數是與平均值之差的平方的期望，標準差是它的平方根。樣本比例 $r$ 的標準差叫標準誤。",
+        "For independent draws code agreement as 1 and other replies as 0. Let $q$ be the chance of 1. Variance is the expected squared distance from the mean. Its square root is the standard deviation. For sample proportion $r$ this deviation is the standard error."
+      ],
+      [
+        "若想估計曾忘記還書的比例 $p$，可讓每人私下隨機抽卡再放回。機會 $a$ 要如實回答，$b$ 要答 1，其餘答 0。只記總票數。真實狀態與抽卡獨立時，$q=ap+b$，故以 $(r-b)/a$ 估計 $p$，要求 $a>0$。",
+        "To estimate the share $p$ who forgot a return, draw cards privately with replacement. Answer truthfully with probability $a$, report 1 with $b$ and 0 otherwise. Record totals only. Independent cards give $q=ap+b$, so estimate $p$ by $(r-b)/a$ for $a>0$."
+      ]
+    ],
+    "proof": [
+      [
+        "一次回答 $X$ 有 $X^2=X$，變異數為 $q-q^2=1/4-(q-1/2)^2\\le1/4$。獨立時不同回答的中心化乘積期望為零。n 項平均的變異數就是 $nq(1-q)/n^2\\le1/(4n)$。",
+        "A reply $X$ satisfies $X^2=X$. Its variance is $q-q^2=1/4-(q-1/2)^2\\le1/4$. Independence makes expected products of distinct centred terms zero. The mean of n replies has variance $nq(1-q)/n^2\\le1/(4n)$."
+      ],
+      [
+        "若 $|r-q|\\ge d$，平方差至少 $d^2$，故 $d^2 P(|r-q|\\ge d)\\le1/(4n)$。選 $d=1/\\sqrt{4n\\alpha}$，其中 $0<\\alpha<1$。重複使用 $[r-d,r+d]$，涵蓋真值的機會至少為 $1-\\alpha$。",
+        "For $|r-q|\\ge d$ the squared error is at least $d^2$, so $d^2P(|r-q|\\ge d)\\le1/(4n)$. Choose $d=1/\\sqrt{4n\\alpha}$ with $0<\\alpha<1$. Under repeated sampling $[r-d,r+d]$ covers the truth with probability at least $1-\\alpha$."
+      ],
+      [
+        "抽卡調查的兩端同減 $b$ 再除以正數 $a$，最後與 $[0,1]$ 取交集。裁剪前半寬變成 $d/a$。這個保守保證假設每次獨立且規則相同，不能消除抽樣偏差。",
+        "For cards subtract $b$ from both ends, divide by positive $a$ and intersect with $[0,1]$. Before clipping, the half-width is $d/a$. This conservative guarantee assumes independent draws with the same rule and cannot remove selection bias."
+      ]
+    ],
+    "concepts": [
+      {
+        "name": [
+          "先找分母，再估比例",
+          "Choose the denominator"
+        ],
+        "example": [
+          "合併率為 $12/20=60\\%$，即兩層各佔一半。全校加權率則為 $0.7(0.4)+0.3(0.8)=52\\%$。差八個百分點源於權重。若只訪問圖書館用戶，兩個估計都未必代表全校。",
+          "Pooling gives $12/20=60\\%$, weighting both groups equally. School shares give $0.7(0.4)+0.3(0.8)=52\\%$. Weights explain the eight percentage points. Sampling only library users may bias both estimates."
+        ],
+        "now": {
+          "prompt": [
+            "走讀生佔八成，住宿生佔兩成。每組等機會各抽 20 人，分別有 6、16 人選早班。比較合併率和全校加權率。",
+            "Day pupils form 80% and boarders 20%. Equal-chance samples of 20 per group yield 6 and 16 votes for an early session. Compare the pooled and school-weighted rates."
+          ],
+          "hint": [
+            "先求組內比例。",
+            "Find the within-group rates first."
+          ]
+        },
+        "later": {
+          "prompt": [
+            "校隊 50 人，30 人回覆，18 人要加練。其餘未知。求回覆者的支持率及全隊支持率的範圍，擬一項補訪安排。",
+            "Of 50 players, 30 reply and 18 want extra practice. Find the support rate among replies and bounds for all players. Plan a follow-up."
+          ],
+          "hint": [
+            "讓未回覆者分別取兩個極端選擇。",
+            "Try both extremes among nonrespondents."
+          ]
+        },
+        "repair": {
+          "prompt": [
+            "要估全校搭校車的比例，只在車廂訪問有甚麼問題？換一份抽樣框。",
+            "To estimate school bus use across the school, what goes wrong with interviews on the bus? Propose a new frame."
+          ],
+          "hint": [
+            "誰永遠不會被抽中？",
+            "Who can never be selected?"
+          ]
+        },
+        "stretch": {
+          "prompt": [
+            "以連號車證 31 至 36 測試起號未知時的估計。均勻抽三張不放回。比較張數估計 $R+1$ 與 $2R-1$，$R$ 是樣本最大減最小。列舉所有組合求平均估計及 MAE。全號加 100 會怎樣？",
+            "Test estimators for an unknown starting ID on six passes 31 to 36. Draw three uniformly without replacement. For range $R$, compare $R+1$ and $2R-1$. Enumerate all triples for mean estimates and MAEs. What if every ID rises by 100?"
+          ],
+          "hint": [
+            "固定首尾號碼，數可選的中間號碼。第二式在兩端各補一個平均內部空隙。",
+            "Fix both ends and count middle choices. The second formula adds one average internal gap at each end."
+          ]
+        }
+      },
+      {
+        "name": [
+          "從回答率到真實比例",
+          "From replies to underlying rates"
+        ],
+        "example": [
+          "抽卡規則 $a=0.5,b=0.2$，400 次獨立回答中 160 次為 1。$r=0.4$，估計 $p=0.4$。取 $\\alpha=0.25$ 得 $d=0.05$，先得 $q$ 區間 $[0.35,0.45]$，換算後 $p$ 區間為 $[0.30,0.50]$。",
+          "For $a=0.5,b=0.2$, 160 of 400 independent replies are 1. Then $r=0.4$ and the estimate of $p$ is 0.4. With $\\alpha=0.25$, $d=0.05$. Transform the $q$ interval $[0.35,0.45]$ to $[0.30,0.50]$ for $p$."
+        ],
+        "now": {
+          "prompt": [
+            "真答、強制 1、強制 0 的機會為 0.6、0.1、0.3。400 次獨立回答有 112 個 1。估計真實比例及 $\\alpha=0.25$ 的保守區間。",
+            "Truth, forced 1 and forced 0 have probabilities 0.6, 0.1 and 0.3. Among 400 independent replies 112 are 1. Estimate the underlying rate with a conservative interval at $\\alpha=0.25$."
+          ],
+          "hint": [
+            "先算回答率的兩端。",
+            "Find both reply-rate bounds first."
+          ]
+        },
+        "later": {
+          "prompt": [
+            "另一調查取 $a=0.5$。若 $\\alpha=0.1$，要求裁剪前真實比例區間半寬不超過 0.1，最少需要幾次獨立回答？若 $a$ 減半呢？",
+            "With $a=0.5$ and $\\alpha=0.1$, how many independent replies guarantee a pre-clipping half-width at most 0.1 for the underlying rate? What if $a$ halves?"
+          ],
+          "hint": [
+            "將半寬不等式兩側平方。",
+            "Square both sides of the half-width inequality."
+          ]
+        },
+        "repair": {
+          "prompt": [
+            "真答機會 0.4，強制答 1 的機會 0.3。若真的有一半人忘記還書，預期多少比例回答 1？",
+            "Truth has probability 0.4 and forced 1 has probability 0.3. If half forgot a return, what share of replies should be 1 on average?"
+          ],
+          "hint": [
+            "分開兩條產生 1 的路徑。",
+            "Count two routes to reply 1."
+          ]
+        },
+        "stretch": {
+          "prompt": [
+            "四次獨立公平擲幣，估正面率，取 $\\alpha=0.5$。列舉 16 列結果，保守區間實際有多大機會涵蓋 0.5？這和保證有矛盾嗎？",
+            "For four fair independent flips estimate the heads rate at $\\alpha=0.5$. Enumerate 16 sequences. How often does the conservative interval contain 0.5? Is there a contradiction?"
+          ],
+          "hint": [
+            "先按正面次數分組。",
+            "Group sequences by head count."
+          ]
+        }
+      }
+    ],
+    "capstone": {
+      "prompt": [
+        "模擬還書提醒調查。從同一母體獨立抽兩批，各 1000 次。每人抽卡後放回。真答、強制 1、強制 0 的比例甲為 6:2:2，乙為 8:1:1，答 1 各 440、380 次。分別估計忘記還書比例及 $\\alpha=0.1$ 的保守區間。只在下界超過 30% 時試行提醒。兩批結論一致嗎？若須同時涵蓋的保證至少 90%，以每批 $\\alpha=0.05$ 再比較，說明私隱及偏差。",
+        "Draw two independent simulated batches of 1000 from one population, replacing each card. Truth, forced 1 and forced 0 have ratios 6:2:2 for A and 8:1:1 for B, yielding 440 and 380 ones. Estimate forgotten-return rates with conservative intervals at $\\alpha=0.1$. Trial reminders only if the lower bound exceeds 30%. Do decisions agree? For at least 90% joint coverage repeat at $\\alpha=0.05$ each. Discuss privacy and bias."
+      ],
+      "hint": [
+        "用兩個失敗機會之和作上界。",
+        "Bound the chance of either failure by adding both failure probabilities."
+      ]
+    },
+    "code": "from math import sqrt\na, b = 0.5, 0.2\nalpha = 0.25\nfor n in [100, 400, 900, 1600]:\n    r = 0.4\n    estimate = (r - b) / a\n    width = 1 / (a * sqrt(4*n*alpha))\n    print(\"xy\", n, width)\n    print(\"bounds\", estimate-width, estimate+width)",
+    "lab": [
+      "固定回答率 0.4，橫軸是回答數，縱軸是裁剪前半寬。比較 n 相差四倍的兩點。將 a 改為 0.4，保留 b，寫出哪一種不確定性不會在圖中顯示。",
+      "Hold the reply rate at 0.4. Plot pre-clipping half-width against sample size. Compare sizes differing by a factor of four. Change a to 0.4, keep b and name one source of uncertainty absent from the plot."
+    ],
+    "check": [
+      "我能否指出母體、入樣機會、缺席者、抽卡規則和涵蓋保證各自影響哪一步？",
+      "Can I identify how population, inclusion chances, absences, card rules and the coverage guarantee enter the argument?"
+    ],
+    "extension": [
+      [
+        "若報告率落在理論範圍 $[b,a+b]$ 外，先保留原數字。有限樣本也可能出現這種波動。若整個區間與可行範圍沒有交集，須記錄衝突並覆核流程。",
+        "Preserve the observed rate even if it falls outside $[b,a+b]$. Finite samples can fluctuate this much. If the entire interval misses the feasible range, flag the conflict and review the process."
+      ],
+      [
+        "調查若有多項背景資料，可在下一課按組比較斜率。先查單位、共同取值範圍與缺答，再看加入兩項乘積是否改善預測。",
+        "For surveys with background variables, compare group slopes in the next unit. Check units, overlapping ranges and missing responses before testing a product term."
+      ]
+    ]
+  },
+  {
+    "id": "8.2",
+    "title": [
+      "迴歸、誤差與解釋",
+      "Regression, errors and interpretation"
+    ],
+    "lead": [
+      "兩班都顯示多練一小時，完成模型所需的時間變短。合併後卻見練得越多的人越慢。三張圖會不會都正確？",
+      "In each of two classes more practice goes with faster model building. Pooling them suggests the opposite. Can all three plots be right?"
+    ],
+    "explore": [
+      "甲班做簡題，練習小時和完成分鐘的數對為 (1,12)、(2,10)。乙班做難題，有 (3,24)、(4,22)。用兩種顏色標點。先連同色點，再連兩班的平均點。",
+      "Class A tackles an easy task. Practice hours and completion minutes are (1,12) and (2,10). Class B tackles a harder task with (3,24) and (4,22). Plot two colours. Join points within each colour, then join the two class means."
+    ],
+    "theory": [
+      [
+        "接第 6 章，用最小二乘擬合 $\\hat y=a+bx$，殘差為 $e=y-\\hat y$。觀察值、模型預測與訓練平均 $\\bar y$ 是三個不同的量。先用固定平均當基準，再問直線減少了多少平方誤差。",
+        "Continue from Chapter 6. Fit $\\hat y=a+bx$ by least squares with residual $e=y-\\hat y$. Separate observation, prediction and training mean $\\bar y$. Start with the fixed mean and ask how much squared error the line removes."
+      ],
+      [
+        "訓練集上，$\\mathrm{SST}=\\sum(y-\\bar y)^2$ 是總平方和，$\\mathrm{SSE}=\\sum e^2$ 是殘差平方和，$\\mathrm{SSR}=\\sum(\\hat y-\\bar y)^2$ 是迴歸平方和。若 SST 正，決定係數 $R^2=1-\\mathrm{SSE}/\\mathrm{SST}$。",
+        "On the training set define total $\\mathrm{SST}=\\sum(y-\\bar y)^2$, residual $\\mathrm{SSE}=\\sum e^2$ and regression $\\mathrm{SSR}=\\sum(\\hat y-\\bar y)^2$ sums of squares. For positive SST, the coefficient of determination is $R^2=1-\\mathrm{SSE}/\\mathrm{SST}$."
+      ],
+      [
+        "將 x 和 y 各自減去平均，得 $u,v$。皮爾遜相關係數 $r=\\sum uv/\\sqrt{\\sum u^2\\sum v^2}$，兩組都要有變化。它沒有單位。斜率有單位，表示 x 每增加一單位，模型預測改變多少。",
+        "Centre x and y at their respective means to get $u,v$. Pearson correlation $r=\\sum uv/\\sqrt{\\sum u^2\\sum v^2}$ requires variation in both. It is unitless. The slope carries units and measures the predicted change per unit of x."
+      ],
+      [
+        "題目難度若同時影響練習量和完成時間，便可能造成混雜。薪酬資料也要檢查年資及職務。先按組畫圖，留意有沒有可比較的共同範圍。再用未參與建模的同一批新記錄比較誤差。",
+        "Difficulty may confound practice and time by influencing both. For pay data check experience and job roles. Plot groups and examine overlap. Compare errors on the same new records excluded from modelling."
+      ]
+    ],
+    "proof": [
+      [
+        "將 $y-\\bar y=e+(\\hat y-\\bar y)$ 平方後相加。有截距的最小二乘直線滿足 $\\sum e=\\sum xe=0$，故交叉項中的 $\\sum e(\\hat y-\\bar y)=(a-\\bar y)\\sum e+b\\sum xe=0$。所以 SST = SSE + SSR。",
+        "Square and sum $y-\\bar y=e+(\\hat y-\\bar y)$. Least squares with an intercept gives $\\sum e=\\sum xe=0$. Thus $\\sum e(\\hat y-\\bar y)=(a-\\bar y)\\sum e+b\\sum xe=0$, leaving SST = SSE + SSR."
+      ],
+      [
+        "一元直線有 $\\hat y-\\bar y=bu$。將 $b=\\sum uv/\\sum u^2$ 代入 $R^2=b^2\\sum u^2/\\sum v^2$ 得 $r^2$。平方失去方向，須另報斜率。這個分解用的是訓練資料。",
+        "For a simple line $\\hat y-\\bar y=bu$. Substituting $b=\\sum uv/\\sum u^2$ into $R^2=b^2\\sum u^2/\\sum v^2$ gives $r^2$. Squaring loses direction, so report the slope too. This decomposition uses the training data."
+      ]
+    ],
+    "concepts": [
+      {
+        "name": [
+          "從殘差核對解釋比例",
+          "Check the explained fraction"
+        ],
+        "example": [
+          "重用速遞數對 (1,3)、(2,7)、(3,8)。訓練平均 6，直線 $1+2.5x$ 給殘差 −0.5、1、−0.5。SST 為 $9+1+4=14$，SSE 為 1.5，SSR 為 12.5，$R^2$ 約 0.893。斜率為每公里 2.5 元。",
+          "Reuse deliveries (1,3), (2,7), (3,8). The mean is 6 and $1+2.5x$ gives errors −0.5, 1, −0.5. SST is $9+1+4=14$, SSE is 1.5, SSR is 12.5 and $R^2$ is about 0.893. The slope is 2.5 currency units per km."
+        ],
+        "now": {
+          "prompt": [
+            "為 (0,5)、(1,4)、(2,0) 擬合直線，列殘差、三個平方和、$R^2$ 和 r，說明斜率方向。",
+            "Fit a line to (0,5), (1,4), (2,0). Report residuals, all three sums of squares, $R^2$ and r. Explain direction."
+          ],
+          "hint": [
+            "先求平均點，r 的正負要另查。",
+            "Start at the mean point and check the sign of r separately."
+          ]
+        },
+        "later": {
+          "prompt": [
+            "同一個班的分數變化極小。模型甲在這班 SST 為 4、SSE 為 2，模型乙在另一班 SST 為 100、SSE 為 10。比較 $R^2$，設計公平的預測測試。",
+            "A class has little score variation. Model A has SST 4 and SSE 2 there. Model B has SST 100 and SSE 10 in another class. Compare $R^2$ and design a fair prediction test."
+          ],
+          "hint": [
+            "兩個分母是否描述同一批人？",
+            "Do the denominators describe the same people?"
+          ]
+        },
+        "repair": {
+          "prompt": [
+            "三個觀察全是 7。固定預測 7 的 SSE、SST 是多少？能否用本課公式報 $R^2$？",
+            "Three observations all equal 7. For constant prediction 7 find SSE and SST. Can we report $R^2$ from this formula?"
+          ],
+          "hint": [
+            "先算對平均值的離差。",
+            "Find deviations from the mean first."
+          ]
+        },
+        "stretch": {
+          "prompt": [
+            "證明每個 x 各有相同 k 筆記錄時，擬合所有記錄和擬合各組平均的直線係數相同。再用 x 為 0、1、2，各組 y 為 [0]、[3,3]、[2]，檢查筆數不等時的結果。",
+            "Prove that equal group sizes k at each x give identical line coefficients on raw rows and group means. Test unequal counts with x at 0, 1, 2 and groups [0], [3,3], [2]."
+          ],
+          "hint": [
+            "將各組每一個殘差拆成組內離差和組平均的殘差。",
+            "Split each residual into within-group deviation and residual of its group mean."
+          ]
+        }
+      },
+      {
+        "name": [
+          "找出混雜及預測限制",
+          "Investigate confounding and prediction limits"
+        ],
+        "example": [
+          "兩班各自斜率均為 −2 分鐘每小時。兩個平均點為 (1.5,11)、(3.5,23)，連線斜率為 6。用四點重擬合則為 $22/5=4.4$。兩班練習時數沒有重疊，無法用這四人直接比較相同時數下的差異。",
+          "Both within-class slopes are −2 minutes per hour. The means (1.5,11) and (3.5,23) give a connecting slope of 6. Refitting all four points gives $22/5=4.4$. Their practice ranges do not overlap, so no equal-hour comparison is observed."
+        ],
+        "now": {
+          "prompt": [
+            "兩種工作各有年資 x 為 1、2 年的兩人，月津貼甲為 5、6 百元，乙為 9、10 百元。分別擬合，再以 $g=0,1$ 合寫 $a+bx+cg$。解釋 c。",
+            "Each job has one worker with one year and one with two years of experience. Monthly allowances in hundreds are 5,6 for A and 9,10 for B. Fit separately, then combine as $a+bx+cg$ for $g=0,1$. Interpret c."
+          ],
+          "hint": [
+            "先看兩組每年增幅。",
+            "Check each annual increase."
+          ]
+        },
+        "later": {
+          "prompt": [
+            "兩部打印機各有十天資料。要預測第三部新機的表現，隨機留四行還是整部留出較接近目標？寫一個驗證方案及仍欠的證據。",
+            "Two printers each have ten days of data. For a third machine compare holding out four random rows with holding out one machine. Specify a validation plan and remaining evidence gaps."
+          ],
+          "hint": [
+            "先界定甚麼才是新個案。",
+            "Define what counts as a new case."
+          ]
+        },
+        "repair": {
+          "prompt": [
+            "共同模型 $8+2x+3g$ 中，$g=0,1$。在 $x=4$ 的兩組預測差多少？可以直接稱為因果效果嗎？",
+            "For $8+2x+3g$ with $g=0,1$, compare predictions at $x=4$. Can this be called causal?"
+          ],
+          "hint": [
+            "列出仍未量度的一項因素。",
+            "Name an unmeasured factor."
+          ]
+        },
+        "stretch": {
+          "prompt": [
+            "原模型 $5+2x+3g$，新模型另加 $xg$。留出兩點 $(x,g,y)$ 為 (2,0,10)、(3,1,16)。比較 MAE，解釋兩組斜率，說明可否再用此批資料宣稱最終表現。",
+            "Compare $5+2x+3g$ with the same model plus $xg$. Holdout triples $(x,g,y)$ are (2,0,10), (3,1,16). Compare MAE, explain slopes and discuss reporting final performance on this same batch."
+          ],
+          "hint": [
+            "先把 g 固定為 0 和 1。",
+            "Substitute each value of g first."
+          ]
+        }
+      }
+    ],
+    "capstone": {
+      "prompt": [
+        "相似擺件的高度 h（厘米）和質量（克）為 (1,3)、(2,11)、(3,28)、(4,67)。分別用 h 和 $h^3$ 作唯一輸入，擬合含截距的直線。交兩組係數、SSE、SSR、SST、$R^2$ 及對高度的殘差圖。鎖定兩式才用 (5,128)、(6,211) 比較 MAE。加入訓練平均基準，說明形狀或材質造成的限制。",
+        "Similar ornaments have height h in cm and mass in grams (1,3), (2,11), (3,28), (4,67). Fit separate lines with intercept using h and $h^3$. Give coefficients, SSE, SSR, SST, $R^2$ and residual plots against height. Freeze both fits before testing (5,128), (6,211) by MAE. Add a training-mean baseline and discuss shape or material limitations."
+      ],
+      "hint": [
+        "第二式的橫座標先立方，兩個殘差圖仍用相同高度軸。",
+        "Cube the second predictor and retain a common height axis for the residual plots."
+      ]
+    },
+    "code": "x = [1, 2, 3, 4]\ny = [12, 10, 24, 22]\nmx, my = sum(x)/len(x), sum(y)/len(y)\nu, v = 0, 0\nfor i in range(len(x)):\n    u += (x[i] - mx)**2\n    v += (x[i] - mx)*(y[i] - my)\nb = v / u\na = my - b*mx\nprint(\"line\", a, b)\nfor i in range(len(x)):\n    print(\"xy\", x[i], y[i] - (a + b*x[i]))",
+    "lab": [
+      "圖上橫軸為練習小時，縱軸為殘差（分鐘）。先標示每點的班別。再只保留同班的兩個數對，重跑兩次。兩點擬合沒有殘差，是否足以保證下一人準確？",
+      "Plot residual minutes against practice hours and label each point by class. Rerun twice with only the two pairs in each class. Does a perfect two-point fit guarantee an accurate forecast for the next pupil?"
+    ],
+    "check": [
+      "能否區分訓練解釋比例、留出表現和因果說法，並指出新資料應按哪個單位分割？",
+      "Can I separate explained training variation, held-out performance and causal claims, and choose the unit of splitting?"
+    ],
+    "extension": [
+      [
+        "加入組別 $g=0,1$ 得 $a+bx+cg$，再加交互項 $dxg$ 令兩組斜率為 $b$ 和 $b+d$。同一對象多次記錄時，另標對象和時間。預測新人時按人分割，預測將來時按時間分割。",
+        "Add a group flag $g=0,1$ to get $a+bx+cg$. An interaction $dxg$ permits slopes $b$ and $b+d$. For repeated observations record identity and time. Split by individual for new subjects or chronologically for future forecasts."
+      ],
+      [
+        "非線性曲線如 $y=Ax/(B+x)$，$A,B>0$，在 x 很大時靠近 A。可在預先列出的正參數網格比較 SSE。比較年度開支與收入時，先以相同價格指數換成固定購買力，並檢查共同時間趨勢。",
+        "A nonlinear curve $y=Ax/(B+x)$ with positive A and B approaches A for large x. Compare SSE on a prespecified positive parameter grid. For spending and income over time, use a common price index for constant purchasing power and check for shared trends."
+      ]
+    ]
+  },
+  {
+    "id": "8.3",
+    "title": [
+      "分類、誤判與評估",
+      "Classification and misclassification"
+    ],
+    "lead": [
+      "回收站一天有 100 件舊書，只有 3 件需要補修。全都標為「不用修」，準確率已有 97%。這條規則幫到修書員嗎？",
+      "Three of 100 returned books need repair. Labelling every book ready gives 97% accuracy. Does that rule help the repair team?"
+    ],
+    "explore": [
+      "六件書的損耗分數為 1、2、3、4、5、6，已核實要修的是第 3 及第 6 件。先寫下「分數至少 4 就送檢」。逐本放入「送或不送」和「要修或不用修」組成的四格表。",
+      "Six books have damage scores 1, 2, 3, 4, 5 and 6. Books three and six need repair. Start with “inspect at scores of at least four”. Sort each into a two-by-two table crossing inspection and actual need."
+    ],
+    "theory": [
+      [
+        "先定正類為「要修」。需修又送檢為 TP，無需卻送為 FP，需修而漏送為 FN，無需且未送為 TN。準確率為 $(TP+TN)/n$。召回率 $TP/(TP+FN)$ 問需修者中找到多少，精確率 $TP/(TP+FP)$ 問送檢中多少確實需修。",
+        "Take repair needed as positive. Correct referrals are TP, false referrals FP, misses FN and correct releases TN. Accuracy is $(TP+TN)/n$. Recall $TP/(TP+FN)$ measures how many needy cases are found. Precision $TP/(TP+FP)$ measures how many referrals need work."
+      ],
+      [
+        "分母為零的比率記為未定義。若漏檢和白檢各損失 $c_N,c_P$ 分，總損失 $c_N FN+c_P FP$。在驗證集選門檻，鎖定後才開測試集。相同批次的重複照片必須在同一組。",
+        "Mark rates with zero denominators undefined. With costs $c_N,c_P$ for a miss and false referral, total loss is $c_N FN+c_P FP$. Choose thresholds on validation data and open the test set only after freezing the rule. Keep repeated photos of one batch together."
+      ],
+      [
+        "若量度兩個特徵，可在已知標籤的訓練集中為每類求中心 $(m_1,m_2)$。對新點 $(x,y)$ 算 $D=(x-m_1)^2+(y-m_2)^2$，選平方距離較小的一類。相等時先約定交人手處理。",
+        "With two features estimate each centre $(m_1,m_2)$ from labelled training cases. For a new point $(x,y)$ compute $D=(x-m_1)^2+(y-m_2)^2$ and choose the smaller squared distance. Predefine manual review for a tie."
+      ],
+      [
+        "若兩方向散布不同，可各除以正變異數後才相加。每類分開估計，變異數在此以類內平方離差和除以該類筆數。這是忽略交叉變化的對角近似。若有零變異，須另定處理方法。",
+        "For different spreads divide each squared deviation by a positive variance before adding. Here estimate each variance within its class as the mean squared deviation. This diagonal approximation ignores cross variation. A zero variance needs a separate policy."
+      ]
+    ],
+    "proof": [
+      [
+        "兩類都用普通平方距離時，$D_A-D_B$ 裏的 $x^2+y^2$ 抵消，餘下是 x、y 的一次式和常數。若兩中心不同，兩距離相同的邊界便是直線。若各類除以不同變異數，平方項可能留下。",
+        "With ordinary squared distances, $x^2+y^2$ cancels in $D_A-D_B$, leaving linear terms and a constant. For distinct centres the equal-distance boundary is a line. Different class variances can leave quadratic terms."
+      ],
+      [
+        "若一個案需修的機會是 p，送檢的預期損失為 $(1-p)c_P$，不送為 $pc_N$。兩種正成本下，前者較小等價於 $p>c_P/(c_P+c_N)$。一般損耗分數須先核對是否代表機會。",
+        "For repair probability p, expected referral loss is $(1-p)c_P$ and release loss is $pc_N$. With positive costs referral costs less exactly when $p>c_P/(c_P+c_N)$. Verify whether a damage score represents probability before applying the rule."
+      ]
+    ],
+    "concepts": [
+      {
+        "name": [
+          "比較誤判與代價",
+          "Compare error types and costs"
+        ],
+        "example": [
+          "門檻 4 送第 4、5、6 本，TP、FP、FN、TN 為 1、2、1、2，召回率 1/2，精確率 1/3。若漏送罰 5 分、白送罰 1 分，合共 7 分。降至 3 多找到一本，損失變 2 分。",
+          "Threshold four refers books 4, 5 and 6. TP, FP, FN and TN are 1, 2, 1, 2, with recall 1/2 and precision 1/3. Charging five per miss and one per false referral gives seven points. Threshold three catches one more, cutting loss to two."
+        ],
+        "now": {
+          "prompt": [
+            "分數 1 至 5 各一件，正類為第 2、5 件。分數至少 3 判正。列四格、準確率、召回率和精確率。",
+            "One item has each score from 1 to 5. Items two and five are positive. Predict positive at scores of at least three. Give all four counts, accuracy, recall and precision."
+          ],
+          "hint": [
+            "先圈出預測正類和實際正類的交集。",
+            "Mark the intersection of predicted and actual positives."
+          ]
+        },
+        "later": {
+          "prompt": [
+            "兩規則在同一批驗證個案上，甲漏 1、白檢 7，乙漏 3、白檢 1。每次白檢罰 1 分。求令甲嚴格較佳的漏檢代價。",
+            "On the same validation set A misses one with seven false referrals. B misses three with one false referral. Each false referral costs one. When is A strictly cheaper?"
+          ],
+          "hint": [
+            "用一個未知數表示漏檢代價。",
+            "Represent the miss cost by one unknown."
+          ]
+        },
+        "repair": {
+          "prompt": [
+            "十件中兩件需修，全部判為不用修。求準確率及召回率，精確率能計算嗎？",
+            "Two of ten items need repair and none are referred. Find accuracy and recall. Is precision defined?"
+          ],
+          "hint": [
+            "精確率的分母是送檢件數。",
+            "The denominator for precision counts referrals."
+          ]
+        },
+        "stretch": {
+          "prompt": [
+            "已校準的需修機會為 0.1、0.4、0.8。白檢損失 2、漏檢損失 6。若只能送一件，選哪件？求總預期損失及相對全不送的節省。",
+            "Calibrated repair probabilities are 0.1, 0.4 and 0.8. False referrals cost two and misses six. With one inspection slot select one item. Give expected total loss and savings over no referrals."
+          ],
+          "hint": [
+            "比較每件由不送改為送的預期節省。",
+            "Compare the expected saving for each switch to referral."
+          ]
+        }
+      },
+      {
+        "name": [
+          "用特徵決定類別",
+          "Classify by measured features"
+        ],
+        "example": [
+          "中心 A 為 (1,1)，B 為 (5,3)。點 (3,1) 的平方距離為 4 與 8，選 A。兩距離相減得 $8x+4y-32$，負數選 A，正數選 B。代回兩個中心可核對方向。",
+          "Centres A and B are (1,1) and (5,3). Squared distances at (3,1) are four and eight. Choose A. Subtraction gives $8x+4y-32$. Negative selects A and positive B. Check the sign at each centre."
+        ],
+        "now": {
+          "prompt": [
+            "兩中心 A=(0,2)、B=(4,2)。推導距離差，分類 (1,5)、(2,0)、(3,1)，平手人工覆核。",
+            "For centres A=(0,2) and B=(4,2), derive the distance difference and classify (1,5), (2,0), (3,1). Review ties manually."
+          ],
+          "hint": [
+            "兩類的 y 項是否相同？",
+            "Compare the y terms."
+          ]
+        },
+        "later": {
+          "prompt": [
+            "中心 A=(0,0)、B=(2,4)，新點 (2,1)。先用普通距離，再把第二特徵和兩中心的第二座標全除以 4。預測有否改變？應在哪批資料決定比例尺？",
+            "For A=(0,0), B=(2,4) and a new point (2,1), compare ordinary distances before and after dividing every second coordinate by four. Does the class change? Which data should set the scale?"
+          ],
+          "hint": [
+            "點和中心要同時換算。",
+            "Transform both the point and centres."
+          ]
+        },
+        "repair": {
+          "prompt": [
+            "同類兩點 (1,2)、(5,6)。求中心及兩方向的平均平方離差。",
+            "Two points in one class are (1,2) and (5,6). Find the centre and both mean squared deviations."
+          ],
+          "hint": [
+            "逐個座標計算。",
+            "Work one coordinate at a time."
+          ]
+        },
+        "stretch": {
+          "prompt": [
+            "A 類一維中心 0、變異數 1，B 類中心 3、變異數 4。用平方距離各除以自身變異數。求所有平手點和各類勝出的區間。",
+            "In one dimension A has centre zero and variance one, B centre three and variance four. Divide squared distances by the respective variances. Find all ties and winning regions."
+          ],
+          "hint": [
+            "小心平方後可能有多於一個交點。",
+            "Check for more than one crossing."
+          ]
+        }
+      }
+    ],
+    "capstone": {
+      "prompt": [
+        "模擬分揀兩類紙卡，兩特徵同單位。A 訓練點 (1,0)、(1,4)、(3,0)、(3,4)，B 為 (4,3)、(4,5)、(8,3)、(8,5)。用普通及類內變異數調整的平方距離，先預測 (3,3)、(4,2.5)、(5,4)。封存後才開標籤 A、B、B。以 B 為正，漏判罰 4、誤報罰 1，比較兩者及全判 A。加入三點真標籤，重算普通距離的直線邊界，判斷 (4.2,3)。新模型可否沿用剛才的評估？",
+        "Simulated card sorting uses two features in common units. Train A on (1,0), (1,4), (3,0), (3,4) and B on (4,3), (4,5), (8,3), (8,5). Predict (3,3), (4,2.5), (5,4) by ordinary and class-variance-adjusted squared distances. Freeze predictions before revealing A, B, B. With B positive, misses cost four and false alarms one. Compare both with always A. Add the three true labels, refit the ordinary linear boundary and classify (4.2,3). Does the old evaluation apply?"
+      ],
+      "hint": [
+        "分兩張表記錄開標籤前和更新後的中心。",
+        "Keep separate centre tables before and after label release."
+      ]
+    },
+    "code": "scores = [1, 2, 3, 4, 5, 6]\ntruth = [0, 0, 1, 0, 0, 1]\nfor cut in range(1, 8):\n    fp, fn = 0, 0\n    for score, y in zip(scores, truth):\n        if score >= cut and y == 0:\n            fp += 1\n        if score < cut and y == 1:\n            fn += 1\n    print(\"xy\", cut, 5*fn + fp)\n    print(\"FP FN\", fp, fn)",
+    "lab": [
+      "橫軸是最低送檢分數，縱軸是總損失。先手算門檻 4 的一行，再把漏檢代價由 5 改為 1。列出所有並列最佳門檻。這六件只供選擇規則。",
+      "Plot total loss against the minimum referral score. Check the row for four by hand, then change the miss cost from five to one. Find all tied best cutoffs. These six cases are for rule selection only."
+    ],
+    "check": [
+      "我有否保留開標籤前的預測、交代分母和誤判代價，並為更新後模型另留新個案？",
+      "Have I saved predictions before opening labels, named denominators and error costs, and reserved fresh cases for the updated model?"
+    ],
+    "extension": [
+      [
+        "把機器按使用年期分組，各組記錄故障件數及總數。可用 $p=1/(1+\\exp(-z))$ 表示機會，$z=a+bx$，x 為年期。$p=0.5$ 對應 $z=0$。相同百分比若分母不同，不確定性也不同。",
+        "Group machines by age and retain failures and totals. A logistic curve $p=1/(1+\\exp(-z))$ with $z=a+bx$ maps age x to probability. A value of 0.5 corresponds to $z=0$. Equal percentages from different denominators carry different uncertainty."
+      ],
+      [
+        "若兩特徵一起偏高或偏低，對角近似會漏掉共同變化。下一課以協方差矩陣記錄它。另須注意距離分數本身並非校準過的機會。",
+        "If features tend to rise or fall together, the diagonal approximation misses joint variation. The next unit records this in a covariance matrix. A distance score alone gives no calibrated probability."
+      ]
+    ]
+  },
+  {
+    "id": "8.4",
+    "title": [
+      "標準化及綜合指標",
+      "Standardisation and composite indicators"
+    ],
+    "lead": [
+      "採購小組把續航小時和售價相加。只把元換成角，第一名就換了。怎樣讓計分規則有清楚的單位、方向和取捨？",
+      "A purchasing team adds hours of battery life to price. Converting prices into tenths of a currency unit changes the winner. How should a score handle units, direction and trade-offs?"
+    ],
+    "explore": [
+      "甲、乙、丙的續航為 8、6、4 小時，售價 9、5、3 百元。先畫價格和續航的散點，再為每欄圈出最理想的一端。若最多只能花 6 百元，何時要剔除不可行選項？",
+      "A, B and C last 8, 6 and 4 hours and cost 9, 5 and 3 hundred currency units. Plot price against runtime and mark the preferred end of each axis. With a hard budget of six hundreds, when should infeasible options drop out?"
+    ],
+    "theory": [
+      [
+        "先列硬限制和評分參照範圍。若越大越好，使用 $z=(x-L)/(U-L)$。若越小越好，使用 $1-z$。上下錨點 L、U 要跟單位一起轉換且 $U>L$。若某欄全相同，改用固定參照或刪欄並重議權重。",
+        "Specify hard limits and reference ranges first. For larger-is-better use $z=(x-L)/(U-L)$. For smaller-is-better use $1-z$. Convert anchors L and U along with the units and require $U>L$. A constant column needs external anchors or removal with revised weights."
+      ],
+      [
+        "另一種標準化先減平均再除以正標準差，表示高出平均多少個標準差。此處變異數取平方離差的平均。不同體型的負重也可除以同體型預期成績，用相對表現排序。",
+        "Another standardisation subtracts the mean and divides by a positive standard deviation. Here variance is the mean squared deviation. For lifting scores across body sizes divide by the expected performance at that size to rank relative achievement."
+      ],
+      [
+        "把同方向分數排成矩陣 Z，每列方案用一橫行，每個準則用一直欄。權重向量 w 非負且總和為 1。第 4 章的矩陣乘法 $Zw$ 就是逐行加權和。權重表達取捨，不能用高分抵銷硬性違規。",
+        "Put one option per row and one criterion per column in Z, all oriented for benefit. Weights w are nonnegative and sum to one. The matrix product $Zw$ from Chapter 4 gives row-wise weighted sums. High scores cannot compensate for violated hard limits."
+      ],
+      [
+        "全為正分時可比較加權積 $\\prod_j z_j^{w_j}$。另一方法 TOPSIS 先把各欄乘權重，在加權座標中取各欄最高和最低組成的兩點。到最好和最差點距離分別是 $d_+,d_-$，分數 $d_-/(d_-+d_+)$，分母須為正。",
+        "For positive scores compare weighted products $\\prod_j z_j^{w_j}$. TOPSIS weights each column, then forms two points from the column maxima and minima. With distances $d_+,d_-$ to the best and worst points, score $d_-/(d_-+d_+)$ when the denominator is positive."
+      ]
+    ],
+    "proof": [
+      [
+        "若 $x,L,U$ 同時作 $t\\mapsto ct+d$ 且 $c>0$，上下差額各乘 c，故範圍分數不變。若只更改樣本、重新抽取最高最低，便改變了參照範圍。",
+        "Transform $x,L,U$ together by $t\\mapsto ct+d$ for $c>0$. Each difference gains the same factor c, so the range score is unchanged. Recomputing extremes on a different sample changes the reference."
+      ],
+      [
+        "甲乙兩欄分差為 $d_1,d_2$，權重為 $w,1-w$，總分差是 $d_2+w(d_1-d_2)$。若 $d_1\\ne d_2$，唯一可能換位點是 $w=-d_2/(d_1-d_2)$。還要檢查它是否介乎 0 和 1。",
+        "For criterion differences $d_1,d_2$ and weights $w,1-w$, the score gap is $d_2+w(d_1-d_2)$. For $d_1\\ne d_2$, a switch is possible only at $w=-d_2/(d_1-d_2)$. Check whether it lies between zero and one."
+      ]
+    ],
+    "concepts": [
+      {
+        "name": [
+          "統一方向和尺度",
+          "Orient and scale"
+        ],
+        "example": [
+          "暫不設預算，用三款作固定錨點。續航分數為 1、0.5、0，省錢分數為 0、2/3、1。乙的售價每百元改寫為元，$(900-500)/(900-300)$ 仍是 2/3。若預算上限為 600 元，甲不能入選。",
+          "Without a budget take the three models as fixed anchors. Runtime scores are 1, 0.5, 0 and savings scores 0, 2/3, 1. For B switching to individual currency units gives the same $(900-500)/(900-300)=2/3$. A is infeasible with a cap of 600."
+        ],
+        "now": {
+          "prompt": [
+            "三款燈具的亮度為 40、60、80 單位，耗電為 12、9、6 瓦。以各欄最小最大作錨點，列出亮度和節電分數。若耗電上限 10 瓦，保留哪些？",
+            "Lamps have brightness 40, 60, 80 units and draw 12, 9, 6 watts. Use column extremes as anchors and give brightness and saving scores. Which meet a 10 watt ceiling?"
+          ],
+          "hint": [
+            "把越小越好的欄位轉向。",
+            "Reverse the smaller-is-better column."
+          ]
+        },
+        "later": {
+          "prompt": [
+            "某欄 2、4、6，先以平均和標準差求標準分，再將每個數乘 10 加 3 重算。比較結果，交代變異數分母。",
+            "Standardise 2, 4, 6 by mean and standard deviation. Repeat after multiplying by ten and adding three. Compare results and identify the variance denominator."
+          ],
+          "hint": [
+            "先列出減平均後的三個數。",
+            "Write down the centred values first."
+          ]
+        },
+        "repair": {
+          "prompt": [
+            "三個方案的保養期都是兩年。用樣本極差作分母會出現甚麼？說明一項可行修正。",
+            "Each option has a two-year warranty. What happens when the denominator is the observed range? Give a remedy."
+          ],
+          "hint": [
+            "檢查分母及這一欄能否分辨方案。",
+            "Check the denominator and the ability to distinguish options."
+          ]
+        },
+        "stretch": {
+          "prompt": [
+            "模擬起重模型的自重 x 和參考負重 y（千克）為 (1,3)、(8,6)、(27,9)。用對數或倍率求 $y=ax^b$，與 $3x^{2/3}$ 比較原尺度 SSE。兩台參賽機 (8,8)、(27,11)，分別按實載及實載除以擬合值排名。",
+            "Simulated hoist mass x and reference loads y in kg are (1,3), (8,6), (27,9). Fit $y=ax^b$ by logs or ratios and compare original-scale SSE with $3x^{2/3}$. Rank entries (8,8), (27,11) by actual load and load divided by fitted value."
+          ],
+          "hint": [
+            "先由第一點定 a，再檢查同一個 b 能否通過其餘兩點。",
+            "Use the first point to set a. Check the same b at both other points."
+          ]
+        }
+      },
+      {
+        "name": [
+          "排序與穩定性",
+          "Ranking and stability"
+        ],
+        "example": [
+          "續航權重 w，省錢權重 $1-w$。甲、乙、丙總分分別為 $w$、$2/3-w/6$、$1-w$。取 $w=0.5$，乙得 $7/12$，勝過甲丙的 0.5。令乙不低於兩者，得到 $2/5\\le w\\le4/7$。",
+          "With runtime weight w and savings weight $1-w$, A, B and C score $w$, $2/3-w/6$ and $1-w$. At $w=0.5$ B scores $7/12$ against 0.5 for both others. Requiring B to match or exceed both yields $2/5\\le w\\le4/7$."
+        ],
+        "now": {
+          "prompt": [
+            "甲的兩個效益分數為 (0.9,0.3)，乙為 (0.5,0.7)。設第一欄權重 w。求平手點，檢查 w 為 0.4 和 0.6 時的決定。",
+            "A scores (0.9,0.3) and B (0.5,0.7) on two benefits. Find the tie for first weight w and check the choice at 0.4 and 0.6."
+          ],
+          "hint": [
+            "先寫甲減乙。",
+            "Subtract B from A."
+          ]
+        },
+        "later": {
+          "prompt": [
+            "甲分數 (1,0.25)，乙 (0.6,0.6)。用等權加權和及等權加權積排名。哪個方法較重視均衡？",
+            "A scores (1,0.25) and B (0.6,0.6). Rank by equal-weight sum and equal-weight product. Which rewards balance here?"
+          ],
+          "hint": [
+            "兩數的等權積是乘積的平方根。",
+            "The equal-weight product is the square root of the product."
+          ]
+        },
+        "repair": {
+          "prompt": [
+            "兩個準則相對重要性為 3 和 2。換成總和為 1 的權重，計算分數 (0.5,1) 的加權和。",
+            "Criteria have importances 3 and 2. Convert them to weights summing to one and score (0.5,1)."
+          ],
+          "hint": [
+            "先加總重要性。",
+            "Add the importances first."
+          ]
+        },
+        "stretch": {
+          "prompt": [
+            "協方差矩陣 $S=\\begin{pmatrix}1&1\\\\1&4\\end{pmatrix}$。求標準化後的相關矩陣 R，分別求 S 和 R 的兩個特徵值、單位特徵向量及相應主成分。為何第一方向會改變？",
+            "For covariance $S=\\begin{pmatrix}1&1\\\\1&4\\end{pmatrix}$ find the correlation matrix R after standardising. Compute both eigenvalues, unit eigenvectors and corresponding components of S and R. Explain the changed first direction."
+          ],
+          "hint": [
+            "主對角給變異數。用 $\\det(S-\\lambda I)=0$ 求特徵值。",
+            "The diagonal gives variances. Solve $\\det(S-\\lambda I)=0$."
+          ]
+        }
+      }
+    ],
+    "capstone": {
+      "prompt": [
+        "採購打印機，依次列每分鐘頁數、價格（百元）、操作評語。甲 (30,9,高)，乙 (24,6,中)，丙 (18,5,很高)，丁 (28,8,低)。①由很低至很高評 1 至 5 分，價格用 12 減原值。②取權重 (0.4,0.4,0.2)。③各效益欄分別除以欄總和、最大值、平方和的平方根。④三套尺度都用加權和、加權積及 TOPSIS 排名。若評分改為 1、3、5、7、9，建議會改變嗎？",
+        "Choose a printer using pages per minute, price in hundreds and ease rating. A (30,9,high), B (24,6,medium), C (18,5,very high), D (28,8,low). Rate very low to very high from 1 to 5 and convert price to savings from 12. Set weights (0.4,0.4,0.2). Divide each benefit column separately by its sum, maximum and root sum of squares. Rank each scale by weighted sum, weighted product and TOPSIS. Repeat with ratings 1,3,5,7,9. Does the recommendation change?"
+      ],
+      "hint": [
+        "每套尺度各列一張表，保留原分數至排名後才四捨五入。",
+        "Make one table per scaling rule and round only after ranking."
+      ]
+    },
+    "code": "runtime = [1, 0.5, 0]\nsaving = [0, 2/3, 1]\nfor j in range(11):\n    w = j / 10\n    scores = []\n    for a, b in zip(runtime, saving):\n        scores.append(w*a + (1-w)*b)\n    gap = scores[1] - max(scores[0], scores[2])\n    print(\"xy\", w, gap)\n    print(\"scores\", scores)",
+    "lab": [
+      "橫軸為續航權重，縱軸為乙比其最強對手高出的分數。找出圖上接近零的點。改用百分之一作步距，與代數界限核對。保留權重兩端。",
+      "Plot B’s advantage over its strongest rival against runtime weight. Locate near-zero points. Repeat with step 0.01 and compare with the algebraic boundaries. Keep both endpoints."
+    ],
+    "check": [
+      "我能否由原始數據重建每一欄，說明硬限制、方向、單位、權重及可能令排名翻轉的條件？",
+      "Can I reconstruct each column and state hard constraints, direction, units, weights and conditions that could reverse the ranking?"
+    ],
+    "extension": [
+      [
+        "每一橫行記錄一個觀察。每欄減去該欄平均後，記所得的中心化矩陣為 X，計算 $S=X^TX/n$。若各欄標準差皆為正，將每個協方差除以相應兩欄的標準差乘積，便得到相關矩陣 R。先把各欄標準化再重算也得到 R。",
+        "Use one observation per row. Subtract each column mean to form the centred matrix X and compute $S=X^TX/n$. If all standard deviations are positive, divide each covariance by the corresponding pair of standard deviations multiplied together to get the correlation matrix R. Standardising first also yields R."
+      ],
+      [
+        "若單位向量 u 滿足 $Su=\\lambda u$，投影 $Xu$ 的變異數為 $u^TSu=\\lambda$。對稱矩陣的正交單位特徵向量給出主成分方向。最大特徵值對應最大變異方向。變異大不表示它符合採購者的價值觀。",
+        "For a unit vector u with $Su=\\lambda u$, the projection $Xu$ has variance $u^TSu=\\lambda$. Orthonormal eigenvectors of a symmetric covariance matrix give principal directions. The largest eigenvalue identifies greatest variation. That need not represent buyer preferences."
+      ],
+      [
+        "評價價格指數也要先寫要求。固定數量時，若全部單價同乘 c，總額也同乘 c。用同一購物籃比較兩期，再倒轉兩期，兩個正成本比相乘應得 1。更改購物籃後要重新驗證。",
+        "Specify desired properties for price indices too. With fixed quantities scaling all prices by c scales total cost by c. Compare two periods and reverse them with the same basket. The two positive cost ratios multiply to one. Verify again if the basket changes."
+      ]
+    ]
+  }
+]

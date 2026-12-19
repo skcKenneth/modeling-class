@@ -1,0 +1,33 @@
+\Cue{例一再探　先畫事件，再計等候}{Trace events before measuring waits}
+\Pair{在一條時間軸上，為每位顧客標兩個時刻。第一個是實際到達，第二個是櫃位能夠接手的最早時間。取兩者較遲的一個，才是開始服務的時刻。第 2 位在第 2 分鐘到達，當時第 1 位還需要兩分鐘。}{On one timeline mark two times per customer. The first is arrival. The second is the earliest time the counter is free. Service begins at the later of the two. Customer two arrives at minute two while the first still needs two minutes.}
+\begin{center}
+\small\setlength{\tabcolsep}{4pt}
+\begin{tabular}{r r r r r r}
+\toprule
+編號 / ID & 到達 $A_i$ & 服務 $S_i$ & 開始 $B_i$ & 離開 $D_i$ & 等候 $W_i$\\
+& Arrival & Duration & Start & Departure & Wait\\
+\midrule
+1 & 0 & 4 & 0 & 4 & 0\\
+2 & 2 & 1 & 4 & 5 & 2\\
+3 & 4 & 1 & 5 & 6 & 1\\
+\bottomrule
+\end{tabular}
+\end{center}
+\Pair{表中到達、服務長度、開始、離開與等候都以分鐘計。第 4 分鐘先記第一位離開，第二位已在隊中，接着第三位才到達。若此時把櫃位交給第三位，便違反先到先服務。}{Arrival, service duration, start, departure and wait are all in minutes. At minute four record the first departure. The second customer is already waiting as the third arrives. Assigning the counter to the third at this point would violate the arrival order.}
+\begin{equation}
+ D_2-A_2=5-2=3=W_2+S_2,\qquad
+ D_3-A_3=6-4=2=W_3+S_3 .
+\end{equation}
+\Pair{由到達至離開的時間包括服務本身。第二位留在系統 3 分鐘，其中只有 2 分鐘在等。兩種服務序列 $(4,1,1)$ 和 $(2,2,2)$ 都在第 6 分鐘完成，總等候卻分別是 3 和 0 人分鐘。}{Time from arrival to departure includes service. Customer two spends three minutes in the system but only two waiting. Both $(4,1,1)$ and $(2,2,2)$ finish at minute six. Their total waits differ, at three and zero person-minutes respectively.}
+\Cue{例二再探　把入貨和需求分開結算}{Keep deliveries and requests in separate accounts}
+\Pair{先到貨，原有 8 單位再加 5 單位，共 13。容量 10，所以只收兩個新單位，另拒收 3。之後需求 12 才出現，最多售出現有的 10，餘下 2 單位需求流失。把兩項損失分別寫在不同欄位。}{Deliveries come first. Eight available units plus five delivered give thirteen. A capacity of ten admits only two new units and rejects three. Demand of twelve follows. Ten units can be sold, leaving two requests unfilled. Record the two losses in separate columns.}
+\begin{align}
+ 8+5&=3+10+0,&12&=10+2 .
+\end{align}
+\Pair{第一式追蹤貨物，第二式追蹤顧客需求。若先算 $8+5-12=1$，看似仍有存貨，卻暗中讓貨架曾經放過 13 單位。每天結束時才截斷存量，無法修復較早的容量違規。}{The first equation follows goods. The second follows customer demand. Computing $8+5-12=1$ first suggests stock remains, but implicitly lets the shelf hold thirteen units. Capping the closing stock cannot repair an earlier capacity violation.}
+% LAB
+\Cue{追蹤程式　同一個變數的前後含義}{Track a variable before and after an update}
+\Pair{\texttt{len(arrivals)} 是到達筆數。\texttt{range} 在此依次產生 0、1、2，對應三名顧客。兩個清單的同一位置必須指同一人。輸出用 \texttt{i + 1} 回復從 1 開始的顧客編號。}{The expression \texttt{len(arrivals)} counts arrivals. Here \texttt{range} supplies 0, 1 and 2 for the three customers. The two lists must refer to the same person at the same position. Printing \texttt{i + 1} restores customer numbers beginning at one.}
+\Pair{第二輪開始前 \texttt{free} 是 4，即前一位離開時刻。由 \texttt{max(4, 2)} 得開始時刻 4，再減到達時刻 2 得等候 2。這時才把 \texttt{free} 改成 $4+1=5$，供下一輪使用。}{At the start of the second pass \texttt{free} is four, the previous departure. The expression \texttt{max(4, 2)} gives a start at four. Subtract the arrival at two to obtain a wait of two. Only then does \texttt{free} become $4+1=5$ for the following pass.}
+\Pair{第三輪的開始是 5，等候為 1，離開時刻變成 6。核對兩行輸出 \texttt{xy 3 1} 和 \texttt{start 5 leave 6}。累計等候為 $0+2+1=3$，除以三名顧客得到 \texttt{mean 1.0}。}{The third pass starts at five, waits one minute and updates departure to six. Check the lines \texttt{xy 3 1} and \texttt{start 5 leave 6}. Total waiting is $0+2+1=3$. Dividing by three customers gives \texttt{mean 1.0}.}
+\Pair{把長服務移到末位再跑，保留到達時刻。分別比較平均等候和末次離開。最後一位開始後才發生的變化，不能回頭改變先前的開始時間，卻會影響再下一位顧客。試加入第四人觀察。}{Move the long service to the last position and rerun with unchanged arrivals. Compare mean waiting and final departure separately. Events after the last start cannot change earlier starts, but they can affect the next arrival. Add a fourth customer to investigate.}

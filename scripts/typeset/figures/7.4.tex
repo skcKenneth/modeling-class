@@ -1,0 +1,12 @@
+\begin{tikzpicture}[x=1.37cm,font=\small\sffamily,text=Ink]
+\draw[->,thick] (0,0)--(6.7,0) node[right]{分 / min};
+\foreach \t in {0,1,...,6}{\draw[Rule] (\t,.1)--(\t,-.1) node[below,text=Ink]{\t};}
+\foreach \x/\i in {0/1,2/2,4/3}{
+  \draw[Tone,thick,->] (\x,.99)--(\x,.12);
+  \node[above] at (\x,1){$A_{\i}$};}
+\node[left] at (-.3,.65){到達 / Arrival};
+\node[left] at (-.3,-1.1){服務 / Service};
+\node[left] at (-.3,-1.96){服務 / Service};
+\foreach \x in {0,2,4}{\draw[fill=Paper,draw=Ink] (\x,-1.42) rectangle ++(2,.64) node[pos=.5]{2};}
+\foreach \x/\d in {0/4,4/1,5/1}{\draw[fill=Accent!22,draw=Ink] (\x,-2.28) rectangle ++(\d,.64) node[pos=.5]{\d};}
+\end{tikzpicture}

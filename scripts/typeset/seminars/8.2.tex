@@ -1,0 +1,37 @@
+\Cue{例一再探　把三種偏差排在同一行}{Place three deviations side by side}
+\Pair{把三張速遞收據當作訓練資料。固定報價先用平均數 $(3+7+8)/3=6$ 元。另一種報價用第 6 章的直線 $1+2.5x$。對每一筆，先以觀察減平均，再以觀察減直線預測，最後計算預測與平均的差。}{Treat the three delivery receipts as training records. The fixed quote is the mean $(3+7+8)/3=6$. The alternative uses the line $1+2.5x$ from Chapter 6. For each row subtract the mean from the observation, subtract the fitted value from the observation and subtract the mean from the fit.}
+\begin{center}
+\begin{tabular}{r r r r r r}
+\toprule
+$x$ (km) & $y$ & $\hat y$ & $y-\bar y$ & $e=y-\hat y$ & $\hat y-\bar y$\\
+\midrule
+1 & 3 & 3.5 & $-3$ & $-0.5$ & $-2.5$\\
+2 & 7 & 6 & 1 & 1 & 0\\
+3 & 8 & 8.5 & 2 & $-0.5$ & 2.5\\
+\midrule
+\multicolumn{3}{l}{平方和 / Sum of squares} & 14 & 1.5 & 12.5\\
+\bottomrule
+\end{tabular}
+\end{center}
+\Pair{每行最後兩欄相加可還原第四欄，但兩欄的平方逐行相加未必等於第四欄的平方。以首行為例，$0.25+6.25=6.5$，與 9 還差 2.5。這個差額在末行剛好反向抵消。}{The last two entries of each row add to column four, yet their squares need not add to its square row by row. In row one, $0.25+6.25=6.5$, leaving a gap of 2.5 from nine. The final row exactly offsets that gap.}
+\begin{equation}
+ \sum e_i(\hat y_i-\bar y)=(-0.5)(-2.5)+(1)(0)+(-0.5)(2.5)=0 .
+\end{equation}
+\Pair{相對固定報價，直線減少 $14-1.5=12.5$ 個平方元的訓練誤差。除以 14 得 $R^2=25/28$。這個比例衡量本批平方誤差的改善。若想知道下一張收據會相差多少元，就要另看留出誤差。}{Relative to the constant quote, the fitted line saves $14-1.5=12.5$ squared currency units on the training data. Dividing by 14 gives $R^2=25/28$. This measures the reduction in training squared error. To estimate a future miss in currency units, examine held-out errors.}
+\Cue{例二再探　三種斜率回答甚麼問題？}{Three slopes for three comparisons}
+\Pair{甲班由 12 分鐘降至 10 分鐘，乙班由 24 降至 22，都是相隔一小時練習的兩個人。班內差為每小時 $-2$ 分鐘。改成比較班平均，兩班的練習時數相差 2 小時，完成時間相差 12 分鐘，斜率便是 6。}{Class A drops from 12 to 10 minutes and class B from 24 to 22. Each compares two people one practice hour apart. The within-class rate is $-2$ minutes per hour. The class means differ by two practice hours and twelve completion minutes, giving slope six.}
+\Pair{若把四人全放在一張表，平均點是 $(2.5,17)$。第一點在平均點左下方，兩個負偏差相乘為正。第三和第四點都在右上方，乘積也為正。這些位置解釋了合併斜率的方向。}{Putting all four people together gives the mean point $(2.5,17)$. The first point is below and left of the mean, so two negative deviations give a positive product. The third and fourth points are above and right, giving positive products too. These positions explain the pooled direction.}
+\begin{equation}
+ b=\frac{(-1.5)(-5)+(-0.5)(-7)+(0.5)(7)+(1.5)(5)}
+ {(-1.5)^2+(-0.5)^2+0.5^2+1.5^2}=\frac{22}{5}=4.4 .
+\end{equation}
+\Pair{兩班各人做的題目難度不同，練習時數的範圍也沒有重疊。要研究同一難度下的練習差異，可讓不同時數的學生完成同一套任務，再按事前能力分組。仍要檢查其他因素才可討論因果。}{The classes work at different task difficulties with no overlap in practice hours. To examine practice at a common difficulty, give students with varying hours the same task and group them by prior ability. Further controls are needed for a causal claim.}
+% LAB
+\Cue{兩次循環　由四個乘積追到殘差圖}{Trace four products to the residual plot}
+\Pair{\texttt{mx} 和 \texttt{my} 儲存兩欄平均。程式中的小寫 \texttt{u} 和 \texttt{v} 是累計總和。第一輪加入 2.25 和 7.5，第二輪再加 0.25 和 3.5。讀完四筆時，累計配對依次如下。}{The variables \texttt{mx} and \texttt{my} store column means. Lowercase \texttt{u} and \texttt{v} in the program are running totals. The first pass adds 2.25 and 7.5. The second adds 0.25 and 3.5. The pairs below track all four passes.}
+\begin{equation}
+ (0,0)\longrightarrow(2.25,7.5)\longrightarrow(2.5,11)
+ \longrightarrow(2.75,14.5)\longrightarrow(5,22).
+\end{equation}
+\Pair{從 \texttt{line 6.0 4.4} 讀出截距和斜率。第二個循環以原次序輸出殘差，第一筆 $12-(6+4.4)=1.6$。四點高度依次約為 $1.6,-4.8,4.8,-1.6$ 分鐘。總和應在捨入誤差內為零。}{Read intercept and slope from \texttt{line 6.0 4.4}. The second loop prints residuals in input order, beginning with $12-(6+4.4)=1.6$. The four heights are approximately $1.6,-4.8,4.8,-1.6$ minutes. Their sum should vanish within rounding error.}
+\Pair{若改為分班分析，兩個清單要同步選行。每次核對清單等長，且至少有兩種練習時數，才可安全除以 \texttt{u}。兩點足以決定一條線，卻未留下第三點去檢查這條線是否有預測力。}{Select matching rows of both lists for each class. Check equal lengths and at least two different practice times before dividing by \texttt{u}. Two points determine a line but leave no third point to test its predictive ability.}

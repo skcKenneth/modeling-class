@@ -1,0 +1,37 @@
+\Cue{例一再探　把一條數線分成服務情境}{Divide a number line into service outcomes}
+\Pair{畫一條由 0 到 1 的線，在 0.3 處切開。先寫事件，再寫對應的服務長度。在左段取到數字的機會為 0.3，這一段給 3 分鐘。右段長 0.7，給 1 分鐘。門檻的左右方向由事前約定決定。}{Draw a line from zero to one and cut it at 0.3. Label each event and then assign a service time. The left part has probability 0.3 and gives three minutes. The right part has length 0.7 and gives one minute. Choose the convention before seeing any draws.}
+\begin{equation}
+ S(U)=
+ \begin{cases}
+ 3,&0\le U<0.3,\\
+ 1,&0.3\le U<1 ,
+ \end{cases}
+ \qquad E[S]=3(0.3)+1(0.7)=1.6\ \mathrm{min}.
+\end{equation}
+\Pair{把 0.12、0.30、0.87 寫在數線上。由於規則採用嚴格小於，0.30 位於右段。三次共用 $3+1+1=5$ 分鐘，平均 $5/3$ 分鐘。這三個指定數是檢查規則的例子，不能藉它們的平均推翻 1.6。}{Mark 0.12, 0.30 and 0.87. The strict inequality places 0.30 on the right. The three durations total $3+1+1=5$ minutes and average $5/3$. These deliberately chosen numbers test the rule. Their mean cannot overturn the model's expectation of 1.6.}
+\Pair{若兩名顧客各有一個獨立抽數，兩次都落在左段的機會為 $0.3(0.3)=0.09$。若程式只抽一個數再用兩次，兩人必定同時長或同時短，兩次都長的機會就成為 0.3。}{With independent draws for two customers, both lie on the left with probability $0.3(0.3)=0.09$. Reusing one draw twice forces the two services to be long together or short together. Both are then long with probability 0.3.}
+\Cue{例二再探　先數有序結果}{Count ordered outcomes first}
+\Pair{用 1 表示出席，0 表示缺席。保留兩名乘客的次序，先列 $(0,0),(0,1),(1,0),(1,1)$。在獨立且出席概率各半時，每行的概率都是四分之一。若只列總人數 0、1、2，便要記得中間一項有兩種來源。}{Code attendance by one and absence by zero. Preserve passenger order and list $(0,0),(0,1),(1,0),(1,1)$. Independent attendance at one half gives each row probability one quarter. Aggregating into counts zero, one and two requires keeping both ways to get one.}
+\begin{equation}
+ P(N=0)=\tfrac14,\qquad P(N=1)=\tfrac12,\qquad
+ P(N=2)=\tfrac14 .
+\end{equation}
+\Pair{一席時，只有末行會超額。用同一張表加一席，沒有一行超額。若改變出席概率 p，四行仍在，首末兩行的權重變為 $(1-p)^2$ 和 $p^2$，中間兩行各有 $p(1-p)$。}{With one seat only the last row overflows. Reuse the same table with one more seat and no row overflows. Changing attendance probability p keeps the rows but changes the first and last weights to $(1-p)^2$ and $p^2$, with $p(1-p)$ for each middle row.}
+% LAB
+\Cue{追蹤種子 42　哪些班次會增加計數？}{Trace the counter with seed 42}
+\Pair{\texttt{Random(42)} 建立一條可重播的數列。第一次呼叫 \texttt{rng.random()} 取第一個數，第二次取下一個數。下表為便於閱讀取三位小數，真正的比較仍用未經捨入的數。}{The call \texttt{Random(42)} creates a repeatable stream. The first call to \texttt{rng.random()} takes its first number and the next call takes the following one. The table rounds to three decimals for reading. The comparisons use the original numbers.}
+\begin{center}
+\begin{tabular}{r r r c r}
+\toprule
+班次 / Trip & $U_1$ & $U_2$ & 出席 / Attendance & 累計 / Hits\\
+\midrule
+1 & 0.639 & 0.025 & $(0,1)$ & 0\\
+2 & 0.275 & 0.223 & $(1,1)$ & 1\\
+3 & 0.736 & 0.677 & $(0,0)$ & 1\\
+4 & 0.892 & 0.087 & $(0,1)$ & 1\\
+\bottomrule
+\end{tabular}
+\end{center}
+\Pair{\texttt{first} 和 \texttt{second} 先各自完成比較，\texttt{and} 再要求兩者都成立。若把第二次抽數移到 \texttt{and} 右邊，第一位缺席時 Python 可能省去第二次抽數，往後班次便不再對應此表。}{The program evaluates \texttt{first} and \texttt{second} separately and then uses \texttt{and} to require both. Moving a draw to the right of \texttt{and} can let Python skip that draw after an absence. Later trips would cease to match the table.}
+\Pair{\texttt{trip \% 50} 是班次除以 50 的餘數。餘數為零才印一次圖點。第 50 班的 0.32 表示累計 16 次超額，第 100 班的 0.30 代表累計 30 次，因此第二批 50 班只新增 14 次。}{The expression \texttt{trip \% 50} gives the remainder on division by fifty. A zero remainder triggers an output. The frequency 0.32 at trip 50 means sixteen overflows so far. At trip 100 the value 0.30 means thirty, so the second group of fifty added fourteen.}
+\Pair{末值 $236/1000$ 與 $1/4$ 相差 $-0.014$。單次模擬不必剛好命中理論值。保留種子重跑是檢查可重現性，換用不同種子重做整批才可觀察不同批次的抽樣波動。}{The final $236/1000$ differs from $1/4$ by $-0.014$. A single run need not equal theory. Repeating the seed checks reproducibility. Repeating full batches with different seeds lets us examine variation across batches.}

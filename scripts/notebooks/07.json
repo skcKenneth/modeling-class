@@ -1,0 +1,147 @@
+{
+  "7.1": {
+    "predict": [
+      "假設下雨和無雨時各自的加場比例維持不變。假如接下來一半日子下雨，預計每 100 天要加開多少天？會超過以往每 100 天的 35 天嗎？",
+      "Suppose the extra-space rates within rainy and dry groups stay fixed. If half of the coming days are rainy, how many days per 100 would need an extra room? Would that exceed the historical 35?"
+    ],
+    "baseline": [
+      "原程式先印無雨 12 天中 1 天加場，再印雨天 8 天中 6 天加場。`xy` 第一個數是天氣類別。圖上的兩個比值不可直接相加。",
+      "The original program prints one extra-room day in twelve dry days, then six in eight rainy days. The first number after `xy` identifies weather. Adding these two rates would ignore the sizes of their groups."
+    ],
+    "control": "# 情境中雨天所佔比例 / Rainy fraction in the planning scenario\nrain_share = 0.50\nassert 0 <= rain_share <= 1",
+    "change": [
+      "把 `rain_share` 改成 0.7。只調整雨天佔比。先猜整體加場比例會上升多少，標記點會沿哪條線移動。",
+      "Set `rain_share` to 0.7. Vary only the mix of weather. Predict the change in the overall rate and identify the line along which the marker will move."
+    ],
+    "compute": "# 以講義的兩組比率組合新情境 / Combine the two rates from the lesson\nwet_rate, dry_rate = 6/8, 1/12\n\ndef need(q):\n    return q*wet_rate + (1-q)*dry_rate\n\nshares = [i/10 for i in range(11)]\nneeded = [100*need(q) for q in shares]\nexpected = 100*need(rain_share)\n# 無雨、全雨與原紀錄 / Dry, wet and historical checks\nassert need(0) == dry_rate and need(1) == wet_rate\nassert abs(need(8/20) - 7/20) < 1e-12\nassert dry_rate <= need(rain_share) <= wet_rate\nprint(\"情境日數 / Expected days per 100\", round(expected, 3))\nprint(\"相對舊紀錄的差 / Change per 100\", round(expected - 35, 3))",
+    "plot": "ax.plot([100*q for q in shares], needed, **series(0), label=\"Reweighted need\")\nax.axhline(35, color=accent, linestyle=\"--\", label=\"Historical rate\")\nax.scatter([100*rain_share], [expected], marker=\"D\", s=65, color=accent, zorder=4, label=\"Scenario\")\nax.set(xlabel=\"Rainy days (%)\", ylabel=\"Expected extra-room days per 100\", xlim=(-3,103), ylim=(0,82))\nax.legend(loc=\"upper left\")",
+    "interpret": [
+      "橫軸是雨天百分比。曲線在 40% 處與歷史水平線相交。在 50% 處，平均每 100 天約有 41.67 天需要加場。這是多段相似時期的平均，單段實際天數必為整數。",
+      "The horizontal axis shows rainy days as a percentage. The line crosses the historical level at 40%. With 50% rainy days the expected need is about 41.67 days per 100. Each observed period has an integer count. The fractional result describes an average over comparable periods."
+    ],
+    "pitfall": [
+      "兩組比例各佔一半只適用於雨天、無雨各半。輸入 0.5 代表 50%。這個比例要放在雨天加場率前面。",
+      "Equal weights apply only when the two weather groups are equally common. Enter 0.5 for 50%. Use this weight on the rainy-day rate."
+    ],
+    "challenge": [
+      "找出每 100 天平均要加場 50 天時的雨天佔比。再假設雨天活動改到室內，令雨天加場率本身也改變。指出圖中哪個端點需要重新估計。",
+      "Find the rainy fraction at which 50 extra-room days are expected per 100. If activities move indoors when it rains, the rainy-day rate itself may change. Which endpoint would require new evidence?"
+    ]
+  },
+  "7.2": {
+    "predict": [
+      "兩位乘客各有一半機會到場。若兩人必定一起到或一起缺席，多出一人的風險會否與兩人獨立到場時一樣？",
+      "Each of two passengers attends with probability one half. If both always attend together or stay away together, will the risk of having one passenger too many match independent arrivals?"
+    ],
+    "baseline": [
+      "講義用種子 42，每班依次抽兩個數。第 50 班時累計頻率 0.32，第 1000 班為 0.236。理論值 0.25 來自兩人獨立及各有一半機會到場。",
+      "The lesson uses seed 42 and draws two numbers per trip. The cumulative frequency is 0.32 at trip 50 and 0.236 at trip 1000. The theoretical 0.25 assumes independent attendance with a one-half chance per passenger."
+    ],
+    "control": "# 每人到場概率、班次及種子 / Attendance chance, trips and seed\nshow = 0.5\ntrips = 1000\nseed = 42\nassert 0 <= show <= 1\nassert type(trips) is int and 200 <= trips <= 20000 and trips % 20 == 0\nassert type(seed) is int and 0 <= seed <= 999999",
+    "change": [
+      "先保留種子和班次，只把 `show` 調至 0.8。先算兩個理論風險，再看模擬。班次可取 200 至 20000 之間的 20 的倍數。",
+      "Keep the seed and trip count fixed and raise only `show` to 0.8. Compute both theoretical risks before simulating. Trip counts may be any multiple of 20 from 200 through 20000."
+    ],
+    "compute": "from random import Random\nstream = Random(seed)\ntimes, independent, together = [], [], []\nseparate_hits = joint_hits = 0\nfor n in range(1, trips + 1):\n    # 每班都取兩個數 / Always take two draws per trip\n    u, v = stream.random(), stream.random()\n    if u < show and v < show:\n        separate_hits += 1\n    if u < show:\n        joint_hits += 1\n    assert 0 <= separate_hits <= joint_hits <= n\n    if n % (trips // 20) == 0:\n        times.append(n)\n        independent.append(separate_hits/n)\n        together.append(joint_hits/n)\nassert times[-1] == trips and len(times) == 20\nif show == 0 or show == 1:\n    assert independent[-1] == together[-1] == show\nprint(\"獨立估計與理論 / Independent, exact\", independent[-1], show**2)\nprint(\"同行估計與理論 / Together, exact\", together[-1], show)",
+    "plot": "ax.plot(times, independent, **series(0), label=\"Independent\")\nax.plot(times, together, **series(1), label=\"Always together\")\nax.set(xlabel=\"Completed trips (count)\", ylabel=\"Overflow frequency (fraction)\", ylim=(-0.04,1.04))\nax.legend(loc=\"best\")",
+    "interpret": [
+      "橫軸是已完成班次，縱軸是兩人同時到場的累計頻率。一起到場只用第一個數，同一班兩人獨立到場則要兩個數都過關。 預設 1000 班的結果分別為同行 0.491 和獨立 0.236，接近 0.5 和 0.25。",
+      "The horizontal axis counts trips and the vertical axis shows the cumulative frequency of both attending. A pair travelling together uses the first draw. Independent attendance requires both draws to pass. After 1000 default trips the estimates are 0.491 together and 0.236 independently, close to 0.5 and 0.25."
+    ],
+    "pitfall": [
+      "即使第一個數不過關，每班仍取第二個數。把第二次抽數寫在 `and` 後面，Python 可能跳過它，令後面各班用到不同的抽數。",
+      "Take the second draw even if the first fails. Placing a draw after `and` can cause Python to skip it, changing the draws used for subsequent trips."
+    ],
+    "challenge": [
+      "從預設值開始，只改種子三次。記錄每次兩種風險之差，將它們跟理論差比較。再試到場概率為 0 或 1 的邊界。",
+      "Starting from the defaults change only the seed three times. Compare the simulated risk gaps with the theoretical gap. Then test attendance probabilities of zero and one."
+    ]
+  },
+  "7.3": {
+    "predict": [
+      "擴音器單獨可用的機會是 95%。若咪高峰愈來愈可靠，整套廣播有機會超過 95% 嗎？單人廣播和兩人對談會如何接近這個上限？",
+      "An amplifier works with probability 95%. Could increasingly reliable microphones raise the system above 95%? How would a solo announcement and a two-person interview approach the limit?"
+    ],
+    "baseline": [
+      "講義列舉置物格選擇。人數 1、2 時分別有 2、4 個等可能結果，平均送達 1、1.5 件。以下也用 `product` 列舉，但設備開關的各種組合要分別計算權重。",
+      "The locker example enumerates two equally likely patterns for one student and four for two, with means of one and 1.5 delivered. Again use `product` to enumerate outcomes. Each equipment state now needs its own weight."
+    ],
+    "control": "# 共用擴音器可靠度 / Reliability of the shared amplifier\namp = 0.95\nassert 0 <= amp <= 1",
+    "change": [
+      "把 `amp` 改為 0.8，只調整共用擴音器。先估計兩條曲線的右端和它們之間的垂直距離會怎樣改變。",
+      "Change only the shared amplifier by setting `amp` to 0.8. Predict how both right endpoints and the gap between the curves will change."
+    ],
+    "compute": "from itertools import product\nrates = [i/10 for i in range(11)]\nsolo, interview = [], []\nfor r in rates:\n    total = one = both = 0\n    for power, left, right in product([False, True], repeat=3):\n        weight = amp if power else 1-amp\n        weight *= r if left else 1-r\n        weight *= r if right else 1-r\n        total += weight\n        if power and (left or right):\n            one += weight\n        if power and left and right:\n            both += weight\n    # 以互補事件及乘法交叉核對 / Cross-check by complements and products\n    assert abs(total - 1) < 1e-12\n    assert abs(one - amp*(1-(1-r)**2)) < 1e-12\n    assert abs(both - amp*r**2) < 1e-12\n    assert 0 <= both <= one + 1e-12 and one <= amp + 1e-12\n    solo.append(one)\n    interview.append(both)\nprint(\"每支咪高峰 90% / Each microphone at 90%\", round(solo[9],4), round(interview[9],4))",
+    "plot": "ax.plot(rates, solo, **series(0), label=\"Solo announcement\")\nax.plot(rates, interview, **series(1), label=\"Two-person interview\")\nax.set(xlabel=\"Reliability per microphone (probability)\", ylabel=\"Task success (probability)\", xlim=(-0.03,1.03), ylim=(-0.03,1.03))\nax.legend(loc=\"upper left\")",
+    "interpret": [
+      "橫軸是每支咪高峰成功率，縱軸是完成任務的概率。預設兩條線在右端同為 0.95。在 0.9 處，單人廣播為 0.9405，對談為 0.7695。兩者差額來自只有一支咪可用而擴音器正常的情況。",
+      "The horizontal axis gives each microphone’s reliability and the vertical axis measures task success. Both default lines end at 0.95. At 0.9 they give 0.9405 for solo use and 0.7695 for an interview. The difference comes from a working amplifier with exactly one working microphone."
+    ],
+    "pitfall": [
+      "留意 `power and (left or right)` 的括號。若右邊的咪可單獨越過擴音器條件，便會計入設備斷電的情況。",
+      "Keep the parentheses in `power and (left or right)`. Allowing the right microphone to bypass the amplifier condition would count some unpowered states as successes."
+    ],
+    "challenge": [
+      "逐點計算兩條線的差，找最大差距出現在哪個咪高峰成功率。再令 `amp` 為零。原先的最大值會否仍由唯一一點取得？",
+      "Compute pointwise differences and locate the microphone reliability with the largest gap. Then set `amp` to zero. Is the maximum still attained at a unique point?"
+    ]
+  },
+  "7.4": {
+    "predict": [
+      "單櫃位每天按預約服務 8 人。每兩分鐘一人。在第 4 與第 5 人之間另留兩分鐘空檔，會減少哪幾位的等候？最末一位會否更早離開？",
+      "One counter sees eight bookings per day, two minutes apart. Insert a two-minute buffer between customers four and five. Whose waits could fall? Could the final customer finish earlier?"
+    ],
+    "baseline": [
+      "講義前三人的到達時刻為 0、2、4 分鐘。輸出先顯示等候，再列開始及離開時刻。三人分別等 0、2、1 分鐘，平均為 1。下方會把這條更新規則用於多天。",
+      "The first three arrivals in the lesson occur at 0, 2 and 4 minutes. Each output gives the wait followed by the start and finish. Waits of 0, 2 and 1 minute average one. Apply this update over repeated days below."
+    ],
+    "control": "# 額外空檔（分鐘）、長服務概率與獨立日數 / Buffer (min), long-service probability and days\nbuffer = 2\np_long = 0.4\ndays = 500\nseed = 704\nassert type(buffer) is int and 0 <= buffer <= 8\nassert 0 <= p_long <= 1\nassert type(days) is int and 20 <= days <= 5000\nassert type(seed) is int and 0 <= seed <= 999999",
+    "change": [
+      "只改第 4 人後的額外空檔，由 2 分鐘改為 4 分鐘。兩個時間表的每位顧客都用相同服務時間。保留種子，先估算哪些點不會移動。",
+      "Change only the extra buffer after customer four from two to four minutes. Use identical service durations for each customer across the schedules. Keep the seed and predict which points stay fixed."
+    ],
+    "compute": "from random import Random\n\ndef serve(lengths, gap):\n    free = 0\n    waits = []\n    for i, duration in enumerate(lengths):\n        arrival = 2*i\n        if i >= 4:\n            arrival += gap\n        start = max(arrival, free)\n        waits.append(start - arrival)\n        free = start + duration\n    return waits, free\n\nstream = Random(seed)\npositions = list(range(1, 9))\nbase_sum = [0]*8\nlater_sum = [0]*8\nlate_days = 0\nend_delay = 0\nfor day in range(days):\n    # 先抽一整天，再套用兩份時間表 / One service sample for both schedules\n    lengths = [3 if stream.random() < p_long else 1 for i in positions]\n    a, finish_a = serve(lengths, 0)\n    b, finish_b = serve(lengths, buffer)\n    assert a[:4] == b[:4]\n    assert 0 <= finish_b - finish_a <= buffer\n    for i in range(8):\n        assert 0 <= b[i] <= a[i]\n        base_sum[i] += a[i]\n        later_sum[i] += b[i]\n    late_days += int(finish_b > finish_a)\n    end_delay += finish_b - finish_a\nbase_mean = [v/days for v in base_sum]\nlater_mean = [v/days for v in later_sum]\nprint(\"末位平均等候 / Last wait (min)\", base_mean[-1], later_mean[-1])\nprint(\"延遲結束日數 / Days ending later\", late_days, \"/\", days)\nprint(\"平均延遲 / Mean finish delay (min)\", end_delay/days)",
+    "plot": "ax.plot(positions, base_mean, **series(0), label=\"Regular arrivals\")\nax.plot(positions, later_mean, **series(1), label=f\"Buffer of {buffer} min\")\nax.axvline(4.5, color=\"#69757D\", linewidth=1, linestyle=\":\")\nax.set(xlabel=\"Customer position (index)\", ylabel=\"Mean waiting time (min)\", xticks=positions)\nax.set_ylim(bottom=-0.05)\nax.legend(loc=\"best\")",
+    "interpret": [
+      "橫軸是每天的顧客次序。縱軸把各天同一位置的等候分鐘取平均。首四點重合，第五點開始才會受到空檔影響。 預設末位平均等候由 1.012 降至 0.734 分鐘，但 500 天中有 463 天較遲收工。",
+      "The horizontal axis indexes customers within each day. The vertical axis averages waiting minutes at each position across days. The first four points coincide. The buffer can affect waits only from the fifth customer onward. With defaults, the final mean wait falls from 1.012 to 0.734 minutes while closing is delayed on 463 of 500 days."
+    ],
+    "pitfall": [
+      "等候是從自己的到達時間起計。後四人較遲才到達，等得較短也可能較遲離開。每天開門必須從空隊開始。",
+      "Waiting starts at each customer’s arrival. Later appointments can shorten waits while delaying departure. Start each new day with an empty queue."
+    ],
+    "challenge": [
+      "把空檔設為零，核對兩條線和兩個結束時間。回復預設後只調整長服務概率。若主管同時關心末位等候和延遲收工，還需要訂明哪項取捨？",
+      "Set the buffer to zero and check both curves and finishing times. Restore the defaults and vary only the long-service probability. What trade-off must a manager specify to weigh final waits against later closing?"
+    ]
+  },
+  "7.5": {
+    "predict": [
+      "四分鐘內，流量由 1 升每分鐘沿直線升至 3 升每分鐘。梯形面積是多少升？若把隨機點增加四倍，估計誤差每次都會變小嗎？",
+      "Over four minutes a flow rises linearly from 1 to 3 litres per minute. What volume does the trapezoid give? Does quadrupling the random point count always reduce the observed error?"
+    ],
+    "baseline": [
+      "講義中兩段長度為 2 和 3 分鐘。第一段累積 4 升，最後累積 14.5 升。最後顯示的 11 和 18 是全段的左右和。以下另用一條已知直線作獨立核對。",
+      "The original intervals last two and three minutes. The cumulative volume is 4 litres after the first and 14.5 litres after both. Final left and right sums are 11 and 18. Use a separate known straight line to test an area estimator below."
+    ],
+    "control": "# 起點流量固定為 1，終點流量用升每分鐘 / Initial rate 1, final rate in L/min\nlast_rate = 3.0\npoints = 4000\nseed = 705\nassert 1 <= last_rate <= 8\nassert type(points) is int and 200 <= points <= 100000 and points % 20 == 0\nassert type(seed) is int and 0 <= seed <= 999999",
+    "change": [
+      "只把 `points` 由 4000 增至 16000，保留種子及流量。點數可用 200 至 100000 內的 20 的倍數。比較原來的終值和新圖第 4000 點的估計。",
+      "Change only `points` from 4000 to 16000. Keep the seed and flow rates fixed. Use multiples of 20 from 200 to 100000. Compare the old final estimate with the new curve at 4000 points."
+    ],
+    "compute": "from random import Random\nstream = Random(seed)\nduration = 4\nframe = duration * last_rate\nexact = duration * (1 + last_rate) / 2\n# 梯形也可分為長方形和三角形 / Check the trapezoid as a rectangle and a triangle\nassert abs(exact - (duration + duration*(last_rate - 1)/2)) < 1e-10\ncounts, estimates = [], []\nhits = 0\nfor i in range(1, points + 1):\n    t = duration * stream.random()\n    y = last_rate * stream.random()\n    rate = 1 + (last_rate - 1) * (t/duration)\n    assert 1 <= rate <= last_rate\n    if y <= rate:\n        hits += 1\n    if i % (points // 20) == 0:\n        counts.append(i)\n        estimates.append(frame * hits/i)\nassert 0 <= hits <= points and counts[-1] == points\nif last_rate == 1:\n    assert hits == points\nprint(\"命中 / Hits\", hits, \"/\", points)\nprint(\"估計與精確值 / Estimate and exact volume (L)\", estimates[-1], exact)\nprint(\"帶符號誤差 / Signed error (L)\", round(estimates[-1] - exact, 5))",
+    "plot": "ax.plot(counts, estimates, **series(0), label=\"Random area estimate\")\nax.axhline(exact, color=accent, linestyle=\"--\", label=\"Exact trapezoid\")\nax.set(xlabel=\"Uniform points sampled (count)\", ylabel=\"Estimated volume (L)\")\nax.legend(loc=\"best\")",
+    "interpret": [
+      "橫軸是已抽點數，縱軸是體積估計值。預設框面積 12 升，直線下的面積 8 升。 4000 點中有 2688 點命中，估計 8.064 升，較精確值高 0.064 升。各點共用早段的抽樣，折線不一定單調接近水平線。",
+      "The horizontal axis counts draws and the vertical axis gives estimated volume. The default frame represents 12 litres and the area below the line is 8 litres. Of 4000 points, 2688 hit, giving 8.064 litres or 0.064 litres above the exact result. The estimates reuse earlier points and need not approach the horizontal line steadily."
+    ],
+    "pitfall": [
+      "乘回整個框的面積才有升的單位。每一個點都要先抽 t 再另抽高度 y。若共用同一個亂數，點會擠在對角線上。",
+      "Multiply by the full frame area to recover litres. Draw t and then a separate y for each point. Reusing a single random number puts every point on a diagonal."
+    ],
+    "challenge": [
+      "將終點流量改成 1，核對所有點是否命中。再恢復 3，換三個種子，各比較 4000 和 16000 點時的誤差，區分抽樣波動與改動流量假設。",
+      "Set the final rate to 1 and check whether every point hits. Restore 3, change the seed three times and compare errors at 4000 and 16000 samples. Distinguish sampling variation from a changed flow assumption."
+    ]
+  }
+}

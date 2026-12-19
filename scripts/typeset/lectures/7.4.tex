@@ -1,0 +1,23 @@
+\Pair{平均每兩分鐘來一人，並不表示每隔兩分鐘就一定有一人到達。即使到達間隔完全固定，前一位顧客辦理較久也會延遲其後的顧客。本講用一個時鐘與兩條核對式分辨這些影響。}{An average of one arrival every two minutes allows many possible spacings. Even with perfectly regular arrivals, a long service can delay later customers. We use one clock and two checks to distinguish these effects.}
+\Defn{設有 $n$ 位顧客，按到達次序編號，同時到達則事前排定次序。櫃位開門時為零，服務不可中斷。$A_i,B_i,D_i$ 是到達、開始和離開的時刻。$S_i>0$ 是服務所需的時長，$W_i$ 是等候時長。}{Index $n$ customers by arrival, breaking ties in a fixed order. The counter opens at time zero and service is uninterrupted. The times of arrival, service start and departure are $A_i,B_i,D_i$. Service duration is $S_i>0$ and waiting duration is $W_i$.}
+\begin{equation}
+ 0\le A_1\le\cdots\le A_n,\qquad
+ A_i\le B_i<D_i,\qquad W_i=B_i-A_i,\quad S_i=D_i-B_i .
+\end{equation}
+\Pair{時刻是鐘面上的位置，時長是兩個時刻的差。若把鐘由開門起算改成由午夜起算，三個時刻都會平移，兩個時長則不變。這可作為檢查資料欄位的簡單測試。}{An instant is a position on the clock and a duration is a difference. Changing the clock origin from opening time to midnight shifts the three instants but leaves both durations unchanged. This provides a simple test for data columns.}
+% DEVELOPMENT
+\Prop{假設單櫃位、先到先服務，有人等候時櫃位立即接手，沒有人中途離開。令 $D_0=0$，並以 $G_i$ 表示上一人離開到這次服務開始之間的閒置時間，則}{Assume a single first-come, first-served counter that starts work as soon as possible and no abandonment. Set $D_0=0$. Let $G_i$ be the idle time between the preceding departure and the start of service $i$. Then}
+\begin{equation}
+ G_i=\max(0,A_i-D_{i-1}),\qquad
+ D_n=\sum_{i=1}^n S_i+\sum_{i=1}^n G_i .
+\end{equation}
+\Cue{證明　分解相鄰離開時刻之差}{Proof by decomposing the time between departures}
+\Pair{若顧客在上一位離開前已到，閒置時間為零。若顧客稍後才到，閒置時間為兩時刻的差。因此 $B_i=D_{i-1}+G_i$。加上服務時長，再把上一次離開時刻移至左邊。}{If the customer is present at the previous departure, idle time is zero. Otherwise the counter waits until arrival, giving the difference of the two instants. Thus $B_i=D_{i-1}+G_i$. Add the service duration and move the previous departure to the left.}
+\begin{align}
+ D_i-D_{i-1}&=G_i+S_i,\\
+ (D_1-D_0)+(D_2-D_1)+\cdots+(D_n-D_{n-1})
+ &=\sum_{i=1}^n(G_i+S_i).
+\end{align}
+\Pair{左邊的每個中間離開時刻各出現一正一負，剩下 $D_n-D_0=D_n$，故得到所需等式。}{Each interior departure appears once with each sign. The left side reduces to $D_n-D_0=D_n$, proving the identity. \hfill\(\square\)}
+\Pair{兩輪服務長度分別是 $(2,2,2)$ 和 $(4,1,1)$，開門後都沒有空檔，最後離開同為第六分鐘。第一輪總等候為零，第二輪卻是 $0+2+1=3$ 人分鐘。完成營業的時刻不能替代顧客體驗。}{Both $(2,2,2)$ and $(4,1,1)$ keep the counter busy from opening and finish at minute six. Total waiting is zero in the first run and $0+2+1=3$ person-minutes in the second. Closing time alone cannot describe the customer experience.}
+\Remark{兩個櫃位同時服務時，各自都有一條時間線。要逐櫃核對忙碌與閒置，不能把兩個櫃位的服務時長直接相加當作營業時間。}{Two counters can serve in parallel. Verify busy and idle periods separately on each timeline. Adding their service durations directly can overstate elapsed time.}

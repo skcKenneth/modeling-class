@@ -1,0 +1,30 @@
+\Cue{例一再探　把共同設備放在分岔之前}{Place the shared equipment before the branches}
+\Pair{先問擴音器有沒有工作。若故障，兩支咪高峰的狀態都不會改變廣播失敗的結論。若正常，再按兩支咪可用的數量分三組。假設三件設備獨立，知道擴音器正常後，咪高峰成功率仍為 0.9。}{First ask whether the amplifier works. If it fails, the state of either microphone cannot rescue the broadcast. When it works, group outcomes by how many microphones work. Under independence of all three components, conditioning on a working amplifier leaves each microphone's reliability at 0.9.}
+\begin{center}
+\small\setlength{\tabcolsep}{4pt}
+\begin{tabular}{l l r c c}
+\toprule
+狀態 / State & 計算 / Weight & 概率 / Probability & 單人 / Solo & 對談 / Interview\\
+\midrule
+擴音器壞 / Amp off & $1-0.95$ & 0.0500 & 0 & 0\\
+正常，0 支 / On, 0 & $0.95(0.1)^2$ & 0.0095 & 0 & 0\\
+正常，1 支 / On, 1 & $0.95(2)(0.9)(0.1)$ & 0.1710 & 1 & 0\\
+正常，2 支 / On, 2 & $0.95(0.9)^2$ & 0.7695 & 1 & 1\\
+\bottomrule
+\end{tabular}
+\end{center}
+\Pair{四行權重相加為 1。第三行的 2 來自「只得左邊」和「只得右邊」兩種互斥情況。單人廣播接受最後兩行，對談只接受末行。因此兩種成功率相差的 0.171 正是第三行的概率。}{The four weights sum to one. The factor two in the third row counts the mutually exclusive left-only and right-only cases. Solo use accepts the last two rows. An interview accepts just the last. Their reliability gap of 0.171 is exactly the third row's probability.}
+\Pair{若把每條路徑各當成一套獨立設備，就會得到 $1-(1-0.95\cdot0.9)^2$。這個數超過 0.95，但任何成功廣播都必須先有可用的擴音器。上限檢查足以指出兩條路徑被誤當獨立。}{Treating the paths as independent systems gives $1-(1-0.95\cdot0.9)^2$. This exceeds 0.95 even though every success requires a working amplifier. The upper bound alone detects that the two paths have been treated as independent in error.}
+\Cue{例二再探　數學生還是數非空格？}{Count people or occupied lockers?}
+\Pair{兩人都選甲時只有一格被佔，交付一件。兩人分開選時有兩格被佔，交付兩件。設 $I_A$、$I_B$ 為兩格有否被佔的指標，數值是 0 或 1，則交付數為 $D=I_A+I_B$。}{Two people choosing A occupy one locker and deliver one item. Splitting their choices occupies both and delivers two. Let $I_A$ and $I_B$ indicate whether the corresponding locker is occupied, using zero or one. The number delivered is $D=I_A+I_B$.}
+\begin{equation}
+ E[D]=\frac{1+2+2+1}{4}=\frac32,\qquad
+ E[I_A]+E[I_B]=\left(1-\frac14\right)+\left(1-\frac14\right)=\frac32 .
+\end{equation}
+\Pair{兩個指標不能隨意相乘。若甲格是空的，兩人都選了乙格，乙格必定被佔。直接由有序結果得兩格都被佔的概率 $2/4$，與相乘的 $(3/4)^2$ 有別。期望可以相加，聯合概率仍要另算。}{Do not multiply the two indicator probabilities blindly. If A is empty, both people chose B, so B must be occupied. Direct counting gives probability $2/4$ for both occupied, different from $(3/4)^2$. Expectations add, while joint probabilities require a separate calculation.}
+% LAB
+\Cue{列舉追蹤　每一輪的平均從哪裏來？}{Trace the enumeration and its denominator}
+\Pair{\texttt{product} 列出有次序的字母組合。\texttt{repeat=people} 指每個組合有多少個位置，每個位置代表一個人。兩人時順序是 AA、AB、BA、BB。因每人獨立且均勻選格，才可以每行給相同權重。}{The function \texttt{product} lists ordered combinations of letters. Here \texttt{repeat=people} assigns one position to each person. For two people the order is AA, AB, BA, BB. Equal weight per row follows from independent uniform choices.}
+\Pair{\texttt{set(choices)} 只保留不同格號。\texttt{len} 讀出格數。兩人時，\texttt{total} 依次為 1、3、5、6，\texttt{trials} 依次為 1、2、3、4。末值相除，便得到輸出的 \texttt{xy 2 1.5}。}{The expression \texttt{set(choices)} keeps distinct locker labels. The function \texttt{len} counts them. For two people, \texttt{total} progresses through 1, 3, 5 and 6 while \texttt{trials} reaches 1, 2, 3 and 4. Dividing the final totals gives \texttt{xy 2 1.5}.}
+\Pair{核對兩個邊界。只有一人時必定交到一件。六人時共有 $2^6=64$ 行，只有全甲和全乙兩行交到一件，其餘每行交到兩件，平均 $(2+62\cdot2)/64=1.96875$。}{Check two endpoints. One person always delivers one item. Six people give $2^6=64$ rows. Only the all-A and all-B rows deliver one item. All others deliver two, for a mean of $(2+62\cdot2)/64=1.96875$.}
+\Pair{若增加格子，須同時修改可選字母、公式中的格數和單人避開某格的機會。逐輪核對組合數以及平均不大於人數和格數兩者的較小值。隨人數增加，列舉成本會很快上升。}{When adding lockers, change the available letters, the locker count in the formula and each person's chance of avoiding one specified locker. Check each pattern count and bound the mean by the smaller of people and lockers. Enumeration grows rapidly with group size.}

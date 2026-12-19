@@ -1,0 +1,21 @@
+\Pair{水錶顯示的是每分鐘多少升。要推算一段時間內流過多少水，必須把每次讀數對應的時長也記下。當時間格子不等寬，某個讀數出現的次數便不能代表它維持了多久。}{A flow meter reports litres per minute. To estimate the water passing through over time, record the duration represented by each reading. With unequal intervals the number of recorded values cannot tell us how long a rate persisted.}
+\Defn{把起點 $t_0=a$ 和終點 $t_n=b$ 之間切成 $n$ 段。令 $h_i=t_{i+1}-t_i>0$，$f_i$ 為第 $i$ 段開始時的流量。若每段流量一直維持在 $f_i$，則總量和時間平均流量為}{Partition the period from $t_0=a$ to $t_n=b$ into $n$ intervals. Let $h_i=t_{i+1}-t_i>0$ and let $f_i$ be the initial flow rate on interval $i$. If that rate persists throughout its interval, total volume and mean flow rate are}
+\begin{equation}
+ V=\sum_{i=0}^{n-1}h_i f_i,\qquad
+ \bar f=\frac{V}{b-a}=\sum_{i=0}^{n-1}\frac{h_i}{b-a} f_i .
+\end{equation}
+\Pair{因為各段時長相加為 $b-a$，時間權重的總和是一。探索中的兩段分別佔三分之一和三分之二，故流過 $3\times2+1\times4=10$ 升。直接平均兩個流量會給 12 升，等於假設兩段各維持三分鐘。}{The durations sum to $b-a$, so the time weights sum to one. The two intervals occupy one third and two thirds of the time, giving $3\times2+1\times4=10$ litres. Averaging the two rates directly gives twelve litres, implicitly allowing each rate three minutes.}
+% DEVELOPMENT
+\Prop{已知相鄰兩個讀數 $f_i,f_{i+1}$。若其間流量按直線變化，這一段的體積便恰為梯形面積。若直線兩端之間再增加一個符合該線的讀數，計得的總量不會改變。}{Suppose flow varies linearly between consecutive readings $f_i,f_{i+1}$. The volume in this interval is exactly its trapezoid area. Inserting another reading on the same line leaves the calculated volume unchanged.}
+\Cue{證明　從中間點拆成兩個梯形}{Proof by splitting one trapezoid}
+\Pair{直線段下的面積由低的一邊乘全段時長，再加底為全段時長、高為兩端流量差絕對值的三角形組成。整理後就是兩端平均流量乘時長。取 $0<q<1$，在這段走過 $qh_i$ 時加入一個讀數。}{The area is a rectangle at the lower rate plus a triangle with base the duration and height the absolute rate difference. This gives duration times the average endpoint rate. Insert a reading a fraction $0<q<1$ of the way along the interval.}
+\begin{align}
+ f_*&=(1-q)f_i+qf_{i+1},\\
+ V_{\rm split}&=\frac{qh_i}{2}(f_i+f_*)+
+             \frac{(1-q)h_i}{2}(f_*+f_{i+1})\\
+ &=\frac{h_i}{2}\big[qf_i+f_*+(1-q)f_{i+1}\big]
+ =\frac{h_i}{2}(f_i+f_{i+1}).
+\end{align}
+\Pair{最後一步代入第一行，兩端流量的係數各自加成一。故只把原來的直線分得更細，不會產生新的測量資訊。}{Substitute the first line. Each endpoint coefficient now sums to one. Subdividing the same line without new measurements therefore provides no new information. \hfill\(\square\)}
+\Pair{若實測中間流量比直線預測多 $d$，上式顯示兩個新梯形合計會比原來多 $h_id/2$。這個差是兩種插值結果之差，實際曲線仍可在量度點之間彎曲。}{If the intermediate measurement exceeds the linear prediction by $d$, the two new trapezoids add $h_id/2$ to the estimate. This is the change between two interpolations. The physical curve may still bend between observations.}
+\Remark{遇到閥門突然轉換，先記下切換時刻和前後流量。跨越跳變畫直線會把瞬間切換當成漸變。若只知道每段的上下限，可先乘時長後相加，報告可保證的總量區間。}{For a sudden valve change record the switch time and rates on both sides. A line across the jump implies gradual adjustment. If only upper and lower rates are known, multiply each by its duration and add to obtain a guaranteed volume interval.}

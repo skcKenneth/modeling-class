@@ -1,0 +1,18 @@
+\Pair{修書員有兩種錯誤要處理。把完好的書送檢會佔去工時，漏掉受損的書則可能影響下一位讀者。要比較兩條送檢規則，須先說明哪一種錯誤會帶來甚麼後果，再看分數能否幫助選擇。}{A repair team faces two errors. Inspecting an intact book consumes time. Missing damage may inconvenience the next reader. Specify the consequences of both errors before asking whether a score can support a referral decision.}
+\Defn{以 $Y_i=1$ 表示第 $i$ 件需修，以 $Y_i=0$ 表示不需修。損耗分數 $s_i$ 越大代表我們越懷疑有損壞。門檻 $t$ 定義決策 $d_i(t)$，值為一便送檢，等於門檻時也送檢。}{Set $Y_i=1$ if item $i$ needs repair and $Y_i=0$ otherwise. A higher damage score $s_i$ means greater suspicion of damage. Threshold $t$ defines the decision $d_i(t)$. A decision of one refers the book, including a score equal to the threshold.}
+\begin{align}
+ d_i(t)&=1_{\{s_i\ge t\}},\\
+ \ell_i(t)&=c_P(1-Y_i)d_i(t)+c_NY_i[1-d_i(t)],\qquad
+ L(t)=\sum_i\ell_i(t).
+\end{align}
+\Pair{第一項只在沒有損壞卻送檢時出現。第二項只在需要補修卻未送檢時出現。設兩項代價均為正、正確決定代價為零，而且每本書的損失可以相加。}{The first term charges for a needless inspection. The second charges for missing a repair. Assume positive error costs, zero cost for correct decisions and additive losses across books.}
+% DEVELOPMENT
+\Prop{把門檻由 $t$ 提高至 $u>t$。設分數落在 $t\le s_i<u$ 的書中，有 $m_1$ 本需要補修、$m_0$ 本不用補修。則總損失的改變為}{When the threshold increases from $t$ to $u>t$, suppose that among the books with $t\le s_i<u$, exactly $m_1$ need repair and $m_0$ do not. The change in loss is}
+\begin{equation}
+ L(u)-L(t)=c_Nm_1-c_Pm_0 .
+\end{equation}
+\Cue{證明　只追蹤改變決定的物件}{Proof by tracking changed decisions}
+\Pair{低於 $t$ 的書在兩個門檻下都不送，達到 $u$ 的書兩次都送。其餘的書由送改為不送。需修者原來正確，現在多付 $c_N$。不用修者原來白檢，現在節省 $c_P$。}{Books scoring below $t$ are never referred and those scoring at least $u$ are always referred. All other books move from referral to no referral. A damaged book now adds $c_N$ in new loss. An intact book saves a former cost of $c_P$.}
+\Pair{把兩種變化分別乘受影響的本數再相加，即得結論。若同分的書有多本，門檻規則會同時改變它們的決定，計算時不可只取其中一本。}{Multiply each change by its affected count and add to prove the identity. A threshold changes every decision at a tied score together, so include all tied items. \hfill\(\square\)}
+\Pair{因此對有限資料，門檻只須測試各個不同分數，再加一個高於最大值的門檻。兩個相鄰分數之間若沒有觀察值，移動門檻而不越過任何分數，決定便完全相同。}{On finite data, it suffices to try each distinct score and a threshold above the maximum. Moving through an interval containing no recorded scores gives the same decisions until a score changes sides.}
+\Remark{當 100 本書中僅 3 本需要維修，全部不送會有 97\% 準確率，但三本全都漏檢。若只知道排名而不知道損壞機會，就應在獨立驗證資料上比較實際損失，不能直接把分數當概率。}{With only three damaged books out of a hundred, referring none gives 97\% accuracy while missing all three. For a ranking without calibrated probabilities compare observed loss on validation data rather than treating scores as probabilities.}

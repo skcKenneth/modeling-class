@@ -1,0 +1,11 @@
+\begin{tikzpicture}[font=\small\sffamily,text=Ink,>=stealth,block/.style={draw=Ink,thick,minimum width=2.4cm,minimum height=.95cm,align=center}]
+\node[block] (a) at (0,1.1){咪高峰 1\\Mic 1};
+\node[block] (b) at (0,-1.1){咪高峰 2\\Mic 2};
+\node[block,fill=Paper] (c) at (5,0){共同擴音器\\Shared amplifier};
+\node[block] (d) at (10,0){聽眾\\Audience};
+\draw[very thick,Tone,->] (a.east)--(2.2,1.1)--(2.2,0)--(c.west);
+\draw[very thick,Accent,dashed] (b.east)--(2.2,-1.1)--(2.2,0);
+\fill[Ink] (2.2,0) circle (2pt);
+\draw[very thick,Ink,->] (c.east)--(d.west);
+\node[above] at (5,.78){$C$};
+\end{tikzpicture}

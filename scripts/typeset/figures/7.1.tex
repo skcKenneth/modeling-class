@@ -1,0 +1,13 @@
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small\sffamily,text=Ink]
+\foreach \x/\n in {0/1,1/2,2/3,3/4,4/5,5/6,6/7,7/8,8/9,9/10}{
+ \foreach \y in {0,1}{
+  \pgfmathtruncatemacro{\id}{\n+10*\y}
+  \ifnum\id<9\fill[Paper] (\x,-\y) rectangle ++(.84,.84);\fi
+  \draw[Rule] (\x,-\y) rectangle ++(.84,.84);
+  \ifnum\id<7\fill[Tone] (\x+.42,-\y+.42) circle(3pt);\fi
+  \ifnum\id=13\fill[Tone] (\x+.42,-\y+.42) circle(3pt);\fi}}
+\draw[thick,Tone] (0,0) rectangle (7.84,.84);
+\node[anchor=west] at (0,1.35){方格 / Day \qquad 淺色區 / Rain};
+\fill[Tone] (0.28,-1.55) circle (3pt);
+\node[anchor=west] at (.5,-1.55){加場 / Extra room \qquad 按天氣分組 / Grouped by weather};
+\end{tikzpicture}

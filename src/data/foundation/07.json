@@ -1,0 +1,854 @@
+[
+  {
+    "id": "7.1",
+    "title": [
+      "概率、條件概率與期望",
+      "Probability, conditioning and expectation"
+    ],
+    "lead": [
+      "校園活動可能遇雨。上次 20 天中有 8 天下雨，有 7 天要加開室內場，其中 6 天有雨。聽到下雨消息後，應沿用原來加開場地的機會嗎？",
+      "A school event may face rain. Of 20 past days, eight were rainy and seven needed extra indoor space. Six days had both. Should the original chance of needing space still apply once we learn it rained?"
+    ],
+    "explore": [
+      "畫兩行兩欄，行是有雨或無雨，欄是有否加場。先填共同的 6 天，再填每行餘數。由全部日子抽一天，與只在雨天中抽一天，哪個分母改變了？",
+      "Draw a table with rainy and dry rows and columns for extra space or none. Enter the six shared days first and fill the remaining counts. Which denominator changes when drawing from rainy days alone?"
+    ],
+    "theory": [
+      [
+        "一次試驗的所有可能結果組成樣本空間。事件是一組結果。互不重疊且合起來涵蓋所有可能的情境，概率相加為 1。只有基本結果等可能時，才可以用符合條件的數目除以總數。",
+        "The sample space contains all possible outcomes of one trial. An event is a set of outcomes. Probabilities of disjoint and exhaustive scenarios add to 1. Counting favourable outcomes over total outcomes requires equally likely elementary outcomes."
+      ],
+      [
+        "記雨天為 $A$、加場為 $B$，兩者同時發生記作 $A\\cap B$。若 $P(A)>0$，條件概率 $P(B\\mid A)=P(A\\cap B)/P(A)$。這裏均勻抽取紀錄，$P(B)=7/20$，$P(B\\mid A)=6/8$。未來是否相同仍須檢查。",
+        "Write rain as $A$ and extra space as $B$. Both together form $A\\cap B$. For $P(A)>0$, conditional probability is $P(B\\mid A)=P(A\\cap B)/P(A)$. Sampling records uniformly gives $P(B)=7/20$ and $P(B\\mid A)=6/8$. Future days may differ."
+      ],
+      [
+        "隨機變數 $X$ 把每個結果轉成數。若可能值為 $x_i$，各有概率 $p_i$，則期望 $\\mu=E[X]=\\sum_i p_ix_i$。求和號代表逐項相加。可用它估計大量同類試驗的平均，單次未必等於平均。",
+        "A random variable $X$ assigns a number to each outcome. If values $x_i$ have probabilities $p_i$, the expectation is $\\mu=E[X]=\\sum_i p_ix_i$. The sum adds contributions one at a time. It describes a repeated average, which a single outcome may never attain."
+      ],
+      [
+        "偏差有正有負。用變異數 $\\sum_i p_i(x_i-\\mu)^2$ 記錄波動，開平方得到與原數同單位的標準差。若缺貨後果嚴重，還要列出需求超過存貨的概率，及超過多少。",
+        "Deviations have signs. Variance $\\sum_i p_i(x_i-\\mu)^2$ measures spread. Its square root, the standard deviation, restores the original units. When shortages matter, also report how often demand exceeds stock and by how much."
+      ]
+    ],
+    "proof": [
+      [
+        "加場可分為雨天加場與無雨加場，兩者互斥。若兩種天氣都有機會出現，將條件概率的分母乘回，得到 $P(B)=P(A)P(B\\mid A)+P(A^c)P(B\\mid A^c)$。上標 c 表示事件沒有發生。",
+        "Extra space occurs on a rainy day or a dry day, never both. When both conditions have positive probability, restore each denominator to get $P(B)=P(A)P(B\\mid A)+P(A^c)P(B\\mid A^c)$. Superscript c denotes the complementary event."
+      ],
+      [
+        "把 20 天各寫在一張卡上。每個數值 $x_i$ 出現 $n_i$ 次，全部卡的平均就是 $\\sum_i n_ix_i/20$。把 $n_i/20$ 視為抽到該值的概率，便得到加權平均式。",
+        "Write each day on a card. If $x_i$ occurs $n_i$ times, the card average is $\\sum_i n_ix_i/20$. Reading $n_i/20$ as the chance of drawing that value gives the weighted mean."
+      ]
+    ],
+    "concepts": [
+      {
+        "name": [
+          "縮小樣本空間",
+          "Restrict the sample space"
+        ],
+        "example": [
+          "雨天 8 張中有 6 張加場，無雨 12 張只有 1 張加場。相反，若已知加場，雨天的比例是 $6/7$。兩個條件問題的共同分子相同，分母取決於已知消息。",
+          "Six of eight rainy cards and one of twelve dry cards need extra space. Conversely, among days needing space the rain fraction is $6/7$. Both conditional questions use the same numerator. The known information selects the denominator."
+        ],
+        "now": {
+          "prompt": [
+            "30 次送貨中有 12 次繁忙時段，9 次遲到，6 次兩者兼有。求繁忙時遲到與遲到時正值繁忙的概率。",
+            "Of 30 deliveries, 12 were at peak time, nine were late and six were both. Find the probability of delay given peak time and of peak time given delay."
+          ],
+          "hint": [
+            "先圈定已知的一組。",
+            "Circle the known group first."
+          ]
+        },
+        "later": {
+          "prompt": [
+            "社團有四成成員乘車，乘車者有 0.75 準時，其他人有 0.9 準時。隨機選一人，求準時的概率及已知準時時乘車的概率。",
+            "Of club members 40% ride the bus. On-time rates are 0.75 for riders and 0.9 otherwise. Find the overall on-time probability and the bus fraction among those on time."
+          ],
+          "hint": [
+            "可先假想有 100 位成員。",
+            "Imagine 100 members."
+          ]
+        },
+        "repair": {
+          "prompt": [
+            "袋中紅圓、紅方、藍圓卡各有 2、3、5 張。已知抽到紅卡，圓形的概率是多少？均勻抽卡。",
+            "A bag holds two red circles, three red squares and five blue circles. Draw uniformly. Given red, what is the chance of a circle?"
+          ],
+          "hint": [
+            "只留下可能的卡。",
+            "Keep only possible cards."
+          ]
+        },
+        "stretch": {
+          "prompt": [
+            "學生每天在兩間飯堂選一間。甲客翌日有 0.7 留甲，乙客有 0.2 轉甲。若今日甲佔一半，求明日比例，推出長期甲佔比並解釋是否收斂。",
+            "Students visit one of two canteens daily. A retains 0.7 of its diners. B sends 0.2 to A. Starting with half at A, find tomorrow's share, derive its long-run value and check convergence."
+          ],
+          "hint": [
+            "用今天甲的比例寫出更新式，再減平衡值。",
+            "Update A's share, then subtract equilibrium."
+          ]
+        }
+      },
+      {
+        "name": [
+          "期望與風險分開看",
+          "Separate expectation from risk"
+        ],
+        "example": [
+          "甲每輪得 4 點。乙等機會得 0 或 8 點。兩者期望均為 4。乙的變異數是 $0.5(0-4)^2+0.5(8-4)^2=16$，標準差 4 點。若至少要 3 點才合格，甲必達，乙只有一半機會。",
+          "A earns four points every round. B earns zero or eight equally often. Both means are four. B has variance $0.5(0-4)^2+0.5(8-4)^2=16$ and standard deviation four. For a target of three points A always qualifies and B qualifies half the time."
+        ],
+        "now": {
+          "prompt": [
+            "活動成功的概率是 0.6，淨得 30 點，否則淨失 10 點。比較固定取得 12 點，分別按期望和不虧損概率決定。",
+            "An event nets 30 points with probability 0.6 and loses 10 otherwise. Compare a guaranteed 12 points by expected return and by probability of avoiding loss."
+          ],
+          "hint": [
+            "虧損用負數。",
+            "Enter losses as negative values."
+          ]
+        },
+        "later": {
+          "prompt": [
+            "每位學生每週用自助機 0、1、3 次，概率為 0.2、0.5、0.3。求個人期望、200 人的期望總需求。若每台每週最多應付 150 次，能否只靠平均保證足夠？",
+            "Weekly kiosk uses per student are 0, 1 or 3 with probabilities 0.2, 0.5 and 0.3. Find individual and 200-student expected demand. Can the mean guarantee enough kiosks at 150 uses per machine weekly?"
+          ],
+          "hint": [
+            "把每人期望相加，再思考需求高時的情境。",
+            "Add individual expectations and consider a high-demand case."
+          ]
+        },
+        "repair": {
+          "prompt": [
+            "等機會抽到 2 或 6 點，求期望、變異數及標準差。",
+            "Equally likely scores are 2 and 6. Find the mean, variance and standard deviation."
+          ],
+          "hint": [
+            "先求兩個分數到平均的距離。",
+            "Find both distances from the mean."
+          ]
+        },
+        "stretch": {
+          "prompt": [
+            "需求為 1、2、4 份，概率 0.2、0.5、0.3。只備 2 份。比較缺貨概率、平均缺額及已知缺貨時的平均缺額。",
+            "Demand is 1, 2 or 4 with probabilities 0.2, 0.5 and 0.3. Stock two. Compare shortage probability, mean shortfall and mean shortfall conditional on a shortage."
+          ],
+          "hint": [
+            "先逐列算 $\\max(D-2,0)$。",
+            "List $\\max(D-2,0)$ first."
+          ]
+        }
+      }
+    ],
+    "capstone": {
+      "prompt": [
+        "校園麵包攤每日需求為 4、6、8 個，概率 0.25、0.50、0.25。可預製 0 至 8 個整數，每個成本 3 元，售價 5 元，剩餘丟棄，缺貨不補。先求最高期望淨收益，再要求每日平均丟棄不多於 0.4 個。比較決策與缺貨概率。若概率改為 0.15、0.60、0.25 呢？",
+        "A stall faces demand 4, 6 or 8 with probabilities 0.25, 0.50 and 0.25. Bake 0 to 8 whole buns at cost 3 each and sell at 5. Discard leftovers and lose unmet sales. Maximise expected profit, then cap mean waste at 0.4 buns daily. Compare plans and shortage risk. Repeat for 0.15, 0.60, 0.25."
+      ],
+      "hint": [
+        "每列先算銷量、剩餘及收益，再按概率加權。",
+        "Find sales, waste and profit in each row before weighting."
+      ]
+    },
+    "code": "# (rain, extra space, days)\ntable = [(True, True, 6), (True, False, 2),\n         (False, True, 1), (False, False, 11)]\nfor rain in [False, True]:\n    days = 0\n    extra = 0\n    for wet, need, count in table:\n        if wet == rain:\n            days += count\n            if need:\n                extra += count\n    if days > 0:\n        print(\"xy\", int(rain), extra / days)\n        print(\"days\", days, \"extra\", extra)",
+    "lab": [
+      "橫軸 0 表示無雨，1 表示下雨。縱軸是該組加場的比例。把每格天數都加倍，再只把無雨加場增加一天，觀察哪個比值改變。",
+      "The horizontal codes 0 and 1 mean dry and rainy. Heights are group rates of needing space. Double all counts, then add just one dry day needing space. Which ratio changes?"
+    ],
+    "check": [
+      "能先指定分母，列出互斥情境並核對概率和。交出一項平均表現和一項反映決策後果的風險量。",
+      "Specify the denominator and list disjoint scenarios whose probabilities sum to one. Submit a mean and a risk measure linked to the decision."
+    ],
+    "extension": [
+      [
+        "在機會遊戲中，可把每輪得分減參加費後再求期望。若每次輸後加倍投入，應列出資源耗盡而必須停止的分支。漏掉少見的重大損失會改變結論。",
+        "For a chance game, subtract the entry fee before taking expectations. If stakes double after losses, include branches that stop when resources run out. Omitting rare large losses changes the decision."
+      ],
+      [
+        "用兩色卡模擬植物性狀。若兩個親本各等機會獨立交出 A 或 a，四個有序結果 AA、Aa、aA、aa 等可能。合併中間兩種，三類概率為 $1/4,1/2,1/4$。下一代若改配對方式，分支概率也要重設。",
+        "Model plant traits with coloured cards. If each parent independently gives A or a with equal chances, AA, Aa, aA and aa are equally likely. Merging the middle outcomes gives $1/4,1/2,1/4$. Different pairing rules require revised branch probabilities."
+      ]
+    ]
+  },
+  {
+    "id": "7.2",
+    "title": [
+      "抽樣、隨機數與重複試驗",
+      "Sampling and repeated random trials"
+    ],
+    "lead": [
+      "校車預約者可能缺席。若多發一張預約券，會多載一人，還是要拒載一人？怎樣讓兩種發券方法遇上同一批乘客？",
+      "Some shuttle passengers miss their reservations. Will another booking fill a seat or turn someone away? How can two policies face the same passengers?"
+    ],
+    "explore": [
+      "假設三人各自獨立且等機會到或缺。寫八張等可能的卡，每張列三個座位各自「到」或「缺」的結果。逐張數到場人數。若每人到場概率改為四分之三，這八張卡還可以等機會抽嗎？",
+      "Write the eight equally likely attendance patterns for three independent fair yes-or-no decisions. Count arrivals on each card. If each arrival probability becomes three quarters, can you still draw the eight cards uniformly?"
+    ],
+    "theory": [
+      [
+        "抽樣是按指定機會選結果。有放回表示抽完後放回再混合。若知道首抽不改變次抽概率，兩次獨立。由上課的條件概率式，獨立事件同時發生的概率等於各自概率相乘。",
+        "Sampling selects outcomes according to a stated rule. With replacement, return the item and remix. Independence means knowing the first result leaves the second probability unchanged. Conditional probability then gives the product rule for joint events."
+      ],
+      [
+        "用 Python 的 Random(種子) 設定偽隨機序列。保留種子和抽取次序可以重跑。random() 給均勻的 $0\\le U<1$，若 $U<p$ 就記到場。多種結果按累積概率分段，各段闊度就是對應概率。",
+        "Python's Random(seed) starts a pseudorandom sequence. Keep the seed and draw order for replay. With uniform $0\\le U<1$ from random(), record attendance if $U<p$. For several outcomes split at cumulative probabilities. Each interval width gives its probability."
+      ],
+      [
+        "一次試驗是一整班車。重做 $N$ 班，事件出現 $K$ 次，頻率為 $K/N$。這種用隨機試驗估數的方法叫蒙地卡羅模擬。要比較兩個安排，先生成同一列乘客的到場狀態，再各自套規則。",
+        "One trial represents a whole trip. Over $N$ trips, an event seen $K$ times has frequency $K/N$. Estimation by random trials is Monte Carlo simulation. For two policies, generate one passenger list and apply both rules to it."
+      ],
+      [
+        "把多次試驗組成一批，重做 $B\\ge2$ 個獨立批次。批結果為 $z_j$，平均為 $\\bar z$。樣本標準差 $s=\\sqrt{\\sum_j(z_j-\\bar z)^2/(B-1)}$，平均的估計標準誤為 $s/\\sqrt B$。它反映抽樣波動。",
+        "Group trials into $B\\ge2$ independent batches. For batch results $z_j$ with mean $\\bar z$, sample spread is $s=\\sqrt{\\sum_j(z_j-\\bar z)^2/(B-1)}$. Estimated standard error of the mean is $s/\\sqrt B$. This describes sampling variation."
+      ]
+    ],
+    "proof": [
+      [
+        "以 $I$ 記一次有否出現事件，有記 1，無記 0。若概率是 $p$，$E[I]=p$，變異數 $p(1-p)^2+(1-p)p^2=p(1-p)$。將 $N$ 個指標相加再除以 $N$，就是頻率。",
+        "Let indicator $I$ be 1 for an event and 0 otherwise. For probability $p$, $E[I]=p$ and variance is $p(1-p)^2+(1-p)p^2=p(1-p)$. Adding $N$ indicators and dividing by $N$ gives the frequency."
+      ],
+      [
+        "把頻率減 $p$ 再平方。展開後，若各次獨立，不同試驗的偏差相乘，其期望是兩個零的乘積。其餘 $N$ 項各貢獻 $p(1-p)$。除以 $N^2$ 再開方，波動尺度是 $\\sqrt{p(1-p)/N}$。試驗數乘四，尺度減半。",
+        "Square the frequency minus $p$. By independence, products of deviations from different trials have expectation zero times zero. Each of the remaining $N$ terms contributes $p(1-p)$. Divide by $N^2$ and take a square root to get $\\sqrt{p(1-p)/N}$. Four times the trials halve this scale."
+      ]
+    ],
+    "concepts": [
+      {
+        "name": [
+          "把數字轉成情境",
+          "Map numbers to scenarios"
+        ],
+        "example": [
+          "服務需 1 或 3 分鐘，長服務概率 0.3。用 $U<0.3$ 表示長服務，0.12、0.30、0.87 依次變成 3、1、1 分鐘。若每人各抽一個獨立數，首兩人都要 3 分鐘的概率是 $0.3^2=0.09$。",
+          "Service lasts one or three minutes, with long service probability 0.3. Under $U<0.3$ for long service, 0.12, 0.30 and 0.87 give 3, 1 and 1 minutes. With independent draws the first two both need three minutes with probability $0.3^2=0.09$."
+        ],
+        "now": {
+          "prompt": [
+            "每日需求 0、1、2 箱，概率 0.2、0.5、0.3。按此順序分左閉右開區間。轉換 0.05、0.20、0.69、0.70、0.99，算總需求。",
+            "Demand 0, 1 or 2 cases has probabilities 0.2, 0.5, 0.3. Use intervals including left ends only. Map 0.05, 0.20, 0.69, 0.70 and 0.99. Find total demand."
+          ],
+          "hint": [
+            "先累加概率。",
+            "Accumulate probabilities first."
+          ]
+        },
+        "later": {
+          "prompt": [
+            "袋中 3 藍 2 白，均勻抽兩次。比較有放回和無放回時兩次都藍的概率。用兩個獨立均勻數時，首抽藍後第二次門檻各是多少？",
+            "Draw twice from three blue and two white tokens. Compare the probability of two blues with and without replacement. Using two independent uniform numbers, what second threshold follows a blue in each case?"
+          ],
+          "hint": [
+            "重寫第二次的袋中數目。",
+            "Recount the bag before draw two."
+          ]
+        },
+        "repair": {
+          "prompt": [
+            "到場規則 $U<0.6$。把 0.59、0.60、0.61 轉為到場指標，求總人數。",
+            "Attendance requires $U<0.6$. Convert 0.59, 0.60 and 0.61 into indicators and count arrivals."
+          ],
+          "hint": [
+            "檢查等號。",
+            "Check equality."
+          ]
+        },
+        "stretch": {
+          "prompt": [
+            "小型產生器取 $x_0=0$，$x_{n+1}$ 為 $ax_n+b$ 除以 m 的餘數。分別用 $(a,b,m)=(3,1,8),(1,2,7),(2,2,8)$ 各產生 10 個數。找各自首次重複及循環長度，評論能否當獨立樣本。",
+            "Start at $x_0=0$. Let $x_{n+1}$ be the remainder of $ax_n+b$ modulo m. Generate ten values each for $(a,b,m)=(3,1,8),(1,2,7),(2,2,8)$. Find the first repeat and period in each sequence. Assess independence."
+          ],
+          "hint": [
+            "把初值也登記在表中。Python 的餘數符號是 %。",
+            "Record the seed too. Python uses % for the remainder."
+          ]
+        }
+      },
+      {
+        "name": [
+          "先列舉，再重複試驗",
+          "Enumerate before repeating trials"
+        ],
+        "example": [
+          "兩位獨立預約者各有一半機會到場，只有一個座位。四個有序情境中，兩人都到才超額，概率 $1/4$。若加到兩席，對同一張到場表重算，超額次數必為零。",
+          "Two independent bookings each show up half the time for one seat. Only both arriving causes overflow among four ordered outcomes, giving $1/4$. With two seats on the same attendance list, overflow must vanish."
+        ],
+        "now": {
+          "prompt": [
+            "四枚公平硬幣獨立投一次。列舉恰有兩枚正面的概率，再以種子 17、4000 輪、每枚用 random() 小於 0.5 的規則估計，報告差異。",
+            "Toss four independent fair coins. Enumerate the chance of exactly two heads, then estimate with seed 17 and 4000 rounds. Each random() below 0.5 means heads. Report the gap."
+          ],
+          "hint": [
+            "每輪重設正面計數。",
+            "Reset the head count each round."
+          ]
+        },
+        "later": {
+          "prompt": [
+            "預先抽出三班各三位的到場用數，依次為 (0.2,0.7,0.3)、(0.6,0.1,0.9)、(0.8,0.9,0.7)。小於 0.75 才到。比較一席和兩席的每班拒載數及平均改善。",
+            "Uniform draws for three trips are (0.2,0.7,0.3), (0.6,0.1,0.9), (0.8,0.9,0.7). Values below 0.75 arrive. Compare denials per trip for one and two seats and find the mean improvement."
+          ],
+          "hint": [
+            "逐班配對相減。",
+            "Subtract within each trip."
+          ]
+        },
+        "repair": {
+          "prompt": [
+            "五批各 20 輪，命中數 4、5、3、6、2。總頻率是多少？若每批輪數不同，能直接平均五個頻率嗎？",
+            "Five batches of 20 trials have 4, 5, 3, 6 and 2 hits. Find pooled frequency. Can you average five frequencies directly for unequal batch sizes?"
+          ],
+          "hint": [
+            "先合計分子和分母。",
+            "Pool the numerators and denominators."
+          ]
+        },
+        "stretch": {
+          "prompt": [
+            "四個獨立批次估值為 0.20、0.24、0.16、0.20。算平均、樣本標準差和平均的標準誤。若每次重設同一種子得到四個相同結果，能否宣稱沒有誤差？",
+            "Four independent batch estimates are 0.20, 0.24, 0.16 and 0.20. Compute mean, sample standard deviation and standard error of the mean. Does resetting the same seed four times establish zero error?"
+          ],
+          "hint": [
+            "分清批間差異和平均的波動。",
+            "Separate between-batch spread from uncertainty of the mean."
+          ]
+        }
+      }
+    ],
+    "capstone": {
+      "prompt": [
+        "工作坊有 3 席，可收 3、4 或 5 個預約。每個預約收 8 點不退，每拒一位到場者另扣 15 點。各人獨立到場概率 0.75。列舉及模擬比較最高期望淨得分與拒絕任何人概率不超過 0.25 下的選擇。改為 0.6 再做。共用每輪五個抽數，記種子及批間差異。",
+        "A workshop has three seats and accepts 3, 4 or 5 bookings. Each earns 8 nonrefundable points and each denied arrival costs 15. Attendance is independent with probability 0.75. Enumerate and simulate the best expected score with and without a 0.25 cap on any denial. Repeat at 0.6. Share five draws per trial and record seed and batch variation."
+      ],
+      "hint": [
+        "首 n 人代表收 n 個預約。分開記錄拒絕人數和有否拒絕。",
+        "Use the first n people for n bookings. Separate denial counts from the event of any denial."
+      ]
+    },
+    "code": "from random import Random\nrng = Random(42)\nprobability = 0.5\nhits = 0\nfor trip in range(1, 1001):\n    first = rng.random() < probability\n    second = rng.random() < probability\n    if first and second:\n        hits += 1\n    if trip % 50 == 0:\n        print(\"xy\", trip, hits / trip)\nprint(\"simulation\", hits / trip)\nprint(\"theory\", probability ** 2)",
+    "lab": [
+      "橫軸是累計班次，縱軸是超額頻率。先用相同種子重跑，再換種子。只改到場概率時保留抽數順序。相鄰圖點共享早期班次，不能當獨立批次。",
+      "Plot running overflow frequency against trips. Replay with the same seed, then change it. Keep draw order when changing attendance probability. Neighbouring plotted points share early trips and are dependent."
+    ],
+    "check": [
+      "列出抽樣單位、分段門檻、種子和抽取次序。以一個可列舉的概率核對程式，再說明資料假設錯了會有甚麼影響。",
+      "Document sampling unit, thresholds, seed and order. Verify the code against one enumerable probability. Explain the consequence of a wrong input assumption."
+    ],
+    "extension": [
+      [
+        "模擬裁料時，可令長度 $X=m-d+2dU$，在 $[m-d,m+d]$ 均勻分布。短件全棄，長件剪去多餘部分。比較設備時應以總耗料除以合格件數。第 7.5 課用面積獨立核對這個比值。",
+        "Simulate cut lengths by $X=m-d+2dU$, uniform on $[m-d,m+d]$. Reject short pieces and trim long ones. Compare machines by total input divided by accepted count. Unit 7.5 checks this ratio using area."
+      ]
+    ]
+  },
+  {
+    "id": "7.3",
+    "title": [
+      "可靠度與離散風險",
+      "Reliability and discrete risks"
+    ],
+    "lead": [
+      "校園廣播有兩支咪高峰。兩支都接在同一個擴音器上，購買後備咪能否解決所有中斷？先定義一次活動成功需要哪些部件。",
+      "Two school microphones share one amplifier. Can a spare microphone prevent every interruption? Specify which parts a successful event needs."
+    ],
+    "explore": [
+      "用開與關表示兩支咪及擴音器的狀態，列出八行。分別按「至少一支可用」與「兩支都要用」圈出能完成廣播的行。八行是否一定等可能？",
+      "List eight on/off patterns for two microphones and one amplifier. Mark successful broadcasts when one microphone suffices and when both are required. Are the eight rows necessarily equally likely?"
+    ],
+    "theory": [
+      [
+        "可靠度是指定環境和時段內完成指定工作的概率。若系統必須甲和乙都可用，稱為串聯。兩者獨立，可靠度為 $r_A r_B$。若有一個就夠，稱為並聯，可先算全部失效的概率。",
+        "Reliability is the probability of performing a specified task under stated conditions for a stated time. A series system requires A and B, giving $r_A r_B$ under independence. A parallel system needs just one. Count complete failure first."
+      ],
+      [
+        "互補事件概率和為 1。獨立並聯的成功率是 $1-(1-r_A)(1-r_B)$。若另有共同電源，要先判斷電源是否可用，再考慮兩條路徑。不能把同一電源當成兩個獨立元件。",
+        "Complementary probabilities sum to 1. Independent parallel paths succeed with probability $1-(1-r_A)(1-r_B)$. For a shared supply, first check power and then the paths. Count the common supply only once."
+      ],
+      [
+        "離散風險還涉及數量。把每件貨有否送達記為 0 或 1，總件數等於指標之和。取期望可逐項相加，即使它們共用資源。要估計全部送達的概率，則要查各件之間有否互相影響。",
+        "Discrete risk also involves counts. Mark each delivery by a zero or one. Total deliveries sum these indicators. Expectations add even when they share resources. The chance all arrive depends on how their outcomes interact."
+      ]
+    ],
+    "proof": [
+      [
+        "先按情境 $s$ 列出概率 $p_s$ 和甲乙兩個計數 $A_s,B_s$。由乘法分配律，$\\sum_s p_s(A_s+B_s)=\\sum_s p_sA_s+\\sum_s p_sB_s$。每項只用同一組情境概率，所以無須假設兩個計數獨立。",
+        "List scenarios $s$ with probability $p_s$ and counts $A_s,B_s$. Distribution of multiplication gives $\\sum_s p_s(A_s+B_s)=\\sum_s p_sA_s+\\sum_s p_sB_s$. Both sums use the same scenario weights. Independence of the counts is unnecessary."
+      ],
+      [
+        "若 $n$ 人各自獨立均勻選 $m$ 個單位掛位之一，一個指定位置沒有人選的概率是 $(1-1/m)^n$。每個非空位置只帶走一件，故平均帶走 $m[1-(1-1/m)^n]$ 件。",
+        "If $n$ people independently choose one of $m$ single hooks uniformly, one specific hook stays empty with probability $(1-1/m)^n$. Each occupied hook carries one item, so mean deliveries are $m[1-(1-1/m)^n]$."
+      ]
+    ],
+    "concepts": [
+      {
+        "name": [
+          "畫出共同依賴",
+          "Locate shared dependencies"
+        ],
+        "example": [
+          "兩支咪每支成功率 0.9，擴音器 0.95，三者獨立。只須一支咪，廣播可靠度 $0.95(1-0.1^2)=0.9405$。若對談須兩支，改為 $0.95(0.9)^2=0.7695$。",
+          "Two microphones each work with probability 0.9 and the amplifier with 0.95, independently. With one microphone sufficient, reliability is $0.95(1-0.1^2)=0.9405$. A two-microphone interview gives $0.95(0.9)^2=0.7695$."
+        ],
+        "now": {
+          "prompt": [
+            "音響可由播放器或收音機輸入，須經一台擴音器，兩個揚聲器有一個工作即可。五件設備獨立，可靠度依次 0.8、0.9、0.95、0.9、0.9。求系統成功率並列明任務。",
+            "Audio can use a player or a tuner. It needs an amplifier and at least one of two speakers. Independent reliabilities are 0.8, 0.9, 0.95, 0.9 and 0.9 respectively. Specify the task and compute success probability."
+          ],
+          "hint": [
+            "把系統分成輸入、放大、輸出。",
+            "Separate input, amplification and output."
+          ]
+        },
+        "later": {
+          "prompt": [
+            "兩個感應器各有 0.96 可靠度。若兩者獨立或總是同時失效，至少一個可用的概率分別是多少？",
+            "Two sensors each have reliability 0.96. Find the probability at least one works under independence and under perfectly shared failure."
+          ],
+          "hint": [
+            "比較兩者都失效的事件。",
+            "Compare the two joint failures."
+          ]
+        },
+        "repair": {
+          "prompt": [
+            "兩個獨立部件都要用，成功率 0.8 及 0.75。求成功和失敗概率。",
+            "Two independent parts with reliabilities 0.8 and 0.75 are both required. Find success and failure probabilities."
+          ],
+          "hint": [
+            "失敗是成功的互補。",
+            "Failure complements success."
+          ]
+        },
+        "stretch": {
+          "prompt": [
+            "主機有 0.1 概率失效。只在失效時切換，切換成功條件概率為 0.8。切換成功後後備機工作概率為 0.95。求服務成功率，與忽略切換失誤比較。",
+            "A main unit fails with probability 0.1. Conditional on failure, switching succeeds with probability 0.8. After switching, the backup works with probability 0.95. Compare service success with perfect switching."
+          ],
+          "hint": [
+            "畫出互斥的成功路徑。",
+            "Draw disjoint success paths."
+          ]
+        }
+      },
+      {
+        "name": [
+          "由等待裝載到交付數量",
+          "From competing requests to delivered counts"
+        ],
+        "example": [
+          "兩位學生各自等機會選甲或乙置物格，每格只收一件。四個有序結果中，甲甲、乙乙各交到一件，甲乙、乙甲各交到兩件。平均 1.5 件，全部送到的概率 0.5。",
+          "Two students independently choose locker A or B with equal chances. Each locker holds one item. AA and BB deliver one item each, AB and BA deliver two. The mean is 1.5 delivered, with probability 0.5 of full delivery."
+        ],
+        "now": {
+          "prompt": [
+            "三人各自獨立選兩個單位格，每人以 0.6 選甲、0.4 選乙。求兩格都被用到的概率和平均交付件數。",
+            "Three people independently choose single locker A with probability 0.6 or B with 0.4. Find the probability both are used and mean deliveries."
+          ],
+          "hint": [
+            "先列所有人同選一格的情形。",
+            "Count cases where everyone chooses the same locker."
+          ]
+        },
+        "later": {
+          "prompt": [
+            "兩人獨立選兩個單位格，兩人各以 0.8 選甲。求撞格概率和期望交付數，與均勻選擇比較。",
+            "Two people independently choose between two single lockers, each preferring A with probability 0.8. Find collision probability and expected deliveries. Compare uniform choice."
+          ],
+          "hint": [
+            "撞格包括同選乙。",
+            "Collisions include both choosing B."
+          ]
+        },
+        "repair": {
+          "prompt": [
+            "九輪交付中三輪交到 1 件，六輪交到 2 件。均勻抽一輪，求平均件數及少於兩件的概率。",
+            "Nine rounds deliver one item three times and two items six times. Draw a round uniformly. Find the mean and chance of fewer than two."
+          ],
+          "hint": [
+            "先計全部交到的件數。",
+            "Count total deliveries first."
+          ]
+        },
+        "stretch": {
+          "prompt": [
+            "三人各自獨立均勻選四個單位格之一。用逐人避開已佔用格的方法求全部成功概率，再用空格概率求平均送達件數。",
+            "Three people independently choose among four single lockers uniformly. Find full success by avoiding earlier choices, then mean deliveries from empty-locker probabilities."
+          ],
+          "hint": [
+            "第三人要避開幾個不同格？",
+            "How many distinct lockers must the third avoid?"
+          ]
+        }
+      }
+    ],
+    "capstone": {
+      "prompt": [
+        "三人各交一件，獨立選擇。甲有六個單位掛位，乙把同樣六鈎分成三對，每人選一對，該對最多收兩件。先各自均勻選擇。再設三區概率 (0.6,0.2,0.2)，甲在區內等機會選一鈎，乙每區一對。用列舉與期望公式比較平均交付數、全部成功率及效率（平均交付數除三）。",
+        "Three people independently send one item each. A offers six single hooks. B groups the same hooks into three pairs, each taking up to two items. Start with uniform choices. Then use zone probabilities (0.6,0.2,0.2). A picks either hook equally within a zone. B uses its pair. Enumerate and derive mean deliveries, full success and efficiency (mean divided by three)."
+      ],
+      "hint": [
+        "兩鈎一組時，三人如何選才會出現損失？",
+        "For pairs, which assignments cause a loss?"
+      ]
+    },
+    "code": "from itertools import product\nfor people in range(1, 7):\n    total = 0\n    trials = 0\n    for choices in product(\"AB\", repeat=people):\n        delivered = len(set(choices))\n        total += delivered\n        trials += 1\n    mean = total / trials\n    print(\"xy\", people, mean)\n    print(\"patterns\", trials, \"formula\", 2 * (1 - 0.5**people))",
+    "lab": [
+      "product 列出所有有序選擇，set 合併相同格號。橫軸人數，縱軸平均交付數。換成三格，連同公式的格數和空格概率一起改，核對每一行。",
+      "The product lists ordered choices and set merges repeated locker labels. Plot mean deliveries against people. Try three lockers, changing the count and empty probability in the formula, then verify each row."
+    ],
+    "check": [
+      "我能畫出任務的成功條件，指出哪一步需要獨立，並用列舉反查平均件數和失敗風險。",
+      "Draw the conditions for success, identify where independence is used and verify both mean deliveries and failure risk by enumeration."
+    ]
+  },
+  {
+    "id": "7.4",
+    "title": [
+      "排隊、庫存與事件模擬",
+      "Queues, inventory and event simulation"
+    ],
+    "lead": [
+      "小食部想縮短輪候。平均每兩分鐘來一個人，每次收款平均也要兩分鐘。這樣人人都不用等嗎？先把到達和離開逐個標在時間線。",
+      "A tuck shop wants shorter waits. A customer arrives every two minutes and checkout averages two minutes. Will nobody wait? Mark arrivals and departures individually on a timeline."
+    ],
+    "explore": [
+      "三人於第 0、2、4 分鐘到達。先讓三次服務各需 2 分鐘，再改為 4、1、1 分鐘。兩輪總時間相同，逐位記下開始服務的時刻和等待。",
+      "Three customers arrive at minutes 0, 2 and 4. Try service times 2, 2, 2 and then 4, 1, 1 minutes. The totals agree. Record each start time and wait."
+    ],
+    "theory": [
+      [
+        "把每位顧客當成有到達時間 $A_i$ 和服務長度 $S_i$ 的個體。單櫃位先到先服務，同時到達按編號，先處理離開。開門 $D_0=0$，開始 $B_i=\\max(A_i,D_{i-1})$，離開 $D_i=B_i+S_i$，等候 $W_i=B_i-A_i$。",
+        "Each customer has arrival $A_i$ and duration $S_i$. One desk serves in arrival order, breaking ties by ID. Process departures first. Starting with $D_0=0$, set start $B_i=\\max(A_i,D_{i-1})$, departure $D_i=B_i+S_i$ and wait $W_i=B_i-A_i$."
+      ],
+      [
+        "事件模擬只在狀態有變時更新。兩櫃位共用一隊，可記兩個下次空閒時刻，選最早空閒的一個，再只更新它。逐次核對開始不早於到達，同一櫃位不可同時服務兩人。",
+        "Event simulation updates when state changes. For two desks sharing one line, keep two next-free times, choose the earliest and update only that desk. Check that service starts after or at arrival and a desk never serves two people together."
+      ],
+      [
+        "庫存也有事件次序。期初 $I$、送到 $R$、容量 $C$。先收貨可用量 $H=\\min(C,I+R)$，再遇需求 $D$。銷量 $Y=\\min(H,D)$，餘量 $H-Y$，流失需求 $D-Y$。超量到貨另記 $I+R-H$，假設缺貨不結轉。",
+        "Inventory has an event order too. Start with $I$, delivery $R$ and capacity $C$. Receive first to give $H=\\min(C,I+R)$, then face demand $D$. Sales are $Y=\\min(H,D)$, ending stock $H-Y$ and lost demand $D-Y$. Record refused supply $I+R-H$ separately. No backlog."
+      ],
+      [
+        "模擬一個午市要保留開門效應。估長期表現才考慮捨去起初一段作暖機，再改長度核對。以獨立午市的平均值做批次。同一條隊的人會互相影響，不能當成獨立重複。",
+        "Keep opening effects for a lunch session. For long-run estimates consider discarding a warm-up and test other lengths. Use independent session means as batches. Customers within one queue affect each other."
+      ]
+    ],
+    "proof": [
+      [
+        "下一位要同時等到自己到達及前一位離開，兩者較遲者才可開始。代入 $D_i=A_i+W_i+S_i$，得到 $W_{i+1}=\\max(0,W_i+S_i-(A_{i+1}-A_i))$。若上一位早走，括號內的負數被截為零。",
+        "A new customer needs both arrival and the previous departure, so the later time determines service. Substituting $D_i=A_i+W_i+S_i$ gives $W_{i+1}=\\max(0,W_i+S_i-(A_{i+1}-A_i))$. Early completion clips a negative wait to zero."
+      ],
+      [
+        "若服務時間為 1 或 3 分鐘，長服務概率 $p$，平均為 $1+2p$。每兩分鐘一人，單櫃位的平均餘裕為 $2-(1+2p)$ 分鐘。餘裕不為正時，不能僅憑有限模擬的平均聲稱已有長期穩定表現。",
+        "With service times one or three minutes and long-service probability $p$, mean service is $1+2p$. One arrival every two minutes leaves mean slack $2-(1+2p)$ minutes at one desk. Nonpositive slack makes a finite average insufficient evidence of long-run stability."
+      ]
+    ],
+    "concepts": [
+      {
+        "name": [
+          "逐人更新櫃位",
+          "Update desks customer by customer"
+        ],
+        "example": [
+          "到達 (0,2,4)，服務 (4,1,1)。第一位在 4 分鐘離開，第二位要等 2 分鐘，到 5 才走。第三位等 1 分鐘。等候為 (0,2,1)，平均 1 分鐘。若每次恰好 2 分鐘，三人都不用等。",
+          "Arrivals (0,2,4) and service (4,1,1) give the first departure at 4. The second waits two minutes and leaves at 5. The third waits one. Waits (0,2,1) average one minute. Exactly two minutes per service would give zero waits."
+        ],
+        "now": {
+          "prompt": [
+            "單櫃位到達 (0,1,5,6)，服務 (3,1,3,2) 分鐘。逐位列開始、離開、等候及最長等候。",
+            "At one desk arrivals are (0,1,5,6) and durations (3,1,3,2) minutes. List starts, departures, waits and maximum wait."
+          ],
+          "hint": [
+            "每位先和上一位離開時間比較。",
+            "Compare each arrival with the previous departure."
+          ]
+        },
+        "later": {
+          "prompt": [
+            "共用一隊，兩櫃位同時在 0 空閒。到達 (0,0,1,2)，服務 (5,2,2,1)。列櫃位分派及平均等候，空閒時間相同先選甲。",
+            "Two desks start free at zero with one queue. Arrivals (0,0,1,2), durations (5,2,2,1). List assignments and mean wait. Break free-time ties in favour of A."
+          ],
+          "hint": [
+            "保留兩個空閒時刻。",
+            "Keep both free times."
+          ]
+        },
+        "repair": {
+          "prompt": [
+            "前客在第 7 分鐘離開。新客於第 5 分鐘到，服務需 3 分鐘。求等候及離開時刻。",
+            "The prior customer leaves at minute 7. The next arrives at minute 5 and needs three minutes. Find wait and departure."
+          ],
+          "hint": [
+            "先找開始時刻。",
+            "Find the start first."
+          ]
+        },
+        "stretch": {
+          "prompt": [
+            "碼頭只有一個泊位，船於 (0,1,2,4) 到達，各停留 (4,2,1,1) 小時。追蹤每次事件後仍在排隊的船數，求峰值。以隊長乘時段長度核對總等候。",
+            "A single berth receives ships at (0,1,2,4) for (4,2,1,1) hours. Track ships waiting after each event. Find the peak and check total waiting by queue length times duration."
+          ],
+          "hint": [
+            "正在使用泊位的船不算等候。",
+            "Exclude the ship being served."
+          ]
+        }
+      },
+      {
+        "name": [
+          "分開存量與流失需求",
+          "Track stock and lost demand separately"
+        ],
+        "example": [
+          "油站期初有 8 個單位，送到 5，容量 10，當日需求 12。先拒收 3，售出 10，流失 2，期末 0。檢查 $8+5=3+10+0$ 及 $12=10+2$，兩項損失來自不同事件。",
+          "A fuel station starts with 8 units, receives 5, holds 10 and faces demand 12. It refuses 3, sells 10, loses 2 sales and ends at zero. Check $8+5=3+10+0$ and $12=10+2$. The losses come from different events."
+        ],
+        "now": {
+          "prompt": [
+            "油站期初 6，三天早上進貨 (0,3,1)，需求 (6,4,3)，容量足夠。列流失需求總量、日終缺貨日數和有未滿足需求的日數。",
+            "A station starts at 6 with morning deliveries (0,3,1) and demands (6,4,3). Capacity suffices. Count lost units, zero-stock evenings and days of unmet demand."
+          ],
+          "hint": [
+            "售罄時最後一位顧客有沒有買到？",
+            "When stock runs out, was the last request filled?"
+          ]
+        },
+        "later": {
+          "prompt": [
+            "容量 9、期初 7。兩天每天先送 5 再遇需求 4。比較每天固定送 5 與每天只送到滿所需數量，列拒收、銷量、期末量。",
+            "Capacity 9 and initial stock 7. Deliver 5 before demand 4 on two days. Compare fixed deliveries with topping up exactly to capacity. List refusals, sales and closing stocks."
+          ],
+          "hint": [
+            "第二天沿用第一天餘量。",
+            "Carry closing stock into the next day."
+          ]
+        },
+        "repair": {
+          "prompt": [
+            "初有 3 件，沒有補貨，需求 5。算銷量、期末量及未滿足需求。",
+            "Start with 3 units, receive none and face demand 5. Find sales, ending stock and unmet demand."
+          ],
+          "hint": [
+            "銷量不能多於存量。",
+            "Sales cannot exceed stock."
+          ]
+        },
+        "stretch": {
+          "prompt": [
+            "琴行每週初有 1 或 2 台琴。週末售罄才補至 2，否則保留。各週獨立需求 0、1、2 台的概率為 0.2、0.5、0.3。寫兩狀態轉移，求平衡分佈、失去銷售機會的概率與平均每週銷量。",
+            "A piano shop opens each week with 1 or 2 pianos. Refill to 2 only after selling out. Independent weekly demands 0, 1, 2 have probabilities 0.2, 0.5, 0.3. Find the two-state transition, equilibrium, chance of lost sales and mean weekly sales."
+          ],
+          "hint": [
+            "先列下週初只有 1 台的所有情形。",
+            "List the cases giving one piano next week."
+          ]
+        }
+      }
+    ],
+    "capstone": {
+      "prompt": [
+        "午市三位顧客在第 0、2、4 分鐘到，服務時間各自獨立，等機會需 1 或 3 分鐘。比較單櫃位與共用一隊的雙櫃位，第二櫃位每場成本相當於 1.1 人分鐘。比較平均服務時間代入法與全情境列舉，重複模擬同一批輸入，報告期望總等候及有人等至少 2 分鐘的概率。若長服務概率降至 0.4 呢？",
+        "Three lunch arrivals at minutes 0, 2 and 4 independently need 1 or 3 minutes with equal chances. Compare one desk with two sharing a line. The extra desk costs 1.1 person-minutes per session. Compare mean-service substitution and enumeration. Repeat simulations on matched inputs. Report expected total wait and risk anyone waits at least 2 minutes. Try long-service probability 0.4."
+      ],
+      "hint": [
+        "逐場把三人的等候相加，再加固定成本。",
+        "Sum waits within each session before adding fixed cost."
+      ]
+    },
+    "code": "arrivals = [0, 2, 4]\ndurations = [4, 1, 1]\nfree = 0\ntotal = 0\nfor i in range(len(arrivals)):\n    start = max(free, arrivals[i])\n    wait = start - arrivals[i]\n    free = start + durations[i]\n    total += wait\n    print(\"xy\", i + 1, wait)\n    print(\"start\", start, \"leave\", free)\nprint(\"mean\", total / len(arrivals))",
+    "lab": [
+      "橫軸是顧客編號，縱軸是等待分鐘。把三次服務換成 (1,1,4)，保持總時間，重做比較。延長末位服務為何不影響前三位等候？",
+      "Plot wait in minutes against customer ID. Replace the service sequence by (1,1,4), preserving the total. Why does extending the final service leave all three waits unchanged?"
+    ],
+    "check": [
+      "交出逐次事件紀錄，核對時間、容量及守恆。用完全相同的到達和服務樣本比較兩項安排，同時列平均和尾部風險。",
+      "Submit an event log checking timing, capacity and balance. Compare two policies on identical arrival and service samples, reporting both a mean and tail risk."
+    ],
+    "extension": [
+      [
+        "升降機模擬需把每位乘客的起點、終點和到達時刻存起，另記轎廂方向及餘位。到層先讓人下車，再讓同方向的乘客按序上車。比較直達與逐層停靠時共用乘客表，保留未能登車的人。",
+        "For a lift simulation store each passenger's origin, destination and arrival, plus cabin direction and spare capacity. Let people leave before admitting same-direction riders in order. Compare express and local service using one passenger list and keep those left behind."
+      ],
+      [
+        "機床維護會令服務台暫停。記錄停機和恢復兩種事件，另定中途工作是暫停續做還是重新開始。庫存若有運送延遲，也須把在途數量和預定到貨日加入狀態。",
+        "Maintenance takes a machine offline. Track shutdown and restart, specifying whether interrupted work resumes or starts over. With delivery delays include outstanding stock and scheduled arrivals in the inventory state."
+      ]
+    ]
+  },
+  {
+    "id": "7.5",
+    "title": [
+      "累積量、面積及數值積分",
+      "Accumulation, area and numerical integration"
+    ],
+    "lead": [
+      "水錶每隔一段時間才記錄流量。知道每分鐘流入多少升，怎樣推算半小時內的總水量？先區分流量的高度和水量的面積。",
+      "A meter logs flow at intervals. How can readings in litres per minute estimate the volume over half an hour? Distinguish height as a rate and area as a volume."
+    ],
+    "explore": [
+      "水管先以每分鐘 3 升流兩分鐘，再以每分鐘 1 升流四分鐘。在方格紙畫兩個長方形。直接平均兩個高度再乘 6 分鐘，為何與逐段計算不同？",
+      "A pipe supplies 3 litres per minute for two minutes, then 1 litre per minute for four. Draw the two rectangles. Why does averaging the two heights and multiplying by six disagree with adding the volumes?"
+    ],
+    "theory": [
+      [
+        "若速率 $f$ 在一段內固定，累積量就是速率乘時長。把 $[a,b]$ 切成小段，每段寬 $h_i=t_{i+1}-t_i$，取一個代表時刻 $u_i$。長方形和 $\\sum_i f(u_i)h_i$ 的單位是升。",
+        "For constant flow, volume equals rate times duration. Split $[a,b]$ into intervals of width $h_i=t_{i+1}-t_i$ and choose a time $u_i$ in each. The rectangle sum $\\sum_i f(u_i)h_i$ has units of litres."
+      ],
+      [
+        "若最闊一段趨零時，各種取樣和都趨向同一個數，稱它為定積分 $\\int_a^b f(t)\\,dt$。上下標是起終時間，$dt$ 提醒我們沿時間軸累加。非負速率給曲線下面積，負速率會扣減累積量。",
+        "If all such sums approach the same number as the widest interval shrinks to zero, call it the definite integral $\\int_a^b f(t)\\,dt$. Limits mark the start and end. The symbol $dt$ names time as the accumulation axis. Positive rates add area and negative rates subtract it."
+      ],
+      [
+        "每段取左端或右端得到左和 $L$、右和 $R$。若以直線連接相鄰讀數，該段是梯形，面積為 $h_i(f_i+f_{i+1})/2$，其中 $f_i=f(t_i)$。梯形和 $T=(L+R)/2$，不等距也適用。",
+        "Left and right samples give sums $L,R$. Linear interpolation makes a trapezoid of area $h_i(f_i+f_{i+1})/2$, where $f_i=f(t_i)$. The trapezoidal sum $T=(L+R)/2$ also works for unequal spacing."
+      ],
+      [
+        "另一方法是在已知面積的長方形內均勻獨立撒點。曲線下方的點數比例估計面積比例。用長方形面積乘該比例便得到蒙地卡羅估計。須先保證目標區域全在框內。",
+        "Alternatively sample points independently and uniformly in a rectangle of known area. The fraction below the curve estimates the area fraction. Multiply by the rectangle area for a Monte Carlo estimate. Check the entire target lies inside the frame."
+      ]
+    ],
+    "proof": [
+      [
+        "若速率遞增，段內所有高度介乎左右端之間，故 $L\\le\\int_a^b f(t)\\,dt\\le R$。等分 n 段時，$h=(b-a)/n$。兩和相減，中間各高度一加一減抵消，只剩 $R-L=h[f(b)-f(a)]$。",
+        "For increasing flow each height lies between the two endpoint values, so $L\\le\\int_a^b f(t)\\,dt\\le R$. With n equal parts $h=(b-a)/n$. Subtract the two sums. Every interior term cancels, leaving $R-L=h[f(b)-f(a)]$."
+      ],
+      [
+        "把各段寬減半，上下界的差也減半。梯形和在上下界中間，所以這種單調情形的誤差不超過差距的一半。若流量先升後跌，要分段夾逼，直接把整段兩端相減可抵消真正的變化。",
+        "Halving the widths halves the gap. The trapezoidal sum lies midway between the bounds, so for monotone flow its error is at most half the gap. For a rise then fall, bound the pieces separately. A whole-interval difference may hide real variation."
+      ]
+    ],
+    "concepts": [
+      {
+        "name": [
+          "從流量表還原總量",
+          "Recover totals from rate tables"
+        ],
+        "example": [
+          "第 0、2、5 分鐘的流量為 1、3、4 升每分鐘。左和 $2(1)+3(3)=11$ 升，右和 $2(3)+3(4)=18$ 升。分段線性得梯形和 14.5 升。若只知道持續遞增，可報 11 至 18 升。",
+          "Rates at minutes 0, 2 and 5 are 1, 3 and 4 L/min. The left sum is $2(1)+3(3)=11$ L and the right $2(3)+3(4)=18$ L. Linear pieces give 14.5 L. Monotonicity alone supports 11 to 18 L."
+        ],
+        "now": {
+          "prompt": [
+            "第 0、1、4 分鐘流量為 2、4、5 升每分鐘。假設單調增加，求上下界及梯形估計。",
+            "Rates at minutes 0, 1 and 4 are 2, 4 and 5 L/min. Assuming increasing flow, find bounds and a trapezoidal estimate."
+          ],
+          "hint": [
+            "分開寫兩個時段長度。",
+            "Write the two durations separately."
+          ]
+        },
+        "later": {
+          "prompt": [
+            "第 0、2、3 小時的淨功率是 4、0、−2 千瓦，兩點間線性變化。求淨輸入電量及輸入輸出的絕對量之和。",
+            "Net power at hours 0, 2 and 3 is 4, 0 and −2 kW. Assume linear changes. Find net energy in and the total magnitude of energy exchanged."
+          ],
+          "hint": [
+            "零以下的面積有甚麼符號？",
+            "What sign belongs below zero?"
+          ]
+        },
+        "repair": {
+          "prompt": [
+            "每秒注入 0.4 升，持續 15 秒。畫長方形並計總量，另換成升每分鐘核對。",
+            "Supply 0.4 L/s for 15 seconds. Draw a rectangle and find the total. Verify in litres per minute."
+          ],
+          "hint": [
+            "時長須配合流量單位。",
+            "Match time units to the rate."
+          ]
+        },
+        "stretch": {
+          "prompt": [
+            "遞增速率在 0 至 6 分鐘由 1 增至 5 升每分鐘。等分多少段才可由左右和保證梯形估計誤差不超過 0.3 升？這是否每條曲線實際所需的最少段數？",
+            "An increasing rate rises from 1 to 5 L/min over six minutes. How many equal intervals make the left-right bound guarantee trapezoidal error at most 0.3 L? Is that necessary for every curve?"
+          ],
+          "hint": [
+            "以半個上下界差作保證。",
+            "Use half the gap for a guarantee."
+          ]
+        }
+      },
+      {
+        "name": [
+          "用隨機點及細網格反查",
+          "Check using random points and finer grids"
+        ],
+        "example": [
+          "在寬 2、高 3 的框中均勻取點，若 200 點中 96 點落在指定區域，面積估計為 $6(96/200)=2.88$。若該區域為框的對角線以下，真值是 3。差 −0.12 是一次抽樣的誤差。",
+          "In a frame of width 2 and height 3, 96 of 200 uniform points land in the target. Estimated area is $6(96/200)=2.88$. For the region below a diagonal the truth is 3. The difference −0.12 is one sampling error."
+        ],
+        "now": {
+          "prompt": [
+            "在邊長 2 的正方形內，由左下角畫半徑 2 的四分之一圓。用種子 31、10000 點，依序獨立抽 x 和 y，寫命中條件、估面積及圓周率，再核對。",
+            "In a square of side 2 draw a quarter circle of radius 2 at the lower left. Use seed 31 and 10000 points, drawing x then y independently. Give the hit test, estimate area and pi, and verify."
+          ],
+          "hint": [
+            "每個座標用兩倍 random()。",
+            "Use twice random() for each coordinate."
+          ]
+        },
+        "later": {
+          "prompt": [
+            "對 $f(t)=t^2$ 在 $[0,1]$ 用 1、2、4 等段計梯形和。比較相鄰估計的差。若曲線在每條弦下方，估計偏向哪一側？",
+            "For $f(t)=t^2$ on $[0,1]$ calculate trapezoidal sums with 1, 2 and 4 intervals. Compare successive changes. If the curve lies below each chord, which way is the bias?"
+          ],
+          "hint": [
+            "端點各算半次，中間點算一次。",
+            "Give each endpoint half weight and each interior point full weight."
+          ]
+        },
+        "repair": {
+          "prompt": [
+            "面積 20 平方米的框內均勻取 50 點，15 點命中，估目標面積。若只在左半框撒點，原算法仍可靠嗎？",
+            "A 20 square metre frame contains 15 hits among 50 uniform points. Estimate area. Is the calculation reliable if points are confined to the left half?"
+          ],
+          "hint": [
+            "抽樣區域須與乘上的面積相符。",
+            "Match the sampled region to the area multiplier."
+          ]
+        },
+        "stretch": {
+          "prompt": [
+            "原料長度在 $[m-d,m+d]$ 均勻分布，單位厘米。每根只取一段 10 厘米，短件全棄。平均每件耗料為 $m/P(X\\ge10)$。分別在 $d=2$ 和 1 時，從 $m=10,11,12$ 選最省設定，報告每件浪費。",
+            "Raw lengths in cm are uniform on $[m-d,m+d]$. Cut one 10 cm piece at most, discarding short stock. Mean input per good piece is $m/P(X\\ge10)$. For $d=2$ and 1, choose the best $m=10,11,12$ and report waste per good piece."
+          ],
+          "hint": [
+            "把合格區間的長度除以全長。",
+            "Divide accepted interval length by full length."
+          ]
+        }
+      }
+    ],
+    "capstone": {
+      "prompt": [
+        "空缸在第 0、2、4 分鐘的流入率是 1、5、1 升每分鐘。容量 14 升，不排水。比較分段直線和穿過三點的二次式，計總量及會否溢出。以 2、4、8 段梯形和檢查。若中間讀數改為 4.5 呢？建議最有助區分模型的新量度時刻。",
+        "An empty 14 L tank has no outflow. Inflow at minutes 0, 2 and 4 is 1, 5 and 1 L/min. Compare straight pieces with a quadratic through all readings. Determine total and overflow. Check using 2, 4 and 8 trapezoids. Repeat for middle rate 4.5. Suggest the most informative extra reading time."
+      ],
+      "hint": [
+        "對稱二次式可寫成 $b-a(t-2)^2$。用細分和及下方誤差式反查。",
+        "Use the symmetric form $b-a(t-2)^2$. Check by refined sums and the error identity below."
+      ]
+    },
+    "code": "time = [0, 2, 5]\nrate = [1, 3, 4]\nleft = 0\nright = 0\nprint(\"xy\", time[0], 0)\nfor i in range(len(time) - 1):\n    width = time[i + 1] - time[i]\n    assert width > 0\n    left += width * rate[i]\n    right += width * rate[i + 1]\n    print(\"xy\", time[i + 1], (left + right) / 2)\nprint(\"left\", left, \"right\", right)",
+    "lab": [
+      "橫軸是時間，縱軸是累積升數。只把中間時刻由 2 改為 3，先預測總量如何改。若把流量乘二，逐個累積點核對。",
+      "Plot accumulated litres against time. Predict what happens if the middle time alone moves from 2 to 3. Then double the rates and check every cumulative value."
+    ],
+    "check": [
+      "交出每段寬度、面積及單位。指出哪些結論靠單調、線性或隨機抽樣假設，說明加密計算與新增讀數的差別。",
+      "Give widths, areas and units. Identify conclusions relying on monotonicity, linearity or random sampling. Explain how refining calculations differs from collecting new readings."
+    ],
+    "extension": [
+      [
+        "若 $f(t)=at^2+bt+c$，一段寬 $h$、起點 $s$。把一個梯形改為兩個半寬梯形，舊值減新值為 $h[f(s)-2f(s+h/2)+f(s+h)]/4=ah^3/8$。展開平方可見常數和一次項都抵消。",
+        "For $f(t)=at^2+bt+c$ on a segment of width $h$ starting at $s$, replacing one trapezoid with two halves gives old minus new $h[f(s)-2f(s+h/2)+f(s+h)]/4=ah^3/8$. Expand the squares to see the constant and linear terms cancel."
+      ],
+      [
+        "再加倍段數，每段差額變八分之一，段數加倍，總差變四分之一。故 $T_n-T_{2n}$ 之後還有它的 $1/4,1/16,\\ldots$。乘以 $1-1/4$ 使中間項抵消，總和為首項乘 $4/3$。二次式的精確積分便是 $(4T_{2n}-T_n)/3$。",
+        "After doubling again, each gap shrinks eightfold across twice as many segments. Total change quarters. The first gap $T_n-T_{2n}$ is followed by $1/4,1/16,\\ldots$ of itself. Multiply the series by $1-1/4$ to cancel the interior terms. Its sum is $4/3$ times the first gap. The exact quadratic integral is $(4T_{2n}-T_n)/3$."
+      ]
+    ]
+  }
+]

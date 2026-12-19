@@ -1,0 +1,24 @@
+\Pair{採購時，一小時續航和一百元差價應如何比較？先列出不可違反的限制，再把每個指標轉成方向一致、單位相容的分數。本講檢查排名會否因單位改變、重複記錄某個指標，或改動權重而變化。}{How should a buyer compare an hour of battery life with a hundred dollars? List the mandatory constraints, then express each criterion on a comparable scale with a common direction. We examine changes of units, duplicate criteria and changes of weights.}
+\Defn{設 $F$ 為通過所有硬限制的選項。第 $i$ 項在準則 $j$ 的效益分數是 $z_{ij}$，較高為佳。權重 $w_j$ 為非負數，合計為一。加權總分 $V_i$ 只用來比較 $F$ 內的選項。}{Let $F$ contain all feasible options. Option $i$ has benefit score $z_{ij}$ on criterion $j$, with larger values preferred. Weights $w_j$ are nonnegative and sum to one. Weighted scores $V_i$ compare options within $F$.}
+\begin{equation}
+ V_i=\sum_{j=1}^{m} w_jz_{ij},\qquad w_j\ge0,\quad
+ \sum_{j=1}^m w_j=1,\qquad i\in F .
+\end{equation}
+\Pair{分數 $0$ 和 $1$ 分別代表已定義的下、上參照值。要在不同日子重做比較，便應保存原始數值、各欄方向、參照值及權重。若日後有數值超越參照，先決定應否限制分數範圍。}{Scores of zero and one refer to defined lower and upper anchors. Preserve raw measurements, criterion directions, anchors and weights to repeat comparisons later. Decide how to handle values outside the anchors before scoring future options.}
+% DEVELOPMENT
+\Prop{若兩個可行方案甲、乙滿足每一項 $z_{Aj}\ge z_{Bj}$，則任何上述權重下都有 $V_A\ge V_B$。若至少有一項嚴格較好且該項權重為正，則 $V_A>V_B$。}{Suppose feasible options A and B satisfy $z_{Aj}\ge z_{Bj}$ for every criterion. Then $V_A\ge V_B$ for every admissible weight vector. A strict improvement on any criterion of positive weight gives $V_A>V_B$.}
+\Proof{將兩個總分逐項相減，得 $V_A-V_B=\sum_jw_j(z_{Aj}-z_{Bj})$。每個括號和每個權重都非負，所以各項乘積也非負。若其中有一項為正，整個和必為正。}{Subtract the scores term by term to obtain $V_A-V_B=\sum_jw_j(z_{Aj}-z_{Bj})$. Every weight and difference is nonnegative, so each product is nonnegative. One positive term makes the sum strictly positive.}
+\Cue{重複指標會改變甚麼？}{What changes when a criterion is duplicated?}
+\Pair{用 $x$ 代表續航分數，$y$ 代表省錢分數。原來兩欄等權。若把續航以小時及分鐘分列，並將各自上下參照一起換算，兩個續航分數完全相同。三欄重新等權，得到下式。}{Let $x$ measure battery benefit and $y$ savings, initially weighted equally. Recording battery life in both hours and minutes and converting their respective anchors gives two identical battery scores. Equal weighting of the three columns yields}
+\begin{equation}
+ V=\frac{x+y}{2},\qquad V'=\frac{2x+y}{3},\qquad
+ V'-V=\frac{x-y}{6}.
+\end{equation}
+\Pair{若 $x>y$，重複欄位便提高分數，即使裝置的性能完全沒有改變。保留兩個顯示單位時，若仍想讓續航合佔一半權重，可以把兩個續航欄各給四分之一。}{When $x>y$, the duplicate raises the score even though the device has not changed. If both units are displayed, assigning one quarter to each battery column restores their combined weight of one half.}
+\Cue{由兩欄到資料矩陣}{From two columns to a data matrix}
+\Pair{把兩項觀察各自減去該欄平均，得到中心化欄向量 $u,v$。下式用每筆等權的描述性變異數。當兩個標準差均為正，標準化後的交叉乘積平均就是第 8.2 講的相關係數。}{Subtract the respective column means to obtain centred vectors $u,v$. Use descriptive variances with equal weight per observation. When both standard deviations are positive, the mean cross-product of standardised columns equals the correlation in Lecture 8.2.}
+\begin{equation}
+ s_u^2=\frac{u^\mathsf Tu}{n},\quad s_v^2=\frac{v^\mathsf Tv}{n},\qquad
+ R_{12}=\frac{u^\mathsf T v}{n\,s_us_v}.
+\end{equation}
+\Remark{相關係數接近一是檢查重複計分的理由，還要回到指標的定義。兩項可能只在目前的短名單相似。資料的變化幅度也不能決定決策者願意為一小時續航支付多少。}{High correlation motivates checking for double counting. Examine the definitions since two indicators may agree only on the current shortlist. Variation in the data alone cannot determine willingness to pay for another hour of battery life.}

@@ -99,7 +99,8 @@ Press Shift + Enter from the top. Start with the defaults. After changing a para
     code('inputs',e['control'])
     k={'1.1':2,'1.3':2,'2.1':2,'2.3':1,'3.1':3,'3.2':2,'3.3':1,
        '4.1':1,'4.2':1,'4.3':2,'5.1':1,'5.2':1,'5.3':2,'5.4':1,'5.5':1,
-       '6.1':2,'6.2':1,'6.3':1}.get(uid,0)
+       '6.1':2,'6.2':1,'6.3':1,'7.1':1,'7.2':2,'7.3':1,'7.5':3}.get(uid,0)
+    k=e.get('theoryIndex',k)
     md('rule',pair(l['theory'][k])+'\n\n'+pair(['先用紙筆算一次。assert 檢查一個要求，失敗會停在該行。保留檢查，先核對輸入及假設。','Calculate one step by hand. An assert statement stops at a failed check. Keep it and check your inputs and assumptions.']))
     code('calculation',e['compute'])
     md('pitfall','**常見錯誤 · Common pitfall**\n\n'+pair(e['pitfall']))

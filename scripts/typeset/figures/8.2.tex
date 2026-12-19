@@ -1,0 +1,28 @@
+\begin{tikzpicture}[font=\small\sffamily,text=Ink,>=stealth]
+\begin{scope}[x=1.42cm,y=.17cm]
+\foreach \v in {8,12,16,20,24}{
+  \draw[Rule] (0,\v)--(4.4,\v);
+  \node[left] at (0,\v){\v};
+}
+\draw[Ink,->] (0,6)--(4.58,6);
+\draw[Ink,->] (0,6)--(0,26);
+\foreach \u in {1,2,3,4}{
+  \draw[Ink] (\u,6)--(\u,5.55) node[below]{\u};
+}
+\node[below] at (2.2,2.5){練習 / Practice (h)};
+\node[rotate=90] at (-.72,16){完成 / Time (min)};
+\draw[Ink,very thick] (1,12)--(2,10);
+\draw[Accent,very thick] (3,24)--(4,22);
+\foreach \u/\v in {1/12,2/10}{\fill[Ink] (\u,\v) circle (2.8pt);}
+\foreach \u/\v in {3/24,4/22}{\fill[Accent] (\u,\v) ++(-2.6pt,-2.6pt) rectangle ++(5.2pt,5.2pt);}
+\draw[Tone,very thick,dashed] (1.5,11)--(3.5,23);
+\foreach \u/\v in {1.5/11,3.5/23}{\draw[Tone,very thick,fill=white] (\u,\v) circle (2.8pt);}
+\end{scope}
+\fill[Ink] (7.2,3.65) circle (2.8pt);
+\node[anchor=west] at (7.55,3.65){甲班 / Class A};
+\fill[Accent] (7.2,2.8) ++(-2.6pt,-2.6pt) rectangle ++(5.2pt,5.2pt);
+\node[anchor=west] at (7.55,2.8){乙班 / Class B};
+\draw[Tone,very thick,dashed] (6.87,1.95)--(7.53,1.95);
+\draw[Tone,very thick,fill=white] (7.2,1.95) circle (2.8pt);
+\node[anchor=west] at (7.55,1.95){班平均 / Class means};
+\end{tikzpicture}

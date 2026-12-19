@@ -1,0 +1,23 @@
+\Pair{兩班使用不同難度的練習，投入時間也不同。把所有記錄畫成一條線時，斜率同時帶有兩種比較。第一種在同班內比較同學，第二種比較兩班的平均點。以下把這兩個來源拆開。}{Two classes work on tasks of different difficulty and spend different amounts of time practising. A line through the pooled records combines comparisons within each class and between class averages. We separate the two contributions.}
+\Defn{令 $x_i$ 為練習小時，$y_i$ 為完成分鐘。用 $g$ 標記班別，$n_g$ 是該班人數，$\bar x_g,\bar y_g$ 是班平均。沒有班別下標的橫線記號則用全體記錄計算。}{Let $x_i$ be practice hours and $y_i$ completion minutes. Use $g$ for a class, $n_g$ for its size and $\bar x_g,\bar y_g$ for its means. Bars without group subscripts refer to all records.}
+\begin{equation}
+ U=\sum_i(x_i-\bar x)^2,\qquad V=\sum_i(x_i-\bar x)(y_i-\bar y),
+ \qquad b=\frac{V}{U}\quad(U>0).
+\end{equation}
+\Pair{第 6 章給出以上含截距的最小二乘斜率。因為分母為正，整條線是向上還是向下，取決於分子。每個乘積比較一名同學在兩個變數上偏離平均的方向。}{Chapter 6 gave this least-squares slope for a line with intercept. Its denominator is positive, so the numerator determines the direction. Each product compares one student's directions of deviation from the two means.}
+% DEVELOPMENT
+\Prop{整體的離差乘積和 $V$，可寫成班內離差乘積和與班平均離差乘積和之和。班平均的貢獻須乘各班人數。}{The total cross-product $V$ is the sum of a within-class contribution and a between-class contribution. Each class mean carries the weight of its class size.}
+\begin{equation}
+ V=\underbrace{\sum_g\sum_{i\in g}(x_i-\bar x_g)(y_i-\bar y_g)}_{V_{\rm within}}
+  +\underbrace{\sum_g n_g(\bar x_g-\bar x)(\bar y_g-\bar y)}_{V_{\rm between}}.
+\end{equation}
+\Cue{證明}{Proof}
+\Pair{固定一班，將每人的總離差拆成「個人減班平均」與「班平均減全體平均」。兩個變數都這樣做。令 $d_i=x_i-\bar x_g,\ h_i=y_i-\bar y_g$，另以 $D_g,H_g$ 記兩個班平均與全體平均之差。}{Within a class, split each total deviation into the individual's deviation from the class mean and the class mean's deviation from the overall mean. Set $d_i=x_i-\bar x_g,\ h_i=y_i-\bar y_g$. Write $D_g,H_g$ for the two class offsets.}
+\begin{align}
+ \sum_{i\in g}(d_i+D_g)(h_i+H_g)
+ &=\sum_{i\in g}d_i h_i+H_g\sum_{i\in g}d_i+D_g\sum_{i\in g}h_i+n_gD_gH_g\\
+ &=\sum_{i\in g}d_i h_i+n_gD_gH_g.
+\end{align}
+\Pair{每班中個人離差的總和為零，因為從總數扣掉人數乘平均數，剛好全部扣完。再將所有班別相加，即得所述分解。}{Individual deviations within a class sum to zero since the total equals the count times the mean. Summing the remaining terms over classes proves the decomposition. \hfill\(\square\)}
+\Pair{探索題的班平均為 $(1.5,11)$ 和 $(3.5,23)$，全體平均為 $(2.5,17)$。每班的班內貢獻都是 $-1$，兩班的班間貢獻各為 $2\times 1\times 6=12$，所以 $V=-2+24=22$。}{The class means are $(1.5,11)$ and $(3.5,23)$, with overall mean $(2.5,17)$. Each class contributes $-1$ within its group and $2\times1\times6=12$ between groups. Thus $V=-2+24=22$.}
+\Remark{班內斜率全為負，整體斜率卻為正，這類反轉稱為辛普森悖論。兩班練習時數沒有重疊，不能由這四名同學的觀察直接判定增加練習的因果效果。}{This reversal from negative within-class slopes to a positive pooled slope illustrates Simpson's paradox. The classes have no overlap in practice hours. These four observations cannot determine the causal effect of assigning more practice.}

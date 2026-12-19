@@ -1,0 +1,33 @@
+\Cue{例一再探　用手指圈起條件所在的一行}{Circle the conditioning group}
+\Pair{在一疊 20 張的日曆卡上，8 張標有雨，7 張標有加場。先把同時有兩個標記的 6 張放在左上角。餘下有雨的卡是 $8-6=2$ 張，餘下有加場的卡是 $7-6=1$ 張。最後一格才用總數補齊。}{Eight of twenty calendar cards carry a rain mark. Seven carry an extra-room mark. Place the six with both marks in the top left. This leaves $8-6=2$ cards with rain alone and $7-6=1$ with extra space alone. Use the total to fill the last cell.}
+\begin{center}
+\begin{tabular}{lrrr}
+\toprule
+天氣 / Weather & 加場 / Extra & 不加場 / No extra & 合計 / Total\\
+\midrule
+雨 / Rain & 6 & 2 & 8\\
+無雨 / Dry & 1 & 11 & 12\\
+\midrule
+合計 / Total & 7 & 13 & 20\\
+\bottomrule
+\end{tabular}
+\end{center}
+\Pair{聽到「已知有雨」，便遮住無雨的一行。留下的 8 張是新的抽樣範圍。若聽到「已知加場」，改為遮住不加場的一欄，留下 7 張。兩次都圈到左上角的 6 張，但抽樣範圍已改變。}{On hearing that it rained, cover the dry row. The remaining eight cards form the new sampling frame. Given extra space instead, hide the no-extra column and retain seven cards. Both questions select the same six cards at the top left from different pools.}
+\begin{equation}
+ P(B\mid A)=\frac68,\qquad P(A\mid B)=\frac67,\qquad
+ P(A\cap B)=\frac8{20}\frac68=\frac7{20}\frac67 .
+\end{equation}
+\Pair{最後一式是反查。若把 $6/7$ 放進第一個乘積，就不能還原共同的 6 天。另須注意，紀錄中若完全沒有雨天，便沒有這一組的觀察可用來估計條件概率。}{The final identity checks the denominators. Inserting $6/7$ in the first product would fail to recover the six joint days. If the records contained no rainy days, that group would supply no observations for estimating its conditional probability.}
+\Cue{例二再探　平均值可以相同，達標率呢？}{Equal averages and different chances of success}
+\Pair{把甲和乙的得分各寫在兩張等可能的卡上。甲是 $(4,4)$，乙是 $(0,8)$。兩組各有 8 點除以 2，平均都為 4 點。若發獎條件是單輪至少 3 點，只要圈出合資格的卡便會看出分別。}{Write each score on two equally likely cards. A has $(4,4)$ and B has $(0,8)$. Both totals are eight over two cards, giving four points on average. For a prize requiring at least three in one round, circle the qualifying cards to see the difference.}
+\begin{align}
+ P(X_A\ge3)&=1,&P(X_B\ge3)&=\tfrac12,\\
+ E[(X_A-4)^2]&=0,&E[(X_B-4)^2]&=\tfrac12(16+16)=16 .
+\end{align}
+\Pair{乙的偏差 $-4$ 和 $4$ 直接相加會消失。平方後兩個方向都算入波動，再開方得 4 點的標準差。若把門檻移到 4 與 8 之間，原先每輪達標的甲便完全落空。報告要列明門檻。}{B's deviations of $-4$ and $4$ cancel when added. Squaring captures movement in both directions and the square root gives a standard deviation of four points. A threshold strictly between four and eight would leave A without a single qualifying card. State the threshold in the report.}
+% LAB
+\Cue{逐行追蹤　四個格子怎樣變成兩個比例？}{Trace four cells into two rates}
+\Pair{\texttt{table} 中每組括號依次放天氣、是否加場和日數。前兩欄只用 \texttt{True} 或 \texttt{False} 這兩個布林值。外層循環先選無雨，再選有雨。內層每次從頭讀齊四個格子。}{Each tuple in \texttt{table} gives weather, extra space and a day count in that order. The first two fields are Boolean values, either \texttt{True} or \texttt{False}. The outer loop selects dry days and then rainy days. Each inner pass reads all four cells.}
+\Pair{第一輪 \texttt{rain} 為假。首兩格不符合 \texttt{wet == rain}，故略過。第三格令 \texttt{days} 和 \texttt{extra} 都變成 1。第四格的 11 天只加進分母，累計成 $(12,1)$。}{In the first pass \texttt{rain} is false. The first two cells fail \texttt{wet == rain}. Cell three brings both \texttt{days} and \texttt{extra} to one. Cell four adds eleven to the denominator alone, leaving the pair $(12,1)$.}
+\Pair{第二輪兩項累計先歸零。前兩格依次令計數成為 $(6,6)$ 和 $(8,6)$。最後兩格略過。輸出的 \texttt{int(rain)} 把無雨記成 0、有雨記成 1。橫軸只是分類，兩點之間沒有半個天氣狀態。}{Reset both totals for the second pass. The first two cells give $(6,6)$ and then $(8,6)$. Skip the final two. The expression \texttt{int(rain)} encodes dry as zero and rainy as one. These horizontal positions label categories. Intermediate points have no weather interpretation.}
+\Pair{四格一起加倍時，每個比例的分子和分母同乘 2。再添一張無雨加場卡，只更新無雨組的兩個計數。若雨天比例也改變，先檢查兩個歸零指令的縮排和篩選條件。}{Doubling all four cells multiplies both counts in each rate by two. Adding one dry extra-room card then updates both dry counts only. If the rainy rate also moves, inspect the indentation of the resets and the selection condition.}

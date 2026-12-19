@@ -1,0 +1,34 @@
+\Cue{例一再探　兩個分母代表兩種工作}{Read the two denominators}
+\Pair{把要補修的書定為正類。先按分數寫下送檢決定，再對照已核實的狀態。門檻為 4 時，分數等於 4 也要送。下表每個格子寫的是書號。逐本只可落入一格。}{Take books needing repair as positive. Record referrals from the scores before checking verified labels. At a cutoff of four, a score equal to four qualifies. Each cell lists book numbers. Every book must appear in exactly one cell.}
+\begin{center}
+\small\setlength{\tabcolsep}{6pt}
+\begin{tabular}{l c c r}
+\toprule
+決定 / Decision & 要修 / Repair & 不用修 / No repair & 合計 / Total\\
+\midrule
+送檢 / Refer & TP $\{6\}$ & FP $\{4,5\}$ & 3\\
+不送 / Keep & FN $\{3\}$ & TN $\{1,2\}$ & 3\\
+\midrule
+合計 / Total & 2 & 4 & 6\\
+\bottomrule
+\end{tabular}
+\end{center}
+\Pair{修書員想知道需修者有多少獲送檢，就讀「要修」這一欄。兩本找到一本，召回率為 $1/2$。安排檢查人手時，關心送來的書有多少確實需要補修，就讀「送檢」一行。三本中有一本，精確率為 $1/3$。}{To ask how many damaged books were found, read the repair column. Finding one of two gives recall $1/2$. To ask how much of the inspection workload actually needed repair, read the referral row. One of three gives precision $1/3$.}
+\begin{align}
+ L(4)&=5(1)+1(2)=7,& L(3)&=5(0)+1(2)=2 .
+\end{align}
+\Pair{門檻從 4 降至 3 時，只有第 3 本改變決定。它由漏送變成正確送檢，原來白送的兩本仍在。故節省的五分恰好等於一次漏送代價。用改變的個案反查，比重數六本更容易找出邊界錯誤。}{Lowering the threshold from four to three changes only book three. A miss becomes a correct referral and the two false referrals remain. The saving is exactly one missed-book penalty of five points. Tracing the changed case helps detect a boundary error.}
+\Cue{例二再探　距離相減如何得到界線？}{Subtract squared distances to find a boundary}
+\Pair{兩個中心的座標依次為 $(1,1)$ 和 $(5,3)$。平方根在非負數上保持大小次序，可以直接比較平方距離。對點 $(3,1)$，到甲只需橫行兩格，到乙要同時橫行兩格及直行兩格。}{The centres are $(1,1)$ and $(5,3)$. Square root preserves order on nonnegative numbers, so compare squared distances directly. From $(3,1)$ reaching A takes two horizontal units. Reaching B takes two units in each direction.}
+\begin{align}
+ D_A&=x^2+y^2-2x-2y+2,\\
+ D_B&=x^2+y^2-10x-6y+34,\\
+ D_A-D_B&=8x+4y-32=4(2x+y-8).
+\end{align}
+\Pair{用中心本身檢查方向。甲中心代入最後一式得 $-20$，乙中心得 $20$。中點 $(3,2)$ 使差為零，應交人工覆核。若改成計算 $D_B-D_A$，直線不變，但正負所代表的類別要對調。}{Check directions at the centres. The final expression gives $-20$ at A and $20$ at B. The midpoint $(3,2)$ gives zero and calls for manual review. Reversing the subtraction to $D_B-D_A$ keeps the boundary and reverses the class signs.}
+\Pair{這條界線比較的是兩個特徵所形成的距離。要用一個分數代表需修概率，還要以已核實的個案檢查，在相近分數下實際有多大比例要修。單憑距離差的正負，無法讀出那個比例。}{This boundary compares distances in a two-feature space. Interpreting a score as repair probability requires checking the actual repair fraction among verified cases with similar scores. The sign of the distance difference alone cannot give that fraction.}
+% LAB
+\Cue{雙層循環　逐個門檻清零}{Reset the counters for each threshold}
+\Pair{\texttt{range(1, 8)} 包含 1 至 7。門檻 1 會把所有書送檢。門檻 7 高於最高分，因而包含完全不送的方案。每次開始新門檻才把 \texttt{fp} 和 \texttt{fn} 歸零，同一門檻內要保留累計。}{The expression \texttt{range(1, 8)} covers one through seven. One refers every book. Seven exceeds the top score and includes a no-referral policy. Reset \texttt{fp} and \texttt{fn} when moving to a new threshold. Keep their totals within that threshold.}
+\Pair{內層的 \texttt{zip(scores, truth)} 按位置配對。門檻 4 下，首兩本都正確不送。第 3 本令 \texttt{fn} 變成 1。第 4、5 本各令 \texttt{fp} 加 1。第 6 本雖然送檢，標籤也為 1，所以兩個計數都不變。}{The inner \texttt{zip(scores, truth)} pairs records by position. At four the first two books are correctly kept. Book three raises \texttt{fn} to one. Books four and five each add one to \texttt{fp}. The sixth is referred with a true label of one, so neither counter changes.}
+\Pair{因此同一輪印出 \texttt{xy 4 7} 和 \texttt{FP FN 2 1}。繪圖時橫軸是門檻，縱軸是損失分數。修改漏送代價時只改損失式的係數。核對所有門檻的 FP 和 FN 是否保留原數，再找最低點和可能的平手。}{The pass prints \texttt{xy 4 7} and \texttt{FP FN 2 1}. Plot cutoff horizontally and loss points vertically. When changing the missed-book cost, edit only its coefficient in the loss expression. Verify unchanged FP and FN counts at every cutoff before looking for minima and ties.}

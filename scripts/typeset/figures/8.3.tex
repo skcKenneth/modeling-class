@@ -1,0 +1,20 @@
+\begin{tikzpicture}[font=\small\sffamily,text=Ink]
+\fill[Paper] (7.14,.36) rectangle (11.42,3.37);
+\draw[Accent,thick,dashed] (7.14,.26)--(7.14,3.52);
+\node[anchor=west] at (7.27,3.78){門檻 / Cutoff $=4$};
+\foreach \j in {1,...,6}{
+  \node[font=\sffamily\bfseries] at ({2.52+1.32*\j},2.8){\j};
+  \draw[Ink,rounded corners=1pt,fill=white,thick] ({2.52+1.32*\j-.32},1.55) rectangle ++(.64,.88);
+  \draw[Rule] ({2.52+1.32*\j-.19},1.57)--++(0,.84);
+  \draw[Tone,thick] ({2.52+1.32*\j-.08},2.14)--++(.28,0);
+}
+\foreach \j in {1,2,4,5}{\draw[Ink,thick] ({2.52+1.32*\j},.95) circle (3pt);}
+\foreach \j in {3,6}{\fill[Accent] ({2.52+1.32*\j},.95) circle (3.6pt);}
+\node[anchor=east] at (2.88,2.8){分數 / Score};
+\node[anchor=east] at (2.88,1.97){書本 / Book};
+\node[anchor=east] at (2.88,.95){核實 / Actual};
+\fill[Accent] (2.8,-.19) circle (3.6pt);
+\node[anchor=west] at (3.05,-.19){需修 / Repair};
+\draw[Ink,thick] (6.58,-.19) circle (3pt);
+\node[anchor=west] at (6.83,-.19){不用修 / No repair};
+\end{tikzpicture}

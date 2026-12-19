@@ -1,0 +1,12 @@
+\begin{tikzpicture}[font=\small\sffamily,text=Ink,x=1.37cm,y=.89cm]
+\fill[Paper] (0,0) rectangle (2,3);
+\fill[Accent!25] (2,0) rectangle (6,1);
+\draw[->] (0,0)--(6.7,0) node[right]{分鐘 / min};
+\draw[->] (0,0)--(0,3.95) node[right]{流量 / Flow (L/min)};
+\draw[Tone,very thick] (0,3)--(2,3);
+\draw[Ink,dashed] (2,3)--(2,0);
+\draw[Accent,very thick] (2,1)--(6,1);
+\foreach \t in {0,2,6}{\node[below] at (\t,0){\t};}
+\foreach \y in {1,3}{\node[left] at (0,\y){\y};}
+\node at (1,1.4){$V_1$};\node at (4,.5){$V_2$};
+\end{tikzpicture}

@@ -1,0 +1,15 @@
+\begin{tikzpicture}[font=\small\sffamily,text=Ink,>=stealth]
+\node[align=center] at (1.3,1.22){乘客 / Rider};
+\foreach \k/\x in {A/4,B/7,C/10}{
+\node at (\x,1.22){\k};
+\draw[Tone,thick] (\x,0.42) circle(.33);
+\draw[Tone,thick] (\x,-.58) circle(.33);
+\node at (\x,.42){1};\node at (\x,-.58){0};
+}
+\node at (1.3,.42){到 / Present};
+\node at (1.3,-.58){缺 / Absent};
+\foreach \x in {4,7}{
+ \foreach \y in {.42,-.58}{\foreach \z in {.42,-.58}{
+ \draw[->,Accent] (\x+.38,\y)--(\x+2.62,\z);}}}
+\node at (6.1,-1.54){每人選一格 / Pick one state per rider};
+\end{tikzpicture}

@@ -1,0 +1,26 @@
+\begin{tikzpicture}[font=\small\sffamily,text=Ink,>=stealth]
+\begin{scope}[x=.67cm,y=.44cm]
+\fill[Paper] (0,0) rectangle (6,9.35);
+\foreach \v in {2,4,6,8}{
+  \draw[Rule] (0,\v)--(10,\v);
+  \node[left] at (0,\v){\v};
+}
+\draw[Ink,->] (0,0)--(10.25,0);
+\draw[Ink,->] (0,0)--(0,9.55);
+\foreach \u in {0,3,5,6,9}{
+  \draw[Ink] (\u,0)--(\u,-.15) node[below]{\u};
+}
+\draw[Accent,dashed,very thick] (6,0)--(6,9.35);
+\foreach \u/\v/\name in {3/4/丙 C,5/6/乙 B,9/8/甲 A}{
+  \fill[Ink] (\u,\v) circle (2.8pt);
+  \node[above left,inner sep=3pt] at (\u,\v){\name};
+}
+\node[rotate=90] at (-1.15,4.8){續航 / Runtime (h)};
+\node[below] at (5,-1.13){價格 / Price ($\times100$ 元)};
+\end{scope}
+\draw[Accent,dashed,very thick] (7.31,3.43)--(8.12,3.43);
+\node[anchor=west] at (8.24,3.43){上限 / Cap};
+\node[anchor=west] at (7.21,2.52){預算 / Budget $=600$ 元};
+\draw[Ink,thick,->] (8.22,.64)--(7.42,1.44);
+\node[anchor=west,align=left] at (8.45,1.02){較低價、續航較長\\Lower price\\Longer runtime};
+\end{tikzpicture}
