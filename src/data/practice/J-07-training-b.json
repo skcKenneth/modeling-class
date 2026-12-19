@@ -1,0 +1,170 @@
+[
+  {
+    "id": "J-07.T-Q08",
+    "parent": null,
+    "unit": "11.3",
+    "type": "open",
+    "prompt": [
+      "五個社團 A 至 E 分 33 個工作坊名額，模擬人數為 (181,149,25,23,22)。按人數比例求理想份額。GR 先給整數部分，餘席依小數部分由大到小給。五種除數法每步選 $p_i/d(n_i)$ 最大者，人數為 $p_i$，已有席數為 $n_i$。GD、MF、EP、HM、SD 的除數依次為 $n+1$、$n+1/2$、$\\sqrt{n(n+1)}$、$2n(n+1)/(2n+1)$、n。由零起，零除數優先，平手按字母先後。QM 在第 s 席先限 $n_i<s p_i/\\sum p_j$，再用 GD 選。比較七法的總席、每團份額上下界及最大絕對偏差，提出建議。另用 QM 分配固定十席，四團先後為 (42,62,107,57) 和 (43,57,109,52)。找出相對增長較快卻失席給較慢者的一對，逐步核對。",
+      "Five clubs A to E share 33 workshop places. Simulated membership is (181,149,25,23,22). Find ideal proportional quotas. GR takes whole parts first, then gives remaining seats in descending order of fractional part. Five divisor rules maximize $p_i/d(n_i)$ at each step with membership $p_i$ and seats already held $n_i$. For GD, MF, EP, HM and SD the divisors are $n+1$, $n+1/2$, $\\sqrt{n(n+1)}$, $2n(n+1)/(2n+1)$ and n respectively. Start from zero, prioritize zero divisors and break ties alphabetically. QM restricts seat s to $n_i<s p_i/\\sum p_j$ before applying GD. Compare totals, lower and upper quotas and maximum absolute deviation from quota for all seven rules. Make a recommendation. Separately apply QM to ten seats with four clubs changing from (42,62,107,57) to (43,57,109,52). Trace a pair in which the faster growing club loses a seat to the slower one in relative terms."
+    ],
+    "hint": [
+      "每行先寫已分席數和這一步的合資格名單。用交叉相乘比較兩團的增長倍數。",
+      "Write down seats already held and the eligible set at each step. Compare growth factors by cross multiplication."
+    ]
+  },
+  {
+    "id": "J-07.T-Q09",
+    "parent": null,
+    "unit": "11.3",
+    "type": "practice",
+    "prompt": [
+      "四個場館 A 至 D 按模擬登記人數分配 35 張入場證。兩期人數依次為 (159,261,470,2610) 和 (210,250,500,2540)。由零張開始，逐張給 $p_i/d(n_i)$ 最大者，p 是登記人數，n 是已有證數。MF 用 $d(n)=n+1/2$，EP 用 $d(n)=\\sqrt{n(n+1)}$。零除數優先，平手按字母先後。每期若 D 低於理想份額的下整數，便從 B 移一張到 D，否則不動。列兩期原分配與修正分配，檢查各館是否在份額上下整數之間。用 B 和 D 的人數比解釋這個修正有甚麼代價。",
+      "Four venues A to D share 35 passes by simulated registrations (159,261,470,2610) and then (210,250,500,2540). Starting from zero, give each next pass to the largest $p_i/d(n_i)$ where p denotes registrations and n passes held. MF uses $d(n)=n+1/2$ and EP uses $d(n)=\\sqrt{n(n+1)}$. Prioritize zero divisors and break ties alphabetically. In either period, if D falls below the floor of its ideal quota, move one pass from B to D. Otherwise do nothing. List both original and adjusted allocations and test floor and ceiling quotas in each period. Use the B to D membership ratio to explain the cost of the adjustment."
+    ],
+    "hint": [
+      "分開記錄算法和事後調整。用相同總數作分母求各期份額。",
+      "Keep the algorithm and the adjustment separate. Compute both sets of quotas with the same total."
+    ]
+  },
+  {
+    "id": "J-07.T-Q10",
+    "parent": null,
+    "unit": "11.3",
+    "type": "practice",
+    "prompt": [
+      "校慶有 A 至 E 五個舞台主題。每張模擬選票列出不重複的五個字母，最喜歡的在前。設計兩套票，一套使以下五法都選同一主題，另一套使五個勝者各不相同。簡單多數法看第一名票。單輪決勝讓第一名票最多的兩者對決。逐輪決勝每輪淘汰第一名票最少者。Coombs 每輪淘汰末名票最多者。兩種淘汰法均刪除出局者重排，餘兩者才對決。對決時逐票選較前者。Borda 由首至末分別給 5 至 1 分。所有決定入圍、淘汰和勝負的位置都不得打和。提交票數、每輪核算和可重跑的驗票程式。",
+      "Choose among five festival themes A to E. Each simulated ballot lists all five different letters, best first. Design two profiles, one with the same winner under all five rules and one with five different winners. Plurality counts first places. A runoff pits the two leaders by first places against each other. Sequential elimination removes the fewest first places each round. Coombs removes the most last places each round. In both elimination procedures delete the removed theme from every ranking and continue until the final pair. In a duel each ballot supports its higher choice. Borda gives 5 down to 1 points from first to last. Avoid ties affecting qualification, elimination or victory. Give ballot frequencies, round checks and rerunnable counting code."
+    ],
+    "hint": [
+      "把一種排名連同張數存成一行。先安排第一及第二名票組，再嘗試交換中間名次。",
+      "Store each ranking with its frequency. Arrange the two leading first-place groups first, then experiment with swapping middle ranks."
+    ]
+  },
+  {
+    "id": "J-07.T-Q11",
+    "parent": null,
+    "unit": "11.3",
+    "type": "practice",
+    "prompt": [
+      "科展四個攤位 A 至 D 的模擬選票為 9 張 ABCD、7 張 CBDA、4 張 DBAC、2 張 BACD，偏好由高至低。每對攤位都按兩者在各票上的先後對決，勝得 1 分，平手各半分，負得零分。按總分選出所有最高分者。",
+      "Four science stalls A to D receive 9 simulated ballots ABCD, 7 CBDA, 4 DBAC and 2 BACD, best first. Compare each pair by their order on every ballot. A win earns one point, a tie half each and a loss zero. Elect all candidates with the greatest total."
+    ],
+    "hint": [
+      "先算票數，逐對比較，再把每對的一分分開記。",
+      "Count ballots, compare each pair and account for one point per pair."
+    ]
+  },
+  {
+    "id": "J-07.T-Q11-P01",
+    "parent": "J-07.T-Q11",
+    "unit": "11.3",
+    "type": "practice",
+    "prompt": [
+      "列出六場對決的票數、四個總分及勝者，與只看第一名票的結果比較。",
+      "List the vote counts for six duels, four total scores and the winner. Compare with plurality."
+    ],
+    "hint": [
+      "例如比較 A 與 C，只看哪個字母較早出現。",
+      "To compare A with C, use only which letter comes first."
+    ]
+  },
+  {
+    "id": "J-07.T-Q11-P02",
+    "parent": "J-07.T-Q11",
+    "unit": "11.3",
+    "type": "practice",
+    "prompt": [
+      "推廣至至少兩位候選人、每人投一張完整嚴格排序。證明過半第一名者必勝、逐一嚴格擊敗所有對手者必勝、每場嚴格落敗者不能勝。若把全負改成沒有任何一場勝利，最後一條仍成立嗎？",
+      "For at least two candidates with one complete strict ranking per voter, prove that a first-place majority wins, a candidate beating every opponent strictly wins, and a candidate losing strictly to all others cannot win. Does the last claim still hold if losing every duel is replaced by having no wins?"
+    ],
+    "hint": [
+      "比較全勝者與其他人可能得到的最高分。再想只有兩名候選人的情形。",
+      "Compare an undefeated winner of every duel with the largest possible rival score. Then try just two candidates."
+    ]
+  },
+  {
+    "id": "J-07.T-Q12",
+    "parent": null,
+    "unit": "11.3",
+    "type": "comprehensive",
+    "prompt": [
+      "校園電台想以贊成票選出一個節目。每人可贊成任意多個節目，每節目每人最多一票，票最多者並列當選。找一個有原始資料支持的現實制度，說明誰可投、可選幾項及如何決定勝負。另作模擬。每人有完整嚴格排名，贊成最前 $k_i$ 項，每人的名額可不同，初始可由零至全部。審查五項要求。過半第一名者必勝。逐一擊敗所有對手者必勝。逐一輸給所有對手者不得當選。第三者退出不應改變餘下任意兩者原有的嚴格先後。只提升某人而不改他人相對位置及個人名額，該人名次不應後退。對退出一項，分別假設保留原有贊成記號，或按原名額由餘者補足至可選上限。以反例或證明撰短論文，附選票、圖表和可重跑程式。",
+      "A school radio station will choose a show by approval voting. Each voter may approve any number of shows once each. All highest totals win. Document one real rule from a primary source, giving the electorate, the number of approvals allowed and how winners are determined. Separately simulate strict complete rankings with voter i approving the top $k_i$ choices, initially any number from zero to all. Test five criteria. A first-place majority must win. A candidate beating every rival in separate duels must win. A candidate losing every duel must lose. A third candidate withdrawing must preserve each strict order among the survivors. Promoting one choice without changing the order of others or individual cutoffs must not worsen its rank. For withdrawal compare retaining surviving marks with refilling each original cutoff up to the number available. Write a short paper with proofs or counterexamples, ballots, a chart, a table and rerunnable code."
+    ],
+    "hint": [
+      "把喜好排名和贊成記號分成兩欄。用逐對多數票界定對決。若只許贊成一項，第三者退出後誰得到空出的記號？",
+      "Keep preference rankings and approval marks in separate columns. Use pairwise majority for duels. With one approval allowed, who receives a mark released by a withdrawal?"
+    ]
+  },
+  {
+    "id": "J-07.T-Q13",
+    "parent": null,
+    "unit": "8.4",
+    "type": "open",
+    "prompt": [
+      "校刊比較兩期印刷物料價格。紙包、墨盒、封套包的模擬單價依次由 (2,4,5) 點變成 (4,3,6) 點，購買件數由 (15,10,6) 變成 (5,20,10)。分別用首期及末期購物籃，計算同一籃子兩期的費用比。如何由支出份額反推件數權重？若關心典型物料而非整籃成本，另設計一個不用件數的指數，說明如何應付單一極端漲幅。檢查各指數在價格不變、同比上調、單位轉換和單項價格上升時的性質，給出選用建議。",
+      "A school journal buys paper packs, ink cartridges and envelope packs. Simulated prices change from (2,4,5) to (4,3,6) credits. Quantities change from (15,10,6) to (5,20,10). Calculate the cost ratio of the same basket across periods, once with initial quantities and once with final quantities. How can expenditure shares be converted to quantity weights? For a typical item rather than a whole basket, devise a quantity-free index and discuss a single extreme increase. Check identity, common price scaling, unit changes and a rise in one price for each index. Recommend when to use each."
+    ],
+    "hint": [
+      "先把數量固定再比較兩期，另外把三個單價比由小到大排列。換成半包時計價和件數都要改。",
+      "Fix quantities before comparing periods. Separately order the three price relatives. Change both price and count when using half-packs."
+    ]
+  },
+  {
+    "id": "J-07.T-Q14",
+    "parent": null,
+    "unit": "8.4",
+    "type": "comprehensive",
+    "prompt": [
+      "科展只能選一項展品。模擬評分的兩欄是學習機會和動手互動，均愈高愈好。A、B、C 依次為 (9,2)、(3,10)、(4,4)。先按各欄的基準相除，再以 0.6 和 0.4 加權求和。理想模式用各欄最大值作基準，分配模式用各欄總和。完成三項測試，撰寫短論文，附分數表、圖和可重跑程式，建議何時應固定評分基準。",
+      "A science fair can select one exhibit. Simulated scores measure learning opportunities and hands-on interaction, both higher is better. A, B and C score (9,2), (3,10) and (4,4). Divide each column by its reference, then take a weighted sum with weights 0.6 and 0.4. Ideal mode uses column maxima and distributive mode uses column sums. Complete three tests and write a short paper with a score table, chart, rerunnable code and advice on when to fix the references."
+    ],
+    "hint": [
+      "比較原來兩項展品的分數差，注意它們的分母是否改變。",
+      "Compare the score gap between two original exhibits. Watch for changes in denominators."
+    ]
+  },
+  {
+    "id": "J-07.T-Q14-P01",
+    "parent": "J-07.T-Q14",
+    "unit": "8.4",
+    "type": "practice",
+    "prompt": [
+      "只看 A、B、C。按兩種模式列出每項總分及排名，核對分配模式的總分之和。",
+      "Using only A, B and C, list scores and rankings in both modes. Check the sum of distributive scores."
+    ],
+    "hint": [
+      "手算一欄的最大值與總和，再到下一欄。",
+      "Find a column maximum and sum by hand before moving to the next column."
+    ]
+  },
+  {
+    "id": "J-07.T-Q14-P02",
+    "parent": "J-07.T-Q14",
+    "unit": "8.4",
+    "type": "practice",
+    "prompt": [
+      "加入與 A 評分完全相同的 D，兩種模式都重算基準。原有三項彼此的先後有沒有改變？同分須列明。",
+      "Add D with scores identical to A. Recompute both references in both modes. Has the relative order among the original three changed? Report ties."
+    ],
+    "hint": [
+      "把舊方案當作固定的比較對象，只改評分表的列數。",
+      "Keep the original options as the comparison group and change only the number of rows."
+    ]
+  },
+  {
+    "id": "J-07.T-Q14-P03",
+    "parent": "J-07.T-Q14",
+    "unit": "8.4",
+    "type": "practice",
+    "prompt": [
+      "移除 D，改加 E(15,2)。比較按新最大值重算的理想模式與固定原來最大值的計分法，後者不把超過 1 的值截短。若 E 改為 $(x,2)$，$x\\ge9$，求重算模式下 A 與 B 打和的 x，說明兩側的次序。",
+      "Replace D with E(15,2). Compare ideal mode with updated maxima against keeping the original maxima without capping values above 1. For E at $(x,2)$ with $x\\ge9$, find the tie value of x for A and B under updated maxima and describe their order on both sides."
+    ],
+    "hint": [
+      "分開寫出 A 減 B 的兩個加權差，再找總差為零的條件。",
+      "Write the two weighted terms of A minus B separately and find when their sum vanishes."
+    ]
+  }
+]

@@ -1,0 +1,44 @@
+[
+  {
+    "id": "G5-2.4-P-01",
+    "parent": null,
+    "unit": "5.1",
+    "type": "practice",
+    "prompt": [
+      "模擬展車在 12 m/min 時每點能量行 36 m。在 12 至 18 m/min 內，速度每上升 2 m/min，每點少行 3 m，兩點之間按直線推算。畫出速度 v 對應的每點里程 E，另畫相對 12 的速度增量對應的里程減幅。哪些量成正比？用兩個非零比值核對。若只知道每次的減幅，哪幅圖仍能唯一畫出？為甚麼不能以直線的截距推斷停車時的里程？",
+      "A simulated exhibit cart travels 36 m per credit at 12 m/min. Between 12 and 18 m/min, every increase of 2 m/min costs 3 m per credit, with linear interpolation. Plot distance per credit E against speed v. Then plot the loss in E against the speed increase above 12. Which quantities are proportional? Check two nonzero ratios. If only the loss rule were known, which plot would still be unique? Why does the intercept say nothing about mileage at rest?"
+    ],
+    "hint": [
+      "寫下兩幅圖的橫軸為零各代表甚麼。先填 12、14、16、18 四行。",
+      "Explain what a horizontal coordinate of zero means on each plot. Start with rows for 12, 14, 16 and 18."
+    ]
+  },
+  {
+    "id": "G5-2.4-P-02",
+    "parent": null,
+    "unit": "5.1",
+    "type": "comprehensive",
+    "prompt": [
+      "另一輪模擬中，小車在平路等速，牽引力等於阻力，忽略其他耗能。每點能量可做相同的功，每分鐘做功等於牽引力乘速度 v。迎風面積 S 可改變而阻力係數固定。分別假設阻力正比於 $Sv$ 或 $Sv^2$。推導每分鐘耗點 C 和每點里程 E 的公式。資料按 (v,S,E) 排列，單位為 m/min、dm²、m/點，(12,2,36)、(14,2,27)、(16,2,20)、(18,3,11)。只用第一行作精確校準，記下另外三行的預測才核對觀測。用平均絕對誤差選模。若每筆保留觀測最多偏差 1 m/點，結論會變嗎？討論何時會偏向一次或二次阻力，設計一個能分辨兩者的受控模擬。交附圖表和 Python 驗證的短論文。",
+      "In a separate simulation, a cart moves at steady speed on level ground. Traction balances drag. Ignore other energy uses. Each credit supplies the same work. Work per minute equals traction times speed v. Frontal area S can vary with a shared drag coefficient. Compare drag proportional to $Sv$ and $Sv^2$. Derive credits per minute C and metres per credit E. Rows (v,S,E) use m/min, dm² and m/credit. They are (12,2,36), (14,2,27), (16,2,20), (18,3,11). Calibrate exactly on row one alone. Record predictions before checking the other three observations. Select by mean absolute error. Could a change of at most 1 m/credit in each test observation reverse the decision? Discuss when linear or quadratic drag might be preferable. Design a controlled simulation to distinguish them. Submit a short paper with a figure, a table and a Python check."
+    ],
+    "hint": [
+      "行一分鐘能走多少米？先寫出一分鐘的功和耗點，再用距離除以耗點。逐次只改一個條件，並把兩條預測線的距離與讀數誤差比較。",
+      "How far does the cart travel in a minute? Find work and credits over that minute, then divide distance by credits. Change one condition at a time and compare the gap between predictions with reading error."
+    ]
+  },
+  {
+    "id": "G5-2.4-P-03",
+    "parent": null,
+    "unit": "5.1",
+    "type": "open",
+    "prompt": [
+      "展車另裝常亮顯示器，每分鐘耗固定點數，又可每走一米印一個圖案，每個圖案耗固定點數。兩項可獨立關閉。相同速度下，兩項都開比全關多耗的點數為每分鐘 0.12、0.14、0.15，分別對應 12、16、18 m/min。先用 12 的讀數分別校準「全由顯示器造成」和「全由印記造成」兩個模型。用另外兩行的平均絕對誤差及誤差方向比較。再以首兩行建立兩項並存的模型，留最後一行核對。說明如何實驗分辨成因，另提一項原分析沒提及的負荷，列出其單位及可能的模型項。",
+      "The cart now has an always-on display with a fixed cost per minute and a stamper that uses a fixed cost for each metre travelled. Each can be switched off independently. At speeds of 12, 16 and 18 m/min the extra cost with both on compared with both off is 0.12, 0.14 and 0.15 credits/min respectively. Calibrate a display-only explanation and a stamper-only explanation using the reading at 12. Compare mean absolute errors and error directions on the other two rows. Fit a model with both terms on the first two rows and check the last. Explain how to distinguish causes experimentally. Suggest one further load missing from the original analysis, with units and a possible model term."
+    ],
+    "hint": [
+      "寫下行一分鐘會印幾個圖案。兩個模型的平均絕對誤差相同時，逐行保留正負號會多看到甚麼？",
+      "How many patterns are stamped in one minute? When two mean absolute errors agree, what extra information survives in the signed errors?"
+    ]
+  }
+]

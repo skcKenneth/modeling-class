@@ -26,7 +26,8 @@ export function descendants(t){return (parts.get(t.id)||[]).flatMap(child=>[chil
 // [calibration rows, test rows]. Both languages must carry the same ordered triples.
 const reservedRows={
  'G5-2.1-P-12':[3,1], 'G5-2.1-P-17':[4,3],
- 'G5-2.3-P-07':[3,2], 'G5-2.3-P-09':[3,4]
+ 'G5-2.3-P-07':[3,2], 'G5-2.3-P-09':[3,4],
+ 'G5-2.4-P-02':[1,3]
 }
 function splitObservations(t){
  if(!reservedRows[t.id])return t

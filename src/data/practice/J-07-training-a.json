@@ -1,0 +1,184 @@
+[
+  {
+    "id": "J-07.T-Q01",
+    "parent": null,
+    "unit": "8.4",
+    "type": "open",
+    "prompt": [
+      "六支虛構科展隊爭三個展位。按解題、原型、清晰、互動、節材五項，滿分分別為 50、20、10、10、10，越高越好，權重為 35%、25%、20%、10%、10%。A 至 F 依次得 (50,20,9,6,10)、(30,12,6,5,5)、(20,16,8,10,5)、(50,18,8,7,6)、(25,12,7,9,8)、(35,12,4,8,4)。先訂取捨原則。加權和及加權積用各項得分率。TOPSIS 則將原始每欄除以該欄的歐氏長度，再乘權重，用各欄實見極值作理想與反理想點。列出三個完整排名，解釋你最後讓哪三隊參展。",
+      "Six fictional teams seek three science fair booths. The maxima for reasoning, prototype, clarity, interaction and material efficiency are 50, 20, 10, 10, 10. Higher is better. Weights are 35%, 25%, 20%, 10%, 10%. Teams A to F score (50,20,9,6,10), (30,12,6,5,5), (20,16,8,10,5), (50,18,8,7,6), (25,12,7,9,8), (35,12,4,8,4). Set a selection principle first. Use fractions of the maxima for the weighted sum and weighted product. For TOPSIS divide each raw column by its Euclidean length, then apply its weight and use observed column extremes for the ideal and anti-ideal. Give three complete rankings. Defend your final three teams."
+    ],
+    "hint": [
+      "先手算 A 的五個得分率。加權積用權重作指數。TOPSIS 中，離反理想點更遠代表甚麼？",
+      "Calculate the five fractions for A by hand. Weights are exponents in the product. What does a larger distance from the anti-ideal mean in TOPSIS?"
+    ]
+  },
+  {
+    "id": "J-07.T-Q02",
+    "parent": null,
+    "unit": "8.4",
+    "type": "open",
+    "prompt": [
+      "下列四個虛構情境選一至兩個，各選一個方案。A、B、C 三列按題示的三項準則給 1 至 9 分，假定可比倍數且越大越好。畫出目標、準則、方案三層，提出資料收集及去偏方法。比較等權得分率平均與層次分析法 AHP。後者以 (3,2,1) 的比值比較準則，按每欄得分之比比較方案。驗證一致性。再把準則比改為 (1,2,3)，為選擇辯護。所有分數都是模擬值。",
+      "Choose one or two of four fictional cases. Select one option in each. Rows A, B and C give three criterion scores on a 1 to 9 scale. Assume meaningful ratios and prefer higher scores. Draw the goal, criteria and options. Propose data collection and bias controls. Compare the equal mean of scores divided by nine with the analytic hierarchy process (AHP). For AHP compare criteria by ratios of (3,2,1) and options by ratios within each column. Verify consistency. Repeat with priorities (1,2,3) and defend a choice. All scores are simulated."
+    ],
+    "hint": [
+      "將一個準則下三個方案的比值填進方陣。反過來比較時，數值應有何關係？",
+      "Fill a square matrix with option ratios for one criterion. What should happen when you reverse a comparison?"
+    ]
+  },
+  {
+    "id": "J-07.T-Q02-P01",
+    "parent": "J-07.T-Q02",
+    "unit": "8.4",
+    "type": "open",
+    "prompt": [
+      "選項一。評選最值得分享讀書經驗的班別。準則為閱讀進步、同伴支援、參與廣度。A、B、C 分別得 (9,6,5)、(6,8,8)、(5,7,9)。班額不同時如何比較？",
+      "Choice one. Select a class to share its reading practices. Criteria are reading gains, peer support and breadth of participation. A, B and C score (9,6,5), (6,8,8), (5,7,9). How would you compare different class sizes?"
+    ],
+    "hint": [
+      "先定義參與者。重複出席能否算作更多人？",
+      "Define a participant. Do repeated visits represent more people?"
+    ]
+  },
+  {
+    "id": "J-07.T-Q02-P02",
+    "parent": "J-07.T-Q02",
+    "unit": "8.4",
+    "type": "open",
+    "prompt": [
+      "選項二。畢業生比較三個模擬實習崗位。準則為技能成長、交通便利、時間彈性。A、B、C 分別得 (8,6,4)、(6,6,9)、(4,9,7)。如何核查僱主的描述？",
+      "Choice two. A graduate compares fictional placements. Criteria are skill growth, transport convenience and flexible hours. A, B and C score (8,6,4), (6,6,9), (4,9,7). How could the employer descriptions be checked?"
+    ],
+    "hint": [
+      "留意通勤時間和交通便利的方向。",
+      "Check the directions of commuting time and convenience."
+    ]
+  },
+  {
+    "id": "J-07.T-Q02-P03",
+    "parent": "J-07.T-Q02",
+    "unit": "8.4",
+    "type": "open",
+    "prompt": [
+      "選項三。觀眾選出社區放映會的短片。準則為敘事、聲畫、討論價值。A、B、C 分別得 (7,4,9)、(9,5,5)、(6,9,7)。如何減少放映次序的影響？",
+      "Choice three. Viewers select a short film for a community screening. Criteria are storytelling, audiovisual quality and discussion value. A, B and C score (7,4,9), (9,5,5), (6,9,7). How could you reduce screening order effects?"
+    ],
+    "hint": [
+      "假如同一部作品永遠最後播放，怎樣區分疲勞與喜好？",
+      "If a film always plays last, how could you separate fatigue from preference?"
+    ]
+  },
+  {
+    "id": "J-07.T-Q02-P04",
+    "parent": "J-07.T-Q02",
+    "unit": "8.4",
+    "type": "open",
+    "prompt": [
+      "選項四。模擬居民評選宜居新城。準則為日常服務可達度、綠地、公共交通。A、B、C 分別得 (8,5,4)、(5,9,8)、(6,6,9)。若只在車站收集意見，可能漏掉誰？",
+      "Choice four. Residents in a simulation choose a liveable new town. Criteria are access to daily services, green space and public transport. A, B and C score (8,5,4), (5,9,8), (6,6,9). Who could be missed by surveying only at stations?"
+    ],
+    "hint": [
+      "試按地區及時段列出抽樣框。",
+      "Build a sampling frame by area and time of day."
+    ]
+  },
+  {
+    "id": "J-07.T-Q03",
+    "parent": null,
+    "unit": "8.4",
+    "type": "open",
+    "prompt": [
+      "兩位評審比較展覽的內容、參與、佈置。甲以 (2,1,3)、乙以 (5,8,1) 產生成對比較矩陣，各自的第 i 列第 j 欄是第 i 個數除以第 j 個數。兩人發言權相等。用每列的幾何平均再歸一化求權重。分別先匯總矩陣和先求個人權重，兩次匯總均用逐項幾何平均，檢驗最終歸一化後有否分別並解釋。若改用個人權重的算術平均，結論會怎樣？建議一種合議方法。",
+      "Two judges compare content, engagement and staging. Their pairwise matrices use (2,1,3) and (5,8,1). Entry i,j is the ith value divided by the jth. Both judges have equal voice. Extract weights by normalizing row geometric means. Compare aggregating matrices first with aggregating individual priorities first. Pool componentwise by geometric means in both routes. Explain whether the normalized results differ. What changes if individual priorities are averaged arithmetically? Recommend a group rule."
+    ],
+    "hint": [
+      "先看單一評審把三個數同乘 10 後，矩陣有沒有變。",
+      "Start by multiplying one judge’s three values by 10. Does the matrix change?"
+    ]
+  },
+  {
+    "id": "J-07.T-Q04",
+    "parent": null,
+    "unit": "8.4",
+    "type": "practice",
+    "prompt": [
+      "三盞舞台燈用差值比較亮度，正數表示前者較亮。讀數範圍是 −8 至 8 的整數，$a_{12}=4$、$a_{13}=2$、$a_{23}=1$，對角為零，反向取相反數。求總和為零的三個實數分數，使所有 $i<j$ 的 $a_{ij}-(w_i-w_j)$ 的平方和最小，證明最優。把 $a_{13}$ 改為 5 並同步改反向項。比較兩次的循環差、殘差平方和和全矩陣元素平均值。甚麼指標能找出矛盾？",
+      "Three stage lights are compared by signed brightness differences. Positive means brighter first. Readings are integers from −8 to 8. Take $a_{12}=4$, $a_{13}=2$, $a_{23}=1$, zero diagonal and opposite signs in reverse. Find three real scores summing to zero that minimize the sum of squared $a_{ij}-(w_i-w_j)$ over $i<j$. Prove optimality. Change $a_{13}$ to 5 and update its reverse. Compare the cycle gap, squared residual sum and mean of all matrix entries in both cases. Which measures detect a contradiction?"
+    ],
+    "hint": [
+      "沿著 1 到 2 到 3 再回 1 把分差相加，哪些未知量會消去？",
+      "Sum the score differences on the path from 1 to 2 to 3 and back to 1. Which unknowns cancel?"
+    ]
+  },
+  {
+    "id": "J-07.T-Q05",
+    "parent": null,
+    "unit": "11.2",
+    "type": "practice",
+    "prompt": [
+      "廣播社模擬賬戶有 60 點。推出節目若成功淨增 80 點，否則淨減 40 點。直接推出成功率 51%。亦可直接放棄，收支為零。第三案先花 6 點試播，60% 得到好評，餘下為普通。看到結果後可推出或放棄，試播費均不退。好評與普通時，推出成功率分別為 75% 與 15%。畫決策樹，核對概率，按期望結餘比較三案。試播費最多多少仍值得考慮？這是模擬點數。",
+      "A broadcasting club has 60 simulation credits. Launching a programme adds 80 on success or loses 40 otherwise. Immediate launch succeeds with probability 51%. Stopping immediately changes nothing. A third plan pays 6 credits for a pilot. Its rating is good with probability 60% and ordinary otherwise. After observing it, launch or stop with no pilot refund. Success probabilities after good and ordinary ratings are 75% and 15%. Draw the decision tree, check probabilities and compare all plans by expected closing balance. How high could the pilot fee be and remain competitive?"
+    ],
+    "hint": [
+      "試播後每個結果各畫一個選擇點。把期初點數和增減量分成兩欄。",
+      "Draw a separate decision node after each rating. Keep starting credits and changes in separate columns."
+    ]
+  },
+  {
+    "id": "J-07.T-Q06",
+    "parent": null,
+    "unit": "11.2",
+    "type": "comprehensive",
+    "prompt": [
+      "一批 40 張虛構圖卡中，有錯字的張數 K 可能是 1、3、7、11，先驗概率依次為 0.3、0.4、0.2、0.1。只可二選一。整批重製花 24.5 點且不再有錯字，直接展出則每張錯卡損失 4 點。免費抽查只計數，不修正，決策針對同一批全部 40 張。均勻隨機抽 10 次，發現 2 次錯字，紀錄未註明每次有否放回。比較抽查前及抽查後兩種抽法下的最低期望損失決策。有放回時各次獨立。求重製費怎樣影響建議，找出應追查的資料。交短論文，附兩模型推導、可重跑程式、圖表及驗證。",
+      "A fictional set of 40 picture cards has K misprinted cards. Possible K values are 1, 3, 7, 11 with prior probabilities 0.3, 0.4, 0.2, 0.1. There are only two options. Remake the entire set for 24.5 credits and remove all misprints, or display it at a loss of 4 credits per misprinted card. Free sampling counts errors without correcting them. The decision covers all 40 cards in the same set. Of 10 uniform random draws, 2 are hits. The log omits whether cards were replaced after each draw. Assume independent draws with replacement. Compare minimum expected loss decisions before sampling and after sampling under both protocols. Study the effect of the remake fee and identify the missing evidence to seek. Submit a short paper with both derivations, reproducible code, a figure, a table and checks."
+    ],
+    "hint": [
+      "列出各 K 的先驗、恰好觀察該結果的條件概率及兩者的乘積。兩次命中是否一定來自兩張不同的卡？",
+      "List each K, its prior, the conditional probability of this exact result and their product. Do two hits always mean two different cards?"
+    ]
+  },
+  {
+    "id": "J-07.T-Q07",
+    "parent": null,
+    "unit": "9.4",
+    "type": "practice",
+    "prompt": [
+      "五隊 A 至 E 單循環，沒有和局。勝者指向敗者。A 勝 E，B 勝 A，C 勝 A、B，D 勝 A、B、C，E 勝 B、C、D。先按勝場多者優先，再按負場少者優先，保留並列。再探究按對手分數加權的結果，完成兩個分題。",
+      "Five teams A to E play a single round robin with no draws. Arrows run from winner to loser. A beats E. B beats A. C beats A and B. D beats A, B and C. E beats B, C and D. Rank by most wins and then by fewest losses, preserving ties. Investigate opponent-weighted scores in both parts."
+    ],
+    "hint": [
+      "先檢查每一對是否剛好比一次。把某隊指向別隊和別隊指向它的次數相加。",
+      "Check that each pair meets exactly once. Add the arrows leaving and entering one team."
+    ]
+  },
+  {
+    "id": "J-07.T-Q07-P01",
+    "parent": "J-07.T-Q07",
+    "unit": "9.4",
+    "type": "practice",
+    "prompt": [
+      "推廣至 n 隊。記 $M_{ij}=1$ 表示 i 擊敗 j，否則為 0。證明把所有箭頭倒轉，按反向圖勝場由多至少排，再反轉名次組別，等同按原圖負場由少至多排。對遞迴分數也解釋此操作，反向圖和負分法都使用被誰擊敗的資料。何時可把場數換成互補量？",
+      "Generalize to n teams with $M_{ij}=1$ when i beats j and 0 otherwise. Prove that sorting reversed-graph wins from high to low and reversing the rank groups gives ascending original losses. Explain this operation for recursive scores as well, using who beat each team for both the reversed graph and the loss rule. When is a complement formula valid for counts?"
+    ],
+    "hint": [
+      "倒轉箭頭如何影響矩陣的行和列？注意相同分數的隊伍仍應同組。",
+      "How does reversal change the rows and columns? Equal scores should stay in one group."
+    ]
+  },
+  {
+    "id": "J-07.T-Q07-P02",
+    "parent": "J-07.T-Q07",
+    "unit": "9.4",
+    "type": "practice",
+    "prompt": [
+      "回到五隊資料，從各隊 0.2 開始。得分法每輪對自己擊敗的隊伍加總上輪分數。失分法則對擊敗自己的隊伍加總。每輪各法都除以該法的新總分。求穩定向量，報告至少五位小數，檢查再做一輪時的最大分量改變小於 $10^{-9}$，以未捨入值驗算。按高得分、低失分分別排名。兩種加權結果是否一致？與場數比較。",
+      "For the five teams start with 0.2 each. At each step the win rule adds the previous scores of teams you beat. The loss rule adds the previous scores of teams that beat you. Divide by the new total for each rule at each step. Find the stable vectors, reporting at least five decimal places. Verify a maximum component change below $10^{-9}$ on one more step with unrounded values. Rank by high win score and low loss score. Do the weighted rankings agree? Compare with counts."
+    ],
+    "hint": [
+      "先寫出 A 隊更新時用到的其他隊，再把結果除以全體同一輪的總和。",
+      "List the other teams used to update A before dividing by that round’s total."
+    ]
+  }
+]

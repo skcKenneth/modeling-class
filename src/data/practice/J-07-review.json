@@ -1,0 +1,366 @@
+[
+  {
+    "id": "J-07.01-Q01",
+    "parent": null,
+    "unit": "8.4",
+    "type": "practice",
+    "prompt": [
+      "校刊社選印刷機。按價格（百點）、每分鐘頁數、清晰度，三機 A、B、C 的模擬值是 (22,42,9)、(18,34,8)、(13,25,6)。用 30 減價格作節省量。求除以列和、列最大值和列向量長度的三種矩陣，以列和比例算熵權。列出前兩種矩陣的加權和、原正值的加權積及按列長度標準化的 TOPSIS。各結果再除以自身總和，排名有何差異？預算改為 50 時重做。",
+      "A school press compares printers A, B and C. Simulated triples of price in hundreds of credits, pages per minute and clarity are (22,42,9), (18,34,8) and (13,25,6). Use 30 minus price as savings. Normalize by column sum, maximum and Euclidean length. Derive entropy weights from column shares. Compare weighted sums on the first two matrices, weighted products on positive raw benefits and TOPSIS on the length-normalized matrix. Divide each result vector by its sum and rank. Repeat for budget 50."
+    ],
+    "hint": [
+      "先統一成越大越好。權重用 $1+\\sum_i r_i\\ln r_i/\\ln m$ 再歸一化，其中 $r_i$ 是同列 m 個數值的比例。TOPSIS 看距最差點的距離佔兩距離和的比例。",
+      "Make every column a benefit first. Normalize $1+\\sum_i r_i\\ln r_i/\\ln m$ across columns, where the m shares in a column are $r_i$. For TOPSIS take distance to the worst point as a fraction of the sum of both distances."
+    ]
+  },
+  {
+    "id": "J-07.01-Q02",
+    "parent": null,
+    "unit": "8.4",
+    "type": "comprehensive",
+    "prompt": [
+      "校園電台選流動錄音套件。依次記錄續航小時、容量 GB、聲道數、租金點、易用性和便攜性。模擬資料為 A (12,80,4,80,高,中)、B (9,48,5,75,中,很高)、C (15,128,7,55,低,高)、D (11,96,6,45,很高,低)。租金以 100 減租金轉為節省。完成四步，交一篇比較不同決策規則的短論文，附表、圖、程式和建議失效的條件。",
+      "A school radio station compares mobile recording kits by battery hours, GB, channels, rental credits, ease and portability. Simulated data are A (12,80,4,80,high,medium), B (9,48,5,75,medium,very high), C (15,128,7,55,low,high), D (11,96,6,45,very high,low). Convert rent to savings against 100. Complete the four steps and submit a short paper comparing decision rules, with table, figure, code and conditions under which your advice fails."
+    ],
+    "hint": [
+      "先列一個由語詞到正數的對照表，每一步只改一項設定。",
+      "Start with a lookup table from words to positive numbers. Change one setting at a time."
+    ]
+  },
+  {
+    "id": "J-07.01-Q02-P01",
+    "parent": "J-07.01-Q02",
+    "unit": "8.4",
+    "type": "practice",
+    "prompt": [
+      "很低至很高按序分別給 1、3、5、7、9 分及 1、2、3、4、5 分。列出兩個完整正值矩陣。兩套分數保留哪些比較？",
+      "Code very low through very high first as 1,3,5,7,9 and then 1,2,3,4,5. Give both positive matrices. Which comparisons survive?"
+    ],
+    "hint": [
+      "檢查一項比值和一項大小關係。",
+      "Check a ratio and an ordering."
+    ]
+  },
+  {
+    "id": "J-07.01-Q02-P02",
+    "parent": "J-07.01-Q02",
+    "unit": "8.4",
+    "type": "practice",
+    "prompt": [
+      "對兩套編碼各比較社團固定權重 (0.2,0.1,0.1,0.1,0.2,0.3) 和熵權。熵用各列比例，按自然對數以 $\\ln 4$ 作分母。解釋兩種權重的含義。",
+      "For each code compare club weights (0.2,0.1,0.1,0.1,0.2,0.3) with entropy weights computed from column shares using natural logs and divisor $\\ln 4$. Interpret both."
+    ],
+    "hint": [
+      "若整列一樣，熵與區分能力有甚麼關係？",
+      "What does a constant column imply about entropy and discrimination?"
+    ]
+  },
+  {
+    "id": "J-07.01-Q02-P03",
+    "parent": "J-07.01-Q02",
+    "unit": "8.4",
+    "type": "practice",
+    "prompt": [
+      "兩套編碼各自按列和、列最大值、列歐氏長度標準化。為每個矩陣設一項會偵測到誤把行當列的檢查。",
+      "For both codes, normalize by column sums, maxima and Euclidean lengths. Design one check per matrix that detects normalizing rows by mistake."
+    ],
+    "hint": [
+      "在同一列，對結果重做產生分母的那個運算。",
+      "Reapply the operation used to build each denominator within a column."
+    ]
+  },
+  {
+    "id": "J-07.01-Q02-P04",
+    "parent": "J-07.01-Q02",
+    "unit": "8.4",
+    "type": "practice",
+    "prompt": [
+      "每種編碼與權重配對各求四個分數向量。前兩種矩陣各算加權和，正值原矩陣算加權積，列長度版本乘權重後用 TOPSIS 算歐氏距離。把每個向量除以自身總和，列分數、名次及首選次數。若便攜性至少要「高」，先沿用既有分數篩選，結果怎樣？",
+      "For each coding and weight pair compute four score vectors. Use weighted sums on the first two matrices, weighted products of raw benefits and Euclidean TOPSIS after weighting the length-normalized columns. Rescale each vector to sum to one. Report scores, ranks and first-place counts. What if portability must be at least high and you filter using existing scores?"
+    ],
+    "hint": [
+      "分清重設矩陣和在原結果上加最低門檻。",
+      "Distinguish rebuilding the matrix from applying a floor to existing results."
+    ]
+  },
+  {
+    "id": "J-07.02-Q01",
+    "parent": null,
+    "unit": "4.3",
+    "type": "practice",
+    "prompt": [
+      "三項準則的成對比較矩陣，對角為 1，下三角為相應倒數。上三角按 (12,13,23) 為 (3,5,2)。把每列除以列和，求每行平均 $w_i$，再取 $(Aw)_i/w_i$ 的平均估計最大特徵值。用精確式和數值比較權向量及特徵值的誤差。",
+      "For three criteria use a reciprocal matrix with diagonal ones and upper entries (12,13,23) equal to (3,5,2). Divide each column by its sum. Take row means $w_i$ and then average $(Aw)_i/w_i$ to estimate the principal eigenvalue. Derive exact expressions and compare numerical errors in the weights and eigenvalue."
+    ],
+    "hint": [
+      "試將各行三數相乘後開立方根，代回檢查是否沿同一方向。",
+      "Try the cube root of each row product. Test whether multiplication preserves that direction."
+    ]
+  },
+  {
+    "id": "J-07.02-Q02",
+    "parent": null,
+    "unit": "4.3",
+    "type": "practice",
+    "prompt": [
+      "比較研學地 A、B、C。準則按學習、節省、交通、空間、體驗排序。成對比較矩陣對角為 1，按行列出對角右邊各項，反向取倒數。準則矩陣依次為 (2,3,4,5)、(2,2,3)、(2,2)、(1)。依五準則，比較三地的上三角 (12,13,23) 分別為 (3,4,2)、(1/2,1/4,1/2)、(2,1/2,1/3)、(1,2,3)、(1/3,2,4)。這些均為模擬判斷。",
+      "Compare study venues A, B, C by learning, savings, access, space and experience. Diagonals are one. Each row lists entries to the right of the diagonal, with reciprocals below. The criteria rows are (2,3,4,5), (2,2,3), (2,2), (1). For the five criteria, the upper triples (12,13,23) comparing the venues are (3,4,2), (1/2,1/4,1/2), (2,1/2,1/3), (1,2,3), (1/3,2,4). These judgments are simulated."
+    ],
+    "hint": [
+      "逐個矩陣先檢查對角和互反，再把選址層與準則層分開計。",
+      "Check each diagonal and reciprocal pair. Keep venue and criteria levels separate."
+    ]
+  },
+  {
+    "id": "J-07.02-Q02-P01",
+    "parent": "J-07.02-Q02",
+    "unit": "4.3",
+    "type": "practice",
+    "prompt": [
+      "求六組正特徵向量並除以各自分量和。對 n 階矩陣以 $CI=(\\lambda-n)/(n-1)$ 及 $CR=CI/RI$ 檢查一致性，三階和五階的 RI 分別取 0.58 和 1.12，以 $CR<0.10$ 作課堂準則。列出最大殘差。",
+      "Find all six positive eigenvectors scaled to sum to one. For order n use $CI=(\\lambda-n)/(n-1)$ and $CR=CI/RI$. Take RI of 0.58 for order three and 1.12 for order five. Use $CR<0.10$ as a classroom rule. Report maximum residuals."
+    ],
+    "hint": [
+      "從等權向量開始，反覆乘矩陣並重設總和為一，保留未取整數值。",
+      "Start with equal weights. Multiply repeatedly, restoring unit sum each time. Keep full precision."
+    ]
+  },
+  {
+    "id": "J-07.02-Q02-P02",
+    "parent": "J-07.02-Q02",
+    "unit": "4.3",
+    "type": "practice",
+    "prompt": [
+      "求三地的綜合權重和排名，以權重總和及另一種求和次序驗算。若有一矩陣未通過，一般要怎樣處理？",
+      "Compute overall weights and rank venues. Check the sum and use a different order of summation. What should happen if a matrix fails?"
+    ],
+    "hint": [
+      "把地點寫成三行，準則寫成五列。",
+      "Use three rows of venues and five columns of criteria."
+    ]
+  },
+  {
+    "id": "J-07.02-Q03",
+    "parent": null,
+    "unit": "4.3",
+    "type": "practice",
+    "prompt": [
+      "有 n 項正權重，成對比較完全一致，即 $a_{ij}=u_i/u_j$，其中 $u_i>0$，$n\\ge2$。先用 (4,2,1) 寫一例，再對任意 n 完成兩個證明。",
+      "A comparison matrix is consistent when $a_{ij}=u_i/u_j$ for positive weights $u_i$ and $n\\ge2$. Write an example using (4,2,1), then prove both claims for general n."
+    ],
+    "hint": [
+      "秩是最多有多少個線性獨立的列。特徵向量是經矩陣作用只改倍率的非零向量。",
+      "Rank counts the largest number of independent columns. An eigenvector is a nonzero vector transformed only by a scalar."
+    ]
+  },
+  {
+    "id": "J-07.02-Q03-P01",
+    "parent": "J-07.02-Q03",
+    "unit": "4.3",
+    "type": "practice",
+    "prompt": [
+      "證明秩為一，唯一非零特徵值為 n，並解釋為何它只出現一次。",
+      "Prove rank one, show n is the only nonzero eigenvalue and explain why it appears only once."
+    ],
+    "hint": [
+      "找出矩陣乘任意向量後所在的直線和變成零的向量集合。",
+      "Identify the output line and the vectors mapped to zero."
+    ]
+  },
+  {
+    "id": "J-07.02-Q03-P02",
+    "parent": "J-07.02-Q03",
+    "unit": "4.3",
+    "type": "practice",
+    "prompt": [
+      "證明每一列都是同一非零特徵值的特徵向量。解釋為何按列和歸一化後，任選一列都能給出同一組權重。",
+      "Prove that each column is an eigenvector for that same nonzero eigenvalue. Explain why normalizing any column recovers the same weights."
+    ],
+    "hint": [
+      "固定列號 j，把每一項的共同因子提出。",
+      "Fix column j and take out its common factor."
+    ]
+  },
+  {
+    "id": "J-07.03-Q01",
+    "parent": null,
+    "unit": "11.2",
+    "type": "open",
+    "prompt": [
+      "校園展覽選大廳或小廳。高、中、低人流的模擬概率是 (0.30,0.40,0.30)，兩廳各情況的淨點數依序為 (26,8,−15) 和 (12,6,−3)。先選廳才知人流。畫決策樹，以期望值選擇。改變高人流概率 h，比較固定低人流概率及保持中低人流比例兩種假設下的轉換點。解釋可用範圍。",
+      "A school exhibition must choose a large or small hall before attendance is known. Simulated probabilities of high, medium and low turnout are (0.30,0.40,0.30). Net credits are (26,8,−15) and (12,6,−3) respectively. Draw a tree and choose by expected value. As the high probability h changes, compare switching points with low probability fixed and with the medium to low ratio fixed. State valid ranges."
+    ],
+    "hint": [
+      "先列兩廳在每種人流下的淨差。每次調整後檢查三個概率的和及符號。",
+      "Tabulate the hall differences by turnout first. Check probability sums and signs after each change."
+    ]
+  },
+  {
+    "id": "J-07.04-Q01",
+    "parent": null,
+    "unit": "9.4",
+    "type": "open",
+    "prompt": [
+      "模擬五隊單循環，XY 代表 X 勝 Y。記錄為 AB、AC、AD、BC、BD、CD、CE、DE、EA、EB。畫圖，判斷每隊能否沿勝出箭頭走到每一他隊，列三條各隊恰出現一次的有向路徑。比較勝場及以對手實力加權的主特徵向量排名，解釋差異。平手保留。",
+      "In a simulated five-team round robin, XY means X beat Y. Results are AB, AC, AD, BC, BD, CD, CE, DE, EA, EB. Draw the graph. Can each team reach every other by following wins? List three directed paths visiting every team exactly once. Compare win counts with a principal eigenvector that weights wins by opponent strength. Discuss differences and keep ties."
+    ],
+    "hint": [
+      "在矩陣第 X 行、第 Y 列記 X 勝 Y 為 1。從等分開始，重複把所勝對手的分數相加並按全體總和歸一化。",
+      "Enter 1 in row X and column Y for a win by X. Start equally, sum the scores of beaten opponents and normalize the resulting vector by its total repeatedly."
+    ]
+  },
+  {
+    "id": "J-07.05-Q01",
+    "parent": null,
+    "unit": "11.3",
+    "type": "practice",
+    "prompt": [
+      "五個虛擬讀書會 A 至 E 有 (3027,2396,1757,1110,396) 人，共分 26 席，各先得一席。每次把下一席給人口除以 $d(n)$ 最大的會，n 是目前席數。對 GD、MF、EP、HM、SD 分別取 $n+1$、$n+1/2$、$\\sqrt{n(n+1)}$、$2n(n+1)/(2n+1)$、n。核對一項預測，五法最後加的一席能否分別落在五個不同的會？交第 6、25、26 席的計算與全部分配。",
+      "Virtual reading clubs A to E have (3027,2396,1757,1110,396) members. Allocate 26 seats, starting with one each. At each step give the next seat to the largest population divided by $d(n)$ where n is the current count. For GD, MF, EP, HM, SD use $n+1$, $n+1/2$, $\\sqrt{n(n+1)}$, $2n(n+1)/(2n+1)$ and n. Test the conjecture that the five final awards go to five different clubs. Show steps 6, 25, 26 and all final allocations."
+    ],
+    "hint": [
+      "分清已持席數與正在競逐的席號。未獲席的會，其商數暫時不變。",
+      "Distinguish seats already held from the seat being contested. A club keeps its quotient until it wins."
+    ]
+  },
+  {
+    "id": "J-07.05-Q02",
+    "parent": null,
+    "unit": "11.3",
+    "type": "practice",
+    "prompt": [
+      "對 m 組正人數 $p_i$，總數 P，共分 N 席，$n_i$ 是各組所得非負整數且總和為 N。證明 MF 從零席起，每次按 $p_i/(n_i+1/2)$ 由大到小給下一席，可使 $\\sum_i p_i(n_i/p_i-N/P)^2$ 最小。若每組保底一席且 $N\\ge m$，要改哪一步？用三組 (9,5,2)、七席枚舉驗算。",
+      "For m positive group sizes $p_i$ totaling P, allocate N seats in nonnegative integers $n_i$ summing to N. Prove MF, starting from zero and giving each new seat to the largest $p_i/(n_i+1/2)$, minimizes $\\sum_i p_i(n_i/p_i-N/P)^2$. What changes if each group is guaranteed a seat and $N\\ge m$? Check by enumeration for (9,5,2) and seven seats."
+    ],
+    "hint": [
+      "先展開平方。某組多一席時，目標的可變部分增加多少？同組下一次增加得更多還是更少？",
+      "Expand the square first. How much does the variable part increase for an extra seat in one group? What about its next one?"
+    ]
+  },
+  {
+    "id": "J-07.06-Q01",
+    "parent": null,
+    "unit": "11.3",
+    "type": "practice",
+    "prompt": [
+      "選展覽主題 A、B、C、D。23 張模擬選票由最喜歡排到最不喜歡，分為 2 張 CDBA、8 張 BADC、7 張 ADCB、6 張 DCAB。每次刪去一主題，其餘相對次序不變。先寫程式核對票數及每票四個不重複字母。",
+      "An exhibition chooses among themes A, B, C and D. The 23 simulated ballots from best to worst comprise 2 CDBA, 8 BADC, 7 ADCB and 6 DCAB. When a theme leaves, preserve the relative order of the rest. First verify the count and the four distinct letters per ballot in code."
+    ],
+    "hint": [
+      "只須儲存四種次序和它們的次數。",
+      "Store the four orders with their multiplicities."
+    ]
+  },
+  {
+    "id": "J-07.06-Q01-P01",
+    "parent": "J-07.06-Q01",
+    "unit": "11.3",
+    "type": "practice",
+    "prompt": [
+      "依次用首名票最多、首兩名決選、逐輪淘汰首名最少者、Coombs 逐輪淘汰末名最多者、Borda 由首至尾給 4、3、2、1 分。兩種逐輪法都剩兩項才由多數決定。列過程和首選。",
+      "Use plurality, a runoff between the top two by first votes, successive elimination of the fewest first votes, Coombs elimination of the most last votes, and Borda with 4,3,2,1 points. Both elimination rules continue to a final majority between two. Show each count and winner."
+    ],
+    "hint": [
+      "每次淘汰後重讀尚存的首名和末名。",
+      "After deletion, count the first and last surviving names afresh."
+    ]
+  },
+  {
+    "id": "J-07.06-Q01-P02",
+    "parent": "J-07.06-Q01",
+    "unit": "11.3",
+    "type": "practice",
+    "prompt": [
+      "檢查本次前四法的結果有否違反三個條件。首名過半者必勝、逐一對決全勝者必勝、逐一對決全敗者不可勝。說明何時前提未出現。",
+      "For these ballots, test the first four rules against three requirements. A first-choice majority must win, the winner of every pairwise contest must win, and a loser of every pairwise contest must not win. Indicate untriggered premises."
+    ],
+    "hint": [
+      "計算每對有多少票把 X 排在 Y 之前。",
+      "Count ballots ranking X over Y for each pair."
+    ]
+  },
+  {
+    "id": "J-07.06-Q01-P03",
+    "parent": "J-07.06-Q01",
+    "unit": "11.3",
+    "type": "practice",
+    "prompt": [
+      "撤去 C，改用 3、2、1 分重算 Borda。能否找到未退出的兩項次序反轉？這是否亦屬把某項單獨上移而排名變差的反例？",
+      "Remove C and repeat Borda with 3,2,1 points. Do any two remaining themes swap order? Does this also show a theme falling in rank when only that theme moves up on ballots?"
+    ],
+    "hint": [
+      "先核對首尾兩次是否用同一候選集合。",
+      "Check whether the set of alternatives is the same in both counts."
+    ]
+  },
+  {
+    "id": "J-07.06-Q02",
+    "parent": null,
+    "unit": "11.3",
+    "type": "open",
+    "prompt": [
+      "對任意嚴格排序且決勝步驟無平手的票組，把上題五法和五準則組成 25 格表。Borda 有 m 項時由 m 分排至 1 分。除上題三條外，獨立性要求刪另一項不逆轉留下兩項的次序，單調性要求同一集合只把 X 在若干票上提高且其餘相對次序不變，X 的總排名不得下降。決選的未入圍者按原首名票排序，逐輪淘汰者越早出局排名越低。每個成立格要證明，每個失敗格給可重算反例。若 Coombs 加入「每輪首名過半即勝」，再比較五條保證有何改變。提早停止時只按勝者是否改變來找名次逆轉的反例。五法依次為首名票最多、首兩名決選、逐輪刪首名最少、Coombs 逐輪刪末名最多及 Borda。兩種逐輪法必至二項決選。前三項準則要求首名過半者必勝、逐一對決全勝者必勝、全敗者不得勝。",
+      "For arbitrary strict ballots without decisive ties, fill the 25 cells for the five preceding rules and five criteria. Borda awards m down to 1 for m options. Besides the preceding three tests, independence forbids a pair reversal when a third option leaves. Monotonicity forbids a fall in the overall rank of X when only X rises on some ballots, others staying in relative order, with the same set. Rank nonfinalists in a top-two runoff by original first votes and earlier exits lower in elimination. Prove each pass and provide reproducible counterexamples for failures. Revisit all five guarantees if Coombs stops at a first-choice majority in any round. For early stopping, use changes of winner to exhibit reversals. The rules are plurality, top-two runoff, elimination of the fewest firsts, Coombs elimination of the most lasts, and Borda. Elimination continues to a final pair. A first-choice majority must win, a head-to-head winner against all must win, and a head-to-head loser against all must lose."
+    ],
+    "hint": [
+      "同一反例可核幾格。先考慮每次都要贏最後兩強對決的規則。",
+      "One example may cover several cells. Which rules always require winning a final head-to-head?"
+    ]
+  },
+  {
+    "id": "J-07.07-Q01",
+    "parent": null,
+    "unit": "8.4",
+    "type": "practice",
+    "prompt": [
+      "至少兩種文具，現價、現量、基價均為正向量 p、q、b。用 $I=(\\sum p_iq_i)/(\\sum b_iq_i)$。逐條檢查八項性質。① 固定 q、b，現價無降且有升時嚴格增加。② 現價等於基價時為 1。③ 現價乘正數 k，指數也乘 k。④ 在各項現價與基價比的最小和最大值之間。⑤ 兩期價格同倍換幣不變。⑥ 逐項把兩期價格乘正數 $a_i$ 而數量除以 $a_i$ 時不變。⑦ 兩組現況所得指數之比不隨共同基價改變。⑧ 其餘固定，一項現價趨近零時極限仍為正。對⑦指出基價由 b 變成 kb 時的結果，另試不成比例的基價。",
+      "For at least two stationery items use positive vectors of current prices p, current quantities q and base prices b. Test $I=(\\sum p_iq_i)/(\\sum b_iq_i)$ for eight properties. (1) It rises strictly if at fixed q and b some current price rises and none falls. (2) It is one when p equals b. (3) Scaling p by positive k scales the index by k. (4) It lies between the smallest and largest current to base ratios. (5) Scaling both price vectors by the same currency factor preserves the index. (6) Multiplying both prices for item i by positive $a_i$ and dividing quantities by $a_i$ preserves the index. (7) The index ratio of two current scenarios is independent of their shared base prices. (8) The limit stays positive as one current price tends to zero, others fixed. For (7) consider replacing b by kb and test a nonproportional base."
+    ],
+    "hint": [
+      "以基價乘現量除以總基價支出作權重。比較兩個現況時可讓購物籃不同。",
+      "Use base-price spending shares at current quantities. The two current baskets may differ."
+    ]
+  },
+  {
+    "id": "J-07.07-Q02",
+    "parent": null,
+    "unit": "8.4",
+    "type": "practice",
+    "prompt": [
+      "沿用八條性質、正數範圍和記號。改用 $G=\\prod_i(p_i/b_i)^{q_i/\\sum_j q_j}$。逐條證明或反駁，特別比較全體採相同倍數換單位及只改一種貨品單位。若基期價格向量改變，兩個現況可有不同數量。至少兩種文具，現價、現量、基價均為正向量 p、q、b。① 固定 q、b，現價無降且有升時嚴格增加。② 現價等於基價時為 1。③ 現價乘正數 k，指數也乘 k。④ 在各項現價與基價比的最小和最大值之間。⑤ 兩期價格同倍換幣不變。⑥ 逐項把兩期價格乘正數 $a_i$ 而數量除以 $a_i$ 時不變。⑦ 兩組現況所得指數之比不隨共同基價改變。⑧ 其餘固定，一項現價趨近零時極限仍為正。",
+      "Use the same eight properties, positive domain and notation for $G=\\prod_i(p_i/b_i)^{q_i/\\sum_j q_j}$. Prove or disprove each. Compare a common unit conversion with changing units for only one item. Allow the two current scenarios to have different quantities when changing base prices. For at least two stationery items use positive vectors of current prices p, current quantities q and base prices b. (1) It rises strictly if at fixed q and b some current price rises and none falls. (2) It is one when p equals b. (3) Scaling p by positive k scales the index by k. (4) It lies between the smallest and largest current to base ratios. (5) Scaling both price vectors by the same currency factor preserves the index. (6) Multiplying both prices for item i by positive $a_i$ and dividing quantities by $a_i$ preserves the index. (7) The index ratio of two current scenarios is independent of their shared base prices. (8) The limit stays positive as one current price tends to zero, others fixed."
+    ],
+    "hint": [
+      "試價比 (4,1)，看改計量單位後第一項的指數有沒有變。",
+      "Try relatives (4,1) and track the first exponent after a unit conversion."
+    ]
+  },
+  {
+    "id": "J-07.08-Q01",
+    "parent": null,
+    "unit": "9.4",
+    "type": "open",
+    "prompt": [
+      "模型展沿 P–Q–R 佈燈，兩段各需 4 和 3 格，每格一條。三供應商 X、Y、Z 每條售價 (5,4,6) 點，最多供 (5,4,6) 條，只可不訂或至少訂兩條。每條送 P、Q、R 的模擬運費依序為 X (2,4,8)、Y (6,2,5)、Z (9,5,2)。每段可從兩端分鋪，由一端鋪 k 格另付 $k(k+1)/2$ 點。整數決策。比較允許分鋪及每段只准一端鋪。逐家單獨加價 2 點，再從基準逐家單獨減上限 2 條。分別找出對最少總費用及訂運變化影響最大者，交代並列。",
+      "An exhibition lights a P–Q–R line with 4 and 3 slots, one strip per slot. Suppliers X, Y, Z charge (5,4,6) credits each with capacities (5,4,6). Order zero or at least two strips per supplier. Freight per strip to P,Q,R is X (2,4,8), Y (6,2,5), Z (9,5,2). Each segment may split between ends. Laying k slots from one end adds $k(k+1)/2$ credits. Use integers. Compare splitting with a single end per segment. Raise each supplier’s price alone by 2 credits, then from baseline lower each capacity alone by 2. Identify the largest effects on optimal cost and on orders and dispatches separately, stating ties."
+    ],
+    "hint": [
+      "用運量矩陣逐格差的絕對值之和量度調動。多重最優時比較各基準最優與新最優之間最小的調動。列一份達成該調動的方案。另對各家訂量向量使用同一準則。",
+      "Measure disruption by the sum of absolute cell changes in the dispatch matrix. With ties compare the minimum over old and new optima. Give an attaining pair. Apply the same test separately to supplier order totals."
+    ]
+  },
+  {
+    "id": "J-07.08-Q02",
+    "parent": null,
+    "unit": "9.4",
+    "type": "comprehensive",
+    "prompt": [
+      "把展覽改成樹形 P–Q、Q–R、Q–S，分別 4、3、3 格。X、Y、Z 的單價 (5,4,6)，上限 (5,4,6)，可不訂或最少兩條。每格一條。每段從任一端鋪 k 格另付 $k(k+1)/2$ 點，兩端分算。整數決策。入口運費改由合成路網求取。雙向軌道 XH、HY、HW、WZ 長度依序 4、4、7、5。雙向步道 XP、HQ、YR、ZS、WP 依序 2、2、2、2、5，步道每條每長度單位一點。每張軌道票載一條，總里程至 5、逾 5 至 9、逾 9，分別 2、5、9 點。可自由轉乘和分票。佈燈線不可運貨。求最低費用、逐邊鋪法和運量。比較每段只准單邊施工，另測不准分票時的最小費用。附圖表、程式及論文。",
+      "A simulated exhibition tree has edges P–Q, Q–R and Q–S with 4,3,3 slots. Suppliers X,Y,Z have prices (5,4,6) and limits (5,4,6). Order zero or at least two. Use one strip per slot and integers. Laying k slots from one end adds $k(k+1)/2$ credits, assessed separately at each end. Find freight on a synthetic network. Two-way rail XH, HY, HW, WZ has lengths 4,4,7,5. Two-way paths XP, HQ, YR, ZS, WP have lengths 2,2,2,2,5 at one credit per strip per length unit. One rail ticket carries one strip and costs 2 up to distance 5, 5 above 5 through 9, or 9 above 9. Transfers and split tickets are allowed. Lighting edges cannot carry freight. Find minimum cost, placement by edge and dispatches. Compare construction from a single end per edge, then test prohibiting split tickets. Include a figure, tables, code and paper."
+    ],
+    "hint": [
+      "不分票試驗每條貨最多一張軌道票，兩端可走步道。先繪運輸圖，再另繪佈燈樹。驗證每個入口收到的數量等於從該點鋪出的總量。",
+      "For the no-split test allow at most one rail ticket per strip plus walking paths on both sides. Draw the freight network separately from the lighting tree. At each entry, reconcile arrivals with all strips laid from it."
+    ]
+  }
+]
