@@ -1,7 +1,7 @@
 ---
 import Shell from '../../../components/Shell.astro'
 import {url} from '../../../lib/course.mjs'
-import {groups,practiceBook} from '../../../lib/practice.mjs'
+import {practiceBook,relatedGroups,trainingChapters} from '../../../lib/practice.mjs'
 import {units,anchor,refs,sources,byUnit} from '../../../lib/foundation.mjs'
 import '../../../styles/foundation.css'
 const extra=[['A','歷屆競賽','Past contests','14.1'],['B','升降機模擬','Elevator simulation','7.4'],['C','修訂單純形法','Revised simplex','9.2'],['D','積分複習','Integration review','10.3']]
@@ -10,9 +10,8 @@ const extra=[['A','歷屆競賽','Past contests','14.1'],['B','升降機模擬',
 <div class="crumb"><a href={url('core/')}>← 共同基礎 · Foundations</a><span>G + J　/　158</span></div>
 <h1>按書找課<small lang="en">Find a unit by textbook</small></h1>
 <div class="actions"><a href={url('core/practice/')}>課本改編題 · Textbook practice ↗</a>
-{refs.filter(r=>groups.some(t=>t.id.startsWith(r.book+'5-'+r.section+'-'))).map(r=>
- <a href={practiceBook(r.book,r.section)}>{r.book} {r.section} ↗</a>)}</div>
-<p>兩本第五版課本按主題合併。每節列出主要去向，未上線的單元會連到課程目錄。<small lang="en">Look up each numbered section by its main topic. Units in preparation link to the course outline.</small></p>
+{trainingChapters.map(n=><a href={practiceBook('J',n+'.T')}>姜 第 {n} 章訓練題 · Jiang Ch. {n} exercises ↗</a>)}</div>
+<p>兩本第五版課本按主題合併。按節號找對應課堂，或由同一行的題組連結做獨立練習。<small lang="en">Find a lesson by textbook section. Where practice is available, open the problem sets alongside the lesson.</small></p>
 <div class="filters lookup">
 <label class="search">⌕ <input id="ref-filter" type="search" placeholder="G 2.1、姜 1.3、排隊、queues" aria-label="查找課本章節 Search references" /></label>
 <select id="book" aria-label="課本 Book"><option value="">兩書 · Both books</option><option value="G">G · Giordano</option><option value="J">J · 姜 Jiang</option></select>
@@ -23,12 +22,16 @@ const extra=[['A','歷屆競賽','Past contests','14.1'],['B','升降機模擬',
 {refs.filter(r=>r.book===k).map(r=>{
  const u=units.find(x=>x.id===r.unit)
  const search=[k+r.section,(k==='J'?'姜':'Giordano')+r.section,...r.title,...u.title,'→'+r.unit].join(' ')
- return <a class="ref-row" href={anchor(u.id)} data-book={k} data-level={r.extension?'ext':'core'} data-key={search}>
+ const count=relatedGroups(k,r.section).length
+ return <div class:list={['ref-entry',{'with-practice':count}]} data-book={k} data-level={r.extension?'ext':'core'} data-key={search}>
+ <a class="ref-row" href={anchor(u.id)}>
  <b>{k} {r.section}</b><span>{r.title[0]}<small lang="en">{r.title[1]}</small></span>
  <small>{r.extension?'延伸 · Extension':'必修 · Core'}</small>
  <span>{r.unit}　{u.title[0]}<small lang="en">{u.title[1]}</small></span>
  <span>{byUnit[u.id]?'→':'目錄 · Outline'}</span>
  </a>
+ {count>0&&<a class="problems" href={practiceBook(k,r.section)} aria-label={k+' '+r.section+' 改編題 · Problems'}>{count} 題組 <small>{count===1?'Problem':'Problems'} ↗</small></a>}
+ </div>
 })}
 </section>)}
 <section class="aside"><h2>G　附錄 <small>Appendices</small></h2>
@@ -51,3 +54,15 @@ field.value=new URLSearchParams(location.search).get('ref')||''
 filterRefs()
 </script>
 </Shell>
+<style>
+.ref-entry{border-bottom:1px solid var(--line)}
+.ref-entry .ref-row{border-bottom:0;min-width:0}
+.with-practice:not([hidden]){display:grid;grid-template-columns:minmax(0,1fr) 6.5rem;align-items:center}
+.with-practice .ref-row{grid-template-columns:5rem 1.25fr 1fr 2fr .5rem}
+.problems{padding:.45rem;text-align:right;font-weight:600}
+@media(max-width:850px){
+ .with-practice:not([hidden]){display:block}
+ .with-practice .ref-row{grid-template-columns:4.5rem 1fr;align-items:start}
+ .problems{display:inline-flex;gap:.5rem;align-items:baseline;margin:0 0 .5rem 5.3rem}
+}
+</style>

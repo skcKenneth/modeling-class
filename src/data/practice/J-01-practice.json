@@ -1,0 +1,142 @@
+[
+  {
+    "id": "J-01.08-Q01",
+    "parent": null,
+    "unit": "14.1",
+    "type": "open",
+    "prompt": [
+      "校際建模交流會有五張獨立的判斷卡。逐張核對，交一份選題表。每張分開寫已知量、關鍵假設、可驗證的結論，以及能推翻過強主張的測試。挑出最需要再問主辦方的一張，寫明你要補問的資料及它如何影響結論。",
+      "A school modelling exchange offers five independent reasoning cards. Complete a selection sheet for all five. For each, state inputs, a key assumption, a checkable conclusion and a test of a stronger claim. Choose the card most in need of clarification and explain what you would ask and how the answer matters."
+    ],
+    "hint": [
+      "先分辨必然存在、能算出唯一數值、只能給條件答案這三種情況。同一張卡可有多個判斷。",
+      "Distinguish guaranteed existence, a unique value and a conditional conclusion. One card may involve several judgements."
+    ]
+  },
+  {
+    "id": "J-01.08-Q01-P01",
+    "parent": "J-01.08-Q01",
+    "unit": "14.1",
+    "type": "practice",
+    "prompt": [
+      "兩次獨立測試在同一條長 180 厘米的直軌進行。第一次掃描頭由左端到右端，第二次反向，兩次各歷時 90 秒。位置連續，途中可停頓。從按下啟動鍵起計，必有一刻兩次位置相同嗎？這一刻必定唯一嗎？若每秒才記錄一次，紀錄一定有相同位置嗎？",
+      "Two separate 90-second tests run along the same 180 cm rail. A scanner goes left to right in the first test and right to left in the second. Positions vary continuously and pauses are allowed. Must the positions coincide at an equal elapsed time? Must that time be unique? Will one-second logs necessarily capture a match?"
+    ],
+    "hint": [
+      "把兩次位置畫在同一時間軸。分開處理連續時間和整秒取樣。",
+      "Plot both positions against elapsed time. Distinguish continuous time from whole-second samples."
+    ]
+  },
+  {
+    "id": "J-01.08-Q01-P02",
+    "parent": "J-01.08-Q01",
+    "unit": "14.1",
+    "type": "practice",
+    "prompt": [
+      "54 份動畫作品以兩兩對決選出一份，每次淘汰一份。每輪盡量配對，落單者晉級。列逐輪剩餘數、總對決數及輪數，並推廣至正整數 $n$ 份。若只容許第一輪輪空，且第一輪後恰餘 32 份，54 份中有多少份要輪空？總對決數與輪數會否改變？",
+      "Choose one of 54 animations by head-to-head comparisons, eliminating one entry each time. Pair as many as possible per round and advance any unpaired entry. List the survivors by round, total comparisons and rounds, then generalise to any positive integer $n$. Under a second rule only round one has byes and exactly 32 entries survive it. How many byes are needed for 54 entries? Do totals change?"
+    ],
+    "hint": [
+      "一次對決消去多少份？再從最後一份倒推每輪最多能代表多少份。",
+      "Count eliminations per comparison. Work backwards from one winner to bound how many entries each round can represent."
+    ]
+  },
+  {
+    "id": "J-01.08-Q01-P03",
+    "parent": "J-01.08-Q01",
+    "unit": "14.1",
+    "type": "practice",
+    "prompt": [
+      "兩盞訊號燈各每 20 秒閃一下。紅燈在時間 0、20、40 秒等閃亮，藍燈相對紅燈延後固定秒數，兩燈不同時。觀察者在一個週期內均勻隨機開始觀看，首先看見紅燈的概率為 65%。求藍燈的延後秒數及首分鐘內的閃燈時刻。若只在週期的首 10 秒內均勻開始觀看，概率如何改變？",
+      "Two beacons each flash every 20 seconds. Red flashes at 0, 20, 40 seconds and so on. Blue follows each red flash after the same delay strictly between 0 and 20 seconds. With a uniformly random starting phase, the first flash seen is red with probability 65%. Find the blue delay and its flash times in the first minute. Recompute the probability if starts are uniform only over the first ten seconds of a cycle."
+    ],
+    "hint": [
+      "畫一條週期線，從每個閃燈時刻往前找會令它被首先看到的開始時段。",
+      "On a cycle, look backwards from each flash to the interval of starts for which it is seen first."
+    ]
+  },
+  {
+    "id": "J-01.08-Q01-P04",
+    "parent": "J-01.08-Q01",
+    "unit": "14.1",
+    "type": "practice",
+    "prompt": [
+      "分揀機原定在第 80 秒到直軌右端取包裹，立即原路返回左端。包裹提早在第 43 秒到右端，隨即沿軌向左移動。分揀機照常出發，途中接件並立即折返，比原定早 18 秒回到左端。空載速率是載貨速率的兩倍，各段勻速，交接不費時。何時接件？包裹在接件前移動多久？若空載、載貨同速，並保持到右端的原定時間和提早量，答案如何改變？",
+      "A sorter would reach the right end of a straight rail at second 80, collect a parcel and return to the left immediately. The parcel arrives at the right at second 43 and starts moving left. The sorter departs as scheduled, collects it en route and turns back immediately, reaching the left 18 seconds early. Empty speed is twice loaded speed, each constant, with no handoff delay. Find the handoff time and the parcel’s travel time before collection. Repeat with equal speeds, keeping the planned pickup time and observed time saving."
+    ],
+    "hint": [
+      "省去的是同一段軌道的去程與回程。比較兩程所需的時間。",
+      "The same stretch of track is skipped in each direction. Compare its two traversal times."
+    ]
+  },
+  {
+    "id": "J-01.08-Q01-P05",
+    "parent": "J-01.08-Q01",
+    "unit": "14.1",
+    "type": "practice",
+    "prompt": [
+      "舞台左、右標記原在中心兩側 24、36 米處，以每秒 2、3 米同時向中心移動。攝影機械人由左標記起步，以每秒 6 米在兩標記間連續往返，碰到標記即轉向，直至會合。求總路程。另一次兩標記由中心同時向外，以原速返回各自端點。機械人在中心等 1 秒再以原速出發，仍碰到標記即轉向，但沒有記錄首次方向。以中心為 0、向右為正，求標記抵達端點時所有可能的機械人位置。",
+      "Left and right stage markers are 24 and 36 m from centre. They move inwards together at 2 and 3 m/s. A camera robot starts at the left marker and shuttles continuously at 6 m/s, reversing on contact until the markers meet. Find total distance. In a separate run the markers leave the centre together at their previous speeds for their original endpoints. The robot waits one second at the centre, then shuttles at the same speed. Its first direction was unrecorded. With centre zero and right positive, find all possible robot positions when the markers reach their endpoints."
+    ],
+    "hint": [
+      "向內時用總時間。向外時分兩個初始方向，逐次解相遇時刻，抵達端點便停止。",
+      "Use total elapsed time on the inward run. On the outward run trace both initial directions and solve each meeting time up to arrival at the endpoints."
+    ]
+  },
+  {
+    "id": "J-01.T-Q01",
+    "parent": null,
+    "unit": "5.1",
+    "type": "practice",
+    "prompt": [
+      "用寬 18 厘米的帶子螺旋包覆直柱形舞台道具，側面剛好無縫又不重疊，忽略端部裁剪損耗。圓柱周長 30 厘米、軸長 90 厘米。求帶子長邊與軸的銳角、每圈沿軸前進量及按面積計的理想用帶長度。若換成同軸長、截面為 $8\\times10$ 厘米的直角柱，帶子可沿稜摺彎，重算角度及用帶量。給出一般周長的公式和寬度限制。",
+      "Wrap a straight stage prop helically with an 18 cm ribbon, leaving no overlap or gaps. Ignore trimming at the ends. A circular cylinder has perimeter 30 cm and axial length 90 cm. Find the acute angle from the axis to the ribbon’s long edge, axial advance per turn and ideal length by area. Repeat the angle and length for a right prism of the same length with an $8\\times10$ cm cross-section. The ribbon folds at the edges. Give the general perimeter formula and width restriction."
+    ],
+    "hint": [
+      "把側面展成平面。相鄰兩圈沿周向相隔一個周長，帶寬沿垂直帶邊量度。",
+      "Unroll the lateral surface. Successive traces differ by one perimeter around the prop. Measure ribbon width perpendicular to its edge."
+    ]
+  },
+  {
+    "id": "J-01.T-Q02",
+    "parent": null,
+    "unit": "5.1",
+    "type": "practice",
+    "prompt": [
+      "模擬落下的泡沫球幾何相似且密度相同。達到終端速率時，重力 $mg$ 與阻力 $kSv^2$ 相等，$S$ 是迎風面積，$k$ 和 $g$ 固定，忽略浮力。一個 1 克球的終端速率為每秒 1.5 米。由半徑推出速率與質量的冪次關係，估計 64 克球的終端速率。若改成同半徑但質量變為原來四倍的球，原冪次還適用嗎？",
+      "Simulated foam spheres are geometrically similar with equal density. At terminal speed the weight $mg$ balances drag $kSv^2$, where $S$ is frontal area and $k,g$ are fixed. Ignore buoyancy. A one-gram ball has terminal speed 1.5 m/s. Derive the mass exponent using radius and estimate the speed for 64 g. Does that exponent still apply if radius stays fixed while mass quadruples?"
+    ],
+    "hint": [
+      "先由體積求半徑的比例，再由面積求速率的比例。固定半徑時重新列平衡式。",
+      "Derive a radius ratio from volume and a speed ratio from area. Write the balance again at fixed radius."
+    ]
+  },
+  {
+    "id": "J-01.T-Q03",
+    "parent": null,
+    "unit": "9.4",
+    "type": "practice",
+    "prompt": [
+      "升降機遊戲要把玩家及紅、綠、藍三隻戲偶從下層全部送到上層。每程必須有玩家，可帶一隻同層戲偶或空手。沒有玩家看守的一層不可同時留紅綠或綠藍。用四個二元數表示位置，找最少程數和全部最短搬運次序，核對每次停站。若規定紅偶首次上樓要早於藍偶，還可達到最少程數嗎？",
+      "In a lift puzzle, a player and three puppets, red, green and blue, must move from the lower to the upper floor. Each trip carries the player and optionally one puppet from the same floor. An unattended floor cannot contain red with green or green with blue. Use four binary locations. Find the minimum trips and every shortest carrying order, checking each stop. Can that minimum still be reached if red must first go upstairs before blue?"
+    ],
+    "hint": [
+      "畫出合法狀態。先分層記錄第一次到達的距離，再追查所有能得到同一最短距離的前驅。",
+      "Draw legal states. Record first distances by layers and trace all predecessors giving the same shortest distance."
+    ]
+  },
+  {
+    "id": "J-01.T-Q04",
+    "parent": null,
+    "unit": "2.1",
+    "type": "open",
+    "prompt": [
+      "陶藝材料店把相同密度的模擬黏土裝滿封閉正方體盒，邊長 6 或 12 厘米。忽略盒壁厚度和損耗。每平方厘米包材成本為 0.01 元。對相同的 1728 立方厘米訂單，求各種盒數、包材總成本及每立方厘米成本。推導一般邊長公式。若大盒包材每平方厘米單價變為小盒的 $p$ 倍，哪一種較便宜？用另一個可計算情境檢查能否據此預測零售單價。",
+      "A craft shop fills closed cubes of side 6 or 12 cm with simulated clay of identical density. Ignore wall thickness and waste. Packaging costs 0.01 per square centimetre. For the same order of 1728 cubic centimetres, compare box counts, total packaging cost and cost per cubic centimetre. Derive a general side-length formula. If the large box’s packaging rate per area is $p$ times the small box’s, when is each cheaper? Use another numerical scenario to test whether packaging alone predicts retail unit price."
+    ],
+    "hint": [
+      "將同量黏土的成本分成包材和其他項，分開看面積與體積隨邊長如何改變。",
+      "Separate packaging and other costs for equal clay volume. Track area and volume as the side changes."
+    ]
+  }
+]

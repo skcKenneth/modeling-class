@@ -1,0 +1,72 @@
+[
+  {
+    "id": "J-01.03-Q01",
+    "parent": null,
+    "unit": "1.3",
+    "type": "practice",
+    "prompt": [
+      "校園燈展將同一批薄膜分成一批形狀相似、同批等大的中空燈罩。每個的用料面積是 $ar^2$，內部容量是 $br^3$，其中 $a,b$ 固定，$r$ 為代表長度。膜厚相同，忽略接縫和損耗。做 $N$ 個時總容量是 $V$ 公升，改做 $M$ 個時總容量是多少？若 72 個共 9 公升，改做 32 個及 36 個各有多少？指出一項會破壞比例的實際情況。",
+      "The school light fair uses one fixed stock of film for hollow shades. All are similar in shape and equal in size within each batch. One shade uses area $ar^2$ and encloses $br^3$, with fixed $a,b$ and characteristic length $r$. Thickness is constant. Ignore seams and waste. A batch of $N$ has combined capacity $V$ litres. Find the total for $M$ shades. Starting with 72 shades enclosing 9 litres together, evaluate batches of 32 and 36. Identify one real condition that could invalidate the scaling."
+    ],
+    "hint": [
+      "先比較整批所用面積，再比較一個燈罩的長度和容量。最後要回到整批。",
+      "Compare total film area first, then length and capacity per shade. Return to batch totals at the end."
+    ]
+  },
+  {
+    "id": "J-01.03-Q02",
+    "parent": null,
+    "unit": "1.3",
+    "type": "open",
+    "prompt": [
+      "校園模型工場用固定體積的樹脂做相似薄殼展品。每件面積 $ar^2$，內部容量 $br^3$，用料體積近似為面積乘厚度。原來 48 件合計容量 6 公升。師傅認為尺寸越大，殼要越厚。請用至少兩個隨尺寸增加的厚度模型，比較改做 24 件的總容量。推導改變件數時的通式，判斷甚麼情況容量會增加、不變或減少，並設計一項可區分兩個模型的量測。",
+      "A school workshop makes similar thin shells using a fixed volume of resin. Each has area $ar^2$, capacity $br^3$ and material volume approximated by area times thickness. Initially 48 shells enclose 6 litres together. The maker expects larger shells to need thicker walls. Use at least two increasing thickness models to compare the capacity of 24 shells. Derive a general count-change formula, identify when total capacity rises, stays fixed or falls, and design a measurement to distinguish the models."
+    ],
+    "hint": [
+      "可把厚度倍率寫成尺寸倍率的冪。先在原尺寸校準兩個模型，再比較同一批用料。",
+      "Try a power of the length ratio for the thickness ratio. Calibrate both models at the original size before comparing equal material stocks."
+    ]
+  },
+  {
+    "id": "J-01.04-Q01",
+    "parent": null,
+    "unit": "1.2",
+    "type": "open",
+    "prompt": [
+      "設計校園動畫中兩個停站標記的間距。光點由靜止加速至每秒 36 像素，隨即減速至停下。請從有時間及速度顯示的模擬動畫自行讀取兩段資料，記來源、幀率、讀值方法及誤差。若無素材，可明確標記採用以下模擬逐幀紀錄。每秒 12 幀，兩段分開由第 0 幀計時。起步在幀 0、9、18、30 讀到速度 0、12、24、36，減速在幀 0、12、30、48 讀到速度 36、24、12、0，單位為像素每秒。先假設每段各自等加速或等減速，再改用相鄰讀數間線性變速，估算兩種間距並建議如何核對。",
+      "Space the two stop markers in a school animation. A dot starts at rest, reaches 36 pixels per second and immediately slows to rest. Collect both phases from a simulation showing time and speed. Record the source, frame rate, reading method and uncertainty. If unavailable, explicitly use these simulated frame logs. Each phase starts at frame 0 at 12 frames per second. Acceleration frames 0, 9, 18, 30 show speeds 0, 12, 24, 36. Deceleration frames 0, 12, 30, 48 show speeds 36, 24, 12, 0 in pixels per second. Estimate marker spacing first with one constant acceleration per phase, then with linear speed changes between adjacent readings. Suggest a check."
+    ],
+    "hint": [
+      "將幀數除以幀率轉成秒。在每段速度直線上，首尾平均速度乘該段時間便是位移。",
+      "Convert frames to seconds by dividing by frame rate. For a straight speed segment multiply its endpoint mean speed by the interval duration."
+    ]
+  },
+  {
+    "id": "J-01.04-Q02",
+    "parent": null,
+    "unit": "1.2",
+    "type": "open",
+    "prompt": [
+      "校園遊戲設計組正畫一個地面凸起標記的側面。除了標記間距，請提出兩個可量度的設計問題，各列決策量、目標、限制及要收集的資料。選一個用兩種輪廓試算。可採這個設計簡報。底寬 24 像素，峰高 $h$ 為 1 至 8 的整數。比較等腰三角形及頂寬 12 像素的等腰梯形。面積最多 96 平方像素，高度至少 3 像素的水平跨度須達 16 像素。哪些高度合格？怎樣檢查簡報的假設？",
+      "The school game team is drawing the side profile of a raised marker. Beyond spacing, pose two measurable design questions. Give a decision variable, objective, constraints and required observations for each. Explore one question with two profiles. You may use this brief. Both profiles have base 24 pixels and integer height $h$ from 1 to 8. Compare an isosceles triangle and an isosceles trapezoid with a 12-pixel top. Limit area to 96 square pixels and require a horizontal span of at least 16 pixels at heights of 3 pixels or more. Which heights qualify? How could the assumptions be tested?"
+    ],
+    "hint": [
+      "先區分輪廓面積和達標的水平長度。在兩條斜邊上找出高度剛好為 3 的位置。",
+      "Distinguish area from the qualifying horizontal span. Locate the points where the two slopes reach height 3."
+    ]
+  },
+  {
+    "id": "J-01.05-Q01",
+    "parent": null,
+    "unit": "1.3",
+    "type": "practice",
+    "prompt": [
+      "數學展模擬一個長方形展架，四個角按順序為 A、B、C、D。固定中心旋轉 $0^\\circ$ 至 $180^\\circ$。四腳離地距離 $a,b,c,d$ 都是角度的連續非負函數，每個角度至少三腳接地。轉半圈後對角兩腳的距離互換。小明說「轉九十度便交換兩條對角線的位置」。指出這在非正方形的問題，改用兩對相鄰腳的距離和，證明必有四腳同時接地的角度。若 $H=(a+b)-(c+d)$ 在 $0^\\circ,45^\\circ,67.5^\\circ,90^\\circ$ 依次為 0.60、0.10、−0.05、−0.20 毫米，列出由半圈開始連續三次對半縮窄的區間。若只保證兩腳接地，哪一步失效？",
+      "A maths exhibit simulates a rectangular stand with corners A, B, C, D in order. Rotate about its fixed centre from $0^\\circ$ to $180^\\circ$. Foot gaps $a,b,c,d$ are continuous nonnegative functions of angle. At least three feet touch at every angle. After a half-turn, opposite feet exchange gaps. A student claims a quarter-turn swaps the two diagonal positions. Explain the issue for a nonsquare rectangle. Use two pairs of adjacent feet to prove there is an angle with all four touching. If $H=(a+b)-(c+d)$ reads 0.60, 0.10, −0.05, −0.20 mm at $0^\\circ,45^\\circ,67.5^\\circ,90^\\circ$, list three successive bisection intervals starting from the half-turn. What fails if only two contacts are guaranteed?"
+    ],
+    "hint": [
+      "半圈後追蹤 A、B 所在的位置。用連續且由正變負的量必經零的性質，另解釋兩組相等為何足夠。",
+      "Track where A and B go after a half-turn. Use the fact that a continuous change of sign passes through zero, then explain why equality of the two sums suffices."
+    ]
+  }
+]

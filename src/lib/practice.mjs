@@ -25,4 +25,13 @@ export const groups=tasks.filter(t=>!t.parent).map(t=>({...t,parts:descendants(t
 if(groups.reduce((n,t)=>n+1+t.parts.length,0)!==tasks.length)throw Error('Detached practice components')
 export const practicePath=t=>url('core/practice/'+t.id+'/')
 export const practiceUnit=id=>url('core/practice/?unit='+encodeURIComponent(id))
-export const practiceBook=(book,section)=>url('core/practice/?q='+encodeURIComponent(book+'5-'+section+'-'))
+export function practicePrefix(book,section){
+ const key=section.split('.').map(s=>/^\d+$/.test(s)?s.padStart(2,'0'):s).join('.')
+ return book==='J'?'J-'+key+'-':'G5-'+section+'-'
+}
+export const practiceBook=(book,section)=>url('core/practice/?q='+encodeURIComponent(practicePrefix(book,section)))
+export const relatedGroups=(book,section)=>groups.filter(t=>t.id.startsWith(practicePrefix(book,section)))
+export const trainingChapters=[...new Set(groups.flatMap(t=>{
+ const match=t.id.match(/^J-(\d+)\.T-/)
+ return match?[Number(match[1])]:[]
+}))].sort((a,b)=>a-b)

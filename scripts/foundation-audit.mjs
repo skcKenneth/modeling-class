@@ -4,7 +4,7 @@ import {readFileSync} from 'node:fs'
 const hash=bytes=>createHash('sha256').update(bytes).digest('hex')
 import {refs,old,units,chapters,available,content,tasks,keyFor,byUnit,unitPath,legacyItems} from '../src/lib/foundation.mjs'
 import {byId,colors,base} from '../src/lib/course.mjs'
-import {groups,practicePath} from '../src/lib/practice.mjs'
+import {groups,practicePath,practiceBook,relatedGroups,trainingChapters} from '../src/lib/practice.mjs'
 
 const sizes={G:[4,5,4,4,5,3,6,5,4,7,7,5,4,5,5],J:[8,10,9,8,10,9,8,9,8,6]}
 const distinct=(xs,label)=>assert.equal(new Set(xs).size,xs.length,'Duplicate '+label)
@@ -66,6 +66,12 @@ export async function checkFoundation({get,pair,py,record}){
    const experiment=JSON.parse(readFileSync('scripts/notebooks/'+String(unit.chapter).padStart(2,'0')+'.json','utf8').replace(/^\uFEFF/,''))[l.id]
    for(const [tag,k] of [['inputs','control'],['calculation','compute']])
      assert.equal(code.find(c=>c.id===tag).source.join('').trim(),experiment[k].trim())
+   const textByCell=Object.fromEntries(nb.cells.map(c=>[c.id,c.source.join('')]))
+   for(const [tag,k] of [['prediction','predict'],['parameters','change'],['reference-reading','baseline'],['rule','bridge'],['transfer','challenge'],['interpretation','interpret'],['pitfall','pitfall']]){
+     if(!experiment[k]&&k==='bridge')continue
+     assert(experiment[k].every(s=>textByCell[tag].includes(s)),id+' stale lab guidance '+k)
+   }
+   if(/["']xy["']/.test(l.code))assert(textByCell.reference.includes('xy 1 4'),id+' missing coordinate guide')
    assert(!/(teacher|answerKey|solution|modeling-class-ops|[A-Za-z]:\\\\Users\\\\)/i.test(JSON.stringify(nb.metadata)),id+' notebook privacy')
    for(const doc of ['beamer-'+l.id+'.pdf','lecture-notes-'+l.id+'.pdf','latex-'+l.id+'.zip']){
      assert(html.includes('href="'+base+dir+doc+'"'),id+' missing download '+doc)
@@ -93,7 +99,17 @@ export async function checkFoundation({get,pair,py,record}){
  distinct(taskIds,'task ID');distinct(prompts,'practice prompt')
  const bank=get('core/practice/index.html')
  const bankIds=[]
+ const bookIndex=get('core/books/index.html')
+ const sourceLinks=[...refs,...trainingChapters.map(n=>({book:'J',section:n+'.T'}))]
+ const indexed=new Set()
+ for(const {book,section} of sourceLinks){
+   const related=relatedGroups(book,section)
+   if(!related.length)continue
+   assert(bookIndex.includes('href="'+practiceBook(book,section)+'"'),book+' '+section+' missing practice link')
+   for(const t of related)indexed.add(t.id)
+ }
  for(const t of groups){
+   if(/^(?:G5-\d+\.|J-)/.test(t.id))assert(indexed.has(t.id),t.id+' not in book index')
    assert(bank.includes('href="'+practicePath(t)+'"'),t.id+' missing from practice list')
    const doc=get('core/practice/'+t.id+'/index.html')
    assert(doc.includes('href="'+unitPath(t.unit)+'"'),t.id+' lesson link')

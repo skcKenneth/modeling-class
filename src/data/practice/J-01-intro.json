@@ -1,0 +1,142 @@
+[
+  {
+    "id": "J-01.01-Q01",
+    "parent": null,
+    "unit": "1.1",
+    "type": "open",
+    "prompt": [
+      "為學校開放日的七個小問題各寫一張建模卡。每張寫明誰作決定、可改動或待估的量、所需資料和單位、可做的一次觀察或試驗。用兩個簡單方法計算或估計，指出差異來自哪個假設，最後寫一句有條件的建議。七張卡的數據全為模擬，各自獨立。",
+      "Prepare a modelling card for each of seven independent school open-day tasks. On each card identify the decision maker, what can change or needs estimating, data and units, and one observation or test. Calculate or estimate by two simple methods, identify the assumption behind any difference and finish with conditional advice. All data are synthetic."
+    ],
+    "hint": [
+      "先補完「誰會因這個數字而改變甚麼安排」這句話。若兩種算法得出相同數字，可改一項條件試試。",
+      "Complete the sentence “Who would change which arrangement because of this number?” If the methods agree, vary one condition."
+    ]
+  },
+  {
+    "id": "J-01.01-Q01-P01",
+    "parent": "J-01.01-Q01",
+    "unit": "1.1",
+    "type": "open",
+    "prompt": [
+      "圖書館要把同款書籤收進每盒最多 20 張的紙盒。老師在原有書籤中隨機標記 24 張，放回混勻後抽 40 張，其中 6 張有標記。放回樣本後全批淨重 492 克，另知同款 12 張重 36 克。用標記比例及重量各估總張數，判斷八盒夠不夠。指出要重測的量及一項可能令估計失準的因素。",
+      "A library packs identical bookmarks into boxes holding at most 20 each. A teacher marks 24 existing bookmarks at random, returns and mixes them, then draws 40 of which 6 are marked. After returning the sample, the batch weighs 492 g net. Twelve of the same design weigh 36 g. Estimate the count by marked share and by weight. Would eight boxes suffice? Identify a quantity to recheck and one possible source of error."
+    ],
+    "hint": [
+      "標記沒有增加書籤總數。分別問抽樣比例能否代表整箱，以及單張重量是否穩定。",
+      "Marking adds no bookmarks. Ask whether the sample share represents the batch and whether mass per bookmark is stable."
+    ]
+  },
+  {
+    "id": "J-01.01-Q01-P02",
+    "parent": "J-01.01-Q01",
+    "unit": "1.1",
+    "type": "open",
+    "prompt": [
+      "開放日印刷組按套預留重印點數，普通版和摺頁版各 50 套。先前試印時兩版各印 50 套，分別有 2 套和 8 套需要重印。每次重印用 15 點，每套最多重印一次。假設重印比例不變，在預期點數上加兩成備用。比較兩版合計平均攤分與分版攤分，每套各記多少點？若改印普通版 20 套、摺頁版 80 套，舊的合計平均額還夠嗎？",
+      "The printing team plans reprint credits per set for 50 standard and 50 folded sets. Trials of 50 each needed 2 and 8 reprints respectively. A reprint costs 15 credits and each set can be reprinted at most once. Assume unchanged reprint shares and add a 20% reserve to expected credits. Compare one pooled allocation per set with separate rates. If the mix changes to 20 standard and 80 folded, is the old pooled allowance enough?"
+    ],
+    "hint": [
+      "先算每種版式平均每套所需的重印點數。改變印量組合時，分清預期使用量和加了備用額的計劃量。",
+      "Find expected reprint credits per set by design. When the mix changes, distinguish expected use from the planned allowance with its reserve."
+    ]
+  },
+  {
+    "id": "J-01.01-Q01-P03",
+    "parent": "J-01.01-Q01",
+    "unit": "1.1",
+    "type": "open",
+    "prompt": [
+      "攤位要用同一批印章，每枚預計蓋 45 次。隨機試用五枚，在相同紙張及壓力下，首次印不清前各完成 (40,42,44,46,78) 次清晰印記。用平均數和排序後的中間值描述典型壽命。若每枚只用一次活動且不可補墨，樣本中有多少枚能完成任務？提出再試方法及給攤主的建議。",
+      "A booth needs 45 clear impressions per stamp from a single batch. Five randomly selected stamps on identical paper under equal pressure produce (40,42,44,46,78) clear impressions before their first faint print. Compare the mean and the middle sorted value as estimates of typical life. With no refills during the event, how many tested stamps could complete the task? Propose a follow-up test and advise the booth organiser."
+    ],
+    "hint": [
+      "把每枚都和要求比較，再問最大的讀數會如何拉動兩個代表值。先定義甚麼叫印不清。",
+      "Compare every stamp with the requirement, then ask how the largest reading affects each summary. Define a faint impression first."
+    ]
+  },
+  {
+    "id": "J-01.01-Q01-P04",
+    "parent": "J-01.01-Q01",
+    "unit": "1.1",
+    "type": "open",
+    "prompt": [
+      "舞台組要把音效對準投影光點的最高處。模擬影片在 0、1、2、3、4 秒時，光點距畫面底部分別為 5、12、15、14、9 格。比較只看整秒畫格，與假設期間位置為 $h(t)=5+9t-2t^2$ 的兩種方法。核對公式、估計最高時刻與高度，再說明如何用更密的畫格選擇方法。",
+      "A stage team wants a sound cue at the peak of a projected dot. In a synthetic clip at 0, 1, 2, 3 and 4 seconds, heights above the lower edge are 5, 12, 15, 14 and 9 grid units. Compare reading whole-second frames with a continuous rule $h(t)=5+9t-2t^2$ on that interval. Check the rule, estimate peak time and height and explain how finer frames could test the choice."
+    ],
+    "hint": [
+      "逐一代入五個時刻。試把公式改寫成一個常數減去正數乘一個平方。平方最小時發生甚麼事？",
+      "Substitute all five times. Try rewriting the rule as a constant minus a positive multiple of a square. What happens when that square is smallest?"
+    ]
+  },
+  {
+    "id": "J-01.01-Q01-P05",
+    "parent": "J-01.01-Q01",
+    "unit": "1.1",
+    "type": "open",
+    "prompt": [
+      "答題遊戲在出現「停止輸入」提示後，仍要等候已提交的作品傳完。每份 60 單位，開始傳送前另等 1、2 或 4 秒，之後每秒傳 12 單位。可選等候窗 6、8 或 10 秒，剛好完成也算收到。比較「三種情況全收」和「至少收兩種」下的最短選擇。若速率降至每秒 10 單位，重查兩項決定。",
+      "In a quiz game, entries already submitted must finish transferring after the stop-typing cue. Each entry has 60 units, with an initial delay of 1, 2 or 4 seconds before transfer at 12 units per second. Waiting windows are 6, 8 or 10 seconds. Exact completion at the boundary counts. Compare the shortest window covering all three cases with one covering at least two. Recheck both choices at 10 units per second."
+    ],
+    "hint": [
+      "把開始前的等待和真正的傳送分開。列出每個等候窗可收到的情況，不要把個案數當成發生機會。",
+      "Separate the initial delay from transfer time. List the cases fitting each window. Case counts do not give occurrence probabilities."
+    ]
+  },
+  {
+    "id": "J-01.01-Q01-P06",
+    "parent": "J-01.01-Q01",
+    "unit": "1.1",
+    "type": "open",
+    "prompt": [
+      "器材室要安排一台投影機供六節工作坊借用，每一節都有需求，借出一節得 9 點。維修用 12 點，會錯過第一節。換機用 26 點，六節均能借出。其餘成本和期末價值均忽略。列出兩個借用安排及淨點數。若維修再多用一節，會否改選？指出一項應從器材室紀錄查證的假設。",
+      "An equipment room has demand for a projector in each of six workshop sessions, earning nine credits per loan. Repair costs 12 credits and misses session one. Replacement costs 26 credits and permits all six loans. Ignore other costs and terminal value. List the two lending schedules and their net credits. Would another missed session during repair change the recommendation? Name an assumption to check against equipment logs."
+    ],
+    "hint": [
+      "先把每節是否能借出寫成一列，再加總收入。比較時記住一次性的處理費。",
+      "List availability by session before totalling credits earned. Include each one-off intervention cost once."
+    ]
+  },
+  {
+    "id": "J-01.01-Q01-P07",
+    "parent": "J-01.01-Q01",
+    "unit": "1.1",
+    "type": "open",
+    "prompt": [
+      "開場時有 10 人等借漫畫、2 人等借地圖，全部同時到達。四個櫃位全開，每位同學只借一項，每個櫃位每分鐘服務一人。櫃位整段時間只處理指定類別。比較漫畫、地圖各兩個櫃位與漫畫三個、地圖一個。排頭可於第 0 分鐘開始。求兩方案的總候等人分鐘和最長等候，建議如何分配。寫出要從現場查核的兩件事。",
+      "At opening, ten students want comics and two want maps, all arriving together. Four desks are open. Each student borrows one item and each desk starts one loan per minute. Each desk handles only its assigned category throughout. Compare two desks per category with three for comics and one for maps. Service can begin at minute zero. Find total waiting in person-minutes and the longest wait for each plan. Recommend a split and name two things to check on site."
+    ],
+    "hint": [
+      "寫每分鐘有多少人開始辦理。只計開始前的時間，先為兩類各做一欄，再合併。",
+      "Record how many people start service each minute. Count only time before service and keep categories separate until the end."
+    ]
+  },
+  {
+    "id": "J-01.02-Q01",
+    "parent": null,
+    "unit": "1.1",
+    "type": "open",
+    "prompt": [
+      "向同學舉兩個或三個校園例子，解釋為何單靠直覺會作錯決定。每例要交代背景、誰能改動甚麼、量度目標和所需資料。先用一個簡略估算，再加回一項容易忽略的限制，用你自訂並標明為模擬的數字比較結果。說明怎樣用結果作決定及如何核對。可從節目時間、展板排版或圖書館座位靈感出發。",
+      "Give classmates two or three school examples showing why intuition can mislead. For each, state the setting, who controls what, a measurable goal and the necessary data. Begin with a rough estimate and restore one easily missed constraint. Compare results using your own clearly labelled synthetic numbers. Explain the decision and how to check it. Programme timing, display layouts or library seating can serve as starting points."
+    ],
+    "hint": [
+      "先問只看總數會漏掉甚麼，再找一個會令建議改變的小例。交代量度單位。",
+      "Ask what a total alone could hide, then construct a small example that changes the advice. State units."
+    ]
+  },
+  {
+    "id": "J-01.06-Q01",
+    "parent": null,
+    "unit": "1.2",
+    "type": "comprehensive",
+    "prompt": [
+      "回看七張建模卡，為書籤總量、重印備用點數、印章壽命、光點最高時刻、遊戲傳送等候窗、投影機維修與更換、借用櫃位分配各寫一行計劃。每行列決策者、目標、限制、未知量及單位、兩種方法、觀察與驗證步驟、失效時怎樣修訂。再以櫃位為例寫一份短論文。模擬開場有漫畫及地圖兩隊，人數可能為 (9,3) 或 (6,6)，全員同時到。共四個櫃位，每個櫃位每分鐘服務一人，首批即辦，只計開始前的等候。事前可把四個櫃位固定分給兩隊，每隊至少一個，或用單隊共用四個櫃位，後者另加相當於 3 人分鐘的培訓成本。兩情境都要查，選最壞情境下總等候人分鐘加培訓成本最小的安排。列逐分鐘核對及何種培訓成本會改變建議。",
+      "Revisit the seven modelling cards. Plan one row each for bookmark totals, reprint reserves, stamp life, peak time of a projected dot, game transfer windows, projector repair versus replacement and loan desk allocation. Each row needs a decision maker, goal, limits, unknowns with units, two methods, observation and validation steps and a revision if a check fails. Write a short paper on the desks. Synthetic opening demand for comics and maps is either (9,3) or (6,6), all arriving together. Each of four desks serves one person per minute, starting immediately. Count only waiting before service. Before demand is known, assign all desks permanently across the two queues with at least one each, or pool all four for a single line at an extra training cost equivalent to three person-minutes. Choose the plan minimising the larger of the two total waits plus training cost. Include a minute-by-minute check and the training cost at which advice changes."
+    ],
+    "hint": [
+      "同一排班要接受兩種人數測試。把各分鐘開始辦理的人數乘該分鐘數，逐項相加。再用每分鐘仍未開始的人數核對。",
+      "Test the same staffing plan under both demand mixes. Sum the number starting each minute times the minute index. Cross-check using those still waiting in each interval."
+    ]
+  }
+]

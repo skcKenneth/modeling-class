@@ -1,0 +1,268 @@
+[
+  {
+    "id": "G5-1.2-P-01",
+    "parent": null,
+    "unit": "4.1",
+    "type": "open",
+    "prompt": [
+      "課室有 60 個工作位，連續六週同日同時的使用數為 (10,18,30,46,58,54)，首週記 $t=0$。畫出用量對週次及相鄰差 $x_{t+1}-x_t$ 對起始週次的兩幅圖，描述走勢。建立兩條從 10 一直推進的遞推式。甲每週增加觀察到的平均週差，乙每週填補尚空位置的四分之一。比較第 1 至 5 週的平均絕對誤差，並指出各模型未能解釋的現象。全部數據為模擬，模型可取小數。",
+      "A room has 60 workstations. Six weekly snapshots taken at the same time show (10,18,30,46,58,54) in use, starting at $t=0$. Plot occupancy against week and adjacent change $x_{t+1}-x_t$ against its starting week. Describe the pattern. Build two recurrences starting at 10 and running without resets. A adds the observed mean weekly change. B fills one quarter of the remaining spaces each week. Compare mean absolute error for weeks 1–5 and identify what each misses. Data are synthetic and model values may be fractional."
+    ],
+    "hint": [
+      "六個讀數之間有幾個間隔？先畫帶正負號的變化圖。每週的誤差取預測與觀察之差的絕對值再平均。",
+      "How many gaps separate six readings? Keep signed changes on the second plot. Average the absolute differences between each prediction and observation."
+    ]
+  },
+  {
+    "id": "G5-1.2-P-02",
+    "parent": null,
+    "unit": "4.1",
+    "type": "open",
+    "prompt": [
+      "校園聲音地圖累計已上架錄音，模擬月末數由第 0 至 7 月為 (16,24,36,54,81,100,119,134)。只以第 0、4 月的值分別校準固定月增量和固定正倍率的兩個遞推模型。從第 0 月逐月推進，畫一張原數據與兩條預測同軸圖，標明第 4 月後留作檢驗。分別算第 1 至 4 月及第 5 至 7 月的平均絕對誤差。哪個模型較適宜作短期預測？說明一項仍需查證的假設。",
+      "A school sound map has synthetic cumulative counts of published recordings (16,24,36,54,81,100,119,134) at months 0–7. Use only months 0 and 4 to calibrate two recurrences with a constant monthly increment or a constant positive multiplier. Run forward from month 0. Plot observations and both prediction series on shared axes, marking the holdout after month 4. Compare mean absolute error separately for months 1–4 and 5–7. Which model would you use for a short forecast? Name an assumption needing more evidence."
+    ],
+    "hint": [
+      "四次更新須把首值送到第 4 月。倍率可連續開兩次平方根求得。檢驗期不可改用觀察值重啟模型。",
+      "Four updates must connect the initial value to month 4. Two successive square roots can recover the multiplier. Do not restart from observed values during the holdout."
+    ]
+  },
+  {
+    "id": "G5-1.2-P-03",
+    "parent": null,
+    "unit": "4.2",
+    "type": "open",
+    "prompt": [
+      "固定 120 名讀書會會員，初時 24 人知道新書投票消息，首日再有 12 人知道。已知者不會忘記。甲假設每天新增量正比於當日開始時已知人數與未知人數的乘積，乙假設每天由公告通知固定比例的未知者。為兩模型校準係數，求第 2、3 日結束時的已知量。對任意起點從 0 到 120，分別找出令單步既不倒退又不越界的非負常數範圍。若最初無人知道，兩個機制有何分別？數據為模擬，預期人數可取小數。",
+      "In a fixed reading club of 120 members, 24 initially know of a book ballot and 12 more learn on day one. Nobody forgets. In A, the daily gain is proportional to the product of informed and uninformed counts at the start of the day. In B, a bulletin reaches a fixed share of the uninformed each day. Calibrate both, then predict informed counts at the end of days 2 and 3. For every starting value from 0 to 120, find each model’s range of nonnegative constants ensuring one step never decreases or exceeds 120. How do the mechanisms differ from a zero start? Data are synthetic and expected counts may be fractional."
+    ],
+    "hint": [
+      "先由首日新增量定係數。要求下一步的新增量不能大於當日開始仍未知的人數。端點須分開檢查。",
+      "Use the first gain to determine each constant. The next gain cannot exceed the starting uninformed count. Check endpoints separately."
+    ]
+  },
+  {
+    "id": "G5-1.2-P-04",
+    "parent": null,
+    "unit": "4.3",
+    "type": "open",
+    "prompt": [
+      "校園 96 部平板只用舊版或新版畫圖介面。一次工作坊把其中 16 部切到新版，記為第 0 週，之後沒有增減平板或退回舊版。每週安排升級，甲每次轉換尚用舊版的四分之一，乙每次最多轉換 20 部，有名額就用盡。為兩方案寫同步更新兩組數量的遞推，證明總量和非負性，列到第 5 週。何時首次預計至少 72 部已轉換？若只觀察首週末，能否判斷是哪種安排？這是合成規劃，比例方案可用小數預期值。",
+      "A school fleet of 96 tablets uses either an old or a new drawing interface. A one-off workshop switches 16 to the new version at week 0. There are no additions, removals or reversals. Each week plan A switches a quarter of those still on the old version. Plan B switches up to 20, using all available slots if possible. Form coupled updates for both groups under each plan, prove conservation and nonnegativity and tabulate through week 5. When are at least 72 first expected to have switched? Does observing the end of week one distinguish the plans? This synthetic exercise permits fractional expectations for the proportional plan."
+    ],
+    "hint": [
+      "從工作坊結束後的兩組數量出發。先由同一個週初狀態決定轉換量，再同時從一組扣除及向另一組加上。",
+      "Start from the two counts after the workshop. Compute the transfer from a single opening state, then subtract it from one group and add it to the other simultaneously."
+    ]
+  },
+  {
+    "id": "G5-1.2-P-05",
+    "parent": null,
+    "unit": "4.2",
+    "type": "open",
+    "prompt": [
+      "課外電台以非負分數 $x$ 量度每月節目活躍度。試用 $F(x)=x+k(40-x)(x-10)$ 預計下一月，起點限 $0\\le x\\le60$，先取 $k=1/50$。找平衡點，分析各區間升降，並推斷從 2、10、20、40、50 起步的走勢。原式會否給出不合理結果？比較修正版 $G(x)=\\max(0,F(x))$ 的平衡點及長期行為。最後改取 $k=1/10$，用一個起點測試「由 10 至 40 之間起步必不超過 40」。這套指標是合成示例，容許小數。",
+      "A school radio club tracks a nonnegative monthly activity score $x$. Predict the next month with $F(x)=x+k(40-x)(x-10)$ for starts $0\\le x\\le60$, initially $k=1/50$. Find fixed points, analyse the direction of change by interval and describe trajectories starting at 2, 10, 20, 40 and 50. Can the rule produce an invalid result? Compare fixed points and long-run behaviour with the revision $G(x)=\\max(0,F(x))$. Then set $k=1/10$ and use a starting value to test whether all starts between 10 and 40 stay at or below 40. The score is synthetic and may be fractional."
+    ],
+    "hint": [
+      "比較更新值與目前值，再比較更新值與 40。若原式離開分數的定義範圍，指出第一次失效，再分析修正版。",
+      "Compare the update with the current score and then with 40. If the original leaves the score domain, identify the first failure before analysing the revision."
+    ]
+  },
+  {
+    "id": "G5-1.2-P-06",
+    "parent": null,
+    "unit": "4.1",
+    "type": "practice",
+    "prompt": [
+      "校慶大屏幕以模擬能量值控制光環。開場時有 192 點。每五分鐘結束時，系統扣去當時能量的 25%，其餘留到下一輪，期間沒有補充。能量嚴格高於 35 點才亮起。所有讀數可有小數。",
+      "The school fair display uses a simulated energy meter to power a halo. Start at 192 points. At the end of each five-minute round, deduct 25% of the current energy and carry the rest forward without a top-up. The halo lights only above 35 points. Fractional readings are allowed."
+    ],
+    "hint": [
+      "在時間軸標出開場和每個五分鐘的結束，分清扣去的比例和留下的比例。",
+      "Mark the start and the end of each five-minute round. Distinguish the fraction lost from the fraction retained."
+    ]
+  },
+  {
+    "id": "G5-1.2-P-06-a",
+    "parent": "G5-1.2-P-06",
+    "unit": "4.1",
+    "type": "practice",
+    "prompt": [
+      "用 $x_n$ 表示第 $n$ 輪結束的能量，$x_0$ 為開場值。寫初值、單輪變化量、遞推式及第 $n$ 輪的直接算式。說明為何每輪扣去同一點數會有問題。",
+      "Let $x_n$ be the energy after round $n$ and $x_0$ the opening level. Give the initial value, change per round, recurrence and a direct formula for round $n$. Explain why a constant deduction would be problematic."
+    ],
+    "hint": [
+      "先以一整份減去扣除的那一份，第二輪以第一輪結餘為基準。",
+      "Subtract the lost fraction from one whole. Base the second deduction on the first balance."
+    ]
+  },
+  {
+    "id": "G5-1.2-P-06-b",
+    "parent": "G5-1.2-P-06",
+    "unit": "4.1",
+    "type": "practice",
+    "prompt": [
+      "由開場開始列表，記輪數、分鐘、能量及光環狀態，直到第一次不亮為止。報告最後仍亮和首次不亮的檢查時刻。能量有否在某次檢查剛好等於門檻？",
+      "Tabulate round, elapsed minutes, energy and halo status from the start until the first dark reading. Give the last lit and first dark check times. Does any reading equal the threshold exactly?"
+    ],
+    "hint": [
+      "保留未四捨五入的數值作比較，找兩個相鄰的讀數夾住門檻。",
+      "Compare unrounded values. Find adjacent readings bracketing the threshold."
+    ]
+  },
+  {
+    "id": "G5-1.2-P-07",
+    "parent": null,
+    "unit": "4.1",
+    "type": "open",
+    "prompt": [
+      "沿用第 6 題屏幕，每輪仍為五分鐘。演出模式要求開場及其後每次補充前、後都嚴格介乎 60 與 120 點。每輪先損耗，再可補 0 至 32 點，容許小數。先以 25% 損耗試至少三組「開場值、固定補充量」，再考慮每輪損耗可在 25% 至 30% 任意變動。設計一個固定補充方案及一個按讀數調整的方案。各列首四輪、證明能否長期守界並說明如何選。",
+      "Use the display from Problem 6 with five-minute rounds. Performance mode requires the opening level and every reading before and after a top-up to lie strictly between 60 and 120 points. Each round loses energy first, then receives 0 to 32 points, fractions allowed. At 25% loss test at least three opening-level and fixed-top-up pairs. Then allow losses to vary freely from 25% to 30% each round. Design one fixed and one reading-based policy. Show the first four rounds for both, justify long-run compliance and recommend a policy."
+    ],
+    "hint": [
+      "把補充後的讀數放在一段區間內，分別用最小和最大保留比例查下一輪的兩端。",
+      "Enclose post-top-up readings in an interval. Test the next extremes using the smallest and largest retention fractions."
+    ]
+  },
+  {
+    "id": "G5-1.2-P-08",
+    "parent": null,
+    "unit": "4.1",
+    "type": "practice",
+    "prompt": [
+      "科學展的模擬夜光卡在關燈一刻記下亮度。每分鐘損失當時亮度的固定比例，每九分鐘恰好減半。現時讀數是原來的 3%。建立每分鐘遞推，從讀數反推經過多久。先用相鄰整分鐘夾住結果，再在任意長度時段均依同一指數規律的假設下估至 0.1 分鐘。若實際剩餘比例在 2.5% 至 3.5% 之間，時間可能落在哪個區間？",
+      "A simulated glow card at a science exhibition records its brightness when lights go out. It loses a fixed fraction of its current brightness each minute and halves exactly every nine minutes. The current reading is 3% of the initial level. Model the minute updates and infer the elapsed time. Bracket it by adjacent whole minutes, then assume the same exponential law for all durations and estimate to 0.1 minute. If the remaining fraction lies between 2.5% and 3.5%, what time interval is possible?"
+    ],
+    "hint": [
+      "設每分鐘保留比例為 $r$，先問九次連乘應等於多少。可用試算或二分法反推時間。",
+      "Let $r$ denote one-minute retention. What should nine consecutive factors give? Try successive times or bisect an interval."
+    ]
+  },
+  {
+    "id": "G5-1.2-P-09",
+    "parent": null,
+    "unit": "4.1",
+    "type": "practice",
+    "prompt": [
+      "校園投影展測試方形光幕。編號 $n=1,2,\\ldots,16$ 對應邊長 $5n$ 厘米。每次閃光的模擬能耗依序為 17、27、38、58、77、100、132、164、203、240、286、336、389、448、511、581 毫焦耳。第 1 至 13 筆用於建模，餘下三筆封存至檢驗。須把兩張圖的軸、單位及檢驗區標清楚。",
+      "The school projection fair tests square light panels. Index $n=1,2,\\ldots,16$ denotes side length $5n$ cm. Simulated energy per flash in millijoules is 17, 27, 38, 58, 77, 100, 132, 164, 203, 240, 286, 336, 389, 448, 511, 581 in order. Use observations 1 to 13 for modelling and reserve the last three for testing. Label axes, units and the test region on both graphs."
+    ],
+    "hint": [
+      "先畫出資料分界。差分會用到兩筆資料，任何用到封存值的差分都留待檢驗。",
+      "Mark the split first. Each difference uses two observations. Reserve any difference involving a held-out value for testing."
+    ]
+  },
+  {
+    "id": "G5-1.2-P-09-a",
+    "parent": "G5-1.2-P-09",
+    "unit": "4.1",
+    "type": "practice",
+    "prompt": [
+      "把能耗記為 $a_n$。先算可用的 $\\Delta a_n=a_{n+1}-a_n$，對起點 $n$ 畫散點圖。判斷整體是否近似直線，並舉一處局部例外。完成 b 的模型設定後才把封存部分補到圖上。",
+      "Write energy as $a_n$. Calculate the available $\\Delta a_n=a_{n+1}-a_n$ and plot against starting index $n$. Does the overall pattern look linear? Identify a local exception. Add the held-out differences only after fixing the model in part b."
+    ],
+    "hint": [
+      "檢查首尾差分的起點。從整體升降和相鄰波動兩方面描述。",
+      "Check the starting indices of the first and last differences. Describe both trend and local variation."
+    ]
+  },
+  {
+    "id": "G5-1.2-P-09-b",
+    "parent": "G5-1.2-P-09",
+    "unit": "4.1",
+    "type": "practice",
+    "prompt": [
+      "用建模段的差分估計直線 $mn+b$。可用 $m=\\sum(n-\\bar n)(\\Delta a_n-\\bar d)/\\sum(n-\\bar n)^2$、$b=\\bar d-m\\bar n$，其中 $\\bar d$ 為差分平均。由首筆實值出發，把預測逐步累加，寫出遞推。最後揭開封存觀測，畫出全部實值減預測的誤差對 $n$ 的圖。若每筆誤差的絕對值須不超過 5 毫焦耳，可否採用？",
+      "Fit a line $mn+b$ to the training differences. You may use $m=\\sum(n-\\bar n)(\\Delta a_n-\\bar d)/\\sum(n-\\bar n)^2$ and $b=\\bar d-m\\bar n$, with $\\bar d$ the mean difference. Start at the first observation and accumulate predicted changes, stating the recurrence. Finally reveal the held-out observations and plot observed minus predicted energy against $n$ for all cases. Is the model acceptable if every absolute error must be at most 5 mJ?"
+    ],
+    "hint": [
+      "第 $n+1$ 筆預測要使用第 $n$ 筆預測作起點。逐筆改用實值會改變測試問題。",
+      "Start prediction $n+1$ from prediction $n$. Resetting to each observation changes the test."
+    ]
+  },
+  {
+    "id": "G5-1.2-P-10",
+    "parent": null,
+    "unit": "4.1",
+    "type": "open",
+    "prompt": [
+      "科學室要預測一杯冷水放在室內後的水溫。先設計並在條件許可時進行量測，記錄室溫、水溫、時間、容器及儀器精度。若未能量測，明確標記改用以下模擬數據。室溫固定 25°C，在 0、4、8、12、16、20、24 分鐘水溫分別為 9.0、13.1、15.8、18.3、19.9、21.0、21.8°C。比較固定升溫和每次縮小一定比例溫差兩模型。只用首五筆估參，由第 16 分鐘直接預測最後兩筆。以平均絕對誤差選擇，並指出誤差來源及重測方法。",
+      "Predict how cool water warms in a school science room. Design and, where feasible, carry out measurements. Record room and water temperatures, times, container and instrument precision. If measurements are unavailable, explicitly label the following fallback data as simulated. At a constant 25°C room temperature the water reads 9.0, 13.1, 15.8, 18.3, 19.9, 21.0 and 21.8°C at 0, 4, 8, 12, 16, 20 and 24 minutes. Compare a constant rise with proportional shrinkage of the temperature gap. Estimate using only the first five readings. Predict both later readings from minute 16, select by mean absolute error and discuss error sources and replication."
+    ],
+    "hint": [
+      "先畫室溫水平線，再列表記每次距離室溫多少。檢查哪個模型能在長時間後仍給合理答案。",
+      "Draw a horizontal room-temperature line and tabulate the gap at each time. Check which long-run prediction is plausible."
+    ]
+  },
+  {
+    "id": "G5-1.2-P-11",
+    "parent": null,
+    "unit": "4.1",
+    "type": "practice",
+    "prompt": [
+      "生態角模擬集水盤每小時末排出盤內水量的 40%，其餘留到下一小時。忽略蒸發，容量足夠。盤子原本空置，第 1 小時開始時注入 75 毫升。比較此後不再加水與其後每小時開始都再注入 75 毫升兩種安排。每一列觀測都在排水後立即記錄。",
+      "In a school ecology simulation a catch tray drains 40% of its contents at the end of each hour. Ignore evaporation and assume adequate capacity. Start empty, adding 75 mL at the start of hour 1. Compare no more water with another 75 mL at the start of every subsequent hour. Record all readings immediately after drainage."
+    ],
+    "hint": [
+      "把每小時分成開始注入和結束排水兩個動作。加入的水也參與當輪排水。",
+      "Split each hour into filling at the start and draining at the end. Newly added water also drains that hour."
+    ]
+  },
+  {
+    "id": "G5-1.2-P-11-a",
+    "parent": "G5-1.2-P-11",
+    "unit": "4.1",
+    "type": "practice",
+    "prompt": [
+      "只在最初注水。定義第 $n$ 小時末的餘量 $u_n$，寫出第 1 小時末的值及其後的遞推，列出第 1 至 6 小時末的水量。",
+      "Fill only once. Define the volume $u_n$ at the end of hour $n$. Write the first end-of-hour value and the subsequent recurrence. Tabulate the readings at the ends of hours 1 through 6."
+    ],
+    "hint": [
+      "第一筆已排過一次水。",
+      "One drainage has already occurred at the first reading."
+    ]
+  },
+  {
+    "id": "G5-1.2-P-11-b",
+    "parent": "G5-1.2-P-11",
+    "unit": "4.1",
+    "type": "practice",
+    "prompt": [
+      "改在每小時開始都注水。用 $v_0=0$ 表示第一次注水前為空，寫出 $v_{n+1}$ 與 $v_n$ 的關係，列表至第 6 小時末。若把注水錯放到排水之後，第一筆會有何差異？",
+      "Now add water at the start of every hour. Starting with $v_0=0$ before the first fill, relate $v_{n+1}$ to $v_n$ and tabulate through hour 6. What first reading would result from mistakenly adding water after drainage?"
+    ],
+    "hint": [
+      "先對原餘量和新注入量求和，才取保留的部分。",
+      "Combine what remains with the new input before taking the retained fraction."
+    ]
+  },
+  {
+    "id": "G5-1.2-P-11-c",
+    "parent": "G5-1.2-P-11",
+    "unit": "4.1",
+    "type": "practice",
+    "prompt": [
+      "比較兩列何時開始分開、各自長遠趨勢及物理原因。重複注水的曲線若趨近一個定值，求該值，並以每小時注入與排出的水量作獨立檢查。",
+      "When do the two sequences first differ? Explain their long-run trends physically. If the repeated-fill curve approaches a constant, find it and check using hourly inflow and outflow."
+    ],
+    "hint": [
+      "假想某小時排水後的讀數和上一小時末相同，再看與這個讀數的距離如何改變。",
+      "Imagine identical post-drain readings in successive hours. Track the distance from that candidate value."
+    ]
+  },
+  {
+    "id": "G5-1.2-J-01",
+    "parent": null,
+    "unit": "4.2",
+    "type": "comprehensive",
+    "prompt": [
+      "四十所學校正試行共用圖書標籤。以下為自編模擬資料。由第 0 至第 7 週，已採用校數依次為 4、6、9、13、18、23、27、31。假設校數固定且沒有退出。協調員要判斷第 10 週能否達到 39 校的規劃目標。建立兩個差分模型，一個只靠尚未採用的學校，一個也受已採用比例影響。以第 0 至 4 週的四個增量作過原點最小平方擬合，解釋預測為何不超出範圍。由第 4 週一次預報至第 10 週，以第 5 至 7 週平均絕對誤差比較。若第 4 至 5 週暫停一次推廣，或各模型的參數各自調高、調低一成，決定會改變嗎？提交可重跑數表、兩語短論文及有條件的建議。另指出還要蒐集甚麼資料，才能判斷交流有沒有作用。",
+      "Forty schools are considering a shared library label. Simulated cumulative adoption in weeks 0 to 7 is 4, 6, 9, 13, 18, 23, 27 and 31 schools. Membership is fixed and adoption is permanent. Can the coordinator plan for 39 schools by week 10? Compare two difference models. One uses only remaining schools and the other also uses the fraction already participating. Fit each to the first four increments through week 4 by least squares through the origin. Justify the bounds. Forecast from week 4 through week 10 without updating and compare mean absolute errors on weeks 5 to 7. Test a pause with zero new adoptions from week 4 to 5 and, separately, each coefficient 10% above and below its estimate. Submit reproducible tables, papers in both languages and a conditional recommendation. What further evidence could test whether communication matters?"
+    ],
+    "hint": [
+      "先寫出每週仍未採用的校數。把每個模型的未知係數留在括號外，逐週計算括號內的量。保留小數到最後，規劃目標與真正點算的學校數須分開。",
+      "Write the remaining count for each week. Factor out the unknown coefficient and calculate its multiplier each week. Keep fractional forecasts until the end. Distinguish a planning threshold from a count of actual schools."
+    ]
+  }
+]
