@@ -516,5 +516,61 @@
       "先算每月扣除新增費後可減少舊欠額的部分。",
       "Find the amount directed to the old obligation after covering new usage."
     ]
+  },
+  {
+    "id": "G5-1.1-J-01",
+    "parent": null,
+    "unit": "4.1",
+    "type": "comprehensive",
+    "prompt": [
+      "學校媒體社要在模擬器中選一套功能相同的錄音設備，所有款項均用虛構點數。以下每組依次為「標價、即付點數、名義年率、月數」。A $(14600,700,4.2\\%,48)$，B $(13200,800,5.1\\%,60)$，C $(16800,950,3.9\\%,60)$，D $(15700,600,3.6\\%,48)$，E $(18100,850,4.8\\%,60)$，F $(14600,500,3.3\\%,48)$，G $(19100,900,3.0\\%,60)$，H $(12200,1000,5.0\\%,48)$。先付即付額，每月底以名義年率除 12 對舊欠額加費，再繳固定點數至剛好清零，無其他費用。即付最多 900 點，月繳最多 330 點，期限最多 60 個月。向社委提交報告，逐項列方程、驗算末期並篩選全部可行方案。比較兩個準則，一是優先早結清、同期選總支出較低者，二是只求總支出最低。若只把月限改為 310，或只把即付上限改為 1000，結論有何改變？使用未取整值判斷，顯示至兩位小數。",
+      "The school media club must choose one of eight functionally equivalent recording kits in a simulation using fictional points. Each tuple lists price, upfront payment, nominal annual rate and months. A $(14600,700,4.2\\%,48)$, B $(13200,800,5.1\\%,60)$, C $(16800,950,3.9\\%,60)$, D $(15700,600,3.6\\%,48)$, E $(18100,850,4.8\\%,60)$, F $(14600,500,3.3\\%,48)$, G $(19100,900,3.0\\%,60)$, H $(12200,1000,5.0\\%,48)$. Subtract the upfront amount first. Each month end charge the old balance at the annual rate divided by 12, then make a fixed payment to reach zero at term. There are no other fees. Caps are 900 upfront, 330 monthly and 60 months. Report to the committee with equations, terminal checks and all feasible offers. Compare two criteria, earliest settlement with lower total outlay breaking ties, and least total outlay alone. Change only the monthly cap to 310, then separately only the upfront cap to 1000. How do the decisions change? Use unrounded values for decisions and display two decimals."
+    ],
+    "hint": [
+      "起始欠額是標價扣除即付額。把每月負擔、全期總支出和結清時間分欄。先篩掉不合限制的方案，才按兩個準則排序。",
+      "Use price less the upfront payment for the initial balance. Separate monthly burden, total outlay and settlement time. Apply feasibility caps before ranking by each criterion."
+    ]
+  },
+  {
+    "id": "G5-1.1-J-02",
+    "parent": null,
+    "unit": "4.1",
+    "type": "comprehensive",
+    "prompt": [
+      "模擬校園場館計畫起初欠 180000 點，按月率 $0.45\\%$ 計費，360 個月每月底等額繳付。每期先按舊欠額計費，再繳款，目標剛好結清。繳過 96 次後可保留原計畫 K 或改用 X、Y。X 為 240 個月、名義年率 $4.2\\%$，Y 為 180 個月、名義年率 $3.6\\%$，兩者月率均為年率除 12。改計畫會在第 96 次繳後即付 2600 點，費用另付，新的固定月繳由第 97 個月開始。即付預算 3000 點，月繳上限 1140 點，無其他收支。以第 96 次剛繳後為決策時刻，完成兩小題並提交比較報告。只在顯示時取兩位小數，所有數據均屬模擬。",
+      "A simulated school venue plan starts with 180000 points due, charging $0.45\\%$ monthly over 360 equal month-end payments. Each month charge the old balance before payment and clear the debt exactly at term. After 96 payments the school may keep K or switch to X or Y. X lasts 240 months at a nominal annual $4.2\\%$ and Y lasts 180 months at a nominal annual $3.6\\%$. Divide those annual rates by 12 for monthly rates. Either switch costs 2600 points immediately after payment 96, paid separately. New payments start in month 97. The immediate budget is 3000 points and the monthly cap 1140. No other flows occur. Decide just after payment 96. Complete both parts and submit a comparison report. Round only displays to two decimals. All figures are simulated."
+    ],
+    "hint": [
+      "以切換時的欠額作共同起點。把已發生的付款、此刻另付的費用、下一期才開始的付款分開列。",
+      "Use the balance at the switch as the shared starting state. Separate past payments, immediate fees and payments beginning next period."
+    ]
+  },
+  {
+    "id": "G5-1.1-J-02-a",
+    "parent": "G5-1.1-J-02",
+    "unit": "4.1",
+    "type": "comprehensive",
+    "prompt": [
+      "推導原計畫的月繳額和第 96 次繳後欠額。另以剩餘付款反推該欠額並核對。",
+      "Derive the original payment and the balance just after payment 96. Check the balance separately from the payments still to come."
+    ],
+    "hint": [
+      "第 96 次繳後還有多少筆原定付款？把它們折回當時，折算率用原計畫的月率。",
+      "How many scheduled payments remain after payment 96? Discount them to that time using the original monthly rate."
+    ]
+  },
+  {
+    "id": "G5-1.1-J-02-b",
+    "parent": "G5-1.1-J-02",
+    "unit": "4.1",
+    "type": "comprehensive",
+    "prompt": [
+      "求 X 和 Y 月繳，與保留 K 比較。先用未折算的未來總支出，再用每月折算率 $d=0.5\\%$，把第 $k$ 月後的付款除以 $(1+d)^k$，即付費不折算。需要改計畫嗎？另各自只把月繳上限改為 1100 點，或只把折算率改為每月 $0.6\\%$。哪些建議改變？",
+      "Find payments under X and Y and compare both with keeping K. First minimise undiscounted future outlay. Then use monthly discount $d=0.5\\%$, dividing each payment due $k$ months later by $(1+d)^k$ and leaving the immediate fee undiscounted. Should the school switch? Separately change only the monthly cap to 1100 points or only the monthly discount to $0.6\\%$. Which recommendations change?"
+    ],
+    "hint": [
+      "保留計畫剩下的期數與兩個新期限不同。把費用寫在第零期，其後付款按相同決策時刻比較。",
+      "The remaining term of K differs from either new term. Put the fee at time zero and compare all subsequent payments from that same date."
+    ]
   }
 ]
