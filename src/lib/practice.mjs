@@ -27,12 +27,12 @@ export function descendants(t){return (parts.get(t.id)||[]).flatMap(child=>[chil
 const reservedRows={
  'G5-2.1-P-12':[3,1], 'G5-2.1-P-17':[4,3],
  'G5-2.3-P-07':[3,2], 'G5-2.3-P-09':[3,4],
- 'G5-2.4-P-02':[1,3]
+ 'G5-2.4-P-02':[1,3], 'G5-2.5-J-01':[2,2]
 }
 function splitObservations(t){
  if(!reservedRows[t.id])return t
  const [train,n]=reservedRows[t.id]
- const triples=/\((\d+),(\d+),(\d+)\)/g
+ const triples=/\((\d+(?:\.\d+)?),(\d+(?:\.\d+)?),(\d+(?:\.\d+)?)\)/g
  const all=t.prompt.map(s=>Array.from(s.matchAll(triples),m=>m[0]))
  if(all[0].length!==n+train||all[0].join()!==all[1].join())throw Error('Check observation pairs '+t.id)
  const holdout=all[0].slice(-n)

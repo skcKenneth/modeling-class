@@ -14,6 +14,7 @@ OUT = ROOT / 'public' / 'foundation' / 'practice'
 PALETTES = {
     '4': ('孔雀霧金 × 勃艮第灰', ['peacock_gold', 'burgundy_gray'], ['#AD9152', '#526879']),
     '5': ('海鹽珊瑚', ['salt_coral'], ['#5878A6', '#C2848A']),
+    '7': ('霧藍青瓷', ['mist_porcelain'], ['#4F6D8A', '#6B9B8F']),
     '8': ('靛紫冰橙 × 勃艮第灰', ['indigo_orange', 'burgundy_gray'], ['#C0895D', '#713E50']),
     '11': ('霧藍青瓷 × 紫煙薄荷', ['mist_porcelain', 'violet_mint'], ['#6B9B8F', '#8F80AE'])
 }
@@ -928,7 +929,366 @@ my_limitation = ""''')
        '### 來源 · Source')
 
 
+def bike(md, code):
+    md('intro',
+       '單車比賽要讓不同質量的參賽者做相同的機械功。短程衝刺與勻速騎行能用同一條距離規則嗎？先替一部模型車讀儀表，再用一位車手四天的紀錄檢查你的規則。',
+       'A cycling event asks riders of different masses to do equal mechanical work. Should a sprint and a steady ride use the same distance rule? Learn to read a model cart’s meters before testing a rule on four dates for one cyclist.')
+    md('hook',
+       '模型車直線行駛，每秒記一次速率和功率。速率由 2 m/s 開始，最後也回到 2 m/s。中間跑快一點會改變路程、儀表記錄的功或終點動能嗎？先寫預測。把 peak 依次改成 3、4、5，其他讀數先保持不變。',
+       'A cart travels straight ahead. Its speed and power are recorded once per second. It starts and ends at 2 m/s. Will a higher middle speed change the distance, metered work or final kinetic energy? Predict first. Try peak values of 3, 4 and 5, holding the other readings fixed.',
+       '## 1　引入 · What can endpoints tell us?')
+    code('inputs','''prediction = ""
+peak = 4
+speed = [2, 3, peak, 3, 2]  # 米每秒 · m/s
+power = [8, 12, 18, 10, 4]  # 瓦 · W
+mass = 2                    # 公斤 · kg
+dt = 1                      # 秒 · s
+assert len(speed) == len(power) and peak >= 3''')
+    md('explore',
+       '五個讀數之間只有四段。用首尾平均估算每秒的貢獻，這等於假設兩次讀數之間由直線相連。第一秒的路程是 2.5 m，儀表記錄的功是 10 J。方括號從 0 起數，range 會在上限前停下。跟著迴圈把第二秒算一次。',
+       'Five readings span four intervals. Averaging adjacent readings assumes a straight line between them. The first second contributes 2.5 m and 10 J of metered work. Indexing starts at zero and range stops before its upper bound. Trace the second interval yourself.',
+       '## 2　探索 · Count intervals, then add')
+    code('meter','''distance = [0]
+work = [0]
+for i in range(1, len(speed)):
+    step = (speed[i-1] + speed[i]) * dt / 2
+    energy = (power[i-1] + power[i]) * dt / 2
+    distance.append(distance[-1] + step)
+    work.append(work[-1] + energy)
+    print(i, distance[-1], work[-1])  # 秒、累計米、累計焦耳 · s, cumulative m, cumulative J''')
+    md('theory',
+       r'質量 $M$ 以 kg 計，速率 $v$ 以 m/s 計，動能 $K=Mv^2/2$ 以 J 計。若水平路面上有效阻力 $F$ 恆定，傳動無損，驅動功可寫成 $Fd+(K_f-K_i)$。每秒功率讀數與速率讀數是兩個獨立的輸入欄位。這組假設讀數未必滿足恆定阻力模型。',
+       r'For mass $M$ in kg and speed $v$ in m/s, kinetic energy $K=Mv^2/2$ is in J. On level ground with constant effective resistance $F$ and lossless transmission, input work is $Fd+(K_f-K_i)$. Power and speed are separate input columns. Our invented readings need not satisfy the constant-resistance model.',
+       '## 3　理論 · Separate work and stored energy')
+    code('changes','''kinetic = [mass * v**2 / 2 for v in speed]
+changes = [b - a for a, b in zip(kinetic, kinetic[1:])]
+gains = sum(max(0, change) for change in changes)
+print(sum(changes), gains)  # 淨變化、只累加正值 · net change, gains only''')
+    md('proof',
+       r'展開 $(K_1-K_0)+(K_2-K_1)$，中間的 $K_1$ 消去。繼續相加只餘首尾。若每次負值都改成零，哪一項失去了配對？找一段減速，在圖中指出動能下跌但儀表累計功上升的時刻。',
+       r'Expand $(K_1-K_0)+(K_2-K_1)$. The two copies of $K_1$ cancel. Continuing leaves only the endpoints. Which cancellation fails if every negative change is replaced by zero? Find a slowdown where kinetic energy falls while cumulative meter work rises.',
+       '## 4　簡證 · What cancels?')
+    code('plot-work','''seconds = [i * dt for i in range(len(speed))]
+fig, ax = plt.subplots(figsize=(8.0, 3.8), dpi=132, layout="constrained")
+ax.plot(seconds, work, "o-", color=ink, lw=2, label="Meter work since start")
+ax.plot(seconds, [k - kinetic[0] for k in kinetic], "s--", color=accent,
+        lw=2, label="Change in kinetic energy")
+ax.set(xlabel="Time (s)", ylabel="Energy (J)", xticks=seconds)
+ax.legend(frameon=False, loc="upper left")
+ax.grid(axis="y", alpha=0.2)
+plt.show()
+plt.close(fig)''')
+    md('legend',
+       '讀圖時，橫軸是時間（秒），縱軸是能量（焦耳）。圓點實線代表從開始到當刻的儀表累計功，方點虛線代表相對於起點的動能變化。兩條線同由零開始，右端是否也要重合？',
+       'Read time in seconds across and energy in joules up. Solid circles trace cumulative meter work and dashed squares trace the change in kinetic energy since the start. Both start at zero. Must they meet again at the end?')
+    md('example',
+       r'另一次小車試驗有兩段路。想用 $Fd$ 預測已扣去動能變化的功 $z$。每一段都計一次，符號 $\sum$ 表示把各段的結果加起來。誤差平方和為 $\sum(z-Fd)^2=AF^2-2BF+C$，其中 $A=\sum d^2>0$、$B=\sum dz$、$C=\sum z^2$。配方得到 $A(F-B/A)^2+C-B^2/A$，故非負範圍內取最接近 $B/A$ 的值。試把第二個 z 改為負數，檢查下限。',
+       r'In a separate cart test, use $Fd$ to predict the work $z$ remaining after subtracting the kinetic change. Evaluate each term once per interval and add the results, as indicated by $\sum$. The sum of squared errors is $\sum(z-Fd)^2=AF^2-2BF+C$, where $A=\sum d^2>0$, $B=\sum dz$ and $C=\sum z^2$. Completing the square gives $A(F-B/A)^2+C-B^2/A$. Choose the nonnegative value nearest $B/A$. Try a negative second z to test the lower bound.',
+       '## 5　例題 · Fit a force without calculus')
+    code('estimate','''cart = [(2, 5), (4, 9)]  # 距離與修正後的功 · m and adjusted J
+A = sum(d**2 for d, z in cart)
+B = sum(d*z for d, z in cart)
+force = max(0, B/A)
+print(force, "N")
+print([z - force*d for d, z in cart], "J")''')
+    md('practice',
+       '獨立設計賽制。每公斤受阻力 0.30 N，起速 0，終速 6 m/s，目標功 36 kJ。列出人車總質量 60、80、100 kg 下的等功距離，先忽略動能變化再加入。把所得距離代回，檢查每列都回到目標功。說明哪項假設最值得在實地檢查。',
+       'Design an event with resistance 0.30 N per kg, starting speed zero, final speed 6 m/s and target work 36 kJ. Tabulate equal-work distances at total masses 60, 80 and 100 kg, first omitting and then including kinetic change. Substitute back to check each target. Which assumption most needs a field check?',
+       '## 6　練習 · Predict before revealing')
+    md('field',
+       r'道路紀錄取四天各自第一組連續 181 個每秒讀數。每組覆蓋 180 秒，按上面方法計算路程 d 和功 Y。另給 $q=(v_f^2-v_i^2)/2$，單位 J/kg。實際質量未知。先假設 80 kg，僅用首兩天分別為 $Fd$ 和 $Fd+Mq$ 估計 F。此處阻力由資料決定。先記下兩個模型各自對末兩天的預測。',
+       r'Each day contributes its first run of 181 consecutive one-second readings, covering 180 seconds. Distance d and work Y use adjacent averages as above. Also given is $q=(v_f^2-v_i^2)/2$ in J/kg. Actual mass is unknown. Assume 80 kg and fit F separately for $Fd$ and $Fd+Mq$ using only the first two days. Estimate resistance from the data here. Record both predictions for each remaining day.')
+    code('trial-work','''training = [(1055.206, 18.831556, 29139), (1085.455, 29.103888, 38444.5)]
+held_inputs = [(944.962, 16.46571), (1134.2875, 13.1512995)]
+my_predictions = []
+def fit_and_predict(data, inputs, assumed_mass, include_change):
+    # 在此填入你的校準與預測 · Add your fit and predictions here
+    pass''')
+    md('observed-rows',
+       '距離 944.962、1134.2875 m 對應的儀表記錄為 24804、44745.5 J。',
+       'For 944.962 and 1134.2875 m the meter readings are 24804 and 44745.5 J, respectively.')
+    md('check',
+       r'以兩次預測的平均絕對誤差 $\sum|Y-\widehat Y|/2$ 比較。改用 60 和 100 kg，各自重擬合。若交換校準日與檢驗日，排序是否穩定？提交附程式、圖、表的短論文，分開討論預測準確度及跨車手公平性的證據。',
+       r'Compare mean absolute errors $\sum|Y-\widehat Y|/2$ for the two predictions. Refit at 60 and 100 kg. Does swapping training and test days preserve the ranking? Submit a short paper with code, a figure and a table. Discuss predictive accuracy and evidence for fairness across riders separately.',
+       '### 核對與提交 · Check and submit')
+    code('report','''my_distances = []
+my_errors = []
+my_conclusion = ""
+my_missing_evidence = ""''')
+    md('source',
+       '改編自 Giordano 等第五版第 2.5 節專題 1，印頁 104。小車為模擬。道路摘要來自 [Inria 單車資料](https://inria.github.io/scikit-learn-mooc/python_scripts/datasets_bike_rides.html)，同一車手於 2020 年 8 月 18、20、26 日及 9 月 13 日的紀錄。',
+       'Adapted from Giordano et al., fifth edition, section 2.5, project 1, printed page 104. The cart is simulated. Road summaries use [Inria ride data](https://inria.github.io/scikit-learn-mooc/python_scripts/datasets_bike_rides.html) for one rider on 18, 20 and 26 August and 13 September 2020.',
+       '### 來源 · Source')
+
+
+def pooling(md, code):
+    md('intro',
+       '明明還有空位，為甚麼一封信也要退回？先在兩個小信箱做實驗，再研究展卡收集站。你會用枚舉核對平均數，並嘗試證明一個對任何班數都成立的結論。',
+       'Why might a letter come back when there is still space? Experiment with two mailboxes, then design a class exhibit desk. Use enumeration to check an average and seek a proof that works for any number of classes.')
+    md('hook',
+       '左、右兩個信箱各收一封信。每位同學寄一封，各自獨立擲公平硬幣選箱，滿箱就退回。兩位同學是否一定能寄出兩封？三人時又如何？先寫下預測。以下試驗只用 2 至 6 人，方便逐行追蹤。',
+       'Left and right mailboxes hold one letter each. Each pupil independently flips a fair coin to choose a box. A full box returns the letter. Will two pupils always send both letters successfully? What about three? Predict before running. Use 2 to 6 pupils in this experiment to keep the list small.',
+       '## 1　引入 · A full box beside an empty one')
+    code('inputs','''prediction = ""
+letters = 3
+assert 2 <= letters <= 6''')
+    md('explore',
+       'product 會列出所有按寄件人次序排列的選擇。例子 LLR、LRL、RLL 都有兩封投左，卻是三個不同結果。用第一、最後及中間任一行檢查箱內實收量。把 letters 改成 2 和 4 再比較。',
+       'The product function lists all choices in sender order. LLR, LRL and RLL have two letters on the left but are three distinct outcomes. Inspect the first, last and one middle row. Try 2 and 4 letters as well.',
+       '## 2　探索 · Count ordered choices')
+    code('choices','''from itertools import product
+routes = list(product("LR", repeat=letters))
+rows = []
+for route in routes:
+    left = route.count("L")
+    right = letters - left
+    kept = min(left, 1) + min(right, 1)
+    rows.append((left, kept))
+    if len(rows) <= 4 or len(rows) == len(routes):
+        print("".join(route), left, right, kept)
+print(len(rows))''')
+    md('theory',
+       r'令 $X$ 為左箱收到的投遞數。實收量是 $g(X)=\min(X,1)$。把數值按出現次數加權平均得到期望。先取平均再套上容量限制，會保留「空箱」的機會嗎？圖中左面畫投遞數，右面畫兩箱合共的實收數。',
+       r'Let $X$ count arrivals at the left box. The number kept there is $g(X)=\min(X,1)$. The expectation weights each value by its frequency. Would applying the capacity limit to the average preserve the chance of an empty box? The left plot shows arrivals and the right plot shows total letters kept.',
+       '## 3　理論 · Average after applying the limit')
+    code('average','''size = len(rows)
+mean_left = sum(x for x, kept in rows) / size
+mean_kept_left = sum(min(x, 1) for x, kept in rows) / size
+mean_total = sum(kept for x, kept in rows) / size
+print(mean_left, min(mean_left, 1), mean_kept_left, mean_total)''')
+    code('plot-work','''from collections import Counter
+arrivals = Counter(x for x, kept in rows)
+totals = Counter(kept for x, kept in rows)
+fig, axes = plt.subplots(1, 2, figsize=(8, 3.8), dpi=132, layout="constrained")
+for axis, counts, values, title, color, hatch in [
+    (axes[0], arrivals, range(letters+1), "Arrivals at left box", ink, ""),
+    (axes[1], totals, range(3), "Letters kept in both boxes", accent, "//")]:
+    axis.bar(values, [counts[x]/size for x in values], color=color,
+             edgecolor="white", hatch=hatch, width=0.72)
+    axis.set(xticks=list(values), ylim=(0, 1), xlabel=title, ylabel="Probability")
+    axis.set_axisbelow(True)
+    axis.grid(axis="y", alpha=0.2)
+plt.show()
+plt.close(fig)''')
+    md('legend',
+       '兩圖的橫軸都是信件數，縱軸是概率。左圖實色柱數投往左箱的信，右圖斜紋柱數兩箱合共收下的信。先指着左圖的零，再找右圖的零。為甚麼兩處柱高不同？',
+       'Both panels show letter counts across and probability up. Solid bars count arrivals on the left. Hatched bars count letters kept by both boxes together. Find zero in each panel. Why do the bars differ in height?')
+    md('proof',
+       r'把第 i 行的兩箱實收量記為 $a_i,b_i$。先逐行相加再求平均，等於先分兩欄各自求平均再相加，因為 $\sum(a_i+b_i)=\sum a_i+\sum b_i$。這個等式有用到兩箱的實收量獨立嗎？用「左箱空」時右箱的情況回答。',
+       r'Write the accepted counts in row i as $a_i,b_i$. Averaging row totals equals adding the two column means because $\sum(a_i+b_i)=\sum a_i+\sum b_i$. Did this require independence of the two accepted counts? Consider what happens on the right if the left box is empty.',
+       '## 4　簡證 · Two columns, one average')
+    md('example',
+       r'左箱只能收 0 或 1。它空著恰好是每封都投右箱，概率為 $(1/2)^n$。所以左箱的期望實收量為 $1-(1/2)^n$。用左右對稱核對兩箱平均數。想一想，如果每箱可收兩封，為甚麼只算空箱就不夠？',
+       r'The left box keeps zero or one. It stays empty exactly when all n letters go right, with probability $(1/2)^n$. Thus the expected count kept on the left is $1-(1/2)^n$. Use symmetry to check the total. If each box could keep two, why would its empty probability alone be insufficient?',
+       '## 5　例題 · Count the empty cases')
+    code('compare','''from fractions import Fraction
+one_box = 1 - Fraction(1, 2)**letters
+both = 2 * one_box
+print(one_box, both, both / letters)
+assert float(both) == mean_total''')
+    md('practice',
+       r'展卡收集站有兩種方案，每班交一張，每班獨立等可能選一格，滿格不能轉投。甲有 $2m$ 個單格，乙有 $m$ 個雙格，每雙格收至多兩張。先令班數 $n=5$、$m=4$，為每種方案枚舉實收張數分布，檢查各自總概率為 1，再以期望實收張數除以 n 比較效率。',
+       r'Each class submits one exhibit card, independently choosing a slot uniformly with no retries. A has $2m$ single slots. B has $m$ double slots holding up to two each. Use $n=5$ classes and $m=4$. Enumerate the accepted-count distribution for each design, check each sums to one and compare expected counts divided by n.',
+       '## 6　練習 · Does pooling help?')
+    code('trial-work','''def card_counts(classes, slots, capacity):
+    # 用 product(range(slots), repeat=classes) 逐行累計
+    # Accumulate one row at a time with product(range(slots), repeat=classes)
+    pass''')
+    md('submit',
+       r'對所有正整數 n、m 推導兩個效率公式。嘗試把甲相鄰的單格圈成一組，說明這樣的分組選擇是否符合乙的抽法。逐種來卡情形比較，找出所有等號情況。特別檢查 $m=1$ 和 $n=1$。提交分布表、程式、證明和一項現實限制。',
+       r'Derive both efficiencies for all positive integers n and m. Pair adjacent single slots in A. Does the resulting choice of group follow the rule for B? Compare outcomes for each arrival pattern and find all equality cases. Check $m=1$ and $n=1$ explicitly. Submit distributions, code, a proof and one practical limitation.',
+       '### 提交 · Submission')
+    code('report','''my_efficiencies = []
+my_equality_cases = ""
+my_limitation = ""''')
+    md('source',
+       '改編自姜啟源、謝金星、葉俊《數學模型》第五版第 8.1 節復習題 1，印頁 281。信箱和展卡均為假設情境。',
+       'Adapted from Jiang, Xie and Ye, Mathematical Models, fifth edition, section 8.1, review problem 1, printed page 281. The mailboxes and exhibit cards are hypothetical.',
+       '### 來源 · Source')
+
+
+def spinner(md, code):
+    md('intro',
+       '一個活動會重複多少次，跟它最終得到哪個結果，是兩個不同問題。先用工作坊的抽色卡示範，然後分析數學社兩個轉盤的計分規則。',
+       'How often an activity repeats and which result it eventually gives are different questions. Study a workshop colour draw before analysing the maths club’s two spinners.')
+    md('hook',
+       '袋中有六張卡。抽到綠色就選海報，紅色就選模型，其餘顏色要放回、混勻再抽。每次抽取獨立且等可能。若抽了十次還沒決定，下一次選中海報的機會會變嗎？試把綠卡由兩張改成一張或五張，紅卡保持一張。',
+       'A bag holds six cards. Green selects a poster, red selects a model and any other colour means replace, mix and draw again. Each draw is independent and uniform. If ten draws have failed to decide, does the chance of a poster on the next draw change? Vary the green count from two to one or five and keep one red.',
+       '## 1　引入 · Can a decision take forever?')
+    code('inputs','''prediction = ""
+green = 2
+red = 1
+total = 6
+assert 0 < green <= total - red
+again = total - green - red''')
+    md('explore',
+       '開始時尚未決定的概率是 1。只有這部分會進入下一輪。先手算第二輪才抽到綠卡的概率，跟下面第 2 行的新增值核對。Fraction 保留分數，打印時四欄依次為輪數、新增海報、新增模型及餘下未決概率。',
+       'Initially all probability is undecided. Only that part reaches the next round. Compute the chance of first drawing green on round two and check the increment in row two. Fraction keeps exact ratios. Read each line as round, new poster, new model and remaining probability.',
+       '## 2　探索 · Follow the undecided share')
+    code('paths','''from fractions import Fraction
+pending = Fraction(1)
+poster = model = Fraction(0)
+history = [(poster, model, pending)]
+for step in range(1, 9):
+    new_poster = pending * green / total
+    new_model = pending * red / total
+    pending = pending * again / total
+    poster += new_poster
+    model += new_model
+    history.append((poster, model, pending))
+    print(step, new_poster, new_model, pending)
+    assert poster + model + pending == 1''')
+    md('theory',
+       r'令單次抽到綠、紅、重抽的概率依次為 $p,q,r$。每輪由上輪的未決部分分出三份。第 k 輪後未決概率為 $r^k$，當輪新增海報概率為 $r^{k-1}p$。找出未決概率首次低於百分之一的輪數。如果圖中八輪仍未達標，試增加迴圈上限。',
+       r'Write $p,q,r$ for the probabilities of green, red and retry on one draw. Each round splits the previous undecided share three ways. After round k the unresolved probability is $r^k$, while new posters contribute $r^{k-1}p$. Find the first round with less than one percent unresolved. Extend the loop if eight rounds are insufficient.',
+       '## 3　理論 · New outcomes and cumulative outcomes')
+    code('plot-work','''rounds = range(len(history))
+fig, ax = plt.subplots(figsize=(8.2, 3.9), dpi=132, layout="constrained")
+for column, label, line, colour in [
+    (0, "Poster by now", "o-", ink), (1, "Model by now", "s--", accent),
+    (2, "Undecided", "^:", "#3B4854")]:
+    ax.plot(rounds, [float(row[column]) for row in history],
+            line, lw=2, color=colour, label=label, markerfacecolor="white")
+ax.set(xticks=list(rounds), xlabel="Draws completed", ylabel="Probability", ylim=(-0.04, 1.06))
+ax.legend(frameon=False, ncol=3, loc="lower center", bbox_to_anchor=(0.5, 1.0))
+ax.grid(axis="y", alpha=0.2)
+plt.show()
+plt.close(fig)''')
+    md('legend',
+       '橫軸是已抽次數，縱軸是概率。圓點和方點分別表示截至該輪已選海報和已選模型的累積概率，三角表示仍未決定的概率。用相鄰兩個圓點的高度差，對照表中該輪新增海報的概率。',
+       'The horizontal axis counts completed draws. Height gives probability. Circles and squares show cumulative chances of having chosen a poster and a model respectively. Triangles show the undecided share. Compare the rise between successive circles with the new poster probability for that round in the table.')
+    md('proof',
+       r'記 $S_k=p+rp+\cdots+r^{k-1}p$。用原式減去乘了 r 的一行，中間項消去，得到 $(1-r)S_k=p(1-r^k)$。只要 $0\le r<1$，重複乘 r 可讓未決比例任意小，最終海報概率為 $p/(1-r)$。若所有卡都是重抽卡，推導在哪一步失效？',
+       r'Write $S_k=p+rp+\cdots+r^{k-1}p$. Subtract r times this line from itself. The middle terms cancel, leaving $(1-r)S_k=p(1-r^k)$. For $0\le r<1$ repeated multiplication makes the unresolved share arbitrarily small. The eventual poster probability is $p/(1-r)$. Which step fails if every card demands a retry?',
+       '## 4　簡證 · Subtract two rows')
+    md('example',
+       r'若海報記 2 分，模型記負 1 分，期望分是每個終局分數乘以該終局概率後相加。先用八輪的累積結果，再把尚未決定的部分按原規則繼續分配，檢查會否得到相同的最終概率。八輪後仍未決定和得到零分有何分別？',
+       r'Give a poster 2 points and a model minus 1. The expected score adds each terminal score times its probability. Use the eight-round totals and send the unresolved part through the original rule again. Check that you recover the eventual probability. How does an undecided case differ from a score of zero?',
+       '## 5　例題 · Score only at the end')
+    code('score','''final_poster = Fraction(green, green + red)
+assert poster + pending * final_poster == final_poster
+expected = 2 * final_poster - (1 - final_poster)
+print(poster, pending, final_poster, expected)''')
+    md('practice',
+       '數學社每輪同時轉兩個互相獨立的公平轉盤，各標 1 至 4，各輪獨立。甲首輪和為 5 或 7 加 1 分，2、3 或 8 減 1 分，隨即結束。首輪和為 4 或 6 就定該和為目標，繼續轉至目標或 5 首次出現。目標先出加 1 分，5 先出減 1 分。',
+       'Spin two independent fair spinners numbered 1 to 4 each round. Rounds are independent. Under A, opening sums 5 and 7 gain 1 point, while 2, 3 and 8 lose 1 point, ending play. An opening 4 or 6 sets that sum as the target. Continue until the target or 5 first appears. Gain 1 for the target first and lose 1 for 5 first.',
+       '## 6　練習 · From a colour draw to two spinners')
+    md('task',
+       '用有序數對統計各和的頻數。按首輪和逐行記錄首輪概率、最終加減分的條件概率及聯合概率。先確認每行條件概率之和，再確認全表聯合概率之和。證明甲以概率 1 結束，求加、減分概率及期望分。',
+       'Count sums from ordered pairs. For each opening sum, tabulate its probability, conditional probabilities of eventual gain and loss and the joint probabilities. Check the conditional row totals and the grand joint total. Prove A ends with probability one and find gain and loss probabilities and expected points.')
+    code('trial-work','''from itertools import product
+pairs = list(product(range(1, 5), repeat=2))
+def outcome_row(opening_sum, pairs):
+    # 回傳首輪概率、條件概率和聯合概率 · Return opening, conditional and joint probabilities
+    pass''')
+    md('submit',
+       '乙沿用停止規則，每個終局分數反號，只有首輪 8 仍減 1 分。比較甲、乙的期望分。若乙把首輪 8 改為 0 分，期望分是否為零？提交概率表、程式及你的判斷，解釋為何同一個和在不同輪可以有不同作用。',
+       'B keeps the stopping rule and reverses each terminal score except that an opening 8 still loses 1 point. Compare expectations. If an opening 8 instead scores zero under B, is the expectation zero? Submit the table, code and reasoning. Explain how the same sum can play different roles in different rounds.',
+       '### 提交 · Submission')
+    code('report','''my_table = []
+my_expectations = []
+my_stopping_argument = ""''')
+    md('source',
+       '改編自姜啟源、謝金星、葉俊《數學模型》第五版第 8 章訓練題 6，印頁 310。工作坊和轉盤均為課堂假設情境。',
+       'Adapted from Jiang, Xie and Ye, Mathematical Models, fifth edition, chapter 8, training problem 6, printed page 310. The workshop and spinners are hypothetical classroom activities.',
+       '### 來源 · Source')
+
+
+def relay(md, code):
+    md('intro',
+       '一件作品由多個工作站接力處理。只看最後一站的成功率，會怎樣誤判整條路線？先用三站修復工作坊學會追蹤去向，再分析展覽審批。',
+       'Several workstations take turns handling an object. How could looking only at the last station’s success rate mislead us? Trace a three-station repair workshop before studying an exhibition review process.')
+    md('hook',
+       '每件作品從清潔站開始，之後可能到修補站和上色站。每站可完工、轉送或退回。試想第三站保證完工，整體完工率會是百分之百嗎？寫下預測。把第一站轉送率改成 0 或 0.75，第一站完工率保持不變，多出的轉送機會來自哪裡？',
+       'Every object starts at cleaning. It may proceed to repair and then painting. Each station can finish the job, pass it on or return it unfinished. If painting always succeeds, must every job succeed? Predict first. Change the first transfer rate to 0 or 0.75 while holding its finish rate fixed. Where do extra transfers come from?',
+       '## 1　引入 · Who reaches the final station?')
+    code('inputs','''prediction = ""
+transfer = 0.5
+assert 0 <= transfer <= 0.75
+# 完工、轉送、退回 · finish, pass on, return
+process = [(0.25, transfer, 0.75 - transfer),
+           (0.50, 0.25, 0.25),
+           (1.00, 0.00, 0.00)]
+assert all(min(row) >= 0 and abs(sum(row) - 1) < 1e-12 for row in process)
+assert process[-1][1] == 0''')
+    md('explore',
+       '三個欄位都是已到該站時的條件概率。每一行都用到達概率乘這三欄。只有轉送的部分可以進入下一站。讀下列輸出，逐行核對「到達量等於完工量、退回量及轉往下站的量之和」。',
+       'All three entries are conditional on reaching that station. Multiply each by the probability of reaching it. Only the transferred part enters the next station. Check that arrivals equal the sum of completions, returns and transfers in each line.',
+       '## 2　探索 · Follow the branches')
+    code('forward','''reach = 1.0
+track = []
+for i, (finish, send, back) in enumerate(process, start=1):
+    done_here = reach * finish
+    back_here = reach * back
+    track.append((reach, done_here, back_here))
+    print(i, reach, done_here, back_here, reach * send)
+    reach = reach * send
+assert reach == 0''')
+    md('theory',
+       r'狀態是作品目前所在的地方。如果下一步的概率只取決於目前狀態，這就是馬爾可夫鏈。完工和退回後可想像作品永遠留在該狀態，稱為吸收狀態。畫轉移矩陣時，行代表現在，列代表下一步，每行之和是 1。吸收狀態的自環不算到訪工作站。',
+       r'A state records where the object is. When the probabilities of the next step depend only on the present state, we have a Markov chain. Imagine staying forever in the finished or returned state after stopping. These are absorbing states. In a transition matrix, rows represent the present and columns the next step. Each row sums to one. Self-loops after absorption do not count as workshop visits.',
+       '## 3　理論 · States and transitions')
+    code('plot-work','''sites = [1, 2, 3]
+fig, ax = plt.subplots(figsize=(8, 3.8), dpi=132, layout="constrained")
+ax.bar([x - 0.18 for x in sites], [r for r, d, b in track], width=0.36,
+       color=ink, label="Reaches station")
+ax.bar([x + 0.18 for x in sites], [d for r, d, b in track], width=0.36,
+       color=accent, edgecolor="white", hatch="//", label="Finishes here")
+ax.set(xticks=sites, xticklabels=["Cleaning", "Repair", "Painting"],
+       ylim=(0, 1.08), ylabel="Probability from start")
+ax.legend(frameon=False)
+ax.set_axisbelow(True)
+ax.grid(axis="y", alpha=0.2)
+plt.show()
+plt.close(fig)''')
+    md('legend',
+       '由左至右是清潔、修補、上色。縱軸以全部起始作品為基準。實色柱表示到達該站的概率，斜紋柱表示在該站完工的概率。用預設設定看上色站，兩柱同高代表甚麼？',
+       'Read cleaning, repair and painting from left to right. Heights use all starting jobs as the denominator. Solid bars show arrival probabilities and hatched bars show probabilities of finishing there. With the default settings, what does equal height at painting mean?')
+    md('proof',
+       r'每件作品用三個 0 或 1 記下是否到過各站。這三個指標的和就是到訪站數，例如 $(1,1,0)$ 代表兩站。把很多作品逐行先加後平均，與先逐欄平均再相加結果相同。按各路徑概率加權也一樣，因此平均站數等於各站到達概率之和。為甚麼本題每站至多到一次很重要？',
+       r'For each object, record three indicators of whether it visited each station. Their sum counts visits. For example, $(1,1,0)$ means two. Averaging row sums gives the same result as adding column averages. This also holds with probability weights, so expected visits equal the sum of reach probabilities. Why is it important here that no station can be visited twice?',
+       '## 4　簡證 · Count visits by columns')
+    md('example',
+       '從第一站向前累計完工、退回與到訪數。再倒過來想，已在某一站時，最終完工有兩條互斥路線，即本站完工，或轉送後再完工。reversed 讓最後一站先計算。比較兩個方向的答案，留意浮點數的微小誤差。',
+       'Accumulate completions, returns and visits from the start. Then reason backwards. At any station the job can finish here or be sent on and finish later. These events are disjoint. The reversed function processes the last station first. Compare the two answers allowing tiny floating-point errors.',
+       '## 5　例題 · Compare forward and backward calculations')
+    code('compare','''finished = sum(d for r, d, b in track)
+returned = sum(b for r, d, b in track)
+visits = sum(r for r, d, b in track)
+print(finished, returned, visits)
+later = 0
+for finish, send, back in reversed(process):
+    later = finish + send * later
+    print(later)
+assert abs(later - finished) < 1e-12
+assert abs(finished + returned - 1) < 1e-12''')
+    md('practice',
+       '校內展覽申請依次經過 A、B、C、D。下列每行是到達該站時的接納、轉送、拒絕概率，只取決於該站。一經接納或拒絕就停止。畫出狀態圖，寫出包括兩個終局的轉移矩陣。從每站出發分別求平均到訪站數及最終接納和拒絕概率。計入起始站。',
+       'Exhibition applications move through A, B, C and D in order. Each row below gives acceptance, forwarding and rejection probabilities conditional only on the current station. Stop on acceptance or rejection. Draw the chain and write its transition matrix including both terminal states. For each start, compute the expected number of stations visited including the start and the eventual acceptance and rejection probabilities.',
+       '## 6　練習 · Four starting points')
+    code('trial-work','''applications = [(0.30, 0.60, 0.10), (0.40, 0.40, 0.20),
+                (0.50, 0.20, 0.30), (0.75, 0.00, 0.25)]
+def review_from(rows, start):
+    # 用 0 代表 A，依此類推 · Use 0 for A and continue in order
+    pass''')
+    md('submit',
+       '推導一般 k 站公式，假設末站不能再轉送。把 A 換成 (0.30, 0, 0.70) 重算。先預測哪些起點的結果會變，再對照程式。提交矩陣、推導、兩張起點比較表及一項容許返回前站時要修改的地方。',
+       'Derive formulas for k stations with no forwarding at the last one. Replace A by (0.30, 0, 0.70). Predict which starting points are affected and check by rerunning. Submit the matrix, derivation, both tables by start and one change needed if returning to an earlier station were allowed.',
+       '### 提交 · Submission')
+    code('report','''my_matrix = []
+my_start_tables = []
+my_boundary_check = ""''')
+    md('source',
+       '改編自姜啟源、謝金星、葉俊《數學模型》第五版第 8 章訓練題 10，印頁 311。兩組概率均為教學假設。',
+       'Adapted from Jiang, Xie and Ye, Mathematical Models, fifth edition, chapter 8, training problem 10, printed page 311. Both probability tables are teaching assumptions.',
+       '### 來源 · Source')
+
+
 LABS = {
+    "J-08.T-Q10": ("7.4", "最後一站保證成功，足夠嗎？", "Is success at the last station enough?", relay),
+    "J-08.T-Q06": ("7.1", "還沒有決定，要再轉幾次？", "How many more spins until a decision?", spinner),
+    "J-08.01-Q01": ("7.3", "還有空位，為何要退件？", "Why return a letter when space remains?", pooling),
+    "G5-2.5-J-01": ("5.1", "相同距離需要相同的功嗎？", "Does equal distance require equal work?", bike),
     "J-07.06-Q01": ("11.3", "同一疊選票，誰勝出？", "Who wins on the same ballots?", votes),
     "J-07.T-Q06": ("11.2", "抽中兩次，是兩粒紅棋嗎？", "Do two hits mean two red counters?", draws),
     "J-07.T-Q14": ("8.4", "新增一個選項會改變舊排名嗎？", "Can a new option reverse an old ranking?", ranks),

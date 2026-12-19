@@ -1,0 +1,184 @@
+[
+  {
+    "id": "J-08.01-Q01",
+    "parent": null,
+    "unit": "7.3",
+    "type": "practice",
+    "prompt": [
+      "五班各送一張展卡。甲讓每班獨立等可能選 $2m$ 個單格之一，每格收一張。乙讓每班獨立等可能選 $m$ 個雙格之一，每格最多收兩張。滿格不能轉投。以期望收卡張數除以班數 $n$ 定義效率。先枚舉 $n=5,m=4$，再對任意正整數 $n,m$ 推導兩式並比較，找出等號條件。",
+      "Five classes each submit one exhibit card. In A each class independently chooses uniformly among $2m$ single slots holding one each. In B it chooses independently and uniformly among $m$ double slots holding up to two each. No retries. Efficiency is expected cards accepted divided by the number of classes $n$. Enumerate $n=5,m=4$, then derive and compare both formulas for all positive integers $n,m$. When is there equality?"
+    ],
+    "hint": [
+      "想像把相鄰的兩個單格圈起來。同一組收到相同張數時，兩種安排各能接收多少？",
+      "Circle each adjacent pair of single slots. Given the same arrivals to a pair, how many can each design take?"
+    ]
+  },
+  {
+    "id": "J-08.02-Q01",
+    "parent": null,
+    "unit": "7.1",
+    "type": "practice",
+    "prompt": [
+      "校刊部按米預購貼紙。售出每米淨得 $a$ 點，餘下每米損失 $b$ 點，兩者皆正。需求 $R$ 非負且有密度 $f$ 和累積分布 $F$。由訂量 $q\\ge0$ 的分段收益寫期望積分，求導並證明最高點的分位數條件。取 $a=3,b=1$，需求均勻分布於 40 至 80 米時求最優訂量。若密度在某段等於零，最優量一定唯一嗎？",
+      "A school press orders sticker rolls by the metre. Net gain per metre sold is $a$ credits and loss per metre left over is $b$, both positive. Nonnegative demand $R$ has density $f$ and cumulative distribution $F$. For order $q\\ge0$, integrate the piecewise payoff, differentiate and prove a quantile condition for maximum expected gain. Solve for $a=3,b=1$ with demand uniform on 40 to 80 metres. Is the optimum always unique if density vanishes on an interval?"
+    ],
+    "hint": [
+      "先想像全部售清，再扣除多訂的影響。比較導數在臨界位置兩旁的符號。",
+      "Start from a sellout and deduct the effect of overordering. Compare derivative signs on either side of a candidate."
+    ]
+  },
+  {
+    "id": "J-08.02-Q02",
+    "parent": null,
+    "unit": "7.1",
+    "type": "practice",
+    "prompt": [
+      "美術社訂製卡套，售出每個淨得 3 點，剩餘每個損失 1 點。用未截斷常態 $N(60,8^2)$ 近似需求，密度記作 $f$、累積分布記作 $F$。由 $3q-4\\int_{-\\infty}^q(q-r)f(r)\\,dr$ 推出不含積分的期望淨收益式。求最佳實數訂量，直接比較相鄰整數及其收益。估計負需求概率並解釋模型限制。",
+      "An art club orders card sleeves with 3 credits net per sale and 1 credit lost per leftover. Approximate demand by an untruncated normal $N(60,8^2)$ with density $f$ and cumulative distribution $F$. Starting from $3q-4\\int_{-\\infty}^q(q-r)f(r)\\,dr$, remove the integral from expected net gain. Find the real optimum and directly compare the two neighbouring integers and their gains. Estimate the negative tail probability and explain this limitation."
+    ],
+    "hint": [
+      "把 $r$ 寫成平均數與偏差之和，將偏差乘密度與密度的導數比較。",
+      "Split $r$ into its mean and deviation. Compare deviation times density with the derivative of the density."
+    ]
+  },
+  {
+    "id": "J-08.02-Q03",
+    "parent": null,
+    "unit": "7.1",
+    "type": "practice",
+    "prompt": [
+      "戲劇社印即日節目表，每份成本 2 點，售價 5 點，賣剩無回收價值。需求為 10、20、30、40 份的概率依次為 0.2、0.4、0.3、0.1。可印 0 至 50 份整數。找出全部使期望淨收益最高的印量和該收益。若只計售款，選擇有何改變？",
+      "A drama club prints same-day programmes. Each costs 2 credits, sells for 5 and has no salvage. Demand of 10, 20, 30 or 40 has probabilities 0.2, 0.4, 0.3, 0.1 respectively. Choose any integer from 0 to 50. Find every maximizer of expected net gain and its value. How does the choice change if only gross receipts count?"
+    ],
+    "hint": [
+      "再多印一份時，哪些需求值會使它售出？等於零的邊際收益也要記錄。",
+      "When one more copy is printed, which demands sell it? Record zero marginal gains too."
+    ]
+  },
+  {
+    "id": "J-08.03-Q01",
+    "parent": null,
+    "unit": "7.2",
+    "type": "practice",
+    "prompt": [
+      "工作坊有 $n$ 個座位，接納 $n+q$ 人報名。每名入座者得 $a$ 點，每名到場但未能入座者扣 $b$ 點，$a,b>0$。先假定缺席數 $R$ 的分布固定在 $0,\\ldots,n$，求多接一人的期望增益和最優整數 $q\\ge0$ 的判準。再假設每位報名者各自獨立以概率 $p<1$ 缺席，重新推導。最後把固定分布改為 $[0,n]$ 上連續密度並放寬 $q$ 為實數，求最優條件。",
+      "A workshop seats $n$ and accepts $n+q$ bookings. Each person seated earns $a$ credits and each arrival turned away costs $b$, with $a,b>0$. First use a fixed law for absences $R$ on $0,\\ldots,n$. Derive the expected marginal gain and a criterion for optimal integer $q\\ge0$. Repeat if each registrant independently misses with probability $p<1$. Finally relax $q$ to a real number and use a fixed continuous absence density on $[0,n]$. Find the optimality condition."
+    ],
+    "hint": [
+      "在同一批已報名者上加一人，分開考慮新人的出席與原有座位是否已滿。",
+      "Add one person to the same list. Separate the new arrival event from whether existing attendees fill the room."
+    ]
+  },
+  {
+    "id": "J-08.03-Q02",
+    "parent": null,
+    "unit": "7.2",
+    "type": "comprehensive",
+    "prompt": [
+      "工作坊有 20 席，可多收整數 $q=0,\\ldots,10$ 個報名。入座每人得 6 點，到場卻被拒每人扣 $b=2,3,6$ 點，缺席者不計。甲假設所有報名者獨立以 0.2 概率缺席。乙假設只有首 20 人按此方式缺席，候補者必到。就每個扣分及每個模型求最高期望淨收益的 $q$ 和拒絕超過一人的概率。若該概率不得超過 0.10，重選並量化代價。交短論文、圖表及可重跑程式，建議規則並指出失效條件。",
+      "A 20-seat workshop may take $q=0,\\ldots,10$ extra bookings. Each seated person earns 6 credits, each arrival turned away costs $b=2,3,6$ and absences have no payoff. In A every registrant independently misses with probability 0.2. In B only the first 20 do so and all reserves attend. For each penalty and model maximize expected net gain and report the chance of turning away more than one. Impose a 0.10 cap on that probability, reoptimize and quantify the cost. Submit a short paper, chart, table and runnable code. Recommend a rule and state when it may fail."
+    ],
+    "hint": [
+      "對每一個 $q$ 先列缺席人數的概率表。檢查拒絕恰好一人是否觸發限制。",
+      "Build an absence table for each $q$. Check whether exactly one refusal triggers the limit."
+    ]
+  },
+  {
+    "id": "J-08.04-Q01",
+    "parent": null,
+    "unit": "8.1",
+    "type": "practice",
+    "prompt": [
+      "讀書會用虛構調查練習估計忘帶書籤的比例。每人獨立抽卡後放回。三類卡權重為 6、2、2，依次指示如實填寫、固定填 1、固定填 0，忘帶記 1。假設抽卡與是否忘帶獨立，受訪者獨立同分布且遵守指示。150 人有 57 個 1，求一般估計式及數值。若另一批 150 人只有 24 個 1，如何解讀？若沒有如實卡呢？",
+      "A book club simulates a survey about forgotten bookmarks. Each person independently draws a card and replaces it. Weights 6, 2, 2 mean answer truthfully, always write 1 or always write 0, respectively. A forgotten bookmark is coded 1. Assume independent identically distributed respondents, independent cards and compliance. Among 150 answers there are 57 ones. Derive a general estimator and evaluate it. Interpret another batch with just 24 ones in 150. What if no truth cards remain?"
+    ],
+    "hint": [
+      "按三類卡分拆填 1 的事件。先寫母體概率，再使用樣本比例。",
+      "Split a reported 1 by card type. Write its population probability before using the sample share."
+    ]
+  },
+  {
+    "id": "J-08.05-Q01",
+    "parent": null,
+    "unit": "7.2",
+    "type": "practice",
+    "prompt": [
+      "舞台飾帶每段長度獨立，採常態近似 $N(m,\\sigma^2)$，單位厘米，$m\\ge120$。每段達到 120 厘米才取一條成品，其餘全棄。分別取 $\\sigma=8,4$。由大批總用量除以合格數推導每條平均廢料，求兩個最優均長、合格率和節省量。交代求根方法和常態近似的物理限制。",
+      "Independent stage ribbons have approximate normal length $N(m,\\sigma^2)$ in cm, with $m\\ge120$. Each segment at least 120 cm gives one finished ribbon of exactly 120 cm. Discard all else. For $\\sigma=8,4$ derive waste per finished ribbon from total length and accepted count in a large batch. Find optimal means, acceptance rates and savings. Explain the root finder and the physical limit of the approximation."
+    ],
+    "hint": [
+      "標準化下限後，在非正半軸找導數變號。不要漏算整段被棄的材料。",
+      "Standardize the cutoff and bracket a derivative sign change on the nonpositive axis. Include entire rejected pieces."
+    ]
+  },
+  {
+    "id": "J-08.05-Q02",
+    "parent": null,
+    "unit": "7.2",
+    "type": "practice",
+    "prompt": [
+      "設成品長 $\\ell>0$、標準差 $\\sigma>0$、$\\lambda=\\ell/\\sigma$、$z=(\\ell-m)/\\sigma\\le0$。設 $\\Phi,\\phi$ 為標準常態累積分布及密度。若 $\\lambda>\\sqrt{\\pi/2}$，證明 $(1-\\Phi(z))/\\phi(z)=\\lambda-z$ 恰有一負根，並使 $J(z)=\\sigma(\\lambda-z)/(1-\\Phi(z))$ 在可行域全域最小。等於或低於門檻時怎樣選？解釋限制 $z\\le0$ 的角色。",
+      "Let target length $\\ell>0$, spread $\\sigma>0$, $\\lambda=\\ell/\\sigma$ and $z=(\\ell-m)/\\sigma\\le0$. Write $\\Phi,\\phi$ for the standard normal cumulative distribution and density. For $\\lambda>\\sqrt{\\pi/2}$ prove $(1-\\Phi(z))/\\phi(z)=\\lambda-z$ has exactly one negative root and it globally minimizes $J(z)=\\sigma(\\lambda-z)/(1-\\Phi(z))$ on the feasible domain. What happens at and below the threshold? Explain the role of $z\\le0$."
+    ],
+    "hint": [
+      "將方程乘正密度後才微分，分開看左極限與零點的值。",
+      "Multiply the equation by the positive density before differentiating. Compare the left limit with the value at zero."
+    ]
+  },
+  {
+    "id": "J-08.06-Q01",
+    "parent": null,
+    "unit": "7.1",
+    "type": "practice",
+    "prompt": [
+      "程式模擬每輪獨立以概率 $p$ 成功。權重為 $w$ 時，成功得 $w$ 點，失敗扣 $w$ 點。每局遇首次成功或完成 $n$ 輪即停，$n$ 為正整數。甲每輪權重為 1，乙由 1 起每次失敗將下輪權重倍增。設總分 $S$、總權重 $W$。證明兩者 $E[S]/E[W]$ 相同，處理 $p=1/2$。取 $p=0.4,n=4$，比較兩者最壞總分及 $E[S/W]$。",
+      "Simulate independent rounds with success probability $p$. A round of weight $w$ scores $w$ on success and loses $w$ otherwise. Stop at first success or after $n$ rounds, for positive integer $n$. A always uses weight 1. B starts at 1 and doubles the next weight after each failure. Let $S$ be total score and $W$ total weight. Prove equality of $E[S]/E[W]$, including $p=1/2$. For $p=0.4,n=4$ compare worst scores and $E[S/W]$."
+    ],
+    "hint": [
+      "列出每一輪仍會進行的概率。平均比值和兩個平均數之比要分開計。",
+      "List the chance of reaching each round. Compute the mean of ratios separately from the ratio of means."
+    ]
+  },
+  {
+    "id": "J-08.07-Q01",
+    "parent": null,
+    "unit": "7.4",
+    "type": "comprehensive",
+    "prompt": [
+      "每週機械模型包需求 0、1、2、3、4 組的概率依次為 0.30、0.40、0.20、0.08、0.02，各週獨立同分布。首週初有 3 組，未供需求不結轉。甲在週末剩 0 或 1 組就補至 3，乙只在剩 0 時補至 3，貨於下週開始前到。兩案求轉移矩陣、穩態、缺貨週概率（需求大於可用量）和平均每週交付量。每補一次固定成本 1 點，每交付一組得 6 點，無其他成本。比較長期週淨收益，求使選擇改變的固定成本門檻。以圖表、可重跑程式和短論文說明。",
+      "Weekly demand for 0, 1, 2, 3 or 4 mechanical model kits has probabilities 0.30, 0.40, 0.20, 0.08, 0.02 respectively, independently across weeks. Start with 3 kits and discard unmet demand. A refills to 3 when 0 or 1 remain at week end. B refills to 3 only when none remain. Refills arrive before next week. Find both transition matrices, stationary laws, shortage probabilities (demand exceeds available stock) and mean weekly deliveries. Each refill costs 1 credit, each kit delivered earns 6 and no other costs apply. Compare long-run weekly net gains and find the fixed cost threshold where the choice changes. Provide charts, tables, runnable code and a short paper."
+    ],
+    "hint": [
+      "按週初庫存分行、按下週初庫存分列。分清剛好用完、需要補貨和未能滿足需求三種事件。",
+      "Use starting stock for rows and next starting stock for columns. Distinguish exact depletion, refilling and lost demand."
+    ]
+  },
+  {
+    "id": "J-08.08-Q01",
+    "parent": null,
+    "unit": "7.1",
+    "type": "practice",
+    "prompt": [
+      "每張卡有兩格。$X$ 為兩白、$Y$ 為一白一黑、$Z$ 為兩黑。由 $Z$ 開始，每輪從目前卡與固定樣板各自獨立等可能選一格，兩色合成下一張卡，輪間重新抽。甲固定用 $Y$，乙固定用 $X$。按 $X,Y,Z$ 順序求轉移矩陣，列出首三輪分布，推導第 $k$ 輪分布和極限，解釋兩者的差異。",
+      "Each card has two squares. $X$ has two white squares, $Y$ one white and one black, $Z$ two black. Start from $Z$. Each round independently pick a uniformly random square from the current card and one from a fixed template to form the next card. Use fresh draws. A always uses $Y$ and B uses $X$. In order $X,Y,Z$ give transition matrices, the first three distributions, the law after $k$ rounds and its limit. Explain the difference."
+    ],
+    "hint": [
+      "追蹤目前卡隨機一格為白色的概率，再用它恢復三種卡的概率。",
+      "Track the chance that a random square on the current card is white, then recover all three card probabilities."
+    ]
+  },
+  {
+    "id": "J-08.08-Q02",
+    "parent": null,
+    "unit": "7.1",
+    "type": "practice",
+    "prompt": [
+      "卡 $X,Y,Z$ 依次為兩白、一白一黑、兩黑。從一對 $YY$ 卡製作新卡，每張舊卡獨立等可能選一格，把選中的兩色放在新卡。放回後獨立重做一次，兩張新卡不分次序。按 $XX,ZZ,XY,XZ,YY,YZ$ 順序，推導六態轉移矩陣第五行。以逐格列舉核對，並說明若第二張只是複製第一張，哪幾項會變為零。",
+      "Cards $X,Y,Z$ have two white, one of each, or two black squares respectively. From a pair $YY$, sample one uniformly random square independently from each card to make a new card of the two selected colours. Replace and repeat independently. The two new cards form an unordered pair. Derive row five of the six-state matrix ordered $XX,ZZ,XY,XZ,YY,YZ$. Check by enumerating squares. Which entries vanish if the second card simply copies the first?"
+    ],
+    "hint": [
+      "先求一張新卡的分布。兩張類別不同時，考慮產生的先後次序。",
+      "Find the distribution of one new card. For distinct types account for both production orders."
+    ]
+  }
+]

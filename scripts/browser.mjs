@@ -262,7 +262,7 @@ if(process.env.FULL){
  await page.fill('#find','')
  assert(paths.filter(u=>/\/practice\/(?:G5-\d+\.|J-)/.test(u)).every(u=>covered.has(u)))
  console.log('Section filters verified',sections.length,'groups of textbook links for',paths.length,'problems')
- const heldCounts={'G5-2.1-P-12':1,'G5-2.1-P-17':3,'G5-2.3-P-07':2,'G5-2.3-P-09':4,'G5-2.4-P-02':3}
+ const heldCounts={'G5-2.1-P-12':1,'G5-2.1-P-17':3,'G5-2.3-P-07':2,'G5-2.3-P-09':4,'G5-2.4-P-02':3,'G5-2.5-J-01':2}
  for(const href of paths){
   await page.goto(href)
   const key=new URL(href).pathname.split('/').at(-2)
@@ -289,7 +289,18 @@ if(process.env.FULL){
    const held=page.locator('details.observations')
    const actual=await held.locator('p').first().textContent()
    assert.equal((actual.match(/\(/g)||[]).length,heldCounts[key])
-   assert(!(await page.locator('#bank').innerText()).includes(actual))
+   const visible=await page.locator('#bank').innerText()
+   assert(!visible.includes(actual))
+   if(key==='G5-2.5-J-01'){
+     const rows=actual.match(/\([^)]+\)/g)
+     assert.equal(rows.length,2)
+     for(const row of rows){
+       const [distance,change,work]=row.slice(1,-1).split(',')
+       assert(distance.includes('.')&&change.includes('.')&&Number(work)>0)
+       assert.equal(visible.split('('+distance+','+change+',?)').length-1,2)
+       assert(!visible.includes(work))
+     }
+   }
    await page.locator('[data-field="first"]').first().fill('Frozen prediction')
    await held.locator('summary').click()
    assert((await page.locator('#bank').innerText()).includes(actual))

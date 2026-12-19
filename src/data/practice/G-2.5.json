@@ -1,0 +1,72 @@
+[
+  {
+    "id": "G5-2.5-P-01",
+    "parent": null,
+    "unit": "5.1",
+    "type": "open",
+    "prompt": [
+      "展品標準高度 10 cm，以 s 表示高度相對標準的倍數。假設總質量由固定頂蓋、相似內芯和薄外層組成，外層可能厚度固定，也可能與高度成正比。校本試件在 s=1,2,3 的四項紀錄（頂蓋、內芯、外層、合計，單位 g）為 (5,4,3,12)、(5,32,12,49)、(5,108,27,140)。先提出兩種外層模型並用第一件校準。逐項檢驗，預測 s=4 時的質量，再與另一件只知總重 311 g 的試件比較。設計分開檢查各假設的採樣與量測計劃。若只有總重，哪些係數無法分辨？",
+      "An exhibit has reference height 10 cm and height ratio s. It consists of a fixed cap, a similar core and a thin coating of either fixed thickness or thickness proportional to height. Simulated trials at s=1,2,3 give (cap,core,coating,total) in g as (5,4,3,12), (5,32,12,49), (5,108,27,140). Propose two coating models and calibrate on the first specimen. Check each component and predict the mass at s=4 before comparing with a specimen whose only reading is 311 g in total. Plan sampling and measurements that test each assumption separately. Which coefficients are inseparable with totals alone?"
+    ],
+    "hint": [
+      "面積和體積分別隨多少次方改變？同一件試件可否在加上某部分前後稱兩次？先確定哪些部件有相同的次方。",
+      "How do area and volume scale? Could you weigh the same object before and after one step? Identify components sharing a power."
+    ]
+  },
+  {
+    "id": "G5-2.5-P-02",
+    "parent": null,
+    "unit": "5.1",
+    "type": "open",
+    "prompt": [
+      "四件同系列展品等高，除去頂蓋後，外層各佔餘下質量的 25%。記錄 A、B、C、D 的（除蓋後總質量 g，獨立量得的內芯體積 cm³）依次是 (120,60)、(132,66)、(120,50)、(108,54)。以上均為校本模擬。只以 A 定標，比較「等高即同內芯質量」和「每件內芯密度相同」對 B、C、D 內芯質量的平均絕對誤差。兩個假設各自能否解釋全部精確讀數？若體積讀數容許 ±1 cm³，密度相同仍有可能嗎？說明如何為較大的資料表分組，避免循環驗證。",
+      "Four simulated exhibits of one series have the same height. After removing the cap, the coating is 25% of the remaining mass in each. For A through D, (cap-free mass in g, independently measured core volume in cm³) is (120,60), (132,66), (120,50), (108,54). Calibrate only on A. Compare the mean absolute errors for core mass on B through D under equal core mass at equal height and under common core density. Can either assumption explain every exact reading? If volume readings may differ from truth by ±1 cm³, can a common density still work? Explain how to group a larger table and avoid circular checks."
+    ],
+    "hint": [
+      "先寫出百分比的分母。求每件試品可能的密度區間，再檢查交集。體積應由獨立儀器取得。",
+      "Identify the denominator of the percentage. Intersect possible density intervals using volumes measured independently."
+    ]
+  },
+  {
+    "id": "G5-2.5-P-03",
+    "parent": null,
+    "unit": "5.1",
+    "type": "open",
+    "prompt": [
+      "兩件模擬模型高度分別為 100 和 150 mm。在距底部相對高度 1/4、1/2、3/4 的對應位置，各量兩次外層厚度。小件三對讀數為 (1.7,1.9)、(2.0,2.2)、(1.4,1.6)，大件為 (2.5,2.7)、(2.8,3.0)、(2.0,2.2)，全部以 mm 計。按每點兩次的平均值驗收，所有位置都要達標。比較厚度不超過 2 mm 及不超過高度的 2% 兩種上限。若各點平均值各有 ±0.15 mm 誤差，哪些結論仍然確定？為固定間隙與按比例放大的間隙各選一種規則，說明量測位置、方法和盲點。",
+      "Two simulated models stand 100 and 150 mm tall. Measure the coating twice at corresponding positions one quarter, one half and three quarters up. The small model gives (1.7,1.9), (2.0,2.2), (1.4,1.6). The large gives (2.5,2.7), (2.8,3.0), (2.0,2.2). All readings are in mm. Use each pair mean and require all sites to pass. Compare a 2 mm ceiling with a ceiling of 2% of height. If each mean may err by ±0.15 mm, which decisions are certain? Choose rules for fixed and proportionally scaled clearances and explain measurement sites, technique and blind spots."
+    ],
+    "hint": [
+      "把「所有點通過」寫成最大值的條件。誤差上下限能否跨過等號？比較同一相對位置。",
+      "Translate the all-sites test into a bound on a maximum. Can the uncertainty cross the boundary? Compare corresponding sites."
+    ]
+  },
+  {
+    "id": "G5-2.5-P-04",
+    "parent": null,
+    "unit": "5.1",
+    "type": "practice",
+    "prompt": [
+      "幾何相似的模擬機械人以推力除以質量作敏捷指標。相對尺度為 s，推力正比於截面積，基本款在 s=1 時為 18 N、1 kg。假設密度固定，推導指標與 s 及基本款質量的關係。另有一款加裝不參與推動的固定 8 kg 裝置。對兩款分別比較 s=1,2,3,4，解釋較大是否必然較不敏捷。證明裝置款由 s 到 2s 指標增加的充要條件。這個模型能否單獨解釋真實運動員的身高分布？",
+      "For geometrically similar simulated robots, define agility as thrust divided by mass. With size ratio s, thrust scales with cross-sectional area. At s=1 the basic robot delivers 18 N and has mass 1 kg. At fixed density derive the index in terms of s and of basic mass. A second design carries a fixed 8 kg module adding no thrust. Compare both designs at s=1,2,3,4. Must larger mean less agile? Prove exactly when doubling s raises the loaded index. Can this model alone explain the height distribution of actual athletes?"
+    ],
+    "hint": [
+      "先分清隨尺度改變的質量和固定質量。當 s 為正，兩個分母都為正。",
+      "Separate the scalable mass from the constant mass. For positive s both denominators are positive."
+    ]
+  },
+  {
+    "id": "G5-2.5-J-01",
+    "parent": null,
+    "unit": "5.1",
+    "type": "comprehensive",
+    "prompt": [
+      "設計模擬單車賽。總質量 M 包括人車，阻力為每 kg 0.30 N，從靜止至終速 6 m/s，目標機械功 36 kJ。分別忽略及計入動能改變，求 M=60、80、100 kg 的等功距離。再用 Inria 單車資料作有限檢驗。四天各取首段連續 180 秒，以相鄰秒平均值累加距離 d（m）及功率計功 Y（J），令 $q=(v_f^2-v_i^2)/2$（J/kg）。按 (d,q,Y) 排列為 (1055.206,18.831556,29139)、(1085.455,29.103888,38444.5)、(944.962,16.46571,24804)、(1134.2875,13.1512995,44745.5)。實際質量未知，假設 M=80 kg。對 $Fd$ 和 $Fd+Mq$ 只用首兩段分別以最小平方估計固定的非負有效阻力 F。在揭開末兩段的 Y 前記下預測，按平均絕對誤差比較。改用 60 及 100 kg 重算。用圖、表和 Python 寫短論文，討論能否據此證明賽制公平。",
+      "Design a simulated cycling event. Total rider and bike mass M faces 0.30 N of resistance per kg. Start at rest and finish at 6 m/s with a 36 kJ mechanical work target. Compute equal-work distances at M=60,80,100 kg with and without kinetic energy change. Then test the models using Inria ride data. For the first uninterrupted 180 seconds on each of four dates, sum adjacent-second averages for distance d (m) and meter work Y (J). Set $q=(v_f^2-v_i^2)/2$ in J/kg. Rows (d,q,Y) are (1055.206,18.831556,29139), (1085.455,29.103888,38444.5), (944.962,16.46571,24804), (1134.2875,13.1512995,44745.5). Actual mass is unknown. Assume M=80 kg. For $Fd$ and $Fd+Mq$ fit a nonnegative constant effective resistance F separately by least squares on the first two intervals only. Record predictions before opening Y on the last two. Compare mean absolute errors. Repeat at 60 and 100 kg. Write a short paper with code, figure and table discussing whether these tests establish event fairness."
+    ],
+    "hint": [
+      "先統一 kJ 和 J。賽制的阻力係數已指定，實地比較的 F 則要估計。把動能項移到觀測的一側後，可用過原點擬合。檢查力、距離及功的單位。",
+      "Convert kJ to J. The event coefficient is given, while field F is estimated. Moving the kinetic term to the observation side gives a through-origin fit. Check force, distance and work units."
+    ]
+  }
+]

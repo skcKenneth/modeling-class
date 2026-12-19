@@ -1,0 +1,142 @@
+[
+  {
+    "id": "J-08.T-Q09",
+    "parent": null,
+    "unit": "7.4",
+    "type": "practice",
+    "prompt": [
+      "校園舞台兩盞小燈各有兩粒顯示 0 或 1 的晶片。每拍，各燈等機會保留其中一粒，再加一粒等機會顯示 0 或 1 的新晶片。所有抽取互相獨立。每燈有 D（11）、H（一粒 1）、R（00）三個狀態，至少一粒 1 就亮。從任意初態建立單燈與雙燈馬爾可夫轉移矩陣，證明長期「亮亮、亮暗、暗亮、暗暗」的概率比。能否只記亮暗來預測下一拍？",
+      "Each of two stage lights holds two chips marked 0 or 1. On every beat each light keeps one chip uniformly at random and adds a new one equally likely to show 0 or 1. All draws are independent. Each light has states D (11), H (one 1) and R (00). It lights up with at least one 1. Build the single and joint Markov transition matrices. From any starting state prove the limiting probability ratio of on/on, on/off, off/on and off/off. Does seeing the lights alone suffice for one-step prediction?"
+    ],
+    "hint": [
+      "逐行列出留下 1 的機會。比較兩個同樣亮着的內部狀態。",
+      "For each row find the chance of keeping a 1. Compare two internal states with the same visible light."
+    ]
+  },
+  {
+    "id": "J-08.T-Q10",
+    "parent": null,
+    "unit": "7.4",
+    "type": "practice",
+    "prompt": [
+      "校內展覽申請依次經過 A、B、C、D。每次抵達一站，接納、轉下一站、拒絕的條件概率只取決於該站，依次為 A (0.30,0.60,0.10)、B (0.40,0.40,0.20)、C (0.50,0.20,0.30)、D (0.75,0,0.25)。一經接納或拒絕便停止。建立吸收馬爾可夫鏈。從每站出發，求平均到訪站數（計起始站）、最終接納及拒絕概率。推導最後一站不可再轉送的一般 k 站公式。把 A 改成 (0.30,0,0.70) 核對。",
+      "School exhibition entries pass through A, B, C and D in order. Conditional on reaching a station, the probabilities of acceptance, forwarding and rejection depend only on that station. They are A (0.30,0.60,0.10), B (0.40,0.40,0.20), C (0.50,0.20,0.30) and D (0.75,0,0.25). Acceptance or rejection ends the process. Build an absorbing Markov chain. From each start find expected stations visited including the start, and eventual acceptance and rejection probabilities. Derive formulas for k stations with no forwarding at the last one. Check by replacing A with (0.30,0,0.70)."
+    ],
+    "hint": [
+      "沿路畫出會到達下一站的分支。再試從 D 倒推。",
+      "Trace the branches that reach another station. Then try working back from D."
+    ]
+  },
+  {
+    "id": "J-08.T-Q11",
+    "parent": null,
+    "unit": "7.1",
+    "type": "comprehensive",
+    "prompt": [
+      "校刊有 216 個檔案，每個獨立地以概率 p 帶有錯別字標記。每次向索引查詢一組檔案，只會準確回答「至少有一個標記」或「沒有」。每次收一個點數，單檔也一樣。目標是找出全部帶標記的檔案。所有分組事前固定、同層等大、不重疊、無餘數。規定要查的組別一律照查，不可靠推斷跳過。分別用 p 為 1%、5%、1/3 完成各問，交一份短論文，對照逐檔查詢、最壞開支及所有檔案一同帶標記或一同沒有標記時的風險，保持每檔概率 p 不變。",
+      "Each of 216 school magazine files independently carries a typo flag with probability p. A query on any group reports exactly whether at least one file is flagged. Every query costs one credit, even for a single file. Locate every flagged file. Fix partitions in advance with equal sizes at each level, no overlap within a level and no leftovers. Perform all prescribed queries, with no shortcuts by deduction. For p of 1%, 5% and 1/3, write a short paper comparing the methods with individual queries. Include worst costs and a stress test where all files share one flag status with unchanged marginal p."
+    ],
+    "hint": [
+      "先用四個檔案畫一棵查詢樹。在每個節點旁寫出要付費的條件。",
+      "Start with a four-file query tree. Write beside each node the event that makes you pay for it."
+    ]
+  },
+  {
+    "id": "J-08.T-Q11-P01",
+    "parent": "J-08.T-Q11",
+    "unit": "7.1",
+    "type": "practice",
+    "prompt": [
+      "每組 k 個檔案，k 至少為 2。先查每組，再逐檔查完所有帶標記的組。推導每檔平均開支，找齊各個 p 下最佳的可行 k，與逐檔查詢比較。小 p 時可怎樣粗估 k？",
+      "Group k files together, with k at least 2. Query each group, then query every file in every flagged group. Derive expected cost per file. Find all best feasible k for each p and compare with individual queries. How might you estimate k for small p?"
+    ],
+    "hint": [
+      "先計算一整組都沒有標記的概率。",
+      "First find the probability of an entirely clear group."
+    ]
+  },
+  {
+    "id": "J-08.T-Q11-P02",
+    "parent": "J-08.T-Q11",
+    "unit": "7.1",
+    "type": "practice",
+    "prompt": [
+      "讓 p 由 0 變到 1。找出第 (1) 問中所有分組均無法比逐檔更省的精確臨界值。證明沒有遺漏其他組長，並交代臨界點的平手。",
+      "Let p vary from 0 to 1. Find the exact threshold beyond which no grouping in part 1 beats individual queries. Prove no size was overlooked and identify ties at the boundary."
+    ],
+    "hint": [
+      "固定 k 比較兩種期望，再對不同 k 比較門檻。",
+      "For fixed k compare the two expectations. Then compare thresholds across k."
+    ]
+  },
+  {
+    "id": "J-08.T-Q11-P03",
+    "parent": "J-08.T-Q11",
+    "unit": "7.1",
+    "type": "practice",
+    "prompt": [
+      "每組 k 個檔案預先分成每小組 m 個，$2\\le m<k$。先查每個大組。大組帶標記才查它的所有小組，小組帶標記才逐檔查該小組。推導平均開支，找齊最佳的 (k,m)。用 k=6、m=2、p=5% 枚舉所有標記排列核對。",
+      "Split each group of k files in advance into subgroups of m files, $2\\le m<k$. Query each group. Query all its subgroups only if the group is flagged. Query all files in a subgroup only if that subgroup is flagged. Derive expected cost and find all optimal (k,m). Check by enumerating all flag patterns for k=6, m=2 and p=5%."
+    ],
+    "hint": [
+      "畫大組及其指定小組兩個事件的包含關係。",
+      "Draw the relationship between the parent flag event and a particular subgroup flag event."
+    ]
+  },
+  {
+    "id": "J-08.T-Q11-P04",
+    "parent": "J-08.T-Q11",
+    "unit": "7.1",
+    "type": "practice",
+    "prompt": [
+      "取 b 為 2 或 3。每組起始有 $k=b^d$ 個檔案，d 為正整數。先查每個起始組。每個帶標記且多於一檔的組都查其 b 個等大小子組，直至單檔。推導開支，分別找出二分與三分的最佳深度。連同前面各法比較和提出建議。",
+      "Choose b equal to 2 or 3. Each starting group has $k=b^d$ files for positive integer d. Query every starting group. For each flagged group larger than a singleton, query all b equal children, continuing to single files. Derive costs and find the best depth for each branching factor. Compare with earlier approaches and recommend a policy."
+    ],
+    "hint": [
+      "對每層分開寫出可能出現的節點數目，以及實際查詢該節點的概率。",
+      "At each level distinguish the possible node count from the probability of actually querying any one node."
+    ]
+  },
+  {
+    "id": "J-08.T-Q12",
+    "parent": null,
+    "unit": "8.1",
+    "type": "comprehensive",
+    "prompt": [
+      "用 Python 模擬校刊 150 份匿名稿件由 9 位評閱員各評 50 份，每稿 3 位不同評閱員。只用一個 random.Random(812)。先用 sample(range(9),3) 依次指定偏高、偏低、壓縮分距者，再依稿號用 randint(55,85) 產生全部真分 t。每三稿重建 list(range(9)) 並 shuffle，依序每三人評一稿。每輪洗牌後立即按名單順序為九次評分各加獨立 randint(-3,3) 雜訊。加雜訊前一般給 t，三種特殊情況依次給 t+10、t−10、70+0.3(t−70)。保留小數。只把稿號、評閱員編號、分數交給分析程式。先定規則才揭盅。交一份模擬研究短論文，再用種子 813 至 912 檢查穩定性。",
+      "Use Python to simulate 150 anonymous magazine submissions and nine reviewers with 50 submissions each and three distinct reviewers per submission. Use a single random.Random(812). Call sample(range(9),3) first to select a high, low and compressed-scale reviewer in that order. Draw all true marks t with randint(55,85) in submission order. For each batch of three submissions, shuffle a fresh list(range(9)) and assign consecutive trios in order. Immediately after each shuffle add an independent randint(-3,3) error to each of the nine marks in list order. Before noise a regular mark is t and the special marks are respectively t+10, t−10 and 70+0.3(t−70). Keep decimals. Pass only submission ID, reviewer ID and mark to the analysis. Fix rules before revealing truth. Write a simulation paper and check stability with seeds 813 through 912."
+    ],
+    "hint": [
+      "把資料生成和評分模型分開寫。先核對每份稿件和每位評閱員的記錄數。",
+      "Write separate functions for data generation and estimation. Start by checking counts for every submission and reviewer."
+    ]
+  },
+  {
+    "id": "J-08.T-Q12-P01",
+    "parent": "J-08.T-Q12",
+    "unit": "8.1",
+    "type": "open",
+    "prompt": [
+      "用分數的位置與分散程度設計一種偵測規則，再設計一種利用同稿其他評分的規則。預先寫明門檻，報告每法的偏高、偏低、分距過窄名單，以及重複試驗中三種身分全對且沒有誤報的次數。",
+      "Design one detector using location and spread and another using other marks on the same submission. State thresholds in advance. Report which reviewers each rule flags as high, low or narrow and how often all three labels are correct without false alarms in repeated trials."
+    ],
+    "hint": [
+      "兩人抽到的稿件難度可以不同。試將同一份稿件的評分排在同一行。",
+      "Reviewers can see different mixes of submissions. Try aligning the marks for each submission in one row."
+    ]
+  },
+  {
+    "id": "J-08.T-Q12-P02",
+    "parent": "J-08.T-Q12",
+    "unit": "8.1",
+    "type": "open",
+    "prompt": [
+      "以三人平均為基線，另試中位數和一種利用篩查結果及尺度調整的方法。為每稿給出估計和需覆核的條件。完成估計才用真分計算平均絕對誤差及均方根誤差。比較主試驗與重複試驗，討論方法會在哪些情況失效。",
+      "Use the three-mark mean as a baseline. Also try the median and a method combining screening with scale adjustment. Give an estimate for every submission and state when to request review. After estimation, use truth to compute mean absolute and root mean square errors. Compare the main run and repeated trials. Discuss failure modes."
+    ],
+    "hint": [
+      "計劃好某稿的評閱員全部被標記，或某人給的分數完全相同時怎樣處理。",
+      "Plan for a submission with all reviewers flagged and a reviewer whose marks are all identical."
+    ]
+  }
+]

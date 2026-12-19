@@ -1,0 +1,170 @@
+[
+  {
+    "id": "J-08.T-Q01",
+    "parent": null,
+    "unit": "7.1",
+    "type": "open",
+    "prompt": [
+      "校慶節目冊的需求用實數近似，負值歸零，令 D=max(0,Z)，Z 服從平均 120、標準差 20 的常態分布。每本售 12 元，預印成本 4 元，餘冊回收 2 元。預印量 q 為 0 至 220 的整數。比較缺貨即停售和能以每本 9 元即時補印全部缺額兩種安排。推導各自增印一冊的得失，求最佳預印量和最大期望利潤，並向策劃組解釋結果。",
+      "Approximate demand for school festival programmes by a real-valued quantity D=max(0,Z) with negative draws set to zero, where Z is normal with mean 120 and standard deviation 20. Each copy sells for 12, costs 4 to print in advance and returns 2 as salvage. Choose an integer advance run q from 0 to 220. Compare stopping sales at a shortage with filling all shortages instantly at 9 per extra copy. Derive the gains and losses from extra advance printing. Find each optimal run and maximum expected profit. Explain the results to the organisers."
+    ],
+    "hint": [
+      "先畫出需求低於和高於預印量時的收支。可用 Python 的 NormalDist 求分位數，再直接比較鄰近整數。",
+      "Sketch cash flows for demand below and above the run. You may use Python's NormalDist for quantiles. Compare neighbouring integers directly."
+    ]
+  },
+  {
+    "id": "J-08.T-Q02",
+    "parent": null,
+    "unit": "7.1",
+    "type": "open",
+    "prompt": [
+      "工作坊每份材料預訂要 4 元，臨時加購要 16 元，剩餘無殘值，所有參加者都要獲得材料。主辦人只提供人數分布的中央 95% 區間為 80 至 120 人。用對稱常態及均勻分布各建一個連續近似，負人數一律按 0 算。由 0 至 150 份中選整數預訂量，分別求最低期望成本。若兩種模型都合理，按最大後悔值最小的準則建議一個數量。這個區間能否單獨決定最佳預訂量？",
+      "A workshop kit costs 4 in advance or 16 at the door. All participants must receive one. Surplus has no value. The organiser provides only a central 95% attendance interval from 80 to 120. Fit a symmetric normal and a uniform continuous approximation, flooring negative attendance at 0. Choose an integer advance order from 0 to 150. Minimise expected cost under each model. If both models are plausible, recommend an order that minimises maximum regret. Does the interval alone determine the optimum?"
+    ],
+    "hint": [
+      "留意區間兩端以外各有多少概率。某個預訂量的後悔值，是在同一模型下比最佳方案多付的期望成本。",
+      "How much probability lies beyond each end of the interval? Regret for an order is the excess expected cost over the best order in the same model."
+    ]
+  },
+  {
+    "id": "J-08.T-Q03",
+    "parent": null,
+    "unit": "8.1",
+    "type": "practice",
+    "prompt": [
+      "在模擬問卷中，每個虛擬角色隨機抽卡，按卡上的問題如實回答。A 問角色有否走捷徑，B 問是否喜歡藍色。抽卡與角色特徵獨立。從同一母群獨立抽出兩組，每組 100 個。抽到 A 的概率為 0.80 和 0.20，收到「是」分別 32 和 68 次。估計兩個未知比例。另一設計把抽到 A 的概率改為 0.55 和 0.45，收到「是」分別 47 和 53 次。若各設計只把第一組的「是」增加 1 次，哪個估計較穩定？說明何時無法區分兩個比例。",
+      "Each avatar in a simulated survey draws a card independently of its traits and answers truthfully. A asks about taking a shortcut. B asks about liking blue. Two independent samples from the same population each have 100 avatars. The probabilities of A are 0.80 and 0.20, with 32 and 68 yes responses. Estimate both unknown proportions. A second design uses probabilities 0.55 and 0.45 with 47 and 53 yes responses. Which design is more stable if just the first group in each design gains 1 yes? When are the proportions indistinguishable?"
+    ],
+    "hint": [
+      "列出每一組「是」的兩個來源，再比較兩組的方程。不要假設喜歡藍色的比例已知。",
+      "List both sources of yes in each group. Compare the equations. The preference for blue is unknown."
+    ]
+  },
+  {
+    "id": "J-08.T-Q04",
+    "parent": null,
+    "unit": "8.1",
+    "type": "practice",
+    "prompt": [
+      "兩組各 100 個虛擬角色獨立取自同一母群。每個角色獨立抽卡，答完放回，抽卡與行為無關。A 問「你曾用提示嗎？」B 問「你是否從未跳過教學？」兩組抽到 A 的概率為 0.75 和 0.25，共收到「是」分別 35 和 65 次。請估計曾用提示與曾跳過教學兩種行為的比例。分別用下列兩種回答規則分析同一組合成計數。",
+      "Two independent samples each contain 100 avatars from the same population. Each independently draws a card with replacement, independently of behaviour. A asks “Have you used hints?” B asks “Have you never skipped a tutorial?” The chances of A are 0.75 and 0.25. The groups report 35 and 65 yes responses. Estimate the proportions who have used hints and who have skipped a tutorial. Analyse the same synthetic counts under the following response rules."
+    ],
+    "hint": [
+      "先把兩張卡上答「是」的概率各設成未知量，再把它們連到行為。",
+      "Use a separate unknown for the chance of saying yes on each card. Then relate these to the behaviours."
+    ]
+  },
+  {
+    "id": "J-08.T-Q04-P01",
+    "parent": "J-08.T-Q04",
+    "unit": "8.1",
+    "type": "practice",
+    "prompt": [
+      "若所有角色都如實回答，推導兩個行為比例的估計式並求值。說明未作截斷的估計是否無偏，以及能否推算兩種行為同時出現的比例。",
+      "If every avatar answers truthfully, derive and evaluate estimators for both behaviours. Are the untruncated estimators unbiased? Can you recover the proportion who did both?"
+    ],
+    "hint": [
+      "試把 B 卡上「從未」改寫成補事件，並畫一張兩行兩列的行為表。",
+      "Express “never” on B as a complement. Sketch a two-by-two table of behaviours."
+    ]
+  },
+  {
+    "id": "J-08.T-Q04-P02",
+    "parent": "J-08.T-Q04",
+    "unit": "8.1",
+    "type": "practice",
+    "prompt": [
+      "若曾用提示者在 A 卡如實回答的概率是 0.80，曾跳過教學者在 B 卡如實回答的概率是 0.50，其餘時候他們對該卡回答相反。未有相應行為的角色總是如實回答該卡。重新估計兩個行為比例並檢查無偏性。若其中一個如實率降至 0，還能估計甚麼？",
+      "Hint users tell the truth on A with probability 0.80. Tutorial skippers tell the truth on B with probability 0.50. Otherwise they reverse their answer on that card. Avatars without the corresponding behaviour always answer that card truthfully. Re-estimate both proportions and check unbiasedness. What remains estimable if either reporting rate falls to 0?"
+    ],
+    "hint": [
+      "先問哪一類角色會在 B 卡說「否」。只對出現該行為的人套用如實率。",
+      "Who can say no on B? Apply each reporting rate only to avatars with that behaviour."
+    ]
+  },
+  {
+    "id": "J-08.T-Q05",
+    "parent": null,
+    "unit": "7.2",
+    "type": "open",
+    "prompt": [
+      "美術社每次切一條展帶，設定長度 m 可選 90 至 108 的整數厘米。實長是 m 加上誤差 e。固定 m 時各刀誤差獨立同分布。長達 100 厘米就裁成 100，達 90 但未達 100 就裁成 90，否則全棄。每次最多交一條，餘料全棄。先假設誤差在 −5 至 5 的整數間等可能，再試概率正比於 6−|e|。兩種情況下分別最小化每刀平均廢料和每等值成品的長期廢料。長帶值 1 條，短帶值 0.4 條，若改為 0.9 條，建議有何變化？用程式完整比較。",
+      "An art club cuts one display strip per attempt. Choose an integer setting m from 90 to 108 cm. Actual length is m plus error e. At fixed m the errors are independent and identically distributed. Trim lengths at least 100 cm to 100, trim lengths at least 90 but below 100 to 90 and scrap the rest. Deliver at most one strip per attempt and discard all offcuts. First use equally likely integer errors from −5 to 5, then probabilities proportional to 6−|e|. For both laws minimise mean waste per cut and long-run waste per equivalent strip. A long strip counts as 1 and a short one as 0.4. How does your advice change if short strips count as 0.9? Compare every setting in code."
+    ],
+    "hint": [
+      "把每刀原長分成成品和餘料。若很多刀混在一起，哪個量應該先加總再相除？",
+      "Split each initial length into retained material and waste. For many cuts, which quantities should you total before dividing?"
+    ]
+  },
+  {
+    "id": "J-08.T-Q06",
+    "parent": null,
+    "unit": "7.1",
+    "type": "practice",
+    "prompt": [
+      "數學社用兩個相互獨立的公平轉盤，每盤標 1 至 4。每輪同時轉一次，各輪獨立。甲若首輪和為 5 或 7 加 1 分，為 2、3 或 8 減 1 分，隨即結束。若首輪和為 4 或 6，把該和定為目標，繼續轉至目標或 5 首次出現。目標先出加 1 分，5 先出減 1 分。比較下列紙上計分法。",
+      "A maths club uses two independent fair spinners, each numbered 1 to 4. Spin both once each round. Rounds are independent. Under rule A an opening sum of 5 or 7 gains 1 point and ends play. An opening 2, 3 or 8 loses 1 point and ends play. An opening 4 or 6 becomes a target. Continue until that target or 5 appears. If the target comes first, gain 1 point. If 5 comes first, lose 1 point. Compare the paper scoring rules below."
+    ],
+    "hint": [
+      "用方格列有序結果，另畫一個有「繼續」箭頭的狀態。只有首輪可以定目標。",
+      "Use a grid of ordered outcomes. Draw a state with a continuation arrow. Only the opening round sets a target."
+    ]
+  },
+  {
+    "id": "J-08.T-Q06-P01",
+    "parent": "J-08.T-Q06",
+    "unit": "7.1",
+    "type": "practice",
+    "prompt": [
+      "按首輪和列表，逐行寫首輪概率、其後最終加減分的條件概率及相應的聯合概率。證明甲幾乎必然結束，求整體加分概率、減分概率和期望分。",
+      "For each opening sum, list its probability, the conditional probabilities of an eventual gain and loss and the corresponding joint probabilities. Prove that A ends almost surely. Find total gain and loss probabilities and expected points."
+    ],
+    "hint": [
+      "若下一輪既非目標又非停止所需的另一個和，所處的狀態是否改變？",
+      "If the next round gives neither the target nor the other stopping sum, has the state changed?"
+    ]
+  },
+  {
+    "id": "J-08.T-Q06-P02",
+    "parent": "J-08.T-Q06",
+    "unit": "7.1",
+    "type": "practice",
+    "prompt": [
+      "乙沿用甲的停止規則，把甲每個終局的分數反號，唯首輪和為 8 仍減 1 分。比較甲、乙的期望分。若把乙首輪和為 8 改為 0 分，期望分是否為零？",
+      "Rule B uses the same stopping rule and reverses A’s score for each outcome, except that an opening 8 still loses 1 point. Compare expected points under A and B. Would scoring an opening 8 as 0 under B give zero expectation?"
+    ],
+    "hint": [
+      "從全部反號的版本出發，單獨追蹤例外事件的分數改變。",
+      "Start with a complete reversal. Track the score change for the exception separately."
+    ]
+  },
+  {
+    "id": "J-08.T-Q07",
+    "parent": null,
+    "unit": "7.4",
+    "type": "comprehensive",
+    "prompt": [
+      "文具店週初有 1 支筆。各週需求獨立，為 0、1、2、3 支的概率依次是 0.20、0.40、0.30、0.10。每週最多按存量出貨，缺貨不補交。若週末清空，方案 A 訂本週銷量加 2 支，方案 B 固定訂 3 支，均於下週初到。未清空一律不訂。以週初存量建轉移表，求兩方案穩態分布、平均存量、平均銷量和需求嚴格超過存量的概率。交短論文、圖表和可重跑程式，說明如何取捨庫存與服務，並測試一個決策門檻。",
+      "A stationery shop starts with 1 pen. Independent weekly demand takes values 0, 1, 2, 3 with probabilities 0.20, 0.40, 0.30, 0.10. Sales cannot exceed stock. Unfilled requests are lost. If the shelf empties, policy A orders that week’s sales plus 2 pens and policy B orders 3. Delivery is at the start of the next week. Neither orders otherwise. Construct transition tables for opening stock. Find both stationary distributions, mean stock, mean sales and the probability that demand strictly exceeds stock. Submit a short paper with figures, tables and runnable code. Discuss the inventory and service trade-off and test a decision threshold."
+    ],
+    "hint": [
+      "試從剛好售罄與有顧客買不到筆兩種情況各走一步。哪些存量真的有機會到達？",
+      "Trace one week with exact sellout and one week with unmet requests. Which stock levels are reachable?"
+    ]
+  },
+  {
+    "id": "J-08.T-Q08",
+    "parent": null,
+    "unit": "7.1",
+    "type": "practice",
+    "prompt": [
+      "桌上有一個單珠位和一個雙珠盒，珠色只有紅和藍。每輪從舊盒獨立等可能抽兩次，每次記色後放回。新單珠取第一次的顏色，新盒放舊單珠和一顆按第二次顏色配的新珠，盒內不分次序。起初單珠藍，盒內兩紅。列出 6 個顏色狀態及轉移矩陣。對每個非同色起點求終局全紅和全藍的概率、達到同色的平均輪數及吸收前在各暫態的平均到訪次數，起點也計。說明為何必須從舊盒抽兩次，以及為何平均輪數有限。",
+      "A table holds a single bead and a box of two. Colours are red and blue. Each round draw twice independently and uniformly from the old box with replacement. The new single takes the first colour. Put the old single and a new bead of the second colour in the new unordered box. Start with a blue single and two reds. Give the 6 colour states and transition matrix. From each mixed start find the probabilities of all red and all blue, mean rounds to agreement and mean visits to each transient state before absorption, counting the start. Explain why both draws must use the old box and why mean time is finite."
+    ],
+    "hint": [
+      "由一紅一藍的盒開始，列出兩次抽色的有序結果。再考慮兩輪內到達同色的機會。",
+      "From a mixed box list the ordered pairs of draws. Then look at the chance of agreement within two rounds."
+    ]
+  }
+]
