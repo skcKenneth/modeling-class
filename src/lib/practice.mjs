@@ -28,9 +28,23 @@ const reservedRows={
  'G5-2.1-P-12':[3,1], 'G5-2.1-P-17':[4,3],
  'G5-2.3-P-07':[3,2], 'G5-2.3-P-09':[3,4],
  'G5-2.4-P-02':[1,3], 'G5-2.5-J-01':[2,2],
- 'G5-3.1-P-05':[4,2,2]
+ 'G5-3.1-P-05':[4,2,2],
+ // The three independent calibration tables live in parts a, b and c.
+ 'G5-3.2-P-02':[0,3,2]
 }
 function splitObservations(t){
+ if(t.id==='J-10.T-Q01'){
+   // Each round records the beam action followed by the screen action.
+   const round=/[WN][CS]/g
+   const [holdout,english]=t.prompt.map(line=>line.match(round)||[])
+   if(holdout.length!==4||holdout.join()!==english.join())throw Error('Check game log '+t.id)
+   const prompt=t.prompt.map(line=>line.replace(round,'□□'))
+   const checkObservation=[
+     '按次序逐輪比對雙方行動，再按表重算得分。分開記錄行動相符和得分相符的次數。',
+     'Compare the actions in order, then recompute the scores from the table. Count action matches and score matches separately.'
+   ]
+   return {...t,prompt,holdout,checkObservation}
+ }
  if(!reservedRows[t.id])return t
  const [train,n,columns=3]=reservedRows[t.id]
  const value=String.raw`\d+(?:\.\d+)?`

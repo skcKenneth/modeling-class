@@ -1,0 +1,198 @@
+[
+  {
+    "id": "J-10.T-Q01",
+    "parent": null,
+    "unit": "11.4",
+    "type": "practice",
+    "prompt": [
+      "燈影賽中，追光隊和遮光隊同時秘密選方案。追光隊選廣角 W 時，遮光隊無論選圓板 C 或方板 S，追光隊都得 4 分。追光隊選窄角 N 時，遇 C 得 2 分，遇 S 得 7 分。遮光隊的得分是追光隊得分的相反數。四輪模擬紀錄依次為 WC、WS、NS、WC，首字母是追光隊的選擇。先封存紀錄，完成預測後才比對。",
+      "In a light game, the beam and screen teams choose secretly and simultaneously. With wide beam W the beam team scores 4 points against either a circle C or a square S. With narrow beam N it scores 2 against C and 7 against S. The screen team receives the negative of that score. Four simulated rounds give WC, WS, NS, WC, with beam action first. Set the log aside until you have made a prediction."
+    ],
+    "hint": [
+      "先標明哪一方想令表內數值變小，記下預測後再看紀錄。",
+      "Mark which side wants a smaller table entry. Record a prediction before checking the log."
+    ]
+  },
+  {
+    "id": "J-10.T-Q01-P01",
+    "parent": "J-10.T-Q01",
+    "unit": "11.4",
+    "type": "practice",
+    "prompt": [
+      "用 W、N 作行，C、S 作列，填上雙方得分。對每一個對手選擇標出所有最佳回應，包括並列，說明本局為何是零和。",
+      "Use rows W, N and columns C, S. Fill in both scores. Mark every best response to each opponent action, retaining ties. Why is this a zero-sum game?"
+    ],
+    "hint": [
+      "固定對手動作後才改自己的動作。",
+      "Change your action while keeping the other action fixed."
+    ]
+  },
+  {
+    "id": "J-10.T-Q01-P02",
+    "parent": "J-10.T-Q01",
+    "unit": "11.4",
+    "type": "practice",
+    "prompt": [
+      "列出所有純策略 Nash 均衡和追光隊能保證的最高分。用 Python 檢查四格。對照四輪紀錄，分別算出行動組合同均衡相符及得分同均衡相符的比例。一次相符能否確認雙方如何思考？",
+      "List all pure Nash equilibria and the largest score the beam team can guarantee. Check all four cells with Python. In the four logged rounds, find the fraction matching equilibrium actions and the fraction matching the equilibrium score. Can a match establish how the teams reasoned?"
+    ],
+    "hint": [
+      "先比對兩個字母，再比對數值。",
+      "Compare both letters before comparing scores."
+    ]
+  },
+  {
+    "id": "J-10.T-Q02",
+    "parent": null,
+    "unit": "11.4",
+    "type": "practice",
+    "prompt": [
+      "兩隊爭奪三面智慧旗 A、B、C。紅隊的基準勝率依次為 30%、60%、85%。雙方同時各選一面旗使用一次加成。同選一面則全場維持原概率。選擇不同時，紅隊所選旗的紅勝率增加 5 個百分點，藍隊所選旗的紅勝率減少 5 個百分點。給定選擇後三旗結果獨立，每旗恰有一勝方。贏得至少兩旗的隊伍勝出，得益為全場勝率。這些都是設定值。",
+      "Two teams contest flags A, B and C. Red has baseline win probabilities 30%, 60%, 85%. Each team simultaneously selects one flag for a boost. Matching choices leave all probabilities unchanged. Otherwise Red gains 5 percentage points at its choice and loses 5 percentage points at Blue’s choice. Conditional on those choices the flag results are independent, with one winner per flag. A majority wins the match. Payoff is match win probability. All values are hypothetical."
+    ],
+    "hint": [
+      "分清單旗勝率和全場勝率。",
+      "Distinguish the win probability for a flag from that for the match."
+    ]
+  },
+  {
+    "id": "J-10.T-Q02-P01",
+    "parent": "J-10.T-Q02",
+    "unit": "11.4",
+    "type": "practice",
+    "prompt": [
+      "推導三旗勝率為 a、b、c 時紅隊贏全場的概率。以紅隊為行、藍隊為列，順序均為 A、B、C，列出兩方得益矩陣。手算一個非對角格，用 Python 遍歷所有結果核對。",
+      "For flag probabilities a, b, c derive the chance Red wins the match. Use Red as rows, Blue as columns and order A, B, C for both. Give both payoff matrices. Work one off-diagonal cell by hand and enumerate all outcomes with Python."
+    ],
+    "hint": [
+      "把剛好贏兩面和全贏分開。",
+      "Separate exactly two wins from a clean sweep."
+    ]
+  },
+  {
+    "id": "J-10.T-Q02-P02",
+    "parent": "J-10.T-Q02",
+    "unit": "11.4",
+    "type": "practice",
+    "prompt": [
+      "先用精確勝率找出所有純策略 Nash 均衡。再把紅勝率四捨五入至最接近的整數百分比，藍勝率取其補數，重做一次。若多出均衡，舉一個原本有利的單方改動，量化被捨去的好處。",
+      "Find every pure Nash equilibrium using exact probabilities. Repeat after rounding Red’s chances to the nearest whole percent, rounding halves up and taking complements for Blue. If an equilibrium appears, give a profitable unilateral change in the exact game and quantify the hidden gain."
+    ],
+    "hint": [
+      "固定一個玩家的選擇，把另一人的最佳回應全部保留。",
+      "Keep all best responses to each fixed opposing choice."
+    ]
+  },
+  {
+    "id": "J-10.T-Q03",
+    "parent": null,
+    "unit": "11.5",
+    "type": "open",
+    "prompt": [
+      "活動紀錄漏了時間戳記。n 名同學（至少兩人）同時各自決定補寫或略過，至少一人補寫則人人得 10 點，否則都得 0 點。每個補寫者另付 2 點，重複也照付。所有人只求最大化自己的期望淨得益。求所有純均衡，再求每人獨立以相同概率補寫的對稱混合均衡。對 n=2,3,6,12，用 Python 比較個人補寫率和至少一人補寫的概率，另用每人固定獨立概率 0.3 作基準。解釋兩種模型推斷人數效應的差異，設計一種分工並交代可驗證的限制。數據為模擬設定。",
+      "An activity log lacks a timestamp. The group has n students, at least two. Each simultaneously decides whether to add it or skip. Everyone gains 10 points if at least one writes, otherwise 0. Each writer pays 2 points even for duplicates. Each maximises expected personal net payoff. Find every pure equilibrium and the symmetric mixed equilibrium with independent identical probabilities of writing. For n=2,3,6,12 use Python to compare personal participation and the probability of any correction. Include a baseline of fixed independent probability 0.3 per person. Explain how the two models differ on group size, propose a division of work and state a testable limitation. These are hypothetical data."
+    ],
+    "hint": [
+      "想像你是最後一個考慮是否補寫的人。你要計的是其餘多少人都沒補寫？計算整組結果時又有多少人？",
+      "Imagine you are considering writing. How many others must all skip for your action to matter? How many are in the group calculation?"
+    ]
+  },
+  {
+    "id": "J-10.T-Q04",
+    "parent": null,
+    "unit": "11.5",
+    "type": "comprehensive",
+    "prompt": [
+      "校園嘉年華有兩個相同的貼紙攤位。沿 120 米直路，每小時 120 名顧客以連續均勻密度出現，每人到較近的一檔買一張，等距平分，同址亦平分。每張利潤相同且為正，供應充足。攤主同時各選 [0,120] 米內一點，可同址，只求自己銷量最高。求所有純策略 Nash 均衡。若由籌委會安排，怎樣令每人平均單程步行距離最短？再限選 0,20,40,60,80,100,120 米，用 Python 枚舉所有有序位置對，分別考慮容許和禁止同址，只檢查可行的單方移動。比較均衡和統一安排下每檔每小時銷量及平均步程。用圖、程式、資料表及中英兩版短論文建議一項可執行規則並說明限制。數據為模擬設定。",
+      "Two identical sticker kiosks serve a school fair along a 120 m straight path. A continuous uniform density represents 120 customers per hour. Each buys one sticker at the nearer kiosk. Split ties equally, including co-location. Unit margins are equal and positive, with ample stock. Each owner simultaneously selects any point in [0,120] m, allowing co-location, to maximise own sales. Find all pure Nash equilibria. How should organisers minimise mean one-way walking distance? Then allow only 0,20,40,60,80,100,120 m. Enumerate all ordered pairs in Python under both permission and prohibition of co-location, checking only feasible unilateral moves. Compare hourly sales by kiosk and mean walks under equilibrium and central placement. Recommend an enforceable rule with limitations, a figure, code, a data table and a short paper in both Chinese and English. Data are hypothetical."
+    ],
+    "hint": [
+      "把顧客所在路段的長度換算為每小時人數。畫出兩個攤位相同位置時的分配，再看稍微移動會怎樣。平均距離可由距離圖下的三角形面積求得。",
+      "Convert a customer interval length to an hourly count. Sketch the split at a shared site, then consider a small move. Mean distance can be found from triangular areas under a distance graph."
+    ]
+  },
+  {
+    "id": "J-10.T-Q05",
+    "parent": null,
+    "unit": "11.5",
+    "type": "comprehensive",
+    "prompt": [
+      "兩個校園市集各有一間再造黏土工房。每個市集的單價為 p=24−Q 點／公斤，Q 是本場總銷量（公斤）。每公斤生產成本 6 點，無運費或固定費。先由各市集同時選向外來黏土徵收的入場費 t（每公斤 0 至 12 點，含端點）。兩工房看到兩費後，同時各選供本場及供對方的非負連續數量，每項最多 12 公斤，按目的地價格出售，全數售出。工房求利潤最高，向目的地繳外來貨費。市集求本地福利最高，即本場消費者剩餘、本地工房兩地合計淨利潤和本場費收之和。全是模擬設定。交中英文短論文、推導、Python 檢查及比較圖表。",
+      "Each of two school fairs has a recycled-clay workshop. Each market price is p=24−Q credits/kg, with Q total local sales in kg. Production costs 6 credits/kg with no transport or fixed costs. Fairs first simultaneously choose entry fees t on incoming clay, from 0 to 12 credits/kg inclusive. After observing both fees, workshops simultaneously choose continuous nonnegative quantities for home and away, at most 12 kg per destination. All units sell at destination prices. Workshops maximise profit and pay incoming fees to the destination. Each fair maximises local welfare, the sum of local consumer surplus, its workshop’s net profit across both markets and its fee revenue. All settings are hypothetical. Submit a short paper in both Chinese and English, derivation, Python checks and comparative graphics."
+    ],
+    "hint": [
+      "先畫出一個市集的供應流向圖。每公斤費率屬於目的地。消費者剩餘可畫成需求直線與成交價之間的三角形。",
+      "Draw flows into one fair first. The destination sets the per-kg fee. Consumer surplus is a triangle between the demand line and the price paid."
+    ]
+  },
+  {
+    "id": "J-10.T-Q05-P01",
+    "parent": "J-10.T-Q05",
+    "unit": "11.5",
+    "type": "practice",
+    "prompt": [
+      "對任意已公布的兩費，求兩家工房各自最佳回應和均衡產量，找出外來供應停止的界線。再求兩市集各自決策的均衡費、價格、每間工房利潤及每場福利。必須檢查非負和上限。",
+      "For any announced fee pair derive both workshops’ best responses and equilibrium quantities, including the cutoff for incoming supply. Then find equilibrium fees under separate decisions, prices, profits per workshop and welfare per fair. Check both lower and upper bounds."
+    ],
+    "hint": [
+      "固定對手供應量，將利潤配方。若頂點不在可行區間，哪個端點較好？",
+      "Fix the other supplier’s quantity and complete the square. If the vertex lies outside the interval, which endpoint is better?"
+    ]
+  },
+  {
+    "id": "J-10.T-Q05-P02",
+    "parent": "J-10.T-Q05",
+    "unit": "11.5",
+    "type": "practice",
+    "prompt": [
+      "工房仍各自選量，改由兩市集合訂兩費，最大化福利總和。求最佳費、每場福利和相對各自決策的差額。檢查其中一場單獨改費的誘因。用程式逐一比較兩費各為 0 至 12 整數的所有組合，再解釋枚舉和連續證明的分別。",
+      "Keep workshops independent but let the fairs jointly choose both fees to maximise total welfare. Find the optimal fees, welfare per fair and the change from separate decisions. Check one fair’s incentive to deviate. Use code to compare every pair of integer fees from 0 to 12 and distinguish enumeration from a continuous proof."
+    ],
+    "hint": [
+      "同一筆外來貨費在哪兩本帳出現？不要同時把兩工房合併。",
+      "Which two accounts record the same incoming fee? Keep the workshops separate."
+    ]
+  },
+  {
+    "id": "J-10.T-Q06",
+    "parent": null,
+    "unit": "11.5",
+    "type": "open",
+    "prompt": [
+      "延伸題。兩隊申請唯一的錄音室時段，同時秘密寫下願等的有限非負時間 t（分鐘），不得改寫，沒有預設上限。先退出時停止計費，雙方各按較短時間每分鐘付 2 點。較遲退出者取得時段，同時退出則公平抽籤。每隊求自己的期望淨得益最大。以下比較公開和私人估值兩個模型，分開說明均衡、等待成本和資料限制。數值為模擬設定。",
+      "Extension. Two teams want one studio slot. Simultaneously and secretly they commit to finite nonnegative waiting times t in minutes, with no preset cap. At the first exit, both pay 2 credits per minute for the shorter time. The later team gets the slot, with a fair draw on a tie. Each maximises expected net payoff. Compare public and private valuations below, distinguishing equilibrium, waiting costs and information limits. The data are hypothetical."
+    ],
+    "hint": [
+      "畫一條時間軸。即使你承諾等很久，實際收費到哪一刻？",
+      "Draw a time line. Even with a very long commitment, when do the charges stop?"
+    ]
+  },
+  {
+    "id": "J-10.T-Q06-P01",
+    "parent": "J-10.T-Q06",
+    "unit": "11.5",
+    "type": "practice",
+    "prompt": [
+      "若雙方都知道 A 隊估值 10 點、B 隊估值 6 點，寫出各自的得益、所有最佳回應及所有純策略 Nash 均衡。較低估值者可能取得時段嗎？用兩個具體組合驗算。",
+      "Both know that A values the slot at 10 credits and B at 6. Write each payoff, all best responses and all pure Nash equilibria. Can the lower-value team obtain the slot? Check two concrete action pairs."
+    ],
+    "hint": [
+      "固定對方等候時間，比較立即退出、平手及略遲退出。對方立即退出也要試。",
+      "Fix the other time and compare immediate exit, a tie and waiting slightly longer. Also try when the rival exits immediately."
+    ]
+  },
+  {
+    "id": "J-10.T-Q06-P02",
+    "parent": "J-10.T-Q06",
+    "unit": "11.5",
+    "type": "practice",
+    "prompt": [
+      "兩隊各自只知道自己的類型 x，兩個類型獨立且均勻分布於 $[0,1)$，估值為 $12x$ 點。求一個雙方共用、由 $t(0)=0$ 起的嚴格遞增可微均衡策略。按自己扮演類型 y 的方式推導並驗證任何改報都不會更好。用 Python 核對 x=0.25,0.5,0.9 的時間、期望得益和改報損失，再解釋接近 1 時的限制。可用導數和定積分。",
+      "Each team privately observes its own type x. Types are independent and uniform on $[0,1)$, with value $12x$ credits. Find a common strictly increasing differentiable equilibrium strategy starting at $t(0)=0$. Derive it by imitating type y and verify that no alternative report improves payoff. Check times, expected payoffs and deviation losses with Python at x=0.25,0.5,0.9, then discuss the limit near 1. Derivatives and definite integrals may be used."
+    ],
+    "hint": [
+      "按對手類型低於或高於 y 分開寫等待時間。曲線下的面積是定積分，面積對上限的導數是該處高度。可用 $-\\ln(1-y)$ 的導數為 $1/(1-y)$。",
+      "Split waiting time by whether the other type is below or above y. The area under a curve is its definite integral. Its derivative in the upper limit is the height there. The derivative of $-\\ln(1-y)$ is $1/(1-y)$."
+    ]
+  }
+]

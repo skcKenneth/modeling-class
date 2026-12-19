@@ -1,0 +1,114 @@
+[
+  {
+    "id": "G5-3.2-P-01",
+    "parent": null,
+    "unit": "6.2",
+    "type": "practice",
+    "prompt": [
+      "調校投影機的旋鈕 x 連續可調，$0\\le x\\le4$。模擬的有號偏移為 $f(x)=(x-1)(x-3)$ 毫米。畫出 f 與其平方，以導數和端點列出兩者所有局部與全域極值位置，邊界用單側比較。若想對準中心，應最小化哪一個量？證明在同一可行域上把非負損失平方是否改變最優解集合，並解釋為甚麼只檢查導數為零會漏判。",
+      "A projector dial x varies continuously over $0\\le x\\le4$. Its simulated signed offset is $f(x)=(x-1)(x-3)$ mm. Plot f and its square. Use derivatives and endpoint checks to locate all local and global extrema of both, using one-sided comparisons at the boundaries. Which loss aligns the image? Prove whether squaring a nonnegative loss changes its optimisers on the same feasible set. Why can a check of zero derivatives alone miss the answer?"
+    ],
+    "hint": [
+      "先用兩個數的平方差判斷次序，再標出偏移為零的所有位置。導數為零和函數為零要分開處理。",
+      "Factor a difference of squares to compare orderings. Mark every zero offset. Distinguish a zero derivative from a zero of the function."
+    ]
+  },
+  {
+    "id": "G5-3.2-P-02",
+    "parent": null,
+    "unit": "6.2",
+    "type": "comprehensive",
+    "prompt": [
+      "展覽館要按控制刻度 x 預測三條滑軌的標記位置 y（毫米）。用以下三組模擬校準數據，每軌獨立擬合直線 $y=ax+b$。先使最大垂直絕對誤差最小，再以最小二乘作對照。列出所有限制、斜率和截距、每筆殘差、最大誤差及均方根誤差。用三個位置證明沒有更窄的誤差帶。某軌要在全部校準點和隨後的一次檢查都不超出該軌容許值才可試用。先保存兩套預測，才揭曉 A (5,16.8)、B (40,5.105)、C (2.25,7.84)。不可用檢查點重新擬合。逐軌建議試用或再校準。另做一次敏感度分析，交圖、程式、資料與中英短論文。",
+      "An exhibition predicts marker position y in millimetres from controller setting x. Fit $y=ax+b$ separately to each of the three simulated rail tables below. Minimise the largest absolute vertical error and compare with least squares. Give every constraint, slope, intercept, residual, maximum error and root mean square error. Prove from three positions that no narrower band works. Trial use requires the rail tolerance to hold at every calibration point and one subsequent check. Save both sets of predictions before revealing A (5,16.8), B (40,5.105), C (2.25,7.84). Do not refit to the checks. Recommend trial use or recalibration for each rail. Include a sensitivity analysis, plots, code, data and a short paper in both languages."
+    ],
+    "hint": [
+      "固定斜率後，所有 $y_i-ax_i$ 要落入同一個以 b 為中心的區間。試找上、下、上交替的三個接觸點。刻度與毫米分列。",
+      "With the slope fixed, all $y_i-ax_i$ must lie in one interval centred at b. Look for three alternating contacts. Keep settings and millimetres in separate columns."
+    ]
+  },
+  {
+    "id": "G5-3.2-P-02-a",
+    "parent": "G5-3.2-P-02",
+    "unit": "6.2",
+    "type": "practice",
+    "prompt": [
+      "A 軌容許誤差為 1.40 毫米。刻度與位置為 (0,5) (1,8) (3,12) (4,12) (6,19) (7,19)。列出限制，求兩條直線，並解釋刻度不同而位置讀數相同是否妨礙擬合。",
+      "Rail A allows 1.40 mm error. The setting-position pairs are (0,5) (1,8) (3,12) (4,12) (6,19) (7,19). Give the constraints and the two lines. Do equal position readings at distinct settings prevent fitting?"
+    ],
+    "hint": [
+      "把每個殘差夾在相反數之間。檢查不同的是橫座標還是縱座標。",
+      "Bound each residual above and below. Which coordinate must vary for a unique least squares line?"
+    ]
+  },
+  {
+    "id": "G5-3.2-P-02-b",
+    "parent": "G5-3.2-P-02",
+    "unit": "6.2",
+    "type": "practice",
+    "prompt": [
+      "B 軌容許誤差為 0.10 毫米。數據為 (0,0.24) (10,1.54) (20,2.59) (30,3.73) (45,5.53) (56,6.90) (66,8.17) (75,9.23)。求兩線，檢查過早把斜率與截距取至兩位小數會否改變校準判斷。",
+      "Rail B allows 0.10 mm error. Use (0,0.24) (10,1.54) (20,2.59) (30,3.73) (45,5.53) (56,6.90) (66,8.17) (75,9.23). Fit both lines. Would rounding slope and intercept to two decimals before computing change either calibration decision?"
+    ],
+    "hint": [
+      "先保留完整精度，再以取整後的係數重新算八個殘差。誤差單位仍是毫米。",
+      "Keep full precision first. Then recompute all eight residuals with rounded coefficients. Errors remain in millimetres."
+    ]
+  },
+  {
+    "id": "G5-3.2-P-02-c",
+    "parent": "G5-3.2-P-02",
+    "unit": "6.2",
+    "type": "practice",
+    "prompt": [
+      "C 軌容許誤差為 0.25 毫米。數據為 (1,5.1) (1.5,6.4) (2,7.2) (2.5,7.9) (3,9.4) (3.5,10.4) (4,11.5)。求兩線。檢查任何直線能否同時符合七個容許區間。",
+      "Rail C allows 0.25 mm error. Use (1,5.1) (1.5,6.4) (2,7.2) (2.5,7.9) (3,9.4) (3.5,10.4) (4,11.5). Fit both lines. Can any line meet all seven intervals?"
+    ],
+    "hint": [
+      "中間刻度的直線預測是兩側預測的加權平均。試把同樣權重用於讀數。",
+      "The line prediction at an interior setting is a weighted average of the predictions on either side. Apply the same weights to the readings."
+    ]
+  },
+  {
+    "id": "G5-3.2-P-03",
+    "parent": null,
+    "unit": "6.2",
+    "type": "practice",
+    "prompt": [
+      "幕布上的模擬光點在第 x 步的高度 y（厘米）為 (0,5) (1,8) (2,13) (3,12) (4,12)。要用 $ax^2+bx+c$ 描述整條軌跡。把最大垂直絕對誤差最小化寫成線性規劃，以程式求解。用相鄰差分證明你的誤差下界，列出達界的位置。若只准用直線，最小可能的最大誤差增加多少？",
+      "A simulated light spot on a screen has step-height pairs in centimetres (0,5) (1,8) (2,13) (3,12) (4,12). Model its path by $ax^2+bx+c$. Write and solve a linear programme minimising the largest absolute vertical error. Prove a lower bound using successive differences and identify all contacts. By how much does the best possible maximum error increase if only a straight line is allowed?"
+    ],
+    "hint": [
+      "先對四個連續高度做三輪相鄰相減。二次式最後會留下甚麼？每個讀數的誤差會被乘上幾多？",
+      "Difference four consecutive heights three times. What remains for a quadratic? What multiplier applies to each measurement error?"
+    ]
+  },
+  {
+    "id": "G5-3.2-P-04",
+    "parent": null,
+    "unit": "6.2",
+    "type": "open",
+    "prompt": [
+      "調光展示在啟動後 t 分鐘的模擬照度 y（勒克斯）為 (0,12) (1,32) (2,76) (3,128) (4,170) (5,223)。用 $A e^{bt}$ 近似，$A>0$、b 可正可負或為零。先在原尺度最小化最大絕對誤差，列出數值算法並用三個時刻驗證全域最優性。再最小化最大絕對對數誤差，把兩個解還原為勒克斯比較。若每分鐘最多只可差 22 勒克斯，如何向策展人建議？說明換尺度的影響及連續時間的限制。",
+      "A simulated dimmer produces illuminance y in lux at minute t, with (0,12) (1,32) (2,76) (3,128) (4,170) (5,223). Approximate it by $A e^{bt}$ with positive A and any real b. Minimise the largest absolute error in lux, describe a numerical algorithm and certify the global optimum using three times. Also minimise the largest absolute log error. Compare both fits in lux. The curator allows at most 22 lux error at each recorded minute. What do you recommend? Explain the effect of changing scale and the limits of a continuous-time claim."
+    ],
+    "hint": [
+      "固定原尺度半帶寬 D，把每個正的上下界各自取對數，非正下界不限制正預測。另想想一個中間時刻的預測如何由首末預測相乘得到。",
+      "Fix a raw half-width D and take logs of positive bounds separately. Nonpositive lower bounds do not constrain a positive prediction. How can an interior prediction be written as a product of powers of endpoint predictions?"
+    ]
+  },
+  {
+    "id": "G5-3.2-P-05",
+    "parent": null,
+    "unit": "6.2",
+    "type": "practice",
+    "prompt": [
+      "三張標籤建議的有號位移為 −6、−4、−1 毫米。只可選一個實數 d，令與三個建議值的最大絕對差最小。求解並改寫成所有變數非負的線性規劃。證明任意實數都可表示為 $d=u-v$，列出給定 d 的全部非負表示。用程式驗算。有人想在原目標加 $2(u+v)$ 以強迫表示唯一。這樣會否改變最佳位移？證明你的判斷。",
+      "Three labels suggest signed shifts of −6, −4 and −1 mm. Choose one real d to minimise the maximum absolute difference from the three suggestions. Solve and rewrite as a linear programme with all variables nonnegative. Prove every real number can be written as $d=u-v$ and give every nonnegative representation of a fixed d. Check in code. Someone adds $2(u+v)$ to the objective to force a unique representation. Does this change the best shift? Justify your answer."
+    ],
+    "hint": [
+      "先固定 d。把 u、v 同時增加相同數，哪些量改變？再用相距最遠的兩點推導下界。",
+      "Fix d. What changes when you add the same amount to both variables? Use the two most distant targets to derive a lower bound."
+    ]
+  }
+]

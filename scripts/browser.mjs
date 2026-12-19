@@ -262,7 +262,7 @@ if(process.env.FULL){
  await page.fill('#find','')
  assert(paths.filter(u=>/\/practice\/(?:G5-\d+\.|J-)/.test(u)).every(u=>covered.has(u)))
  console.log('Section filters verified',sections.length,'groups of textbook links for',paths.length,'problems')
- const heldCounts={'G5-2.1-P-12':1,'G5-2.1-P-17':3,'G5-2.3-P-07':2,'G5-2.3-P-09':4,'G5-2.4-P-02':3,'G5-2.5-J-01':2,'G5-3.1-P-05':2}
+ const heldCounts={'G5-2.1-P-12':1,'G5-2.1-P-17':3,'G5-2.3-P-07':2,'G5-2.3-P-09':4,'G5-2.4-P-02':3,'G5-2.5-J-01':2,'G5-3.1-P-05':2,'G5-3.2-P-02':3,'J-10.T-Q01':4}
  for(const href of paths){
   await page.goto(href)
   const key=new URL(href).pathname.split('/').at(-2)
@@ -288,9 +288,23 @@ if(process.env.FULL){
   if(heldCounts[key]){
    const held=page.locator('details.observations')
    const actual=await held.locator('p').first().textContent()
-   assert.equal((actual.match(/\(/g)||[]).length,heldCounts[key])
+   assert.equal(actual.split('　').length,heldCounts[key])
    const visible=await page.locator('#bank').innerText()
    assert(!visible.includes(actual))
+   if(key==='J-10.T-Q01'){
+     assert.equal(actual,'WC　WS　NS　WC')
+     assert.equal(visible.split('□□').length-1,8)
+     assert(!/[WN][CS]/.test(visible))
+     assert((await held.textContent()).includes('Count action matches and score matches separately'))
+   }
+   if(key==='G5-3.2-P-02'){
+     assert.equal(actual,'(5,16.8)　(40,5.105)　(2.25,7.84)')
+     for(const mark of ['(5,?)','(40,?)','(2.25,?)','(7,19)','(75,9.23)','(4,11.5)']){
+       assert.equal(visible.split(mark).length-1,2,mark)
+     }
+     for(const value of ['16.8','5.105','7.84'])assert(!visible.includes(value))
+     assert((await held.textContent()).includes('Subtract the prediction from the observation'))
+   }
    if(key==='G5-3.1-P-05'){
      assert.equal(actual,'(5,55)　(6,61)')
      for(const mark of ['(5,?)','(6,?)'])assert.equal(visible.split(mark).length-1,2)

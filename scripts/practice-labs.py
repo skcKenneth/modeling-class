@@ -1746,7 +1746,591 @@ my_limit = ""''')
        '### 來源 · Source')
 
 
+def rails(md, code):
+    md('intro',
+       '校慶有一條會移動的字幕帶。標記只要有一次偏得太遠，字就會被框切去一半。你會選平均偏差小的直線，還是選最大偏差小的直線？先用三格模擬資料比較，再挑戰三條不同的滑軌。',
+       'One poorly aligned caption on a moving strip can cut a word in half. Would you choose a line for typical accuracy or for its worst miss? Start with three simulated settings and then calibrate three different rails.')
+    md('hook',
+       '三格的刻度是 0、1、2。兩端的位置分別為 2 和 10 毫米。若直線穿過兩端，中間預測是多少？中間實測 middle 先用 9，再試 6 和 3。先預測哪一次三點會共線。',
+       'The three settings are 0, 1 and 2. The outer positions are 2 and 10 mm. What middle position does a line through those endpoints predict? Start with middle at 9, then try 6 and 3. Predict when all three points will lie on a line.',
+       '## 1　引入 · Will the caption fit?')
+    code('prediction','''my_midpoint = ""
+my_collinear_case = ""''')
+    md('explore',
+       'zip 把同一位置的兩個數配成一對。固定斜率 a 後，把直線上下平移即改變截距 b。先看穿過兩端的直線，每行列出刻度、實測位置、預測位置、殘差。正殘差代表預測偏低。',
+       'The function zip pairs corresponding entries. With slope a fixed, changing the intercept b slides a line vertically. For the line through the endpoints, each row gives setting, reading, prediction and residual. A positive residual indicates a low prediction.',
+       '## 2　探索 · Move a line vertically')
+    code('inputs','''middle = 9
+marks = [0, 1, 2]
+positions = [2, middle, 10]
+a = (positions[-1] - positions[0]) / (marks[-1] - marks[0])
+for x, y in zip(marks, positions):
+    guess = a*x + positions[0]
+    print(x, y, guess, y - guess)''')
+    md('theory',
+       r'把 $z_i=y_i-ax_i$ 想成各點想要的截距。要令最壞偏差 D 最小，就找最短區間罩住所有 z。兩端的平均是中心 b，半長是 D。改用平方和時，中心是全部 z 的平均。先算出這兩個中心再看輸出。',
+       r'Each point asks for an intercept $z_i=y_i-ax_i$. To minimise the worst miss D, find the shortest interval covering all z. Its midpoint is b and half its length is D. For squared loss the centre is the mean of all z. Calculate both centres before running.',
+       '## 3　理論 · Two definitions of centre')
+    code('centres','''z = [y - a*x for x,y in zip(marks,positions)]
+band = (min(z) + max(z))/2
+average = sum(z)/len(z)
+print(z)
+print(band, average)''')
+    md('proof',
+       r'若每點距離 b 不超過 D，最大的 z 和最小的 z 之間最多相差 $2D$。用兩端中點便可達到。對這三個等距刻度，任一條直線的中間高度是兩端平均，所以中間讀數與兩端讀數平均的差，絕對值也最多是 $2D$。我們剛才的斜率是否達到這個下界？',
+       r'If every z is within D of b, the two extremes can differ by at most $2D$. The midpoint attains the bound. On these equally spaced settings any line predicts the mean of the endpoint predictions at the middle. Thus the middle reading and the mean of the endpoint readings differ by at most $2D$ in absolute value. Does our chosen slope attain this lower bound?',
+       '## 4　簡證 · Can another slope do better?')
+    code('bound','''from math import isclose
+lower = abs(middle - (positions[0]+positions[-1])/2) / 2
+worst = max(abs(v-band) for v in z)
+print(lower, worst)
+assert isclose(lower, worst)''')
+    md('example',
+       r'每行列出方法、最大絕對誤差 D 和均方根誤差 $\sqrt{\sum e_i^2/n}$，兩項都用毫米。平方和解的殘差總和與刻度乘殘差的總和都應為零。試改 middle，只重跑輸入與以下各格。何時兩項準則給出同一條線？',
+       r'Each row gives the method, largest absolute error D and root mean square error $\sqrt{\sum e_i^2/n}$, both in mm. Least squares residuals should sum to zero and so should settings times residuals. Change middle and rerun from the input cell. When do both criteria select the same line?',
+       '## 5　例題 · Compare two scorecards')
+    code('score','''def errors(b):
+    return [y-(a*x+b) for x,y in zip(marks,positions)]
+for name, b in [("Band", band), ("Squares", average)]:
+    e = errors(b)
+    print(name, max(abs(r) for r in e), (sum(r*r for r in e)/len(e))**0.5)
+assert abs(sum(errors(average))) < 1e-9
+assert abs(sum(x*r for x,r in zip(marks,errors(average)))) < 1e-9''')
+    code('plot-work','''fig, (line, err) = plt.subplots(1, 2, figsize=(8.6, 3.8), dpi=132, layout="constrained")
+for name, b, c, style, shift, shape in [
+        ("Band",band,ink,"-",-.04,"o"), ("Squares",average,accent,"--",.04,"s")]:
+    line.plot(marks,[a*x+b for x in marks],style,color=c,lw=2.3,label=name)
+    err.scatter([x+shift for x in marks],errors(b),marker=shape,color=c,s=55)
+line.scatter(marks,positions,color="#263444",s=45,zorder=4)
+line.set(ylabel="Position (mm)",ylim=(-1,13))
+line.legend(frameon=False,loc="upper left")
+err.axhline(0,color="#475563",lw=1)
+err.set(ylabel="Residual (mm)",ylim=(-3.1,3.1))
+for ax in (line,err):
+    ax.set(xlabel="Setting",xticks=marks,xlim=(-.24,2.24))
+    ax.grid(axis="y",alpha=.2)
+plt.show()
+plt.close(fig)''')
+    md('legend',
+       '左圖黑點為讀數，實線取最小的最大誤差，虛線取最小平方和。右圖圓點和方點分別為兩法的殘差，稍向左右移方便閱讀。兩圖橫軸同為刻度。當兩線疊合，檢查數表。',
+       'Black marks on the left are readings. The solid line minimises worst error and the dashed line minimises squared loss. Circles and squares on the right give the respective residuals, nudged apart for visibility. Both panels use the same settings. Check the table if the lines coincide.')
+    md('bridge',
+       r'獨立題可試每一對刻度讀數的割線斜率。固定斜率時半帶寬是最大 z 減最小 z 後除二。當最大和最小 z 的身份沒變，它隨斜率作線性變化。故只要刻度不全相同，就可在兩條 z 直線交會處找到最小值。平方和法則用 $a=\sum (x_i-\bar x)(y_i-\bar y)/\sum(x_i-\bar x)^2$ 和 $b=\bar y-a\bar x$。',
+       r'For the independent task try secant slopes through every pair of distinct settings. Half the range of z is linear in the slope until an extreme changes identity. With at least two different settings, the range grows at both extremes of slope, so a minimum occurs at a crossing of two z lines. For squared loss use $a=\sum (x_i-\bar x)(y_i-\bar y)/\sum(x_i-\bar x)^2$ and $b=\bar y-a\bar x$.',
+       '### 工具 · From three readings to many')
+    md('practice',
+       r'各自擬合三條滑軌的模擬刻度和位置（毫米）。每軌要比較 $y=ax+b$ 的最小最大絕對誤差解與最小二乘解。各點容許值和新檢查刻度列在下面。試用須所有校準點及新檢查點都合格。先寫下各軌兩個預測，再揭開檢查結果。不得用新讀數擬合。',
+       r'Fit the three simulated rails separately, with positions in mm. For $y=ax+b$ compare minimax absolute error with least squares. Limits and new test settings appear below. Trial use requires every calibration row and the new check to pass. Record two predictions per rail before revealing the checks. Keep the test readings out of fitting.',
+       '## 6　練習 · A trial decision for each rail')
+    code('trial-work','''rails = {
+    "A": [(0,5),(1,8),(3,12),(4,12),(6,19),(7,19)],
+    "B": [(0,0.24),(10,1.54),(20,2.59),(30,3.73),(45,5.53),(56,6.90),(66,8.17),(75,9.23)],
+    "C": [(1,5.1),(1.5,6.4),(2,7.2),(2.5,7.9),(3,9.4),(3.5,10.4),(4,11.5)]
+}
+limits = {"A": 1.40, "B": 0.10, "C": 0.25}
+test_at = {"A": 5, "B": 40, "C": 2.25}
+my_frozen_forecasts = {}
+def calibrate(data, setting):
+    # 用這條軌的資料重估兩線 · Estimate both lines from this rail only
+    pass''')
+    md('observed-rows','A、B、C 的檢查刻度依次是 5、40、2.25，觀察位置依次為 16.8、5.105、7.84 毫米。',
+       'At settings 5, 40 and 2.25 for A, B and C respectively, the positions were 16.8, 5.105 and 7.84 mm.')
+    md('submit',
+       '列出所有限制、兩線、每筆殘差、最大絕對誤差及均方根誤差。用三點給出最優下界。解釋 A 的重複位置，試算 B 的係數先取兩位小數，判斷 C 是否有任何合格直線。另作敏感度分析，交決策、圖、數據、程式及中英短論文。',
+       'Report constraints, both lines, residuals, maximum absolute error and RMSE. Use three points to prove a lower bound. Discuss repeated positions on A, round the B coefficients to two decimals as a separate test, and assess whether any line qualifies on C. Include a sensitivity check, decisions, plots, data, code and a paper in both languages.',
+       '### 提交 · Submission')
+    code('report','''my_decisions = {}
+my_bound = ""
+my_sensitivity = ""
+my_revision = ""''')
+    md('source','改編自 Giordano、Fox、Horton 第五版第 3.2 節第 2 題，印頁 120–121。字幕帶及滑軌均為模擬。',
+       'Adapted from Giordano, Fox and Horton, fifth edition, section 3.2, problem 2, printed pages 120–121. The strip and rails are simulated.',
+       '### 來源 · Source')
+
+
+def lamp(md, code):
+    md('intro',
+       '同一架模型車在兩次試跑的距離都估少 2 厘米。若一次只跑 4 厘米，另一次跑 40 厘米，你認為兩次一樣準嗎？先比較固定差距和固定倍數，再為一盞調光燈選模型。',
+       'A toy car travels 2 cm farther than predicted on two runs, one of 4 cm and one of 40 cm. Are the predictions equally accurate? Compare gaps and ratios before modelling a dimmer.')
+    md('hook',
+       '模型車的兩個預測是 2 和 38 厘米。算出各次的實測值除以預測值。若改為判斷是否撞到固定位置的擋板，你會先看哪種誤差？',
+       'The predictions are 2 and 38 cm. Divide each reading by its prediction. Which error would you consider first when asking if the car reaches a fixed barrier?',
+       '## 1　引入 · The same gap twice')
+    code('prediction','''my_ratios = []
+my_criterion = ""''')
+    md('explore',
+       '想用同一個數預測兩次正讀數。low 固定為 4，high 先取 40，再試 16 和 64。試算 8 和 12 兩個預測。每行顯示預測、最壞厘米誤差和最大偏差倍數。倍數比較把較大的數除以較小的數。',
+       'Use a single number for two positive readings. Keep low at 4 and try high at 40, 16 and 64. Test guesses 8 and 12. Each line gives a guess, worst error in cm and worst multiplicative factor. Divide the larger value by the smaller for the factor.',
+       '## 2　探索 · Set one prediction')
+    code('inputs','''low = 4
+high = 40
+def scores(p):
+    gap = max(abs(p-low), abs(high-p))
+    factor = max(high/p, p/low)
+    return gap, factor
+for guess in [8,12]:
+    print(guess, *scores(guess))''')
+    md('theory',
+       r'若要保護最大厘米誤差，讓兩端距離相同，即取算術平均。若要保護最大倍數，令 $p/L=H/p$，得到幾何平均。對正數，最大倍數的自然對數等於最大絕對對數誤差。log 是自然對數，sqrt 是非負平方根。',
+       r'To minimise the worst gap, equalise the two distances using the arithmetic mean. To minimise the worst factor set $p/L=H/p$, giving the geometric mean. For positive values the log of the worst factor is the largest absolute log error. Use log for the natural log and sqrt for the nonnegative square root.',
+       '## 3　理論 · Two different midpoints')
+    code('centres','''from math import sqrt, log, exp, isclose
+linear = (low+high)/2
+geometric = sqrt(low*high)
+for guess in [linear, geometric]:
+    gap, factor = scores(guess)
+    print(guess, gap, factor, log(factor))''')
+    md('proof',
+       r'若兩個差距均不超過 D，就有 $H-L\le2D$。若兩個倍數都不超過 F，就有 $H/L=(H/p)(p/L)\le F^2$。哪一個中心把哪一個不等式變成等號？比較兩種損失的單位。',
+       r'If both gaps are at most D then $H-L\le2D$. If both factors are at most F then $H/L=(H/p)(p/L)\le F^2$. Which centre makes which inequality an equality? Compare the units of the two losses.',
+       '## 4　簡證 · Two lower bounds')
+    code('bounds','''assert isclose(2*scores(linear)[0], high-low)
+assert isclose(scores(geometric)[1]**2, high/low)
+print(high-low, high/low)''')
+    md('example',
+       '沿橫軸試不同的正預測。左邊量厘米差距，右邊量對數誤差。程式先算連續問題的最佳值，再畫有限取樣的折線。圖上的最低取樣點一定是精確解嗎？',
+       'Try positive predictions along the horizontal axis. The left panel uses gaps in cm and the right uses log errors. The programme computes continuous optima before plotting finite samples. Must the lowest sampled point be the exact answer?',
+       '## 5　例題 · What a plotted minimum tells us')
+    code('plot-work','''fig, axes = plt.subplots(1, 2, figsize=(8.8, 3.8), dpi=132, layout="constrained")
+grid = [low+(high-low)*i/120 for i in range(121)]
+for ax, centre, loss, colour, label in [
+        (axes[0], linear, lambda p:scores(p)[0], ink, "Worst gap (cm)"),
+        (axes[1], geometric, lambda p:log(scores(p)[1]), accent, "Worst log error")]:
+    ax.plot(grid,[loss(p) for p in grid],color=colour,lw=2.4)
+    ax.axvline(centre,color="#364958",ls=":",lw=1.2)
+    ax.scatter([centre],[loss(centre)],s=52,color="#263444",zorder=4)
+    ax.set(xlabel="Prediction (cm)",ylabel=label)
+    ax.grid(axis="y",alpha=.25)
+plt.show()
+plt.close(fig)''')
+    md('legend',
+       '兩圖橫軸都是預測厘米數，左圖縱軸是最壞絕對誤差，右圖是最壞絕對對數誤差。黑點是公式算出的最小值，直點線可讀取相應的預測。比較兩個黑點的橫座標。',
+       'Both horizontal axes give the prediction in cm. The vertical axes show worst absolute error on the left and worst absolute log error on the right. A dark point marks each exact minimum. Read the predictions from the dotted lines and compare their horizontal positions.')
+    md('bridge',
+       r'延伸至 $p_t=A e^{bt}$。若容許原尺度誤差 D，則 $\ln A+bt\le\ln(y_t+D)$。只有 $y_t>D$ 才加對數下界。不要對零或負數取對數。逐一比較各下界減 bt 與每個上界減 bt，可找到斜率 b 的可行區間。增大 D 能否令可行的選擇變成不可行？',
+       r'Extend to $p_t=A e^{bt}$. Allowing raw error D requires $\ln A+bt\le\ln(y_t+D)$. Add a log lower bound only when $y_t>D$. Avoid logs of zero or negative numbers. Compare each lower bound minus its bt with each upper bound minus its own bt to find the feasible interval of b. Can increasing D remove a feasible choice?',
+       '### 延伸 · Test a band before fitting')
+    code('interval','''def bounds_for_reading(y, D):
+    bottom = log(y-D) if y>D else None
+    return bottom, log(y+D)
+for D in [0, low, 2*low]:
+    print(D, bounds_for_reading(low, D))''')
+    md('practice',
+       r'調光展示有六筆模擬數據，每對是分鐘和勒克斯。用 $A e^{bt}$，A 為正，b 為任意實數。分別最小化原單位最大絕對誤差和最大絕對對數誤差。把兩條曲線都還原為勒克斯。每個記錄時刻只容許 22 勒克斯偏差。',
+       r'Each simulated dimmer pair gives minutes and lux. Use $A e^{bt}$ for positive A and any real b. Minimise the maximum absolute error in lux and the maximum absolute log error separately. Report both curves in lux. Each recorded minute allows a miss of 22 lux.',
+       '## 6　練習 · A curator needs a decision')
+    code('trial-work','''light = [(0,12),(1,32),(2,76),(3,128),(4,170),(5,223)]
+def test_band(data, D):
+    # 先找可行斜率，再求截距 · Find feasible slopes before choosing an intercept
+    pass''')
+    md('submit',
+       r'交兩種算法、每筆預測和殘差、圖及建議。選三個時刻證明原尺度最優性。可利用 $\ln p_t$ 是直線的性質。說明是否足以保證兩個時刻之間也合格。',
+       r'Submit both algorithms, point predictions and residuals, a plot and a recommendation. Use three times to prove optimality in lux. You may exploit linearity of $\ln p_t$. Discuss whether the evidence covers times between readings.',
+       '### 提交 · Submission')
+    code('report','''my_raw_parameters = []
+my_log_parameters = []
+my_bound = ""
+my_limit = ""''')
+    md('source','改編自 Giordano、Fox、Horton 第五版第 3.2 節第 4 題，印頁 121。模型車與照度資料均為模擬。',
+       'Adapted from Giordano, Fox and Horton, fifth edition, section 3.2, problem 4, printed page 121. Car and lighting data are simulated.',
+       '### 來源 · Source')
+
+
+def races(md, code):
+    md('intro',
+       '兩個人同時選一扇門。一人藏積分卡，另一人找。讓對手知道你一向偏愛哪扇門，會損失多少？用兩扇門學懂「保證得到幾多」，再決定三部機械車如何排陣。',
+       'Two people each choose a door at the same time. One hides a point card and the other looks for it. How much could a predictable habit cost? Learn how to guarantee a score with two doors before ordering three racing robots.')
+    md('hook',
+       '尋卡者猜中左門得 3 分，猜中右門得 2 分，猜錯得零。藏卡者想令這個分數最低。假如每天都猜左門，對手知道後會怎樣做？若對手先公開藏在哪裏，結果如何？',
+       'The seeker scores 3 for finding the card on the left, 2 for finding it on the right and zero for a miss. The hider wants the lowest possible score. How could a hider exploit a seeker who always goes left? What changes if the hiding place is announced first?',
+       '## 1　引入 · Who moves first?')
+    code('prediction','''my_known_habit = ""
+my_announced_case = ""''')
+    md('explore',
+       '橫行代表尋卡者，直欄代表藏卡者，兩邊都按左、右排列。p 是尋卡者隨機猜左的概率。藏卡者只知道 p，猜測前看不到這一次的抽選。試 p 為 0.2、0.4 及 0.8。預測對手會選哪一欄。',
+       'Rows are seeker choices and columns are hiding places, both ordered left then right. The seeker chooses left with probability p. The hider knows p but cannot observe this draw before choosing. Try p at 0.2, 0.4 and 0.8. Predict the column the hider will choose.',
+       '## 2　探索 · Read the payoff table')
+    code('inputs','''points = [[3,0],[0,2]]
+p = 0.2
+for row in points:
+    print(row, min(row))
+columns = list(zip(*points))
+print([max(col) for col in columns])''')
+    md('theory',
+       r'純策略只選一行。該行最小值是保證分數，選最大者。藏卡者逐欄看最大值，再選最小者。兩者相等才有純策略鞍點。混合策略用概率選行。若卡在左門，期望分數為 $3p$，若在右門，則為 $2(1-p)$。最壞的期望分數取兩者較小值。',
+       r'A pure strategy selects one row. Its minimum gives a guaranteed score. Pick the largest such minimum. The hider aims for the smallest column maximum. A pure saddle point exists exactly when these bounds agree. A mixed strategy draws a row. Its expected score is $3p$ if the card is left and $2(1-p)$ if right. The lower one is the worst expected score.',
+       '## 3　理論 · Guarantees for a mixture')
+    code('floor','''def against_columns(p):
+    return [p*column[0]+(1-p)*column[1] for column in columns]
+def floor_score(p):
+    return min(against_columns(p))
+print(*against_columns(p))
+print(floor_score(p))''')
+    md('proof',
+       r'兩條線一升一降，較低的一條在交點前上升，之後下降。解 $3p=2(1-p)$。再由藏卡者角度，設藏左概率為 $q$。若兩個純猜法的期望分數相同，任何猜法的加權平均也等於該分數。下界與上界一樣，就排除了單方面改動的好處。兩個期望值都等於 $6/5$。電腦用二進制近似儲存小數，可能印出 `1.2000000000000002` 和 `1.2`。下面用 `isclose` 檢查差距有沒有超出容許誤差。',
+       r'One line rises and the other falls. The lower line rises up to the intersection and falls afterwards. Solve $3p=2(1-p)$. Now let $q$ be the chance of hiding left. If both pure guesses have the same expected score, every weighted average of them has that value. Matching lower and upper bounds rule out a profitable one-sided change. Both expectations equal $6/5$. Computers approximate some decimals in binary, so you may see `1.2000000000000002` and `1.2`. The `isclose` check below tests whether the difference is within tolerance.',
+       '## 4　簡證 · Match a lower and an upper bound')
+    code('certificate','''from math import isclose
+p_star = 2/(3+2)
+q_star = 2/(3+2)
+row_values = [q_star*row[0]+(1-q_star)*row[1] for row in points]
+print(p_star, q_star, *row_values)
+assert isclose(floor_score(p_star), max(row_values))''')
+    md('example',
+       '每行列出猜左概率、對方藏左及藏右時的期望分數、最低保證。比較純策略、你選的概率和交點。這是長期平均的保證，單局仍然可以是零分。',
+       'Each line gives the probability of guessing left, expected scores against left and right, then the guarantee. Compare pure guesses, your probability and the intersection. This is an expected payoff. A single play can still score zero.',
+       '## 5　例題 · A score you can defend')
+    code('scores','''for chance in [0,p,p_star,1]:
+    print(chance, *against_columns(chance), floor_score(chance))''')
+    code('plot-work','''fig, ax = plt.subplots(figsize=(8, 3.7),dpi=132,layout="constrained")
+grid = [j/100 for j in range(101)]
+ax.plot(grid,[3*x for x in grid],ls="--",lw=2.2,color=ink,label="Card left")
+ax.plot(grid,[2*(1-x) for x in grid],ls=":",lw=2.4,color=accent,label="Card right")
+ax.plot(grid,[floor_score(x) for x in grid],lw=3.4,color="#233749",label="Guarantee")
+ax.vlines(p,0,floor_score(p),lw=1.2,ls="--",color="#34495E")
+ax.scatter([p],[floor_score(p)],marker="D",s=65,color="white",edgecolors="#152F44",
+           linewidths=2,zorder=5,label="Your choice")
+ax.set(xlim=(0,1),ylim=(-.08,3.15),xlabel="Probability of guessing left",ylabel="Expected score")
+ax.legend(frameon=False,loc="upper left",ncol=2)
+ax.grid(axis="y",alpha=.2)
+plt.show()
+plt.close(fig)''')
+    md('legend',
+       '橫軸是猜左概率，縱軸是尋卡者的期望分數。上升虛線與下降點線代表兩個藏卡位置。深色實線沿較低的一條走，菱形標出你選的保證分數。向左或向右移一格能否改善它？',
+       'The horizontal axis is the probability of guessing left. The vertical axis is the expected seeker score. The rising dashed line and falling dotted line represent the hiding places. The solid line follows the lower one. The diamond marks your guarantee. Would moving one step improve it?')
+    md('bridge',
+       'permutations 列出每個標籤只用一次的排列。join 把字母接起來。若兩隊各有兩張卡，下列四組配對是同時密封交次序時的所有可能。先手排再核對。',
+       'The function permutations lists orders using each label once. The join method combines letters. With two cards per team, these four pairs exhaust the possible sealed orders. List them by hand before checking.',
+       '### 工具 · Enumerate complete orders')
+    code('orders','''from itertools import permutations
+two = ["".join(t) for t in permutations("UV")]
+for left in two:
+    for right in two:
+        print(left, right)''')
+    md('practice',
+       '校際機械車賽分三回合，每隊每車只上場一次，同時起跑，較快一方得一分。數據是 H、M、L 三車速度（厘米／秒）。先以最大化期望總分為目標。補充兩個重要假設。若乙先公開固定 HML，甲能贏幾局？若乙逐局先選一部剩下的車讓甲看見呢？辨別哪種安排只有一人需要決策。',
+       'A school robot race has three simultaneous-start heats. Each team uses each robot once. The faster robot scores one point. Speeds of H, M and L are in cm/s. Start by maximising expected total points. State two additional assumptions. How many heats can A win against a fixed public HML order from B? What if B picks an unused robot first in each heat and A sees it? Which case has only one decision maker?',
+       '## 6　練習 · Binding sealed orders')
+    code('trial-work','''speed_A = {"H":9, "M":6, "L":3}
+speed_B = {"H":10, "M":7, "L":4}
+orders = ["".join(t) for t in permutations("HML")]
+def race(order_A, order_B, speeds_A, speeds_B):
+    # 每車只跑一次 · Each robot runs once
+    pass''')
+    md('submit',
+       '兩隊同時密封排序，不可改動。甲行乙欄，均依 HML、HLM、MHL、MLH、LHM、LMH 排。列甲勝局矩陣，查純均衡，再找混合均衡，逐一核對雙方對所有純排序的保證。雙方能否各用少於六種排序？改為至少兩勝才得盃，目標改為最大化得盃概率。再單獨把甲 H 提至 11，重做兩種密封計分分析。交含假設、數據、程式、反例與規則建議的短論文。',
+       'Both teams submit sealed orders simultaneously. Use A rows and B columns, each in order HML, HLM, MHL, MLH, LHM, LMH. Tabulate wins for A, check pure equilibria and certify a mixed equilibrium against every pure order on both sides. Can each use fewer than six orders? Change to maximising the probability of a trophy requiring at least two wins. Separately raise A’s H speed to 11 and repeat both sealed scoring rules. Submit a short paper with assumptions, data, code, a counterexample and a rule recommendation.',
+       '### 提交 · Submission')
+    code('report','''my_matrices = {}
+my_guarantees = []
+my_counterexample = ""
+my_rule = ""''')
+    md('source','改編自姜啟源、謝金星、葉俊《數學模型》第五版第 10.1 節第 1 題，印頁 372–373。尋卡與機械車數據均為模擬。',
+       'Adapted from Jiang, Xie and Ye, Mathematical Models, fifth edition, section 10.1, problem 1, printed pages 372–373. Both games use simulated data.',
+       '### 來源 · Source')
+
+
+def stalls(md, code):
+    md('intro',
+       '校園走廊有兩個派發地圖的櫃位。每個櫃位想多派幾張，老師想全班少走幾步。兩個目標一定相同嗎？先在九個位置放棋子，然後將人群改為沿路連續分布。',
+       'Two school map counters each want to hand out more maps. The teacher wants less walking for the class. Must these goals agree? Start with nine counters on a number line, then let people be continuously distributed along a path.')
+    md('hook',
+       '九名學生各站在 0 至 8 米的一個整數位置。乙櫃固定在 5 米，甲櫃先在 2 米。學生選較近者，平手時公平抽籤。試把甲移到 5 或 7 米。哪個位置會令甲派得最多？',
+       'Nine students stand one per integer position from 0 to 8 metres. Counter B is at 5 m. Start A at 2 m. Each student chooses the nearer counter, breaking ties by a fair draw. Try moving A to 5 or 7 m. Which position helps A the most?',
+       '## 1　引入 · Where should A stand?')
+    code('prediction','''my_site = ""
+my_reason = ""''')
+    md('explore',
+       'abs 得到距離。若平手，甲的期望派發量增加半張。每行依次列出學生位置、到甲的距離、到乙的距離、選甲的概率。先驗算站在 4 米的學生。',
+       'Use abs for distance. A tie adds half a map to the expected count for A. The columns give location, distance to A, distance to B and probability of choosing A. Check the student at 4 m first.',
+       '## 2　探索 · Count ties once')
+    code('inputs','''students = list(range(9))
+site = 2
+fixed = 5
+def visit(x,a,b):
+    da, db = abs(x-a), abs(x-b)
+    if da == db:
+        return 0.5
+    if da < db:
+        return 1
+    return 0
+for x in students:
+    print(x,abs(x-site),abs(x-fixed),visit(x,site,fixed))''')
+    md('theory',
+       r'甲的得益是期望派發量，班級的成本是平均單程步行距離。若甲乙位置固定為 a 和 b，每人的距離為 $\min(|x-a|,|x-b|)$。找甲的最佳回應時，只能移甲。搜尋共同最小步程時，兩者都可以移。',
+       r'A values its expected map count. The class cares about mean one-way walking distance. With counters at a and b, each student walks $\min(|x-a|,|x-b|)$. For a best response by A, only A moves. For a joint distance minimum both counters may move.',
+       '## 3　理論 · A private goal and a shared cost')
+    code('scores','''def evaluate(a,b):
+    maps = sum(visit(x,a,b) for x in students)
+    walk = sum(min(abs(x-a),abs(x-b)) for x in students)/len(students)
+    return maps, walk
+a_count, distance = evaluate(site,fixed)
+b_count, _ = evaluate(fixed,site)
+print(a_count,b_count,distance)
+assert a_count + b_count == len(students)''')
+    md('proof',
+       r'若 $a<b$，兩邊距離相同的分界是 $(a+b)/2$。在兩櫃之間可直接解 $x-a=b-x$，兩櫃外面則靠哪一邊就選哪一櫃。若 a 與 b 相同，全部人平手，不能把中點當成分界。試把 site 改成 5 驗證。',
+       r'If $a<b$, the boundary of equal distance is $(a+b)/2$. Between the counters solve $x-a=b-x$. Outside them the nearer end wins. When a and b coincide everyone ties and the midpoint cannot partition demand. Set site to 5 and check.',
+       '## 4　簡證 · When is a midpoint a boundary?')
+    code('split','''for x in students:
+    if site == fixed or 2*x == site+fixed:
+        expected = 0.5
+    else:
+        expected = int((site<fixed) == (2*x<site+fixed))
+    assert visit(x,site,fixed) == expected
+print(evaluate(fixed,fixed))''')
+    md('example',
+       '下列各行是甲的位置、甲的期望派發量及全班平均步程。先找出所有令甲派發量最大的整數位置，再圈出所有令步程最短的位置。乙一直留在原位。這個比較足以證明兩人都不想動嗎？',
+       'Each row gives the position of A, its expected count and the mean walk. Find all integer sites maximising the first score and all sites minimising the walk. B has stayed fixed throughout. Does this establish that neither person wants to move?',
+       '## 5　例題 · Scan every move by one player')
+    code('scan','''sites = list(range(9))
+table = [evaluate(a,fixed) for a in sites]
+for a, (count,walk) in zip(sites,table):
+    print(a,count,walk)
+best = max(count for count,walk in table)
+print([a for a in sites if table[a][0] == best])''')
+    code('plot-work','''fig, (ax, cost) = plt.subplots(1,2,figsize=(8.6,3.7),dpi=132,layout="constrained")
+ax.bar(sites,[s[0] for s in table],color=ink,width=.68)
+cost.scatter(sites,[s[1] for s in table],s=48,color=accent)
+for panel, chosen, label in [(ax,a_count,"Expected maps for A"),(cost,distance,"Mean walk (m)")]:
+    panel.axvline(fixed,ls=":",color="#304860",lw=1.2)
+    panel.scatter([site],[chosen],facecolors="white",edgecolors="#192F44",
+                  marker="D",s=62,lw=1.8,zorder=5)
+    panel.set(xticks=sites,xlabel="Position of A (m)",ylabel=label,xlim=(-.6,8.6))
+    panel.grid(axis="y",alpha=.2)
+ax.set_ylim(0,best+1)
+cost.set_ylim(0,max(s[1] for s in table)+.45)
+plt.show()
+plt.close(fig)''')
+    md('legend',
+       '兩幅圖的橫軸都是甲的位置。左圖的柱高是甲的預期派發量，右圖的點高是平均步程。點線標示固定的乙櫃，菱形標示你的選擇。右圖只畫可行整數位置。',
+       'Both horizontal axes show the location of A. The bars on the left give expected maps for A and the dots on the right give mean walking distances. The dotted line locates B and the diamond marks your choice. Only feasible integer sites are plotted.')
+    md('bridge',
+       r'改用連續均勻人群時，從位置 a 到右方長度 h 的區間，若全部由 a 服務，步程圖下的面積是 $h^2/2$。用三角形面積即可求得。把各段面積相加再除以全長，便是平均步程。連續均勻分布在單一分界點上的人數比例是零。',
+       r'For a continuous uniform population, take an interval of length h to the right of a, served entirely from a. The area under the distance graph is the triangle $h^2/2$. Sum all such areas and divide by the full length to obtain mean distance. Under a continuous uniform distribution a single boundary has zero population share.',
+       '### 工具 · From nine people to a continuous path')
+    md('practice',
+       '校慶兩檔賣同一款貼紙，120 米直路每小時有 120 名顧客，沿路連續均勻分布。每人向較近一檔買一張，平手均分。存貨充足，每張正利潤相同。兩檔同時選址，可同址，各想最大化銷量。先在整條閉區間求所有純策略納殊均衡，再替主辦方求平均單程步程最短的安排。',
+       'Two identical sticker kiosks serve 120 customers per hour, uniformly and continuously distributed on a 120 m path. Each buys one at the nearer kiosk. Split ties equally. Stock is ample and positive unit margins are equal. Owners choose locations simultaneously to maximise own sales, allowing co-location. On the full closed interval find all pure Nash equilibria and then minimise mean one-way walking for the organiser.',
+       '## 6　練習 · Design a location rule')
+    code('trial-work','''path_length = 120
+customers_per_hour = 120
+allowed = list(range(0,121,20))
+def compare_locations(a,b,allow_same):
+    # 顧客仍然連續分布 · Customers remain continuously distributed
+    pass''')
+    md('submit',
+       '改為每 20 米一個候選位置，含兩端。分別容許及禁止同址，枚舉全部有序位置對，逐一檢查雙方每個可行的單方偏離。比較兩檔每小時銷量及平均步程，交程式、圖、表和雙語短論文。推薦可執行的規則並說明限制。',
+       'Next restrict locations to multiples of 20 m including the endpoints. Enumerate ordered pairs with and without co-location, checking every feasible one-sided move by each owner. Compare hourly sales and mean walk, submitting code, plots, a table and a bilingual short paper. Recommend an enforceable rule and explain its limits.',
+       '### 提交 · Submission')
+    code('report','''my_equilibria = {}
+my_joint_minima = {}
+my_rule = ""
+my_limit = ""''')
+    md('source','改編自姜啟源、謝金星、葉俊《數學模型》第五版第 10 章訓練題 4，印頁 398–399。走廊和校慶情境為模擬。',
+       'Adapted from Jiang, Xie and Ye, Mathematical Models, fifth edition, chapter 10, training problem 4, printed pages 398–399. Both settings are simulated.',
+       '### 來源 · Source')
+
+
+def pivotal(md, code):
+    md('intro',
+       '一張票幾時足以扭轉結果？先用四個社團的模擬會議數「決定性的一票」，再替校園廣播台比較席位和實際影響力。兩個指數都需要講清楚如何計算機會。',
+       'When can a vote change an outcome? Count decisive votes in a fictional four-club meeting, then compare seat shares and influence at a school radio station. Each index needs a clear definition of an opportunity.')
+    md('hook',
+       '紅、藍、綠、白四個社團分別記 R、B、G、W，擁有 6、4、2、1 席。每團整體投票。先猜白團會否有決定權，再按 B、G、W、R 次序加入贊成陣營。門檻先用 7 席，再試 9 和 10。',
+       'Red, blue, green and white clubs R, B, G, W hold 6, 4, 2 and 1 seats. Each votes as a bloc. Predict whether W can ever decide the vote. Then join the yes coalition in order B, G, W, R. Start with quota 7, then try 9 and 10.',
+       '## 1　引入 · A one-seat club')
+    code('prediction','''my_pivot = ""
+my_power_order = ""''')
+    md('explore',
+       '字典將每個字母配上席數。每行印出社團、加入前後總數和是否首次達到門檻。注意剛好等於門檻也通過。',
+       'A dictionary maps letters to seats. Each line gives the club, the totals before and after entry and whether this entry first reaches the quota. Exactly reaching the quota is sufficient.',
+       '## 2　探索 · Find the turning point')
+    code('inputs','''seats = {"R":6,"B":4,"G":2,"W":1}
+quota = 7
+total = 0
+for club in "BGWR":
+    before = total
+    total += seats[club]
+    print(club,before,total,before < quota <= total)''')
+    md('theory',
+       '若所有加入次序同樣可能，某團令累計席數首次達標的比例就是夏普利–舒比克指數。permutations 列出排列。return 立即交回答案，故每個次序只計一次。預測四個不同字母共有幾多個排列。',
+       'With equally likely joining orders, the fraction in which a club first reaches the quota is its Shapley–Shubik index. The function permutations enumerates orders. A return statement ends a call immediately, so each order contributes once. Predict the number of orders of four distinct letters.',
+       '## 3　理論 · Count pivotal entries')
+    code('orders','''from itertools import permutations, combinations
+def pivot(order, weights, q):
+    count = 0
+    for member in order:
+        count += weights[member]
+        if count >= q:
+            return member
+
+orders = list(permutations(seats))
+pivots = [pivot(order,seats,quota) for order in orders]
+turns = [pivots.count(c) for c in seats]
+print(len(orders), turns)''')
+    md('proof',
+       r'另一種數法固定某團，逐一檢查其餘團體的所有子集。原本落敗，加它才贏，就是一次搖擺。若 n 團中的某團前面恰好有指定的 k 團，這組前置者可按 $k!$ 種方法排，其餘團有 $(n-k-1)!$ 種排法。這解釋次序和子集為何給同一次搖擺不同權重。',
+       r'Alternatively, fix a club and examine every subset of the other clubs. A loss that becomes a win upon entry is a swing. Among n clubs, a specified set of k predecessors can be ordered in $k!$ ways. The remaining clubs can be ordered in $(n-k-1)!$ ways. Thus order counting and subset counting may weight the same swing differently.',
+       '## 4　簡證 · Why the counts can differ')
+    code('swings','''from math import factorial
+def count_swings(c,weights,q):
+    others = [t for t in weights if t != c]
+    count = 0
+    weighted = 0
+    for k in range(len(others)+1):
+        for group in combinations(others,k):
+            old = sum(weights[t] for t in group)
+            if old < q <= old + weights[c]:
+                count += 1
+                weighted += factorial(k)*factorial(len(others)-k)
+    return count, weighted
+
+checks = [count_swings(c,seats,quota) for c in seats]
+swings = [row[0] for row in checks]
+print(swings)
+assert [row[1] for row in checks] == turns
+assert sum(turns) == len(orders)''')
+    md('example',
+       '把各團搖擺次數除以所有團的搖擺次數總和，得到正規化班扎夫指數。下面逐行顯示席位比例、夏普利–舒比克指數、正規化班扎夫指數。各欄都應合計為 1。兩種權力指數都沒有用過往的實際投票頻率。',
+       'Divide swing counts by the sum of swing counts across clubs to get the normalised Banzhaf index. The next columns are seat share, Shapley–Shubik and normalised Banzhaf. Each column should sum to 1. Neither index uses historical voting frequencies.',
+       '## 5　例題 · Compare three shares')
+    code('shares','''def normalise(values):
+    return [v/sum(values) for v in values]
+share = normalise(list(seats.values()))
+ss = normalise(turns)
+bz = normalise(swings)
+for row in zip(seats,share,ss,bz):
+    print(*row)''')
+    code('plot-work','''fig, ax = plt.subplots(figsize=(8.1,3.7),dpi=132,layout="constrained")
+x = list(range(len(seats)))
+ax.bar([i-.25 for i in x],share,.23,color="#405667",label="Seats")
+ax.bar(x,ss,.23,color=ink,edgecolor="#345865",hatch="//",label="Shapley–Shubik")
+ax.bar([i+.25 for i in x],bz,.23,color=accent,edgecolor="#493969",hatch="..",label="Banzhaf")
+ax.set_xticks(x,list(seats))
+ax.set(xlabel=f"Club    (quota {quota})",ylabel="Share",ylim=(0,.84))
+ax.legend(ncol=3,frameon=False,loc="upper center")
+ax.grid(axis="y",alpha=.2)
+plt.show()
+plt.close(fig)''')
+    md('legend',
+       '每組由左至右是席位比例、按次序計的權力和按子集計的權力。橫軸下列出門檻，縱軸是比例。若有席位卻看不見某條權力柱，先核對表中的零值，再找出不能改變結果的原因。',
+       'Each cluster shows seats, order-based power and subset-based power from left to right. The quota appears below the horizontal axis and the vertical scale gives shares. If a club has seats but a power bar is missing, check the table for zero and explain why it cannot change the result.')
+    md('practice',
+       '校園廣播台三組整體投票，席數為 7、5、3，至少 8 席贊成才通過。先作預測。列出所有一減員就落敗的獲勝聯盟、六個等可能的次序及關鍵組、各組所有搖擺子集。比較席位比例及兩種正規化權力指數。',
+       'Three radio station blocs vote together within each bloc. Their weights are 7, 5 and 3 with quota 8. Predict first. List all winning coalitions that fail when any member leaves, all six equally likely orders with their pivots and all swing subsets for each bloc. Compare seat shares with both normalised power indices.',
+       '## 6　練習 · Can a new quota change power?')
+    code('trial-work','''radio = {"A":7, "B":5, "C":3}
+quotas = [8,9]
+def audit_vote(weights, required):
+    # 為三組重新列舉 · Enumerate afresh for three blocs
+    pass''')
+    md('submit',
+       '用正整數席數證明或推翻推論。若三組總席數為奇數，每組都佔不到一半，以過半規則投票，是否必有相同結論？最後把原例門檻提高到 9，重算並解釋。交表、證明及 Python。',
+       'Prove or disprove the generalisation. For three positive integer weights, an odd total and each below half, must strict majority give the same conclusion? Raise the original quota to 9, recompute and explain. Submit tables, proof and Python.',
+       '### 提交 · Submission')
+    code('report','''my_coalitions = {}
+my_indices = {}
+my_argument = ""
+my_change = ""''')
+    md('source','改編自姜啟源、謝金星、葉俊《數學模型》第五版第 10 章訓練題 8，印頁 399。席位均屬虛構。',
+       'Adapted from Jiang, Xie and Ye, Mathematical Models, fifth edition, chapter 10, training problem 8, printed page 399. Seat counts are fictional.',
+       '### 來源 · Source')
+
+
+def volunteer(md, code):
+    md('intro',
+       '放學後只要有一人歸還桌遊，整組都可取回積分。如果你相信其他人一定會做，自己還會去嗎？這個問題要分清兩件事，別人採取行動的機會，以及自己有沒有理由改變決定。',
+       'After school a single return of a board game restores points for the whole group. If you think someone else will do it, would you still go? Distinguish the chance that others act from your incentive to change your decision.')
+    md('hook',
+       '三名同學同時決定是否到辦公室，途中不能互相通知。至少一人去，每人取回 6 點。每個出發的人都要付 3 點，即使有人重複。若你肯定其餘兩人都不去，怎樣做較好？若其中一人必去呢？',
+       'Three students simultaneously decide whether to visit the office. They cannot communicate on the way. If anyone goes, everyone recovers 6 points. Each visitor pays 3, even on duplicate trips. What should you do if neither other student will go? What if one is sure to go?',
+       '## 1　引入 · One trip is enough')
+    code('prediction','''my_response_to_none = ""
+my_response_to_one = ""''')
+    md('explore',
+       '假設另外兩人各自獨立，以概率 p 出發。先試 0.25，再試 0.5 和 0.75。product 列出兩人所有去或不去的組合，0 表示不去，1 表示去。每行顯示兩個行動和它們同時發生的概率。',
+       'Suppose the two others independently visit with probability p each. Try 0.25, 0.5 and 0.75. The function product lists the pairs of actions, with 0 for staying and 1 for going. Each row gives two actions and their joint probability.',
+       '## 2　探索 · Enumerate the other two choices')
+    code('inputs','''from itertools import product
+p = 0.25
+value = 6
+cost = 3
+cases = []
+for a,b in product([0,1],repeat=2):
+    prob_a = p if a else 1-p
+    prob_b = p if b else 1-p
+    cases.append((a,b,prob_a*prob_b))
+    print(a,b,prob_a*prob_b)''')
+    md('theory',
+       r'自己去，一定取得 $6-3$ 點。不去時只要至少一人去就取得 6 點。用每種情況的得分乘概率再相加，便是期望得分。比較兩個選擇時要保持別人的概率不變。',
+       r'Going guarantees $6-3$ points. Staying earns 6 if at least one other student goes. Multiply each possible score by its probability and add to obtain expected points. Keep the probabilities of the others fixed when comparing your actions.',
+       '## 3　理論 · Compare your own payoffs')
+    code('payoffs','''from math import isclose
+assert isclose(sum(w for a,b,w in cases),1)
+go = value-cost
+stay = sum(value*w for a,b,w in cases if a+b>0)
+print(go, stay, go-stay)''')
+    md('proof',
+       r'把兩人都不出發的概率從 1 減去，得到 $1-(1-p)^2$。這與枚舉結果相同。若自己確實在兩個行動之間隨機選擇，但其中一個嚴格較好，改為每次都選較好者便可增加期望得分。因此兩個行動同時以正概率出現於均衡時，兩者期望得分必須一樣。',
+       r'Subtract the probability that neither goes from 1 to obtain $1-(1-p)^2$. Verify this against enumeration. If you mix two actions when one is strictly better, switching entirely to the better one raises expected points. Thus if both actions have positive probability in equilibrium, they must have equal expected payoffs.',
+       '## 4　簡證 · When is mixing a best response?')
+    code('proof-check','''def waiting_payoff(q):
+    return value*(1-(1-q)**2)
+assert isclose(waiting_payoff(p),stay)
+print(1-(1-p)**2, 1-(1-p)**3)''')
+    md('example',
+       '上一行第一個結果只計其餘兩人，第二個計全組三人都用同一概率時至少一人出發的機會。用下列三個候選值找出使自己無差異的概率。再問若同伴約好一起行動，獨立乘法是否仍可用。',
+       'The first result considers the two others. The second is the chance that someone goes when all three use the same probability. Find an indifference point among the three candidates below. Could you still multiply independent probabilities if the two others had agreed to act together?',
+       '## 5　例題 · Two probabilities with different meanings')
+    code('compare','''for chance in [0.25,0.5,0.75]:
+    print(chance,go,waiting_payoff(chance),1-(1-chance)**3)''')
+    code('plot-work','''fig,ax = plt.subplots(figsize=(8,3.7),dpi=132,layout="constrained")
+grid = [k/100 for k in range(101)]
+ax.plot(grid,[waiting_payoff(q) for q in grid],color=ink,lw=2.5,label="Stay")
+ax.axhline(go,color=accent,lw=2.5,ls="--",label="Go")
+ax.vlines(p,0,stay,color="#304860",lw=1.2,ls=":")
+ax.scatter([p],[stay],s=64,color="#21374B",marker="D",zorder=4)
+ax.set(xlim=(0,1),ylim=(-.14,6.34),xlabel="Each other student's probability of going",
+       ylabel="Expected personal points")
+ax.legend(frameon=False,loc="upper left")
+ax.grid(axis="y",alpha=.2)
+plt.show()
+plt.close(fig)''')
+    md('legend',
+       '橫軸是每位同伴獨立出發的概率，縱軸是自己的期望得分。虛線表示自己出發，實線表示自己不去。菱形標出目前設定下不去的得分。先讀交點兩側哪個行動較好，再解釋交點。',
+       'The horizontal axis gives the independent chance that each other student goes. The vertical axis gives your expected points. The dashed line is for going and the solid curve for staying. The diamond marks the current payoff for staying. Compare actions on either side of the crossing and interpret the crossing itself.')
+    md('practice',
+       '一份活動紀錄漏了時間戳記。n 人（至少兩人）同時決定是否補寫。只要有人補寫，所有人各得 10 點，否則得零。每個補寫者都付 2 點，重複也付。各人最大化自己的期望淨得益。找出全部純策略均衡，再求每人獨立並採用相同概率的對稱混合均衡。',
+       'An activity log lacks a timestamp. In a group of n students, at least two, all simultaneously decide whether to write it. Everyone earns 10 points if anyone writes, otherwise zero. Every writer pays 2, even for duplicates. Each maximises personal expected net payoff. Find all pure equilibria and the symmetric mixed equilibrium with independent identical probabilities.',
+       '## 6　練習 · Who will update the log?')
+    code('trial-work','''group_sizes = [2,3,6,12]
+benefit = 10
+effort = 2
+baseline = 0.3
+def review_group(n,benefit,effort):
+    # 分開計自己以外和全組 · Separate the others from the entire group
+    pass''')
+    md('submit',
+       '用 Python 比較四種人數下，個人出手及全組至少一人出手的概率。另用每人固定獨立概率 0.3 作基準。交推導、表格、程式、人數效應的解釋、一項分工建議與一條可檢驗的限制。',
+       'Use Python to compare individual participation and the chance of any action at all four group sizes. Include a fixed independent probability of 0.3 per person as a baseline. Submit derivations, a table, code, a group-size interpretation, an assignment proposal and one testable limitation.',
+       '### 提交 · Submission')
+    code('report','''my_pure_cases = []
+my_symmetric_cases = []
+my_proposal = ""
+my_test = ""''')
+    md('source','改編自姜啟源、謝金星、葉俊《數學模型》第五版第 10 章訓練題 3，印頁 398。兩項活動的得分和行動均為假設。',
+       'Adapted from Jiang, Xie and Ye, Mathematical Models, fifth edition, chapter 10, training problem 3, printed page 398. Payoffs and actions in both activities are hypothetical.',
+       '### 來源 · Source')
+
+
 LABS = {
+    "J-10.T-Q03": ("11.5", "人多了，會有人出手嗎？", "Will a larger group get the job done?", volunteer),
+    "J-10.T-Q08": ("11.3", "席位愈多，投票權力就愈大？", "Do more seats always mean more power?", pivotal),
+    "J-10.T-Q04": ("11.5", "兩檔都想多賣，客人要多行幾遠？", "Who walks farther when stalls compete?", stalls),
+    "J-10.01-Q01": ("11.4", "出場次序要保密嗎？", "Should teams keep their order secret?", races),
+    "G5-3.2-P-04": ("6.2", "差兩格，還是差一倍？", "How much does the error scale matter?", lamp),
+    "G5-3.2-P-02": ("6.2", "最貼近平均，最壞一次會過關嗎？", "Which fit protects the worst reading?", rails),
     "J-09.T-Q09": ("8.2", "多印一張，跨過了哪條線？", "What changes at the machine switch?", threshold),
     "J-09.T-Q02": ("8.2", "兩條斜率相差幾多才算有證據？", "How much evidence is there for different slopes?", slopes),
     "J-09.08-Q01": ("8.2", "只留平均數，能找回原來的直線嗎？", "Can means recover the original line?", means),
@@ -1767,6 +2351,12 @@ LABS = {
 
 
 def main():
+    # Catch a new lesson accidentally shadowing an existing writer before any writes.
+    writers = {}
+    for uid, (_, _, _, writer) in LABS.items():
+        if writer in writers:
+            raise ValueError(f'{uid} and {writers[writer]} both use {writer.__name__}')
+        writers[writer] = uid
     parser = ArgumentParser(description=__doc__)
     parser.add_argument('--check', action='store_true')
     parser.add_argument('ids', nargs='*')

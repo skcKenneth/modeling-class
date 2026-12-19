@@ -1,0 +1,226 @@
+[
+  {
+    "id": "J-10.01-Q01",
+    "parent": null,
+    "unit": "11.4",
+    "type": "comprehensive",
+    "prompt": [
+      "校際機械車賽有三回合。模擬直線速度按 H、M、L 排列，甲為 (9,6,3)，乙為 (10,7,4)，單位 cm/s。每車只跑一回合，同段同時起跑，較快者得一分。兩隊都希望自己的期望總分最高。完成兩個分題後，改用三局兩勝制，只有取得至少兩勝的一隊獲一座獎盃，改為各自最大化得盃概率。再單獨把甲 H 的速度改為 11 cm/s，在兩種計分下重做密封排序分析。向賽會提交含假設、資料、程式、反例與規則建議的短論文。",
+      "A school robot race has three heats. Simulated speeds in H,M,L order are (9,6,3) for A and (10,7,4) for B in cm/s. Each robot runs once. Both start together on the same course and the faster earns one point. Each team maximises its expected total. After both parts, switch to one trophy for the team with at least two wins. Each now maximises its chance of that trophy. Separately change only the speed of A’s H to 11 cm/s and repeat the sealed-order analysis under both scoring rules. Submit a short paper to the organisers with assumptions, data, code, a counterexample and a rule recommendation."
+    ],
+    "hint": [
+      "先以三張卡試排。把「每局勝場相加」和「整場只計是否奪盃」各寫成函數，檢查同一策略在兩種判準下的表現。",
+      "Try ordering three cards. Write separate functions for total wins and winning the trophy. Check the same strategy under both criteria."
+    ]
+  },
+  {
+    "id": "J-10.01-Q01-P01",
+    "parent": "J-10.01-Q01",
+    "unit": "11.4",
+    "type": "practice",
+    "prompt": [
+      "列出速度以外兩項重要假設。比較三種公告方式。若乙按固定 HML 順序並預先公開，甲可贏幾局？若乙每回合先選一部未出賽的車，甲看見後才回應，能否保證同樣結果？兩隊同時密封交出全序，之後不能改，這又有何不同？說明哪種情況只有一方需要決策。",
+      "State two important assumptions beyond speed. Compare three announcements. If B has a fixed, public HML order, how many heats can A win? If B chooses an unused robot first in each heat and A then sees it and responds, can A guarantee the same outcome? What changes with simultaneous, binding sealed orders? Identify the case with one decision maker."
+    ],
+    "hint": [
+      "把甲的三張卡逐一配給乙的三張卡。先檢查每張是否恰好用一次。",
+      "Pair A’s three cards with B’s cards. Check each is used exactly once."
+    ]
+  },
+  {
+    "id": "J-10.01-Q01-P02",
+    "parent": "J-10.01-Q01",
+    "unit": "11.4",
+    "type": "practice",
+    "prompt": [
+      "兩隊同時密封排序。甲佔橫行、乙佔直欄，皆依序 HML、HLM、MHL、MLH、LHM、LMH。按甲勝局數列出矩陣。檢查純策略均衡。找一個混合均衡，用對手所有純排序核對雙方保證。每隊可否各只用少於六種排序？",
+      "Both teams seal their orders simultaneously. Use rows for A and columns for B in order HML, HLM, MHL, MLH, LHM, LMH. Tabulate A’s wins. Check pure equilibria. Find a mixed equilibrium and certify each guarantee against all pure orders. Can both teams use fewer than six orders each?"
+    ],
+    "hint": [
+      "每隊可自行擲公平骰。若改用較少排序，檢查每回合各車出現的機會。",
+      "Each team can roll a separate fair die. For a smaller collection, inspect each robot’s chance of appearing in each heat."
+    ]
+  },
+  {
+    "id": "J-10.01-Q02",
+    "parent": null,
+    "unit": "11.4",
+    "type": "open",
+    "prompt": [
+      "燈光猜位賽有兩塊模擬面板。主持先公開選 R 或 S，再由攻方暗選一行、防方同時暗選一列。攻方得格中點數，防方希望這個數越小越好。行列均依 A,B,C,D 排列。R 四行為 (8,4,3,2),(3,7,2,4),(4,1,9,3),(2,3,3,8)。S 四行為 (7,3,2,4),(2,9,5,3),(4,6,7,5),(3,4,6,9)。主持代表防方。若防方固定選列且公開，應選哪塊？若雙方可獨立隨機化，選擇有何改變？交兩塊面板的混合保證、未用行列檢查與程式。",
+      "A light guessing game uses two simulated panels. The host publicly selects R or S. The attacker then selects a secret row and the defender simultaneously selects a secret column. The attacker earns the entry in points and the defender wants it small. Both axes use A,B,C,D. R has rows (8,4,3,2),(3,7,2,4),(4,1,9,3),(2,3,3,8). S has rows (7,3,2,4),(2,9,5,3),(4,6,7,5),(3,4,6,9). The host represents the defender. Which panel if the defender instead announces a fixed column before the attack? What changes if both can randomise independently in secret? Submit mixed guarantees for both, checks of unused actions and code."
+    ],
+    "hint": [
+      "先試同時使用四行四列，令使用中的純選項有相同的期望得分。若有負概率，試較小的組合並檢查其餘選項。",
+      "Try all four rows and columns, equalising expected payoffs for actions in use. For negative probabilities, try smaller sets and test the excluded actions."
+    ]
+  },
+  {
+    "id": "J-10.02-Q01",
+    "parent": null,
+    "unit": "11.5",
+    "type": "practice",
+    "prompt": [
+      "展館以連續流安排 180 人，每分鐘入場 6 人，時刻 t 以開幕為零、單位分鐘。安排無輪候，早到每人每分鐘成本 2 點，遲到 3 點。取恰好容納全體且早端與晚端成本相等的時段。時段內每人付費為常數 a 減本人的早遲成本，負數即補貼。時段外免收費，入場者可改時刻。求時段、按 a 表示的總淨收入及不虧本的最小 a。再求既不虧本又無人想改到時段外的 a 範圍。代 a=12 和 24 試算。",
+      "An exhibition admits a continuous flow of 180 people at 6 per minute. Time t in minutes is relative to opening. There is no waiting. Each minute early costs 2 points per person and each minute late costs 3. Pick a full-capacity interval just long enough, with equal costs at both ends. Each visitor inside pays a minus their early or late cost. Negative fees are rebates. Fees vanish outside and people may shift their entry time. Find the interval, total net receipts as a function of a and the break-even minimum. Find the range with no deficit and no incentive to shift outside. Test a=12 and 24."
+    ],
+    "hint": [
+      "畫兩個直角三角形。以時間作底求得的面積還要乘甚麼才是全場總點數？",
+      "Draw two right triangles. What should multiply an area based on time to count all points?"
+    ]
+  },
+  {
+    "id": "J-10.02-Q02",
+    "parent": null,
+    "unit": "11.5",
+    "type": "comprehensive",
+    "prompt": [
+      "模擬展館開幕，甲區 40 人直接進末站，乙區 60 人先過蓋章站再進末站。末站每分鐘可過 10 人，蓋章站每分鐘可過 s 人。人流視為可連續分割，兩站間沒有路程時間。各站先到先服務，有輪候便全速，無容量回堵，合流無優先權。各人自選首次到站時刻。末站離開時間不遲於開幕 t=0，早一分鐘成本 1 點，輪候一分鐘成本 2 點。無收費。單獨改時者按現有流量排隊，若排在前面的人已用盡開幕前的剩餘服務量，便不能加入。先判遲到才取微小流量極限。對 s=8,9,10,11,12,14 各構造一個無人願單獨改時刻的分段流量安排。交兩區到達率、兩站出入率、起訖時刻、人均及總成本。在哪些連續容量區間加速反使總成本上升？比較統一預約的無輪候方案。向館方提交有程式核對、敏感度及限制的短論文。",
+      "In an exhibition simulation, 40 people from A go straight to the final scanner and 60 from B pass a stamper first. The scanner serves 10 per minute and the stamper serves s per minute. Use divisible continuous flow with zero travel time. Both stations are FIFO, work at capacity when queued and allow no spillback or merge priority. Each visitor chooses the first arrival time. Everyone must leave the scanner by opening at t=0. Each minute early costs 1 point and each minute waiting costs 2. There are no fees. A deviator joins existing flows. If those ahead claim all remaining service through opening, entry is infeasible. Test lateness before taking the small-flow limit. For s=8,9,10,11,12,14 construct a piecewise flow schedule with no profitable unilateral change. Give each origin’s entry rate, both station inflows and outflows, endpoints, individual and total costs. On which continuous capacity intervals can expansion raise total cost? Compare a coordinated queue-free booking policy. Submit code and a short paper for organisers with sensitivity and limitations."
+    ],
+    "hint": [
+      "用 u 表示首次到站，r 表示離開末站。先把成本化為 r 與 u 的一次式。想想末站開始排隊前，只有乙區使用末站時能否填滿每分鐘 10 人。",
+      "Let u be first arrival and r final exit. Write cost as a linear expression in r and u. Before a scanner queue forms, can B alone fill all ten places per minute?"
+    ]
+  },
+  {
+    "id": "J-10.03-Q01",
+    "parent": null,
+    "unit": "11.5",
+    "type": "practice",
+    "prompt": [
+      "模擬拍賣一份舞台投影時段。n 名同學各自只知自己的估值，估值獨立且均勻分布在 [0,60] 點。各人風險中性，同時密封報非負實數。最高者用自己的報價付款，同價時等機會抽出一人。勝者得益是估值減付款，其餘為零。先處理 n=2，再推廣至所有整數 $n\\ge2$。找對稱線性均衡，核對超出對手報價範圍的偏離。在 n=4、估值 48 時給報價和期望得益，另作程式檢查。",
+      "Auction one simulated stage projection slot. Each of n risk-neutral students knows only their own valuation. Values are independent uniform draws on [0,60] points. Submit simultaneous sealed nonnegative real bids. The highest bidder pays their own bid, with a uniform draw for ties. The winner gains value minus payment and others get zero. Start with n=2 and generalise to integers $n\\ge2$. Find a symmetric linear equilibrium and check deviations beyond the opponents’ bid range. For n=4 and value 48 give the bid and expected gain. Include a code check."
+    ],
+    "hint": [
+      "若所有對手報價是估值乘 k，假裝自己估值為 z 便報 kz。逐一相乘得勝率。用等差與等比平均數不等式或比較相鄰兩個 z 的得益。",
+      "If rivals bid k times their values, imitate value z with bid kz. Multiply the win probabilities. Try the arithmetic–geometric mean inequality or compare two nearby choices of z."
+    ]
+  },
+  {
+    "id": "J-10.03-Q02",
+    "parent": null,
+    "unit": "11.5",
+    "type": "open",
+    "prompt": [
+      "模擬投影時段有 n 名風險中性競投者，$n\\ge2$。估值各自私有、獨立且均勻分布於 [0,60] 點。各人同時密封報非負實數，最高者勝，同價均勻抽籤。勝者得益為估值減付款，其他人為零。比較勝者付自己報價及付其他人最高報價兩種制度。證明第二種制度如實報價的性質，推導兩種均衡下的賣方期望收入。以 n=4、估值 (48,35,19,7) 核對單次收入和期望的分別，說明一個假設失效的風險。",
+      "For a simulated projection slot, n risk-neutral bidders with $n\\ge2$ have private independent uniform values on [0,60] points. Submit nonnegative real bids simultaneously in secret. Highest wins, ties drawn uniformly. Winner utility equals value minus payment. Others get zero. Compare paying the winning bid with paying the largest other bid. Prove the incentive property of truth-telling in the second rule and derive expected seller receipts in both equilibria. For n=4 and values (48,35,19,7), distinguish realised and expected receipts. Give one risk if an assumption fails."
+    ],
+    "hint": [
+      "固定其他人最高報價，按它與自己估值的大小分類。把排序後的估值連同兩個端點畫成線段。",
+      "Fix the highest rival bid and compare it with your value. Mark ordered values and both endpoints on a segment."
+    ]
+  },
+  {
+    "id": "J-10.04-Q01",
+    "parent": null,
+    "unit": "11.5",
+    "type": "open",
+    "prompt": [
+      "模擬 12 枚獎章的提案。提案者 P 公開提出整數 s=0 至 12。兩位回應者同時接受或拒絕。無人接受便全部得零，否則 P 得 $12-s$，在接受者中均勻抽一人獨得 s，其餘得零。按實得枚數計效用 $U_i=x_i-\\alpha_i\\sum_{j\\ne i}\\max(x_j-x_i,0)/2-\\beta_i\\sum_{j\\ne i}\\max(x_i-x_j,0)/2$，再取期望。P 的 $(\\alpha,\\beta)=(1/2,1/4)$，兩位回應者均為 $(1,1/4)$。找兩個子博弈完美均衡，一個每次都接受，一個有共同的正整數門檻。比較只在意自己枚數、無差異便接受的模型。用程式逐一核對每個提議和偏離。",
+      "In a simulated award of 12 medals, proposer P announces an integer s from 0 to 12. Two responders simultaneously accept or reject. If neither accepts everyone gets zero. Otherwise P gets $12-s$ and one uniformly drawn accepter receives all s. Others get zero. Evaluate utility on realised counts using $U_i=x_i-\\alpha_i\\sum_{j\\ne i}\\max(x_j-x_i,0)/2-\\beta_i\\sum_{j\\ne i}\\max(x_i-x_j,0)/2$, then average. P has $(\\alpha,\\beta)=(1/2,1/4)$ and both responders have $(1,1/4)$. Find two subgame-perfect equilibria, one with universal acceptance and one with a common positive integer threshold. Compare a model valuing only own medals, accepting when indifferent. Check deviations for every offer in code."
+    ],
+    "hint": [
+      "若另一人接受，自己拒絕後也可能因別人分得較多而失落。若另一人拒絕，自己也拒絕時結果又怎樣？",
+      "With the other accepting, rejecting may still leave an inequality penalty. What happens if both refuse?"
+    ]
+  },
+  {
+    "id": "J-10.05-Q01",
+    "parent": null,
+    "unit": "11.5",
+    "type": "open",
+    "prompt": [
+      "模擬校園展覽製作，場地組 A、燈光組 B、聲音組 C 可分配合作所創的點數。沒有 A 一律無收益。A、AB、AC、ABC 的價值依次為 (4,10,13,16) 點，允許分數。按六種加入次序平均邊際貢獻求 Shapley 值。另一制度先發各組獨立收益，再平分餘額。逐一檢查兩個分配對所有聯盟的穩定性。若有聯盟獲分少於自行合作的價值便視為不穩定。給一項有條件建議。",
+      "In a simulated exhibition, the venue team A, lighting B and sound C share transferable points. Any coalition without A has zero value. Values for A, AB, AC and ABC are (4,10,13,16) points. Fractions are allowed. Average marginal contributions across all six joining orders for the Shapley allocation. Compare paying each team its standalone value and sharing the remainder equally. Test both against all coalitions. A coalition receiving less than it can generate alone signals instability. Give a conditional recommendation."
+    ],
+    "hint": [
+      "先逐次記錄加入前後總額的差，再把所得按隊名重新排列。",
+      "Record the change in total at each joining, then put the entries back in team order."
+    ]
+  },
+  {
+    "id": "J-10.05-Q02",
+    "parent": null,
+    "unit": "11.5",
+    "type": "practice",
+    "prompt": [
+      "有 n 支隊伍，空集合價值為零。若不相交的 S、T 滿足 $v(S\\cup T)\\ge v(S)+v(T)$，證明均勻隨機加入次序下每隊的平均邊際貢獻至少是獨立收益。推導某指定前置集合有 k 隊時的權重，再按 k 求和驗算。若只知加入隊伍不會使價值減少，結論仍成立嗎？設計最少隊數的反例並用程式核對。",
+      "There are n teams and the empty coalition earns zero. If disjoint sets S,T satisfy $v(S\\cup T)\\ge v(S)+v(T)$, prove each team’s mean marginal contribution in a uniformly random order is at least its standalone return. Derive the weight for a specified predecessor set of k teams and sum over k to check. If adding members only guarantees nondecreasing value, does the result survive? Design a smallest counterexample and check in code."
+    ],
+    "hint": [
+      "把一隊加入時的增量與它單獨參與的價值比較。固定前置隊伍後只餘兩段可排序。",
+      "Compare one team’s increment with its own value. After fixing its predecessors there are two portions left to order."
+    ]
+  },
+  {
+    "id": "J-10.06-Q01",
+    "parent": null,
+    "unit": "11.3",
+    "type": "practice",
+    "prompt": [
+      "校園投票由 A,B,C,D 代表，最後一問可加入 E。記 $(q,w_A,w_B,\\ldots)$ 為門檻及正整數票權，$q$ 為不大於總票權且嚴格超過一半的整數。達到門檻即通過。移走任何一名成員都不再通過的獲勝聯盟稱為極小獲勝聯盟。完成三部分並用程式列出所有子集驗算。",
+      "A school council uses delegates A,B,C,D with E added in the final part. In $(q,w_A,w_B,\\ldots)$ use positive integer weights and an integer quota $q$ strictly above half the total and no greater than the total. A coalition wins at or above quota. A winning coalition is minimal if removing any member loses. Complete all three parts and verify by enumerating subsets."
+    ],
+    "hint": [
+      "先問聯盟能否通過，再逐人拿走。極小指包含關係。",
+      "Test victory, then remove one member at a time. Minimality is by inclusion."
+    ]
+  },
+  {
+    "id": "J-10.06-Q01-P01",
+    "parent": "J-10.06-Q01",
+    "unit": "11.3",
+    "type": "practice",
+    "prompt": [
+      "分別為 (6,4,3,2,1)、(7,5,3,1,1)、(8,4,3,2,2) 找全體極小獲勝聯盟。",
+      "Find all minimal winning coalitions for (6,4,3,2,1), (7,5,3,1,1) and (8,4,3,2,2)."
+    ],
+    "hint": [
+      "列完獲勝的二人組後，不含這些二人組的三人組仍需檢查。",
+      "After finding winning pairs, still examine triples containing none of these pairs."
+    ]
+  },
+  {
+    "id": "J-10.06-Q01-P02",
+    "parent": "J-10.06-Q01",
+    "unit": "11.3",
+    "type": "practice",
+    "prompt": [
+      "為三張名單分別設計一套票權與門檻，使極小獲勝聯盟恰為所列。名單一為 AB、AC、BCD。名單二為 ABC、ABD、ACD。名單三為 AB、AC、AD。說明沒有漏掉其他極小聯盟。",
+      "For each list find weights and quota giving exactly those minimal winning coalitions. List one has AB, AC, BCD. List two has ABC, ABD, ACD. List three has AB, AC, AD. Explain why no extra minimal winners appear."
+    ],
+    "hint": [
+      "若交換兩個名字不改變名單，可先試給它們相同票權。",
+      "If exchanging two names leaves a list unchanged, try equal weights first."
+    ]
+  },
+  {
+    "id": "J-10.06-Q01-P03",
+    "parent": "J-10.06-Q01",
+    "unit": "11.3",
+    "type": "practice",
+    "prompt": [
+      "加權規則固定時，極小獲勝名單是否唯一？名單固定時能否找到兩套不成比例的規則？最後考慮五人 A 至 E，只讓 ABC、ADE 成為極小獲勝聯盟。判斷能否用加權規則表達，給對任意票權成立的論證。",
+      "Is the minimal list unique for a fixed weighted rule? Can one list have two nonproportional rules? Finally take five delegates A to E and require exactly ABC and ADE as minimal winners. Is this representable by weights? Justify the answer for arbitrary weights."
+    ],
+    "hint": [
+      "把兩個獲勝組合攤開，保留每個人出現次數，重新分成兩個應當落敗的組合。",
+      "Redistribute the members of two winners into two required losers, preserving every person’s multiplicity."
+    ]
+  },
+  {
+    "id": "J-10.06-Q02",
+    "parent": null,
+    "unit": "11.3",
+    "type": "open",
+    "prompt": [
+      "模擬社團議會有甲組 4 人、乙組 5 人及 4 位各自行動的獨立代表，至少 7 票通過。每組可各自決定是否綑綁全組票權，交一位票手行使，否則逐位獨立。比較兩組均不綑綁、只綑綁甲、只綑綁乙及兩組均綑綁。對每位票手，數有多少個由其餘票手組成的聯盟會因其加入而由落敗變成通過。各數除以所有票手上述次數之和，得到正規化 Banzhaf 指數。按甲、乙、獨立組別加總並與席位比例比較。哪組綑綁有利？用程式及一個手算檢查，解釋此模型看不到甚麼。",
+      "A simulated club council has 4 members in A, 5 in B and 4 independents voting separately. Seven votes pass a motion. Each club can bind all its votes into one weighted voter or leave members separate. Compare neither bound, A only, B only and both. For each voter count the coalitions of other voters that change from losing to winning when that voter joins. Divide each count by the sum across voters for its normalised Banzhaf index. Aggregate by A, B and independents and compare with seat shares. When does binding help each club? Check with code and one hand calculation. What is outside the model?"
+    ],
+    "hint": [
+      "若投票者有 w 票，檢查其加入前的聯盟票數可在甚麼範圍。綑綁以後，抽取聯盟的基本單位也改變。",
+      "For a voter of weight w, which pre-entry totals allow a swing? Binding changes the units used to form coalitions."
+    ]
+  }
+]

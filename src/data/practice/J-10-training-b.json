@@ -1,0 +1,128 @@
+[
+  {
+    "id": "J-10.T-Q07",
+    "parent": null,
+    "unit": "11.5",
+    "type": "comprehensive",
+    "prompt": [
+      "校園市集沿直路設 A、B、C 三道入口，位置為 (0,200,400) 米。虛構的到場人數為 (150,m,90)，先取 m=100。兩個獨立攤主同時各選一道入口派試用包，可選同一處。每名入場者只到最近的一攤，等距就等機會二選一。攤主希望自己的預期派發數最大。寫一篇給籌委會的短論文，列得益表，找出所有無人能單方面嚴格改善的純策略組合，並證明對每個非負整數 m 的結論，特別核對分界。再以總單程步行距離最短為目標。比較自由選址與規定兩攤分開的結果，後者只准單方改到空位。建議一項制度，指出應再量度甚麼。附圖、Python 及檢查。",
+      "A school fair has gates A, B and C at (0,200,400) metres along one road. Fictional entry counts are (150,m,90), initially m=100. Two independent stalls simultaneously choose one gate each to distribute samples. They may share a site. Each visitor goes to the nearer stall, choosing either with equal probability on a tie. Each stall maximises its expected distribution count. Write a short paper for the organisers. Tabulate payoffs, find every pure profile with no strictly profitable unilateral move and prove your claims for all nonnegative integers m, including boundaries. Now minimise total one-way walking distance. Compare free choice with a rule requiring distinct sites, where unilateral moves are allowed only to the vacant site. Recommend a rule and a follow-up measurement. Include a figure, Python and checks."
+    ],
+    "hint": [
+      "先在地圖上標出兩攤。每格加起來應等於總入場數。找出保持對手位置不變時自己的所有最佳選擇，並列的也要保留。",
+      "Mark both stalls on the map. The two payoffs must sum to attendance in every cell. Hold one site fixed and retain every best reply, including ties."
+    ]
+  },
+  {
+    "id": "J-10.T-Q08",
+    "parent": null,
+    "unit": "11.3",
+    "type": "practice",
+    "prompt": [
+      "虛構的校園廣播台有 A、B、C 三組，席數為 (7,5,3)。每組整體投贊成或反對。至少 8 席贊成才通過。先猜哪組最有影響力。找出所有一減員就落敗的獲勝聯盟。列六個等可能的加入次序，以首次達標者所佔比例求夏普利–舒比克指數。逐組檢查其餘兩組的所有子集，數加入後才達標的次數，再除以三組次數總和求正規化班扎夫指數。與席位比例比較。證明三組各有正整數席、總數為奇數、各佔不到一半時，過半規則是否總有相同結論。把原門檻提高至 9 席，重新計算並解釋改變。交表、證明和 Python。",
+      "A fictional school radio station has blocs A, B, C with (7,5,3) seats. Each bloc votes as a unit. At least 8 yes seats are needed. Predict which bloc has the most power. List all winning coalitions that lose upon removing any member. Enumerate six equally likely joining orders and use the share of orders in which a bloc first reaches the quota for its Shapley–Shubik index. For each bloc enumerate all subsets of the other two, count switches from losing to winning upon entry and divide by the total count across blocs for normalised Banzhaf power. Compare seat shares. Prove whether the same conclusion holds at strict majority for any three positive integer seat counts with odd total and each below half. Raise the original quota to 9, recompute and explain the change. Submit tables, proof and Python."
+    ],
+    "hint": [
+      "先算其餘兩組合計的席數。次序計算要記下第一個到達門檻的組別，子集計算則毋須排列同一組支持者。",
+      "Count the seats outside each bloc. Orders record the first bloc to reach quota. A given supporting subset has no internal ordering."
+    ]
+  },
+  {
+    "id": "J-10.T-Q09",
+    "parent": null,
+    "unit": "11.3",
+    "type": "practice",
+    "prompt": [
+      "模擬社團以一人一票、嚴格過半選海報。設 $n=2k+1$。其餘每人獨立以一半機會支持。改動指定一人的票能否改變結果？以符合條件的支持子集比例定義絕對班扎夫指數。先手算 n=5，再用 Python 算 n=5,25,101,401，列絕對指數、乘以 $\\sqrt n$ 的結果及正規化指數。可用斯特靈公式 $r!\\sim\\sqrt{2\\pi r}(r/e)^r$，其中 $\\sim$ 表示比值趨向 1。推導絕對指數的首項及常數。若其餘每人的獨立支持概率改為 0.6，另算實際翻轉概率，解釋它與標準指數的差別。",
+      "A simulated club chooses a poster by strict majority with one vote each. Set $n=2k+1$. Each other person independently supports it with probability one half. When does changing one specified ballot change the outcome? Define absolute Banzhaf power as the fraction of supporting subsets that permit a switch. Work n=5 by hand. Use Python for n=5,25,101,401 to tabulate the absolute index, its product with $\\sqrt n$ and the normalised index. You may use Stirling’s formula $r!\\sim\\sqrt{2\\pi r}(r/e)^r$, where $\\sim$ means a ratio tending to one. Derive the leading term and constant of the absolute index. With independent support probability 0.6 for each other voter, compute the switch probability separately. Explain how it differs from the standard index."
+    ],
+    "hint": [
+      "分開「誰支持」和「有多少人支持」。同一人數可以對應很多個子集。可用 math.comb 精確計數。",
+      "Separate who supports the motion from how many do. Many subsets can have one size. Use math.comb for exact counts."
+    ]
+  },
+  {
+    "id": "J-10.T-Q10",
+    "parent": null,
+    "unit": "11.3",
+    "type": "open",
+    "prompt": [
+      "桌遊有三枚投票牌 A、B、C，正整數權重 $a\\ge b\\ge c$，總數 $W=a+b+c$。支持權重至少 q 才過關，q 為整數且 $W/2<q\\le W$。若一個勝方集合去掉任何一張牌都落敗，稱它為極小獲勝聯盟。先把權重固定為 (4,3,2)，逐一列出所有合法門檻的極小獲勝聯盟及正規化班扎夫指數。每張牌的翻轉次數為加入後把敗局變勝局的其他牌子集數，再除以所有牌的次數和即得指數。改用任意合規權重，證明所有可能的聯盟集已列齊或補齊缺項，每類舉例。單看指數能否推斷勝負規則？另用 Python 搜查 $a\\le 8$ 的全部組合核對。",
+      "A board game uses three voting cards A, B, C with positive integer weights $a\\ge b\\ge c$ and total $W=a+b+c$. Support of at least q wins, with integer $W/2<q\\le W$. A minimal winning coalition loses if any one of its cards is removed. Fix the weights at (4,3,2) and list all minimal winning coalitions and normalised Banzhaf indices for every legal quota. Count the subsets of other cards that a card turns from losing to winning and divide its count by the sum for all cards. For arbitrary admissible weights prove that your coalition families are exhaustive or add any missing families, with an example for each. Can the index identify the win rule? Cross-check in Python over all cases with $a\\le 8$."
+    ],
+    "hint": [
+      "分開一張牌已可勝出和任何一張都不能勝出兩種情況。後者按兩張牌的總權重排序。",
+      "Separate games with a winning singleton from those without one. In the second case order the pair sums."
+    ]
+  },
+  {
+    "id": "J-10.T-Q11",
+    "parent": null,
+    "unit": "11.3",
+    "type": "open",
+    "prompt": [
+      "一個虛構展覽有 3 名場地代表和 7 名社團代表，個別投贊成或反對。方案須全體場地代表和至少 3 名社團代表支持。用加權門檻表達，每名社團代表權重 1，每名場地代表同取正整數 a，總權重至少整數 q 即通過。求最小 a 及相應 q，證明兩規則等價。逐人比較夏普利–舒比克指數（隨機加入次序中首次使方案通過的比例）與正規化班扎夫指數（該人令其餘人的失敗子集翻轉的次數除以全員次數總和）。再把社團要求改為至少 5 人，重做並檢查全部支持集合。若目標是提高每名社團代表在兩指數下的權力，你會選哪項？同時報告假設每人獨立等可能投兩票之一時的通過率，解釋取捨。交計算表和 Python。",
+      "A fictional exhibition has 3 venue delegates and 7 club delegates, each casting an individual yes or no vote. A proposal needs all venue delegates and at least 3 club delegates. Give every club delegate weight 1 and every venue delegate the same positive integer weight a. A total of at least integer q passes. Find the smallest a and corresponding q and prove equivalence. Compare per-person Shapley–Shubik power (fraction of uniform joining orders in which a person first secures passage) and normalised Banzhaf power (the number of other voters’ losing subsets that this person flips divided by all voters’ combined flip count). Repeat with at least 5 club votes and check every support set. Which rule increases each club delegate’s power under both measures? Report passage rates under independent fair ballots and explain the trade-off. Submit tables and Python."
+    ],
+    "hint": [
+      "寫下最輕的勝方、欠一名社團代表時的最重敗方，和欠一名場地代表時的最重敗方。每組有多少人？",
+      "Write down the lightest winner and the heaviest losers missing one required club vote or one venue vote. How many delegates are in each group?"
+    ]
+  },
+  {
+    "id": "J-10.T-Q12",
+    "parent": null,
+    "unit": "11.3",
+    "type": "comprehensive",
+    "prompt": [
+      "虛構劇場合作社表決演出安排，贊成權重嚴格超過一半才通過。每個單位整體投票，總權重為 1。把所有投票單位按等可能的次序逐一加入贊成方，首個讓提案通過的單位為樞紐。夏普利–舒比克指數就是成為樞紐的概率。小組別有 m 個，平分兩個或一個大組別以外的剩餘權重，各自投票。按以下三步寫一篇附圖與 Python 的短論文給社員，討論按權重推斷影響力的限制。分清有限人數和極限，並建議檢查哪項行為假設。",
+      "A fictional theatre cooperative votes on programming. Yes weight must strictly exceed one half. Each voting unit votes as a bloc and total weight is 1. Add units to the yes side in a uniformly random order. The first unit to secure passage is pivotal. Its probability of doing so is its Shapley–Shubik index. There are m small units splitting the weight left after one or two large units equally, voting separately. In the three steps below, prepare a short paper for members with diagrams and Python. Discuss the limits of inferring influence from weight. Distinguish finite counts from limits and suggest a behavioural assumption to check."
+    ],
+    "hint": [
+      "先畫出臨界線。剛好一半時仍未通過。把每個例子中所有單位的指數加起來作檢查。",
+      "Draw the threshold first. A tie still fails. Check the sum of the indices over all units in each example."
+    ]
+  },
+  {
+    "id": "J-10.T-Q12-P01",
+    "parent": "J-10.T-Q12",
+    "unit": "11.3",
+    "type": "practice",
+    "prompt": [
+      "只有 A 一個大組別，佔 3/8。求 m=10,100,1000 時 A 的精確指數及 m 趨於無限大的極限。若 m 每次只增加 1，指數必定上升嗎？給證明或反例。",
+      "Only A is large, with weight 3/8. Compute its exact index for m=10,100,1000 and the limit as m grows. Must it rise every time m increases by one? Prove or refute."
+    ],
+    "hint": [
+      "若 A 前面有 k 個小組別，寫出加入前和加入後的不等式，留意哪一端包含等號。",
+      "With k small units ahead of A, write the inequalities before and after entry. Which endpoint is included?"
+    ]
+  },
+  {
+    "id": "J-10.T-Q12-P02",
+    "parent": "J-10.T-Q12",
+    "unit": "11.3",
+    "type": "practice",
+    "prompt": [
+      "改成 A 佔 7/20，B 佔 1/5。求 m=9,90,900 時兩者指數和其餘組別的合計指數，再以面積求極限，與各自權重比較。",
+      "Now A holds 7/20 and B holds 1/5. Compute both indices and the aggregate for small units at m=9,90,900. Use areas to find the limits and compare with their weights."
+    ],
+    "hint": [
+      "兩個大組別的次序位置不能相同。分開另一組先加入和後加入兩種情況。",
+      "The large units occupy distinct positions. Separate cases according to which joins first."
+    ]
+  },
+  {
+    "id": "J-10.T-Q12-P03",
+    "parent": "J-10.T-Q12",
+    "unit": "11.3",
+    "type": "open",
+    "prompt": [
+      "設 A、B 權重分別為 x、y，$0<x,y<1/2$。在單位正方形畫出兩者各自成為樞紐的區域，說明等可能的離散位置為何可以過渡到面積。推導兩指數極限的一般公式。用 $(x,y)=(3/10,1/5)$ 和 $(1/5,1/5)$ 檢驗分界和對稱性。",
+      "Let A and B have weights x and y, with $0<x,y<1/2$. On a unit square draw the two pivotal regions and explain the passage from equally likely discrete positions to area. Derive the general limits of both indices. Test the boundary and symmetry with $(x,y)=(3/10,1/5)$ and $(1/5,1/5)$."
+    ],
+    "hint": [
+      "可將兩軸設成各大組別加入前已出現的小組別比例。留意兩大組別合計剛好一半時穿過哪個角。",
+      "Use the fraction of small units preceding each large unit as coordinates. Which corner is reached when the two large weights sum to one half?"
+    ]
+  }
+]
