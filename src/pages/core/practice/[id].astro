@@ -29,6 +29,11 @@ const lesson=byUnit[t.unit]
 <h2>{p.id===t.id?'題目 · Problem':p.id.slice(t.id.length+1)} <small>{p.id}</small></h2>
 <Pair pair={p.prompt}/>
 <label>初稿 · First attempt<textarea rows="4" data-field="first"></textarea></label>
+{p.holdout&&<details class="observations">
+ <summary>記下預測後，揭開實際值 · Reveal observations after predicting</summary>
+ <p>{p.holdout.join('　')}</p>
+ <Pair pair={['逐列用預測值減去實際值。保留原來的預測，在修訂欄解釋誤差。','Subtract each observation from the corresponding prediction. Keep your original forecasts and explain the errors in your revision.']}/>
+</details>}
 <details class="help"><summary>提示 · Hint <span hidden>已查看 · Viewed</span></summary><Pair pair={p.hint}/></details>
 <details class="revision"><summary>修訂 · Revision</summary>
 <label>修改了哪一步？有甚麼證據？ · Which step changed and why?<textarea rows="4" data-field="revision"></textarea></label>
@@ -46,6 +51,8 @@ section h2{margin:.65rem 0;display:flex;gap:1rem;align-items:baseline;flex-wrap:
 section h2 small{font-size:1rem}
 textarea{width:100%;display:block;margin:.5rem 0 1rem;min-height:6rem;resize:vertical;padding:.8rem;background:#fff;border:1px solid var(--line)}
 details{padding:.6rem 0}
+.observations{padding:.8rem 1rem;background:var(--paper);border-inline-start:3px solid var(--tone)}
+.observations>p{font-variant-numeric:tabular-nums}
 summary{cursor:pointer;color:var(--ink);font-weight:600}
 summary span{padding-left:1rem;font-size:.86rem}
 output{display:block;min-height:2rem;font-size:.88rem;margin-top:.4rem}

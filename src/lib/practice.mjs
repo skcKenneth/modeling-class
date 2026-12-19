@@ -21,6 +21,22 @@ for(const t of tasks){
  }
 }
 export function descendants(t){return (parts.get(t.id)||[]).flatMap(child=>[child,...descendants(child)])}
+// Hide only the measured outcomes during prediction. Keep all inputs visible.
+// The measurements are student data, independent of hints and teacher solutions.
+const reservedRows={'G5-2.1-P-12':1,'G5-2.1-P-17':3}
+function splitObservations(t){
+ const n=reservedRows[t.id]
+ if(!n)return t
+ const triples=/\((\d+),(\d+),(\d+)\)/g
+ const all=t.prompt.map(s=>Array.from(s.matchAll(triples),m=>m[0]))
+ if(all[0].length!==n+(n===1?3:4)||all[0].join()!==all[1].join())throw Error('Check observation pairs '+t.id)
+ const holdout=all[0].slice(-n)
+ const prompt=t.prompt.map(s=>{
+   let index=0
+   return s.replace(triples,(full,x,y)=>++index>all[0].length-n?'('+x+','+y+',?)':full)
+ })
+ return {...t,prompt,holdout}
+}
 // Keep exercises before projects in each section, independent of authoring batches.
 const order=new Intl.Collator('en',{numeric:true})
 const bookKey=t=>t.id.replace('-J-','-Z-')
@@ -28,7 +44,7 @@ export const groups=tasks.filter(t=>!t.parent)
  .sort((a,b)=>order.compare(bookKey(a),bookKey(b)))
  .map(t=>{
    const file='foundation/practice/'+t.id+'.ipynb'
-   const entry={...t,parts:descendants(t),notebook:null}
+   const entry={...splitObservations(t),parts:descendants(t),notebook:null}
    if(!existsSync('public/'+file))return entry
    const doc=JSON.parse(readFileSync('public/'+file,'utf8'))
    const meta=doc.metadata.modeling

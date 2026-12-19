@@ -23,6 +23,8 @@ function apply(obj){
   row.querySelector('[data-field=first]').value=d.first
   row.querySelector('[data-field=revision]').value=d.revision
   row.querySelector('.help').open=false
+  const recorded=row.querySelector('.observations')
+  if(recorded)recorded.open=false
   row.querySelector('.help span').hidden=!d.usedHint
   row.querySelector('.revision').open=!!d.revision
  }

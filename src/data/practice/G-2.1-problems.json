@@ -1,0 +1,240 @@
+[
+  {
+    "id": "G5-2.1-P-01",
+    "parent": null,
+    "unit": "1.1",
+    "type": "open",
+    "prompt": [
+      "濕地動畫中的同一種鳥，第 0、1、2 週分別有 80、100、120 隻。策展人想知道「增長快嗎」。把這句話改成一個第 4 週可判定的問題，取 170 隻作畫面容量。列出變量並說明哪兩個最值得先查。只用前兩次計數建兩個不同的增長規則，先核第 2 週，再建議何時要改畫面。計數為模擬數據。",
+      "A wetland animation shows 80, 100 and 120 birds of one species in weeks 0, 1 and 2. Turn the curator’s “Is growth fast?” into a week-4 question with a display limit of 170. List variables and justify the two most important ones to check. Build two growth rules from the first two counts only, check week 2 and advise when to change the display. All counts are simulated."
+    ],
+    "hint": [
+      "比較「每週多幾隻」和「每週多幾成」。把最後一筆先蓋住。",
+      "Compare a weekly increase in birds with a weekly percentage increase. Cover the last observation first."
+    ]
+  },
+  {
+    "id": "G5-2.1-P-02",
+    "parent": null,
+    "unit": "1.2",
+    "type": "open",
+    "prompt": [
+      "模型停車場有三個等面積區。兩款佈燈在入口、中段、角落的模擬亮度分別為 A=(18,15,3)、B=(11,11,11)，耗電相同。管理員只說「要光」。請自訂可量度的問題，排列位置、亮度和能耗的重要性。比較兩個評分規則，再假設入口使用量佔 80%，其餘各 10%。哪種規則會容許某一區很暗？另提一項能改變建議的讀數。",
+      "In a model car park three zones have equal area. Two layouts give simulated brightness scores at the entrance, middle and corner of A=(18,15,3) and B=(11,11,11) at equal energy use. The manager asks for “more light”. Frame a measurable question and rank location, brightness and energy in importance. Compare two scoring rules, then suppose usage shares are 80%, 10% and 10%. Which rule tolerates a dark zone? Propose another reading that could change the decision."
+    ],
+    "hint": [
+      "在一張圖上標出最弱讀數，另在一張圖上用人流作權重。兩張圖想保護誰？",
+      "Mark the weakest reading on one map and weight by usage on another. Who is protected by each map?"
+    ]
+  },
+  {
+    "id": "G5-2.1-P-03",
+    "parent": null,
+    "unit": "1.2",
+    "type": "open",
+    "prompt": [
+      "校園菜園有三個同面積方案，模擬一季的（採收公斤、損耗公斤、整季成本點數）為 A=(36,6,70)、B=(32,1,85)、C=(28,0,52)。可用部分全數按每公斤 6 點售出。園丁說「收成最多就最好」。由園丁和義賣籌款組各提一個可檢驗目標，選出重要變量。比較採收量、可用量和淨收益的推薦，再試每公斤 10 點。找出一個會改變首選的臨界單價，說明相同收益時如何取捨。",
+      "Three equal-area school garden plans have simulated seasonal triples (harvest kg, losses kg, total cost in credits) of A=(36,6,70), B=(32,1,85) and C=(28,0,52). All usable produce sells at 6 credits per kg. The gardener says the biggest harvest wins. Define a testable objective for the gardener and another for the fundraising team. Prioritize variables. Compare recommendations from harvest, usable quantity and net proceeds. Try 10 credits per kg. Find one price at which the preferred plan changes and explain how to break a tie."
+    ],
+    "hint": [
+      "畫三個箱，由採收到可售部分，再到收支。兩個方案同分時，第三個會更好嗎？",
+      "Draw boxes for harvest, saleable produce and proceeds. When two plans tie, could a third beat them?"
+    ]
+  },
+  {
+    "id": "G5-2.1-P-04",
+    "parent": null,
+    "unit": "1.2",
+    "type": "open",
+    "prompt": [
+      "學校要安排 100 人上課。模擬平面圖甲有 110 座，其中 88 座看得到整塊黑板。乙有 102 座，其中 96 座看得到。每場可另租一塊側屏，令甲多 9 座或乙多 3 座看得清，兩者租金相同。把「好講堂」改為可比較的問題，列出首要限制與指標。比較重視後備座位和重視看得清的人數兩個方案。若當日只有 95 人，又能安排座位，建議會變嗎？",
+      "Plan a class of 100. In simulated layout A, 88 of 110 seats see the whole board. In B, 96 of 102 do. One optional side screen gives A nine more clear seats or B three, at equal rental cost. Turn “a good hall” into a comparison. Rank constraints and outcomes. Contrast spare capacity with the number who see clearly. Would your advice change for 95 attendees if seats could be assigned?"
+    ],
+    "hint": [
+      "觀眾數是看得清人數的另一個上限。指明安排座位還是隨機入座。",
+      "Attendance also bounds how many can see. State whether seating is assigned or random."
+    ]
+  },
+  {
+    "id": "G5-2.1-P-05",
+    "parent": null,
+    "unit": "2.1",
+    "type": "open",
+    "prompt": [
+      "動畫中的小球向下移動。第 0、1、2 秒的累計路程為 0、3、12 米，地面在起點下方 27 米。導演問「何時撞地、有多猛」。先把後半句改成能用畫面測的量，列出最需要的變量及單位。以頭兩秒全程平均速率作基準，再提一條能通過三個點的曲線。比較到達時間和到達前最後半秒的平均速率。現有記錄能決定碰撞力嗎？",
+      "An animated ball has travelled 0, 3 and 12 metres downward at 0, 1 and 2 seconds. The floor is 27 metres below the start. The director asks “When does it land and how hard?” Replace the second question with a measurable screen quantity. Prioritize variables and units. Compare a constant-speed baseline using the first two seconds with a curve matching all three points. Calculate landing time and average speed in the last half-second. Do the records determine impact force?"
+    ],
+    "hint": [
+      "把每個非零時刻的路程分別除以時間及時間平方。最後半秒的起點要跟着預測到達時刻移動。",
+      "Divide each positive-time distance by time and by time squared. The start of the final half-second depends on the predicted arrival."
+    ]
+  },
+  {
+    "id": "G5-2.1-P-06",
+    "parent": null,
+    "unit": "1.2",
+    "type": "open",
+    "prompt": [
+      "年刊只印一批，印量選 220 或 300 本，每本成本 4 點。模擬售價每本 6 點時需求 300 本，每本 9 點時需求 180 本。未售出者沒有回收價。編輯想「辦得成功」。界定兩個目標，指出決策量與最重要的未知量。比較全部四個組合的讀者數和結餘。若高價需求可能只有 130 本，其餘不變，怎樣向編輯交代風險？",
+      "A yearbook is printed once in a run of 220 or 300 copies at 4 credits each. Simulated demand is 300 at price 6 and 180 at price 9. Unsold copies have no salvage value. Define two measures of “success”, the decisions and the most important unknown. Compare readership and surplus in all four cases. How would you report the risk if demand at the high price could fall to 130, with everything else unchanged?"
+    ],
+    "hint": [
+      "印了才計成本，賣出才有收入。假設每本售出的年刊有一位不同的讀者。",
+      "Costs attach to printed copies and income to sales. Assume one distinct reader per sold copy."
+    ]
+  },
+  {
+    "id": "G5-2.1-P-07",
+    "parent": null,
+    "unit": "8.1",
+    "type": "open",
+    "prompt": [
+      "練習程式 A 與 B 自由選用。用模擬結果評估「哪一款較有效」。容易題組 A 有 40 人中 36 人通過，B 有 10 人中 10 人通過。困難題組 A 有 10 人中 2 人通過，B 有 40 人中 12 人通過。每人只在一組。選出要優先量度的變量，比較全部合計與兩種難度各佔一半的通過率。哪一個問題可由這張表回答？設計下一次較公平的比較。",
+      "Students freely choose app A or B. Evaluate “Which is more effective?” using simulated outcomes. On easy tasks 36 of 40 pass with A and 10 of 10 with B. On hard tasks 2 of 10 pass with A and 12 of 40 with B. Each person is in one group. Prioritize variables. Compare pooled pass rates with rates giving equal weight to the two difficulties. Which question can this table answer? Design a fairer comparison."
+    ],
+    "hint": [
+      "先把每格寫成分子與分母。把兩個程式都放到同一張難度分佈上。",
+      "Keep numerator and denominator in every cell. Apply the same difficulty mix to both apps."
+    ]
+  },
+  {
+    "id": "G5-2.1-P-08",
+    "parent": null,
+    "unit": "2.1",
+    "type": "open",
+    "prompt": [
+      "滑雪遊戲每隔 5 秒記錄一次沿賽道的累計路程，讀數為 0、10、40、80、120 米。直播員想寫「最快」。把這詞改為兩個可核對的速率指標，說明哪些變量最重要。再加入第 17 秒的路程 104 米。哪些比較會改變？能否用這些讀數證明全程最高瞬時速率？",
+      "A skiing game logs cumulative distance along a course every 5 seconds as 0, 10, 40, 80 and 120 metres. Replace the announcer’s “fastest” with two testable speed measures and prioritize the variables. Add a reading of 104 metres at second 17. What comparisons change? Can the records establish the peak instantaneous speed?"
+    ],
+    "hint": [
+      "分段後先算各段時間。試畫一條通過所有點、途中斜率會變的折線。",
+      "Check the duration of each new segment. Try a path through all observations with a change of slope between them."
+    ]
+  },
+  {
+    "id": "G5-2.1-P-09",
+    "parent": null,
+    "unit": "6.1",
+    "type": "open",
+    "prompt": [
+      "同一棵模型樹的葉形圖樣以（葉寬、最深缺口）記錄，單位毫米。下層為 (60,6)、(80,8)，上層為 (100,12)、(120,12)。設計一個能區分尺寸與位置的問題。比較直接量缺口及按葉寬校正兩種方法，說明應固定與略去的因素、量測子模型及下一次如何配對取樣。這四張圖容許甚麼結論？",
+      "Paper leaves on a model tree have (width, deepest notch) in mm. Lower samples are (60,6) and (80,8), upper samples (100,12) and (120,12). Frame a question distinguishing size from position. Compare raw and width-adjusted notches. State what to fix and omit, a measurement submodel and a matched sampling plan. What conclusions do four silhouettes allow?"
+    ],
+    "hint": [
+      "試把同一張圖放大兩倍，看看哪個指標跟着變。檢查兩層是否有相同的葉寬。",
+      "Double one picture and check which measure changes. Do the two layers share any observed width?"
+    ]
+  },
+  {
+    "id": "G5-2.1-P-10",
+    "parent": null,
+    "unit": "5.1",
+    "type": "open",
+    "prompt": [
+      "三個動物紙模的（腿長、腿柱直徑）為 (10,2)、(20,5)、(40,12)，單位厘米。展示員想知道大模型能否照比例放大。以最小件校準兩個規則。其一保持相似，其二假設支撐指標與直徑平方成正比，需求與腿長立方成正比，兩指標之比不變。先寫問題、固定量、略去量和承重子模型，再比較直徑的絕對誤差。另提一個待測尺寸。",
+      "Three animal models have (leg length, column diameter) in cm of (10,2), (20,5) and (40,12). Can a display simply be enlarged? Calibrate two rules on the smallest model. One preserves similarity. In the other, a support index scales with diameter squared and a demand index with length cubed, with their ratio held fixed. Define the question, constants, omissions and support submodel. Compare absolute diameter errors and propose another size to measure."
+    ],
+    "hint": [
+      "把所有長度先除以最小件的相應長度。第二條規則要求哪兩個倍數相等？",
+      "Divide each dimension by its value on the smallest model. Which multipliers must agree under the second rule?"
+    ]
+  },
+  {
+    "id": "G5-2.1-P-11",
+    "parent": null,
+    "unit": "5.3",
+    "type": "open",
+    "prompt": [
+      "光線動畫有一直線界面。上方起點距界面 3 格，垂足在 0。下方終點距界面 3 格，垂足在 8。只准在 0、2、4、6、8 處越界，兩段各走直線。比較「總路程最短」與「總時間最短」，上方速度每秒 2 格、下方每秒 1 格。列出固定及忽略量，寫分段子模型。若兩邊同速結果會怎樣？要錄下甚麼才能分辨兩條規則？",
+      "A light-ray animation has a straight boundary. The source is 3 cells above it at horizontal position 0, the target 3 below it at position 8. Crossing positions are 0, 2, 4, 6 and 8 only, with straight segments. Compare least total distance and least total time at speeds of 2 cells/s above and 1 cell/s below. List fixed and neglected factors and model the segments. What if speeds agree? What recording would distinguish the rules?"
+    ],
+    "hint": [
+      "用兩個直角三角形。速度不同時，把路程換成時間後才相加。",
+      "Use two right triangles. For unequal speeds convert the legs of the journey to times before adding."
+    ]
+  },
+  {
+    "id": "G5-2.1-P-12",
+    "parent": null,
+    "unit": "6.4",
+    "type": "open",
+    "prompt": [
+      "運書車每月的（車齡年數、累計百公里、維護點數）模擬記錄為 (1,2,14)、(2,4,18)、(3,6,22)。另有一輛 (3,3,17)，先遮住費用。為預算員提出一個預測問題。用車齡和里程各建一個直線子模型。哪些因素先當常數或略去？為何訓練資料難以選出模型？用第四輛檢查，建議如何補採資料。",
+      "Simulated book vans have (age in years, cumulative hundreds of km, monthly service credits) of (1,2,14), (2,4,18) and (3,6,22). Cover the cost for a fourth van (3,3,17). Frame a forecasting question for a budget planner. Build one straight line on age and another on mileage. Which factors are fixed or omitted? Why is selection difficult on the training records? Check the fourth van and propose further sampling."
+    ],
+    "hint": [
+      "先在前三列找兩個輸入之間的關係。再想一對同齡但用途不同的車。",
+      "Look for a relation between the two inputs in the first three rows. Consider vans of equal age with different usage."
+    ]
+  },
+  {
+    "id": "G5-2.1-P-13",
+    "parent": null,
+    "unit": "3.2",
+    "type": "open",
+    "prompt": [
+      "校刊要選圖片轉檔機。模擬一次啟動後，轉 2 張及 10 張的總秒數，甲為 5、13，乙為 8、12。設計可重現的速度比較。先用每張固定時間且無啟動成本的模型（以 10 張校準），再用啟動加逐張時間的子模型。比較 4 張及 20 張的預測，尋找平手處。寫明會固定、略去及另外記錄的變量。",
+      "Select an image converter for a magazine. Simulated totals for 2 and 10 images after one start are 5 and 13 seconds on A, 8 and 12 on B. Design a reproducible speed test. First assume constant time per image with no start-up cost, calibrated at 10. Then model start-up plus per-image time. Compare predictions for 4 and 20 images and locate any ties. Specify controls, omissions and additional measurements."
+    ],
+    "hint": [
+      "一批可能只付一次啟動成本。試用兩個批量的時間差估計逐張部分。",
+      "A batch may incur just one start-up. Try estimating the per-image term using the time difference between batches."
+    ]
+  },
+  {
+    "id": "G5-2.1-P-14",
+    "parent": null,
+    "unit": "11.1",
+    "type": "open",
+    "prompt": [
+      "選修活動只可參加一項。直接選乙可得 6 個滿意點。先抽甲有 60% 機會得 10 點，失敗後候補丙有一半機會得 4 點，否則 0 點。學生重視「最好」，也擔心沒有名額。自訂問題，比較平均滿意度與獲配機會。寫出候補子模型、固定及省略的量。若下一屆抽甲機會改變，甚麼資料可幫忙決定？",
+      "A student may take one elective. Choosing B guarantees 6 satisfaction points. Applying to A first gives a 60% chance of 10. On failure a waiting list for C gives a half chance of 4, otherwise zero. Frame a question about “best” while allowing for no place. Compare mean satisfaction and placement probability. Model the waiting list and name fixed and omitted factors. What data would help if the initial lottery changed next year?"
+    ],
+    "hint": [
+      "畫決策樹，丙只接在甲失敗之後。給未獲配者單獨一格。",
+      "Draw a tree with C reached only after A fails. Give no placement its own outcome."
+    ]
+  },
+  {
+    "id": "G5-2.1-P-15",
+    "parent": null,
+    "unit": "4.1",
+    "type": "open",
+    "prompt": [
+      "桌遊中每回合依次收到 20、8、16、12 枚代幣，當回合必用 8 枚，其餘可儲起或自由用掉。起初儲量為零，不准借或提取。比較「每回合盡量儲 4 枚」和「盡量儲當回合收入四分之一」，若餘額不足便只存餘額，未存部分當回合用完。定義一個儲量目標和一個自由用度目標。列固定量、略去量及逐輪子模型。第 4 回合末想有 12 枚是否可行？另設一列收入測試，每回合收入為 4 的倍數且不少於 8。",
+      "A board game pays 20, 8, 16 and 12 tokens in successive turns. Each turn requires spending 8. Start with no savings and allow no borrowing or withdrawals. Compare saving up to 4 each turn with saving up to a quarter of that turn’s income. Cap either deposit at the available balance. Spend all unsaved tokens immediately. Define both a savings goal and a discretionary spending goal. State controls, omissions and a turn model. Can either reach 12 saved tokens after turn 4? Test another sequence with incomes of at least 8 in multiples of 4."
+    ],
+    "hint": [
+      "每回合畫三格，必需、儲存、自由。逐回合核對三格之和。",
+      "Draw three boxes for essentials, savings and discretionary use. Check their sum every turn."
+    ]
+  },
+  {
+    "id": "G5-2.1-P-16",
+    "parent": null,
+    "unit": "1.2",
+    "type": "open",
+    "prompt": [
+      "新成立的印章工場有四人。全員生產每週可交 40 件。若首週抽兩人培訓，首週交 20 件，以後每週可交 52 件。每件有 3 點淨貢獻，培訓另付一次 12 點。假設每週都可售清且沒有庫存。比較只看第一週與看前四週的排班。何時追回培訓成本？若每週最多售 44 件，其餘不能保留呢？寫明固定量、略去因素、培訓子模型與還需收集的數據。",
+      "A new four-person stamp workshop delivers 40 pieces a week. Training two staff in week 1 gives 20 pieces first and 52 each subsequent week. Net contribution is 3 credits per sale. Training also costs 12 once. Assume full sales each week with no storage. Compare rosters over one and four weeks. When does training break even against regular output? What if weekly sales are capped at 44 and leftovers expire? Identify fixed and neglected factors, the training submodel and data needed."
+    ],
+    "hint": [
+      "記得首週少交的產品也有代價。把每週差額累加，區分剛好追回和嚴格領先。",
+      "Lost first-week production also matters. Accumulate weekly differences, separating break-even from a strict lead."
+    ]
+  },
+  {
+    "id": "G5-2.1-P-17",
+    "parent": null,
+    "unit": "8.2",
+    "type": "comprehensive",
+    "prompt": [
+      "展覽組想預測下午應備多少張地圖，也想知道多放指示牌會否令更多人取圖。每列為（中午前預約團數、牌數、下午索圖張數）。四個模擬日為 (6,1,16)、(8,2,22)、(10,3,28)、(12,4,34)。先各用一個輸入建立直線，封存預測規則，再揭示三個測試日 (10,1,29)、(8,4,21)、(12,2,35)。比較漏備與多備，說明固定與省略的量、索圖子模型和能分辨兩個解釋的新觀察。用一篇短論文交代建議、圖、程式、反例和限制。另列一個適合預測及一個適合解釋的生活問題。",
+      "An exhibition team needs an afternoon map forecast and wants to know whether more signs increase map requests. Each triple gives groups booked by noon, signs and afternoon requests. Four simulated days are (6,1,16), (8,2,22), (10,3,28), (12,4,34). Fit one line per input and freeze the rules before revealing three test days (10,1,29), (8,4,21), (12,2,35). Compare shortages and surpluses. Specify fixed and omitted factors, a request submodel and new observations to distinguish explanations. Write a short paper with advice, a chart, code, a counterexample and limitations. Give another everyday question for prediction and one for explanation."
+    ],
+    "hint": [
+      "先遮住最後三列的索圖量。兩個輸入在頭四列有甚麼關係？要分辨加牌的作用，哪些日子值得比較？",
+      "Cover the last three request counts. How are the inputs related in the first four records? Which days could isolate the effect of another sign?"
+    ]
+  }
+]

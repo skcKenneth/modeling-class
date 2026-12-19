@@ -252,7 +252,7 @@ if(process.env.FULL){
  const section13=paths.map(p=>new URL(p).pathname.split('/').at(-2)).filter(id=>id.startsWith('G5-1.3-'))
  assert.equal(section13[0],'G5-1.3-P-01')
  assert.equal(section13.at(-1),'G5-1.3-J-05')
- for(const [term,id] of [['住屋佔一半','J-02.07-Q02'],['模擬放映廳','J-03.08-Q01']]){
+ for(const [term,id] of [['住屋佔一半','J-02.07-Q02'],['模擬放映廳','J-03.08-Q01'],['biggest harvest','G5-2.1-P-03'],['哪兩隊應坐得近','J-04.04-Q01']]){
    await page.fill('#find',term)
    assert.equal(await page.locator('.item:visible[href*="'+id+'"]').count(),1)
  }
@@ -265,6 +265,19 @@ if(process.env.FULL){
  for(const href of paths){
   await page.goto(href)
   const key=new URL(href).pathname.split('/').at(-2)
+  if(['G5-2.1-P-12','G5-2.1-P-17'].includes(key)){
+   const held=page.locator('details.observations')
+   const actual=await held.locator('p').first().textContent()
+   assert.equal((actual.match(/\(/g)||[]).length,key.endsWith('17')?3:1)
+   assert(!(await page.locator('#bank').innerText()).includes(actual))
+   await page.locator('[data-field="first"]').fill('Frozen prediction')
+   await held.locator('summary').click()
+   assert((await page.locator('#bank').innerText()).includes(actual))
+   assert.equal(await page.locator('.help span:visible').count(),0)
+   await page.reload()
+   assert.equal(await page.locator('[data-field="first"]').inputValue(),'Frozen prediction')
+   assert.equal(await page.locator('details.observations[open]').count(),0)
+  }
   if(labs.has(key)){
    const btn=page.locator('[data-practice-notebook][download]')
    const target=await btn.evaluate(el=>el.href)

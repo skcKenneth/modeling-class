@@ -1,0 +1,226 @@
+[
+  {
+    "id": "J-04.01-Q01",
+    "parent": null,
+    "unit": "9.1",
+    "type": "practice",
+    "prompt": [
+      "工作室購買五款可分裝的彩印墨水。每升按「紅、綠、藍色值，價格點數」列出，A 為 $(3,2,2,5)$，B 為 $(1,1,4,4)$，C 為 $(1,2,1,5)$，D 為 $(2,2,2,7)$，E 為 $(0,3,3,6)$。假設色值可相加，三色依次至少要 7、4、8 單位，容許多出。建立總費最低的模型並求解。用兩條限制的非負倍數之和證明沒有更便宜的方案。",
+      "A print studio buys five inks in divisible litres. Each tuple gives red, green and blue yield units per litre followed by price in credits per litre. A is $(3,2,2,5)$, B $(1,1,4,4)$, C $(1,2,1,5)$, D $(2,2,2,7)$ and E $(0,3,3,6)$. Assume additive yields. Minimum totals are 7, 4 and 8 respectively, with excess allowed. Model and minimize cost. Prove no cheaper plan exists using a nonnegative combination of two constraints."
+    ],
+    "hint": [
+      "先只買兩款，試令兩色剛達標。再替這兩色估價，逐款檢查估值有否超過售價。",
+      "Try two inks with two binding requirements. Put values on those colours and check the implied value against each selling price."
+    ]
+  },
+  {
+    "id": "J-04.01-Q01-P01",
+    "parent": "J-04.01-Q01",
+    "unit": "9.1",
+    "type": "practice",
+    "prompt": [
+      "只把綠色最低要求加 1，求新採購量、總費及增幅。另由原題出發，分別只增加紅色或藍色要求 1 單位，重做比較。哪項變化可以用原有餘量應付？",
+      "Increase only the green minimum by one. Find purchases, total cost and its increase. Return to the original case and separately increase only red or only blue by one unit. Which change can the initial slack absorb?"
+    ],
+    "hint": [
+      "每次只改一個右端。用新採購量驗算三色總數，尤其是未用於建下界的那一色。",
+      "Change only one right-hand side at a time. Check all three totals, especially the colour omitted from the bound."
+    ]
+  },
+  {
+    "id": "J-04.01-Q01-P02",
+    "parent": "J-04.01-Q01",
+    "unit": "9.1",
+    "type": "practice",
+    "prompt": [
+      "回到原需求，只把 A 每升價格加 1 點。最優採購量是否改變？新費用比原費用多多少？",
+      "Restore the initial requirements and raise only the price of A by one credit per litre. Do optimal quantities change? By how much does the new cost exceed the old one?"
+    ],
+    "hint": [
+      "舊方案的新增開支只是候選值。重新估價以排除更便宜的替代方案。",
+      "Repricing the old plan gives a candidate. Revise the valuation to rule out cheaper substitutes."
+    ]
+  },
+  {
+    "id": "J-04.02-Q01",
+    "parent": null,
+    "unit": "9.2",
+    "type": "practice",
+    "prompt": [
+      "六個攤位的位置以百米為單位，依次為 $(0,0)$、$(0,3)$、$(4,0)$、$(14,0)$、$(14,3)$、$(10,0)$。每天要用的彩沙依次為 5、2、2、5、2、2 公斤。倉庫 A 在 $(0,1)$、B 在 $(6,0)$，各有 10 公斤存量。每攤恰好收到需求量，貨物可分裝並由兩處供應。直線運送，只計去程。找出令總公斤公里最少的每日配送表，解釋為何不能只選最近的倉庫。",
+      "Six stalls at $(0,0)$, $(0,3)$, $(4,0)$, $(14,0)$, $(14,3)$ and $(10,0)$ use 5, 2, 2, 5, 2 and 2 kg of coloured sand per day, respectively. One coordinate unit is 100 m. Depot A at $(0,1)$ and B at $(6,0)$ each hold 10 kg. Meet every demand exactly. Split deliveries between depots if useful. Count only outbound straight-line travel. Find a daily plan minimizing kilogram-kilometres and explain why nearest-depot assignment alone fails."
+    ],
+    "hint": [
+      "先按最近倉庫派貨。若其中一倉超量，逐攤比較改由另一倉供應一公斤的額外距離。",
+      "Start with nearest depots. If one is overloaded, compare the extra distance to transfer one kilogram at each stall to the other depot."
+    ]
+  },
+  {
+    "id": "J-04.03-Q01",
+    "parent": null,
+    "unit": "9.3",
+    "type": "practice",
+    "prompt": [
+      "六個攤位的位置以百米為單位，依次為 $(0,0)$、$(0,3)$、$(4,0)$、$(14,0)$、$(14,3)$、$(10,0)$。每天要用的彩沙依次為 5、2、2、5、2、2 公斤。兩倉各可供應 10 公斤，直線去程運送，可分裝。把原來在 $(0,1)$、$(6,0)$ 的兩倉遷到平面任意位置，重新分配貨物。求全域最低公斤公里、兩倉位置和相對原址最佳配送的節省量。用距離下界證明結果。",
+      "Six stalls at $(0,0)$, $(0,3)$, $(4,0)$, $(14,0)$, $(14,3)$ and $(10,0)$ use 5, 2, 2, 5, 2 and 2 kg of coloured sand per day, respectively. One coordinate unit is 100 m. The two depots each supply at most 10 kg. Split loads and count straight outbound journeys. Relocate both depots from $(0,1)$ and $(6,0)$ to any planar positions and reassign shipments. Find globally minimum kilogram-kilometres, both locations and savings over the best original plan. Prove the result with a distance bound."
+    ],
+    "hint": [
+      "先忽略容量，按每攤到最近倉庫的距離建下界。若已有候選總值，兩個需求最大攤位距最近倉庫最多可有多遠？再用三角不等式。",
+      "Ignore capacities for a bound from nearest-depot distances. Given a candidate value, how far could the two busiest stalls be from their nearest depots? Then apply the triangle inequality."
+    ]
+  },
+  {
+    "id": "J-04.03-Q02",
+    "parent": null,
+    "unit": "9.3",
+    "type": "open",
+    "prompt": [
+      "美術社有四款顏料 H、L、S、M。每升深色指數依次為 3、1、1、2，成本 2、7、5、4 點。只有 S 限量，最多 3 升。X 每升賣 6 點，指數上限 2.5，最多賣 5 升。Y 每升賣 9 點，指數上限 1.5，最多賣 6 升。混調後指數為體積加權平均。先把 H、L、S 各自整升倒入同一桶均勻混合，全部按整升分給 X、Y，再各加整升 M。各投入可為零，產量全售。求最高利潤及配方。若 X、Y 可各用一桶、各種投入仍為整升，共享 S 限量，最多值得付多少點租第二桶？",
+      "An art club has paints H, L, S and M with darkness indices 3, 1, 1 and 2 and costs 2, 7, 5 and 4 credits per litre. Only S is limited, to 3 L. X sells for 6 credits per litre, index at most 2.5 and sales at most 5 L. Y sells for 9, index at most 1.5 and sales at most 6 L. Use the volume-weighted mean index. First pool whole litres of H, L and S uniformly in one vessel. Allocate it all to X and Y in whole litres, then add whole litres of M separately. Any input may be zero. Sell all output. Find maximum profit and the recipe. If X and Y could use separate vessels with whole-litre inputs and a shared S limit, how much would a second vessel be worth?"
+    ],
+    "hint": [
+      "只要共用桶有料，兩款產品收到的桶料指數一定相同。空桶和零產量分開檢查。",
+      "Both products draw the same index from any nonempty shared vessel. Treat empty vessels and zero production explicitly."
+    ]
+  },
+  {
+    "id": "J-04.04-Q01",
+    "parent": null,
+    "unit": "9.3",
+    "type": "practice",
+    "prompt": [
+      "五隊各用一間不同教室。依隊號配對 12、13、14、15、23、24、25、34、35、45，每週雙向合計傳送作品的次數為 7、1、5、4、2、3、8、5、6、2。依同樣順序列教室配對，每次來往需 2、6、3、7、4、8、1、4、5、3 分鐘，兩方向相同。找出總傳送時間最短的分配、所有同分最佳方案，以及最佳與次佳相差多少分鐘。解釋每一對為何只計一次。",
+      "Assign five teams to five distinct rooms. For team pairs 12, 13, 14, 15, 23, 24, 25, 34, 35 and 45, weekly transfers of artwork total 7, 1, 5, 4, 2, 3, 8, 5, 6 and 2, counting both directions together. For room pairs in that same order one transfer takes 2, 6, 3, 7, 4, 8, 1, 4, 5 and 3 minutes, the same in either direction. Find every assignment minimizing total transfer time and the gap to the next distinct time. Explain why each pair is counted once."
+    ],
+    "hint": [
+      "用序列的第 $i$ 項表示第 $i$ 隊所用的教室。先計一個配對的「每週次數乘每次分鐘」，再列出所有排列。",
+      "Use entry $i$ of a permutation for the room of team $i$. Multiply weekly transfers by minutes per transfer for one pair before listing all permutations."
+    ]
+  },
+  {
+    "id": "J-04.05-Q01",
+    "parent": null,
+    "unit": "9.3",
+    "type": "practice",
+    "prompt": [
+      "校慶攤位 9 時至 17 時逐小時至少要 3、3、4、5、5、4、5、6 人。長班全日 90 點，須於 12 時或 13 時開始休息一小時。短班 32 點，在 9 至 13 時整點開始，連做四小時。每人一天只上一次班。短班最多三人時求最低費用和一份逐時可行班表。若禁止短班或不設人數上限，分別要多付或可少付多少？用午間需求證明下界。",
+      "Festival stalls need at least 3, 3, 4, 5, 5, 4, 5 and 6 staff in successive hours from 09:00 to 17:00. A full shift costs 90 credits and includes one hour off starting at 12:00 or 13:00. A short shift costs 32 and runs for four consecutive hours starting on the hour from 09:00 through 13:00. Each person works one shift at most. With up to three short shifts, find minimum cost and an hourly feasible roster. How much more is needed if short shifts are banned, and how much is saved if unlimited? Use lunchtime demand for a lower bound."
+    ],
+    "hint": [
+      "午間兩小時合計，一個長班能覆蓋幾小時？再比較首尾兩小時與中間時段的短班重疊。",
+      "Across both lunch hours together, how many hours can one full shift cover? Check which short shifts reach the first or last hour and how they overlap in the middle."
+    ]
+  },
+  {
+    "id": "J-04.06-Q01",
+    "parent": null,
+    "unit": "9.3",
+    "type": "open",
+    "prompt": [
+      "每條 100 cm 紙帶值 10 點，要裁出至少 4 段 17 cm、5 段 21 cm、10 段 23 cm、3 段 29 cm。忽略刀損，容許多做。每條最多出五段，餘料最多 5 cm。四種長度的件數相同便算同款，次序不計。最多用四款。按使用條數由多至少排次，同次數任意排序。比較兩家報價。甲按款收一次設定費，第 $i$ 款收 $i$ 點。乙按每條收費，第 $i$ 款每條另收 $i$ 點。兩者均另付紙帶原價。列出所有最低總費方案及各自餘料，說明如何排除更多紙帶反而便宜的可能。",
+      "Each 100 cm ribbon costs 10 credits. Cut at least four 17 cm, five 21 cm, ten 23 cm and three 29 cm pieces. Ignore blade loss and allow surplus. Each ribbon yields at most five pieces with at most 5 cm left. A pattern records the four counts without regard to order. Use at most four patterns, ranked by decreasing frequency with ties in either order. Shop A charges $i$ credits once for pattern $i$. Shop B charges $i$ credits on every ribbon cut with pattern $i$. Both also charge the ribbon price. Compare all minimum-cost plans and their scraps. Explain why buying more ribbons cannot save money."
+    ],
+    "hint": [
+      "先按長度及件數列出所有合法款式，再用需求件數給出總條數下界。分清一款只收一次和每次都收。",
+      "Generate admissible patterns from length and piece limits. Bound the number of ribbons from the total number of pieces. Distinguish a setup from a repeated fee."
+    ]
+  },
+  {
+    "id": "J-04.07-Q01",
+    "parent": null,
+    "unit": "5.4",
+    "type": "comprehensive",
+    "prompt": [
+      "三間工場 A、B、C 有 4、3、4 箱材料，須全部送到四隊，各隊要求 3、2、5、3 箱，不准超額，每箱不可分割。每箱運費按隊序依次為 A 的 $(4,2,5,7)$、B 的 $(3,6,4,7)$、C 的 $(6,5,2,3)$ 點。完成兩個分題，提交比較短文、可重跑程式與圖表。說明誰承擔缺口。再測試取消第二項優先目標，以及只讓 C 多一箱並重算基準的影響。",
+      "Workshops A, B and C have 4, 3 and 4 crates. Ship them all to four teams requesting 3, 2, 5 and 3 crates. Crates are indivisible and no team may receive more than requested. Costs per crate in team order are $(4,2,5,7)$ from A, $(3,6,4,7)$ from B and $(6,5,2,3)$ from C, in credits. Complete both parts and submit a comparative paper with runnable code, a table and a figure. Identify who bears shortages. Test dropping the second priority and, separately, giving C one more crate and recomputing the benchmark."
+    ],
+    "hint": [
+      "用一個三行四列的表。每行加總等於庫存，每欄加總不得超過需求。逐行列整數分拆可避免無效搜尋。",
+      "Use a three-by-four table. Each row sums to stock and each column is capped at demand. Enumerate integer splits by row to avoid redundant searches."
+    ]
+  },
+  {
+    "id": "J-04.07-Q01-P01",
+    "parent": "J-04.07-Q01",
+    "unit": "5.4",
+    "type": "practice",
+    "prompt": [
+      "只求總運費最低。給一份最優運輸表、各隊缺口及最低運費 $C_0$。證明下界或列舉全部可行表。",
+      "Minimize shipping cost alone. Give one optimal allocation, each shortage and the minimum cost $C_0$. Prove a bound or enumerate all feasible tables."
+    ],
+    "hint": [
+      "全數送出時總缺口固定。可先找每工場最便宜的路線，再檢查目的地上限。",
+      "Total shortage is fixed when everything ships. Start with the cheapest routes for each workshop and check team caps."
+    ]
+  },
+  {
+    "id": "J-04.07-Q01-P02",
+    "parent": "J-04.07-Q01",
+    "unit": "5.4",
+    "type": "practice",
+    "prompt": [
+      "每層只保留前面各層最小值已達到的表，依次最小化以下八量。① 第四隊缺箱數。② C 給第一隊不足一箱的差額。③ 每隊不足其需求 80% 的箱數差額之和，容許差額是小數。④ 各隊總缺箱數。⑤ 總費 $C$ 超出 $1.10C_0$ 的正差。⑥ B 給第四隊的箱數。⑦ 第一及第三隊滿足率之差的絕對值。⑧ 總費。列出剩餘方案及各層最小值。若第五層改用 $0.10C_0$，哪些結果會變？",
+      "Keep the minima from all earlier levels and minimize these eight quantities in order. (1) Team 4 shortage. (2) Shortfall of the C shipment to team 1 below one crate. (3) Sum of shortfalls in crates below 80% of each request, retaining fractional deficits. (4) Total shortage. (5) Positive excess of cost $C$ over $1.10C_0$. (6) B crates for team 4. (7) Absolute gap between fill rates of teams 1 and 3. (8) Total cost. Report surviving plans and stage minima. What changes with $0.10C_0$ at level five?"
+    ],
+    "hint": [
+      "缺口只計正差。把第三層乘 5，第五層乘 10，第七層乘兩個需求的乘積，便可逐項精確比較整數。",
+      "Count only positive shortfalls. Multiply stage three by 5, stage five by 10 and stage seven by the product of the two requests for exact integer comparisons."
+    ]
+  },
+  {
+    "id": "J-04.08-Q01",
+    "parent": null,
+    "unit": "11.1",
+    "type": "open",
+    "prompt": [
+      "校刊把十個整數版位分給 A、B、C 三欄。在四個等可能的讀者情境中，每版吸引的回應數依情境順序為 A 的 $(2,6,8,14)$、B 的 $(5,5,7,6)$、C 的 $(7,3,3,10)$。同一期所有版位共用一個情境，回應可加。總回應 $R$ 的平均 $m$ 至少達 60。分別令方差 $E[(R-m)^2]$ 與下半方差 $E[\\max(m-R,0)^2]$ 最小，列四個結果及兩種風險值。若編輯只關心低於平均的表現，應怎樣選？這能否保證每期有 60 次回應？",
+      "Allocate ten whole magazine pages to columns A, B and C. Across four equally likely audience scenarios, responses per page are $(2,6,8,14)$ for A, $(5,5,7,6)$ for B and $(7,3,3,10)$ for C. All pages in an issue share the same scenario and responses add. The mean $m$ of total responses $R$ must reach at least 60. Separately minimize variance $E[(R-m)^2]$ and downside semivariance $E[\\max(m-R,0)^2]$. Give all four outcomes and both risks for each winner. What should an editor choose if only below-mean performance matters? Does this guarantee 60 responses per issue?"
+    ],
+    "hint": [
+      "每個分配先按情境計總數，才計自己四個總數的平均。即使高於平均時貢獻為零，期望的分母仍取四。",
+      "Compute four scenario totals for each plan, then their own mean. Even if above-mean contributions are zero, still divide by four."
+    ]
+  },
+  {
+    "id": "J-04.08-Q02",
+    "parent": null,
+    "unit": "11.1",
+    "type": "comprehensive",
+    "prompt": [
+      "模擬展覽有 $M$ 點宣傳資源。海報 $x$ 批、短片 $y$ 批均為非負整數，每批用 10 點，預期分別帶來 5、8 次回應。額外排程費為 $f_A(x)=\\max(x,4)$、$f_B(y)=2\\max(y,3)$，相應批數為零時該費亦為零。剩下 $z=M-10(x+y)-f_A-f_B\\ge0$ 點用於校內廣播，預期回應為 $z/10$。排程工作每花一點扣一個評分單位。最大化 $V=5x+8y+z/10-f_A-f_B$，且風險指標 $Q=\\max(3x,5y)$ 不超過 $M/5$。對 $M=24,36,52,72,120$ 完成兩個分題，提交短論文、可重跑程式及圖表，比較近似與嚴格收費的決策和影響。",
+      "A mock exhibition has $M$ promotion credits. Buy nonnegative whole batches of posters $x$ and videos $y$. Each batch uses 10 credits and brings 5 or 8 expected responses respectively. Scheduling fees are $f_A(x)=\\max(x,4)$ and $f_B(y)=2\\max(y,3)$, except each fee is zero for zero batches in that channel. Use remaining credits $z=M-10(x+y)-f_A-f_B\\ge0$ on announcements for $z/10$ expected responses. Scheduling work also deducts one score unit per fee credit. Maximize $V=5x+8y+z/10-f_A-f_B$ with risk score $Q=\\max(3x,5y)$ at most $M/5$. For $M=24,36,52,72,120$ complete both parts and submit a short paper, code, table and figure comparing decisions under approximate and exact fees."
+    ],
+    "hint": [
+      "將費用同時放進資源平衡和評分。先寫只接受非負剩餘量的雙重迴圈，以十分之一分為單位核對。",
+      "Include fees in the resource balance and in scoring. First use nested loops requiring nonnegative remainders. Compare scores in tenths."
+    ]
+  },
+  {
+    "id": "J-04.08-Q02-P01",
+    "parent": "J-04.08-Q02",
+    "unit": "11.1",
+    "type": "practice",
+    "prompt": [
+      "以 $x$ 和 $2y$ 取代兩項費用，求各資源量下的最優批數、餘額和評分。按嚴格費用重算這些選擇，哪些付不起？從門檻推導任一固定批數組合的費用低估上界。資源增加是否足以保證每個方案的費用都估準？",
+      "Replace the fees by $x$ and $2y$. Find the best counts, remainder and score for each budget. Reprice each choice using exact fees. Which cannot be paid for? Bound the fee underestimate for any fixed counts using the thresholds. Does a larger budget guarantee exact fees for every plan?"
+    ],
+    "hint": [
+      "一批時也可能要付最低收費。分清費用誤差本身和它佔總資源的比例。",
+      "One batch may incur a minimum charge. Distinguish the absolute fee error from its share of the budget."
+    ]
+  },
+  {
+    "id": "J-04.08-Q02-P02",
+    "parent": "J-04.08-Q02",
+    "unit": "11.1",
+    "type": "practice",
+    "prompt": [
+      "每渠道用兩個 0 或 1 的變量分別記錄有否使用及是否嚴格超過收費門檻。可另加數量變量。用線性限制精確表示費用，說明零批、剛達門檻和超過門檻時如何運作。求各資源量的最優方案。以 $M=36$ 為例，另把風險上限由 $M/5$ 改為 $M/10$，建議會改嗎？",
+      "Use two binary variables per channel to indicate use and strict exceedance of the fee threshold. Extra quantity variables are allowed. Represent the exact fee with linear constraints and explain zero, equality and above-threshold cases. Optimize for each budget. For $M=36$, would changing the risk cap from $M/5$ to $M/10$ alter your recommendation?"
+    ],
+    "hint": [
+      "把批數拆為門檻內的批數和整筆落在高段時的批數，兩者最多一項為正。批數上界可取 $\\lfloor M/10\\rfloor$。",
+      "Split counts into quantities in the low regime and the entire quantity when in the high regime. At most one is positive. Use $\\lfloor M/10\\rfloor$ as an upper bound."
+    ]
+  }
+]

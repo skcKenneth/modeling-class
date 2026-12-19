@@ -1,0 +1,282 @@
+[
+  {
+    "id": "J-04.T-Q01",
+    "parent": null,
+    "unit": "9.5",
+    "type": "practice",
+    "prompt": [
+      "電台把 12 小時播出時間全分給 A 至 E 五類節目，可分割。依 A 至 E 排列，每小時原分為 (9,12,14,10,10)，B、C、D 須與合作方平分所得，A、E 全留。各類的製作負擔指數為 (2,2,1,1,4)，準備日數為 (7,9,4,2,1)。B、C、D 合計至少 5 小時，按播出時數加權的平均負擔最多 1.5，平均準備日數最多 4.5。求電台保留總分最高的分配。每次只改題目指定的一項。",
+      "Allocate all 12 hours of radio airtime among five programme types A to E. Fractions are allowed. In that order, gross points per hour are (9,12,14,10,10). B, C and D split points equally with a partner. A and E keep all points. Workload indices are (2,2,1,1,4) and preparation days are (7,9,4,2,1). B, C and D need at least five hours together. Airtime-weighted mean workload must be at most 1.5 and mean preparation at most 4.5 days. Maximise the station’s retained points. Change only the specified condition in each trial."
+    ],
+    "hint": [
+      "先寫保留分，再以實際總時數乘去兩條平均值限制的分母。",
+      "First write the retained rates. Clear the two mean denominators using actual airtime."
+    ]
+  },
+  {
+    "id": "J-04.T-Q01-P01",
+    "parent": "J-04.T-Q01",
+    "unit": "9.5",
+    "type": "practice",
+    "prompt": [
+      "用原數據求各類時數和保留總分，驗證兩個平均值。",
+      "Find the base hours and retained score. Verify both means."
+    ],
+    "hint": [
+      "可先試兩條平均值同時取上限，最後仍須證明最佳。",
+      "Try both means at their caps, then justify optimality."
+    ]
+  },
+  {
+    "id": "J-04.T-Q01-P02",
+    "parent": "J-04.T-Q01",
+    "unit": "9.5",
+    "type": "practice",
+    "prompt": [
+      "可多用 $b$ 小時，$0\\le b\\le3$，每多一小時要扣 7.75 分，仍要用完。扣費後，哪些 $b$ 最佳？",
+      "Use an extra $b$ hours with $0\\le b\\le3$ at 7.75 points per hour. Allocate all available airtime. Which values of $b$ are best after the charge?"
+    ],
+    "hint": [
+      "比較多一小時能增加的保留分與費用。",
+      "Compare marginal retained points with the charge."
+    ]
+  },
+  {
+    "id": "J-04.T-Q01-P03",
+    "parent": "J-04.T-Q01",
+    "unit": "9.5",
+    "type": "practice",
+    "prompt": [
+      "回到 12 小時。分別試 A 原分升至 11 或 C 原分降至 10。兩次都要重新求最佳分配和保留總分。",
+      "Return to 12 hours. Raise A’s gross rate to 11 or separately lower C’s to 10. Recompute the best allocation and retained points in each case."
+    ],
+    "hint": [
+      "改動原分不一定等量改動保留分。",
+      "A gross change need not be the same change in retained points."
+    ]
+  },
+  {
+    "id": "J-04.T-Q02",
+    "parent": null,
+    "unit": "9.4",
+    "type": "practice",
+    "prompt": [
+      "圖書交換日有七座樓，依 1 至 7 號有 (19,32,48,34,28,14,21) 名登記者。只可連接 12、13、23、24、25、34、45、46、47、56、67，數字表示兩個端點。每個書站剛好服務一對相連的樓，可設在該對任一端。選兩站，兩對不得共用端點。寫 0–1 模型，列出所有使服務人數最多的樓對組合。有人想直接選人數最多的兩條邊，是否可行？",
+      "Seven buildings at a book swap have (19,32,48,34,28,14,21) registrants in order from 1 to 7. Links are 12,13,23,24,25,34,45,46,47,56,67, with digits denoting endpoints. A stall serves exactly one linked pair and can sit at either end. Select two stalls with disjoint pairs. Write a binary model and find every pair of links maximising people served. Can one just take the two heaviest links?"
+    ],
+    "hint": [
+      "以邊作變量。對每座樓列出與它相接的所有邊。",
+      "Use one variable per link. List incident links at each building."
+    ]
+  },
+  {
+    "id": "J-04.T-Q03",
+    "parent": null,
+    "unit": "9.3",
+    "type": "practice",
+    "prompt": [
+      "四季的學校導賞需求依次為 31、44、23、49 人日。首季有 8 名熟手。每季初加新人後共 $S$ 人，最多 12 人。熟手每人提供 5 人日，新人用 1 天培訓後可提供 4 人日。需求必須當季滿足。每季末先按固定規則留下 $\\lfloor4S/5\\rfloor$ 人，向下取整，留下者下季皆為熟手。所有人按季計相同成本。兩案都求總人季最少的一個整數方案。",
+      "School tour demand over four terms is 31,44,23,49 person-days. Eight trained guides start term one. Total staff $S$ after recruitment at the start of each term cannot exceed 12. Each trained guide gives 5 person-days, each recruit 4 after one training day. Meet all demand within the term. At each term end first retain $\\lfloor4S/5\\rfloor$ people, rounding down. They are trained next term. Each person costs the same per term. Find one integer plan minimising total person-terms for each policy."
+    ],
+    "hint": [
+      "把下季可用熟手數作為狀態。先算可提供日數，再更新人數。",
+      "Use the trained count next term as the state. Calculate available days before updating headcount."
+    ]
+  },
+  {
+    "id": "J-04.T-Q03-P01",
+    "parent": "J-04.T-Q03",
+    "unit": "9.3",
+    "type": "practice",
+    "prompt": [
+      "沒有另行調離。列出招聘數、在職數和逐季可承受的需求增量，保持你選的計劃不變。",
+      "No additional transfers out are permitted. Give recruits, headcounts and allowable demand increases in each term under your chosen fixed plan."
+    ],
+    "hint": [
+      "同成本的不同方案可以有不同餘量。",
+      "Equal-cost plans can have different spare capacities."
+    ]
+  },
+  {
+    "id": "J-04.T-Q03-P02",
+    "parent": "J-04.T-Q03",
+    "unit": "9.3",
+    "type": "practice",
+    "prompt": [
+      "首三季末可在自然流失後免費調走任意數目留任者。列出招聘和調走人數，與不能調走時比較。",
+      "After attrition at the end of each of the first three terms, transfer out any number of retained guides at no cost. List recruits and transfers and compare with no transfers."
+    ],
+    "hint": [
+      "當季已支出的成本不會退回。",
+      "The current term’s cost has already been incurred."
+    ]
+  },
+  {
+    "id": "J-04.T-Q04",
+    "parent": null,
+    "unit": "9.3",
+    "type": "comprehensive",
+    "prompt": [
+      "校園錄音室四週須恰好開 4、5、5、6 個錄音位。每位用一套器材及一名熟手。首週有 6 套及 7 名可用熟手，無人休息。每週末剛好一套用過的器材退役，其餘下週可用。首三週每週可訂 0 至 3 套，下週才到，每套依次花 12、11、10 點。當週錄音的熟手須下一週整週休息，再下一週才回來。其餘可用熟手閒置或當導師。只在首三週培訓，每週最多兩名導師，導師和新人下週均可用。甲制每位導師恰帶兩名新人，乙制可帶一至三名。每週按人計點，錄音 5、休息 2、閒置 3、導師和新人各 6。所有數量均為整數，只算四週內費用。兩制分別求最低總費用和逐週安排，再試起始熟手為 6 或 5 人。交含模型、驗證、敏感度、圖表及程式的短論文。",
+      "A campus studio must run exactly 4,5,5,6 recording booths in four weeks. Each uses one kit and one trained operator. Start with 6 kits and 7 available operators, none resting. Exactly one used kit retires each week. All others are available next week. In weeks 1–3 order 0 to 3 kits per week for delivery the following week at 12,11,10 points each respectively. Operators who record rest the entire next week and return the week after. Other available staff wait or mentor. Train only in weeks 1–3 with at most two mentors each week. Mentors and new trainees are available next week. Under A each mentor takes exactly two trainees, under B one to three. Weekly costs per person are recording 5, resting 2, waiting 3, mentoring 6 and training 6. Use whole counts and charge only these four weeks. Minimise total cost and report weekly decisions for both rules. Repeat with 6 or 5 initial operators. Submit a short paper with models, checks, sensitivity, figures, tables and code."
+    ],
+    "hint": [
+      "把可用、休息、剛受訓的人分開。先用首兩週判斷可行性。",
+      "Separate available, resting and newly trained people. Use the first two weeks to screen feasibility."
+    ]
+  },
+  {
+    "id": "J-04.T-Q05",
+    "parent": null,
+    "unit": "9.5",
+    "type": "comprehensive",
+    "prompt": [
+      "串聯的水輪模型有 A、B 兩池，初存 6、3 杯。第一月外來水分別 6、1 杯，第二月均為零。每月可經水輪或旁路放水。A 的兩路放水都在同月進 B，B 放水離開。以整杯決策，只在月末檢查存量，A 為 5 至 7 杯，B 為 2 至 6 杯。每月最多 4 杯經 A 水輪、5 杯經 B 水輪。每杯分別產生 2、1 能量單位，旁路不發電。全數售出。甲每單位均值 5 點，乙每月合計首 10 單位各值 5 點、其後各值 2 點。兩案先最大化兩月得點，再最小化總旁路杯數。逐月列出所有最優安排。若 B 水輪每月上限可升到 6 杯，兩月一次費用最多值得付多少點？以圖表、證明、程式和適用限制寫短論文。",
+      "Two linked model waterwheels have pools A and B holding 6 and 3 cups. External inflows are 6 and 1 cups in month one, zero in month two. Release through a wheel or a bypass. Both A releases enter B that month. Both B releases leave. Use whole cups and check storage only at month end, 5 to 7 at A and 2 to 6 at B. Monthly wheel limits are 4 cups at A and 5 at B. Each wheel cup generates 2 and 1 energy units respectively, bypasses none. Sell all energy. Under tariff A each unit earns 5 points. Under B the first 10 combined units each month earn 5 each and later units 2 each. For each tariff first maximise two-month points, then minimise total bypass cups. List all optimal monthly schedules. What one-off fee for the two months is justified to raise B’s wheel limit to 6 each month? Submit a short paper with plots, tables, proof, code and limitations."
+    ],
+    "hint": [
+      "先分清過水量與能量。把兩池的水量平衡式加起來，看哪幾項消去。",
+      "Separate water flows from energy. Add both storage balances and look for cancellation."
+    ]
+  },
+  {
+    "id": "J-04.T-Q06",
+    "parent": null,
+    "unit": "9.1",
+    "type": "practice",
+    "prompt": [
+      "模擬流水槽初始流量 8 L/min，染料濃度 0.75 mg/L。依次有三股支流，各 1 L/min，原濃度 (6,5,4) mg/L。可把各支流濃度降低至零與原值之間的任意值，每分鐘少加入 1 mg 染料耗 1 點。每次匯入後即均勻混合，流量逐次增加。從第 1 站到第 2 站保留 80% 染料，從第 2 站到第 3 站保留 75%，沿程只減不增。先對任意多站寫流量、染料量及費用式。再按兩種檢查點求最低每分鐘費用、各支流調整後的濃度及混合後的濃度。限值 1 mg/L 只屬模型設定。",
+      "A model channel starts at 8 L/min with dye concentration 0.75 mg/L. Three tributaries enter in order at 1 L/min each with concentrations (6,5,4) mg/L. Reduce each to any concentration from zero to its original level. Removing 1 mg per minute costs one point per minute. Each merge mixes instantly and adds flow. Dye retention is 80% between stations 1 and 2 and 75% between 2 and 3, with no increases along a segment. Write flow, dye load and cost equations for any number of stations. Then find minimum cost per minute, adjusted tributary concentrations and mixed concentrations under each monitoring rule. The 1 mg/L limit is fictional."
+    ],
+    "hint": [
+      "每分鐘通過的染料質量等於流量乘濃度。注意保留率與消失率的分別。",
+      "Dye mass per minute equals flow times concentration. Distinguish retention from loss."
+    ]
+  },
+  {
+    "id": "J-04.T-Q06-P01",
+    "parent": "J-04.T-Q06",
+    "unit": "9.1",
+    "type": "practice",
+    "prompt": [
+      "主槽所有位置均須達標，包含每次剛混合之後。",
+      "All positions in the main channel must pass, including immediately after each merge."
+    ],
+    "hint": [
+      "每段濃度的最大值在哪一端？",
+      "At which end of each segment is concentration greatest?"
+    ]
+  },
+  {
+    "id": "J-04.T-Q06-P02",
+    "parent": "J-04.T-Q06",
+    "unit": "9.1",
+    "type": "practice",
+    "prompt": [
+      "只檢查三個匯入口各自正上游的位置。另列沒有受檢而超標的混合位置。",
+      "Check only immediately upstream of the three merges. List unmonitored mixed locations that exceed the limit."
+    ],
+    "hint": [
+      "第三股支流的濃度能否影響之前的測點？",
+      "Can the third tributary affect any earlier checkpoint?"
+    ]
+  },
+  {
+    "id": "J-04.T-Q07",
+    "parent": null,
+    "unit": "9.3",
+    "type": "practice",
+    "prompt": [
+      "製卡社須交小、大兩種卡。素卡需求為 (2,1) 批，膠封卡為 (4,3) 批，整批恰好生產。素卡只裁切。膠封卡可先裁切再封，或直接用一體機，兩路任分。下列每台數據順序為「每批小、大工時，總工時上限，每小時運行點，每批邊料處理點，本期固定點」。已有舊裁機 (2,3,14,1,1,0)，可再添新裁機 (1,2,12,2,0,7)。現有封機 (2,3,12,1,2,0) 可改裝成 (1,2,12,2,1,4)，兩者互斥。可另添一體機 (2,2,10,3,0,12)。每種各至多一台。邊料費已計入額外處理，不減合格批數。求最低費、所有最佳設備組合及各一個工時安排。若一體機固定費改為 22 點呢？",
+      "A card club needs small and large cards in whole batches. Meet plain orders (2,1) and laminated orders (4,3) exactly. Plain cards are cut only. Laminated cards can be cut then sealed or made directly on a combined machine, splitting batches between routes. Each tuple gives hours per small batch, hours per large batch, hour cap, running points per hour, scrap points per batch and fixed points this term. Keep cutter (2,3,14,1,1,0), optionally add cutter (1,2,12,2,0,7). Either keep sealer (2,3,12,1,2,0) or replace it by retrofit (1,2,12,2,1,4). Optionally add combined machine (2,2,10,3,0,12). At most one of each. Scrap handling incurs cost without reducing accepted batches. Find minimum cost, every best equipment combination and one schedule per combination. Repeat at a combined-machine fixed cost of 22."
+    ],
+    "hint": [
+      "先選一體機處理的批數。餘下膠封卡要再占用哪些機器？",
+      "Choose combined-machine batches first. Which machines do the remaining laminated batches use?"
+    ]
+  },
+  {
+    "id": "J-04.T-Q08",
+    "parent": null,
+    "unit": "9.3",
+    "type": "practice",
+    "prompt": [
+      "四隊 A、B、C、D 順序經過登記、拍照、錄音三站。每站一次只接一隊，三站可並行，隊伍可等候，處理不可中斷，三站排隊次序相同。各隊依三站所需分鐘為 A (5,8,7)、B (9,4,6)、C (6,7,3)、D (4,6,8)。大家 09:00 到齊，無轉場耗時。最早何時能一起離開？給出最優次序、逐站完工表及完備性理由。",
+      "Teams A to D must pass registration, photo and audio in sequence. Each station serves one team at a time. Stations can run concurrently, waiting is allowed, service is uninterrupted and all stations use the same team order. Times in minutes by station are A (5,8,7), B (9,4,6), C (6,7,3), D (4,6,8). All arrive at 09:00 and transfer times are zero. When can everyone leave together at the earliest? Give the best order, a completion table and a completeness argument."
+    ],
+    "hint": [
+      "每格的開始時刻同時受左格與上格限制。",
+      "The cell to the left and the one above both constrain the start time."
+    ]
+  },
+  {
+    "id": "J-04.T-Q09",
+    "parent": null,
+    "unit": "9.4",
+    "type": "practice",
+    "prompt": [
+      "紙上電網由節點 1 注入 81 mA，從節點 4 取出相同電流。按有向邊 12、13、23、24、34 的次序，電阻為 (2,4,3,5,2) 歐。方向只作正號約定，電流可為負。各節點守恆，將總損耗 $\\sum R_i I_i^2$ 最小化，求五條電流與損耗。再令節點 4 電位為零，用「電位差等於電阻乘電流」獨立覆核。mA 乘歐得 mV，mA 的平方乘歐得微瓦。請用配平方或差值證明全局最小。",
+      "A paper circuit takes 81 mA at node 1 and delivers it at node 4. Directed edges 12,13,23,24,34 have resistances (2,4,3,5,2) ohms. Direction sets only the sign convention. Currents may be negative. Impose flow conservation and minimise total loss $\\sum R_i I_i^2$. Find all currents and the loss. Independently check using zero potential at node 4 and potential drop equal to resistance times current. Milliamps times ohms give millivolts, and squared milliamps times ohms give microwatts. Prove a global minimum by completing squares or comparing losses."
+    ],
+    "hint": [
+      "用邊 12 與 23 的電流表示其餘三條。若有一個候選解，試把每條電流改動後的平方展開。",
+      "Express three currents by those on 12 and 23. Around a candidate, expand each squared current under a perturbation."
+    ]
+  },
+  {
+    "id": "J-04.T-Q10",
+    "parent": null,
+    "unit": "9.3",
+    "type": "open",
+    "prompt": [
+      "製作一套展覽播放器，A、B、C 三部件均成功才可播放。各加 0、1、2、3 件備件後，成功率百分數分別是 A (60,74,84,90)、B (65,80,89,94)、C (72,86,92,95)。每件備件耗點 (2,3,4)，質量單位 (3,2,4)。總點和總質量各最多 13。先假定獨立，求最高成功率。若只知道各自的成功率，改為最大化能保證的最低聯合成功率。比較兩案並示範最壞情形如何發生。若質量上限改為 11，再解獨立情形。",
+      "An exhibit player works only when components A, B and C all succeed. With 0,1,2,3 spares of a type, success percentages are A (60,74,84,90), B (65,80,89,94), C (72,86,92,95). Points per spare are (2,3,4) and mass units (3,2,4). Total points and mass are each at most 13. First assume independence and maximise success probability. If only individual probabilities are known, maximise the guaranteed minimum joint success probability. Compare recommendations and construct a worst case. Solve the independent case again with mass limit 11."
+    ],
+    "hint": [
+      "把「全部成功」取補集。把各部件失敗事件畫成長度等於失敗率的區間，試把聯集拉到最大。",
+      "Take the complement of all succeeding. Represent failures by intervals of the given lengths and try to maximise their union."
+    ]
+  },
+  {
+    "id": "J-04.T-Q11",
+    "parent": null,
+    "unit": "9.5",
+    "type": "open",
+    "prompt": [
+      "舞台製作 A、B 兩款佈景。每件需木料 (2,3) 份、布料 (1,3) 份、工時 (3,5) 小時，原得分 (11,19)。木料最多 20 份，布料最多 16 份。正常工時 21 小時，多用每小時扣 2 分。只做整件。列出全部不受支配的「額外工時、淨分」及產量。主管甲要求額外工時最多 4 小時，主管乙先要求淨分至少 90 再把額外工時降至最低。若同工時則取較高淨分。甲要在上限內最高分。比較兩項建議。",
+      "Stage designs A and B use (2,3) units of wood, (1,3) of fabric and (3,5) work hours per piece. Gross scores are (11,19). Wood and fabric limits are 20 and 16. Beyond 21 regular hours each extra hour deducts 2 points. Make whole pieces only. List every nondominated pair of overtime and net score with quantities. Manager A maximises score with at most 4 extra hours. Manager B minimises overtime subject to net score at least 90, breaking ties by higher score. Compare recommendations."
+    ],
+    "hint": [
+      "加班只計超出部分。若另一方案工時不多且分數不低，其中一項嚴格更好，便可刪去原方案。",
+      "Charge just the excess. Discard a plan if another uses no more overtime and scores no less, with at least one strict improvement."
+    ]
+  },
+  {
+    "id": "J-04.T-Q12",
+    "parent": null,
+    "unit": "9.3",
+    "type": "open",
+    "prompt": [
+      "同學 1、2、3 分配到展位 A、B、C，每人一位，每位一人。依 A、B、C 排列，各人每日可接待數為 (16,12,9)、(11,14,10)、(10,9,13)，每客評分為 (7,8,10)、(8,6,9)、(9,10,7)。假設每位滿額。先以總人次和三個展位評分之和為兩個愈大愈好的目標，列出不受支配方案。再比較各站至少 7 分時的最高總人次，與不設下限、改按全體訪客平均評分最高時的安排。說明為甚麼兩種評分有差異。",
+      "Assign students 1,2,3 to booths A,B,C one to one. In A,B,C order, daily visitor capacities by student are (16,12,9), (11,14,10), (10,9,13) and ratings per visitor are (7,8,10), (8,6,9), (9,10,7). Assume full capacity. First maximise both total visitors and the sum of the three booth ratings, listing nondominated plans. Then compare maximum attendance when every rating is at least 7 with the highest mean rating across visitors without that floor. Explain the difference between the two rating measures."
+    ],
+    "hint": [
+      "先按人寫三個不同字母。把每客評分換成全體平均時，想想每一分代表多少人。",
+      "Assign three distinct letters in student order. For an overall visitor mean, ask how many people each rating represents."
+    ]
+  },
+  {
+    "id": "J-04.T-Q13",
+    "parent": null,
+    "unit": "9.5",
+    "type": "comprehensive",
+    "prompt": [
+      "校園種植遊戲有 12 格地，可留空，每格最多一種作物。A、B、C 每格收成依次是 (6,3,4) kg，得分 (6,12,10)，耗資源袋 (2,4,3)。六個依次目標是總分至少 108、總收成至少 58 kg、C 恰好 20 kg、B 至少 12 kg、A 最多 24 kg、額外資源袋最少。現有 32 袋，缺多少補多少。甲先令首項未達量最小，只在並列中看下一項，依次處理。乙把六項未達量分別除以 (108,58,20,12,24,32) 再相加，求最小。比較種植數、各未達量和代價。交換甲的首兩項再試。交一篇有圖表、程式、核數、建議和局限的短論文。",
+      "A school garden game has 12 plots, each empty or holding one crop. A, B and C yield (6,3,4) kg, earn (6,12,10) points and consume (2,4,3) resource bags per plot. Six ordered goals are at least 108 points, at least 58 kg total, exactly 20 kg of C, at least 12 kg of B, at most 24 kg of A, then fewest extra bags. Supply is 32 bags. Obtain exactly any shortfall. Rule A minimises the first violation, breaks ties on the second, and continues in order. Rule B divides violations by (108,58,20,12,24,32) respectively and minimises the sum. Compare allocations, violations and trade-offs. Swap the first two priorities in A and repeat. Submit a short paper with figures, tables, code, checks, advice and limits."
+    ],
+    "hint": [
+      "低於下限、偏離指定值、超出上限是三種不同的偏差。試把分數高於 108 的一行代入檢查符號。",
+      "Distinguish falling below a minimum, missing an exact target and exceeding a cap. Test signs with a row scoring above 108."
+    ]
+  }
+]
