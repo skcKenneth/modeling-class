@@ -1,0 +1,21 @@
+\begin{tikzpicture}[font=\small\sffamily,text=Ink,>=stealth]
+\node at (1.64,4.36){原表 / Original};
+\node at (8.67,4.36){重跑 / Rerun};
+\node at (12.66,4.36){按鍵 / By ID};
+\foreach \y/\id/\v in {3.38/A/14,2.15/B/18,.92/C/22}{
+  \draw[Ink,thick,fill=Paper] (.16,\y-.39) rectangle (3.12,\y+.39);
+  \node at (.71,\y){\textbf{\id}};
+  \node at (2.06,\y){$\v$};
+}
+\foreach \y/\id/\v in {3.38/C/22,2.15/A/14,.92/B/18}{
+  \draw[Ink,thick,fill=Paper] (7.19,\y-.39) rectangle (10.15,\y+.39);
+  \node at (7.74,\y){\textbf{\id}};
+  \node at (9.08,\y){$\v$};
+  \node at (12.66,\y){$\v-\v=0$};
+}
+\draw[->,Ink,very thick] (3.18,3.38)--(7.12,2.15);
+\draw[->,Tone,very thick,densely dashed] (3.18,2.15)--(7.12,.92);
+\draw[->,Accent,very thick,preaction={draw=white,line width=4pt}] (3.18,.92)--(7.12,3.38);
+\draw[Rule] (10.63,.52)--(10.63,3.80);
+\node at (7.14,.03){先核對識別碼，再比較數值 / Check identifiers before comparing values};
+\end{tikzpicture}

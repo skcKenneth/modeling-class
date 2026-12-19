@@ -1,0 +1,506 @@
+[
+  {
+    "id": "15.1",
+    "title": [
+      "陌生開放題與競賽分工",
+      "An unfamiliar brief and a team plan"
+    ],
+    "lead": [
+      "校園觀星夜只問「怎樣令更多人滿意？」有人想加名額，有人想減少白行一趟。若兩組都說自己的方法最好，你會先要求他們交出甚麼數字？本章情境及資料均為模擬。",
+      "The school stargazing night asks how to make more people happy. One group wants more places and another fewer wasted trips. What figures would you request before comparing their claims? All settings and data in this chapter are simulated."
+    ],
+    "explore": [
+      "先各自寫下決策者、要選的量、可量度的目標、不能違反的限制和一個會令建議失效的情境。交換三張初稿，把說法不同的地方圈起來，再訂一份共同任務書。",
+      "Individually write down the decision maker, choice, measurable objective, hard limit and a scenario that could overturn your advice. Exchange three drafts, mark disagreements and agree on one team brief."
+    ],
+    "theory": [
+      [
+        "把開放題分成「先選甚麼、其後發生甚麼、最後怎樣評分」。例如先排觀星場次，當晚才知道需求。若計算時容許每晚知道人數後才重排，就會把事後最佳值當成可以事前做到的成績。",
+        "Separate the initial choice, later events and final scoring. For example, sessions are scheduled before demand is known. Allowing a different schedule after seeing each turnout would mistake a hindsight benchmark for an implementable plan."
+      ],
+      [
+        "令方案 $j$ 在情境 $s$ 的服務量為 $x_{js}$、需求為 $d_s$。未服務量是 $u_{js}=\\max(d_s-x_{js},0)$。先按最壞情境檢查硬限制，再以相同情境及權重比較可行方案。沒有可信權重時，可另列最大損失和會改變排序的條件。",
+        "Let plan $j$ serve $x_{js}$ against demand $d_s$ in scenario $s$. Unserved demand is $u_{js}=\\max(d_s-x_{js},0)$. Check hard limits in the worst relevant scenario, then compare feasible options with common scenarios and weights. With uncertain weights report worst losses and conditions that reverse the ranking."
+      ],
+      [
+        "三名隊員先各自試一個小例。保留初稿後，按作品分配建模、程式及寫作主責，每件工作另有一位覆核人。共同表寫變數、單位、先後次序、版本、負責人、覆核人和重跑方法。交換時由收件人說明方法，再自行重算一筆。",
+        "All three members first try a small case individually. Keep the drafts and assign modelling, coding and writing leads from the work shown, with a different checker for each product. Share variables, units, event order, versions, owners, reviewers and rerun instructions. The recipient explains the method and recalculates one entry."
+      ],
+      [
+        "以箭頭標示依賴，假設沒有循環且人手充足。沒有前置工作可從零開始。其他工作 $i$ 的最早完成時刻為前置工作的最遲完成時刻加上工期 $t_i$。人手有限時，這只是下界，還要消除同一人同時做兩事的衝突。",
+        "Assume acyclic dependencies and enough staff. Tasks without predecessors can start at zero. Otherwise the earliest finish of task $i$ is the latest of its predecessors’ earliest finishes plus its duration $t_i$. With limited staff this is a lower bound. Resolve overlapping assignments to the same person."
+      ],
+      [
+        "模擬賽按活動另定交件時間，預留交叉重算與修訂。歷屆題只供練習。參加正式賽事時由隊伍核對當屆題目、資料使用、工具、協作、引用與交件規定，保存所用版本和核對日期。",
+        "Set the mock deadline for the chosen activity and leave time for cross-checks and revisions. Past problems are training material. For an actual event check its current brief and rules on sources, tools, collaboration, citation and submission. Record the version and date checked."
+      ]
+    ],
+    "proof": [
+      [
+        "若某方案每個情境都不差於另一方案，令得分差為 $a_s\\ge0$。權重 $p_s\\ge0$、總和為一時，每項 $p_sa_s$ 都非負，故加權總分也不差。若只有部分情境較好，就要檢查權重改變會否反轉結果。",
+        "If a plan is no worse in every scenario, write each score difference as $a_s\\ge0$. With nonnegative weights $p_s$ summing to one, each $p_sa_s$ is nonnegative, so the weighted score cannot be worse. If advantages differ by scenario, check whether changing weights reverses the result."
+      ],
+      [
+        "一條依賴鏈上的工作不能重疊，故整隊所需時間至少等於最長鏈的工時和。若能排出一張無人手衝突、又在這個下界完成的時間表，便證明在既定工時和依賴下已經最快。",
+        "Tasks on one dependency chain cannot overlap, so the longest chain's duration bounds team completion time below. A conflict-free schedule attaining that bound proves the fastest possible completion under the stated durations and dependencies."
+      ]
+    ],
+    "concepts": [
+      {
+        "name": [
+          "鎖定事前決策與評分",
+          "Fix the decision and scoring rule"
+        ],
+        "example": [
+          "需求為 8 或 14 人，機會相同。甲可容 10 人，乙可容 12 人但另扣 1 分，每位獲服務者得 1 分。甲得 (8,10)，乙得 (7,11)，平均同為 9。若任何情境最多容許兩人落空，便只剩乙。",
+          "Equally likely demand is 8 or 14. A serves up to 10 while B serves up to 12 with a one-point fee. Earn one per person served. A scores (8,10), B (7,11), both averaging 9. With at most two unserved in every scenario, only B remains."
+        ],
+        "now": {
+          "prompt": [
+            "模擬講座需求 6 或 13 人，機率 0.6、0.4。甲可容 9 人，乙可容 12 人，乙另扣 2 分。每人入場得 1 分。若任何場次最多三人落空，列分數、未服務量及建議。",
+            "Talk demand is 6 or 13 with probabilities 0.6 and 0.4. A holds 9 and B holds 12 with a two-point fee. Score one per admission. With at most three unserved per session, give scores, unmet demand and advice."
+          ],
+          "hint": [
+            "先取需求與容量較小者，扣分只改得分。",
+            "Take the smaller of demand and capacity. A fee changes only the score."
+          ]
+        },
+        "later": {
+          "prompt": [
+            "兩款活動車在平日和假日分別得甲 (14,5)、乙 (9,12) 分。出發前只可選一次。求假日機會令兩者打和的值。若能先知道日期類型，在兩者等機會時最多可多得幾分？",
+            "Two activity vans score A (14,5) and B (9,12) on regular days and holidays. Choose once before departure. Find the holiday probability giving a tie. With equal probabilities, how many extra points could advance knowledge yield?"
+          ],
+          "hint": [
+            "把事前最高平均與逐欄最高分的平均分開。",
+            "Separate the best prior mean from the mean of the column maxima."
+          ]
+        },
+        "repair": {
+          "prompt": [
+            "場地可容 7 人，來 5、7、11 人時各有多少空位和多少人落空？說明兩個數可否同時為正。",
+            "A room holds seven. For 5, 7 and 11 arrivals find empty seats and unserved people. Can both be positive together?"
+          ],
+          "hint": [
+            "假設所有空位都能立即使用。",
+            "Assume all free seats are usable immediately."
+          ]
+        },
+        "stretch": {
+          "prompt": [
+            "三個預先排好的節目在兩種天氣下得 A(17,5)、B(11,13)、C(9,9)。不准混合。找出不論機率都可剔除的選項，再求第一種天氣機率介乎 0.3 至 0.7 時各方案的最低期望，提出建議。",
+            "Three fixed programmes score A(17,5), B(11,13), C(9,9) in two weather states. No mixing. Remove an option that cannot win at any probability, then find each plan's lowest expected score when the first probability ranges from 0.3 to 0.7. Recommend one."
+          ],
+          "hint": [
+            "期望值隨機率成直線，檢查端點。",
+            "An expectation is linear in the probability. Check endpoints."
+          ]
+        }
+      },
+      {
+        "name": [
+          "分工、依賴與交叉重算",
+          "Roles, dependencies and independent checks"
+        ],
+        "example": [
+          "三人先共用 2 個時間單位定義變數，甲用 4 單位推式，乙同時用 3 單位核對資料。丙待兩者完成後用 2 單位合併，甲再用 1 單位重算。總長 $2+\\max(4,3)+2+1=9$，乙有一單位緩衝。",
+          "Three people spend two time units agreeing variables. A derives equations in four while B checks data in three. After both finish, C merges in two and A reruns in one. Total time is $2+\\max(4,3)+2+1=9$, with one unit of slack for B."
+        ],
+        "now": {
+          "prompt": [
+            "共同讀題 1 格。甲建模 5 格、乙整理資料 2 格可同步。丙等兩者完成後寫程式 3 格，乙最後覆核 2 格。列最早時間表及乙整理資料最多可延誤幾格。",
+            "Read together for one slot. A models in five and B prepares data in two, in parallel. C codes in three after both finish. B then checks in two. Give the earliest schedule and the maximum delay to B's data work."
+          ],
+          "hint": [
+            "從兩條工作鏈中找較長的一條。",
+            "Identify the longer dependency chain."
+          ]
+        },
+        "later": {
+          "prompt": [
+            "版本一的需求以「人每日」記作 120，程式要求「人每小時」，每天開放 6 小時且假設均勻。寫交接條目、首個測試輸入與預期結果。若下午三小時佔全日 75%，均勻假設會低估下午多少人？",
+            "Version one gives 120 people per day. Code expects people per hour over six open hours with uniform demand. Write a handoff entry and a first test with expected output. If the last three hours contain 75% of demand, how many people does uniform allocation miss then?"
+          ],
+          "hint": [
+            "先把三小時均勻預測與三小時觀察量放在同一單位。",
+            "Compare the three-hour forecast and observation in the same unit."
+          ]
+        },
+        "repair": {
+          "prompt": [
+            "甲負責方程、乙負責程式、丙負責圖表。每人覆核一件別人的作品。列兩種安排並為程式指定一個邊界測試。",
+            "A owns equations, B code and C figures. Each checks one other person's work. List two arrangements and give the code a boundary test."
+          ],
+          "hint": [
+            "可用需求為零的入場模型。",
+            "Consider zero demand for admission."
+          ]
+        },
+        "stretch": {
+          "prompt": [
+            "甲同時負責建模 4 格和資料 3 格，兩項本身無依賴。乙待兩項完成才用 2 格整合，丙再用 1 格核對。若丙可先代做資料但需與甲共同培訓 1 格，哪種安排較快？列可達下界及一次交接風險。",
+            "A owns independent modelling and data tasks of four and three slots. B needs both before a two-slot merge. C checks in one. C could take data after one joint training slot with A before work starts. Which schedule is faster? Give attainable bounds and one handoff risk."
+          ],
+          "hint": [
+            "先看同一人能否把兩項工作重疊。",
+            "Check whether one person can overlap two assignments."
+          ]
+        }
+      }
+    ],
+    "capstone": {
+      "prompt": [
+        "模擬賽。天象館有 10 席，預售 $n=10,11,12,13$ 張，每張先收 9 點，缺席不退。各售票量下缺席 0、1、3 人的機會為 0.35、0.40、0.25。超出座位者每人退補合共 18 點。比較全退補與先改期最多一人（代價 6 點，其餘退補）。求各方案最高期望淨分及最壞退補人數。另試改期場取消，以及只將缺席機會改為 0.60、0.25、0.15。交團隊分工、論文、館長短箋與重跑包。",
+        "Mock contest. A planetarium has ten seats. Presell $n=10,11,12,13$ tickets for nine points each. Absentees get no refund. For every sales level absences of 0, 1 or 3 have probabilities 0.35, 0.40 and 0.25. Compensate each excess arrival at 18 points including refund. Compare compensating all with rebooking up to one first at cost six, compensating the rest. Find best expected net scores and worst compensation counts. Test cancellation of rebooking and, separately, absence probabilities 0.60, 0.25 and 0.15. Submit roles, paper, director memo and rerun kit."
+      ],
+      "hint": [
+        "同一個售票決定要用於全部情境。把到場、入座、改期及退補四欄相互核對。",
+        "Use one ticket decision for all scenarios. Reconcile arrivals, admissions, rebookings and compensation."
+      ]
+    },
+    "code": "needs = [8, 14]\nfee, limit = 1, 2\nfor high in (0.25, 0.5, 0.75):\n    scores = []\n    for cap, cost in ((10, 0), (12, fee)):\n        served = [min(cap, d) for d in needs]\n        gap = max(d-s for d, s in zip(needs, served))\n        mean = (1-high)*served[0] + high*served[1] - cost\n        scores.append(mean)\n        print(\"plan\", cap, mean, gap, gap <= limit)\n    print(\"xy\", high, scores[1] - scores[0])",
+    "lab": [
+      "橫軸是高需求機會，縱軸是乙減甲的期望得分。另列兩方案最壞落空人數。只改乙的扣分，再只改上限，記錄哪項改動會移動圖形。",
+      "Plot B's expected advantage over A against high-demand probability. Also read each worst shortfall. Change only B's fee, then only the shortfall cap. Record which change moves the graph."
+    ],
+    "check": [
+      "各人保存自己的初稿及覆核紀錄，向隊友說明何時必須決定、哪項限制不能用平均抵消、誰能接手重跑及何種改變會推翻建議。",
+      "Keep individual drafts and review records. Explain the decision time, which limit averages cannot offset, who can rerun the work and what might reverse the advice."
+    ]
+  },
+  {
+    "id": "15.2",
+    "title": [
+      "團隊論文、重跑及提交檢查",
+      "The team paper and final checks"
+    ],
+    "lead": [
+      "同一場試驗，摘要寫「等待減半」，圖上最高仍等十多分鐘，程式又輸出另一個平均。交件前你會先追哪一個數？",
+      "One trial gives a claim of halved waits, a graph with waits above ten minutes and a different mean in the code. Which number would you trace first before submission?"
+    ],
+    "explore": [
+      "每人從摘要挑一句，在圖表上圈出支持它的數字，沿着程式找到輸入列。另一人反方向由輸入重算，對不上時記錄第一個差異位置，保留原檔。",
+      "Each member takes one abstract claim, marks the supporting numbers in a figure or table and traces them through the code to input rows. Another member works forward from those rows. Keep the original files and record the first discrepancy."
+    ],
+    "theory": [
+      [
+        "團隊論文以決策問題開頭，依次交代資料範圍、符號與假設、基準和替代模型、推導、驗證、敏感度、限制及行動建議。最後才寫摘要，首句交代對象、選項和可核對的差異，次句說明採納條件及仍未知的風險。",
+        "Start the team paper with the decision, then give data scope, notation, assumptions, baseline and alternative, derivations, checks, sensitivity, limits and advice. Write the abstract last. Start with the audience, alternatives and a checkable difference, then give adoption conditions and remaining uncertainty."
+      ],
+      [
+        "沿用摘要工坊。越低越好的指標從 $b$ 降到 $a$，少了 $b-a$。當 $b>0$ 時相對減幅是 $(b-a)/b$。比例由 0.20 降至 0.15，少 5 個百分點，相對少 25%。基準為零時只報有單位的絕對差。",
+        "Following the summary workshop, a lower-is-better measure falling from $b$ to $a$ improves by $b-a$. For $b>0$ relative reduction is $(b-a)/b$. A rate falling from 0.20 to 0.15 drops five percentage points or 25% relatively. With zero baseline report the signed change in its original unit."
+      ],
+      [
+        "沿用圖表工坊。比較圖共用尺度，軸名附單位，圖說寫明樣本、情境、方法及數據版本。LaTeX 載入 graphicx，以 \\includegraphics 插圖，先 \\caption 再 \\label{fig:wait}，正文用 \\ref{fig:wait}，重編至引用穩定。",
+        "Following the figures workshop, compare on common scales, label axes with units and state sample, scenario, method and data version in captions. In LaTeX load graphicx, insert with \\includegraphics, place \\caption before \\label{fig:wait}, cite with \\ref{fig:wait} and rebuild until references stabilise."
+      ],
+      [
+        "在空資料夾只放複製的輸入、程式和說明。記錄版本、套件、執行次序、亂數設定及輸出名。另一人逐項比對行數、單位、關鍵數和圖。整數應一致，近似數容差須在看結果前約定。一次重跑吻合仍可能共用同一錯誤公式。",
+        "In a clean folder place only copies of inputs, code and instructions. Record versions, packages, execution order, random settings and output names. Another member checks row counts, units, key values and figures. Match integers exactly and set numerical tolerances in advance. A successful rerun may still share an incorrect formula."
+      ],
+      [
+        "模擬交件先鎖定資料和摘要版本，再逐頁查缺字、斷圖、交叉引用、附錄與檔名，按本次簡章逐條檢查頁數、匿名、工具披露及提交形式。保留送交副本和核對表。正式參賽時查當屆規則。",
+        "Freeze the data and abstract versions for the mock hand-in. Check fonts, clipped figures, cross-references, appendices and filenames. Compare length, anonymity, tool disclosure and submission format with this activity's brief. Keep the submitted copy and checklist. Consult current rules for any actual contest."
+      ]
+    ],
+    "proof": [
+      [
+        "若組別有 $n_1,n_2$ 人，平均等候為 $m_1,m_2$，總等候為 $n_1m_1+n_2m_2$。除以總人數才得全體平均。兩組人數相同或兩個平均相同時，直接平均兩個平均才有相同結果。",
+        "For groups of sizes $n_1,n_2$ with mean waits $m_1,m_2$, total waiting time is $n_1m_1+n_2m_2$. Divide by total people for the pooled mean. Averaging the means directly agrees when the group sizes or group means coincide."
+      ],
+      [
+        "若整點先入列再服務，等候至下一刻的人各貢獻一個人時段。把每位等候者經歷的時段數相加，等於把各次服務後的隊長相加，兩種算法數的是同一批「人、時段」配對。只統計實際在隊者，另計離隊等候。",
+        "With arrivals then service at each tick, each person left waiting contributes one person-slot. Summing slots waited by each person equals summing queue lengths just after service. Both count the same person-slot pairs. Include only physical queuing and record time away separately."
+      ]
+    ],
+    "concepts": [
+      {
+        "name": [
+          "摘要要能改變決策",
+          "Write a decision-ready abstract"
+        ],
+        "example": [
+          "四人的等候由 (4,6,8,10) 改成 (2,4,6,8) 分鐘，平均由 7 降至 5，相對少 $2/7$。摘要可寫「本輪模擬平均少等 2 分鐘，約減 28.6%。若規定無人等候超過 7 分鐘，新方案仍須修訂。」",
+          "Four waits change from (4,6,8,10) to (2,4,6,8) minutes. The mean falls from 7 to 5, a reduction of $2/7$. A summary could read “Mean simulated wait fell two minutes, about 28.6%. The new plan still needs revision if nobody may wait over seven minutes.”"
+        ],
+        "now": {
+          "prompt": [
+            "五人行程由 (6,8,10,12,14) 變成 (4,5,6,9,11) 分鐘。限平均最多 8 分鐘且無人超過 10 分鐘。寫兩句摘要，包含相對變化及決策。",
+            "Five journeys change from (6,8,10,12,14) to (4,5,6,9,11) minutes. Mean must be at most eight and no journey may exceed ten. Write a two-sentence summary with relative change and decision."
+          ],
+          "hint": [
+            "兩個限制各用一個數核對。",
+            "Check each limit with a separate number."
+          ]
+        },
+        "later": {
+          "prompt": [
+            "分揀錯誤由 200 件中 12 件降至 150 件中 6 件。報兩期錯誤率、百分點差和相對減幅。若試行要求錯誤率低於 4%，改寫「已符合目標」。",
+            "Sorting errors change from 12 of 200 to 6 of 150. Give rates, percentage-point change and relative reduction. Rewrite “target met” if a pilot requires an error rate strictly below 4%."
+          ],
+          "hint": [
+            "先處理兩個不同的分母，再查是否容許等號。",
+            "Account for different denominators before checking equality at the limit."
+          ]
+        },
+        "repair": {
+          "prompt": [
+            "一場活動的逾時人數由零變成兩人。可以寫「增加 200%」嗎？若總人數均為 40，改寫一句可核對的結論。",
+            "Late finishes rise from zero to two. Is a 200% increase meaningful? With 40 participants each time, give one checkable conclusion."
+          ],
+          "hint": [
+            "把人數差和比例差分開寫。",
+            "Distinguish a count change from a rate difference."
+          ]
+        },
+        "stretch": {
+          "prompt": [
+            "新舊兩法各測兩組。舊法兩組人數 (8,2)，平均用時 (3,12) 分鐘。新法人數 (2,8)，平均 (2,10)。算各自全體平均，再以兩組各半作共同標準比較。解釋兩種結論及哪項證據仍欠缺。",
+            "Old group sizes are (8,2) with mean times (3,12) minutes. New sizes are (2,8) with means (2,10). Compare pooled means and then a common equal-group standard. Explain the two conclusions and missing evidence."
+          ],
+          "hint": [
+            "先寫總人分鐘，再固定兩組權重。",
+            "Compute total person-minutes before fixing common weights."
+          ]
+        }
+      },
+      {
+        "name": [
+          "從圖表追到可重跑的證據",
+          "Trace figures to reproducible evidence"
+        ],
+        "example": [
+          "模擬櫃台每格服務兩人，先到再服務。第 0、1、2 格新到 (3,2,1)，服務後隊長為 (1,1,0)，總等候兩人格。逐人記入列和獲服務的格號，兩位各等一格。這兩筆結果可檢查圖 1 的最高點及最後一點。",
+          "A simulated desk serves two per slot after arrivals. Slots 0, 1 and 2 bring (3,2,1), leaving queues (1,1,0) and two person-slots waited. Logging each arrival and service shows two people wait one slot each. Check the peak and final point of figure 1."
+        ],
+        "now": {
+          "prompt": [
+            "由空隊開始，各格先到 (4,1,1,0) 人再服務兩人。按先到先服務列隊長和逐人等候，寫明時段、單位及峰值的圖說。",
+            "An empty queue receives (4,1,1,0) arrivals before serving two per slot. Use first come, first served to list queues and individual waits. Caption the chart with period, unit and peak."
+          ],
+          "hint": [
+            "同格來者依編號服務，服務後仍在隊者要再等一格。",
+            "Break arrival ties by ID. Anyone left after service waits another slot."
+          ]
+        },
+        "later": {
+          "prompt": [
+            "同一份三列輸入的正式版本 v2 為 (5,1,0)，舊版 v1 為 (3,3,0)。每格先到再服務兩人。稿件聲稱用 v2 卻畫 (1,2,0)。列首個不符點、修正圖及兩項交件檢查。",
+            "Current v2 input is (5,1,0), old v1 is (3,3,0). Each slot takes arrivals then serves two. A draft claims v2 but plots (1,2,0). Identify the first mismatch, correct the chart and give two hand-in checks."
+          ],
+          "hint": [
+            "總人數相同不代表逐格相同。",
+            "Equal totals need not produce equal time profiles."
+          ]
+        },
+        "repair": {
+          "prompt": [
+            "圖中兩點標成 60 和 120 秒，正文寫成 60 和 120 分鐘。改成分鐘並寫一個能發現錯誤的輸入測試。",
+            "A plot shows 60 and 120 seconds while the text gives 60 and 120 minutes. Convert to minutes and design an input test that catches the error."
+          ],
+          "hint": [
+            "挑選恰好一分鐘的輸入。",
+            "Choose an input lasting exactly one minute."
+          ]
+        },
+        "stretch": {
+          "prompt": [
+            "報告顯示三個誤差為 (1.2,2.4,3.6)，重跑原值為 (1.24,2.44,3.64)。逐點絕對容差 0.03。比較先取一位小數與先按原值核對的差異。若正式原值已遺失，可否斷言程式算錯？提出修訂及重編交叉引用流程。",
+            "A report displays errors (1.2,2.4,3.6). A rerun gives raw (1.24,2.44,3.64). Absolute tolerance is 0.03 per point. Compare checking rounded versus raw values. If original raw data are lost, can one conclude a code error? Propose a repair and reference rebuild."
+          ],
+          "hint": [
+            "顯示值代表一段可能的原始範圍。",
+            "Each display represents a range of possible raw values."
+          ]
+        }
+      }
+    ],
+    "capstone": {
+      "prompt": [
+        "模擬展館每格先到再放兩人。W1–W6 申請時刻 (0,0,0,1,1,2)，R1–R3 為 (0,0,1)。甲全員即排，按申請、同格 W 先再編號。乙、丙各給每位 R 一張回場券，按 (1,2,3) 或 (2,3,4) 回來才入列，優先於 W，同類按入列及編號。最小化總在隊時間，限 W 最多等兩格、申請至入場總時長不超過甲。若 R3 遲回一格呢？交逐人表、圖、論文、主管摘要及重跑包。",
+        "Mock gallery. Admit two after arrivals per slot. W1–W6 request at (0,0,0,1,1,2), R1–R3 at (0,0,1). A queues all on request, ties W first then ID. B and C issue one pass per R for return at (1,2,3) or (2,3,4). R queue only on return with priority over W. Within class use join time then ID. Minimise total physical wait. Limit W waits to two slots and total request-to-entry time to A's. Test R3 returning one slot late. Submit individual logs, chart, paper, manager summary and rerun kit."
+      ],
+      "hint": [
+        "W 一律申請即排。對每人保留申請、入列、入場三個時刻，甲不受遲回影響。",
+        "W always queue on request. Log request, join and admission for each person. Late returns do not affect A."
+      ]
+    },
+    "code": "arrivals = [3, 2, 1]\nqueue = []\nwaits = []\narea = 0\nfor t, count in enumerate(arrivals):\n    queue.extend([t] * count)\n    served = queue[:2]\n    queue = queue[2:]\n    waits.extend(t - joined for joined in served)\n    area += len(queue)\n    print(\"xy\", t, len(queue))\nassert not queue\nassert sum(waits) == area\nprint(\"waits\", waits, \"total\", area)",
+    "lab": [
+      "橫軸是從零起算的時段，縱軸是服務後人數。把首格到達改為 4，先延長末尾的零到達時段至隊列清空，再核對總等候。",
+      "Plot the post-service count against zero-based slot. Change the first arrival count to four, extend the zero-arrival tail until the queue clears and check total waiting."
+    ],
+    "check": [
+      "由非作者用乾淨副本重現一幅圖，核對至少一個峰值、一個終值和摘要所引差額。交兩個語言版本的摘要及修訂前後紀錄。",
+      "Have a non-author reproduce one graph from a clean copy. Check a peak, endpoint and the difference quoted in the abstract. Supply both abstract languages and a before-and-after revision record."
+    ]
+  },
+  {
+    "id": "15.3",
+    "title": [
+      "答辯、賽後修訂及方向選擇",
+      "Defence, reflection and next steps"
+    ],
+    "lead": [
+      "評審只問一句「如果你最相信的那筆數據錯了，建議還成立嗎？」你可以在不翻全文的情況下說出哪個數、變多少、何時轉軚嗎？",
+      "A judge asks what happens if your most trusted datum is wrong. Can you name the datum, the size of the change and when your advice would switch without rereading the whole paper?"
+    ],
+    "explore": [
+      "三人交換角色。第一位說出建議和一個支持數字，第二位只改一項假設，第三位當場重算。各自再寫一段「我負責甚麼、誰核對、若證據相反我會改哪一句」。保留原稿，不代同伴填寫經歷。",
+      "Rotate roles. One person gives the recommendation and a number. Another changes one assumption. The third recalculates. Each writes what they owned, who checked it and which sentence they would revise under contrary evidence. Retain original drafts and leave each person's experience to its author."
+    ],
+    "theory": [
+      [
+        "答辯先直接回答，再指出模型、圖表和資料版本。分清「由假設可推出」、「這組資料觀察到」及「仍待試驗」。每人都要能解釋整體問題、兩個模型為何可比、自己的貢獻、一項局限及一個能推翻建議的測試。",
+        "Answer the question directly before pointing to the model, figure and data version. Separate deductions under assumptions, observed results and open tests. Everyone should explain the problem, comparability of two models, their own contribution, a limitation and a test that could overturn the recommendation."
+      ],
+      [
+        "若目標是越低越好，記兩方案成本為 $A,B$。當 $A<B$，優勢為 $g=B-A$。若兩成本各有可能相差最多 $e$，最不利是低者增加、高者減少。若兩者受同一偏移影響，須另外檢查它是否在差值中相消。",
+        "For lower-is-better costs $A,B$ with $A<B$, the advantage is $g=B-A$. If each may be in error by at most $e$, the worst case raises the lower and reduces the higher. A common offset affecting both calls for a separate cancellation check."
+      ],
+      [
+        "賽後保留送交版、問題原句與當場回答。另存修訂版，逐項記錄修改理由、輸入、程式、圖表及摘要受影響位置。先用舊資料重現，再用新資料測試。若已按新資料調參，要另留一次獨立核對。",
+        "Keep the submitted copy, exact question and live answer. Create a revision recording reasons and affected inputs, code, figures and abstract passages. Reproduce the old results first, then test new evidence. If the new evidence is used for tuning, reserve another independent check."
+      ],
+      [
+        "按自己的作品選下一個問題。若要在多個限制下分配資源，可重溫第 9 章和 Rao Chapter 0 的 0.1 函數、0.2 向量及 0.8 Python。若精度會左右建議，可由第 10 章的步長核對進入數值方法。若對手會回應制度，從第 11 章的最佳反應進入博弈論。",
+        "Choose a next question from your work. For allocation under constraints revisit chapter 9 and Rao Chapter 0 on functions (0.1), vectors (0.2) and Python (0.8). If accuracy drives the decision, enter numerical methods through chapter 10 step checks. If others respond to the rules, enter game theory through chapter 11 best responses."
+      ],
+      [
+        "方向可以更改。保留一件能反映困難的作品，寫下先修缺口、小試驗、可檢查的產物和重新選擇的條件。由自己決定何時重溫或往前走，毋須等同伴作相同選擇。",
+        "A pathway can change. Keep an artefact showing a difficulty, identify a missing prerequisite, design a small experiment and specify an output and condition for reconsideration. Choose when to review or advance independently of teammates."
+      ]
+    ],
+    "proof": [
+      [
+        "寫修正後差值為 $(B+\\delta_B)-(A+\\delta_A)=g+\\delta_B-\\delta_A$。兩項修正都在 $[-e,e]$ 時，差值至少為 $g-2e$。下界為正就保證 A 嚴格較好。若修正組合 $(e,-e)$ 可行，下界便是最小值，等於零時可打和，小於零時可反轉。否則須另查可行組合。",
+        "The corrected difference is $(B+\\delta_B)-(A+\\delta_A)=g+\\delta_B-\\delta_A$. With both changes in $[-e,e]$ the gap is at least $g-2e$. A positive bound guarantees A wins. If $(e,-e)$ is feasible, the bound is attained. Zero then permits a tie and a negative value permits reversal. Otherwise check the feasible pairs."
+      ],
+      [
+        "若兩成本同加 $c$，則 $(B+c)-(A+c)=g$，排序不變。但若另有成本上限，共同偏移仍可能令原方案超標。先查可行性，再說哪個較好。",
+        "Adding $c$ to both costs leaves $(B+c)-(A+c)=g$, preserving their ranking. A common shift can still breach a separate cost limit. Recheck feasibility before comparing plans."
+      ]
+    ],
+    "concepts": [
+      {
+        "name": [
+          "用反例回答質疑",
+          "Answer a challenge with a counterexample"
+        ],
+        "example": [
+          "模擬清理時間甲 18 分鐘，乙 24 分鐘，越少越好。若各自可差 2 分鐘，最壞仍有 $24-2-(18+2)=2$ 分鐘優勢。若各可差 4 分鐘，甲 22、乙 20 就推翻「甲一定較快」。",
+          "Simulated cleanup takes 18 minutes under A and 24 under B. With separate two-minute errors, the smallest lead is $24-2-(18+2)=2$ minutes. With four-minute errors, A at 22 and B at 20 overturn “A is always faster.”"
+        ],
+        "now": {
+          "prompt": [
+            "甲乙成本為 31 和 36 點，兩者各可差 2 點或各可差 3 點，極端可同時發生。各給一句答辯、最小差值及最不利的一對成本。",
+            "Costs are 31 and 36 points. Separate errors can reach two or three points each, with both extremes possible together. For each bound give one defence sentence, the smallest gap and a worst-case pair."
+          ],
+          "hint": [
+            "先將較低成本推高，再將較高成本壓低。",
+            "Raise the cheaper cost and reduce the higher cost."
+          ]
+        },
+        "later": {
+          "prompt": [
+            "兩部機器的測時為 14、17 分鐘，兩者同受一個介乎負 2 至正 2 分鐘的固定偏差影響。交貨上限 15 分鐘。哪個排序結論保持？哪部機器能保證合時？",
+            "Machines record 14 and 17 minutes with one shared offset between minus two and plus two minutes. The deadline is 15 minutes. Which ranking survives? Which machine is guaranteed on time?"
+          ],
+          "hint": [
+            "同一個偏移量在兩個式子中用相同符號。",
+            "Use the same signed offset in both expressions."
+          ]
+        },
+        "repair": {
+          "prompt": [
+            "得分越大越好，A 為 72、B 為 68。各自修正最多 2 分。A 一定嚴格較高嗎？列出邊界數值。",
+            "Higher is better. Scores are A 72 and B 68. Each may be corrected by two points. Must A be strictly higher? Give the boundary values."
+          ],
+          "hint": [
+            "試令 A 最低、B 最高。",
+            "Try A's lowest and B's highest score."
+          ]
+        },
+        "stretch": {
+          "prompt": [
+            "甲乙成本原為 20、24 點。可各自加減最多 3 點，但兩項修正的絕對值之和最多 3 點。證明最小差值並舉達界例。若忽略第二個限制，哪一句答辯會改變？",
+            "Costs start at 20 and 24 points. Each change is bounded by three points, but the sum of their absolute sizes is at most three. Prove the minimum gap and attain it. Which defence statement changes if the joint limit is ignored?"
+          ],
+          "hint": [
+            "差值最多可縮小多少？分開比較個別限制和共同預算。",
+            "Bound how far the gap can shrink under separate and combined limits."
+          ]
+        }
+      },
+      {
+        "name": [
+          "用修訂紀錄選下一個方向",
+          "Use revision evidence to choose a pathway"
+        ],
+        "example": [
+          "一份草稿以每步一小時預測 42 件，半小時步為 38 件，交貨門檻 40 件。結論會因步長改變。答辯後保留兩次輸出，先撤回保證，選數值方法再做四分之一小時步和獨立測試，記錄何時才恢復建議。",
+          "A draft predicts 42 items with hourly steps and 38 with half-hour steps against a 40-item target. Step size changes the decision. Retain both runs, withdraw the guarantee, choose numerical methods and plan quarter-hour refinement plus an independent test. Record when to reinstate the recommendation."
+        ],
+        "now": {
+          "prompt": [
+            "一份草稿建議做甲 4 件、乙 3 件。甲用 2 格工時、乙用 1 格，原上限 12 格，覆核後為 10 格。寫更正紀錄，列一個可行替代並選進階方向、先修與下一件作品。可否稱替代最優？",
+            "A draft recommends four A and three B items using two and one time slots each. The limit is corrected from 12 to 10. Write a revision log, one feasible replacement, a pathway, prerequisite and next artefact. May you call the replacement optimal?"
+          ],
+          "hint": [
+            "追查上限改動會影響的圖、表、摘要。留意題目有否給收益。",
+            "Trace the changed limit to charts, tables and summary. Check whether benefits are specified."
+          ]
+        },
+        "later": {
+          "prompt": [
+            "兩隊同走甲路各用 9 分鐘，單用甲只需 5 分鐘，乙路固定 8 分鐘。原稿假設兩隊會一直同走甲。以單方轉路質疑原稿，列修訂、適合方向、先修及一項檢查。",
+            "Two teams sharing route A take nine minutes each. A alone takes five and B always takes eight. A draft assumes both will stay on A. Challenge it with a unilateral switch. Give a revision, pathway, prerequisite and a test."
+          ],
+          "hint": [
+            "對方不動，只改自己的路線。",
+            "Hold the other team fixed and change one route."
+          ]
+        },
+        "repair": {
+          "prompt": [
+            "草稿預測 23 人，核對日實測 19 人。用實測修訂預測後稱同日誤差為零，能否證明新法更準？寫原殘差和下一個核對安排。",
+            "A draft predicts 23 people. The check day yields 19. After fitting to 19 the same-day error is zero. Does this establish improved accuracy? Give the old residual and a fresh test plan."
+          ],
+          "hint": [
+            "同一筆資料用作調整後，還能否保留作獨立檢查？",
+            "Can a datum used for tuning remain independent?"
+          ]
+        },
+        "stretch": {
+          "prompt": [
+            "兩個模型隨步長 1、0.5、0.25 的預測分別為甲 (16,13,12)、乙 (14,14,14)。驗證值 13，允許誤差最多 1。答辯時如何比較？設計一個不用同一驗證值重新挑步長的後續試驗，並說明選數值方法或最優化的證據。",
+            "With steps 1, 0.5 and 0.25, model A predicts (16,13,12) and B (14,14,14). A check value is 13 with allowable error one. Defend a comparison. Design a follow-up without tuning the step on the same observation. Explain the evidence for numerical methods or optimisation."
+          ],
+          "hint": [
+            "把數值穩定性、與觀察吻合和部署成本分欄。",
+            "Separate numerical stability, agreement and deployment cost."
+          ]
+        }
+      }
+    ],
+    "capstone": {
+      "prompt": [
+        "模擬評審。12 篇稿件分三組，真分 A(98,96,94,92)、B(88,87,86,83)、C(78,74,72,70)，僅供驗證。三位初審各讀一組，分別加 −10、0、15 分。選兩篇，都須在真前四。比較直接合分排名和每組送前 $k$ 給同一位複審按真序選二。求只用組內名次時對任何無同分真序都保證達標的最小統一 $k$，每人最多讀六篇。若複審限五篇呢？交論文、答辯、修訂、各人貢獻及進階計畫。",
+        "Mock judging. Three groups of four papers have true scores A(98,96,94,92), B(88,87,86,83), C(78,74,72,70), for validation only. Each first judge reads one group, adding −10, 0 or 15 respectively. Both winners must be in the true top four. Compare pooling scores with sending each group's top $k$ to a fourth judge who picks two by true order. Find the smallest uniform $k$ guaranteeing success for any untied order using within-group ranks, with six reads per judge. Test a five-read final cap. Submit paper, defence, revision, contributions and pathway plans."
+      ],
+      "hint": [
+        "真序只在驗證時揭開。想像真前四全在一組，再問任何真前二在自己組內最多排第幾。",
+        "Reveal the true order only for validation. Place the top four in one group, then bound the local rank of any global top-two paper."
+      ]
+    },
+    "code": "a, b = 18, 24\nfor bound in range(5):\n    changes = range(-bound, bound + 1)\n    gaps = [(b + y) - (a + x) for x in changes for y in changes]\n    low = min(gaps)\n    assert low == b - a - 2*bound\n    print(\"xy\", bound, low)\n    print(\"strict\", low > 0)",
+    "lab": [
+      "圖上橫軸是各自誤差上限，縱軸是乙減甲的最小分鐘差。把兩項改成相同偏移，預測圖形。用一個達界例和一個無法同時達界的情境試答辯。",
+      "Plot the minimum B-minus-A time gap against each error bound. Predict the plot under one shared offset. Defend with an attainable boundary case and a case where extremes cannot coincide."
+    ],
+    "check": [
+      "每人交一項原貢獻、覆核人的重算、質疑及當場答覆、保留原稿的修訂和下一方向。沒有發生的答辯標為模擬，未做的驗證列作計畫。",
+      "Each member submits one contribution, a reviewer's recomputation, a challenge and reply, a revision retaining the draft and a next pathway. Label rehearsals as simulations and unperformed tests as plans."
+    ]
+  }
+]

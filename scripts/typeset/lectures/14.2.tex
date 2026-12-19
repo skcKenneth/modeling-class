@@ -1,0 +1,22 @@
+\Pair{同一份借用紀錄，程式負責人與寫作負責人可能報出不同的成功率。先做一個可由第三人重算的比較。兩人各寫出分子、分母和抽取單位，再交換計算。若數字不同，第一步是釐清兩人算的是哪個量。}{The programmer and writer may report different success rates from identical loan records. Prepare a comparison a third person can reproduce. Write down numerators, denominators and sampling units before exchanging calculations. A discrepancy calls first for identifying the quantity each person computed.}
+\Defn{只考慮有請求的 $m>0$ 天。第 $t$ 天有 $n_t>0$ 個請求，其中 $x_t$ 個成功，當日率 $r_t=x_t/n_t$。令 $\bar n$ 為每日平均請求量，$\bar r$ 為每日成功率的等權平均。}{Consider the $m>0$ days with requests. Day $t$ has $n_t>0$ requests and $x_t$ successes, giving rate $r_t=x_t/n_t$. Let $\bar n$ be the mean daily volume and $\bar r$ the equally weighted mean of daily rates.}
+\begin{equation}
+ R=\frac{\sum_t n_t r_t}{m\bar n},\qquad
+ \bar r=\frac{\sum_t r_t}{m},\qquad
+ \bar n=\frac{\sum_t n_t}{m}.
+\end{equation}
+\Pair{抽取一宗請求時，繁忙日有更多機會被選中。抽取一個有請求的日子時，每日機會相同。沒有請求的日子可另行計數，不能將該日視作成功率為零的日子。}{Sampling one request gives busy days greater weight. Sampling an active day gives each day the same chance. Record days without requests separately. Assigning them a zero rate would change the question.}
+% DEVELOPMENT
+\Prop{總成功率與平均日率之差，等於日請求量與日成功率的協方差除以平均日請求量。這裏的協方差採用 $m$ 作分母。}{The overall rate minus the mean daily rate equals the covariance of daily volume and rate divided by mean daily volume. Here covariance uses denominator $m$.}
+\begin{equation}
+ R-\bar r=\frac{1}{m\bar n}\sum_t(n_t-\bar n)(r_t-\bar r).
+\end{equation}
+\Cue{證明}{Proof}
+\Pair{把兩個率通分。因為 $\sum_t n_t=m\bar n$，分子是各天的請求量乘當日率與平均率之差，再相加。從每個請求量減去同一個數 $\bar n$ 不會改變總和。}{Use a common denominator. Since $\sum_t n_t=m\bar n$, the numerator sums daily volumes times deviations of rates from their mean. Subtracting the same $\bar n$ from each volume leaves that sum unchanged.}
+\begin{align}
+ m\bar n(R-\bar r)
+ &=\sum_t n_t(r_t-\bar r)\\
+ &=\sum_t(n_t-\bar n)(r_t-\bar r)+\bar n\underbrace{\sum_t(r_t-\bar r)}_{0}.
+\end{align}
+\Pair{探索題兩天的離差乘積分別為 $30(0.3)$ 和 $(-30)(-0.3)$。由此得到 $18/(2\cdot50)=0.18$，即相差十八個百分點。}{In the investigation the deviation products are $30(0.3)$ and $(-30)(-0.3)$. Hence the gap is $18/(2\cdot50)=0.18$, or eighteen percentage points. \hfill\(\square\)}
+\Remark{這一核對可交給沒有寫原程式的隊員完成。若兩種計分各自合理，先選與研究問題一致的主指標，將另一個保留作比較，並說明選擇原因。}{A team member who did not write the original program can perform this check. When both metrics are meaningful, choose the one aligned with the research question as primary and explain why the other is retained for comparison.}

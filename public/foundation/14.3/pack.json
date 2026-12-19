@@ -1,0 +1,13 @@
+{
+  "unit": "14.3",
+  "source": "73fcdd59026681a09cbfbb291d23c785872bf45ef7afeadc4fdf550cfc65b685",
+  "pages": {
+    "beamer": 31,
+    "lecture-notes": 10
+  },
+  "files": {
+    "latex-14.3.zip": "82c5063bfadf4d7129750400fb445705cdf4c844bea0648db1daea5ad7557db5",
+    "beamer-14.3.pdf": "1694942d4655ad7ab8a082c0ebdedf80c10cd23f48dacbd240db028a1c9b54e1",
+    "lecture-notes-14.3.pdf": "46eaa1becbc88e882fd21dad357144a8be63080f220f87f2873d4985371c0ac9"
+  }
+}

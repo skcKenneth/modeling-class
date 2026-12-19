@@ -1,0 +1,562 @@
+[
+  {
+    "id": "14.1",
+    "title": [
+      "歷屆題拆解與選題",
+      "Reading past contests and choosing a problem"
+    ],
+    "lead": [
+      "Giordano 附錄 A 的 2012 年賽題，一題要求估計葉片質量並研究形態，另一題要安排河道旅次並減少相遇。若只拿到一張營地表和幾張無比例尺的樹照，你會選哪題？本章新增資料均屬模擬。",
+      "Two 2012 contest problems in Giordano’s Appendix A concern estimating leaf mass and shape, and scheduling river trips with fewer encounters. Which would you choose with a campsite table and a few unscaled tree photos? All new chapter data are synthetic."
+    ],
+    "explore": [
+      "各人先寫一張選題卡，列出決策者、可改變量、不可違反的限制、可用資料和第一個能查錯的小例。交換卡片後，另一人只讀卡片，試說出甚麼新證據會令你改選。",
+      "Individually write a choice card naming the decision maker, controls, hard limits, available evidence and a first checkable case. Exchange cards. Can a partner infer what new evidence might change your choice?"
+    ],
+    "theory": [
+      [
+        "先把題意分成「必交成果」與「模型自行設定」。歷屆題的年份、題名和原頁碼可追溯。縮小河段、重設人數或採用模擬日程時，另寫一行變更原因。實際比賽須另外核對當屆題面及規則。",
+        "Separate requested deliverables from modelling choices. Record the contest year, title and source pages. Explain any shorter route, changed population or synthetic schedule separately. Actual entries require the current brief and rules."
+      ],
+      [
+        "先排除無法滿足硬限制的題目，再按相同尺度評估資料充分度、可驗證性和交付難度。若資料及核對得分為 $D,V$，可用 $S=wD+(1-w)V$。先約定分數高低的意思，再改權重，看選擇能否反轉。",
+        "Screen hard limits before comparing data readiness, testability and delivery difficulty on a common scale. With data and validation scores $D,V$, try $S=wD+(1-w)V$. Define high and low scores first. Vary the weight to detect reversals."
+      ],
+      [
+        "把大題壓成可手算的最小情境。排程可把「同一資源、同一時段」寫成一個鍵，例如 (場地,日子)。重複鍵代表容量為一時的衝突。兩隊在同一天使用不同場地則屬另一種問題。",
+        "Shrink a brief to a hand-checkable case. Represent each resource and time as one key such as (venue, day). Duplicate keys signal a conflict at capacity one. Using different venues on the same day raises a separate question."
+      ],
+      [
+        "若某日有 $n$ 組同時活動，可能相遇的無序組對數為 $n(n-1)/2$。跨日累加會把同一對的不同日子分開算。這量度接觸機會，未必真的相遇。",
+        "If $n$ groups are active on one day there are $n(n-1)/2$ unordered pairs. Summing over days counts the same pair again on another day. This measures possible contact, with no claim of actual encounters."
+      ]
+    ],
+    "proof": [
+      [
+        "兩題分差 $S_A-S_B$ 是權重 $w$ 的一次式。在一段權重範圍，只要兩端分差都嚴格為正，每個內部值都是兩端的加權平均，也必為正。若其中一題先被硬限制淘汰，這個比較便不適用。",
+        "The score gap $S_A-S_B$ is linear in $w$. If it is strictly positive at both ends of an interval, every interior value is a weighted average of those endpoints and stays positive. This comparison presumes both briefs pass the hard screen."
+      ],
+      [
+        "每組有 $n-1$ 個可能遇見的對象，逐組計會把甲乙、乙甲算兩次，所以除以二。另一算法是逐對列出兩組活動日的交集，再加總交集大小。兩法數的是相同的「組對、日期」紀錄，可用來交叉驗證。",
+        "Each group has $n-1$ possible partners. Counting both orders doubles the total, hence divide by two. Alternatively intersect each pair’s active dates and sum the intersection sizes. Both count the same pair-date records and can cross-check each other."
+      ]
+    ],
+    "concepts": [
+      {
+        "name": [
+          "可交付性與判斷依據",
+          "Feasibility and grounds for selection"
+        ],
+        "example": [
+          "甲題的資料和核對分為 (4,2)，乙題 (2,5)，均通過限制。取 $w=0.7$，甲 3.4，乙 2.9。令 $2+2w=5-3w$，得打和點 0.6。若證據不足以支持 0.7，交代低於 0.6 時會改選乙。",
+          "A scores (4,2) and B (2,5) for data and checking, both feasible. At $w=0.7$ they score 3.4 and 2.9. Equating $2+2w=5-3w$ gives a tie at 0.6. Report the change to B below 0.6 if evidence for the weight is limited."
+        ],
+        "now": {
+          "prompt": [
+            "展館題 (5,1)、路線題 (3,4)，兩者均可交。用 $w=0.45$ 選題，再核對 $0.3≤w≤0.75$ 內會否反轉。交兩句帶條件的建議。",
+            "Exhibit and route briefs score (5,1) and (3,4), both feasible. Choose at $w=0.45$ and test for reversal over $0.3≤w≤0.75$. Write a conditional recommendation in two sentences."
+          ],
+          "hint": [
+            "先作分差，再檢查使它為零的權重。",
+            "Form the difference and locate its zero."
+          ]
+        },
+        "later": {
+          "prompt": [
+            "A 題需逐人到達時間，只得三段總人數 (24,18,31)。B 題求三段平均負荷，三段等長。即使 A 評分較高，還應如何選？構造兩組完全不同但同樣合計 24 的到達紀錄作證。",
+            "A requires individual arrival times, but only counts (24,18,31) are available. B asks for mean load across three equal intervals. Even if A scores higher, how should you choose? Exhibit two different arrival records both totalling 24."
+          ],
+          "hint": [
+            "先問交付量是否由現有資料唯一決定。",
+            "Check whether the available data identify the requested quantity."
+          ]
+        },
+        "repair": {
+          "prompt": [
+            "簡報要求「在五輛車內盡量多載人，並交一張路線圖」。分列決策變量、硬限制、目標與交付物，指出還缺少的一項資料。",
+            "A brief asks to carry as many people as possible using at most five vehicles and submit a route map. Separate controls, hard constraint, goal and deliverable. Identify a missing input."
+          ],
+          "hint": [
+            "找出哪個字代表數量上限。",
+            "Locate the words imposing a ceiling."
+          ]
+        },
+        "stretch": {
+          "prompt": [
+            "選題前用五張短卡試方法。① 同一不分岔步道，兩天在相同時段連續地往返各一次，證明某刻位置相同。② 23 隊單淘汰，每輪盡量配對、奇數輪空一隊，求總場次與輪數並推廣。③ 兩線車各隔 12 分鐘到站，隨機均勻到站者先見甲的機會為 3/4，構造時刻表。④ 乘客早到 36 分鐘步行迎向準時接送的車，車立即折返使到家早 14 分鐘，汽車來回同路同速，求步行時間。⑤ 兩人同時從家兩側 3、1.5 公里處以時速 6、3 回家，機械狗以時速 9 在兩人間折返至會合，求路程。若三者同時從家反向出發，只說一直折返，終點是否唯一？每卡寫一個關鍵假設。",
+            "Use five method cards before choosing. (1) On a single path travel continuously out and back on separate days in identical time windows. Prove coincident positions at some clock time. (2) With 23 teams in single elimination, pair as many as possible and give one bye if odd. Count matches and rounds and generalise. (3) Two routes arrive every 12 minutes. Uniform arrivals see A first with probability 3/4. Construct a timetable. (4) A passenger arrives 36 minutes early and walks towards the usual punctual pickup car. An immediate turn saves 14 minutes home, same road and car speed. Find walking time. (5) Two people start 3 and 1.5 km on opposite sides of home and return at 6 and 3 km/h. A robot dog shuttles between them at 9 km/h until they meet. Find its distance. Is the endpoint unique if all three start together from home in reverse with only a shuttling rule? Give a key assumption per card."
+          ],
+          "hint": [
+            "依次考慮位置差、每場淘汰人數、等候區間、節省的來回路段和總時長。",
+            "Consider position differences, eliminations per game, waiting intervals, the saved round trip and total duration."
+          ]
+        }
+      },
+      {
+        "name": [
+          "限制與替代指標",
+          "Hard limits and proxy measures"
+        ],
+        "example": [
+          "排練表有 X 組周一、二用 A、B 室，Y 組周二、三用 C、B 室，Z 組只在周二用 A 室。五個室日鍵都不同，無衝突。周二有三組活動，當日可能接觸三對，其餘日為零。",
+          "Group X uses rooms A and B on Monday and Tuesday. Y uses C and B on Tuesday and Wednesday. Z uses A only on Tuesday. Five room-day keys are distinct. Tuesday has three active groups, giving three possible pairs, while other days give zero."
+        ],
+        "now": {
+          "prompt": [
+            "甲在第 1、2 日用 P、Q 室，乙在第 2、3 日用 Q、R。找出衝突，若乙延後一日，核對新排程與可能接觸對日。",
+            "A uses P,Q on days 1,2 and B uses Q,R on days 2,3. Find conflicts. Delay B one day and check the new schedule and possible pair-days."
+          ],
+          "hint": [
+            "先列兩組的資源日期鍵。",
+            "Write both sets of resource-date keys."
+          ]
+        },
+        "later": {
+          "prompt": [
+            "三團的活動日為甲 {1,2,4}、乙 {1,3,4}、丙 {2,4}。分別按日及按組對求可能接觸對日，再算曾經同日活動的不同組對數。",
+            "Three groups are active on A {1,2,4}, B {1,3,4}, C {2,4}. Compute possible pair-days by day and by pair. Also count distinct pairs ever active together."
+          ],
+          "hint": [
+            "保留每一個組對的日期交集。",
+            "Keep each pair’s intersection of days."
+          ]
+        },
+        "repair": {
+          "prompt": [
+            "四組在同一天使用四間不同房。列出每一對的名字，求房間衝突及可能接觸對數。",
+            "Four groups occupy four distinct rooms on one day. Name every pair and count room conflicts and possible contacts."
+          ],
+          "hint": [
+            "用 A、B、C、D 命名，只保留字母小的在前。",
+            "Label A through D and write smaller letters first."
+          ]
+        },
+        "stretch": {
+          "prompt": [
+            "五組各活動一天，可排在任一個共三天的日子，各日可容五組。求最少可能接觸對日的分配，證明把人數差距過大的兩日拉近必有幫助。",
+            "Five groups each attend one of three days. Each day can hold all five. Minimise possible pair-days and prove that balancing two heavily unequal days helps."
+          ],
+          "hint": [
+            "計算從較多人一天移一組到較少人一天所減少及增加的配對。",
+            "Count lost and gained pairs when transferring one group from a busier day."
+          ]
+        }
+      }
+    ],
+    "capstone": {
+      "prompt": [
+        "改編 2012 河道露營賽題。第 1 至 6 日每日最多開一團，首日已定划艇 P。P 依次宿 A、B、C 三晚，快艇 M 宿 B、C 兩晚，均從出發當晚起算，翌日離開末營。每營每晚限一團。各團活動日包括出發至離開日。比較只求最多旅次與接觸對日上限 5 的方案，同旅次先取接觸較少者。列可增加團數、具體日程、驗證圖及給管理者的備忘。上限收緊至 4 再決策。",
+        "Adapt the 2012 river camping contest. Launch at most one group per day on days 1–6, with a paddle trip P fixed on day 1. P camps at A, B, C for three nights in order. Motor trip M camps at B, C for two. Camping begins on launch night and exit is the day after the last night. Each site holds one group per night. Count active days inclusively from launch to exit. Compare maximum trips alone with a cap of 5 contact pair-days. Break count ties by fewer contacts. Give additional trips, schedules, a checking plot and a manager memo. Reassess at cap 4."
+      ],
+      "hint": [
+        "出發日限制只管開團。最後一團的營夜及離開日也要列入。",
+        "The launch window limits departures alone. Include the final party’s nights and exit day."
+      ]
+    },
+    "code": "from itertools import combinations\nslots = {\"X\": [(1,\"A\"),(2,\"B\")], \"Y\": [(2,\"C\"),(3,\"B\")], \"Z\": [(2,\"A\")]}\nkeys = [item for group in slots.values() for item in group]\nassert len(set(keys)) == len(keys)\ndays = [{t for t, room in group} for group in slots.values()]\nby_pair = sum(len(a & b) for a,b in combinations(days,2))\ncounts = [sum(t in s for s in days) for t in (1,2,3)]\nby_day = sum(n*(n-1)//2 for n in counts)\nassert by_pair == by_day\nprint(counts, by_day)",
+    "lab": [
+      "字典保留每組的房間與日期，集合交集只比較活動日。把 Z 的房間改成周二的 B 室，預測先觸發哪一條檢查，並解釋為何接觸數未必跟着改變。",
+      "The dictionary retains rooms and dates. Set intersections compare active days alone. Move Z to room B on Tuesday. Predict the first failed check and explain why the contact count need not change."
+    ],
+    "check": [
+      "交給隊友的選題卡可否明確區分原題、合成資料、硬限制、替代指標與仍未驗證的主張？",
+      "Can a teammate distinguish the source brief, synthetic inputs, hard limits, proxy and unverified claims on your choice card?"
+    ],
+    "extension": [
+      [
+        "同一日活動不代表同一時刻同一位置。若另有逐時航程記錄，試定義接近距離及持續時間，說明新指標如何改變排序。",
+        "Sharing a day does not imply sharing a location at the same time. With hourly positions define proximity and duration and discuss how this metric might reorder plans."
+      ]
+    ]
+  },
+  {
+    "id": "14.2",
+    "title": [
+      "短題輪換職責，再按專長分工",
+      "Rotating responsibilities and assigning roles"
+    ],
+    "lead": [
+      "甲的程式說借用成功率九成，乙的圖說只有七成。兩人都用同一張表。先交換程式，還是先交換「成功率」的定義？",
+      "One teammate’s code reports 90% lending success and another’s figure shows 70% from the same table. Would you swap code first or compare what “success rate” means?"
+    ],
+    "explore": [
+      "三人先各自手算。兩天借用請求 80、20 次，成功 80、8 次。任選一日看其成功率，和任選一個請求看是否成功，這兩種抽法給每個人同樣的權重嗎？",
+      "Three teammates calculate independently. Daily requests are 80 and 20, with 80 and 8 fulfilled. Does sampling a day to inspect its rate weight requests like sampling one request to check fulfilment?"
+    ],
+    "theory": [
+      [
+        "先由每人獨立交一頁，含變數、最小例子、可跑程式及一句帶條件結論。然後做三輪短題，職責為建模 M、程式 P、寫作 W，輪流換位。每輪先保留原稿，再由另一人覆核，記下改動及理由。",
+        "Each person first submits variables, a small example, working code and a conditional conclusion. Next rotate through three short tasks as modeller M, programmer P and writer W. Keep each first draft, then record a partner’s check, revisions and reasons."
+      ],
+      [
+        "輪換後才按證據分工。以 $s_{ir}$ 記成員 $i$ 在角色 $r$ 的試做分。每人只主責一項，每項有一位主責。把 M、P、W 的主責依次排成三個字母。比較總分最大和最低一項分數最大兩種方案，另外指定不同的覆核人。",
+        "Assign specialists after the rotation. Let $s_{ir}$ score member $i$ on role $r$. Each member owns one role and each role has one owner. List owners in M, P, W order. Compare maximising the sum with maximising the lowest assigned score. Name another reviewer for each role."
+      ],
+      [
+        "一份可交接的結果須寫檔名及版本、每欄單位、缺失值處理、指標公式、執行指令、預期圖表與容差。覆核人先獨立算一行，才對照程式。分數表只作本輪決定，不能當成永久能力標籤。",
+        "A handover specifies filenames and versions, column units, missing data rules, metrics, commands, expected figures and tolerances. The reviewer calculates one row independently before comparing with code. Scores inform this assignment alone."
+      ],
+      [
+        "每日成功數 $x_t$，請求數 $n_t$，要求 $0≤x_t≤n_t$。整體成功率 $R=\\sum x_t/\\sum n_t$ 以請求為單位。平均日率 $D$ 以日為單位，僅對 $n_t>0$ 的日子求比例平均，另報空白日和零請求日。",
+        "Daily successes $x_t$ and requests $n_t$ obey $0≤x_t≤n_t$. Overall rate $R=\\sum x_t/\\sum n_t$ weights requests. Mean daily rate $D$ weights days, averaging only ratios with $n_t>0$. Report missing and zero-request days separately."
+      ]
+    ],
+    "proof": [
+      [
+        "第一個角色有三個人可選，第二個餘兩個，第三個只餘一個，故有 $3\\times2\\times1=6$ 個排列。逐個檢查限制和目標，能證明在指定分數與規則下沒有更好的分配。",
+        "Three choices for the first role, two for the second and one for the last give $3\\times2\\times1=6$ permutations. Checking each feasible assignment proves optimality under the stated scores and rules."
+      ],
+      [
+        "若總請求量正，把 $R$ 改寫為 $\\sum_{n_t>0}(n_t/\\sum n_t)(x_t/n_t)$。每一天的權重正比於請求量。兩日的請求量相差很大時，把兩率平均可能遮掩某一日的大量個案。",
+        "When total demand is positive, rewrite $R$ as $\\sum_{n_t>0}(n_t/\\sum n_t)(x_t/n_t)$. Each day’s weight is proportional to demand. With unequal daily counts an unweighted mean can obscure a large volume on one day."
+      ]
+    ],
+    "concepts": [
+      {
+        "name": [
+          "輪換記錄與主責分配",
+          "Rotation records and role assignment"
+        ],
+        "example": [
+          "首輪主責 ABC，次輪 BCA，第三輪 CAB，次序均為 M、P、W。甲先建模，再寫作，最後編程。每輪由程式主責覆核模型、寫作主責覆核程式、建模主責覆核文字，人人都需看懂另一部分。",
+          "Use owners ABC, BCA and CAB in M, P, W order. A models, then writes, then codes. Each round the programmer reviews the model, the writer checks code and the modeller checks prose, so each person must understand another component."
+        ],
+        "now": {
+          "prompt": [
+            "三輪主責為 XYZ、YZX、YXZ。找出哪些人沒有完成全部角色。只改第三輪修正，另交覆核人名單，規定不可自我覆核。",
+            "Owners are XYZ, YZX and YXZ. Who missed a role? Repair only the last round and give a reviewer list with no self-review."
+          ],
+          "hint": [
+            "把同一人三輪所在的欄填成一列。",
+            "List each person’s three columns in order."
+          ]
+        },
+        "later": {
+          "prompt": [
+            "三人的 M、P、W 試做分為 A(8,3,7)、B(7,9,5)、C(6,7,2)。列六個總分，找最優分配。若 C 暫不能負責建模，重新選擇並說明交接風險。",
+            "M, P, W trial scores are A(8,3,7), B(7,9,5), C(6,7,2). List six totals and maximise. If C cannot model this round, reassign and describe the handover risk."
+          ],
+          "hint": [
+            "先固定第一個字母，再交換餘下兩個。",
+            "Fix the first letter and swap the remaining two."
+          ]
+        },
+        "repair": {
+          "prompt": [
+            "主責依序為 K、L、M，覆核人為 L、L、K。指出問題，改成每人覆核一項而且不自核。",
+            "Owners are K, L, M and reviewers L, L, K. Identify the issue and give each one review without self-review."
+          ],
+          "hint": [
+            "對照同一欄，再數每個名字出現幾次。",
+            "Check each column, then count name frequencies."
+          ]
+        },
+        "stretch": {
+          "prompt": [
+            "兩個可行分工的成果量為甲型 $(x,y)=(4,1)$、乙型 $(1,3)$，其他可行點都是兩者的線性混合。最大化 $5x+cy$。求 $c$ 的轉折點和並列情況，說明為何交接時要保留目標係數的敏感度。",
+            "Two assignments offer outputs $(x,y)=(4,1)$ and $(1,3)$. Other feasible outputs are their linear blends. Maximise $5x+cy$. Find the switch and ties as $c$ varies. Explain why a handover should preserve objective-coefficient sensitivity."
+          ],
+          "hint": [
+            "先在兩端代入。線段中間的目標也是端點目標的加權平均。",
+            "Evaluate both ends. Interior scores are blends of endpoint scores."
+          ]
+        }
+      },
+      {
+        "name": [
+          "指標口徑與版本重跑",
+          "Metric definitions and versioned reruns"
+        ],
+        "example": [
+          "探索表的整體率 $88/100=88\\%$，平均日率 $(1+0.4)/2=70\\%$。圖題若寫「隨機抽一個請求」，應用前者。若程式印 90%，先問是粗略取整還是另一版本，再追到輸入行。",
+          "The opening table gives overall $88/100=88\\%$ and daily mean $(1+0.4)/2=70\\%$. A figure about a randomly drawn request needs the first. If code prints 90%, check coarse rounding or a different version before tracing rows."
+        ],
+        "now": {
+          "prompt": [
+            "三日請求 (12,48,0)，成功 (6,42,0)。求兩種成功率，列有效日數及零請求處理，替校長寫一句解釋差異的圖注。",
+            "Requests are (12,48,0) with successes (6,42,0). Compute both rates, report valid days and zero treatment, and caption the difference for the principal."
+          ],
+          "hint": [
+            "寫清整體分母和每日分母。",
+            "State both overall and daily denominators."
+          ]
+        },
+        "later": {
+          "prompt": [
+            "初稿 v1 請求 (30,60,10)，成功 (27,54,6)。覆核發現第二日請求及成功都多記 6，製作 v2。重算整體率，判斷「至少 87%」是否仍成立，列出需更新的交付物。",
+            "Draft v1 has requests (30,60,10) and successes (27,54,6). Day two overstates both by 6. Create v2, recompute the overall rate and test “at least 87%”. List affected outputs."
+          ],
+          "hint": [
+            "保留 v1。新分子、分母都要改。",
+            "Keep v1 and change numerator and denominator."
+          ]
+        },
+        "repair": {
+          "prompt": [
+            "記錄 (請求,成功) 為 (13,15)、(0,0)、(9,空白)。分類為不一致、有效但無日率或待補，為每類指定一個處理方法。",
+            "Classify (requests,successes) records (13,15), (0,0), (9,blank) as inconsistent, valid with undefined daily rate or incomplete. Specify an action for each."
+          ],
+          "hint": [
+            "空白和實際零值分開。",
+            "Distinguish missing from observed zero."
+          ]
+        },
+        "stretch": {
+          "prompt": [
+            "兩次報告都寫整體 75%。原始兩日為 (20,15)、(40,30)。構造另一組相同每日請求數及同一整體率、但每日成功數都不同的紀錄。設計一條可查出替換的測試。",
+            "Both reports say 75% overall. Original (requests,successes) pairs are (20,15) and (40,30). Construct different daily successes with the same daily denominators and total rate. Give a test detecting the replacement."
+          ],
+          "hint": [
+            "把一日的一次成功移到另一日，核對上限。",
+            "Shift one success between days and check the bounds."
+          ]
+        }
+      }
+    ],
+    "capstone": {
+      "prompt": [
+        "三人輪換處理三張短表，每人保留獨立初稿。各表按 (請求,成功) 列為甲 [(16,12),(24,22)]、乙 [(25,20),(5,1)]、丙 [(40,28),(20,18),(0,0)]。最後為丙表寫給校方的報告，比較整體率與平均日率。若第二日成功由 18 更正為 15，核對「至少 78%」。試做分 M、P、W 為 A(10,6,4)、B(5,9,6)、C(7,4,4)。比較最高總分及最高最低分的主責分工，交覆核表、圖表重跑紀錄及修訂前後的判斷。",
+        "Rotate three short tables and keep individual drafts. Tables of (requests,successes) are I [(16,12),(24,22)], II [(25,20),(5,1)], III [(40,28),(20,18),(0,0)]. Report III to the school comparing overall and mean daily rates. Correct day-two successes from 18 to 15 and test “at least 78%”. Trial scores for M, P, W are A(10,6,4), B(5,9,6), C(7,4,4). Compare maximum-total and maximum-minimum assignments. Submit reviewers, a plot rerun record and judgements before and after correction."
+      ],
+      "hint": [
+        "輪換表、正式主責表、數據版本表分開。任何報告都寫清分母。",
+        "Separate the rotation, final ownership and data versions. Name the denominator in every report."
+      ]
+    },
+    "code": "from fractions import Fraction\nrows = [(80,80), (20,8)]\nassert all(0 <= x <= n for n,x in rows)\ndaily = [Fraction(x,n) for n,x in rows if n > 0]\nif daily:\n    overall = Fraction(sum(x for n,x in rows), sum(n for n,x in rows))\n    mean_day = sum(daily) / len(daily)\n    print(float(overall), float(mean_day), len(daily))\nelse:\n    print(\"No active days\")",
+    "lab": [
+      "先交換寫下對兩個輸出值的預測，再執行。加入一個零請求日，然後試全為零的表。空白值應先在資料檢查步驟攔截。",
+      "Exchange predictions for the two outputs before running. Add a zero-request day, then try an all-zero table. Missing values belong in an earlier data check."
+    ],
+    "check": [
+      "若編程的人暫時不在，寫作主責能否用指定版本重畫圖、解釋分母，並指出哪條結論因資料修訂而改變？",
+      "If the programmer is away, can the writer recreate the chart from the named version, explain the denominator and identify the conclusion changed by revision?"
+    ],
+    "extension": [
+      [
+        "把一名組員的試做分改低一分，找出哪些主責方案會改變。若有並列，加入覆核能力或輪換機會作預先約定的次準則。",
+        "Reduce one trial score by one point and inspect changes in ownership. With ties, use a pre-agreed secondary rule based on checking ability or rotation opportunities."
+      ]
+    ]
+  },
+  {
+    "id": "14.3",
+    "title": [
+      "雨水儲存團隊演練與交接",
+      "Rainwater storage and team handover"
+    ],
+    "lead": [
+      "校方想擴大雨水箱。兩組交來的總水量都守恆，建議的容量卻不同。今天交換程式，從第一個分歧的時段找原因，再向校方交一份能重跑的建議。",
+      "A school considers a larger rainwater tank. Two teams both balance water perfectly but recommend different capacities. Exchange programs, identify the first interval of disagreement and deliver a recommendation the school can rerun."
+    ],
+    "explore": [
+      "用五個空杯代表容量，先放兩枚水量籌碼，再加入六枚，今天要用四枚。第一組先把超出的倒走，第二組容許收水同時直接供應。比較日終存量和溢出，記下兩種管道規則。",
+      "Use five cups as capacity. Start with two water tokens, add six and require four today. One group discards excess first while another can serve directly during collection. Compare closing stock and spill. Record both plumbing rules."
+    ],
+    "theory": [
+      [
+        "每日所有量用立方米。容量 $K$，期初 $s$，收水 $r$，需求 $d$。原規則是先收、即溢、再供。可用量 $u=\\min(K,s+r)$，溢出 $o=s+r-u$，供水 $y=\\min(u,d)$，缺水 $b=d-y$，日終 $s^+=u-y$。翌日以 $s^+$ 起算，缺額不結轉。",
+        "Use cubic metres throughout. Capacity is $K$, opening stock $s$, inflow $r$ and demand $d$. Collect first, spill immediately, then serve. Available water $u=\\min(K,s+r)$, spill $o=s+r-u$, supply $y=\\min(u,d)$, shortage $b=d-y$ and close $s^+=u-y$. Carry the close to tomorrow but never carry unmet demand."
+      ],
+      [
+        "若另設旁通，當日來水可先供當日需求，剩下才受容量限制。改用 $y=\\min(d,s+r)$、$s^+=\\min(K,s+r-y)$，溢出是其餘水量。這是另一種設備假設。先按原要求比較，再估計改動影響，兩模型的結果分表呈現。",
+        "With a bypass, same-day inflow can meet demand before storage constraints apply. Use $y=\\min(d,s+r)$ and $s^+=\\min(K,s+r-y)$, with remaining water spilling. This assumes different equipment. Assess the original request first and compare the alternative separately."
+      ],
+      [
+        "固定費 $F_K$ 每個方案只收一次。期間總缺水 $B$、總溢出 $O$。每立方米缺水及溢出分別收 $p,q$ 點，總成本 $C=F_K+pB+qO$。同成本先列全部並列，另說明用甚麼次準則作建議。",
+        "Charge fixed cost $F_K$ once per plan. Total shortage is $B$ and total spill $O$. With respective penalties $p,q$ points per cubic metre, cost is $C=F_K+pB+qO$. Report all ties before applying a stated secondary rule."
+      ],
+      [
+        "交接時先把原始表鎖定版本。每日一列，記錄日期、期初、收水、需求、溢出、實供、缺水、期末。圖的每個點都要能追溯到規則、輸入版本及參數。覆核者另寫零雨或空箱測試。",
+        "Freeze a version of the input. Each daily row records day, opening, inflow, demand, spill, supply, shortage and close. Trace each chart point to its rule, version and parameters. The reviewer writes a separate dry-day or empty-tank test."
+      ]
+    ],
+    "proof": [
+      [
+        "逐日 $s+r=o+y+s^+$ 且 $y+b=d$。跨日相加，相鄰的期末和翌日期初相消，得到 $s_0+\\sum r=\\sum o+\\sum y+s_T$。這可抓到漏記的水，但兩種事件次序都能通過，故還需要分辨規則的小例。",
+        "Daily $s+r=o+y+s^+$ and $y+b=d$. Summing cancels each close against the next opening, giving $s_0+\\sum r=\\sum o+\\sum y+s_T$. This catches missing water, yet both event orders can pass it. A discriminating test remains necessary."
+      ],
+      [
+        "固定水量規則和資料時，$B,O$ 不隨罰率改變。兩方案的成本差是 $\\Delta F+q\\Delta O+p\\Delta B$。若 $\\Delta B\\ne0$，可求交點再查左右兩側。若相同，改缺水罰率不會令兩者互換名次。",
+        "For fixed data and water rules, penalties do not affect $B,O$. The cost gap is $\\Delta F+q\\Delta O+p\\Delta B$. For $\\Delta B\\ne0$ find a crossing and check both sides. Equal shortages preclude reversal from a change in shortage penalty alone."
+      ]
+    ],
+    "concepts": [
+      {
+        "name": [
+          "事件次序與存量守恆",
+          "Event order and stock balance"
+        ],
+        "example": [
+          "五杯例以立方米計，先溢得可用 5、溢出 3、實供 4、期末 1。旁通先供 4、餘 4 全存下，溢出 0。兩次都用盡初始加來水共 8 的帳，期末卻相差 3。",
+          "In cubic metres the five-cup case gives available 5, spill 3, supply 4 and close 1 under spill-first. Bypass supplies 4 and stores all 4 remaining with zero spill. Both account for 8 in total but closes differ by 3."
+        ],
+        "now": {
+          "prompt": [
+            "原規則，容量 6，初始 3，兩日收水 (8,0)，需求 (5,4)。填完整日表，核對兩條守恆式，標出翌日可否補回首日已溢出的水。",
+            "Original rule, capacity 6, initial 3, inflows (8,0) and demands (5,4). Fill the daily ledger and check both balances. Could yesterday’s spill be recovered tomorrow?"
+          ],
+          "hint": [
+            "第二日開頭只可引用第一日期末。",
+            "Use only day one’s close for day two’s opening."
+          ]
+        },
+        "later": {
+          "prompt": [
+            "一個雨桶容量 8，初始 2，今日有 10 單位來水、需求 6，明日無雨、需求 5。分別求兩種管道的總缺水及最早分歧欄。",
+            "A barrel holds 8 and starts at 2. Today inflow is 10 and demand 6. Tomorrow has no rain and demand 5. Compare total shortage and the earliest differing ledger field under the two rules."
+          ],
+          "hint": [
+            "找出第一個可用水超過容量但同日有需求的時段。",
+            "Find the first excess day with positive demand."
+          ]
+        },
+        "repair": {
+          "prompt": [
+            "空箱一日無雨，需求 2.5 立方米。寫實供、缺水、期末及翌日初值。若把未滿足量當作負存量，會違反哪項限制？",
+            "An empty tank has no rain and demand 2.5 m³. Give supply, shortage, close and next opening. Which bound would negative stock violate?"
+          ],
+          "hint": [
+            "先判斷可用水，缺水另記。",
+            "Find available water first. Record unmet demand separately."
+          ]
+        },
+        "stretch": {
+          "prompt": [
+            "證明在相同非負收水及需求、相同初值且兩箱均容得下初值時，原規則下較大水箱逐日實供不會更少。這是否足以推出總成本較低？",
+            "For the original rule, prove that with identical nonnegative inflows, demands and a shared initial stock fitting both tanks, a larger tank never supplies less on any day. Does this imply lower cost?"
+          ],
+          "hint": [
+            "同時追蹤供水和期末存量。用前一天的不等式啟動下一天。",
+            "Track supply and closing stock together. Carry yesterday’s inequality into the next day."
+          ]
+        }
+      },
+      {
+        "name": [
+          "設計成本與臨界值",
+          "Design cost and switching thresholds"
+        ],
+        "example": [
+          "兩方案的 (固定、缺水、溢出) 為甲 (4,6,1)、乙 (11,2,2)。每立方米溢出收 1，成本分別是 $5+6p$ 和 $13+2p$。在 $p=2$ 打和。若 $p>2$，乙的較小斜率抵銷較高固定費。",
+          "Plans A and B have (fixed,shortage,spill) of (4,6,1) and (11,2,2). At spill penalty 1, costs are $5+6p$ and $13+2p$. They tie at $p=2$. Above 2 the smaller slope of B offsets its fixed fee."
+        ],
+        "now": {
+          "prompt": [
+            "候選 (固定、缺水、溢出) 為甲 (3,8,2)、乙 (12,3,4)。溢出每單位收 0.5 點。求兩者在非負缺水罰率範圍的選擇，並寫打和時的建議。",
+            "Options (fixed,shortage,spill) are A(3,8,2) and B(12,3,4). Spill costs 0.5 per unit. Find the choice for all nonnegative shortage penalties and recommend a tie rule."
+          ],
+          "hint": [
+            "先把固定與溢出項合併成截距。",
+            "Combine fixed and spill terms into intercepts."
+          ]
+        },
+        "later": {
+          "prompt": [
+            "三個方案的總成本為 $4+6p,8+3p,15+p$。限定 $0≤p≤6$，找出真正改變最優選擇的交點。為何有兩線相交卻毋須改選？",
+            "Costs are $4+6p,8+3p,15+p$ for $0≤p≤6$. Identify crossings that change the optimum. Why can two lines cross without changing the decision?"
+          ],
+          "hint": [
+            "在每個交點代入第三條成本線。",
+            "Evaluate the third line at each crossing."
+          ]
+        },
+        "repair": {
+          "prompt": [
+            "固定費 13 點，三日缺水 (1,0,2) 立方米，溢出 (0,2,0) 立方米，罰率分別 4、0.5。求總成本，指出每日加固定費會多算多少。",
+            "Fixed fee 13, three-day shortage (1,0,2) m³, spill (0,2,0) m³ and respective penalties 4 and 0.5. Find total cost and overcount from charging the fixed fee daily."
+          ],
+          "hint": [
+            "分開一次性費用及按量費用。",
+            "Separate one-off and volume charges."
+          ]
+        },
+        "stretch": {
+          "prompt": [
+            "臨時購水須一次訂整數 1 至 8 單位。運費 4 單位內為 5 點，以上 11 點。水價每單位 3 點，滿 6 單位全單每單位 2 點。需求 5，少一罰 7，多一存放費 1。寫分段成本、求最優量，並比較無折扣時的選擇。",
+            "Order 1–8 whole units of backup water once. Shipping costs 5 up to 4 units and 11 above. Unit price is 3 or 2 on the whole order from 6 units. Demand is 5, shortage penalty 7 and holding cost 1 per extra unit. Build the piecewise cost, optimise and compare without discount."
+          ],
+          "hint": [
+            "分開運費和全單折扣的兩個門檻，逐個數量試算。",
+            "Keep shipping and all-unit discount thresholds separate and test every quantity."
+          ]
+        }
+      },
+      {
+        "name": [
+          "交接覆核和結論修訂",
+          "Handover checks and revisions"
+        ],
+        "example": [
+          "一份圖表聲稱示範五杯例沒有溢出，資料表標作「先溢」。先覆算首日 3 立方米溢出，再查圖表讀取的規則。若圖讀了旁通結果，保留錯圖及來源，修正檔名、圖注和結論並留下差異記錄。",
+          "A chart claims zero spill in the five-cup example while the table says spill-first. Recompute 3 m³ of spill, then check the chart rule. If it read bypass results, preserve the wrong chart and source, correct filename, caption and conclusion and record the differences."
+        ],
+        "now": {
+          "prompt": [
+            "交接表寫「重跑試算，曲線相似即可」。改寫成可執行指引。已知輸入 rain-v3.csv、程式 check.py、輸出 daily.csv 及 cost.svg，要求圖上每點與表的未取整成本相差不超過 0.01 點。",
+            "A note says “rerun and accept a similar curve”. Rewrite as actionable instructions. Input rain-v3.csv and check.py produce daily.csv and cost.svg. Require each plotted value within 0.01 of the unrounded cost table."
+          ],
+          "hint": [
+            "列指令、檔案、鍵、數值判準及出錯時要保留的證據。",
+            "Include command, files, matching keys, numerical criterion and evidence on failure."
+          ]
+        },
+        "later": {
+          "prompt": [
+            "重跑得到兩方案成本 (12.004,12.006)，舊表為 (12.006,12.004)。各自差異小於 0.01。若報告只推薦第一個方案，能否直接通過？寫一段修訂及一項追查。",
+            "A rerun gives costs (12.004,12.006), versus archived (12.006,12.004). Both differences are under 0.01. Can a report recommending the first alone pass? Give a revision and one investigation."
+          ],
+          "hint": [
+            "分開比較數值容差及排序是否一致。",
+            "Check both tolerance and ranking."
+          ]
+        },
+        "repair": {
+          "prompt": [
+            "交接檔把 2,400 升填成 2,400 立方米。更正並提出一條可在匯入前查出混用單位的檢查。",
+            "A record imports 2,400 litres as 2,400 cubic metres. Correct it and propose a pre-import unit check."
+          ],
+          "hint": [
+            "欄名和數值要一同核對。",
+            "Inspect both headers and values."
+          ]
+        },
+        "stretch": {
+          "prompt": [
+            "舊版把雨量 (0,8) 對調為 (8,0)。容量 5、初值零、每日需求 3。證明只核對總收水會漏錯。先按原管道重建兩張表，再寫一條檢查輸入日期對應的規則。",
+            "In an old version inflows (0,8) became (8,0). Capacity 5, zero start, demand 3 daily. Show why a total inflow check misses the error. Reconstruct both original-rule ledgers and give a date-matching input check."
+          ],
+          "hint": [
+            "保留每一天的時間鍵，找出第一次分歧。",
+            "Keep day keys and locate the first disagreement."
+          ]
+        }
+      }
+    ],
+    "capstone": {
+      "prompt": [
+        "沿用舊課 core-08 合成賽題。六日收水 (7,0,2,9,0,1) 立方米，每日需求 3，初始 1。容量 (4,7,10) 立方米的六日固定費依次為 (2,5,9) 點。缺水每立方米罰 3 點，溢出罰 1 點。由現有 4 立方米箱起，按先溢後供比較全部方案，第四日收水減半重算。兩情境另試缺水罰率 2 及零額外費用的旁通假設。每人先交首兩日獨立手算、程式和短結論，再分工交校方一頁建議、完整論文、逐日表、成本圖及交換重跑紀錄。由非作者說明一個會改變建議的條件。",
+        "Reuse the synthetic core-08 challenge. Six inflows are (7,0,2,9,0,1) m³, daily demand 3, initial 1. Capacities (4,7,10) m³ have six-day fixed costs (2,5,9) points. Charge 3 per m³ short and 1 per m³ spilled. Start with the existing 4 m³ tank and compare all plans under spill-first. Halve day-four inflow and repeat. Test both scenarios with shortage penalty 2 and a bypass at no extra fee. Each student first submits two days of independent hand calculations, code and a short conclusion. Then submit a one-page school memo, full paper, daily ledger, cost chart and exchanged rerun log. A non-author must explain one condition affecting the advice."
+      ],
+      "hint": [
+        "用版本名稱分情境，各規則與兩種罰率都要交叉測試。先報並列，再交代校方偏好。",
+        "Name each input version. Cross both rules with both penalties. Report ties before invoking school preferences."
+      ]
+    },
+    "code": "def daily(start, rain, demand, capacity):\n    water = start + rain\n    kept = min(water, capacity)\n    spill = water - kept\n    served = min(kept, demand)\n    end = kept - served\n    assert start + rain == spill + served + end\n    return spill, served, demand-served, end\n\nprint(daily(2, 6, 4, 5))",
+    "lab": [
+      "輸出依次是溢出、實供、缺水、期末。先改成同日無需求，再試滿箱無雨。示範是整數，若改用實測小數，需另定浮點容差。",
+      "Outputs are spill, supply, shortage and close. Try zero demand, then a full tank without rain. The example uses integers. Set a floating-point tolerance for measured decimals."
+    ],
+    "check": [
+      "換另一人拿到檔案後，能否由原表重建成本圖，指認第一個不符的日期，並說明一項即使守恆仍會出錯的規則？",
+      "Can a different member recreate the cost chart from inputs, locate the first discrepant day and explain a rule that could be wrong despite mass balance?"
+    ],
+    "extension": [
+      [
+        "校方臨時要求最後一天至少留指定存量。重查每個容量是否可行，追蹤摘要、圖注、決策表和建議中受影響的位置。若無可行方案，明確回報。",
+        "The school now requires a specified terminal reserve. Recheck feasibility and trace affected statements in the abstract, captions, decision table and recommendation. Report infeasibility explicitly if needed."
+      ]
+    ]
+  }
+]

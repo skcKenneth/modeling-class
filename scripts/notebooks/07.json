@@ -1,8 +1,8 @@
 {
   "7.1": {
     "predict": [
-      "假設下雨和無雨時各自的加場比例維持不變。假如接下來一半日子下雨，預計每 100 天要加開多少天？會超過以往每 100 天的 35 天嗎？",
-      "Suppose the extra-space rates within rainy and dry groups stay fixed. If half of the coming days are rainy, how many days per 100 would need an extra room? Would that exceed the historical 35?"
+      "雨天 8 日有 6 日加場，無雨 12 日有 1 日加場。假設下雨和無雨時各自的加場比例維持不變。假如接下來一半日子下雨，預計每 100 天要加開多少天？會超過以往每 100 天的 35 天嗎？",
+      "There were extra sessions on 6 of 8 wet days and 1 of 12 dry days. Suppose the extra-space rates within rainy and dry groups stay fixed. If half of the coming days are rainy, how many days per 100 would need an extra room? Would that exceed the historical 35?"
     ],
     "baseline": [
       "原程式先印無雨 12 天中 1 天加場，再印雨天 8 天中 6 天加場。`xy` 第一個數是天氣類別。圖上的兩個比值不可直接相加。",
@@ -88,8 +88,8 @@
   },
   "7.4": {
     "predict": [
-      "單櫃位每天按預約服務 8 人。每兩分鐘一人。在第 4 與第 5 人之間另留兩分鐘空檔，會減少哪幾位的等候？最末一位會否更早離開？",
-      "One counter sees eight bookings per day, two minutes apart. Insert a two-minute buffer between customers four and five. Whose waits could fall? Could the final customer finish earlier?"
+      "每人服務需一分鐘或三分鐘，三分鐘的機會是四成。兩套時間表使用同一組服務時間。單櫃位每天按預約服務 8 人。每兩分鐘一人。在第 4 與第 5 人之間另留兩分鐘空檔，會減少哪幾位的等候？最末一位會否更早離開？",
+      "Service takes one or three minutes per person with a 40% chance of three. Both schedules use the same service durations. One counter sees eight bookings per day, two minutes apart. Insert a two-minute buffer between customers four and five. Whose waits could fall? Could the final customer finish earlier?"
     ],
     "baseline": [
       "講義前三人的到達時刻為 0、2、4 分鐘。輸出先顯示等候，再列開始及離開時刻。三人分別等 0、2、1 分鐘，平均為 1。下方會把這條更新規則用於多天。",

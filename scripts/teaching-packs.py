@@ -11,13 +11,27 @@ URL = 'https://skckenneth.github.io/modeling-class/core/unit/'
 TEX = Path(__file__).with_name('typeset')
 groups = dict(now=('即時練習','Try it'),later=('延後變式','Revisit'),repair=('補底練習','Extra support'),stretch=('挑戰','Stretch'))
 def escape(s):
-    s=s.replace('’',"'").replace('“','"').replace('”','"').translate(str.maketrans({'①':'(1)','②':'(2)','③':'(3)','④':'(4)'}))
+    s=s.replace('’',"'").replace('“','"').replace('”','"').translate({0x2460+i:f'({i+1})' for i in range(20)})
     replacements={'%':r'\%', '&':r'\&', '#':r'\#','_':r'\_', '{':r'\{','}':r'\}', '\\':r'\textbackslash{}','~':r'\textasciitilde{}','^':r'\textasciicircum{}','×':r'\(\times\)','÷':r'\(\div\)','−':r'\(-\)','→':r'\(\to\)','≤':r'\(\le\)','≥':r'\(\ge\)','≈':r'\(\approx\)','∞':r'\(\infty\)','²':r'\textsuperscript{2}','³':r'\textsuperscript{3}','₀':r'\textsubscript{0}','₁':r'\textsubscript{1}','₂':r'\textsubscript{2}','π':r'\(\pi\)','✓':r'\(\checkmark\)'}
-    return ''.join(chunk if i%2 else ''.join(replacements.get(c,c) for c in chunk) for i,chunk in enumerate(re.split(r'(\$[^$]+\$)',s)))
+    return ''.join(chunk.replace('≤',r'\le ').replace('≥',r'\ge ') if i%2
+                   else ''.join(replacements.get(c,c) for c in chunk)
+                   for i,chunk in enumerate(re.split(r'(\$[^$]+\$)',s)))
 def cmd(name,*parts):
     return '\\'+name+''.join('{'+str(p)+'}' for p in parts)+'\n'
 def pair(v):
-    return cmd('Pair',*map(escape,v))
+    def prose(t):
+        # Allow long coordinate lists to break between complete pairs.
+        text=escape(t)
+        # Keep two literal hyphens in command line switches, even in a font with TeX ligatures.
+        text=re.sub(r'--(pack|csv)\b',lambda m:r'\texttt{-{}-'+m[1]+'}',text)
+        return re.sub(r'(?<=\),)(?=\()',lambda m:r'\allowbreak{}',text) if '),(' in t and len(t)>32 else text
+    return cmd('Pair',*map(prose,v))
+def code_line(j,s,single_line=False):
+    pad=r'\phantom{'+'0'*(len(s)-len(s.lstrip()))+'}' if s.startswith(' ') else ''
+    text=escape(s.lstrip())
+    if single_line and len(s)>58:
+        return cmd('CodeLine',j+1,r'\resizebox{\dimexpr\linewidth-9mm-2pt\relax}{!}{'+pad+text+'}')
+    return cmd('CodeLine',j+1,pad+text)
 def template(name,replacements):
     text=(TEX/(name+'.tex')).read_text(encoding='utf-8')
     for k,v in replacements.items():
@@ -84,7 +98,7 @@ def slides(l):
     blocks=(len(lines)+9)//10
     size=(len(lines)+blocks-1)//blocks
     for pos in range(0,len(lines),size):
-        body=''.join(cmd('CodeLine',j+1,(r'\phantom{'+'0'*(len(s)-len(s.lstrip()))+'}' if s.startswith(' ') else '')+escape(s.lstrip())) for j,s in enumerate(lines[pos:pos+size],pos))
+        body=''.join(code_line(j,s,single_line=(l['id']=='13.3')) for j,s in enumerate(lines[pos:pos+size],pos))
         frames.append(cmd('Topic','PY','實驗室',f'Python  /  L{pos+1}–{min(pos+size,len(lines))}',cmd('Program',body)))
     for k,c in enumerate(l['concepts'],1):
         show('06','延後變式',f"Revisit  /  {l['id']}-{k}-later",c['later']['prompt'])
@@ -155,7 +169,7 @@ def notes(l):
     add(pair(l['capstone']['prompt']))
     add('\\Working\n')
     # Keep the short final hints together when they would otherwise be split.
-    add('\\clearpage\n' if l['id'] in {'4.1','4.3','4.4','11.1','11.4'} else '\\Needspace{62mm}\n')
+    add('\\clearpage\n' if l['id'] in {'4.1','4.3','4.4','11.1','11.4','14.3','15.1','15.3'} else '\\Needspace{62mm}\n')
     head('習題提示','Hints')
     for typ in ['now','later','repair','stretch']:
         for k,c in enumerate(l['concepts'],1):

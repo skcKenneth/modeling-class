@@ -1,0 +1,30 @@
+\Cue{例一再探　輪換表要橫讀也要直讀}{Read the rotation across and down}
+\Pair{把三個角色固定在欄頂。每一橫列是一輪，檢查有沒有把同一人排在兩個主責位置。再沿一欄向下看，檢查有沒有人從來沒有負責過該工作。最後沿一個名字走過三輪，確認他曾交出三種不同的成果。}{Keep the roles fixed at the top. Each row is one round. Check whether anyone is assigned two lead roles at once. Read down a column to see whether someone never leads that task. Finally follow one name through the rounds to check that the person has delivered three different kinds of work.}
+\begin{center}
+\small\setlength{\tabcolsep}{7pt}
+\begin{tabular}{c c c c l}
+\toprule
+輪次 / Round & M & P & W & A 的交件 / A's output\\
+\midrule
+1 & A & B & C & 變數表 / Definitions\\
+2 & B & C & A & 圖說 / Caption\\
+3 & C & A & B & 重跑紀錄 / Rerun log\\
+\bottomrule
+\end{tabular}
+\end{center}
+\Pair{以首輪為例，A 要在變數表寫出一行代表一天，欄序為請求數、成功數。B 先用一行核對 A 的欄序，再實作兩種比率。C 以手算對照 B 的輸出，寫明圖說中每個百分比的分母。最後 A 只讀圖說，試重建所抽取的單位。這樣每次覆核都有一項具體可查的工作。}{In round one, A defines each row as a day with request count followed by success count. B checks that order on one row before implementing the rates. C compares B's output with hand calculations and states a denominator for every percentage in the caption. A then reads only the caption and reconstructs the sampling unit. Each review now has a concrete check.}
+\Pair{短題輪換後才比較專長。若某人曾最快交出程式，但另一人每次都能找出資料版本錯誤，記下兩種不同證據。總分優先和最弱一項優先可以導向不同分工。選定準則後仍須指定第二人從原始資料重跑。}{Compare specialisms after rotating. If one person delivers code fastest and another consistently catches version errors, record both kinds of evidence. The highest total and the strongest minimum may lead to different assignments. Even after choosing a criterion, appoint a second person to rerun from the inputs.}
+\Cue{例二再探　先抽日子會令哪一個請求較易被抽中？}{Which requests gain weight when we sample days first?}
+\Pair{把圖上的每格想成四張借用單。首日二十格全部成功，次日五格有兩格成功。把兩日混在一起抽，每張單機會是 $1/100$，成功機會為 $22/25$。若先以相同機會抽一天，再抽當日一張單，兩天個別借用單的機會便不同。}{Think of each block in the figure as four requests. All twenty blocks succeed on day one, and two of five succeed on day two. In a pooled draw every request has probability $1/100$, yielding success probability $22/25$. Selecting a day uniformly first changes the chance of selecting each individual request.}
+\begin{align}
+ P(\text{one specified request on day 1})&=\tfrac12\cdot\tfrac1{80}=\tfrac1{160},\\
+ P(\text{one specified request on day 2})&=\tfrac12\cdot\tfrac1{20}=\tfrac1{40},\\
+ P(\text{success})&=80\left(\tfrac1{160}\right)+8\left(\tfrac1{40}\right)=0.70 .
+\end{align}
+\Pair{第二天每一張單獲抽中的機會是第一天的四倍。這一天成功比例較低，故等權抽日子的成功率較低。圖說若寫「全部請求中的成功比例」，就應按請求等權報 $88\%$。把它粗略說成九成時，必須標明只是約數。}{Each request on day two is four times as likely to be selected as one on day one. That day's lower rate pulls down the result for equally weighted days. A caption describing the share of all requests fulfilled should use $88\%$. If this is described as nine in ten, explicitly state the approximation.}
+% LAB
+\Cue{逐行追蹤　分數、空表與輸出}{Trace fractions, empty lists and output}
+\Pair{\texttt{for n,x in rows} 依次讀出兩行的請求數與成功數。\texttt{all} 要求每一行都符合大小限制。這一步可截停成功數過多的紀錄。若原始表內有空白或文字，應在匯入時先檢查型別，否則數值比較本身也可能失敗。}{The loop \texttt{for n,x in rows} reads each pair as requests and successes. The function \texttt{all} requires every row to obey the bounds. This catches excess successes. Check blank or text fields when importing, since the numerical comparison itself may fail on such values.}
+\Pair{\texttt{Fraction(x,n)} 保留精確分數。首輪添入 $80/80=1$，次輪添入 $8/20=2/5$。因此 \texttt{sum(daily)} 是 $7/5$，再除以兩個有效日得 $7/10$。另一邊的 \texttt{overall} 把兩個分子相加、兩個分母相加後才約分，得到 $22/25$。}{The call \texttt{Fraction(x,n)} keeps an exact fraction. Pass one adds $80/80=1$ to the list and pass two adds $8/20=2/5$. Thus \texttt{sum(daily)} gives $7/5$, and division by two active days gives $7/10$. The separate calculation of \texttt{overall} sums numerators and denominators before reducing to $22/25$.}
+\Pair{只在顯示時用 \texttt{float}，輸出依次是 \texttt{0.88 0.7 2}。加入 \texttt{(0,0)} 後，兩個總和不變，\texttt{if n > 0} 也不會把這一日添進日率清單。因此輸出第三個數仍然是有效日數二。}{Using \texttt{float} only for display gives \texttt{0.88 0.7 2}. Adding \texttt{(0,0)} changes neither total. The filter \texttt{if n > 0} prevents this row from entering the rate list, so the third output still counts two active days.}
+\Pair{若所有列都為 \texttt{(0,0)}，\texttt{daily} 變成空清單。\texttt{if daily} 不成立，程式改印 \texttt{No active days}。這個分支避免除以零。若要區分沒有任何紀錄與每天都有紀錄但沒有請求，另把 \texttt{len(rows)} 放進交接表。}{If every row is \texttt{(0,0)}, the list \texttt{daily} is empty. The test \texttt{if daily} fails and the program prints \texttt{No active days}. This avoids division by zero. Include \texttt{len(rows)} in the handover to distinguish an absent dataset from observed days with no requests.}

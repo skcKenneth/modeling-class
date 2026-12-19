@@ -1,0 +1,20 @@
+\Pair{水箱的容量標籤相同，並不保證每日有相同的供水結果。若圖紙沒有畫出溢流口和供水口的相對位置，負責寫程式的同學很容易把兩種設計寫成同一種。先算清楚一天內的事件次序。}{Equal tank capacities do not ensure equal daily supply. Without the relative positions of the overflow and supply outlets, the programmer can easily encode two designs as one. Start by fixing the sequence of events within a day.}
+\Defn{設 $0\le s\le K$，$r,d\ge0$，其中 $s$ 是期初存量，$r$ 是來水，$d$ 是需求，$K$ 是容量。記 $w=s+r$。定義 $[x]_+=\max(x,0)$。它把低於界線的部分歸零，只保留超出量。}{Let $0\le s\le K$ and $r,d\ge0$. Here $s$ is opening stock, $r$ inflow, $d$ demand and $K$ capacity. Write $w=s+r$. The positive part $[x]_+=\max(x,0)$ keeps only the excess above zero.}
+\begin{equation}
+ o_{\rm tank}=[w-K]_+,\qquad
+ o_{\rm bypass}=[w-d-K]_+ .
+\end{equation}
+\Pair{第一項在供水前判斷是否溢出。第二項先讓當日需求消耗可用水，再把餘量與水箱容量比較。這裏假設旁通管的供應能力足夠，也忽略日內先後到水的限制。}{The first formula tests for overflow before demand is served. The second allows demand to use available water before testing what remains against tank capacity. Assume adequate bypass flow capacity and no additional timing limits within the day.}
+% DEVELOPMENT
+\Prop{在同一個起點，開放旁通所減少的當日溢出量，剛好等於當日需求與原本溢出量兩者中較小者。這部分水由額外供應與額外期末存量共同吸收。}{At a common opening stock, the reduction in daily overflow from adding a bypass equals the smaller of demand and the original overflow. The saved water appears as extra supply and extra closing storage together.}
+\begin{equation}
+ o_{\rm tank}-o_{\rm bypass}=\min\{d,[w-K]_+\}.
+\end{equation}
+\Cue{證明}{Proof}
+\Pair{令 $u=w-K$。若 $u\le0$，兩個溢出量都為零。若 $0<u\le d$，原本溢出的 $u$ 可全數消化。若 $u>d$，旁通後還有 $u-d$ 溢出，減少量為 $d$。這三種情況已包括所有可能。}{Put $u=w-K$. If $u\le0$, both spills vanish. If $0<u\le d$, the original excess $u$ is entirely absorbed. If $u>d$, the bypass still leaves $u-d$ spilled and saves $d$. These cases exhaust all possibilities.}
+\Pair{再寫兩次同一起點的水量守恆。用下標 1 表示先溢後供，2 表示旁通。左端總水量相同，相減便得到去向。}{Write the water balance twice at the common initial state. Use subscript 1 for storage before use and 2 for the bypass. The left sides agree, giving the destination of the saved water.}
+\begin{equation}
+ w=o_1+y_1+s_1^+=o_2+y_2+s_2^+,\qquad
+ o_1-o_2=(y_2-y_1)+(s_2^+-s_1^+).
+\end{equation}
+\Remark{兩種管道經過一天，翌日期初就可能不同。跨日比較應各自承接上日存量，不能將這條同起點公式逐日照抄相加。交接時應附首日與其中一個乾旱日的逐列核對。}{After one day the designs can have different opening stocks. Carry each design's own closing balance forward. The common-start formula cannot simply be summed across those days. Include a row check for the first day and a dry day in the handover.}

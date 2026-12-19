@@ -1,0 +1,25 @@
+\begin{tikzpicture}[font=\small\sffamily,text=Ink,>=stealth]
+\node at (5.9,3.76){模擬需求 / Simulated demand \quad $d=14$};
+\node[anchor=east,align=right] at (1.45,2.64){甲 / A\\$K=10$};
+\node[anchor=east,align=right] at (1.45,1.52){乙 / B\\$K=12$};
+\begin{scope}[shift={(1.68,0)},x=.58cm]
+ \foreach \ca/\yy in {10/2.64,12/1.52}{
+  \foreach \i in {1,...,14}{
+   \ifnum\i>\ca
+    \draw[Accent,thick] ({\i-.93},{\yy-.32}) rectangle ({\i-.07},{\yy+.32});
+    \draw[Accent,thick] ({\i-.78},{\yy-.18})--({\i-.22},{\yy+.18})
+                        ({\i-.78},{\yy+.18})--({\i-.22},{\yy-.18});
+   \else
+    \draw[Tone,thick,fill=Tone!12!white] ({\i-.93},{\yy-.32}) rectangle ({\i-.07},{\yy+.32});
+    \node at ({\i-.5},\yy){\i};
+   \fi
+  }
+ }
+ \draw[Ink,densely dashed,thick] (8,.94)--(8,3.22);
+ \draw[Ink,->] (2.35,.78)--(2.35,.95)--(7.9,.95);
+ \node[anchor=north] at (2.35,.78){低需求 / Low demand $d=8$};
+\end{scope}
+\node[anchor=west] at (9.95,2.64){$14-10=4$};
+\node[anchor=west] at (9.95,1.52){$14-12=2$};
+\node[anchor=west] at (6.48,.49){$\times$ 落空 / Unserved};
+\end{tikzpicture}

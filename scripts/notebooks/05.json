@@ -59,8 +59,8 @@
   },
   "5.3": {
     "predict": [
-      "原來每次訂 20 千克最省。若飯堂每年只用 100 千克，供應商卻要求每次至少 15 千克，連續模型中每次應訂多少？",
-      "The original best batch is 20 kg. If annual use falls to 100 kg and the supplier requires at least 15 kg per order, predict the cheapest continuous order size."
+      "每次訂貨費 2 元，每千克每年儲存費 4 元，平均存量為每次訂量的一半，訂量上限 30 千克。年用量 400 千克時每次訂 20 千克最省。若年用量降至 100 千克，而每次至少要訂 15 千克，連續模型建議訂多少？",
+      "Each order costs 2 dollars to place. Annual holding costs are 4 dollars per kg on a mean stock of half an order. The order cap is 30 kg. With annual use of 400 kg, 20 kg per order is best. If use falls to 100 kg and orders must be at least 15 kg, what quantity does the continuous model recommend?"
     ],
     "baseline": [
       "原程式用 `key=cost` 比較年費，印出 `best 20 cost 80.0`。這次保持每次運費 2 元、每千克年保管費 4 元，逐個年需求量比較有無上下限的建議。",
@@ -88,8 +88,8 @@
   },
   "5.4": {
     "predict": [
-      "由設定 (2,1) 出發，甲增加 0.1、乙減少 0.1。若兩個改變量同時減半，預測一階估計與實際成本變化的差額還有多少。",
-      "From (2,1), raise A by 0.1 and lower B by 0.1. Predict the gap between the linear estimate and the actual cost change when both movements are halved."
+      "成本為 $C(a,b)=a^2+ab+2b^2$。由設定 (2,1) 出發，甲增加 0.1、乙減少 0.1。若兩個改變量同時減半，預測一階估計與實際成本變化的差額還有多少。",
+      "The cost is $C(a,b)=a^2+ab+2b^2$. From (2,1), raise A by 0.1 and lower B by 0.1. Predict the gap between the linear estimate and the actual cost change when both movements are halved."
     ],
     "baseline": [
       "原程式最後一輪 `k=-0.1`，`xy` 顯示成本改變約 −0.08，而 `error` 為 0.02。原來只改乙，這次固定兩個改變量的比例，同時縮短步幅。",

@@ -1,8 +1,8 @@
 {
   "6.1": {
     "predict": [
-      "速遞首末兩張收據決定一條直線，首張收據與原點決定另一條。先不看新收費，預測 4 公里時兩條線的報價相差多少元。",
-      "One line joins the first and last receipts. A second joins the first receipt to the origin. Before reading the new fee, predict the difference between their quotes at 4 km."
+      "三張收據記錄的（公里，元）為 (1,3)、(2,7)、(3,8)。速遞首末兩張收據決定一條直線，首張收據與原點決定另一條。先不看新收費，預測 4 公里時兩條線的報價相差多少元。",
+      "Three receipts give (distance in km, fee in dollars) as (1,3), (2,7), (3,8). One line joins the first and last receipts. A second joins the first receipt to the origin. Before reading the new fee, predict the difference between their quotes at 4 km."
     ],
     "baseline": [
       "原程式在 2 公里印出 `fit 5.5 e 1.5`。`xy` 是觀察點。新圖保留三個散點，再用兩條候選線預測另一張模擬收據。",
@@ -88,8 +88,8 @@
   },
   "6.4": {
     "predict": [
-      "若模擬十張收據中有八張是 4 公里、兩張是 5 公里，舊報價 3x 和訓練線 1 + 2.5x 哪個 MAE 較小？先沿用每種路程各一張的收費。",
-      "Suppose eight of ten simulated receipts cover 4 km and two cover 5 km. Predict which has smaller MAE, the old quote 3x or the trained line 1 + 2.5x. Reuse the single fee observed at each distance."
+      "4 公里費用為 12 元，5 公里為 13 元。若模擬十張收據中有八張是 4 公里、兩張是 5 公里，舊報價 3x 和訓練線 1 + 2.5x 哪個 MAE 較小？先沿用每種路程各一張的收費。",
+      "The observed fees are 12 dollars for 4 km and 13 dollars for 5 km. Suppose eight of ten simulated receipts cover 4 km and two cover 5 km. Predict which has smaller MAE, the old quote 3x or the trained line 1 + 2.5x. Reuse the single fee observed at each distance."
     ],
     "baseline": [
       "原程式對兩張留出單各給一半權重。訓練線的殘差為 1、−0.5 元，`MAE 0.75`。現在鎖定報價公式，只改兩種路程的模擬佔比。",

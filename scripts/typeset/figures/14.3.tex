@@ -1,0 +1,28 @@
+\begin{tikzpicture}[font=\small\sffamily,text=Ink,>=stealth]
+\node at (6.35,3.86){初存 / Start $2$ \quad $+$ \quad 來水 / Inflow $6$ \qquad 需求 / Demand $4$ \qquad ($\mathrm{m}^3$)};
+\foreach \x in {0.68,7.08}{
+ \foreach \j in {0,...,7}{
+  \pgfmathsetmacro{\pos}{\x+.62*\j}
+  \ifnum\j<2\relax
+   \filldraw[Ink,fill=Ink] (\pos,3.09) circle (.205);
+  \else
+   \filldraw[Ink,fill=Paper,thick] (\pos,3.09) circle (.205);
+  \fi
+ }
+}
+\draw[Rule,thick] (6.05,-.1)--(6.05,3.46);
+\node at (2.85,2.42){先溢後供 / Spill first};
+\node at (9.25,2.42){旁通 / Bypass};
+\foreach \x in {1.30,7.70}{
+ \draw[Ink,very thick] (\x,1.39)--++(0,-.81)--++(3.1,0)--++(0,.81);
+ \foreach \j in {1,2,3,4}{\draw[Rule] (\x,.58)++(.62*\j,0)--++(0,.81);}
+}
+\draw[Ink,thick,->] (2.85,2.12)--(2.85,1.17);
+\draw[Accent,very thick,->] (4.19,1.43)--(5.2,1.43)--(5.2,.69);
+\draw[Ink,thick,->] (9.25,2.12)--(9.25,1.17);
+\draw[Accent,very thick,->] (9.25,1.85)--(11.65,1.85)--(11.65,.69);
+\node at (5.19,.23){溢出 / Spill};
+\node at (11.65,.23){供應 / Use};
+\node at (2.4,.12){容量 / Capacity $5$};
+\node at (8.76,.12){容量 / Capacity $5$};
+\end{tikzpicture}

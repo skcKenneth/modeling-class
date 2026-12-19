@@ -1,0 +1,20 @@
+\Pair{報告中有三個需要分開回答的問題。程式是否求出了聲稱的最小值？這組資料是否足以區分候選模型？量度有誤差時，模型給決策者的建議是否仍然相同？以下從第一個問題的代數檢查，推到第三個問題的敏感度。}{A report must answer three distinct questions. Did the program find the minimum it claims? Can the observations distinguish the candidates? Does the advice survive measurement errors? We start with an algebraic check of the first question and work towards sensitivity of the recommendation.}
+\Defn{設第 $i$ 尾魚的體積指標是 $X_i$，重量為 $W_i$。模型預測 $\widehat W_i=aX_i$。定義殘差 $e_i=W_i-aX_i$，並記 $A=\sum_i X_i^2$ 及 $B=\sum_i X_iW_i$。至少有一個指標非零，才可用資料確定斜率。}{For fish $i$, let $X_i$ be a volume index and $W_i$ mass. The prediction is $\widehat W_i=aX_i$. Define the residual $e_i=W_i-aX_i$ and write $A=\sum_i X_i^2$ and $B=\sum_i X_iW_i$. At least one index must be nonzero for the observations to determine a slope.}
+\begin{equation}
+ \sum_i X_i e_i = B-aA .
+\end{equation}
+\Pair{所以查驗候選係數時，可以用原始列重新計算左方。它在最佳係數處為零，即使個別誤差很大也可成立。若每尾魚都是同一批量度，這項等式本身沒有考驗下一批資料。}{Recompute the left side from the raw rows to check a proposed coefficient. It vanishes at the optimum even when individual errors are large. If every fish belongs to the training batch this identity says nothing about the next batch.}
+% DEVELOPMENT
+\Prop{若 $A>0$，所有指標固定，只把第 $j$ 個重量讀數改動 $\delta$ 克，重新擬合後係數的改變正好是 $X_j\delta/A$。這是對有限改動的精確公式。}{Assume $A>0$ and keep the indices fixed. Changing mass reading $j$ by $\delta$ grams changes the refitted coefficient by exactly $X_j\delta/A$. This formula holds for a finite change.}
+\Cue{證明}{Proof}
+\Pair{稍後用配方法證明最小平方解為 $a=B/A$。兩個版本的分母相同。沿着分子逐筆核對，除第 $j$ 項外每個乘積都相消。}{Completing the square below establishes the least-squares solution $a=B/A$. The two fits have the same denominator. Subtract their numerators term by term. Every product cancels except the one from row $j$.}
+\begin{align}
+ B_{\rm new}-B &= X_j(W_j+\delta)-X_jW_j=X_j\delta,\\
+ a_{\rm new}-a&=\frac{X_j\delta}{A},\qquad
+ \widehat W_{\rm new}(X)-\widehat W(X)=\frac{XX_j}{A}\,\delta .
+\end{align}
+\Pair{最後一項是對同一條新魚所作的兩個預測之差。若多個讀數都有偏差，將各項相加即可。已知 $|\delta_j|\le d_j$ 時，三角不等式給出下列保守界。}{The last expression compares predictions for the same new fish. Errors in several readings contribute additively. Given $|\delta_j|\le d_j$, the triangle inequality gives a conservative bound. \hfill\(\square\)}
+\begin{equation}
+ |a_{\rm new}-a|\le \frac{\sum_j |X_j|d_j}{A}.
+\end{equation}
+\Remark{若量尺刻度改動，$X_j$ 和 $A$ 可能同時改變。此時要重新計算整個比值。先指出誤差落在哪一個量，再選用適合的核對式。}{A scale calibration error may change both $X_j$ and $A$. Recompute the full ratio in that case. Identify the affected quantity before selecting a sensitivity formula.}

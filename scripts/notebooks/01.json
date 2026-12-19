@@ -1,8 +1,12 @@
 {
   "1.1": {
+    "bridge": [
+      "把飯堂的做法用在圖書館。這次固定一節課，改變人手。原來的 $N$ 對應現有書本數 `total_books`，$c$ 對應每人一節可上架的本數 `rate`，$t$ 的位置換成人數 `h`。把每人的本數乘以人數，就得到這節課的總容量。再與實有書本數取較小值，才是完成量。",
+      "Apply the canteen idea to the library. Hold the period fixed and vary the number of helpers. Use the book count `total_books` for $N$, the books one helper can shelve in a period `rate` for $c$, and the number of helpers `h` in place of $t$. Multiplying books per helper by helpers gives capacity in books. The smaller of capacity and available books is the number shelved."
+    ],
     "predict": [
-      "18 本書，兩人增至三人，完成量會增加整整七本嗎？先寫下你估計剩下幾本。",
-      "For 18 books, will a third helper add seven completions? Predict how many books will remain."
+      "一節課內，每位同學最多能把 7 本書放好。書車上有 18 本。兩人增至三人，完成量會增加整整七本嗎？先寫下你估計剩下幾本。",
+      "Each helper can shelve at most seven books per period. There are 18 on the trolley. Will a third helper add seven completions? Predict how many will remain."
     ],
     "baseline": [
       "`min` 取較小的數。兩人容量 14 本，餘下 4 本。留意「仍未上架」和「閒置能力」各自的單位。",
@@ -30,8 +34,8 @@
   },
   "1.2": {
     "predict": [
-      "五包之中，把一包乙換成甲，費用、卡紙、貼紙各改變多少？",
-      "With five packs, how does swapping one B for one A change cost, cards and stickers?"
+      "甲包（x）每包 12 元，有 5 張卡紙和 2 張貼紙。乙包（y）每包 10 元，有 2 張卡紙和 5 張貼紙。訂單要有至少 15 張卡紙和 12 張貼紙，預算 60 元。先想像一張五包的訂單。把一包乙換成甲，費用、卡紙、貼紙各改變多少？",
+      "Each A pack (count x) costs 12 dollars and contains 5 cards and 2 stickers. Each B pack (count y) costs 10 dollars and contains 2 cards and 5 stickers. You need at least 15 cards and 12 stickers within a budget of 60 dollars. Imagine an order for five packs. How does swapping one B for one A change cost, cards and stickers?"
     ],
     "baseline": [
       "第一張訂單的三個輸出是 17、11、46。貼紙比要求少一張。現在將全部整包組合放在同一幅圖。",
@@ -59,8 +63,8 @@
   },
   "1.3": {
     "predict": [
-      "同樣有十二人到達，平均每分鐘四人。若把人流平均分散，三分鐘後的隊長會相同嗎？",
-      "Twelve people arrive, averaging four per minute. Would evenly spaced arrivals leave the same final queue?"
+      "隊伍一開始沒有人。每分鐘先有人到達，再服務最多四人，未用名額作廢。比較每分鐘來 2、7、3 人與每分鐘都來 4 人。三分鐘後的隊長會相同嗎？",
+      "Start empty. Admit arrivals before serving up to four each minute. Unused places expire. Compare 2, 7, 3 arrivals with 4, 4, 4. Will the queues have the same length after three minutes?"
     ],
     "baseline": [
       "`max` 阻止隊長變成負數。三個期末讀數為 0、3、2 人。`xy` 是網站用的座標標籤。",

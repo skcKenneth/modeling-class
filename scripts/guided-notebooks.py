@@ -94,7 +94,12 @@ Press Shift + Enter from the top. Start with the defaults. After changing a para
     code('prediction-log','# 在引號內記下預測 / Write a prediction inside the quotes\nprediction = ""')
     if 'provenance' in e:
         md('provenance','**資料範圍及來源 · Data scope and provenance**\n\n'+pair(e['provenance']))
-    part('reference',2,'重現講義算例','Reproduce the example',l['lab'])
+    ref=l['lab']
+    if '"xy"' in l['code'] or "'xy'" in l['code']:
+        note=['網頁會把每行 `xy` 後的兩個數畫成點。這一格只列出座標，例如 `xy 1 4` 表示橫座標 1、縱座標 4。先在紙上標出幾點。第 4 節會另畫實驗圖，請留意兩軸代表的量有沒有改變。',
+              'The course website plots the two numbers after each `xy`. This cell lists coordinates only. For example, `xy 1 4` means 1 on the horizontal axis and 4 on the vertical axis. Sketch a few points by hand. Section 4 draws a separate experiment. Check whether the axes still represent the same quantities.']
+        ref=[a+'\n\n'+b for a,b in zip(ref,note)]
+    part('reference',2,'重現講義算例','Reproduce the example',ref)
     code('reference-code',l['code'])
     md('reference-reading',pair(e['baseline']))
     part('parameters',3,'只改一個條件','Change one condition',e['change'])
@@ -103,7 +108,11 @@ Press Shift + Enter from the top. Start with the defaults. After changing a para
        '4.1':1,'4.2':1,'4.3':2,'5.1':1,'5.2':1,'5.3':2,'5.4':1,'5.5':1,
        '6.1':2,'6.2':1,'6.3':1,'7.1':1,'7.2':2,'7.3':1,'7.5':3}.get(uid,0)
     k=e.get('theoryIndex',k)
-    md('rule',pair(l['theory'][k])+'\n\n'+pair(['先用紙筆算一次。assert 檢查一個要求，失敗會停在該行。保留檢查，先核對輸入及假設。','Calculate one step by hand. An assert statement stops at a failed check. Keep it and check your inputs and assumptions.']))
+    rule=[l['theory'][k]]
+    if 'bridge' in e:
+        rule.append(e['bridge'])
+    rule.append(['先用紙筆算一次。assert 檢查一個要求，失敗會停在該行。保留檢查，先核對輸入及假設。','Calculate one step by hand. An assert statement stops at a failed check. Keep it and check your inputs and assumptions.'])
+    md('rule','\n\n'.join(map(pair,rule)))
     code('calculation',e['compute'])
     md('pitfall','**常見錯誤 · Common pitfall**\n\n'+pair(e['pitfall']))
     md('visual','## 4　圖像與證據 · Visual evidence\n\n先執行繪圖設定。下方圖表會用上面計算的數值。\n\nRun the plotting setup first. The chart uses the values computed above.')

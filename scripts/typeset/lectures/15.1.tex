@@ -1,0 +1,17 @@
+\Pair{選定題目後，先把一張紙分成兩欄。左邊列決策者可改變的量，右邊列問卷或情境給出的未知量。前者在知道結果之前固定，後者用來測試同一項決定。若每次都等到需求揭曉才定容量，計算的就是另一種制度。}{Once a problem is chosen, split a sheet into decisions and uncertainties. Decisions must be fixed before outcomes are known. Uncertain demand tests the same decision across scenarios. Choosing capacity only after demand is revealed would analyse a different policy.}
+\Defn{設可選容量為 $K$，實際需求 $d$，每名獲服務者得一分，預留容量代價為 $c(K)$ 分。服務數記作 $y(K,d)$，未能服務的人數記作 $u(K,d)$。兩數相加必須還原需求。}{Let $K$ denote capacity and $d$ demand. Each person served contributes one point, and reserving capacity costs $c(K)$ points. Write $y(K,d)$ for the number served and $u(K,d)$ for the shortfall. Their sum must reconstruct demand.}
+\begin{equation}
+ y(K,d)=\min(K,d),\qquad u(K,d)=\max(0,d-K),\qquad
+ z(K,d)=y(K,d)-c(K).
+\end{equation}
+\Pair{若服務要求規定每個列明情境都不得讓超過 $L$ 人落空，請先按人數檢查，才按分數排序。即使低機率情境對平均分的影響很小，仍可能決定計劃能否入選。}{If a standard permits at most $L$ unserved people in every named scenario, check counts before ranking scores. A scenario with little influence on the mean may still determine eligibility.}
+% DEVELOPMENT
+\Prop{需求和容量為非負整數，需求有有限多種可能。容量由 $K$ 增至 $K+1$，額外服務人數的期望等於需求嚴格大於 $K$ 的概率。}{For nonnegative integer demand and capacity with finitely many scenarios, raising capacity from $K$ to $K+1$ increases expected service by exactly the probability that demand exceeds $K$.}
+\Cue{證明}{Proof}
+\Pair{若需求不超過舊容量，本來已能服務所有人。若需求超過舊容量，整數條件保證至少還有一人等候，多一個位置便能多服務一人。}{When demand is within the old capacity everyone is already served. Above it, integrality guarantees at least one more person waiting, so a single added place serves exactly one more person.}
+\begin{align}
+ y(K+1,d)-y(K,d)&=\begin{cases}0,&d\le K,\\1,&d>K,\end{cases}\\
+ \mathbb E[y(K+1,d)-y(K,d)]&=\sum_{s:\,d_s>K}p_s=\Pr(d>K).
+\end{align}
+\Pair{再扣除額外預留費，就得到一個位置的期望淨分數改變。若新增多個位置，逐位加總。後面的位置只在需求更大的情境用得上，故服務增量不會愈來愈大。}{Subtract the incremental reservation fee to obtain the expected net change in points. For several places add these changes one place at a time. Later seats are used in a subset of the earlier scenarios, so marginal service cannot increase. \hfill\(\square\)}
+\Remark{建模組員可列出各個新增位置會在哪些情境使用。程式組員獨立列舉所有需求後比較兩種總數。寫作組員要把未通過的限制及其影響寫進摘要。}{One team member can list which scenarios use each new seat. Another can enumerate demand outcomes independently and compare totals. The writer should report any binding eligibility issue and its effect on the advice.}

@@ -1,0 +1,28 @@
+\begin{tikzpicture}[font=\small\sffamily,text=Ink,>=stealth]
+\begin{scope}[x=.6cm,y=1cm]
+ \foreach \v in {14,16,18,20,22,24,26,28}{
+   \draw[Rule] (\v,0)--(\v,3.97);
+   \draw[Ink] (\v,0)--(\v,-.09) node[below]{\v};
+ }
+ \draw[Ink,->] (13.5,0)--(29,0);
+ \node at (21.2,-.82){模擬清理時間 / Simulated clean-up time (min)};
+ \fill[Accent!11!white] (20,.25) rectangle (22,1.78);
+ \draw[Ink,densely dashed] (13.5,2.06)--(28.75,2.06);
+ \foreach \y/\lo/\hi in {3.52/16/20,1.47/14/22}{
+  \node[anchor=east] at (13.2,\y){甲 / A};
+  \draw[Ink,very thick] (\lo,\y)--(\hi,\y);
+  \draw[Ink,thick] (\lo,{\y-.13})--(\lo,{\y+.13}) (\hi,{\y-.13})--(\hi,{\y+.13});
+  \fill[Ink] (18,\y) circle (2.7pt);
+ }
+ \foreach \y/\lo/\hi in {2.64/22/26,.59/20/28}{
+  \node[anchor=east] at (13.2,\y){乙 / B};
+  \draw[Accent,very thick,dashed] (\lo,\y)--(\hi,\y);
+  \draw[Accent,thick] (\lo,{\y-.13})--(\lo,{\y+.13}) (\hi,{\y-.13})--(\hi,{\y+.13});
+  \fill[Accent] (24,\y) circle (2.7pt);
+ }
+ \node[anchor=east] at (10.9,3.08){$e=2$};
+ \node[anchor=east] at (10.9,1.03){$e=4$};
+ \draw[Ink,<->] (20,3.08)--(22,3.08);
+ \node[above] at (21,3.12){$2$};
+\end{scope}
+\end{tikzpicture}

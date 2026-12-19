@@ -1,0 +1,28 @@
+\Cue{例一再探　把八枚籌碼逐一記帳}{Account for all eight water tokens}
+\Pair{先放兩枚代表期初，再放六枚代表收水。要求同學把最後的八枚分到「溢出」、「實供」和「期末」三個區域。缺水是尚未滿足的需求，另用一支筆在需求表上記錄。若也用實物籌碼表示缺水，就很容易誤把它加入水量守恆式。}{Place two tokens for opening stock and six for inflow. At the end, allocate all eight to spill, supply and closing stock. Unmet demand belongs in a separate demand record. Representing shortage with water tokens could accidentally bring it into the water balance.}
+\begin{center}
+\small\setlength{\tabcolsep}{6pt}
+\begin{tabular}{l r r r r}
+\toprule
+規則 / Rule & 溢出 / Spill & 實供 / Supply & 缺水 / Short & 期末 / Close\\
+\midrule
+先溢 / Spill first & $8-5=3$ & $4$ & $4-4=0$ & $5-4=1$\\
+旁通 / Bypass & $0$ & $4$ & $4-4=0$ & $8-4=4$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\Pair{兩行都有 $y+b=4$，也都消耗或存起全部八枚。旁通減少的三枚溢出全留在期末。若翌日無雨而需求仍為四，兩個方案的期初分別只有一和四。逐一扣去可供量，得到缺水三和零。首日兩行的實供相同，卻不足以預測翌日表現。}{Both rows have $y+b=4$ and account for all eight tokens. All three tokens saved from spill under the bypass remain in closing stock. If tomorrow is dry with demand four, the two openings are one and four. Subtract the available supply to get shortages of three and zero. Agreement in first-day supply cannot predict tomorrow's outcome.}
+\Cue{例二再探　增加一點罰率會改變多少成本？}{What does a one-point rise in the penalty cost?}
+\Pair{另看例二的兩份整期摘要。固定費只付一次，溢出每立方米收一點，先把兩項不隨缺水罰率變動的費用合併。甲為 $4+1=5$ 點，乙為 $11+2=13$ 點。缺水每立方米多罰一點時，甲多付六點，乙只多付兩點。}{Now take the separate period summaries in example two. Charge the fixed fee once and spill at one point per cubic metre. Combine the components independent of the shortage penalty. A starts at $4+1=5$ points and B at $11+2=13$. Raising the penalty by one point per cubic metre adds six points to A and only two to B.}
+\begin{equation}
+ C_A-C_B=(5+6p)-(13+2p)=4p-8 .
+\end{equation}
+\Pair{從 $p=0$ 起，甲原本便宜八點。每增加一單位罰率，優勢縮小四點，故兩步後剛好打和。代入 $p=2$ 核對兩邊均為 17。若取 $p=3$，兩邊分別為 23、19。交接時把各個罰率的單位和兩份摘要所涵蓋的期間寫清楚。}{At $p=0$ A starts eight points cheaper. Each unit rise in the penalty removes four points of that advantage, reaching equality after two steps. Substitution at $p=2$ gives 17 on both sides. At $p=3$ the costs are 23 and 19. State the units of the penalties and the period covered by each summary in the handover.}
+\Cue{例三再探　用第一個分歧定位錯圖}{Locate an incorrect chart at the first disagreement}
+\Pair{若表頭寫先溢後供，卻在首日圖中讀到零溢出，先核對日期、期初、容量、收水和需求。這五項都相同，再查繪圖程式讀取的規則名稱。把兩張圖分別標明規則，並請非作者依表重算首日一點。只改圖題仍會留下與文字不一致的建議。}{If the table states spill first yet the first chart point shows zero spill, compare date, opening stock, capacity, inflow and demand first. If all five match, check the rule selected by the plotting code. Label the two figures by rule and ask a non-author to reconstruct a first-day point. Changing the title alone could leave an inconsistent recommendation.}
+% LAB
+\Cue{追蹤一次函數呼叫，再接到下一天}{Trace one function call and carry it forward}
+\Pair{\texttt{def daily} 先定義計算步驟。到 \texttt{daily(2, 6, 4, 5)} 才依位置把數字交給期初、收水、需求、容量。先在紙上把四個名稱寫在數字上方，尤其注意最後一個數才是容量。}{The definition \texttt{def daily} sets out the procedure. Calling \texttt{daily(2, 6, 4, 5)} supplies opening stock, inflow, demand and capacity in that order. Write each name above its number, especially capacity in the last position.}
+\Pair{\texttt{water} 為八。\texttt{min(water, capacity)} 取較小值五，故 \texttt{spill} 為三。接着 \texttt{served} 取五和四中的較小值四，\texttt{end} 為一。斷言比較 $2+6$ 和 $3+4+1$。最後 \texttt{return} 依序交回四個數，印出 \texttt{(3, 4, 0, 1)}。}{The value of \texttt{water} is eight. The smaller argument in \texttt{min(water, capacity)} is five, leaving \texttt{spill} at three. Then \texttt{served} takes the smaller of five and four, giving four, and \texttt{end} becomes one. The assertion compares $2+6$ with $3+4+1$. Finally \texttt{return} gives four values in order, printed as \texttt{(3, 4, 0, 1)}.}
+\Pair{若把輸出存成 \texttt{first}，可用 \texttt{first[-1]} 取最後一項作翌日期初。試 \texttt{daily(first[-1], 0, 4, 5)} 應得到 \texttt{(0, 1, 3, 0)}。兩日實供合計五，總溢出三，期末零，重新加總為八。}{Save the output as \texttt{first} and take the final item \texttt{first[-1]} as tomorrow's opening. A call to \texttt{daily(first[-1], 0, 4, 5)} should produce \texttt{(0, 1, 3, 0)}. Over two days the five supplied, three spilled and zero remaining account for eight.}
+\Pair{測試邊界時，把需求設為零，檢查存量能否恰好填滿水箱。再把水箱設為已滿且無雨，檢查供水會否正確扣減存量。若要容許實測小數，先決定量度單位與容差，並另查輸入非負及初值沒有超過容量。}{For a boundary test, set demand to zero and check whether storage reaches capacity. Then start with a full tank and no rain to check that supply reduces the stock. For measured decimals, choose measurement units and tolerances first. Also check nonnegative inputs and that initial stock fits the tank.}

@@ -1,0 +1,19 @@
+\Pair{參賽隊伍常把最後一個得分當作重跑目標。一個平均值可以由很多列不同的數字產生。要追查同伴第一次偏離原結果的位置，應從輸入鍵、每一列的輸出、摘要指標，逐層核對到最後建議。}{Teams often choose one final score as their reproduction target. Many different rows can produce the same average. To locate the first departure in a partner's run, compare input identifiers, individual outputs, summary metrics and the final recommendation in sequence.}
+\Defn{令 $I$ 是一組互不重複的觀測鍵。兩次運算對鍵 $i$ 產生 $u_i,v_i$。內容核對之前，兩邊都要對每個 $i\in I$ 恰好有一列。若一側缺列或重複，應先停下來註明差異。}{Let $I$ be a set of unique observation identifiers. Two runs produce $u_i,v_i$ for key $i$. Each table needs exactly one row per key before numerical comparison. A missing or duplicate row calls for a recorded discrepancy before proceeding.}
+\begin{equation}
+ D_\infty=\max_{i\in I}|u_i-v_i|,\qquad
+ D_1=\frac{1}{|I|}\sum_{i\in I}|u_i-v_i|,\qquad I\ne\varnothing.
+\end{equation}
+\Pair{第一個指標看最嚴重的一列，第二個看典型的平均差距。兩者都保留原單位。若兩張表有相同的列而只改次序，按鍵配對後兩個距離都應為零。}{The first measure finds the largest row discrepancy and the second the average absolute discrepancy. Both retain the original units. If only the order of the rows changes, alignment by key should make both distances zero.}
+% DEVELOPMENT
+\Prop{若逐列差不超過 $\delta$，則兩表的最大值相差也不超過 $\delta$。若第一張表的最高值比其餘各值都高出超過 $2\delta$，重跑後最高值所在的鍵必不改變。}{If every row changes by at most $\delta$, the two maxima differ by at most $\delta$. If the largest value in the first table exceeds every other value by more than $2\delta$, the maximising key must also remain unchanged.}
+\Cue{證明}{Proof}
+\Pair{先取第一張表中達到最大值的鍵 $k$。第二張表在相同鍵的數值不會比它少超過 $\delta$。第二張表的最大值至少等於這個數。交換兩表，便得到另一方向的不等式。}{Take a maximising key $k$ in the first table. The corresponding second value is at most $\delta$ below it. The second maximum is at least that value. Interchanging the tables gives the reverse bound.}
+\begin{equation}
+ \max_i v_i\ge v_k\ge u_k-\delta=\max_i u_i-\delta .
+\end{equation}
+\Pair{再把 $k$ 與任一其他鍵 $j$ 比較。最壞情況是領先者下移、另一個上移。兩項最多合共吃掉 $2\delta$ 的差距。}{Now compare $k$ to any other key $j$. In the worst case the leader drops and its competitor rises. Their combined moves consume at most $2\delta$ of the gap.}
+\begin{equation}
+ v_k-v_j\ge (u_k-\delta)-(u_j+\delta)>0.
+\end{equation}
+\Remark{若兩列剛好相差 $2\delta$，便可能打和。核對報告時，列明「最大數值是否接近」和「是否仍由同一時段達到」兩個結果。給同伴的修訂紀錄還要指出受影響的句子、圖號和模型建議。}{At a gap of exactly $2\delta$ a tie is possible. Report both closeness of the peak and whether it occurs in the same period. The revision record should identify the sentences, figures and recommendations affected.}

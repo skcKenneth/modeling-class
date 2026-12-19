@@ -1,0 +1,17 @@
+\Pair{兩個隊伍即使都選擇河道活動排程，也可能在最小化完全不同的量。一隊想減少共用營地的衝突，另一隊想減少同時出發的組數。先寫出一對能區分兩個指標的日程，再決定哪些限制和目標需要列入模型。}{Two teams choosing the same river scheduling problem may be minimising quite different quantities. One seeks fewer campsite conflicts. Another seeks fewer simultaneous departures. Write two schedules that distinguish the metrics before committing to constraints and objectives.}
+\Defn{把活動日編為 $t=1,\ldots,T$，當日共有 $n_t$ 組活動。同組同日只記一次。若兩組同日活動便算一次可能接觸，一對組別連續三日同場就記三次。總活動組日數記作 $H$。}{Index days by $t=1,\ldots,T$. Let $n_t$ count groups active that day, counting a group at most once per day. A pair active on three common days generates three possible contacts. Let $H$ be the total number of group-days.}
+\begin{equation}
+ H=\sum_{t=1}^T n_t,\qquad
+ C=\sum_{t=1}^T \frac{n_t(n_t-1)}{2}
+   =\frac{1}{2}\left(\sum_{t=1}^T n_t^2-H\right).
+\end{equation}
+\Pair{固定 $H$ 後，接觸數取決於各日人流是否集中。實際能否相遇，還要看路段、先後、速度和是否停留。這個分數只根據日子計算，適用範圍應寫進圖說。}{At fixed $H$, contact counts depend on how concentrated the activity is. Actual meetings also depend on river segment, order, speed and stops. A caption should state that the score uses days alone.}
+% DEVELOPMENT
+\Prop{固定 $T>0$ 及非負整數 $H$，暫時只要求各日組數為非負整數。當各日組數兩兩相差至多一時，可能接觸數最少。這個最小值也給受額外排程限制的問題一個下界。}{Fix $T>0$ and a nonnegative integer $H$. For the moment require only nonnegative integer counts summing to $H$. Possible contacts are minimised when all daily counts differ by at most one. This minimum gives a lower bound for schedules with extra constraints.}
+\Cue{證明}{Proof}
+\Pair{若兩日組數為 $a,b$，且 $a\ge b+2$，把繁忙日的一組移到較空的一天。移出時少了 $a-1$ 對，移入時多了 $b$ 對，總數嚴格下降。}{If two daily counts are $a,b$ with $a\ge b+2$, move one group from the busy day to the quieter day. Removing it eliminates $a-1$ pairs and adding it creates $b$, giving a strict decrease.}
+\begin{equation}
+ C_{\rm old}-C_{\rm new}=a-1-b\ge1 .
+\end{equation}
+\Pair{接觸數是非負整數，不能無限次下降。結束時令 $H=qT+r$，其中 $0\le r<T$。必有 $r$ 天各 $q+1$ 組，其餘各 $q$ 組。這些終點的接觸數完全相同，故都達到最小值。}{The nonnegative integer count cannot decrease indefinitely. Write $H=qT+r$ with $0\le r<T$. At termination exactly $r$ days have $q+1$ groups and the others have $q$. Every such endpoint has the same count, so each is optimal. \hfill\(\square\)}
+\Remark{把一個組日移走，可能打斷同一隊必須連續進行的行程。此時下界仍然有效。只有交出符合路線、日期和容量要求的排程，才有可實施的方案。}{Moving one group-day may break a route that must occupy consecutive days. The lower bound remains valid. An implementable schedule also has to meet the route, timing and capacity requirements.}

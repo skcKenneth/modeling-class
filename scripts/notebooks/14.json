@@ -1,0 +1,92 @@
+{
+  "14.1": {
+    "theoryIndex": 3,
+    "predict": [
+      "X 組在第 1、2 天用 A、B 室，Y 組在第 2、3 天用 C、B 室。Z 組原在第 2 天用 A 室，現想改到第 1 天或第 3 天。每室每日只能用一次，兩組同日活動算一對接觸。第三組只改一個活動日，接觸對數如何變？先找可用房間，再按日期列出所有組合。",
+      "X uses A on day 1 and B on day 2. Y uses C on day 2 and B on day 3. Z wants to move its day 2 meeting in A to day 1 or 3. Each room can be used once a day. Every pair active on the same day counts as one contact. Move one meeting for the third group. How will the number of pair contacts change? Check room availability and list the pairs by day."
+    ],
+    "baseline": [
+      "三天活躍組數為 1、3、1。第二天三組在不同房間，仍有三對同日活動的組別。",
+      "The daily group counts are 1, 3 and 1. On day two the three groups use separate rooms yet form three same-day pairs."
+    ],
+    "change": [
+      "把 Z 在第 2 天 A 室的活動改到第 1 或第 3 天。若 A 室已被使用，先記下衝突，再改用 C 室。",
+      "Move Z from room A on day 2 to day 1 or 3. Record a conflict if A is already in use and try C instead."
+    ],
+    "control": "z_day = 2\nz_room = \"A\"\nassert z_day in [1,2,3] and z_room in [\"A\",\"B\",\"C\"]",
+    "compute": "from itertools import combinations\nbookings = {\"X\":[(1,\"A\"),(2,\"B\")],\"Y\":[(2,\"C\"),(3,\"B\")],\"Z\":[(z_day,z_room)]}\nall_slots = [s for schedule in bookings.values() for s in schedule]\nconflict = len(all_slots) != len(set(all_slots))\ndays = [1,2,3]\ngroups = [{g for g,b in bookings.items() if any(t==d for t,r in b)} for d in days]\npairs = [list(combinations(sorted(v),2)) for v in groups]\ncontacts = [len(p) for p in pairs]\nassert sum(contacts) == sum(len(v)*(len(v)-1)//2 for v in groups)\nprint(\"房間衝突 / Room conflict\",conflict)\nprint(\"分日組合 / Pairs by day\",pairs)\nprint(\"可採用接觸數 / Valid count\",None if conflict else sum(contacts))",
+    "plot": "ax.bar(days,[len(v) for v in groups],color=ink,width=.55,label=\"Active groups\")\nax.plot(days,contacts,label=\"Same-day pairs\",**series(1))\nax.set(xticks=days,yticks=range(5),xlabel=\"Activity day\",ylabel=\"Count\")\nax.set_title(\"Room conflict: revise schedule\" if conflict else \"Room check passed\",loc=\"left\",fontsize=10)\nax.legend(loc=\"upper center\",bbox_to_anchor=(.5,1.29),ncol=2)",
+    "interpret": [
+      "接觸按同日計，衝突按日期和房間共同判斷。圖頂列出房間檢查結果。發生衝突時，圖只用來診斷草案。",
+      "Contacts use the day alone. Conflicts use both day and room. The title reports feasibility. A chart of conflicting bookings diagnoses a draft schedule."
+    ],
+    "pitfall": [
+      "集合會消去重複值。先保留完整預約清單，才有辦法比較長度找出重複。",
+      "Sets discard duplicates. Keep the original booking list to detect repeats by comparing lengths."
+    ],
+    "challenge": [
+      "若同一對小組在三日內只算一次，把每天組合合併為集合。另建一個會令兩種計法有差異的可行排程。",
+      "Count each pair only once across the three days by taking a union. Construct a feasible schedule where the two definitions disagree."
+    ]
+  },
+  "14.2": {
+    "theoryIndex": 3,
+    "predict": [
+      "繁忙日成功率較高。若將兩日的請求數互換，保持各自的成功率不變，哪一種平均會受影響？",
+      "The busy day has higher success. Swap daily request volumes while preserving the two daily rates. Which average will change?"
+    ],
+    "baseline": [
+      "首日全部成功，次日成功四成。隨機抽一個請求的成功機會為 88%，隨機抽一個有請求的日子再看當日成功率，平均為 70%。",
+      "All requests succeed on the first day and 40% on the second. A random request succeeds with probability 88%. The average rate over active days is 70%."
+    ],
+    "change": [
+      "總請求維持一百，改首日請求為 20、50、80。加一個零請求日，核對分母。",
+      "Hold total requests at one hundred. Try 20, 50 and 80 requests on day one. Include a day with no requests and check the denominators."
+    ],
+    "control": "first_day = 80\nassert first_day in range(5,100,5)",
+    "compute": "from fractions import Fraction\ndef rates(a):\n    b = 100-a\n    data = [(a,a),(b,2*b//5),(0,0)]\n    active = [Fraction(x,n) for n,x in data if n]\n    return Fraction(sum(x for n,x in data),100),sum(active)/len(active)\nvolumes = list(range(5,100,5))\noverall = [float(rates(a)[0])*100 for a in volumes]\ndaily = [float(rates(a)[1])*100 for a in volumes]\nassert all(v == 70 for v in daily)\nassert rates(50)[0] == rates(50)[1]\nprint(\"按請求與按日 / Request and day rates\",rates(first_day))",
+    "plot": "ax.plot(volumes,overall,**series(0),label=\"Request weighted\")\nax.plot(volumes,daily,**series(1),label=\"Active days weighted equally\")\nax.axvline(first_day,color=ink,ls=\":\",lw=1.2)\nax.set(xlabel=\"Requests on day one (out of 100)\",ylabel=\"Success rate (%)\",ylim=(0,105))\nax.legend(ncol=2,loc=\"upper center\",bbox_to_anchor=(.5,1.18))",
+    "interpret": [
+      "兩條線在兩日請求相同時相交。豎線標示選定的分配。兩個結果回答不同抽樣問題，交接時應寫清楚。",
+      "The rates meet at equal volumes. The vertical line marks your allocation. The measures answer different sampling questions. State the sampling unit in the handover."
+    ],
+    "pitfall": [
+      "選五的倍數，才能讓四成對應整數個成功請求。零請求日沒有可定義的當日成功率。",
+      "Multiples of five keep a 40% rate consistent with integer counts. A zero-request day has no defined daily rate."
+    ],
+    "challenge": [
+      "把圖交給一位未見程式的同伴。請他寫出兩個分母及零請求日的處理，再寫一條可以驗收交接的規則。",
+      "Give the plot to a partner who has not seen the code. Ask for the denominators and the rule for inactive days. Specify a check for accepting the handover."
+    ]
+  },
+  "14.3": {
+    "theoryIndex": 1,
+    "predict": [
+      "水缸容量五立方米，起初有兩立方米，今天來水六立方米，需求四立方米。溢出的水會流走。在同一天先儲後供，或讓來水先供需求，哪一個方案可留下更多水？兩者會否供應相同用量？",
+      "A tank holds five cubic metres and starts with two. Six arrive and four are requested. Spilled water is lost. Does storing before use or serving directly from inflow leave more water tonight? Could both meet the same demand?"
+    ],
+    "baseline": [
+      "初存 2、收水 6、需求 4、容量 5 立方米。先儲後供的結果是溢出 3、實供 4、缺水 0、餘 1。",
+      "Start with 2, receive 6, need 4 and store up to 5 cubic metres. Storage first gives 3 spilled, 4 supplied, no shortage and 1 remaining."
+    ],
+    "change": [
+      "只改今日需求。試 0、4、7、10 立方米。兩種管道使用相同的初存量、來水及容量。",
+      "Change demand alone. Try 0, 4, 7 and 10 cubic metres. Match initial storage, inflow and capacity across designs."
+    ],
+    "control": "demand_today = 4\nassert type(demand_today) is int and 0 <= demand_today <= 12",
+    "compute": "def route(d,bypass):\n    direct = min(6,d) if bypass else 0\n    water = 2+6-direct\n    spill = max(0,water-5)\n    tank_use = min(d-direct,water-spill)\n    served = direct+tank_use\n    end = water-spill-tank_use\n    assert spill+served+end == 8 and 0 <= end <= 5 and served <= d\n    return spill,served,end\nplans = [route(demand_today,k) for k in [False,True]]\nassert route(4,False)==(3,4,1)\nfor label,(s,u,e) in zip([\"儲存 / Tank\",\"旁通 / Bypass\"],plans):\n    print(label,\"溢出、實供、餘量 / Spill, use, end\",s,u,e,\"缺水 / Short\",demand_today-u)",
+    "plot": "names = [\"Storage first\",\"Bypass\"]\nspill,used,end = zip(*plans)\nax.barh(names,used,color=ink,label=\"Used\",height=.52)\nax.barh(names,end,left=used,color=accent,label=\"Stored\",hatch=\"//\",height=.52)\nax.barh(names,spill,left=[u+e for u,e in zip(used,end)],color=\"#ced3d6\",label=\"Spilled\",height=.52)\nax.set(xlabel=\"Water volume (m³)\",xlim=(0,8.2))\nax.legend(ncol=3,loc=\"upper center\",bbox_to_anchor=(.5,1.18))",
+    "interpret": [
+      "兩條橫條總長都是八立方米。預設下兩法同樣供足四立方米，旁通令三立方米由溢出轉為留存。",
+      "Both bars total eight cubic metres. Under the defaults both serve four, while the bypass shifts three cubic metres from spill to storage."
+    ],
+    "pitfall": [
+      "缺水是未能提供的需求，不能加進水量收支圖。純收支核對也不能判斷供水先後有沒有寫反。",
+      "Shortage measures unmet demand and cannot be added to a water balance. Conservation alone cannot check whether the order of operations is correct."
+    ],
+    "challenge": [
+      "加一個無雨日，各自承接第一晚餘量。交給另一組重跑，要求他們列出哪一日第一次出現供應差異。",
+      "Add a dry day carrying each design’s own closing storage forward. Ask another team to rerun and identify the first difference in actual supply."
+    ]
+  }
+}

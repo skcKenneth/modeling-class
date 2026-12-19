@@ -1,0 +1,31 @@
+\begin{tikzpicture}[font=\small\sffamily,text=Ink,>=stealth]
+\begin{scope}[shift={(1.40,2.02)},x=1.70cm,y=.31cm]
+  \foreach \v in {-3,0,3,6}{
+    \draw[Rule] (0,\v)--(4.55,\v);
+    \node[left] at (0,\v){$\v$};
+  }
+  \draw[Ink,thick] (0,0)--(4.55,0);
+  \draw[Ink,->] (0,-3.8)--(0,7.6);
+  \foreach \i/\v in {1/2,2/1,4/6}{
+    \draw[Accent,very thick] (\i,0)--(\i,\v);
+    \fill[Accent] (\i,\v) circle (3pt);
+    \node[above] at (\i,\v){$+\v$};
+  }
+  \draw[Tone,very thick,densely dashed] (3,0)--(3,-3);
+  \fill[Tone] (3,-3) ++(-3pt,-3pt) rectangle ++(6pt,6pt);
+  \node[anchor=west] at (3.10,-3){$-3$};
+  \foreach \i in {1,2,3,4}{\node at (\i,-4.46){$\i$};}
+  \node at (2.50,-5.96){日 / Day};
+  \node[rotate=90] at (-.64,1.71){殘差 / Residual};
+\end{scope}
+\node[anchor=west] at (9.60,4.12){模擬貨箱數 / Simulated crates};
+\node[anchor=west] at (9.60,3.45){$e=\text{實測}-\text{預測}$};
+\node[anchor=west] at (9.60,2.91){Observed minus forecast};
+\draw[Rule] (9.75,2.48)--(14.74,2.48);
+\fill[Accent] (9.95,1.94) circle (3pt);
+\node[anchor=west] at (10.23,1.94){低估 / Underestimate};
+\fill[Tone] (9.95,1.22) ++(-3pt,-3pt) rectangle ++(6pt,6pt);
+\node[anchor=west] at (10.23,1.22){高估 / Overestimate};
+\draw[Ink,thick] (9.74,.50)--(10.16,.50);
+\node[anchor=west] at (10.23,.50){吻合 / Exact};
+\end{tikzpicture}

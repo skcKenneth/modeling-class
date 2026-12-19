@@ -1,0 +1,32 @@
+\Cue{例一再探　先檢查承諾，再比較分數}{Check the promise before comparing scores}
+\Pair{場地在報名前選定。畫一列 14 格，一格代表一人。先只看虛線前的 8 格，再看全列。每次都先分清有多少人到場、多少人獲服務、多少人落空，最後才扣除乙場的固定費。若把這一分當作少一個座位，低需求時便會錯算成 8 分。}{Choose the venue before registration. Draw 14 cells, one per person. Read just the eight before the dashed line, then the full row. Count demand, people served and those left out before deducting B's fixed fee. Treating that point as one lost seat would incorrectly give B eight points at low demand.}
+\begin{center}
+\small\setlength{\tabcolsep}{6pt}
+\begin{tabular}{l r r r r r}
+\toprule
+場地 / Site & 需求 / Need & 入場 / In & 落空 / Out & 費用 / Fee & 得分 / Score\\
+\midrule
+甲 / A & 8 & 8 & 0 & 0 & 8\\
+甲 / A & 14 & 10 & 4 & 0 & 10\\
+乙 / B & 8 & 8 & 0 & 1 & 7\\
+乙 / B & 14 & 12 & 2 & 1 & 11\\
+\bottomrule
+\end{tabular}
+\end{center}
+\Pair{每列先查「入場加落空等於需求」。再沿同一場地的兩列取最壞落空人數。兩種需求機會相同時，甲平均落空 $(0+4)/2=2$ 人，卻確有一晚可能令 4 人白走。向主辦方詢問「平均最多兩人」還是「每晚最多兩人」，會改變合格名單。}{Check that admissions plus unmet demand equal demand in each row. Within a venue take the worse of the two shortfalls. With equal probabilities A leaves $(0+4)/2=2$ people out on average but could disappoint four on one night. Asking the organiser whether the limit of two applies on average or every night changes eligibility.}
+\Pair{令 $p$ 為高需求機率。兩個場地面對同一個 $p$，乙在低需求時輸一分，高需求時贏一分。先將兩種差額加權，再用兩個平均相減複核。}{Let $p$ be the probability of high demand for either venue. B loses a point at low demand and gains one at high demand. Weight these two differences and check by subtracting the means.}
+\begin{align}
+ E_A&=8(1-p)+10p=8+2p, &
+ E_B&=7(1-p)+11p=7+4p,\\
+ E_B-E_A&=-(1-p)+p=2p-1.&&
+\end{align}
+\Pair{當 $p=1/2$，兩者平均同為 9。若逐次揀低需求的甲和高需求的乙，便得到 $(8+11)/2=9.5$。請在時間線上指出何時知道需求。若選址之後才知道，9.5 只能作事後比較。即使乙的平均較低，若兩種情境都要守住落空上限，仍須選乙。}{At $p=1/2$ both means equal 9. Picking A on low nights and B on high nights gives $(8+11)/2=9.5$. Mark when demand becomes known. If it is revealed after booking, 9.5 is a hindsight benchmark. Even when B has the lower mean, the two-person limit in both scenarios still requires B.}
+\Cue{例二再探　畫出誰要等誰}{Trace which tasks must wait}
+\Pair{把起點記為 0。三人先共同工作到 2。甲在 $2$ 至 $6$ 推式，乙在 $2$ 至 $5$ 核對資料。丙要齊備兩份結果，故最早在 6 開始，8 完成。甲最後重算到 9。把所有工序相加得 12，當中有三個時間單位重疊。}{Start at 0. The team works together until 2. The derivation runs from 2 to 6 while the data check runs from 2 to 5. Integration needs both results, so it starts at 6 and ends at 8. A final check ends at 9. Adding task lengths gives 12 and counts three overlapping time units twice.}
+\Pair{若核對多用一單位，兩條支線都在 6 結束。若推式多用一單位，合併要等到 7。緩衝的用途很具體，資料負責人可在空檔另算乙場高需求那列，留下輸入、算式及結果，讓合併者核對欄名與單位。}{An extra unit on data checks leaves both branches finishing at 6. An extra unit on the derivation delays integration to 7. Use the slack deliberately. The data checker can independently compute B's high-demand row and leave the inputs, formula and result for the integrator to check labels and units.}
+% LAB
+\Cue{追蹤兩層迴圈　分開分數和合格標記}{Trace two loops and separate scores from eligibility}
+\Pair{外層每輪先將 \texttt{scores} 設為空清單，準備放本輪甲、乙的兩個平均。內層依次拆開兩對容量及費用。\texttt{served} 用 \texttt{min} 對每個需求計入場人數。索引從 0 開始，所以 \texttt{served[1]} 對應高需求。}{Each outer pass starts with an empty \texttt{scores} list for the two current means. The inner loop unpacks capacity and fee for A then B. The list \texttt{served} applies \texttt{min} to each demand. Indices start at zero, so \texttt{served[1]} means the high-demand result.}
+\Pair{第一輪 $p=0.25$。甲的 \texttt{zip} 依次配出 $(8,8),(14,10)$，相減得 0 和 4，取大得 4。平均 $0.75(8)+0.25(10)=8.5$。乙的兩對數為 $(8,8),(14,12)$，最壞落空 2，平均 $0.75(8)+0.25(12)-1=8$。故輸出 \texttt{xy 0.25 -0.5}。}{In the first pass $p=0.25$. For A, \texttt{zip} pairs $(8,8),(14,10)$. Differences of 0 and 4 give a maximum of 4. The mean is $0.75(8)+0.25(10)=8.5$. For B, the pairs $(8,8),(14,12)$ give a worst shortfall of 2 and mean $0.75(8)+0.25(12)-1=8$. Hence \texttt{xy 0.25 -0.5}.}
+\Pair{下一輪兩個平均為 9、9，末輪為 9.5、10。縱座標依次是 $-0.5,0,0.5$，每輪合格標記都為甲假、乙真。若忘記清空清單，索引 0、1 會一直讀第一次的數。看見三點成水平線時，先查清單放在哪層。}{The next means are 9 and 9, then 9.5 and 10. The plotted differences are $-0.5,0,0.5$. Eligibility stays false for A and true for B. Without a fresh list, indices 0 and 1 keep reading the first pair. If the plot is flat, check which loop creates the list.}
+\Pair{只提高 \texttt{fee} 一分，先預測三點應向哪方移動。還原後只把 \texttt{limit} 改成 4。用兩份輸出核對分數與合格欄各受哪個設定影響，最後寫一行可交給場地主任的建議。}{Increase only \texttt{fee} by one point and predict the direction of movement. Restore it and change only \texttt{limit} to 4. Compare logs to identify the setting affecting each score or eligibility column. Finish with one sentence of advice to the venue manager.}

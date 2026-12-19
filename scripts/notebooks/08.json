@@ -32,8 +32,8 @@
   "8.2": {
     "theoryIndex": 3,
     "predict": [
-      "每班內，練習愈多，完成時間愈短。若只把難題班的全部完成時間同時減少八分鐘，合併斜率會否改變符號？",
-      "Within either class, more practice accompanies shorter times. If every time in the harder class drops by eight minutes, will the pooled slope change sign?"
+      "兩班的（練習小時，完成分鐘）為甲班 (1,12)、(2,10)，乙班 (3,24)、(4,22)。乙班做難題。每班內，練習愈多，完成時間愈短。若只把難題班的全部完成時間同時減少八分鐘，合併斜率會否改變符號？",
+      "The (practice hours, completion minutes) pairs are (1,12), (2,10) for A and (3,24), (4,22) for B. Class B gets the harder tasks. Within either class, more practice accompanies shorter times. If every time in the harder class drops by eight minutes, will the pooled slope change sign?"
     ],
     "baseline": [
       "原程式得到截距 6、斜率 4.4。甲班和乙班各自的斜率都是 −2 分鐘每小時。新實驗只改乙班整體的時間水平。",
@@ -92,8 +92,8 @@
   "8.4": {
     "theoryIndex": 2,
     "predict": [
-      "三款裝置之中，續航和價格都居中的乙，有沒有可能成為第一？先估計一段權重。",
-      "Can device B win while ranking in the middle for both battery life and price? Predict a weight interval."
+      "甲乙丙的（續航分，節省分）分別為 (1,0)、(1/2,2/3)、(0,1)，全都在預算內。續航權重為 $w$，節省權重為 $1-w$。三款裝置之中，續航和價格都居中的乙，有沒有可能成為第一？先估計一段權重。",
+      "The three affordable devices A, B and C score (1,0), (1/2,2/3) and (0,1) on battery life and savings. The weights are $w$ for battery life and $1-w$ for savings. Can device B win while ranking in the middle for both battery life and price? Predict a weight interval."
     ],
     "baseline": [
       "原圖中乙的分差在權重 0.4 為零，在 0.5 為正，在 0.6 又為負。先用三條評分線判斷哪兩款交換名次。",

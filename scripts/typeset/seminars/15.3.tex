@@ -1,0 +1,30 @@
+\Cue{例一再探　把「一定較快」變成能檢驗的說法}{Turn guaranteed speed into a testable claim}
+\Pair{先固定比較方向。清理用時越短越好，甲需 18 分鐘，乙需 24 分鐘，寫成乙減甲就有正的六分鐘優勢。若臨場改成甲減乙，便要把判斷用的不等號一起反轉。答辯時先講清楚這點，聽眾才知道圖上負值有甚麼意思。}{Fix the direction first. Shorter clean-up times are preferable. With A at 18 minutes and B at 24, subtracting A from B gives a positive six-minute advantage for A. Reversing the subtraction also reverses the decision inequality. State the sign convention so that a negative point on the graph has a clear interpretation.}
+\Pair{假設各筆用時都可向上或向下改變 $e$ 分鐘以內。要質疑甲較快，先讓甲盡可能慢，再讓乙盡可能快。圖上要讀甲的右端與乙的左端。若兩端能同時出現，便找到實際可達到的最小差。}{Allow each time to change by up to $e$ minutes in either direction. Challenge A by making A as slow as possible and B as fast as possible. Read A's right endpoint and B's left endpoint. If both can occur together, they attain the minimum gap.}
+\begin{center}
+\small\setlength{\tabcolsep}{7pt}
+\begin{tabular}{c c c c l}
+\toprule
+$e$ (min) & 甲 / A & 乙 / B & 最小差 / Min gap & 結論 / Conclusion\\
+\midrule
+$2$ & $[16,20]$ & $[22,26]$ & $22-20=2$ & 甲較快 / A faster\\
+$3$ & $[15,21]$ & $[21,27]$ & $21-21=0$ & 可打和 / Tie possible\\
+$4$ & $[14,22]$ & $[20,28]$ & $20-22=-2$ & 可反轉 / Reversal possible\\
+\bottomrule
+\end{tabular}
+\end{center}
+\Pair{若只知道誤差範圍，表中沒有「甲較快的機率」。例如 $e=4$ 時，兩者都維持原值仍可讓甲勝出，改成 22 和 20 則由乙勝出。後一組足夠推翻「一定」這個字，卻不足以說乙通常較快。}{Bounds alone give no probability that A is faster. At $e=4$ the original times still favour A, while 22 and 20 favour B. The latter pair refutes the word “always” without establishing that B usually wins.}
+\Pair{試答追問「如果兩次計時都用同一個走慢的鐘呢？」先核實偏差機制。若是兩筆讀數都加同一固定量 $c$，差恆為 $(24+c)-(18+c)=6$。若是鐘速按同一正比例 $r$ 變慢，差成為 $6r$，大小改變但正負不變。這兩種測量方式都不容許一快一慢的極端同時出現。}{Consider a follow-up about one slow clock timing both runs. First identify the mechanism. Adding the same fixed offset $c$ to both readings leaves $(24+c)-(18+c)=6$. A common positive rate factor $r$ instead gives $6r$, changing magnitude but preserving the sign. Neither mechanism allows opposite extremes together.}
+\Cue{例二再探　把兩次輸出變成一份修訂紀錄}{Turn two runs into a revision record}
+\Pair{令 $N_h$ 為固定交貨時刻的預測件數，$h$ 為計算步長。兩次試算用同一截止時刻、輸入和規則。將結果都減去門檻 40，便可直接比較建議。}{Let $N_h$ be the predicted count at a fixed delivery deadline and $h$ the step size. Hold the deadline, inputs and rules constant. Subtract the target of 40 in both runs to compare decisions directly.}
+\begin{equation}
+ N_1-40=42-40=2,\qquad N_{1/2}-40=38-40=-2.
+\end{equation}
+\Pair{保留第一稿「按一小時步長可交貨」及其輸入，第二稿補上「半小時步長未達標，暫緩承諾」。兩次相差四件，這是兩次輸出的差，尚未得知哪個接近實值。把兩數平均成 40 也無法證明可以準時。}{Retain the first draft, “delivery feasible at hourly steps”, and its inputs. Add “half-hour steps miss the target, so defer the commitment” to the revision. The four-item discrepancy compares two outputs. Their distances from reality remain unknown. Averaging them to 40 does not establish timely delivery.}
+\Pair{這次可選數值方法，因為改變計算步長已改變決策。下一步先跑四分之一小時步，另用可逐件點算的小例核對。若日後能給出誤差上界 $b$，則可在 $N_h-b\ge40$ 時恢復模型內的保證。若真正疑問是分配有限機器或各隊會否隱瞞需求，則可分別轉向最優化或博弈論。}{Numerical Methods fits this case because the time step changes the decision. Next run quarter-hour steps and check a small case by counting individual items independently. A justified error bound $b$ would restore the model guarantee when $N_h-b\ge40$. Questions of scarce machine allocation or teams withholding demand information suggest Optimization or Game Theory respectively.}
+% LAB
+\Cue{追蹤全部修正配對　檢查嚴格優勢}{Trace all corrections and check strict advantage}
+\Pair{\texttt{range(5)} 給出 0 至 4。內層 \texttt{range(-bound, bound + 1)} 末端不包含在內，所以加一才能取到正端點。以 $e=1$ 為例，候選值是 $-1,0,1$。先固定甲的修正 $x$，再把乙的 $y$ 走完一輪。}{The outer \texttt{range(5)} gives 0 through 4. The upper endpoint in \texttt{range(-bound, bound + 1)} is excluded, so adding one includes the positive bound. At $e=1$ the choices are $-1,0,1$. Fix A's correction $x$ and cycle through all of B's values $y$.}
+\Pair{當 $x=-1$ 時，依次得到差 $6,7,8$。當 $x=0$ 得 $5,6,7$。當 $x=1$ 得 $4,5,6$。故九個數的最小值是 4，來自甲加一、乙減一。\texttt{min(gaps)} 要等清單建立後才取最小值。}{For $x=-1$ the gaps are $6,7,8$. For $x=0$ they are $5,6,7$. For $x=1$ they are $4,5,6$. The minimum of the nine entries is 4 when A gains a minute and B loses one. The call \texttt{min(gaps)} takes the minimum once the list is complete.}
+\Pair{各輪有 $(2e+1)^2$ 對，即 1、9、25、49、81 對，最小差為 $6,4,2,0,-2$。\texttt{low > 0} 只在頭三輪為真。程式測試整數，連續誤差範圍的保證則來自兩端點的推論。}{Each pass has $(2e+1)^2$ pairs, giving 1, 9, 25, 49 and 81. The minima are $6,4,2,0,-2$. The test \texttt{low > 0} holds only in the first three passes. The program checks integers. The endpoint argument covers continuous errors.}
+\Pair{重跑共同偏移時，可用 \texttt{[(b+x)-(a+x) for x in changes]} 取代原清單，同時將檢查改成 \texttt{assert low == b - a}。保留原版，在圖說列明配對規則。若只換清單，舊檢查會在第二輪報錯，正好提醒模型假設已更改。}{For a shared offset replace the list with \texttt{[(b+x)-(a+x) for x in changes]} and the check with \texttt{assert low == b - a}. Keep the original version and specify the pairing rule in each caption. Changing only the list trips the old check on the second pass, flagging the changed assumption.}

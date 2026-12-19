@@ -1,0 +1,92 @@
+{
+  "15.1": {
+    "theoryIndex": 1,
+    "predict": [
+      "方案乙有兩個額外名額，但要扣一分。若學生會同時限制最壞落空人數，得分較高就一定可以選嗎？",
+      "Plan B provides two extra places at a one-point cost. If the council also limits the worst shortfall, can it always choose the higher score?"
+    ],
+    "baseline": [
+      "需求為 8 或 14。容量 10 及 12 的最壞落空分別是 4 人及 2 人。原程式最後一欄把容量限制的判斷和得分分開顯示。",
+      "Demand is 8 or 14. Capacities 10 and 12 leave worst shortfalls of 4 and 2. The final column checks eligibility separately from the scores."
+    ],
+    "change": [
+      "先固定扣分，把最壞落空上限由 2 改成 4，再試 1。還原上限後，把乙扣分改為 1.5。逐次記下得分線和可行名單。",
+      "Hold the fee fixed. Move the worst shortfall limit from 2 to 4, then 1. Restore the limit before changing the B penalty to 1.5. Record the score curve and eligible set at each step."
+    ],
+    "control": "penalty = 1\nlimit = 2\nassert 0 <= penalty <= 3\nassert type(limit) is int and 0 <= limit <= 6",
+    "compute": "risks = [i/20 for i in range(21)]\ndef score(cap,charge,p):\n    return (1-p)*min(cap,8)+p*min(cap,14)-charge\ngap = [score(12,penalty,p)-score(10,0,p) for p in risks]\nassert all(abs(g-(2*p-penalty)) < 1e-9 for p,g in zip(risks,gap))\n# 兩個需求都要通過檢查 / The standard covers both demand scenarios\neligible = [name for name,cap in [(\"A\",10),(\"B\",12)] if max(0,14-cap) <= limit]\nprint(\"可行方案 / Eligible plans\",eligible)\nprint(\"打和值 / Algebraic tie\",penalty/2,\"在範圍內 / Within range\",penalty <= 2)",
+    "plot": "ax.plot(risks,gap,**series(0))\nax.axhline(0,color=accent,ls=\"--\")\nax.set(xlabel=\"High-demand probability\",ylabel=\"Expected score B minus A (points)\")\nax.set_title(\"Eligible under both scenarios: \"+(\", \".join(eligible) or \"none\"),loc=\"left\",fontsize=10)",
+    "interpret": [
+      "線在零上方時乙得分較高。預設只有乙能通過兩個情境下的落空上限。若名單為空，應要求修訂資源或限制。",
+      "Above zero, B scores higher. By default only B meets the shortfall limit across both scenarios. An empty list calls for revised resources or constraints."
+    ],
+    "pitfall": [
+      "這裏服務標準明訂要承受兩種需求，即使圖上試算其中一種機會為零也要查。改動上限不會改動得分線。",
+      "The service standard explicitly covers both demands, even at the probability endpoints. Changing the limit leaves the score line unchanged."
+    ],
+    "challenge": [
+      "在同一張圖上標出兩個方案均可選時的決策區域。若機會只有一個估計範圍，替隊長寫一句包括適用條件的建議。",
+      "Mark the choice regions when both plans are feasible. If only a probability interval is available, give the team leader a conditional recommendation."
+    ]
+  },
+  "15.2": {
+    "theoryIndex": 3,
+    "predict": [
+      "原來三格分別到達 3、2、1 人，每格先入隊再服務最多兩人，起初無人等候。首個時段多來一個人，最後一次到達時是否已經服務完所有人？先畫逐人時間線，估計需要多開幾格。",
+      "The three slots originally receive 3, 2 and 1 arrivals. Start empty and admit arrivals before serving up to two per slot. One extra person arrives at the start. Will everyone be served by the last arrival slot? Sketch individual timelines and estimate any extra slots needed."
+    ],
+    "baseline": [
+      "先到達，再按先後服務兩人。原例三格服務後餘 1、1、0 人，總等候為兩個人次時段。",
+      "Arrivals precede service for two people in queue order. The original three closing queues are 1, 1 and 0. Total waiting is two person-slots."
+    ],
+    "change": [
+      "將首格到達由 4 改為 3、6 和 0。末格之後只服務，直到清空。比較最後一次到達和最後一次服務的時刻。",
+      "Change initial arrivals from 4 to 3, 6 and 0. Serve without further arrivals until empty. Compare the last arrival and service slots."
+    ],
+    "control": "first_group = 4\nassert type(first_group) is int and 0 <= first_group <= 10",
+    "compute": "stream = [first_group,2,1]\nline, individual, closing = [],[],[]\nslot = 0\nwhile slot < len(stream) or line:\n    arriving = stream[slot] if slot < len(stream) else 0\n    line.extend([slot]*arriving)\n    individual.extend(slot-t for t in line[:2])\n    line = line[2:]\n    closing.append(len(line))\n    slot += 1\nassert len(individual) == sum(stream)\nassert sum(individual) == sum(closing) and closing[-1] == 0\nprint(\"逐人等候 / Individual waits\", individual)\nprint(\"總等候 / Total person-slots\",sum(closing))\nprint(\"加開時段 / Extra slots\",len(closing)-len(stream))",
+    "plot": "times = range(len(closing))\nax.bar(times,closing,color=ink,width=.66,label=\"Waiting after service\")\nax.axvline(2.5,ls=\"--\",color=accent,label=\"End of arrivals\")\nax.set(xlim=(-.6,max(3,len(closing)-.4)),xticks=list(times),xlabel=\"Slot (first slot = 0)\",\n       ylabel=\"People still waiting\",yticks=range(max(closing)+2))\nax.legend(ncol=2,loc=\"upper center\",bbox_to_anchor=(.5,1.18))",
+    "interpret": [
+      "按預設資料，最後一批人到達並完成該格服務後，仍有一人等候，下一格才清空。每根直條計算還要再等一格的人，所以直條高度相加等於逐人等候總和。",
+      "With the default arrivals one person is still waiting after service in the last arrival slot. The next slot clears the queue. Each bar counts people who must wait one more interval, so bar heights sum to individual waits."
+    ],
+    "pitfall": [
+      "只看到末格排隊人數為零，未必代表此前無人等過。也要記住同格到達及獲服務的學生等候為零。",
+      "A zero final queue does not imply that nobody waited. Anyone served on arrival has zero waiting time in this convention."
+    ],
+    "challenge": [
+      "若規則改為先服務後到達，重寫兩種計數和等候定義。請同伴核對同一個人的到達、離隊和每一格狀態。",
+      "Switch to service before arrivals. Rewrite both counts and the waiting convention. Ask a partner to check one person’s arrival, departure and status at every slot."
+    ]
+  },
+  "15.3": {
+    "theoryIndex": 1,
+    "predict": [
+      "記錄員把兩條路的行程時間都多寫了兩分鐘。若兩次誤差一定相同，選路會否受影響？若兩人各自估計呢？",
+      "Both reported trip durations share a two-minute additive bias. Can it change the route choice? What if the errors vary separately?"
+    ],
+    "baseline": [
+      "甲乙原本相差六分鐘。原程式允許兩個誤差各自取到最壞方向，最小差距每輪跌兩分鐘。",
+      "The original gap is six minutes. The example permits opposite extreme errors and the minimum gap declines by two minutes at each step."
+    ],
+    "change": [
+      "將各自的誤差上限由 3 改成 2 或 4，保持兩個原始時間。分別列出完全共用及各自變動下的最差情況。",
+      "Set the bound to 3, then 2 or 4, keeping both original times fixed. Compare worst cases for a shared offset and separately varying errors."
+    ],
+    "control": "bound = 3\nassert type(bound) is int and 0 <= bound <= 6",
+    "compute": "def worst(h,shared):\n    offsets = list(range(-h,h+1))\n    pairs = [(x,x) for x in offsets] if shared else [(x,y) for x in offsets for y in offsets]\n    return min(((24+y)-(18+x),x,y) for x,y in pairs)\nlevels = list(range(7))\nseparate = [worst(h,False)[0] for h in levels]\ncommon = [worst(h,True)[0] for h in levels]\nassert common == [6]*7\nassert separate == [6-2*h for h in levels]\nfor label,shared in [(\"共用 / Shared\",True),(\"各自 / Separate\",False)]:\n    g,x,y = worst(bound,shared)\n    print(label,\"最小差距 / Minimum gap\",g,\"例子 / Witness\",(x,y))",
+    "plot": "ax.plot(levels,separate,**series(0),label=\"Separate offsets\")\nax.plot(levels,common,**series(1),label=\"Shared offset\")\nax.axhline(0,color=\"#405160\",lw=1)\nax.axvline(bound,color=ink,ls=\":\",lw=1)\nax.set(xticks=levels,xlabel=\"Maximum absolute offset (min)\",ylabel=\"Minimum B minus A (min)\")\nax.legend(loc=\"upper center\",ncol=2,bbox_to_anchor=(.5,1.18))",
+    "interpret": [
+      "共用誤差在作差時完全消去。各自誤差上限三分鐘時，最壞差距剛好是零，所以「甲一定嚴格較快」需要修訂。",
+      "A shared offset cancels on subtraction. Separate three-minute bounds allow a zero gap. A claim that A is always strictly faster therefore needs revision."
+    ],
+    "pitfall": [
+      "取到最小差距的一組誤差只證明該結果可能出現。沒有誤差分布，就不能報出反轉概率。",
+      "One pair attaining the minimum establishes possibility. A probability of reversal requires information about the error distribution."
+    ],
+    "challenge": [
+      "替評審準備一條追問，分辨共同偏差和個別誤差。再寫出一種可以收集該項證據的配對量度安排。",
+      "Prepare a judging question that distinguishes common bias from individual errors. Describe paired measurements that would supply the required evidence."
+    ]
+  }
+}

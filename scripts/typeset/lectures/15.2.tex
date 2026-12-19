@@ -1,0 +1,12 @@
+\Pair{報告寫「平均等候很短」，但統計在最後一班到達時便結束。這時還在排隊的人，有沒有進入分母？先在時間軸標出觀察的起點、最後到達和最後完成服務的時刻。後兩者往往不同。}{A report claims a short average wait but stops recording at the final arrival. Are those still queuing in the denominator? Mark the start of observation, the last arrival and the last service on a timeline. The latter two need not coincide.}
+\Defn{從空隊開始，在每個整數時刻 $t$ 先入列，再讓獲服務的人離開隊列。服務後仍有 $Q_t$ 人。他們每人都要等過區間 $[t,t+1)$。假定沒有人中途退出。以 $a_i$ 表示第 $i$ 人到達的時刻，$b_i$ 為其開始獲服務的時刻。}{Start empty. At each integer time $t$, admit arrivals, then remove those starting service. The remaining $Q_t$ people each wait through $[t,t+1)$. Assume nobody abandons the line. Write $a_i$ for person $i$'s arrival time and $b_i$ for their service start.}
+\Pair{到達即獲服務者等候零格。觀察若只涵蓋第 $0$ 至第 $T$ 格，則在第 $T+1$ 格開始前截數。未獲服務的人只記已經等過的時間。}{Immediate service gives a wait of zero. Observing slots $0$ through $T$ means stopping just before slot $T+1$. For unfinished records count only the wait already incurred.}
+% DEVELOPMENT
+\Prop{把每格的隊長相加，恰好等於所有已到達者在觀察窗內累積的總等候。若服務時間尚未知，可在以下式子暫以 $T+1$ 代入 $b_i$。}{The sum of queue lengths equals the waiting accrued within the window by everyone who arrived. An unknown service start can be replaced by $T+1$ in this formula.}
+\begin{equation}
+ \sum_{t=0}^{T} Q_t=\sum_{i:\,a_i\le T}\bigl(\min\{b_i,T+1\}-a_i\bigr).
+\end{equation}
+\Cue{證明}{Proof}
+\Pair{畫一個人一行、時段一欄的表。若 $a_i\le t<b_i$，在格內寫 $1$，否則寫 $0$。按欄加總得到 $Q_t$。按行加總，第一個可填 $1$ 的欄是 $a_i$，到 $b_i$ 或 $T+1$ 就停，兩者取早。把同一張有限表加兩次便得等式。}{Make a row per person and a column per slot. Enter one if $a_i\le t<b_i$ and zero otherwise. Column sums give $Q_t$. A row starts counting at $a_i$ and stops just before $b_i$ or $T+1$, whichever comes first. Both sums count the ones in the same finite table. \hfill\(\square\)}
+\Pair{例如每格服務兩人，首格來三人。只觀察首格，兩名已獲服務者的等候都為零，另一人卻已等了一格。把隊長總和除以已服務人數，混合了兩個不同群體。繼續計至清空才可用全體到達人數求最終平均等候。}{With two service places and three arrivals in the first slot, the two served immediately both wait zero, yet one person accrues a slot. Dividing the queue sum by the number served mixes populations. Continue until the queue clears to obtain the final mean across all arrivals.}
+\Remark{將逐人紀錄及逐格隊長分交兩位同學計算。兩個總數一致後，再核對時間單位、截數規則及報告所指的群體。總數有差異時可追查抄錄錯誤，仍須另查服務規則是否符合現場。}{Have two teammates calculate from individual records and slot counts separately. After the totals agree, check the time unit, stopping rule and population described in the paper. Disagreement can expose transcription errors. The service rule still needs a separate check against practice.}

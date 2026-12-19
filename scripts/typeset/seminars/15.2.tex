@@ -1,0 +1,43 @@
+\Cue{例一再探　從摘要倒查每一個分母}{Trace each denominator in the summary}
+\Pair{先把四筆等候逐一對齊。下表把同一位置視為同一位訪客。若兩輪來的是不同人，仍可報告兩組的平均差，但「每個人都少等兩分鐘」便缺乏逐人配對的證據。}{Align the four records. The table assumes each position refers to the same visitor in both runs. With different visitors one could still compare the group means. A claim that every visitor saved two minutes would require matched records.}
+\begin{center}
+\small\setlength{\tabcolsep}{7pt}
+\begin{tabular}{l r r r r r r}
+\toprule
+分鐘 / Minutes & 1 & 2 & 3 & 4 & 總和 / Total & 平均 / Mean\\
+\midrule
+原有 / Original & 4 & 6 & 8 & 10 & 28 & 7\\
+改動 / Revised & 2 & 4 & 6 & 8 & 20 & 5\\
+節省 / Saved & 2 & 2 & 2 & 2 & 8 & 2\\
+\bottomrule
+\end{tabular}
+\end{center}
+\Pair{摘要中的「平均縮短幾成」用原平均作分母，得 $(7-5)/7=2/7$。另一位隊員由總數算出 $(28-20)/28$ 作核對。這次兩式相同，因兩輪都是四人。若用 5 作分母，算到的 $40\%$ 回答了另一個問題，即原平均比新平均長幾成。}{For the reduction relative to the original mean, divide by 7 to get $(7-5)/7=2/7$. A teammate checks from totals using $(28-20)/28$. The results agree because both rounds have four people. Dividing by 5 gives $40\%$, answering how much longer the original mean was relative to the new one.}
+\Pair{還可逐人算百分比再平均。首人少一半，末人少五分之一。下面左式給每位訪客同一權重，右式按各人原有等候時間加權。寫摘要前要先決定想代表哪一個量。}{One may also average individual percentage reductions. The first visitor saved half and the last a fifth. On the left every visitor has equal weight. On the right each is weighted by original waiting time. Choose the quantity to represent before writing the abstract.}
+\begin{equation}
+ \frac{1}{4}\left(\frac24+\frac26+\frac28+\frac2{10}\right)
+ =\frac{77}{240}\approx32.1\%,\qquad
+ \frac{2+2+2+2}{4+6+8+10}=\frac27\approx28.6\%.
+\end{equation}
+\Pair{用新數據逐一檢查七分鐘限制。前三人通過，第四人等八分鐘。因此在四人樣本內，平均雖少兩分鐘，仍有一人超時。把這句放在摘要同一段，讀者便能分辨改善的幅度和能否採納。}{Check the seven-minute limit on each new record. Three pass and the fourth waits eight minutes. In this four-person sample the mean fell two minutes while one visitor still exceeded the limit. Keep both facts together in the abstract so readers can assess the gain and the decision.}
+\Cue{例二再探　用兩套帳找出圖表的計時點}{Use two ledgers to identify the counting instant}
+\Pair{下面另用一組六人的模擬資料。每格先入列，再從最早入列者開始服務兩人，若不足兩人便全數服務。同格到達者用字母排先後。圖上的隊長在服務後才讀取，單位是人。}{Use a separate six-person simulation. Add arrivals first and serve up to two from the front. Use alphabetical order for arrivals in the same slot. Read the plotted line length after service, in people.}
+\begin{center}
+\small\setlength{\tabcolsep}{7pt}
+\begin{tabular}{c l l l l}
+\toprule
+格 / Slot & 新到 / Arrive & 服務 / Served & 餘下 / Left & 本批等候 / Waits\\
+\midrule
+0 & A, B, C & A, B & C & $0,0$\\
+1 & D, E & C, D & E & $1,0$\\
+2 & F & E, F & $\varnothing$ & $1,0$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\Pair{C 在第 0 格後留下，至第 1 格獲服務。E 在第 1 格後留下，至第 2 格獲服務。每多留一格，該人多等一格，該格的隊長也多一人。因此逐人總等候與逐格服務後隊長之和同為兩人格。若有未服務者便要續算，直至清空才可與已服務者的等候核對。}{C stays after slot 0 until service in slot 1. E stays after slot 1 until service in slot 2. Spending one extra slot in line adds one unit to a person's wait and one person to that slot's count. Both sums give two person-slots. If anyone remains, continue until the line clears before comparing with the waits of people served.}
+% LAB
+\Cue{追蹤清單切片　核對最高點和終點}{Trace list slices and check the peak and endpoint}
+\Pair{\texttt{enumerate(arrivals)} 逐次給出 $(0,3),(1,2),(2,1)$。第一個數是時段，第二個是新到人數。\texttt{[t] * count} 重複的是格號，\texttt{extend} 把這些格號逐項接到隊尾。第一輪排隊清單變為 \texttt{[0,0,0]}，每個零代表一個人在第零格入列。}{The pairs from \texttt{enumerate(arrivals)} are $(0,3),(1,2),(2,1)$. They give slot and arrival count. The expression \texttt{[t] * count} repeats the slot label and \texttt{extend} adds those labels individually to the back. The first list is \texttt{[0,0,0]}, one zero per person joining in slot zero.}
+\Pair{\texttt{queue[:2]} 取首兩項，\texttt{queue[2:]} 留下其餘。第一輪餘 \texttt{[0]}，下一輪加入兩個 1 得 \texttt{[0,1,1]}。取出的 0、1 各用當前格號 1 減去，得等候 $1,0$。第三輪從 \texttt{[1,2]} 取走兩項，等候也為 $1,0$。}{The slice \texttt{queue[:2]} takes the first two and \texttt{queue[2:]} retains the rest. The first pass leaves \texttt{[0]}. Two arrivals give \texttt{[0,1,1]}. Subtracting the selected 0 and 1 from current slot 1 gives waits $1,0$. In the last pass both entries of \texttt{[1,2]} leave, also waiting $1,0$.}
+\Pair{輸出點為 $(0,1),(1,1),(2,0)$，首兩格同為最高。等候清單 \texttt{[0,0,1,0,1,0]} 加總為 2。\texttt{area} 每輪加上 \texttt{len(queue)}，累計為 1、2、2。兩個 \texttt{assert} 分別檢查清空和兩帳相等。}{The points $(0,1),(1,1),(2,0)$ share a peak in the first two slots. The list \texttt{[0,0,1,0,1,0]} sums to 2. Adding \texttt{len(queue)} each time gives running \texttt{area} values 1, 2, 2. The two \texttt{assert} statements test clearance and agreement of the ledgers.}
+\Pair{測試首格多一人時，末尾可加零到達時段，讓櫃台繼續工作。先保留原始輸出，再請另一人逐格重算第一次差異。這個例子每格長度相同，換算成分鐘還需乘每格分鐘數。}{When adding a first-slot arrival, append zero-arrival slots to let service continue. Retain the original output and have a teammate locate the first difference by hand. All slots here have equal length. Conversion to minutes still requires the duration of a slot.}

@@ -2,8 +2,8 @@
   "10.1": {
     "theoryIndex": 1,
     "predict": [
-      "同一條曲線在第三秒向前、向後各量一小段，哪邊的平均速度較大？兩個估計的平均數會如何變？",
-      "At three seconds, compare average speeds over short intervals immediately before and after. What happens to the mean of these estimates?"
+      "經過 $t$ 秒的距離為 $s(t)=t^2$ 米。同一條曲線在第三秒向前、向後各量一小段，哪邊的平均速度較大？兩個估計的平均數會如何變？",
+      "After $t$ seconds the distance is $s(t)=t^2$ metres. At three seconds, compare average speeds over short intervals immediately before and after. What happens to the mean of these estimates?"
     ],
     "baseline": [
       "正步長 0.2 秒給出割線斜率 6.2 米每秒。表中 0.04 米是切線估計的路程誤差，兩欄單位不同。下方只研究小車。",
@@ -92,8 +92,8 @@
   "10.4": {
     "theoryIndex": 3,
     "predict": [
-      "只做一步，能否把一杯熱水「冷卻」到室溫以下？預測哪個步長會第一次穿過室溫。",
-      "Can a single update cool hot water below room temperature? Predict the step size at which undershooting first becomes possible."
+      "起初水溫為 80°C，室溫為 20°C。每步用步首溫差的 0.2 倍乘步長（分鐘）作降溫量。總時間六分鐘。只做一步，能否把一杯熱水「冷卻」到室溫以下？預測哪個步長會第一次穿過室溫。",
+      "Start at 80°C in a room at 20°C. At each step subtract 0.2 times the initial temperature gap for that step times its length in minutes. Cover six minutes in total. Can a single update cool hot water below room temperature? Predict the step size at which undershooting first becomes possible."
     ],
     "baseline": [
       "原表比較六分鐘的末值。一步走完時，按起初每分鐘降十二度的速率一直推算，竟然只剩八度。現在畫出過程。",
@@ -122,8 +122,8 @@
   "10.5": {
     "theoryIndex": 3,
     "predict": [
-      "兩館只互相轉移訪客。若計算第二館時偷用了第一館的新數值，總數會偏大還是偏小？",
-      "Visitors move only between two halls. If you use the updated first count when computing the second, will the total be too high or too low?"
+      "兩館起初有 80 人和 20 人。每步由甲轉到乙的人數為兩館人數之差乘以半個步長，首次步長為 0.5。兩館只互相轉移訪客。若計算第二館時偷用了第一館的新數值，總數會偏大還是偏小？",
+      "Start with 80 visitors in A and 20 in B. The net transfer from A to B equals the difference in counts times half the step length. Start with a step of 0.5. Visitors move only between two halls. If you use the updated first count when computing the second, will the total be too high or too low?"
     ],
     "baseline": [
       "同一行把兩個新值一起寫回，總數保持 100。這次故意加入一種錯誤更新，每一步都和正確版本並排記錄。",

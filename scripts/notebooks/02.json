@@ -1,8 +1,8 @@
 {
   "2.1": {
     "predict": [
-      "比例尺由 1 比 50 改為 1 比 100，闊度變為兩倍。塗料和罐數也剛好兩倍嗎？",
-      "When the scale changes from 1:50 to 1:100, width doubles. Do paint volume and the number of tins also double?"
+      "圖上長方形為 6 厘米乘 4 厘米。每平方米最多用漆 160 毫升，每罐 450 毫升。比例尺由 1 比 50 改為 1 比 100，闊度變為兩倍。塗料和罐數也剛好兩倍嗎？",
+      "The plan shows a rectangle measuring 6 cm by 4 cm. Allow up to 160 mL per square metre. One tin holds 450 mL. When the scale changes from 1:50 to 1:100, width doubles. Do paint volume and the number of tins also double?"
     ],
     "baseline": [
       "圖上的 6 厘米與 4 厘米換成 3 米與 2 米。面積 6 平方米，用量介乎 840 和 960 毫升。",
@@ -59,8 +59,8 @@
   },
   "2.3": {
     "predict": [
-      "三分鐘的到達量順序反轉，總人數不變。期末隊長和最高隊長是否都不變？",
-      "Reverse the three arrival counts without changing their total. Will both the final and peak queues stay the same?"
+      "由空隊開始，三分鐘依次有 1、2、6 人到達，每分鐘先入隊再服務最多三人。三分鐘的到達量順序反轉，總人數不變。期末隊長和最高隊長是否都不變？",
+      "Start empty with 1, 2 and 6 arrivals in successive minutes. Each minute admit arrivals and then serve up to three. Reverse the three arrival counts without changing their total. Will both the final and peak queues stay the same?"
     ],
     "baseline": [
       "原來三步的隊長是 0、0、3。`final` 應與最後一個點的高度一致。",

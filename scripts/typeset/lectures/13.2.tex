@@ -1,0 +1,16 @@
+\Pair{試把報告中「模型有改善」逐字拆開。讀者要知道比較哪兩個方法、用哪一批測試、改善指甚麼、單位是甚麼，以及有沒有一天結果相反。一幅能回答這些問題的圖，才可以支撐摘要的判斷。}{Unpack the claim that a model improved. Which two methods were compared, on what test data, using which measure and units? Was the direction reversed on any day? A figure supporting the abstract should let a reader check those details.}
+\Defn{對同一批 $n>0$ 個測試點，兩個方法的逐點誤差為 $e_{Ai},e_{Bi}$。以正值代表乙法在該點較好，定義成對差 $d_i=|e_{Ai}|-|e_{Bi}|$。標明這個符號約定，避免把負數誤讀成改善。}{On the same $n>0$ test cases let the errors be $e_{Ai},e_{Bi}$. Define the paired difference $d_i=|e_{Ai}|-|e_{Bi}|$, positive when B does better. State this convention so a negative value cannot be mistaken for improvement.}
+\begin{equation}
+ \mathrm{MAE}_A-\mathrm{MAE}_B=\frac1n\sum_{i=1}^n d_i .
+\end{equation}
+\Pair{把左邊兩個平均數按相同識別碼相減即可得到右邊。圖中可以一個時段一條直條，零線以上表示乙法誤差較小，以下表示甲法較小。這裏畫的是絕對誤差的差，與單一模型的帶符號殘差不同。}{Subtract the two averages using matched identifiers. Plot a bar for each period. Above zero favours B and below zero favours A. This is a difference in absolute errors. A signed residual for one model answers a different question.}
+% DEVELOPMENT
+\Prop{把兩段測試合併，若兩段的基準絕對誤差總量都大於零，整體的相對減幅是分段減幅的加權平均。權重取各段基準誤差總量佔整體的比例。}{Suppose two test periods each have positive total absolute baseline error. The pooled relative reduction is a weighted mean of the period reductions. Each weight is the period's share of the total baseline error.}
+\Cue{證明}{Proof}
+\Pair{記第 $j$ 段基準總誤差為 $A_j$，新法為 $B_j$，相對減幅為 $r_j=(A_j-B_j)/A_j$。總平均的共同分母是合併後的測試筆數，作比時會約去。}{Write $A_j$ and $B_j$ for the baseline and new absolute error totals in period $j$, with $r_j=(A_j-B_j)/A_j$. The common count in the pooled averages cancels in the ratio.}
+\begin{align}
+ r&=\frac{A_1+A_2-B_1-B_2}{A_1+A_2}\\
+  &=\frac{A_1}{A_1+A_2}r_1+\frac{A_2}{A_1+A_2}r_2 .
+\end{align}
+\Pair{分子分成兩個差，再用 $A_jr_j$ 替換即得。兩個權重非負且和為一，所以總減幅介乎兩段減幅之間。}{Separate the numerator into two differences and replace each by $A_jr_j$. Both weights are nonnegative and sum to one, so the pooled reduction lies between the two period reductions. \hfill\(\square\)}
+\Remark{若第一段由十減至五，第二段由九十減至八十一，兩段減幅為五成和一成。合併由一百降至八十六，實際減幅為百分之十四。把分段百分數直接平均會得到百分之三十，等於偷偷改了權重。}{If the first period falls from ten to five and the second from ninety to eighty-one, the reductions are fifty and ten percent. Pooled error falls from one hundred to eighty-six, a fourteen percent reduction. Averaging the percentages directly would give thirty percent by changing the weights.}

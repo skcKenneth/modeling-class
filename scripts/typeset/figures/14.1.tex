@@ -1,0 +1,19 @@
+\begin{tikzpicture}[font=\small\sffamily,text=Ink]
+\node[anchor=east] at (2.4,3.65){組別 / Group};
+\foreach \x/\d in {4/Mon,7/Tue,10/Wed}{
+ \node at (\x,3.65){\d};
+}
+\node[anchor=west] at (4.47,3.65){一};
+\node[anchor=west] at (7.42,3.65){二};
+\node[anchor=west] at (10.5,3.65){三};
+\fill[Accent!12!white] (5.5,.76) rectangle (8.5,3.25);
+\foreach \x in {2.50,5.50,8.50,11.5}{\draw[Rule,thick] (\x,.76)--(\x,3.25);}
+\foreach \y in {.76,1.59,2.42,3.25}{\draw[Rule,thick] (2.50,\y)--(11.5,\y);}
+\foreach \y/\g in {2.83/X,2/Y,1.17/Z}{
+ \node[anchor=east] at (2.13,\y){$\g$};
+}
+\foreach \x/\y/\room in {4/2.83/A,7/2.83/B,7/2/C,10/2/B,7/1.17/A}{
+ \node[fill=white,draw=Ink,thick,rounded corners=2pt,minimum width=1.42cm,minimum height=.56cm] at (\x,\y){\room};
+}
+\node at (6.5,.15){格內為房間 / Letters mark rooms \qquad 同日一定撞場嗎？ / Does sharing a day imply a clash?};
+\end{tikzpicture}

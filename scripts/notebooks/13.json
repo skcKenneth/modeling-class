@@ -1,0 +1,92 @@
+{
+  "13.1": {
+    "theoryIndex": 3,
+    "predict": [
+      "三個（體積，克數）為 (2,8)、(3,15)、(6,23)。用體積乘克數的總和除以體積平方和估計每單位體積的重量。同樣加一克，改最細或最大體積的一筆，哪一筆令最佳係數移動得較遠？試在分子中找出原因。",
+      "The (volume, grams) pairs are (2,8), (3,15), (6,23). Estimate mass per unit volume by dividing the sum of volume times mass by the sum of squared volumes. If one gram is added to either the smallest or largest observation by volume, which edit moves the fitted coefficient further? Look for a reason in the numerator."
+    ],
+    "baseline": [
+      "三個體積指標的平方和是 49，與重量的乘積和是 199。原程式在係數 199/49 附近比較五個訓練損失。",
+      "The sum of squared volume indices is 49 and the sum of their products with mass is 199. The reference program compares five training losses near the coefficient 199/49."
+    ],
+    "change": [
+      "保持體積和增加量不變。只把修改位置由第 3 筆改為第 1 筆，再試第 2 筆。",
+      "Keep volumes and the size of the change fixed. Move the edit from row 3 to row 1, then try row 2."
+    ],
+    "control": "edit_row = 3\nassert edit_row in (1,2,3)",
+    "compute": "from math import isclose\nv = [2,3,6]\nraw_mass = [8,15,23]\nchanged = raw_mass.copy()\nchanged[edit_row-1] += 1\ndef fit_rate(y):\n    return sum(x*m for x,m in zip(v,y))/sum(x*x for x in v)\ndef loss(r,y):\n    return sum((m-r*x)**2 for x,m in zip(v,y))\nr0,r1 = fit_rate(raw_mass),fit_rate(changed)\nassert isclose(r1-r0,v[edit_row-1]/49)\ngrid = sorted([r0+i/100 for i in range(-28,29)] + [r1])\nprint(\"原值與修改值 / Before and after\", r0,r1)\nprint(\"變化 / Shift (g/cm³)\", round(r1-r0,5))",
+    "plot": "for y,r,c,ls,name in [(raw_mass,r0,ink,\"-\",\"Original\"),(changed,r1,accent,\"--\",\"One mass revised\")]:\n    ax.plot(grid,[loss(a,y) for a in grid],color=c,ls=ls,label=name)\n    ax.scatter([r],[loss(r,y)],s=55,color=c)\nax.set(xlabel=\"Coefficient (g/cm³)\",ylabel=\"Squared error sum (g²)\")\nax.legend(ncol=2,loc=\"upper center\",bbox_to_anchor=(.5,1.18))",
+    "interpret": [
+      "點在橫軸方向移動代表最佳係數改變，縱向移動代表最低訓練損失改變。兩次使用不同的觀測，不能按哪個最低點較低就斷定改數合理。",
+      "Horizontal movement of a dot is the coefficient shift. Vertical movement is the change in minimum training loss. The observed samples differ, so a lower minimum alone cannot justify editing a record."
+    ],
+    "pitfall": [
+      "用 copy 保留原始重量，否則兩個名稱可能同時指向修改後的清單。人讀的第 1 行對應 Python 的索引 0。",
+      "Use copy to preserve the raw masses. Otherwise both names may point to the edited list. Human row 1 corresponds to Python index 0."
+    ],
+    "challenge": [
+      "若量尺存在共同的比例偏差，應改哪一欄？先推算整欄乘 1.02 後係數如何改變，再重跑。",
+      "Which column should change for a systematic scale error? Predict the effect of multiplying that entire column by 1.02 and rerun."
+    ]
+  },
+  "13.2": {
+    "theoryIndex": 2,
+    "predict": [
+      "四天實際箱數為 14、17、12、22，預測為 12、16、15、16。原圖說是「最大絕對誤差出現在第四天，低估六箱」。第四天原本低估六箱。若改為高估三箱，原圖說中哪一個數字、哪一個方向詞都要改？",
+      "Observed crates over four days are 14, 17, 12 and 22. Forecasts are 12, 16, 15 and 16. The old caption reads “The largest absolute error is on day four, an underestimate of six crates.” The original day-four forecast is six crates low. If it becomes three high, which number and which directional word must the caption change?"
+    ],
+    "baseline": [
+      "原殘差依次為 2、1、−3、6 箱。絕對值和為十二箱。下圖讓兩個版本用同一條零線和同一尺度。",
+      "Original residuals are 2, 1, −3 and 6 crates. Their absolute sum is twelve. The plot compares both versions on a common scale and zero line."
+    ],
+    "change": [
+      "只改最後一日預測為 25，再試 22 或 16。每次先寫一句圖說，然後查證方向、最大誤差和時間範圍。",
+      "Set the final prediction to 25, then try 22 or 16. Draft one caption each time and verify direction, largest error and time span."
+    ],
+    "control": "last_prediction = 25\nassert type(last_prediction) is int and 0 <= last_prediction <= 40",
+    "compute": "truth = [14,17,12,22]\nold = [12,16,15,16]\nnew = old[:3]+[last_prediction]\ndef compare(pred):\n    return [y-p for y,p in zip(truth,pred)]\nbefore,after = compare(old),compare(new)\nassert before[:3] == after[:3]\nassert after[-1]-before[-1] == 16-last_prediction\ndays = [1,2,3,4]\nsize = max(map(abs,after))\nprint(\"新殘差 / Revised residuals\",after)\nprint(\"最大絕對誤差日 / Worst days\",[d for d,e in zip(days,after) if abs(e)==size])\nprint(\"平均絕對誤差（箱）/ MAE (crates)\", sum(map(abs,after))/len(after))",
+    "plot": "ax.axhline(0,color=\"#263542\",lw=1.2)\nax.bar([d-.19 for d in days],before,.36,label=\"Original\",color=ink)\nax.bar([d+.19 for d in days],after,.36,label=\"Revised\",color=accent,hatch=\"//\")\nax.set(xticks=days,xlabel=\"Day\",ylabel=\"Observed minus predicted (crates)\")\nax.legend(ncol=2,loc=\"upper center\",bbox_to_anchor=(.5,1.18))",
+    "interpret": [
+      "預設修訂後，第 3 及 4 天都高估三箱，最大絕對誤差並列。只看每天的淨誤差總和會讓正負互相抵銷。",
+      "In the default revision, days three and four both overpredict by three crates, tying for the largest absolute error. Summing signed errors alone permits cancellation."
+    ],
+    "pitfall": [
+      "這是看過觀測才修改的示範。圖說應寫明事後修訂，不能把誤差縮小說成未來預測表現已改善。",
+      "The revision uses observations already seen. Label it retrospective in the caption. A smaller error here cannot establish improved future prediction."
+    ],
+    "challenge": [
+      "寫一組中英圖說，兩種語言都交代合成資料、四天範圍、符號規則及一項不能聲稱的結論。請同伴按圖還原你引用的數字。",
+      "Write a bilingual caption with the synthetic source, four-day window, sign convention and one limit. Ask a partner to recover the cited values from the plot."
+    ]
+  },
+  "13.3": {
+    "theoryIndex": 1,
+    "predict": [
+      "兩次輸出只改了列的先後次序。逐行相減是否仍能判斷兩次一致？先寫下你會用來對齊的識別碼。",
+      "Only the record order changes in a rerun. Can row-by-row subtraction still test agreement? Write the identifiers to align first."
+    ],
+    "baseline": [
+      "按 A、B、C 排列，三個殘差為 5、−6、3 公斤。Notebook 直接使用內置資料。需要實際壓縮包時才用講義的本機指令。",
+      "In A, B, C order the residuals are 5, −6 and 3 kg. This notebook reads the inline data. Use the local instructions from the lecture when you need the actual archive."
+    ],
+    "change": [
+      "先把資料列倒序，再在同一次重跑中只改 B 的預測。將 extra 改為 0 或 2，對照逐行比較和按鍵比較。",
+      "Reverse the records and change only the prediction for B. Set extra to 0 or 2 and compare positional and keyed differences."
+    ],
+    "control": "extra = 0\nassert type(extra) is int and -5 <= extra <= 5",
+    "compute": "original = [(\"A\",34,29),(\"B\",19,25),(\"C\",26,23)]\nrerun = [(k,y,p+extra if k==\"B\" else p) for k,y,p in reversed(original)]\ndef residual_map(table):\n    keyed = {k:y-p for k,y,p in table}\n    assert len(keyed) == len(table), \"Duplicate ID\"\n    return keyed\nref,alt = residual_map(original),residual_map(rerun)\nassert ref.keys() == alt.keys()\nkeys = sorted(ref)\nby_key = [alt[k]-ref[k] for k in keys]\nby_row = [(y-p)-(a-b) for (_,y,p),(_,a,b) in zip(rerun,original)]\nassert by_key == [0,-extra,0]\nprint(\"按列 / Row comparison\",by_row)\nprint(\"按鍵 / Key comparison\",list(zip(keys,by_key)))",
+    "plot": "pos = range(3)\nax.axhline(0,color=\"#263542\",lw=1)\nax.scatter([i-.09 for i in pos],by_row,s=70,marker=\"x\",color=ink,label=\"By row position\")\nax.scatter([i+.09 for i in pos],by_key,s=72,marker=\"o\",facecolors=\"none\",edgecolors=accent,label=\"By identifier\")\nax.set(xticks=list(pos),xticklabels=keys,xlabel=\"Reference identifier\",ylabel=\"Change in residual (kg)\")\nax.legend(ncol=2,loc=\"upper center\",bbox_to_anchor=(.5,1.18))",
+    "interpret": [
+      "只倒序時，按列比較錯把 A 跟 C 配對。空圈全在零線上代表按鍵核對後沒有數值差。若增加 B 的預測，按鍵差值應只在 B 出現。",
+      "Reversing rows pairs A with C in the positional comparison. Rings on zero indicate equality after joining by key. Raising the B prediction should move only B in the keyed comparison."
+    ],
+    "pitfall": [
+      "字典遇到重複鍵會保留最後值。建立後先比較鍵數和原列數，然後再核對兩組鍵是否一樣。",
+      "A dictionary keeps the last value for duplicate keys. Compare key count with row count before checking that the two key sets match."
+    ],
+    "challenge": [
+      "另存兩份副本。保留 `original`，只在建立 `rerun` 的下一行改動它。第一份加入 `rerun.append(rerun[0])`，第二份加入 `rerun.pop()`。分別執行該格，記錄哪一項檢查叫停。為同伴寫一則可以按步重現的問題報告。",
+      "Make two copies and keep `original` intact. Change only `rerun` on the line immediately after it is created. Add `rerun.append(rerun[0])` in one copy and `rerun.pop()` in the other. Run that cell in each copy and record which check stops it. Write a reproducible issue report for a partner."
+    ]
+  }
+}

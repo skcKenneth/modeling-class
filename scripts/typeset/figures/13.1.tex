@@ -1,0 +1,29 @@
+\begin{tikzpicture}[font=\small\sffamily,text=Ink,>=stealth]
+\begin{scope}[shift={(1.42,.95)},x=3.55cm,y=.052cm]
+  \foreach \v in {0,20,40,60}{
+    \draw[Rule] (0,\v)--(2.16,\v);
+    \node[left] at (0,\v){$\v$};
+  }
+  \draw[Ink,->] (0,0)--(2.24,0);
+  \draw[Ink,->] (0,0)--(0,69);
+  \foreach \v/\z in {.08/3.061,.58/3.561,1.08/4.061,1.58/4.561,2.08/5.061}{
+    \draw[Ink] (\v,0)--(\v,-1.6) node[below]{\z};
+  }
+  \draw[Tone,densely dashed] (1.08,0)--(1.08,60);
+  \draw[Ink,very thick] plot[domain=.08:2.08,samples=51,variable=\u] (\u,{481/49+49*(\u-1.08)^2});
+  \foreach \u/\v in {.08/58.8163,.58/22.0663,1.58/22.0663,2.08/58.8163}{
+    \fill[Ink] (\u,\v) circle (2.5pt);
+  }
+  \fill[Accent] (1.08,9.8163) circle (3.5pt);
+  \node[rotate=90] at (-.30,33){平方和 / SSE ($\mathrm{g}^2$)};
+  \node at (1.08,-14.8){係數 / Coefficient $a$ ($\mathrm{g}/\mathrm{cm}^3$)};
+\end{scope}
+\node[anchor=west] at (9.87,4.06){模擬訓練資料 / Simulated fit};
+\node[anchor=west] at (9.87,3.37){$X=(2,3,6)\ \mathrm{cm}^3$};
+\node[anchor=west] at (9.87,2.76){$W=(8,15,23)\ \mathrm{g}$};
+\draw[Rule] (10.02,2.31)--(14.68,2.31);
+\fill[Accent] (10.18,1.82) circle (3.5pt);
+\node[anchor=west] at (10.45,1.82){最低點 / Minimum};
+\node[anchor=west] at (9.87,1.11){$a=199/49$};
+\node[anchor=west] at (9.87,.47){$S_{\min}=481/49$};
+\end{tikzpicture}

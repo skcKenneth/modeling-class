@@ -1,0 +1,30 @@
+\Cue{例一再探　先排除缺少必要資料的題目}{Screen for indispensable data before scoring}
+\Pair{把兩份選題卡倒過來，先讀背面最容易推翻建議的一項證據。若要估計一片葉子的真實面積，兩張相同像素面積的照片可能來自不同大小、不同拍攝距離的葉片。把所有真實長度放大一倍，面積便乘四。沒有長度標準，單看輪廓不能確定面積。}{Turn the choice cards over and read one piece of evidence that could overturn each proposal. To estimate a leaf's physical area, identical pixel areas could come from different leaf sizes at different camera distances. Doubling all physical lengths multiplies area by four. An outline without a length reference cannot identify the area.}
+\Pair{若只研究形狀，可考慮長寬比。兩個長度同乘一個比例，商仍相同，前提是相片沒有令兩個方向出現不同比例的變形。若另須估計葉片質量，長寬比仍欠缺把形狀連到質量的資料。先分清題目哪些部分可答，才把通過初選的甲乙兩題放上同一量尺。}{For shape alone, consider the length-to-width ratio. A common scale factor cancels, provided the photograph does not distort the two directions differently. A mass estimate still needs evidence connecting shape to mass. Identify which parts of the brief are answerable before placing two feasible options A and B on the same scale.}
+\begin{align}
+ S_A&=4w+2(1-w)=2+2w,\\
+ S_B&=2w+5(1-w)=5-3w,\\
+ S_A-S_B&=5w-3 .
+\end{align}
+\Pair{差值為正才選甲。當資料權重由 $0.7$ 減至 $0.5$，差值由 $0.5$ 變成 $-0.5$。選擇反轉的原因是甲在資料上領先兩分，乙在核對上領先三分。若隊員只能同意 $0.5\le w\le0.7$，應把區間跨過打和點這件事寫進選題卡，列出最值得補查的資料。}{Choose A when the difference is positive. Reducing the data weight from $0.7$ to $0.5$ changes the gap from $0.5$ to $-0.5$. A leads by two on data while B leads by three on checking. If the team can agree only on $0.5\le w\le0.7$, state that the interval straddles the tie and identify which evidence is most worth obtaining.}
+\Cue{例二再探　同一天與同一室日}{Sharing a day and sharing a room-day}
+\Pair{把格子逐個讀成「日期在前，房間在後」。例如 X 在周二用 B 室，記作 $(2,\mathrm{B})$。Y 在周三也用 B 室，記作 $(3,\mathrm{B})$。核對房間容量時兩者可以共存。若只留下 B 這個字母，便會憑空製造一次衝突。}{Read each cell with date first and room second. X uses B on Tuesday, recorded as $(2,\mathrm{B})$. Y also uses B on Wednesday, recorded as $(3,\mathrm{B})$. Both reservations coexist. Dropping the dates and retaining only B would invent a clash.}
+\begin{center}
+\small\setlength{\tabcolsep}{7pt}
+\begin{tabular}{l c c c}
+\toprule
+日期 / Day & 活動組 / Groups & 組數 / Count & 可能接觸 / Pairs\\
+\midrule
+一 / Mon & X & 1 & 0\\
+二 / Tue & X, Y, Z & 3 & XY, XZ, YZ\\
+三 / Wed & Y & 1 & 0\\
+\bottomrule
+\end{tabular}
+\end{center}
+\Pair{改查可能接觸時，先把每組房間資料遮起來。周二 X 可配 Y、Z，Y 還可配 Z，已經配過的組合不再重算。這給出三對。即使房間之間互不相通，這個按日計分的結果仍會是三。因此向讀者解釋時應說明時段有多粗。}{For possible contacts, cover up each group's rooms. On Tuesday X can pair with Y or Z and Y can still pair with Z. No pair is counted again. This gives three pairs, even if the rooms have no connecting routes. State the time resolution when explaining this score to a reader.}
+% LAB
+\Cue{逐行追蹤　同一張表的兩個投影}{Trace two views of the same timetable}
+\Pair{\texttt{slots} 是字典，以組名查找預約清單。\texttt{slots.values()} 只取三份清單。產生 \texttt{keys} 的兩個 \texttt{for} 由左至右讀，先取一組，再逐項取該組的日期和房間。X 貢獻兩項，Y 兩項，Z 一項。轉成集合後若仍有五項，表示沒有重複室日。}{The dictionary \texttt{slots} maps group names to reservation lists. \texttt{slots.values()} selects just those lists. Read the two \texttt{for} clauses building \texttt{keys} from left to right. Take a group, then its individual date and room entries. X contributes two, Y two and Z one. Five entries remain after conversion to a set if no room-day repeats.}
+\Pair{建立 \texttt{days} 時，\texttt{t, room} 把每對值拆開，集合只保留 \texttt{t}。於是依次得到 $\{1,2\}$、$\{2,3\}$、$\{2\}$。\texttt{combinations(days,2)} 每次取兩組日期集合。\texttt{a \& b} 只保留兩邊都有的日子。三次交集都只有周二，長度加起來是三。}{When building \texttt{days}, \texttt{t, room} unpacks each pair and the set retains only \texttt{t}. The results are $\{1,2\}$, $\{2,3\}$ and $\{2\}$. Each pass of \texttt{combinations(days,2)} selects two day sets. The intersection \texttt{a \& b} keeps only common dates. Each of three intersections contains Tuesday alone, giving total length three.}
+\Pair{另一條路徑用 \texttt{t in s} 問今天是否在該組的日期集合內。\texttt{sum} 把真值計作一，假值計作零。用 \texttt{//2} 除以二之前，相鄰兩整數的積必為偶數。核對通過便印出 \texttt{[1, 3, 1] 3}。}{The other path uses \texttt{t in s} to ask if the current date belongs to each group. In \texttt{sum}, true counts as one and false as zero. The product of consecutive integers is even before integer division by \texttt{//2}. Passing the check prints \texttt{[1, 3, 1] 3}.}
+\Pair{把周二 Z 的房間改成 B。五項預約只剩四個不同的鍵，首個 \texttt{assert} 便會中止執行。日期集合沒有改變。若只靠兩種接觸算法一致來驗收，這個錯誤便會漏過。}{Change Tuesday's room for Z to B. Only four distinct keys remain among five reservations, stopping the program at the first \texttt{assert}. The day sets are unchanged. Agreement of the two contact calculations alone would miss the error.}

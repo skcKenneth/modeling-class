@@ -1,0 +1,24 @@
+\begin{tikzpicture}[font=\small\sffamily,text=Ink,>=stealth]
+\begin{scope}[x=1.78cm,y=.94cm]
+ \foreach \q in {0,1,2,3}{
+  \draw[Rule] (0,\q)--(3.06,\q);
+  \node[left] at (0,\q){\q};
+ }
+ \draw[Ink,->] (0,0)--(3.23,0);
+ \draw[Ink,->] (0,0)--(0,3.55);
+ \node[rotate=90] at (-.52,1.75){人數 / People};
+ \foreach \t/\n/\leftover in {0/3/1,1/2/1,2/1/0}{
+  \draw[Ink,thick,fill=Paper] ({\t+.14},0) rectangle ({\t+.46},\n);
+  \draw[Accent,thick,fill=Accent!32!white] ({\t+.54},0) rectangle ({\t+.86},\leftover);
+  \node[above] at ({\t+.3},\n){\n};
+  \node[above] at ({\t+.7},\leftover){\leftover};
+  \node[below] at ({\t+.5},0){\t};
+ }
+ \node at (1.5,-.77){模擬時段 / Simulated slot};
+\end{scope}
+\draw[Ink,thick,fill=Paper] (6.14,2.65) rectangle (6.67,3.05);
+\node[anchor=west] at (6.87,2.85){新到 / New arrivals};
+\draw[Accent,thick,fill=Accent!32!white] (6.14,1.72) rectangle (6.67,2.12);
+\node[anchor=west] at (6.87,1.92){服務後 / Left in line};
+\node[anchor=west,align=left] at (6.06,.6){先到再服務，每格最多兩人\\Arrive before service\\Capacity 2 people per slot};
+\end{tikzpicture}

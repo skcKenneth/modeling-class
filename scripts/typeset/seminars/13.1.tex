@@ -1,0 +1,83 @@
+\Cue{例一再探　用殘差回查比例係數}{Verify the scale estimate using residuals}
+\Pair{先蓋住計算機的答案。模擬量尺提供兩個體積指標 $X$，單位為立方厘米，另有兩筆磅秤讀數 $W$，單位為克。假定預測直線通過原點，先為每一列補上 $X^2$ 和 $XW$。表內最後兩欄留到求得係數後才填。}{Cover the calculator result first. The simulated tape measurements give two volume proxies $X$ in cubic centimetres. The scale gives two masses $W$ in grams. Assume a line through the origin. Add $X^2$ and $XW$ to each row and leave the final two columns blank until the coefficient has been determined.}
+\begin{center}
+\small\setlength{\tabcolsep}{8pt}
+\begin{tabular}{c r r r r r r}
+\toprule
+魚 / Fish & $X$ & $W$ & $X^2$ & $XW$ & $\widehat W$ & $e$\\
+\midrule
+A & 1 & 3 & 1 & 3 & 2.1 & $+0.9$\\
+B & 3 & 6 & 9 & 18 & 6.3 & $-0.3$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\Pair{由兩個乘積欄得到 $a=(3+18)/(1+9)=2.1$ 克／立方厘米。把係數乘回每一筆 $X$，再以實測減預測，第一尾低估 $0.9$ 克，第二尾高估 $0.3$ 克。若把殘差次序倒過來，平方和仍相同，圖上高估及低估的意思卻會交換。}{The two product columns give $a=(3+18)/(1+9)=2.1$ grams per cubic centimetre. Multiply each $X$ by the coefficient and subtract the prediction from the observation. The first fish is underestimated by $0.9$ g and the second overestimated by $0.3$ g. Reversing the residual convention leaves the squared loss unchanged while exchanging the meanings of positive and negative marks.}
+\Pair{這個模型沒有截距，應驗算的是加權和 $1(0.9)+3(-0.3)=0$。普通殘差和仍是 $0.6$ 克。再把係數暫改為 $2.1+d$，把新殘差寫成原殘差減去 $dX$，便能直接核對最小值。}{There is no intercept, so check the weighted sum $1(0.9)+3(-0.3)=0$. The unweighted residual sum is still $0.6$ g. Temporarily move the coefficient to $2.1+d$. Each new residual is the old one minus $dX$, giving a direct check of the minimum.}
+\begin{align}
+S(2.1+d)&=(0.9-d)^2+(-0.3-3d)^2\\
+        &=0.90+(-1.8+1.8)d+(1+9)d^2\\
+        &=0.90+10d^2 .
+\end{align}
+\Pair{試 $d=0.1$ 和 $d=-0.1$，兩次平方和都是 $1.00$ 平方克。這兩點檢查的是求解步驟。若要評估新魚隻，仍需把係數鎖定後才去量度及核對另一批魚。}{Try $d=0.1$ and $d=-0.1$. Both give a squared loss of $1.00$ square gram. These checks concern the calculation. To evaluate prediction on new fish, freeze the coefficient and obtain a separate set of measurements.}
+
+\Cue{例二再探　量度範圍跨過分界時怎樣寫建議？}{What if measurement uncertainty spans a ranking boundary?}
+\Pair{把模擬的兩個預測 $43$ 和 $49$ 公斤畫在數線上。若真實重量是 $z$，兩案的誤差量就是 $z$ 到這兩點的距離。把兩段距離平方相減，可以不用逐段拆開絕對值。}{Mark the two simulated forecasts, $43$ and $49$ kg, on a number line. At a true mass $z$, the absolute errors are distances from $z$ to the two marks. Subtracting the squared distances avoids splitting each absolute value into cases.}
+\begin{align}
+(z-43)^2-(z-49)^2
+&=\big[(z-43)-(z-49)\big]\big[(z-43)+(z-49)\big]\\
+&=6(2z-92)=12(z-46).
+\end{align}
+\Pair{兩個距離都非負，平方後的大小次序不變。當 $z<46$，第一案較近。若 $z>46$，第二案較近。以 $45\pm2$ 表示的範圍是 $[43,47]$ 公斤，包含兩種排名。}{Both distances are nonnegative, so squaring preserves their order. Below $46$ the first forecast is closer. Above $46$ the second is closer. The reading $45\pm2$ gives the interval $[43,47]$ kg, containing both rankings.}
+\begin{center}
+\small\setlength{\tabcolsep}{8pt}
+\begin{tabular}{r r r l}
+\toprule
+$z$ (kg) & $|z-43|$ & $|z-49|$ & 較近 / Closer\\
+\midrule
+43 & 0 & 6 & 甲 / A\\
+45 & 2 & 4 & 甲 / A\\
+46 & 3 & 3 & 平手 / Tie\\
+47 & 4 & 2 & 乙 / B\\
+\bottomrule
+\end{tabular}
+\end{center}
+\Pair{紀錄可以寫「在中心讀數下，甲的偏差少兩公斤。量度範圍包括反轉位置，先以校準過的磅秤重測。」若重測仍以 45 公斤為中心，誤差半寬需小於一公斤，整段才會落在 46 左邊。}{A defensible note reads, “At the central reading A has two kilograms less error. The uncertainty interval contains a reversal, so remeasure with a calibrated scale.” If the new reading stays centred at 45 kg, its half-width must be less than one kilogram for the entire interval to fall below 46.}
+
+% LAB
+\Cue{程式追蹤　五個試算位置如何出現在同一條曲線？}{How do the five trial coefficients sit on one curve?}
+\Pair{程式換用三筆新的模擬資料。第一輪先檢查兩個清單的列數和次序。函式 \texttt{zip(x, mass)} 按位置配對，故第一對是 $(2,8)$。若一個清單提前結束，配對也會提早結束。實際專題要在配對前核對識別碼和長度。}{The code switches to three new simulated records. First check the count and order of both lists. The function \texttt{zip(x, mass)} pairs entries by position, so the first pair is $(2,8)$. If either list ends early the pairing stops. In an investigation check identifiers and lengths before pairing.}
+\begin{center}
+\small\setlength{\tabcolsep}{9pt}
+\begin{tabular}{r r r r r}
+\toprule
+$X$ & $W$ & $X^2$ & $XW$ & $W^2$\\
+\midrule
+2 & 8  & 4  & 16  & 64\\
+3 & 15 & 9  & 45  & 225\\
+6 & 23 & 36 & 138 & 529\\
+\midrule
+\multicolumn{2}{l}{合計 / Total} & 49 & 199 & 818\\
+\bottomrule
+\end{tabular}
+\end{center}
+\Pair{程式中的 \texttt{A} 和 \texttt{B} 分別累加到 49 和 199，故 \texttt{fit} 等於 $199/49$ 的浮點近似。只有當全部輸入都是零時，平方和 \texttt{A} 才會為零。這時程式在除法前停止，提醒使用者這一批量度不能定出斜率。}{The accumulators \texttt{A} and \texttt{B} reach 49 and 199. Thus \texttt{fit} is the floating-point approximation of $199/49$. For these nonempty data the squared sum \texttt{A} vanishes only if every input is zero. The program then stops before division because these measurements cannot determine a slope.}
+\begin{align}
+S(a)&=49a^2-398a+818\\
+&=49\left(a-\frac{199}{49}\right)^2+\frac{481}{49}.
+\end{align}
+\Pair{迴圈令 \texttt{level} 依次位於最低點左右各一個單位、半個單位及最低點本身。將偏移量 $d$ 代入 $S=481/49+49d^2$，便能在程式執行前預測圖上的對稱。}{The loop places \texttt{level} at offsets of one unit, half a unit and zero around the minimum. Substitute each offset $d$ into $S=481/49+49d^2$ to predict the symmetry before running the program.}
+\begin{center}
+\small\setlength{\tabcolsep}{7pt}
+\begin{tabular}{r r r r}
+\toprule
+偏移 / Offset $d$ & \texttt{level} & $49d^2$ & \texttt{loss} ($\mathrm{g}^2$)\\
+\midrule
+$-1$   & 3.0612 & 49    & 58.8163\\
+$-0.5$ & 3.5612 & 12.25 & 22.0663\\
+$0$    & 4.0612 & 0     & 9.8163\\
+$0.5$  & 4.5612 & 12.25 & 22.0663\\
+$1$    & 5.0612 & 49    & 58.8163\\
+\bottomrule
+\end{tabular}
+\end{center}
+\Pair{只把最後一尾的 23 克改成 24 克，$A$ 不變，$B$ 增加 $6(24-23)=6$，最低點右移 $6/49$。這是再擬合。若只改核對資料，最低點本身不應移動。保留兩次輸出，在表頭註明改動的是哪一批資料。}{Changing only the last mass from 23 to 24 g leaves $A$ fixed but raises $B$ by $6(24-23)=6$, moving the minimum right by $6/49$. This is a refit. A change confined to check records should leave the fitted minimum in place. Keep both outputs and identify the data split that changed.}

@@ -1,8 +1,8 @@
 {
   "3.1": {
     "predict": [
-      "W1 的四筆計時還缺一筆。若漏記者可能等了 0 至 180 秒，預測哪個秒數會令四人的平均剛好等於已記錄者的平均。",
-      "W1 still lacks one of four readings. Suppose the missing wait lies between 0 and 180 seconds. Predict the value that makes the full mean equal the recorded mean."
+      "W1 四人的等候時間依次為 0、60、未知、120 秒。漏記者可能等了 0 至 180 秒。預測哪個秒數會令四人的平均剛好等於已記錄者的平均。",
+      "The four W1 waits are 0, 60, unknown and 120 seconds. The missing wait lies between 0 and 180 seconds. Predict the value that makes the full mean equal the mean of the three recorded waits."
     ],
     "baseline": [
       "原程式印出 `seconds 180 records 3` 和 `mean 60.0`。已記錄的零照計一人。現在保留 W1 的第三行為未知，另用一張假設清單逐項試算。",

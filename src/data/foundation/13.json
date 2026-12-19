@@ -1,0 +1,506 @@
+[
+  {
+    "id": "13.1",
+    "title": [
+      "求解、驗證與敏感度",
+      "Solutions, validation and sensitivity"
+    ],
+    "lead": [
+      "第 12 章交來兩套模型。程式列出一個較小的誤差，組員便想寫「已驗證」。若同一份資料既用來調參，也用來宣告勝負，這句話還缺了甚麼？",
+      "Chapter 12 left you with two models. A smaller error appears on screen and a classmate wants to write ‘validated’. If the same records set the parameters and decide the winner, what is missing?"
+    ],
+    "explore": [
+      "取兩張紙，一張寫「算得對嗎」，另一張寫「用得上嗎」。把手算一列、換算厘米、檢查新一批魚、改變量尺刻度、重跑程式分到兩張紙。哪些檢查還需要新資料？",
+      "Label two sheets ‘Was it calculated correctly?’ and ‘Does it work for this use?’ Sort a hand calculation, a centimetre conversion, a fresh fish sample, a changed ruler scale and a rerun. Which checks require new data?"
+    ],
+    "theory": [
+      [
+        "由研究計劃找回單位、適用對象、基準、兩模型及評分規則。在讀取核對值前凍結版本。求解時記下目標、允許的參數範圍和失敗條件。若所有輸入都為零，便沒有足夠資訊校準比例係數。",
+        "Retrieve units, intended population, baseline, both models and scoring rules from the proposal. Freeze them before reading check values. Record the objective, parameter domain and failure conditions. All-zero inputs provide no information for calibrating a scale coefficient."
+      ],
+      [
+        "以魚重為例，量到長度 $L$ 和圍度 $G$（厘米），預測重量 $W$（克）。若形狀比例穩定，體積會隨長度的三次方改變。用 $X$ 代表某個體積指標，再以 $\\hat W=aX$ 擬合。$a$ 的單位是克／立方厘米，數值還包含形狀比例。",
+        "For a fish, measure length $L$ and girth $G$ in centimetres and predict mass $W$ in grams. If shape proportions stay fixed, volume scales with length cubed. Let $X$ stand for a volume proxy and fit $\\hat W=aX$. The coefficient has units of grams per cubic centimetre and includes a shape factor."
+      ],
+      [
+        "程式核對可用手算、小型已知答案及邊界輸入。模型驗證則要在預留魚隻逐一比較實測和預測，標示是否超出原有尺寸範圍。殘差一律採 $e_i=W_i-\\hat W_i$。報 MAE 之外，亦要找出最差一尾及誤差方向。",
+        "Verify the program with hand calculations, small known cases and boundary inputs. Validate the model against reserved fish, noting dimensions outside the fitted range. Use residual $e_i=W_i-\\hat W_i$. Alongside MAE identify the worst fish and the direction of its error."
+      ],
+      [
+        "敏感度分析一次只改一項。把量尺偏差同時加在所有核對輸入，是一個共同偏移情境。若只改一尾，測的是另一種失誤。兩者均要說明有沒有重新擬合，並保留原結果。",
+        "Change one input assumption at a time. Applying one ruler offset to all check inputs models a shared shift. Changing one fish addresses a different mistake. State whether coefficients were refitted and keep the original results."
+      ]
+    ],
+    "proof": [
+      [
+        "以訓練資料最小化 $S(a)=\\sum(W_i-aX_i)^2$。展開後二次項係數是 $A=\\sum X_i^2$，一次項係數是 $-2B$，其中 $B=\\sum X_iW_i$。",
+        "Minimise training loss $S(a)=\\sum(W_i-aX_i)^2$. Expansion gives quadratic coefficient $A=\\sum X_i^2$ and linear coefficient $-2B$, where $B=\\sum X_iW_i$."
+      ],
+      [
+        "當 $A>0$，配方得 $S(a)=A(a-B/A)^2+\\sum W_i^2-B^2/A$。最後兩項與 $a$ 無關，故唯一最低點是 $a=B/A$。這保證訓練平方和最小。是否適合新魚隻，要按預先指定的指標另查。",
+        "For $A>0$, completing the square gives $S(a)=A(a-B/A)^2+\\sum W_i^2-B^2/A$. The final terms are constant in $a$, so $a=B/A$ uniquely minimises training squared error. Suitability for new fish requires the prespecified checks."
+      ]
+    ],
+    "concepts": [
+      {
+        "name": [
+          "把求解寫成可核對的過程",
+          "Make the solution auditable"
+        ],
+        "example": [
+          "模擬體積指標 $X=(1,3)$，重量 $(3,6)$ 克。$A=10,B=21$，所以 $a=2.1$。預測 (2.1,6.3)，殘差 (0.9,−0.3)。檢查 $\\sum X_i e_i=0.9-0.9=0$，與求解式相符。",
+          "Simulated proxies $X=(1,3)$ and masses (3,6) grams give $A=10,B=21$, hence $a=2.1$. Predictions (2.1,6.3) give residuals (0.9,−0.3). Check $\\sum X_i e_i=0.9-0.9=0$ against the fitting equation."
+        ],
+        "now": {
+          "prompt": [
+            "模擬 $X=(2,4)$ 立方厘米，重量為 (7,11) 克。求通過原點的最小平方係數與兩個殘差。用殘差加權和驗算，再預測 $X=5$ 並判斷是否外推。",
+            "For simulated $X=(2,4)$ cubic centimetres and masses (7,11) grams, estimate the through-origin coefficient and both residuals. Check their weighted sum. Predict at $X=5$ and assess extrapolation."
+          ],
+          "hint": [
+            "先列 $X_i^2$ 與 $X_iW_i$。",
+            "Tabulate $X_i^2$ and $X_iW_i$."
+          ]
+        },
+        "later": {
+          "prompt": [
+            "同一形狀模型用厘米量長度，$W=0.024L^3$ 克。有人改用毫米，仍代入 0.024。以長 15 厘米核對錯誤倍數，推導以毫米記錄應用的係數。",
+            "A shape model uses $W=0.024L^3$ grams with centimetres. A user switches to millimetres and keeps 0.024. For a 15 cm fish find the error factor and derive the millimetre coefficient."
+          ],
+          "hint": [
+            "先寫兩種長度讀數的關係，再取三次方。",
+            "Relate the length readings before cubing."
+          ]
+        },
+        "repair": {
+          "prompt": [
+            "訓練輸入都是 0，兩個實測為 5、8。對 $\\hat y=ax$，分別代入 $a=1,9$ 算平方和。程式應回報哪個問題？",
+            "Both training inputs are zero with observations 5 and 8. For $\\hat y=ax$, calculate squared loss at $a=1,9$. What should the program report?"
+          ],
+          "hint": [
+            "有沒有一項預測會隨 $a$ 改變？",
+            "Does any prediction change with $a$?"
+          ]
+        },
+        "stretch": {
+          "prompt": [
+            "三點 $(1,2),(2,4),(3,12)$ 擬合 $y=ax$。求全樣本係數，再只用首兩點求係數，分別預測 $x=4$。可否因結果差很遠便刪去第三點？設計一個查核。",
+            "Fit $y=ax$ to $(1,2),(2,4),(3,12)$ and then to only the first two. Predict at $x=4$ both ways. Does a large difference justify deleting point three? Design a check."
+          ],
+          "hint": [
+            "先分開記錄影響力及量度錯誤。",
+            "Record influence separately from measurement error."
+          ]
+        }
+      },
+      {
+        "name": [
+          "把敏感度轉成決策條件",
+          "Translate sensitivity into a decision condition"
+        ],
+        "example": [
+          "兩個模擬方案估一批魚重為 43 和 49 公斤。若實測為 45，第一案誤差較小。實測升至兩預測的中點 46 時兩者平手，再高便換第二案。若儀器讀數為 $45\\pm2$，排序會隨真值改變。",
+          "Two simulated plans estimate a batch at 43 and 49 kg. At 45 the first is closer. The midpoint 46 ties them and above it the second wins. If the reading is $45\\pm2$, the ranking depends on the unknown true value."
+        ],
+        "now": {
+          "prompt": [
+            "兩模型預測某批 68、78 公斤。量度紀錄為 $71\\pm3$ 公斤。求按絕對誤差排名的分界，檢查排名是否在全段一致，提出應補做的量度。",
+            "Models predict 68 and 78 kg for a batch. The reading is $71\\pm3$ kg. Find the boundary for ranking by absolute error, test stability throughout the interval and propose a remeasurement."
+          ],
+          "hint": [
+            "將真值寫成變數，比較它到兩點的距離。",
+            "Treat truth as a variable and compare its distances."
+          ]
+        },
+        "later": {
+          "prompt": [
+            "用第 12 章的模擬收穫模型 $G(N)=rN(1-N/K)$。若 $K=160$ 噸、定額為 14 噸／年，求仍有正平衡的最低 $r$。在 $r=0.32$ 和 0.40 時分別檢查，說明臨界值的風險。",
+            "Use Chapter 12 growth $G(N)=rN(1-N/K)$. With $K=160$ tonnes and quota 14 tonnes per year, find the least $r$ admitting positive equilibrium. Check 0.32 and 0.40 and explain risk at the boundary."
+          ],
+          "hint": [
+            "把最大自然增長和定額直接比較。",
+            "Compare peak natural growth with quota."
+          ]
+        },
+        "repair": {
+          "prompt": [
+            "實測為 (13,19) 克，預測為 (17,15)。求平均殘差與平均絕對誤差。若只報第一項，會漏掉甚麼？",
+            "Observations (13,19) grams have predictions (17,15). Find mean residual and mean absolute error. What would the first hide?"
+          ],
+          "hint": [
+            "取絕對值和相加的先後次序不同。",
+            "Take absolute values before averaging for the second measure."
+          ]
+        },
+        "stretch": {
+          "prompt": [
+            "甲在常態及壓力情境的損失是 (2,17)，乙為 (8,9)。若壓力情境權重為 $p$，求加權損失排名的反轉點。比較按最差情境決定及 $p=0.2$ 時的選擇，解釋權重來源。",
+            "Losses in normal and stress scenarios are A (2,17) and B (8,9). With stress weight $p$, find the reversal in weighted loss. Compare worst-case selection with $p=0.2$ and explain how the weight could be justified."
+          ],
+          "hint": [
+            "普通情境的權重是 $1-p$。",
+            "Normal conditions carry weight $1-p$."
+          ]
+        }
+      }
+    ],
+    "capstone": {
+      "prompt": [
+        "五尾模擬魚的 (長度厘米,圍度厘米,重量克) 為 (12,6,54)、(16,8,128)、(20,9,162)、(18,7,96)、(24,11,255)。只用首三尾最小平方擬合 $W=cG^3$ 和 $W=kGL^2$，另用末筆訓練重量作固定基準。後兩尾逐一核對，以 MAE 排名並報最大絕對誤差。若兩尾核對魚的圍度讀數同時加 0.5 厘米，保持係數不變，排名會否改變？交手算、程式、適用範圍和建議。",
+        "Five simulated fish have (length cm, girth cm, mass g) of (12,6,54), (16,8,128), (20,9,162), (18,7,96), (24,11,255). Fit $W=cG^3$ and $W=kGL^2$ by least squares on the first three only. Use the last training mass as a fixed baseline. Check each remaining fish, rank by MAE and report worst absolute error. Does ranking change when both check girths rise by 0.5 cm without refitting? Submit a hand check, code, scope and recommendation."
+      ],
+      "hint": [
+        "兩個模型各自先製作一欄體積指標。排名前保留足夠小數。",
+        "Make a separate proxy column for each model. Retain precision until ranking."
+      ]
+    },
+    "code": "x = [2, 3, 6]\nmass = [8, 15, 23]\nA = sum(v*v for v in x)\nB = sum(v*w for v, w in zip(x, mass))\nif A == 0:\n    raise ValueError(\"No variation from zero\")\nfit = B / A\nprint(\"coefficient\", fit)\nfor level in [fit - 1, fit - 0.5, fit, fit + 0.5, fit + 1]:\n    loss = sum((w-level*v)**2 for v, w in zip(x, mass))\n    print(\"xy\", round(level, 4), round(loss, 4))",
+    "lab": [
+      "模擬體積指標的單位為立方厘米，重量為克。橫軸為係數，縱軸為訓練平方和（平方克）。先預測最低點，再改最後一筆重量。若把輸入全改為零，應有甚麼訊息？",
+      "Simulated proxies are in cubic centimetres and mass in grams. Plot coefficient against training squared error in square grams. Predict the minimum and then change the final mass. What message should appear for all-zero inputs?"
+    ],
+    "check": [
+      "把第 12 章個人計劃加上求解、手算核對、預留情境與一項反轉條件。記錄模型與輸入版本，另寫哪項結論仍然缺乏獨立證據。",
+      "Extend your Chapter 12 proposal with a solution, hand check, reserved scenario and a reversal condition. Record model and data versions and identify a conclusion still lacking independent support."
+    ]
+  },
+  {
+    "id": "13.2",
+    "title": [
+      "圖表、摘要與完整論證",
+      "Figures, abstracts and the complete argument"
+    ],
+    "lead": [
+      "想像評閱者先看到一張沒有單位的折線圖，圖下只寫「模型有改善」。請你替他寫下第一個要追問的問題。哪一個數字可以直接回答？",
+      "Imagine a reader seeing a line chart without units and a caption saying only that the model improved. Write the reader’s first question. Which number could answer it directly?"
+    ],
+    "explore": [
+      "把第 13.1 課的一項數值結論抄到紙上，交給同伴找出支撐它的計算列。禁止口頭補充。記錄他在哪一步找不到資料，然後只改標題、欄名、圖例或圖說，再試一次。",
+      "Give a peer one numerical conclusion from 13.1 and ask them to locate its supporting calculation. Give no verbal hints. Record any point where the evidence is hard to find. Revise only titles, labels, legends or captions and try again."
+    ],
+    "theory": [
+      [
+        "先替讀者安排路線。標題及摘要指出決策和結果。正文依次交代問題、資料與假設、符號、模型和求解、核對和敏感度、結論及限制。參考資料與程式附錄讓人找到原表和重跑方法。每個子問題都要有明確回答。",
+        "Plan a route for readers. Title and abstract name the decision and result. The body covers the question, data and assumptions, notation, models and solutions, checks and sensitivity, conclusions and limits. References and a code appendix lead to original data and reproduction steps. Answer every subquestion."
+      ],
+      [
+        "若想看誤差方向，用實測減預測作縱軸，畫出零線。若比較兩法的絕對誤差，用同一刻度、同一批核對個案。時間序列要按年排列，無次序的個體不要用折線暗示先後。圖例加入形狀或線型，黑白列印也能辨認。",
+        "For error direction, plot observed minus predicted with a zero line. Compare absolute errors on a common scale for the same cases. Order time series by year. Avoid lines suggesting an order among unrelated individuals. Add markers or line styles so a monochrome print remains readable."
+      ],
+      [
+        "圖說交代對象、時間、資料來源、單位和最重要的對比。表內保留讀者可重算的列，摘要只取關鍵值。欄名區分百分比與百分點，圖號和表號分開。若用 LaTeX，把識別標記放在圖說後，以交叉引用連回正文。",
+        "Captions specify population, period, source, units and the main comparison. Keep enough columns for recalculation and reserve the abstract for key numbers. Distinguish percentages from percentage points and number tables separately from figures. In LaTeX place labels after captions and use cross-references in the text."
+      ],
+      [
+        "每段先寫判斷，再指向表列或圖點，用一句話解釋為何數字支持判斷。最後說明限制或何時要改變建議。把「令產量增加」改成能由證據支持的用語，例如「在指定輸入下，模型預測的產量較高」。",
+        "Open each paragraph with a finding, point to a row or plotted mark and explain the connection. Close with a limitation or a condition for changing the action. Match the claim to the evidence. For example, ‘The model predicts higher output for these inputs’ identifies a conditional comparison."
+      ]
+    ],
+    "proof": [
+      [
+        "假設基準誤差為 $A>0$，新法為 $B$。少了多少是 $A-B$，相對減幅是 $(A-B)/A$。乘回原基準便有 $A[1-(A-B)/A]=B$，這一步可用來核對摘要中的百分比。",
+        "Suppose baseline error is $A>0$ and new error is $B$. Absolute reduction is $A-B$ and proportional reduction is $(A-B)/A$. Recover $B$ by $A[1-(A-B)/A]=B$. Use this reversal to audit percentages in the abstract."
+      ],
+      [
+        "若 $A=0$，相對減幅沒有定義，仍能報兩個絕對誤差。若兩個誤差分別來自不同測試集，即使算式可以代入，差別也可能來自個案難度。這是解讀證據時要排除的反例。",
+        "When $A=0$, relative reduction is undefined. Report the two absolute errors. If the errors come from different test sets, the arithmetic may work but case difficulty can explain the difference. Rule out this competing explanation when interpreting evidence."
+      ]
+    ],
+    "concepts": [
+      {
+        "name": [
+          "讓圖表能單獨讀懂",
+          "Make a figure stand alone"
+        ],
+        "example": [
+          "三個模擬時段的預測殘差為 (−3,2,−1) 公斤。圖 1 以時段為橫軸，殘差為縱軸，畫水平零線。圖說可寫「模擬到貨量的逐段殘差（實測減預測，公斤）。首段高估最多，幅度 3 公斤。」",
+          "Simulated shipment residuals are (−3,2,−1) kg. Figure 1 uses period on the horizontal axis and residual on the vertical axis with a zero line. Caption it ‘Simulated delivery residuals by period, observed minus predicted in kg. The largest overprediction was 3 kg in period one.’"
+        ],
+        "now": {
+          "prompt": [
+            "模擬三日實測銷量 (24,18,30) 公斤，預測 (20,23,22)。畫殘差圖，標零線和單位，寫一句指出最大偏差及方向的圖說。",
+            "Simulated daily sales are (24,18,30) kg against forecasts (20,23,22). Plot residuals with a zero line and units. Write a caption identifying the largest error and its direction."
+          ],
+          "hint": [
+            "標出哪一天偏差離零最遠。",
+            "Find the day farthest from zero."
+          ]
+        },
+        "later": {
+          "prompt": [
+            "一顆球離手後在第 1、2、3 秒的高度為 9、12、9 米。畫出通過三點的拋物線 $h=12-3(t-2)^2$，標出原觀察窗。檢查第 4、5 秒的推算，寫出應停止外推的物理條件和圖說警告。",
+            "A ball’s heights at seconds 1, 2 and 3 are 9, 12 and 9 m. Plot $h=12-3(t-2)^2$ through them and mark the observed window. Check seconds 4 and 5. Give the physical stopping rule and a caption warning for extrapolation."
+          ],
+          "hint": [
+            "假設地面高度為零，接觸後另需模型。",
+            "Assume ground level zero. A separate model is needed after contact."
+          ]
+        },
+        "repair": {
+          "prompt": [
+            "一張圖的橫軸是日，縱軸是累計出貨量，單位是箱。標題只寫「結果」，折線由第 2 日的 15 升至第 5 日的 42。為它補一個標題，並算這段期間的平均每天新增量。",
+            "A chart shows cumulative shipments in crates by day, rising from 15 on day 2 to 42 on day 5. Replace the title ‘Results’ and calculate the mean daily increase over that interval."
+          ],
+          "hint": [
+            "先數兩個讀數之間有多少天。",
+            "Count elapsed days between the readings."
+          ]
+        },
+        "stretch": {
+          "prompt": [
+            "圖甲把兩方案合格率 92% 及 96% 畫成由 90% 起步的柱，圖乙用從 0% 開始的柱。比較兩幅圖的柱高比、真正的百分點差和相對改善。另設計一個能看清差距的圖。",
+            "Chart A plots pass rates of 92% and 96% with bars starting at 90%. Chart B starts at 0%. Compare bar-height ratios, the percentage-point gap and relative improvement. Propose a third graphic showing the difference clearly."
+          ],
+          "hint": [
+            "柱高是數值減基線。",
+            "Bar height equals the value minus its baseline."
+          ]
+        }
+      },
+      {
+        "name": [
+          "由一行證據寫成摘要與建議",
+          "Turn one result into an abstract and recommendation"
+        ],
+        "example": [
+          "同一組模擬訂單中，新法把 MAE 從每單 10 元降至 7 元。可寫「以三十張模擬訂單核對，新法的平均絕對誤差降低 30%（表 2）。建議先在同等訂單量下試用，旺季另驗。」這段有範圍、分母、證據位置及下一步。",
+          "For one simulated order set, MAE falls from 10 to 7 currency units per order. Write ‘Across thirty simulated orders, MAE fell 30% (Table 2). Pilot the method at similar volumes and check peak season separately.’ This names the scope, denominator, evidence and next action."
+        ],
+        "now": {
+          "prompt": [
+            "模擬表 3 有 16 個共同核對日。甲的 MAE 是每日 25 箱，乙是 21 箱。乙的最大誤差 46 箱超過 40 箱上限。寫兩句摘要，給相對減幅、採用與否及理由。",
+            "Simulated Table 3 compares 16 common days. A has MAE 25 crates per day and B 21. B’s maximum error of 46 crates exceeds the limit of 40. Write two abstract sentences reporting relative reduction, adoption and reason."
+          ],
+          "hint": [
+            "把平均改善與硬限制放在一起。",
+            "Report average improvement alongside the hard constraint."
+          ]
+        },
+        "later": {
+          "prompt": [
+            "甲在八個晴天的準確率為 88%，乙在另外八個雨天為 82%。初稿寫「甲令準確率提升六成」。找三個問題，重寫一個能由數字支持的句子，交代下一步試驗。",
+            "A scores 88% on eight sunny days and B 82% on eight different rainy days. A draft claims that A caused a 60% improvement. Identify three problems. Rewrite one supported sentence and propose a follow-up test."
+          ],
+          "hint": [
+            "檢查分母、資料範圍和因果用詞。",
+            "Check denominator, coverage and causal language."
+          ]
+        },
+        "repair": {
+          "prompt": [
+            "基準 MAE 為零，新法 MAE 為 2.4 公斤。初稿寫「誤差上升 240%」。解釋失誤，另寫一句含單位的結果。",
+            "Baseline MAE is zero and the new MAE is 2.4 kg. A draft claims a 240% increase. Explain the error and replace it with a result carrying units."
+          ],
+          "hint": [
+            "相對變化要除以哪個數？",
+            "What is the denominator of relative change?"
+          ]
+        },
+        "stretch": {
+          "prompt": [
+            "寫可接收預測函式的程式。對 $(x,y)=(1,5),(2,8),(3,10)$ 和 $f(x)=3x+1$，列出每點的預測、殘差、絕對誤差和平方誤差，另報絕對誤差和、最差誤差與平方和。若剪掉最後一點，哪個摘要數字容易令人誤以為資料沒變？",
+            "Write a program accepting a prediction function. For $(x,y)=(1,5),(2,8),(3,10)$ and $f(x)=3x+1$, report prediction, signed, absolute and squared error per case. Give the absolute sum, worst magnitude and squared sum. Which summaries could hide omission of the last point?"
+          ],
+          "hint": [
+            "表中加一欄個案識別碼，另記樣本數。",
+            "Include case identifiers and the sample count."
+          ]
+        }
+      }
+    ],
+    "capstone": {
+      "prompt": [
+        "香港漁護署 EEB(F)054(a)，PDF 第 121 頁，捕撈產量 2018 至 2022 年為 124000、123000、116000、112000、77200 噸。只用首三年。以最近值為基準，另比訓練平均與通過首末訓練點的直線外推。凍結後預測餘下兩年。畫帶零線的殘差圖、列表列 MAE 與最差偏差。上限由 30000 放寬至 31000 噸，建議會改嗎？交中英摘要、含圖表引用的正文、資料來源、局限與重跑步驟。",
+        "Hong Kong AFCD EEB(F)054(a), PDF page 121, gives capture output of 124000, 123000, 116000, 112000 and 77200 tonnes for 2018–2022. Train only on the first three years. Compare a last-value baseline, training mean and line through the first and last training points. Freeze and forecast the other two years. Plot residuals with a zero line and tabulate MAE and worst error. Does relaxing the worst-error limit from 30000 to 31000 tonnes change your recommendation? Submit a bilingual abstract, referenced figures and tables, source, limits and rerun steps."
+      ],
+      "hint": [
+        "先在表內寫年份、實測與三個已凍結預測，然後才寫建議。",
+        "Start with years, observations and three frozen forecasts before making recommendations."
+      ]
+    },
+    "code": "observed = [14, 17, 12, 22]\nforecast = [12, 16, 15, 16]\nif len(observed) != len(forecast) or not observed:\n    raise ValueError(\"Check matching rows\")\nerrors = []\nfor day, (y, predicted) in enumerate(zip(observed, forecast), 1):\n    e = y - predicted\n    errors.append(e)\n    print(\"xy\", day, e)\nprint(\"absolute sum\", sum(abs(e) for e in errors))",
+    "lab": [
+      "模擬四天的貨箱數。橫軸為日，縱軸為殘差（箱）。先寫圖說，然後把最後一天的預測改成 25。找出圖說中須重寫的字句。若黑白印刷，應如何標示零線？",
+      "Four simulated daily crate counts. Plot days horizontally and residuals in crates vertically. Draft a caption. Change the final forecast to 25 and identify which words need revision. How would a zero line appear in monochrome?"
+    ],
+    "check": [
+      "交一份可逐頁閱讀的個人論文初稿。每個摘要數字連回圖表及原始列。把一個最可能被質疑的判斷寫成反例問題，小心區分實測、推算和模擬。",
+      "Submit a complete personal draft. Trace each abstract number to a figure or table and a source row. Turn a vulnerable claim into a counterexample question. Distinguish observations, estimates and simulations."
+    ],
+    "extension": [
+      [
+        "輸出 PDF 後檢查每個圖表編號、內文引用、符號、字體與單位。縮到一頁看標題層次，再放大到原尺寸檢查負號和小數點。維持中英文的資料版本及四捨五入位數一致。",
+        "After PDF export, inspect numbering, cross-references, notation, fonts and units. View the whole page for hierarchy and actual size for minus signs and decimal points. Match source versions and rounding across languages."
+      ]
+    ]
+  },
+  {
+    "id": "13.3",
+    "title": [
+      "同伴重跑、修訂及答辯",
+      "Peer reproduction, revisions and defence"
+    ],
+    "lead": [
+      "你交出一張圖，同伴在另一部電腦畫出的線看似相同，摘要中的最大誤差卻差一倍。先不要改數字。你要他交回哪一行，才知道應從哪裏查起？",
+      "A peer recreates a graph on another computer. The lines look alike but the maximum error in the abstract differs by a factor of two. Before changing any numbers, which row should you ask for to start tracing the difference?"
+    ],
+    "explore": [
+      "兩人輪流當作者與重跑者。作者只交一次整理好的檔案和說明，在對方首次執行時保持安靜。重跑者記錄指令、輸入筆數及第一個差異。若未找同伴，先在空資料夾自測，紀錄上明確寫「自測」。",
+      "Take turns as author and reproducer. The author hands over one organised package with instructions and stays silent on the first run. The reproducer records the command, row count and first discrepancy. Without a peer, practise in an empty folder and label the record as a self-test."
+    ],
+    "theory": [
+      [
+        "先保留初稿和當時的資料版本。重跑包要有總說明、可分享的輸入或獲准取得步驟、資料字典、環境版本、程式、預期輸出及比對規則。說明應交代從哪個目錄執行、哪個表格會改變及哪些輸入不能公開。",
+        "Preserve the initial draft and its data version. Include a README, shareable inputs or permitted acquisition steps, dictionary, environment version, code, expected outputs and comparison rules. Specify the working directory, affected tables and any inputs that cannot be redistributed."
+      ],
+      [
+        "先比資料鍵、列數、分組、單位和符號，再比逐列數值與摘要。識別碼、整數計數與分類通常要求完全相同。比較浮點量之前，按量度精度訂容許差。若兩個結果跨越決策界線，即使數值很近也要列明。",
+        "Compare keys, counts, splits, units and signs before individual numbers and summaries. Identifiers, counts and categories normally need exact agreement. Set floating-point tolerances in advance using measurement precision. Flag any decision reversal even when numbers are close."
+      ],
+      [
+        "記錄差異時分清程式、輸入、說明和詮釋。逐次只修改一類，重跑全部相關列、圖和摘要。修訂表保留初稿原句、同伴意見、接受或拒絕的理由、新版本和仍未解決的問題。不要把自己的測試填成同伴的紀錄。",
+        "Classify discrepancies as code, input, instructions or interpretation. Change one class at a time and rerun every affected row, figure and abstract. Log the draft wording, peer comment, decision and reason, revised version and unresolved issues. Keep personal tests separate from peer records."
+      ],
+      [
+        "答辯先直接回答質疑，再指一項數值證據，最後交代適用條件與一個會改變結論的情境。重跑相同資料只檢查重現性。有新資料或獨立情境時，另開一欄評估模型是否適用。",
+        "In a defence, answer the objection directly, cite one numerical result and identify a condition or scenario that changes the conclusion. Repeating a run on the same data checks reproduction. Use separate evidence for performance on new data or scenarios."
+      ]
+    ],
+    "proof": [
+      [
+        "若每列預測讀數的差至多為 $\\delta$，且兩次使用同一實測值 $y_i$，則兩次殘差之差的絕對值也至多為 $\\delta$。這是因為相減後 $y_i$ 消去。",
+        "Suppose corresponding predictions differ by at most $\\delta$ and both runs use the same observation $y_i$. Their residuals then differ by at most $\\delta$ because subtracting cancels $y_i$."
+      ],
+      [
+        "由 $|e_i|\\le|e_i-e_i'|+|e_i'|$，交換兩次結果，得絕對誤差之差不超過 $\\delta$。逐列取平均，兩次 MAE 的差也不超過 $\\delta$。反過來不成立，兩列互換可以保持平均不變。",
+        "Use $|e_i|\\le|e_i-e_i'|+|e_i'|$ and exchange the runs. The difference between absolute errors is at most $\\delta$. Averaging gives the same bound for MAE. The converse fails because swapping two rows can preserve the mean."
+      ]
+    ],
+    "concepts": [
+      {
+        "name": [
+          "從第一個差異定位問題",
+          "Locate the first discrepancy"
+        ],
+        "example": [
+          "模擬原表按 A、B、C 列出預測 14、18、22，同伴按 C、A、B 交回 22、14、18。逐行比會誤報三處不同。先驗證鍵沒有重複，再依鍵重排，三筆都相同。",
+          "In a simulated archive, A, B and C have forecasts 14, 18 and 22. A peer sends C, A, B with 22, 14, 18. Position-by-position checking flags three apparent differences. Verify unique keys, reorder by key and all three match."
+        ],
+        "now": {
+          "prompt": [
+            "預期為 A=42、B=55、C=61 公斤。重跑回傳 C=61、B=54、A=42。容許差為 0.2 公斤。按鍵找出第一個真正差異，列兩項要索取的中間紀錄。",
+            "Expected A=42, B=55, C=61 kg. A rerun returns C=61, B=54, A=42. Tolerance is 0.2 kg. Find the first genuine discrepancy by key and request two intermediate records."
+          ],
+          "hint": [
+            "先檢查完整鍵集合。",
+            "Verify the full key set first."
+          ]
+        },
+        "later": {
+          "prompt": [
+            "原輸入有 (甲,8),(乙,10),(丙,12)，重跑輸入為 (甲,8),(乙,10),(乙,12)。兩表筆數與總和相同。寫一個會拒絕後者的檢查，並說明為何不能直接轉成字典。",
+            "Original records are (A,8),(B,10),(C,12). The rerun uses (A,8),(B,10),(B,12). Counts and totals match. Write a check that rejects the latter and explain the risk of converting straight to a dictionary."
+          ],
+          "hint": [
+            "建立字典之前，數每個鍵出現幾次。",
+            "Count each key before constructing a dictionary."
+          ]
+        },
+        "repair": {
+          "prompt": [
+            "同一筆重量在原檔中是 1.35 公斤，重跑表為 1350 克。統一單位後報差額，寫出資料字典應補充的欄位。",
+            "The same mass is 1.35 kg in the original and 1350 g in the rerun. Align units, report the difference and add a dictionary field to prevent confusion."
+          ],
+          "hint": [
+            "兩個單位相差一千倍。",
+            "The unit conversion uses a factor of one thousand."
+          ]
+        },
+        "stretch": {
+          "prompt": [
+            "同一批資料的兩次預測逐列最多相差 0.08。第一次 MAE 是 4.96，合格上限 5。求第二次 MAE 可落入的範圍。用一筆實測與兩個預測構成會改變合格判斷的例子。",
+            "Predictions differ by at most 0.08 per row on identical data. Initial MAE is 4.96 with a pass limit of 5. Bound the second MAE and construct a one-observation example reversing the decision."
+          ],
+          "hint": [
+            "把數值相近和同一決策分開。",
+            "Separate numerical closeness from identical decisions."
+          ]
+        }
+      },
+      {
+        "name": [
+          "修訂時保留能反駁自己的證據",
+          "Preserve counterevidence when revising"
+        ],
+        "example": [
+          "模擬初稿寫「新法每次都較好」。四次核對的誤差差值（舊減新）為 5、1、−2、4。修訂為「四次中三次較小，平均少 2 單位，第三次多 2。」保留第三次原列，答辯時說明還要檢查哪種情況會重現失敗。",
+          "A simulated draft claims the new method always wins. Four old-minus-new error differences are 5, 1, −2 and 4. Revise to ‘Smaller errors in three of four checks, averaging two units less, but two more on check three.’ Keep the third row and identify conditions that could reproduce the failure."
+        ],
+        "now": {
+          "prompt": [
+            "模擬初稿稱「乙的偏差在每個月都較小」。三個月的甲、乙絕對誤差分別為 (12,7,16) 和 (8,9,12) 箱。替初稿寫一條修訂紀錄，指出反例及可保留的平均比較。",
+            "A simulated draft says B’s error is lower every month. Monthly absolute errors are A (12,7,16) and B (8,9,12) crates. Write one revision entry citing a counterexample and the average comparison that still holds."
+          ],
+          "hint": [
+            "同時保留原句、反例及修訂句。",
+            "Keep the original wording, counterexample and revision together."
+          ]
+        },
+        "later": {
+          "prompt": [
+            "初稿在場地甲的六次試驗中節省 30 人分鐘。場地乙的四次試驗反而增加 12 人分鐘。按每次試驗等權及每場地等權計平均節省，分別寫一句答辯，說明能否推廣。",
+            "A draft reports 30 person-minutes saved across six trials at site A. Four trials at B add 12 person-minutes. Compute mean savings under equal trial and equal site weights. Give a defence under each weighting and address generalisation."
+          ],
+          "hint": [
+            "將新增時間記成負節省。",
+            "Record added time as negative savings."
+          ]
+        },
+        "repair": {
+          "prompt": [
+            "重跑指令只寫「按執行」。列出另一位同學至少需要的四項具體資訊，寫一條可執行指令，註明哪些結果尚未驗證。",
+            "The instructions say only ‘press run’. Provide at least four details a peer needs, an executable command and a note about what remains unverified."
+          ],
+          "hint": [
+            "以剛解壓到空資料夾的情況開始。",
+            "Start from a freshly extracted folder."
+          ]
+        },
+        "stretch": {
+          "prompt": [
+            "某方案在測試版本 v1 的 MAE 為 9。作者看過同一批測試誤差後改參數，v2 為 6。有人建議刪掉 v1，並宣稱新資料誤差會同幅減少。計算表面降幅，寫接受或拒絕的理由及重新驗證計劃。",
+            "A method scores MAE 9 on test version v1. After inspecting the same errors the author changes parameters and gets 6 in v2. A suggestion is to discard v1 and claim the same gain on new data. Calculate the apparent reduction, respond to the suggestion and propose a new check."
+          ],
+          "hint": [
+            "哪一批資料已參與改動？",
+            "Which data influenced the revision?"
+          ]
+        }
+      }
+    ],
+    "capstone": {
+      "prompt": [
+        "模擬量測的 (長度厘米,重量克) 依次為 (2,12),(3,30),(4,48),(5,80),(6,112)。初稿宣稱立方模型總較好，但程式曾把全部五點拿來擬合。保留初稿，用首三點分別最小平方擬合 $W=aL^2$ 和 $W=bL^3$，另以最後訓練重量作基準。核對末兩點的 MAE 及最差誤差，將最後一筆實測改為 170 克另測。交可在新資料夾執行的資料、程式、預期輸出、兩語論文、修訂表和反例答辯。自測與真實同伴紀錄分開。",
+        "Simulated measurements (length cm, mass g) are (2,12),(3,30),(4,48),(5,80),(6,112). A draft claims the cubic always wins, but its code fitted all five points. Keep the draft. Use only the first three to fit $W=aL^2$ and $W=bL^3$ by least squares and use the last training mass as a baseline. Check MAE and worst error on the last two. Retest with the final observation changed to 170 g. Submit data, code and expected output runnable in a fresh folder, both language editions, revision log and counterexample defence. Separate self-tests from actual peer records."
+      ],
+      "hint": [
+        "先把擬合列和核對列用識別碼分開，兩個情境的擬合係數應相同。",
+        "Use identifiers to separate fitting from checking. Both scenarios should retain identical fitted coefficients."
+      ]
+    },
+    "code": "import sys\nimport csv\nfrom io import StringIO\n\nraw = \"id,observed,predicted\\nA,34,29\\nB,19,25\\nC,26,23\\n\"\nlocal = \"__file__\" in globals()\nif local and \"--csv\" in sys.argv:\n    from pathlib import Path\n    raw = Path(__file__).with_name(\"demo.csv\").read_text(encoding=\"utf8\")\nrows = list(csv.DictReader(StringIO(raw)))\nids = [row[\"id\"] for row in rows]\nif sorted(ids) != [\"A\", \"B\", \"C\"]:\n    raise ValueError(\"Check row IDs\")\nout = [\"id,residual\"]\nfor i, row in enumerate(sorted(rows, key=lambda r: r[\"id\"]), 1):\n    e = int(row[\"observed\"]) - int(row[\"predicted\"])\n    print(\"xy\", i, e)\n    out.append(row[\"id\"] + \",\" + str(e))\nresult = \"\\n\".join(out)\nprint(result)\nif local and \"--pack\" in sys.argv:\n    from pathlib import Path\n    from zipfile import ZipFile\n    with ZipFile(\"demo-13.3.zip\", \"x\") as z:\n        z.write(Path(__file__), \"rerun.py\")\n        z.writestr(\"demo.csv\", raw)\n        z.writestr(\"expected.csv\", result + \"\\n\")\n        z.writestr(\"README.txt\", \"Python 3.10+  python rerun.py --csv\\n\"\n                   \"Fictional kg data. Compare IDs and residuals exactly.\\n\")",
+    "lab": [
+      "模擬三筆重量。橫軸 1、2、3 對應 A、B、C，縱軸為殘差（公斤）。網頁直接跑內置資料。把程式存成 13.3.py，在空資料夾執行 python 13.3.py --pack。解壓新產生的 demo-13.3.zip，執行 python rerun.py --csv，按鍵核對 expected.csv。",
+      "Three simulated masses. Horizontal indices 1, 2 and 3 represent A, B and C. Residuals are in kg. Run the embedded data online. Save as 13.3.py and run python 13.3.py --pack in an empty folder. Extract demo-13.3.zip and run python rerun.py --csv. Compare keyed rows against expected.csv."
+    ],
+    "check": [
+      "交初稿與定稿、逐條修訂理由、可分享資料、版本與指令、核對結果和個人答辯。請同伴在另一個空資料夾執行並保留原始回覆。未取得回覆時只記自測，標明尚待覆核。",
+      "Submit both drafts, reasons for each change, shareable data, versions and commands, comparison results and your defence. Ask a peer to run in another empty folder and keep the original response. Until then report only self-tests and mark peer review as pending."
+    ],
+    "extension": [
+      [
+        "第二次練習先複製一份 demo.csv，再交換兩列，按鍵核對。另試把一個識別碼改成重複值，保留失敗訊息及原因。--pack 只建立新壓縮檔，若同名檔已存在，改在另一個空資料夾重跑。",
+        "Copy demo.csv before a second test. Swap two rows and compare by key. Then introduce a duplicate identifier and save the error message with a diagnosis. The --pack option creates a new archive only. If the name exists, use another empty folder."
+      ]
+    ]
+  }
+]

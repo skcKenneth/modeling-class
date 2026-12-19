@@ -2,8 +2,8 @@
   "9.1": {
     "theoryIndex": 1,
     "predict": [
-      "焗爐可用時間由四小時縮至三小時，十二個整數組合中還有幾個能做？先圈出要刪的點。",
-      "Oven time falls from four hours to three. Which of the twelve integer pairs must go? Circle them before counting those left."
+      "甲每批一小時，最多兩批。乙每批一小時，最多三批。可以不做。焗爐可用時間由四小時縮至三小時，十二個整數組合中還有幾個能做？先圈出要刪的點。",
+      "Allow an hour per batch, at most two batches of A and three of B. Zero batches are allowed. Oven time falls from four hours to three. Which of the twelve integer pairs must go? Circle them before counting those left."
     ],
     "baseline": [
       "原程式先過濾，再比較利潤。四小時可行的十一個組合中，兩批曲奇加兩批蛋糕賺十元。",
@@ -32,8 +32,8 @@
   "9.2": {
     "theoryIndex": 1,
     "predict": [
-      "放寬至可分批後，如果每批曲奇和蛋糕都賺兩元，會有幾多個最佳點？試在圖上畫出全部。",
-      "With divisible batches and equal profits of two per batch, how many optimal points are there? Sketch the entire set."
+      "兩種每批均用一小時，曲奇最多兩批、蛋糕最多三批，焗爐可用四小時。放寬至可分批後，如果每批曲奇和蛋糕都賺兩元，會有幾多個最佳點？試在圖上畫出全部。",
+      "Each batch needs an hour. There is time for four batches, with limits of two for cookies and three for cakes. With divisible batches and equal profits of two per batch, how many optimal points are there? Sketch the entire set."
     ],
     "baseline": [
       "五個頂點通過所有限制。在原有利潤下，最高等值線只碰到 (2, 2)。以下只轉動等值線。",
@@ -62,8 +62,8 @@
   "9.3": {
     "theoryIndex": 1,
     "predict": [
-      "第一位同學兩棒都較快。如果他在第二棒慢了一秒，最佳安排會否改變？先寫兩個可行次序。",
-      "Runner A is faster on both legs. If A takes one extra second on leg two, will the best assignment change? Write down the two feasible orders."
+      "兩人的（第一棒，第二棒）原用時為 (10,11) 及 (12,16) 秒。每人跑一棒，目標是把總時間減至最短。第一位同學兩棒都較快。如果他在第二棒慢了一秒，最佳安排會否改變？先寫兩個可行次序。",
+      "The two runners initially take (10,11) and (12,16) seconds on legs one and two. Each runs one leg. Minimise the total time. Runner A is faster on both legs. If A takes one extra second on leg two, will the best assignment change? Write down the two feasible orders."
     ],
     "baseline": [
       "次序 (0,1) 表示甲先乙後，用時 10+16 秒。改由乙先甲後則用 12+11 秒。比較的單位是全隊總秒數。",
@@ -92,8 +92,8 @@
   "9.4": {
     "theoryIndex": 3,
     "predict": [
-      "兩條互不共用路段的路線分別需兩分鐘和五分鐘。把快線入口加闊，今日的總運量一定增加嗎？",
-      "Two routes share no roads and take two and five minutes. Must widening the fast entrance increase daily throughput?"
+      "快線的入口及出口每小時各可通過 1、2 車，慢線則為 4、3 車。需求充足。兩條互不共用路段的路線分別需兩分鐘和五分鐘。把快線入口加闊，今日的總運量一定增加嗎？",
+      "Fast-route entry and exit capacities are 1 and 2 vehicles per hour. The slow route allows 4 and 3. Demand is ample. Two routes share no roads and take two and five minutes. Must widening the fast entrance increase daily throughput?"
     ],
     "baseline": [
       "原程式每次確定一個頂點的最短時間，到 T 需兩分鐘。下方保留每段時間，另加每日箱數上限。",
@@ -122,8 +122,8 @@
   "9.5": {
     "theoryIndex": 1,
     "predict": [
-      "多租半小時與多租一小時的淨收益有甚麼不同？先分別假設能做半批，或只能做整批。",
-      "Compare net gains from an extra half-hour and a full hour. Predict once for divisible production and once for whole batches."
+      "焗爐現有四小時，額外租用每小時 1.5 元。甲乙每批各用一小時、分別賺 3、2 元，最多做 2、3 批。多租半小時與多租一小時的淨收益有甚麼不同？先分別假設能做半批，或只能做整批。",
+      "The oven is available for four hours. Extra time costs 1.5 dollars per hour. Each batch takes an hour. A earns 3 dollars with a two-batch cap. B earns 2 with a three-batch cap. Compare net gains from an extra half-hour and a full hour. Predict once for divisible production and once for whole batches."
     ],
     "baseline": [
       "講義曲線允許半批。起初每小時賺三元，兩小時後每小時賺兩元，五小時後再無增加。以下同時檢查整批規則。",

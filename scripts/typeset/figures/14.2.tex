@@ -1,0 +1,24 @@
+\begin{tikzpicture}[font=\small\sffamily,text=Ink]
+\node[anchor=east] at (2.1,2.57){首日 / Day 1};
+\node[anchor=east] at (2.1,1.45){次日 / Day 2};
+\foreach \j in {0,...,19}{
+ \pgfmathsetmacro{\pos}{2.57+.41*\j}
+ \draw[fill=Ink,draw=Ink] (\pos,2.57) ++(-.17,-.3) rectangle ++(.34,.6);
+}
+\foreach \j in {0,...,4}{
+ \pgfmathsetmacro{\pos}{2.57+.41*\j}
+ \ifnum\j<2\relax
+  \draw[fill=Ink,draw=Ink] (\pos,1.45) ++(-.17,-.3) rectangle ++(.34,.6);
+ \else
+  \draw[fill=white,draw=Tone,thick] (\pos,1.45) ++(-.17,-.3) rectangle ++(.34,.6);
+ \fi
+}
+\node[anchor=west] at (10.77,2.57){$80/80$};
+\node[anchor=west] at (10.77,1.45){$8/20$};
+\draw[Ink,fill=Ink] (.48,3.42) rectangle ++(.34,.32);
+\node[anchor=west] at (.92,3.58){成功 / Served};
+\draw[Tone,thick,fill=white] (4.02,3.42) rectangle ++(.34,.32);
+\node[anchor=west] at (4.46,3.58){未成功 / Unserved};
+\node at (10.21,3.58){每格 4 次 / 4 per block};
+\node at (6.15,.46){抽一個請求，還是先抽一天？ / Sample a request, or sample a day first?};
+\end{tikzpicture}

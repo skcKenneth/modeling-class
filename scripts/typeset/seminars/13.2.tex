@@ -1,0 +1,67 @@
+\Cue{例一再探　讀者能否從圖說重畫三個點？}{Can a reader recover three plotted observations?}
+\Pair{示範圖有三個模擬時段，殘差以實際到貨量減預測量，單位為公斤。先想像把報告中的其他段落遮住，只留下圖和圖說。讀者需要知道橫軸是哪幾段、縱軸的正負如何定義，以及哪些數是模擬輸入。}{The example covers three simulated periods. Residuals are actual deliveries minus predictions in kilograms. Imagine hiding the rest of the report and leaving only the figure and caption. Readers need to know which periods appear, how to interpret each sign and which inputs are simulated.}
+\begin{center}
+\small\setlength{\tabcolsep}{8pt}
+\begin{tabular}{c r r l}
+\toprule
+時段 / Period & $e$ (kg) & $|e|$ (kg) & 讀法 / Reading\\
+\midrule
+1 & $-3$ & 3 & 高估 / Overestimate\\
+2 & $+2$ & 2 & 低估 / Underestimate\\
+3 & $-1$ & 1 & 高估 / Overestimate\\
+\bottomrule
+\end{tabular}
+\end{center}
+\Pair{若要示範如何畫，先在三個時段位置標出零，再由零向下量三格、向上量兩格、向下量一格。上下每格代表相同的重量。保留數字標籤，令讀者可以在沒有顏色時核對方向。}{To draw the figure, mark zero at each period. Move down three divisions, up two and down one, using equal weight per division above and below zero. Retain numerical labels so the directions remain verifiable without colour.}
+\begin{center}
+\begin{tikzpicture}[font=\small\sffamily,text=Ink,x=1.62cm,y=.46cm]
+  \foreach \v in {-3,-2,-1,0,1,2}{
+    \draw[Rule] (.42,\v)--(3.55,\v);
+    \node[left] at (.42,\v){$\v$};
+  }
+  \draw[Ink,thick] (.42,0)--(3.55,0);
+  \draw[Ink] (.42,-3.3)--(.42,2.45);
+  \foreach \i/\v in {1/-3,3/-1}{
+    \draw[Tone,thick,densely dashed] (\i,0)--(\i,\v);
+    \fill[Tone] (\i,\v) ++(-2.7pt,-2.7pt) rectangle ++(5.4pt,5.4pt);
+  }
+  \draw[Accent,very thick] (2,0)--(2,2);
+  \fill[Accent] (2,2) circle (2.7pt);
+  \foreach \i in {1,2,3}{\node at (\i,-3.96){$\i$};}
+  \node at (2,-4.95){時段 / Period};
+  \node[rotate=90] at (-.30,-.45){$e$ (kg)};
+  \node[anchor=west,align=left] at (3.93,1.18){模擬到貨量 / Simulated deliveries};
+  \node[anchor=west,align=left] at (3.93,-.42){首段高估 3 公斤\\Period 1 overestimates by 3 kg};
+  \node[anchor=west,align=left] at (3.93,-2.53){次段低估 2 公斤\\Period 2 underestimates by 2 kg};
+\end{tikzpicture}
+\end{center}
+\Pair{圖中的三個點只給了兩個量的差。例如首段的實測和預測可為 $(17,20)$，也可為 $(37,40)$。兩者都有 $e=-3$。故從圖上可以讀出高估幅度，卻無法推算首段總到貨量。若正文需要討論總量，應再列出原始數值。}{The three points supply only differences. For example, the observed and predicted pair in period one could be $(17,20)$ or $(37,40)$. Both yield $e=-3$. The graph supports an overprediction amount but leaves total deliveries undetermined. Include the original values if the argument depends on totals.}
+
+\Cue{例二再探　為摘要中的數字找到原始證據}{Trace every number in the abstract}
+\Pair{回到三十張模擬訂單的例子。假設原表的平均值沒有先取整，基準每單平均絕對誤差 10 元，新法 7 元。把平均乘回同一個訂單數，就能檢查原始總量。}{Return to the thirty simulated orders. Assume the reported means are unrounded. The baseline has mean absolute error 10 currency units per order and the new method 7. Multiplying both means by the same order count reconstructs the corresponding totals.}
+\begin{align}
+D_{\rm base}&=30(10)=300,\qquad D_{\rm new}=30(7)=210,\\
+\frac{D_{\rm base}-D_{\rm new}}{D_{\rm base}}
+&=\frac{300-210}{300}=0.30 .
+\end{align}
+\Pair{分母是原來的誤差總量。將 0.30 乘回 300 得 90，再從 300 減去 90 得 210。這個逆算同時核對表格與摘要。少了 90 元絕對預測誤差，沒有直接證明營運開支少了 90 元。要談開支，還需把預測連到具體下單規則和成本帳。}{The denominator is the original absolute error total. Multiplying 0.30 by 300 gives 90 and subtracting from 300 recovers 210. This inverse calculation checks the table against the abstract. A reduction of 90 in absolute prediction error does not establish a reduction of 90 in operating expenditure. That would require an ordering rule and cost records.}
+\Pair{將段落分成三個動作。先以三十張模擬訂單界定範圍，然後引用比較表寫明每單少 3 元，最後把試用條件限制在相近的訂單量。讀者若質疑旺季，應補充另一批旺季訂單，而非把初稿中的語氣改得更肯定。}{Build the paragraph in three moves. Establish the scope of thirty simulated orders. Cite the table for the reduction of 3 per order. Restrict the trial to similar order volumes. If readers ask about peak season, add a separate peak-season sample before extending the conclusion.}
+
+% LAB
+\Cue{程式追蹤　由每一個點重建圖說}{Rebuild a caption from the plotted points}
+\Pair{這次實驗改用貨箱，單位由公斤改為箱。兩個清單應有相同長度並且非空。程式先檢查這兩項，再用 \texttt{enumerate} 從第 1 日開始編號。配對仍依賴輸入次序，故在有日期欄時應先按日期核對。}{The experiment now uses crates, changing the unit from kilograms. Both lists must be nonempty and equal in length. The program checks these conditions, then uses \texttt{enumerate} to number days from 1. Pairing still relies on input order. When dates are present, align them first.}
+\begin{center}
+\small\setlength{\tabcolsep}{6pt}
+\begin{tabular}{c r r r r}
+\toprule
+日 / Day & 實測 / Actual & 預測 / Forecast & $e$ & $\sum_{j=1}^i |e_j|$\\
+\midrule
+1 & 14 & 12 & $+2$ & 2\\
+2 & 17 & 16 & $+1$ & 3\\
+3 & 12 & 15 & $-3$ & 6\\
+4 & 22 & 16 & $+6$ & 12\\
+\bottomrule
+\end{tabular}
+\end{center}
+\Pair{在第 3 日，\texttt{e} 等於 $12-15=-3$。程式把負號保留在座標，計算總量時才取絕對值。四日的帶符號總和是 $2+1-3+6=6$ 箱，絕對誤差總和則是 $2+1+3+6=12$ 箱。最後一行的 \texttt{absolute sum} 對應表格右下角。}{On day 3, \texttt{e} equals $12-15=-3$. The plotted coordinate keeps its sign. Only the total uses absolute values. The signed sum over four days is $2+1-3+6=6$ crates and the absolute sum is $2+1+3+6=12$ crates. The final \texttt{absolute sum} matches the last cell.}
+\Pair{把最後一個預測由 16 改成 25，只有第 4 日的殘差由 $+6$ 變成 $-3$。新絕對總量為 9 箱，最大偏差出現在第 3 和第 4 日，兩日均為高估。圖說中「第 4 日低估最多」須一併改動。儲存修改前後的圖，標明它們使用不同預測版本。}{Changing the final forecast from 16 to 25 changes only day 4, from $+6$ to $-3$. The new absolute total is 9 crates. Days 3 and 4 tie for the largest magnitude, both overpredictions. A caption naming day 4 as the largest underestimate now requires revision. Save both figures with their forecast versions.}

@@ -1,0 +1,21 @@
+\Pair{評委問「如果計時器不準，你的建議還成立嗎？」先分清兩件事。兩條路線可能共用一個有偏差的起點，也可能各自有不同的終點讀數誤差。兩者對差值的影響不同。}{A judge asks whether the recommendation survives a faulty timer. Two routes might share an offset at the start or have separate reading errors at their finishes. These affect the comparison differently.}
+\Defn{以較短時間為佳。原記錄 $A<B$，差距為 $g=B-A$。修正後的時間記為 $A',B'$，共同修正量為 $c$，各自另有修正 $r_A,r_B$。所有時間量用同一單位。}{Prefer a shorter duration. Given recorded times $A<B$, put $g=B-A$. The corrected times $A',B'$ include a shared shift $c$ and separate corrections $r_A,r_B$. Express all terms in the same time unit.}
+\begin{equation}
+ A'=A+c+r_A,\quad B'=B+c+r_B,\quad
+ |c|\le C,\quad |r_A|\le u,\quad |r_B|\le v .
+\end{equation}
+\Pair{上界 $C,u,v$ 均非負。先假設各範圍內所有組合均可出現，時間保持非負。這個假設只列明要防範的情況，無需給每個情況一個概率。}{The bounds $C,u,v$ are nonnegative. Initially allow every combination in the stated ranges, assuming all durations remain nonnegative. This describes the cases to guard against without assigning probabilities.}
+% DEVELOPMENT
+\Prop{在上述假設下，要令 A 在所有修正下都嚴格較快，且用時不超過限額 $L$，以下兩條件缺一不可，合起來也足夠。}{Under these assumptions, A is strictly faster for every correction and always meets a time limit $L$ exactly when both of the following conditions hold.}
+\begin{equation}
+ g>u+v,\qquad A+C+u\le L.
+\end{equation}
+\Cue{證明}{Proof}
+\Pair{先相減，兩個共同修正量抵消。要令差距最小，應把乙的時間盡量縮短，甲的時間盡量延長。}{Subtract the durations to cancel the common shift. Minimise the gap by shortening B and lengthening A as much as possible.}
+\begin{align}
+ B'-A' &= g+r_B-r_A\ \ge\ g-v-u,\\
+ A' &= A+c+r_A\ \le\ A+C+u .
+\end{align}
+\Pair{兩條件成立便可逐一保證排序與期限。反過來，取 $r_A=u,\ r_B=-v$ 便取到第一行的下界。若差距下界等於零，連嚴格較快也不能承諾。再取 $c=C,\ r_A=u$ 便達到第二行的上界，超時的可能性不能刪去。}{Together the conditions guarantee the ranking and deadline. Conversely $r_A=u,\ r_B=-v$ attains the first bound. Even equality at zero prevents a promise of strict advantage. Choosing $c=C,\ r_A=u$ attains the second bound, so a possible overrun cannot be dismissed. \hfill\(\square\)}
+\Remark{例如 $A=18,B=24,u=1,v=2,C=3$ 分鐘。差距至少三分鐘，但 A 最慢要二十二分鐘。若限時二十一分鐘，就要把「保證較快」和「保證準時」分開報告。若儀器令某些極端不能共存，上述界仍可用，必要性則要按可行情境重查。}{For $A=18,B=24,u=1,v=2,C=3$ minutes the gap is at least three minutes, yet A can take twenty-two. With a twenty-one minute limit, report the speed and deadline guarantees separately. If some extremes cannot coexist, the bounds still apply but necessity must be reconsidered.}
+\Pair{賽後從尚未解決的問題選方向。想找最佳可行方案可學最優化，想控制近似誤差可學數值方法，若其他隊伍會因你的選擇改變策略則可學博弈論。}{Let the unresolved question guide further study. Optimisation finds the best feasible choice, numerical methods address approximation errors, and game theory examines strategic responses to your choice.}

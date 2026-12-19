@@ -92,8 +92,8 @@
   "11.4": {
     "theoryIndex": 2,
     "predict": [
-      "假設藏寶隊只能按十五個等份選擇走上路的機會。跟十六等份相比，能否保證一樣高的分數？",
-      "Suppose the team can choose its upper-route probability only in fifteenths. Can it guarantee as much as with sixteenths?"
+      "走上路的概率為 $p$，對手的兩個選擇分別令我方期望得分為 $5p-2$ 及 $2-3p$。假設藏寶隊只能按十五個等份選擇走上路的機會。跟十六等份相比，能否保證一樣高的分數？",
+      "With probability $p$ of the upper path the two opposing choices give us expected scores $5p-2$ and $2-3p$. Suppose the team can choose its upper-route probability only in fifteenths. Can it guarantee as much as with sixteenths?"
     ],
     "baseline": [
       "十六等份的網格包括交點。若對手知道概率，每次都可以從兩條得分線選較低的一條。",

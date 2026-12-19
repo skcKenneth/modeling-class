@@ -1,0 +1,70 @@
+\Cue{例一再探　先對齊身分，再量度差異}{Align identity before measuring discrepancies}
+\Pair{打開兩份模擬輸出。原表按 A、B、C 排列，另一份按 C、A、B 排列。先故意犯一次錯，只依列號做減法。第 1 列得到 $22-14=8$，第 2 列得到 $14-18=-4$，第 3 列得到 $18-22=-4$。這三個數都在比較不同個案。}{Open the two simulated outputs. The original is ordered A, B, C and the rerun C, A, B. First make a deliberate mistake by subtracting entries by position. The differences are $22-14=8$ on row 1, $14-18=-4$ on row 2 and $18-22=-4$ on row 3. Each comparison pairs different cases.}
+\begin{center}
+\small\setlength{\tabcolsep}{7pt}
+\begin{tabular}{c c c r r}
+\toprule
+識別碼 / ID & 原列 / Row & 重跑列 / Rerun row & 原值 / Before & 重跑 / After\\
+\midrule
+A & 1 & 2 & 14 & 14\\
+B & 2 & 3 & 18 & 18\\
+C & 3 & 1 & 22 & 22\\
+\bottomrule
+\end{tabular}
+\end{center}
+\Pair{先數每個識別碼出現幾次，確認兩邊都恰好一次，並且沒有額外或遺漏的鍵。再對同一個識別碼讀取兩個數值。三筆差都為零。圖中交叉的箭頭表達排列次序的改變，沿箭頭比較才得到同一個案。}{Count the occurrences of every identifier. Require exactly one on each side with no extra or missing key. Then read both values for the same identifier. All three differences are zero. The crossing arrows in the figure show a changed order. Following each arrow recovers the corresponding case.}
+\Pair{還可做一個反查。原表總和為 54，另一份也為 54。若將重跑的 A 加一、B 減一，總和仍是 54，卻已出現兩筆真實差異。因此檢查總和是快速篩查，逐列核對仍要保留。}{There is another useful check. Both files total 54. Adding one to A in the rerun and subtracting one from B preserves that total while creating two genuine discrepancies. A sum is a quick screen. Retain the row-level audit as well.}
+
+\Cue{例二再探　如何回答一個推翻原句的反例？}{Respond to a counterexample that defeats the original wording}
+\Pair{設第 $i$ 次比較的改善量為 $d_i=|e_{{\rm old},i}|-|e_{{\rm new},i}|$。正數表示新法較準，負數表示新法較差。若初稿說每次都較好，則需要每一個 $d_i$ 都嚴格大於零。}{Define improvement on comparison $i$ by $d_i=|e_{{\rm old},i}|-|e_{{\rm new},i}|$. A positive value favours the new method. A negative value favours the old. A draft claiming improvement every time requires every $d_i$ to be strictly positive.}
+\begin{center}
+\small\setlength{\tabcolsep}{10pt}
+\begin{tabular}{c r r l}
+\toprule
+個案 / Case & $d_i$ & 累加 / Running sum & 較準 / Closer\\
+\midrule
+1 & $+5$ & 5 & 新 / New\\
+2 & $+1$ & 6 & 新 / New\\
+3 & $-2$ & 4 & 舊 / Old\\
+4 & $+4$ & 8 & 新 / New\\
+\bottomrule
+\end{tabular}
+\end{center}
+\Pair{第 3 次足以推翻「每次」。若兩法都使用同樣四筆資料，平均改善可以直接用兩個平均絕對誤差相減來驗算。}{Case 3 alone refutes “every time”. When the two methods use the same four records, subtracting their mean absolute errors verifies the average improvement.}
+\begin{align}
+\mathrm{MAE}_{\rm old}-\mathrm{MAE}_{\rm new}
+ &=\frac{1}{4}\sum_{i=1}^{4}\bigl(|e_{{\rm old},i}|-|e_{{\rm new},i}|\bigr)\\
+ &=\frac{5+1-2+4}{4}=2 .
+\end{align}
+\Pair{修訂紀錄先保留原句及第 3 次的數值，再寫出修訂句和理由。答辯時可說「四次中三次較準，平均絕對誤差少 2 單位。第三次卻多 2 單位。我會先查該次輸入是否超出原擬合範圍，再決定需否加做測試。」這是一個示範回答，不代表已收到同伴意見。}{Keep the original sentence and the value from case 3, then enter the revised claim and reason. A possible defence is “The new method was closer three times out of four and reduced MAE by 2 units. It lost by 2 units in case three. I would check whether that input exceeded the fitting range before deciding on another trial.” This is a constructed response. Actual peer comments remain to be collected.}
+
+% LAB
+\Cue{程式追蹤　從內置資料到獨立重跑包}{From embedded data to a standalone replay package}
+\Pair{網頁實驗直接讀取 \texttt{raw} 字串，透過 \texttt{StringIO} 把文字當成逐行輸入。第一行是欄名。\texttt{csv.DictReader} 把每行整理成可以用欄名取值的紀錄。即使重量看起來像數字，讀入時仍是字串，所以這個整公斤示範先用 \texttt{int} 轉換，才可做減法。}{The web experiment reads the \texttt{raw} string directly. The \texttt{StringIO} wrapper supplies text line by line. The first line provides headers. The \texttt{csv.DictReader} object makes each record accessible by column name. Weights arrive as strings even when they look numeric, so this whole-kilogram example applies \texttt{int} before subtraction.}
+\begin{center}
+\small\setlength{\tabcolsep}{7pt}
+\begin{tabular}{c c r r r l}
+\toprule
+$i$ & ID & 實測 / Actual & 預測 / Forecast & $e$ (kg) & 輸出 / Output\\
+\midrule
+1 & A & 34 & 29 & $+5$ & \texttt{A,5}\\
+2 & B & 19 & 25 & $-6$ & \texttt{B,-6}\\
+3 & C & 26 & 23 & $+3$ & \texttt{C,3}\\
+\bottomrule
+\end{tabular}
+\end{center}
+\Pair{程式要求排序後的識別碼恰好為 A、B、C，然後才按識別碼重新排列各行。每次迴圈有兩份輸出。一份以 \texttt{xy} 開頭，供畫圖時把位置 $i$ 與殘差配對。另一份用逗號把識別碼和殘差連起來，供另一部電腦逐列比對。}{The code first requires the sorted identifiers to equal A, B and C exactly. It then reorders records by identifier. Each iteration produces two outputs. A line beginning with \texttt{xy} pairs plotting position $i$ with the residual. A comma-separated record connects the identifier to the residual for checking on another computer.}
+\Pair{離線時把完整程式另存為 \texttt{13.3.py}，在空資料夾執行下列第一行。將新建的壓縮檔解開到另一個空資料夾，進入該資料夾才執行第二行。兩行代表不同階段。}{For offline work save the full program as \texttt{13.3.py} and run the first command below in an empty directory. Extract the resulting archive into a second empty directory. Switch to that directory before running the second command. The commands belong to different stages.}
+\begin{center}
+\small\setlength{\tabcolsep}{8pt}
+\begin{tabular}{l l}
+\toprule
+階段 / Stage & 指令 / Command\\
+\midrule
+建立 / Build & \texttt{python 13.3.py -{}-pack}\\
+重跑 / Replay & \texttt{python rerun.py -{}-csv}\\
+\bottomrule
+\end{tabular}
+\end{center}
+\Pair{封裝時以建立新檔的模式寫入 \texttt{demo-13.3.zip}。若同名檔已存在，保留原件並改在新資料夾進行。包內有 \texttt{rerun.py}、\texttt{demo.csv}、\texttt{expected.csv} 和 \texttt{README.txt}。重跑加上 \texttt{-{}-csv} 才會讀取同一目錄的外部資料。若漏了這個選項，修改外部檔案後輸出仍可完全不變。}{Packaging creates a new \texttt{demo-13.3.zip}. If that name already exists, preserve the earlier file and work in a fresh folder. The archive contains \texttt{rerun.py}, \texttt{demo.csv}, \texttt{expected.csv} and \texttt{README.txt}. The replay reads the external data beside the program only with \texttt{-{}-csv}. Omitting that option can make an edited data file appear to have no effect.}
+\Pair{用副本做兩次檢查。先把三列順序改為 B、C、A，輸出應回到表中的 A、B、C。再把其中一個鍵改成另一個已用的鍵，程式應在計算前停止。記下實際訊息、執行環境和日期。自己做的重跑填在自測欄，另留空間給真正的同伴報告。}{Use a copy for two tests. First change input order to B, C, A. The output should return to A, B, C as in the table. Then replace one identifier by another existing one. The program should stop before calculation. Record the actual message, environment and date. Enter your own replay under self-tests and leave space for a genuine peer report.}
