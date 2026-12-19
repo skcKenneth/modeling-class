@@ -1,0 +1,34 @@
+\Cue{例一再探　逐個分量決定箭頭方向}{Build an arrow one component at a time}
+\Pair{對 $x'=x(1-y)$、$y'=y(x-2)$，先問何時沒有水平移動。乘積為零有兩個可能，$x=0$ 或 $y=1$。同樣，沒有垂直移動的條件是 $y=0$ 或 $x=2$。各取一組線求交，得到兩個同時靜止的位置 $(0,0),(2,1)$。若先除以 $x$ 或 $y$，就可能遺漏原點。}{For $x'=x(1-y)$ and $y'=y(x-2)$, first ask when horizontal motion vanishes. A zero product gives two possibilities, $x=0$ or $y=1$. Vertical motion vanishes at $y=0$ or $x=2$. Intersecting the two families gives the stationary positions $(0,0),(2,1)$. Dividing by $x$ or $y$ at the outset can lose the origin.}
+\begin{center}
+\small\setlength{\tabcolsep}{7pt}
+\begin{tabular}{c c c c}
+\toprule
+位置 / State & 水平 / Horizontal $x'$ & 垂直 / Vertical $y'$ & 方向 / Direction\\
+\midrule
+$(3,0.5)$ & $3(1-0.5)=1.5$ & $0.5(3-2)=0.5$ & $\nearrow$\\
+$(3,1)$ & $3(1-1)=0$ & $1(3-2)=1$ & $\uparrow$\\
+$(3,1.5)$ & $3(1-1.5)=-1.5$ & $1.5(3-2)=1.5$ & $\nwarrow$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\Pair{這三行是在同一條豎線上抽取的試點。它們不代表同一條軌線依次經過三個點。若軌線向上穿過 $y=1$，而交點的 $x>2$，交點附近的 $x'$ 由正轉負，故 $x$ 先增後減。此時 $y'$ 仍為正，只有水平分量暫停。}{These are test points on one vertical line. They do not specify three successive positions of a trajectory. If a trajectory crosses $y=1$ upwards at $x>2$, then $x'$ changes from positive to negative near the crossing. The value of $x$ rises then falls. The vertical component $y'$ remains positive as horizontal motion pauses.}
+\Pair{若已知一段正值運動由時間 0 到 $L>0$ 回到起點，就有 $x(L)=x(0)>0$。將每一刻的相對變化率加起來，得到下式。兩端對數相消是依賴回到原位這個條件。}{Suppose a positive trajectory returns to its start over an interval from 0 to $L>0$. Then $x(L)=x(0)>0$. Accumulating the relative rate of change gives the following identity. Cancellation of the endpoint logarithms depends on the return condition.}
+\begin{equation}
+ 0=\ln\frac{x(L)}{x(0)}
+ =\int_0^L (1-y(t))\,dt
+ =L-\int_0^L y(t)\,dt .
+\end{equation}
+\Pair{把兩邊除以時長 $L$，就得到 $y$ 的時間平均為 1。這裏每一小段時間按其長度計入。單憑相圖外形看似繞了一圈，還欠證明軌線真的回到原位。}{Dividing by the duration $L$ gives a time average of one for $y$. Each small interval contributes in proportion to its duration. A loop-like appearance on a phase diagram alone does not establish a return to the initial state.}
+\Cue{例二再探　人流和館內人數用不同單位}{Distinguish flow rates from visitor counts}
+\Pair{初刻由甲往乙是每小時 40 人，反向是每小時 10 人。兩方向相減得淨流每小時 30 人。用初始淨流估計半小時的轉移量，得到 $0.5(30)=15$ 人，故計算出的新狀態是 $(80-15,20+15)=(65,35)$。}{Initially 40 visitors per hour move from A to B and ten per hour move back. Subtracting gives a net rate of 30 per hour. Using this starting rate for half an hour estimates $0.5(30)=15$ transfers. The computed next state is $(80-15,20+15)=(65,35)$.}
+\Pair{第二步先重算淨流 $(65-35)/2=15$ 人每小時，半小時內再移 7.5 人，得 $(57.5,42.5)$。兩個讀數在相圖上都落在 $x+y=100$ 上。沿這條線走多遠要另查差值 $D=x-y$。}{At step two the new net flow is $(65-35)/2=15$ visitors per hour. Another half hour moves an estimated 7.5 visitors, giving $(57.5,42.5)$. Both computed points lie on $x+y=100$ in the phase plane. How far they move along it is tracked by the gap $D=x-y$.}
+% LAB
+\Cue{同步更新　為甚麼總量正確仍要檢查差值？}{Why check the gap when the total is correct?}
+\Pair{\texttt{flow} 儲存同一對舊值算出的淨流。逗號右邊兩個新值都算好才一起賦值，一邊扣除多少，另一邊就加回多少。若先把甲改成 65，接着用 65 和舊的 20 重算流量，乙只會升到 $20+0.5(65-20)/2=31.25$，合計錯成 96.25。}{The variable \texttt{flow} holds the net rate computed from one old pair. Both right-hand expressions are evaluated before assignment. The amount removed from one hall enters the other. If A were first changed to 65 and the flow recalculated using 65 and the old 20, B would reach only $20+0.5(65-20)/2=31.25$, giving an incorrect total of 96.25.}
+\begin{equation}
+ D_{\mathrm{new}}=(x-hD/2)-(y+hD/2)=(1-h)D,
+ \qquad D_N=60(1-1/N)^N .
+\end{equation}
+\Pair{當總步數 $N=2$，兩步後差值為 $60(1/2)^2=15$。若 $N=4$，差值是 $60(3/4)^4=18.984375$。精確的一小時差值為 $60e^{-1}\approx22.073$。首兩行末欄分別印出 $-7.073$ 和 $-3.088$，負號表示數值法把差距縮得太快。}{With $N=2$ steps the final gap is $60(1/2)^2=15$. For $N=4$ the gap is $60(3/4)^4=18.984375$. The exact one-hour gap is $60e^{-1}\approx22.073$. The final column of the first two rows shows $-7.073$ and $-3.088$. A negative sign means the numerical method closed the gap too quickly.}
+\Pair{八步時印出 \texttt{0.125 60.308 39.692 -1.456}。程式先由未取整的兩個狀態求差，再把各欄分別四捨五入。若自行更換初值，可先保存總量和有符號的初始差，分別用於 \texttt{isclose} 和末欄。以兩館各 50 人測試，淨流應恆為零。}{With eight steps the output is \texttt{0.125 60.308 39.692 -1.456}. The code forms the gap from the unrounded states before rounding each column separately. For new initial values, save the starting total and signed gap for \texttt{isclose} and the last column respectively. A test with 50 visitors per hall should keep the net flow at zero.}

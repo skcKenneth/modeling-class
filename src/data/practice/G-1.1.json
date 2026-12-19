@@ -278,5 +278,243 @@
       "把有方向的偏差 $x_n-48$ 和無方向的距離 $\\lvert x_n-48\\rvert$ 分欄比較。",
       "Compare the signed deviation $x_n-48$ and the distance $\\lvert x_n-48\\rvert$ in separate columns."
     ]
+  },
+  {
+    "id": "G5-1.1-P-05",
+    "parent": null,
+    "unit": "4.1",
+    "type": "practice",
+    "prompt": [
+      "展覽的工程組要用電路逐格重現四部計分器。針對每個獨立設定，先寫初值，再把 $n=0,1,2,3$ 逐次代入，完整寫出連接 $x_0$ 至 $x_4$ 的四條代數方程，保留各格的符號。圈出每式讀入和寫出的格號。",
+      "A school exhibit team wants to reproduce four counters using successive circuit cells. For each independent setting, state the initial value and substitute $n=0,1,2,3$ in turn. Write all four algebraic equations connecting $x_0$ to $x_4$ with the cell symbols visible. Mark the input and output index in each equation."
+    ],
+    "hint": [
+      "先固定等號左方為下一格，右方的所有舊值必須讀取同一格。",
+      "Put the next cell on the left and read every old value on the right from the same cell."
+    ]
+  },
+  {
+    "id": "G5-1.1-P-05-a",
+    "parent": "G5-1.1-P-05",
+    "unit": "4.1",
+    "type": "practice",
+    "prompt": [
+      "放大電路設定 $x_0=2$，$x_{n+1}=4x_n$。寫四條方程，再說明哪一格首次讀到 $x_2$ 作輸入。",
+      "An amplifier starts at $x_0=2$ with $x_{n+1}=4x_n$. Write four equations and identify the first output cell that reads $x_2$ as its input."
+    ],
+    "hint": [
+      "讓下標依次加一，係數保持不變。",
+      "Advance the indices by one and keep the coefficient fixed."
+    ]
+  },
+  {
+    "id": "G5-1.1-P-05-b",
+    "parent": "G5-1.1-P-05",
+    "unit": "4.1",
+    "type": "practice",
+    "prompt": [
+      "加分電路為 $x_0=0$，$x_{n+1}=3x_n+4$。寫四條方程。常數加分在哪幾步出現？",
+      "A bonus circuit starts at $x_0=0$ with $x_{n+1}=3x_n+4$. Write four equations and identify every step that adds the fixed bonus."
+    ],
+    "hint": [
+      "留意哪一項沒有下標。",
+      "Notice which term carries no index."
+    ]
+  },
+  {
+    "id": "G5-1.1-P-05-c",
+    "parent": "G5-1.1-P-05",
+    "unit": "4.1",
+    "type": "practice",
+    "prompt": [
+      "乘積電路為 $x_0=1$，$x_{n+1}=x_n(x_n+2)$。寫四條方程。若在算 $x_3$ 時兩個因子取自不同格，怎樣發現？",
+      "A product circuit has $x_0=1$ and $x_{n+1}=x_n(x_n+2)$. Write four equations. How would you detect mismatched cell inputs when computing $x_3$?"
+    ],
+    "hint": [
+      "逐個因子圈出下標，檢查是否相同。",
+      "Mark the index in each factor and compare them."
+    ]
+  },
+  {
+    "id": "G5-1.1-P-05-d",
+    "parent": "G5-1.1-P-05",
+    "unit": "4.1",
+    "type": "practice",
+    "prompt": [
+      "平方電路為 $x_0=2$，$x_{n+1}=x_n^2/2$。寫四條方程。若顯示一直不變，怎樣檢查電路有否執行更新？",
+      "A squaring circuit has $x_0=2$ and $x_{n+1}=x_n^2/2$. Write four equations. If the display never changes, how could you check whether the circuit updates?"
+    ],
+    "hint": [
+      "比較一個始終照抄前值的電路，試換一個起點。",
+      "Compare a circuit that merely copies the preceding value and try a new start."
+    ]
+  },
+  {
+    "id": "G5-1.1-P-06",
+    "parent": null,
+    "unit": "4.1",
+    "type": "open",
+    "prompt": [
+      "校園觀察員要選兩種會隨時間改變的現象。為每種現象選定觀察時刻、狀態和單位，提出兩種合理的動態規則，共用一個初值手算兩步，並指定一項能分辨兩規則的實測。數字可自訂，須標明假設。",
+      "Choose two changing phenomena in a school. For each, define a sampling time, state and unit. Propose two plausible dynamic rules and use a shared starting state for two hand-calculated steps. Specify one observation that could distinguish the rules. Label any invented numbers as assumptions."
+    ],
+    "hint": [
+      "想想固定數量與固定比例的差別，也可試加入容量上限。要在兩模型預測有別的時刻量度。",
+      "Consider a fixed quantity versus a fixed fraction, or introduce a capacity limit. Measure at a time when the predictions differ."
+    ]
+  },
+  {
+    "id": "G5-1.1-P-07",
+    "parent": null,
+    "unit": "4.1",
+    "type": "practice",
+    "prompt": [
+      "音樂社模擬積分簿原有 800 點。每月底先按月初結餘加 $0.75\\%$，隨即存入 32 點，期間無其他收支。以月末存入後為觀察時刻，列遞推和首兩個月的結餘，求第 12 月末結餘。若每月改為先存入再計獎勵，第一個月會相差多少？允許小數點數，只在最後顯示時四捨五入至兩位小數。",
+      "A music club simulation starts with 800 points. At each month end, credit $0.75\\%$ of the opening balance, then add 32 points. No other flows occur. Observe after the deposit. Give the recurrence, the first two balances and the balance at month 12. How much would depositing before the bonus change month one? Allow fractional points and use half-up rounding to two decimals only for final displays."
+    ],
+    "hint": [
+      "將舊積分和月末新增積分分欄。第一筆新增積分到第 12 月末一共經過幾次獎勵？",
+      "Separate the old balance and each end-of-month addition. How many bonuses will the first addition earn by month 12?"
+    ]
+  },
+  {
+    "id": "G5-1.1-P-08",
+    "parent": null,
+    "unit": "4.1",
+    "type": "practice",
+    "prompt": [
+      "印刷室模擬帳戶欠 360 點，每月底先按舊欠額加 $2\\%$，隨後最多繳 45 點。沒有新欠額，最後只繳清應付額，清零後停止。設繳後欠額為狀態，列方程、前兩步和檢查停止的方法，找出最後月份及該次繳付額。保留完整精度，末次顯示至兩位小數。",
+      "A simulated print account owes 360 points. At each month end add $2\\%$ of the previous balance, then pay up to 45 points. No new charges arise. Settle only the amount still due on the final payment and stop at zero. Define the balance after payment, give the equations, first two updates and stopping test, then find the last payment month and amount. Retain full precision and display the final payment to two decimals."
+    ],
+    "hint": [
+      "先算加費後的應付額，再與正常繳款相比。要能防止欠額變成負數。",
+      "Compare the amount due after the charge with the usual payment. Prevent a negative debt."
+    ]
+  },
+  {
+    "id": "G5-1.1-P-09",
+    "parent": null,
+    "unit": "4.1",
+    "type": "practice",
+    "prompt": [
+      "校史館的長期設備模擬器在啟用時記下 90000 點欠額。每月底先按舊欠額增加 $0.35\\%$，再扣同一筆點數 $p$，無其他收支。要在第 360 次扣款後剛好清零。定義狀態、初值、終值，從前兩次更新推導 $p$，再核對最後一筆。若從一開始便將 $p$ 四捨五入到兩位小數且不調整末次，算式留下多少有符號餘額？",
+      "A school museum equipment simulator records an initial obligation of 90000 points. At each month end first increase the old balance by $0.35\\%$, then deduct a fixed $p$. No other flows occur. The balance must reach zero exactly after payment 360. Define the state and both boundary values, derive $p$ from the first two updates and check the last payment. What signed residual results if all payments use the two-decimal value with no final correction?"
+    ],
+    "hint": [
+      "把第二步的上一期餘額展開。首筆扣款與末筆扣款在終點的權重不同。",
+      "Expand the previous balance in step two. The first and last payments have different weights at the endpoint."
+    ]
+  },
+  {
+    "id": "G5-1.1-P-10",
+    "parent": null,
+    "unit": "4.1",
+    "type": "practice",
+    "prompt": [
+      "校園科創券模擬庫原有 1800 點。每月初先檢查是否有 90 點可供發放，足夠便立即發出。每月底另按「該月發放前」餘額加 $2\\%$ 獎勵。若月初不足 90 點，就發盡當時餘額、停止計畫，當月不再獲獎勵。列出遞推，判斷能否永久足額發放。找出最後一次足額月份、第一次不足月份和當時可發點數，顯示至兩位小數。",
+      "A school innovation-credit simulation starts with 1800 points. At the start of each month check whether 90 points are available and issue them immediately if possible. At month end add a $2\\%$ bonus based on that month's balance before issue. If fewer than 90 points are available at the start, distribute all remaining points and terminate with no bonus that month. Model the updates, decide whether full issues can continue indefinitely and find the final full month, first short month and amount available then to two decimals."
+    ],
+    "hint": [
+      "把月初發放門檻和月末更新分成兩個步驟。先找出每月獎勵剛好抵消 90 點的起始額。",
+      "Separate the opening issue test from the closing update. Find the opening amount whose bonus would just cover 90 points."
+    ]
+  },
+  {
+    "id": "G5-1.1-P-11",
+    "parent": null,
+    "unit": "4.1",
+    "type": "practice",
+    "prompt": [
+      "沿用第 10 題的 1800 點起始額和每月初 90 點發放，只有月末獎勵率改為 $1\\%$，仍按該月發放前餘額計。若月初不足，發盡即停，當月無獎勵。重算最後足額月份、首次不足月份及當時餘額。比較兩次模擬的足額月份數，說明較低獎勵率為何不會延長計畫。",
+      "Keep the 1800-point start and 90-point opening issues from problem 10. Change only the monthly closing bonus to $1\\%$ of the pre-issue balance. On a short month issue the remainder and stop with no bonus. Recalculate the final full month, first short month and residual. Compare full-payment counts and explain why a lower bonus cannot prolong the plan."
+    ],
+    "hint": [
+      "用相同起點同步計算兩條路徑。若某一期低獎勵方案的餘額較少，下一次完整更新能否反超？",
+      "Track both paths from the same start. If the lower-bonus balance is smaller at one step, can it overtake on the next full update?"
+    ]
+  },
+  {
+    "id": "G5-1.1-P-12",
+    "parent": null,
+    "unit": "4.1",
+    "type": "practice",
+    "prompt": [
+      "模擬教室器材帳起初欠 9000 點，名義年增率為 $15.6\\%$，每月增率等於年率除以 12。每月底先按舊欠額加費，再繳固定點數 $p$，沒有新使用費。分別按下列期限推導剛好清零的月繳額及總繳額，核對末次餘額。只在答案顯示時取兩位小數。比較兩個期限的月繳和總繳。",
+      "A simulated classroom equipment ledger starts with 9000 points due. The nominal annual rate is $15.6\\%$, with monthly rate equal to the annual rate divided by 12. Each month end first add a fee on the old balance, then pay a fixed $p$. There is no new usage fee. For the terms below derive the payment that clears the ledger, find total payments and check the final balance. Round only the final displays to two decimals. Compare both monthly and total payments."
+    ],
+    "hint": [
+      "將年數換成月數 $N$，先寫 $B_0$ 和 $B_N$，再展開遞推至第 $N$ 步。",
+      "Convert years into months $N$. State $B_0$ and $B_N$, then expand the recurrence to step $N$."
+    ]
+  },
+  {
+    "id": "G5-1.1-P-12-a",
+    "parent": "G5-1.1-P-12",
+    "unit": "4.1",
+    "type": "practice",
+    "prompt": [
+      "兩年內每月底繳一次。列出月數、月繳額、總繳額及最後一次更新。",
+      "Pay at each month end for two years. Give the number of months, monthly payment, total and final update."
+    ],
+    "hint": [
+      "首筆在第一月末，最後一筆在第二年末。",
+      "The first payment occurs at the end of month one and the last at the end of year two."
+    ]
+  },
+  {
+    "id": "G5-1.1-P-12-b",
+    "parent": "G5-1.1-P-12",
+    "unit": "4.1",
+    "type": "practice",
+    "prompt": [
+      "四年內每月底繳一次。列出月數、月繳額、總繳額及最後一次更新。",
+      "Pay at each month end for four years. Give the number of months, monthly payment, total and final update."
+    ],
+    "hint": [
+      "沿用同一個月率，只更改末次月份。",
+      "Keep the monthly rate fixed and change the terminal month."
+    ]
+  },
+  {
+    "id": "G5-1.1-P-13",
+    "parent": null,
+    "unit": "4.1",
+    "type": "practice",
+    "prompt": [
+      "重用第 12 題的初欠 9000 點和名義年增率 $15.6\\%$（月率為年率除以 12）。每月底先按舊欠額加費，再記入本月新使用費 75 點，最後繳固定的 $p$ 點，包括最後一個月也是這個順序。兩個期限各要恰好清零。推導月繳額、總繳額，與無新使用費時比較並解釋差額。計算途中保留完整精度。",
+      "Use problem 12's opening 9000 points and nominal annual rate of $15.6\\%$ divided by 12 monthly. Every month end charge the old balance first, add 75 new usage points, then pay a fixed $p$, including in the final month. For each term clear the balance exactly. Derive monthly and total payments and explain the differences from no new usage. Keep full precision throughout."
+    ],
+    "hint": [
+      "每次付款可以分成抵消新使用費和減少舊欠額兩部分。指出本月新增 75 點本月有沒有加費。",
+      "Split each payment between new usage and the old obligation. Determine whether the new 75 points attract a fee within that same month."
+    ]
+  },
+  {
+    "id": "G5-1.1-P-13-a",
+    "parent": "G5-1.1-P-13",
+    "unit": "4.1",
+    "type": "practice",
+    "prompt": [
+      "期限兩年。求月繳及總繳，核對第 24 次結算。",
+      "Use a two-year term. Find the monthly and total payments and check settlement 24."
+    ],
+    "hint": [
+      "先把 24 筆新增使用費加起來，預測總額應增加多少。",
+      "Total the 24 new usage fees to predict the increase in total payments."
+    ]
+  },
+  {
+    "id": "G5-1.1-P-13-b",
+    "parent": "G5-1.1-P-13",
+    "unit": "4.1",
+    "type": "practice",
+    "prompt": [
+      "期限四年。求月繳及總繳，核對第 48 次結算。",
+      "Use a four-year term. Find the monthly and total payments and check settlement 48."
+    ],
+    "hint": [
+      "先算每月扣除新增費後可減少舊欠額的部分。",
+      "Find the amount directed to the old obligation after covering new usage."
+    ]
   }
 ]

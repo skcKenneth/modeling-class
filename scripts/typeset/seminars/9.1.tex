@@ -1,0 +1,31 @@
+\Cue{例一再探　把兩份配方讀成同一張生產表}{Read two recipes as one production table}
+\Pair{先在表頭寫下每天要生產的升數。若甲多做一升，原奶用量增加兩升，工時增加一分鐘。這兩個數應在同一欄。若想知道全日用了多少原奶，則沿同一橫行累加兩種產品的用量。}{Write the daily output in litres at the head of each product column. One extra litre of A consumes two extra litres of milk and one minute of work. Those two figures belong in the same column. To find the day's milk consumption, read across the milk row and add the two products' contributions.}
+\begin{center}
+\small\setlength{\tabcolsep}{5pt}
+\begin{tabular}{l r r r r}
+\toprule
+每日項目 / Daily item & 甲 / A $(x=6)$ & 乙 / B $(y=4)$ & 合計 / Total & 上限 / Limit\\
+\midrule
+原奶 / Milk (L) & $2(6)$ & $1(4)$ & $16$ & $16$\\
+工時 / Labour (min) & $1(6)$ & $3(4)$ & $18$ & $18$\\
+利潤 / Profit (元) & $5(6)$ & $3(4)$ & $42$ & ---\\
+\bottomrule
+\end{tabular}
+\end{center}
+\Pair{每一列的餘量等於上限減去實際用量。這裏兩個餘量恰好都是零。若只檢查是否可行，到這一步已足夠。要斷定沒有更高的利潤，還要給出適用於所有可行產量的理由。}{Each resource slack is its limit less its use. Both slacks here are zero. That completes the feasibility check. To rule out a higher profit, we need an argument that applies to every feasible output.}
+\Pair{試為原奶每升配一個權重 $u$，為工時每分鐘配一個權重 $v$，令甲和乙所用資源的加權值各自等於每升利潤。從兩條式子消去 $v$，第一式乘三再減第二式便得 $5u=12$。}{Assign weights $u$ per litre of milk and $v$ per minute of work. Require each product's weighted resource use to equal its profit per litre. To eliminate $v$, triple the first equation and subtract the second. This gives $5u=12$.}
+\begin{gather}
+ 2u+v=5,\qquad u+3v=3,\qquad (u,v)=(12/5,1/5),\\
+ 5x+3y=\tfrac{12}{5}(2x+y)+\tfrac15(x+3y)
+ \le \tfrac{12}{5}(16)+\tfrac15(18)=42.
+\end{gather}
+\Pair{權重都是正數，所以用各列上限代替實際用量只會令右方增大或不變。試做方案已賺到 42 元，於是同時有可達值和上界。這些權重把兩種資源換成相同的金額單位，並無假設這是市場售價。}{Both weights are positive, so replacing usage by the respective limits can only maintain or increase the right side. The trial plan earns 42, giving both an attainable value and an upper bound. These weights convert resource quantities to money units. They need no interpretation as market prices.}
+\Cue{例二再探　總點數達標後還要查甚麼？}{What remains to check after meeting the combined target?}
+\Pair{色包的兩種最低需求可合併推出 $3(x+y)\ge12$。在這個例子，每包成本剛好等於點數總和的數值。若只買四包甲，成本也是 12 元，但藍色只有四點。合併後的式子能給出成本下界，卻丟失顏色分配的資料。}{Combining the two colour targets gives $3(x+y)\ge12$. In this example the price per pack happens to equal its total number of points numerically. Buying four A packs also costs 12, yet supplies only four blue points. The combined condition bounds the cost below but loses the colour split.}
+\Pair{沿最低成本線令 $y=4-x$。紅色要求 $2x+(4-x)\ge6$，即 $x\ge2$。藍色要求 $x+2(4-x)\ge6$，即 $x\le2$。所以只剩 $x=y=2$。這一步同時檢查了兩種顏色，也排除了其他同價的最優組合。}{On the minimum-cost line put $y=4-x$. Red requires $2x+(4-x)\ge6$, giving $x\ge2$. Blue requires $x+2(4-x)\ge6$, giving $x\le2$. Only $x=y=2$ remains. This checks both colours and rules out any other optimal mix at the same cost.}
+% LAB
+\Cue{逐輪追蹤　何時重寫清單，何時追加？}{Trace a replacement and an addition to the list}
+\Pair{程式回到義賣。外圈 \texttt{range(3)} 給出 0、1、2，內圈 \texttt{range(4)} 每次由 0 重新到 3。兩個右端都不包括在內。共試 $3\cdot4=12$ 對，只有 $(2,3)$ 無法通過工時檢查，所以會印出十一行 \texttt{xy}。}{The program returns to the bake sale. The outer \texttt{range(3)} gives 0, 1 and 2. Each inner \texttt{range(4)} restarts at 0 and ends at 3. Both upper endpoints are excluded. Of $3\cdot4=12$ pairs, only $(2,3)$ fails the time check, leaving eleven \texttt{xy} lines.}
+\Pair{在 $x=0$ 的四輪，利潤依次為 $0,2,4,6$，每次都刷新紀錄。輪到 $(1,0)$ 時，利潤 3 低於 6，故仍保留 $(0,3)$。直至 $(1,2)$ 得 7，才以只有一對批數的新清單取代舊清單。}{At $x=0$ the four profits are $0,2,4,6$, each a new record. At $(1,0)$ profit 3 falls below 6, leaving $(0,3)$ in place. Only when $(1,2)$ earns 7 does a new one-pair list replace the old list.}
+\Pair{其後 $(1,3)$ 得 9，最後 $(2,2)$ 得 10，末行為 \texttt{best 10 [(2, 2)]}。小括號包住一個方案，方括號裝所有並列方案。\texttt{elif} 只在前一個條件不成立時才檢查相等，\texttt{append} 把同分者加到清單末端。}{Next $(1,3)$ earns 9 and eventually $(2,2)$ earns 10. The last line reads \texttt{best 10 [(2, 2)]}. Parentheses hold one plan and brackets hold the list of tied plans. The \texttt{elif} branch tests equality only after the first condition fails. The \texttt{append} method adds a tied plan to the end.}
+\Pair{改動一個利潤係數後，先看 \texttt{xy} 行數，再看末行清單。要測試有否收齊同分者，可另外把兩個利潤暫設為零。此時每個可行點都應留在清單。這個測試也提醒我們，\texttt{best = -1} 依賴本例有零利潤的可行方案。}{After changing one profit coefficient, check the number of \texttt{xy} lines and then the final list. To test tie handling separately, temporarily set both profits to zero. Every feasible point should remain on the list. This also highlights the assumption behind \texttt{best = -1} here, namely that a zero-profit plan is feasible.}

@@ -1,0 +1,16 @@
+\Pair{報價正好等於三十元時，想買與想賣的數量一樣。只知道這個價格仍不足以預測市集行為。還要看價格被推離三十元後，下一次變化是把它拉回來，還是把偏差推得更大。}{At a quote of thirty the quantities demanded and supplied agree. Knowing that price alone cannot predict market behaviour. After a small displacement we also need to know whether the next adjustment restores the quote or enlarges the deviation.}
+\Defn{若常數 $a$ 滿足 $f(a)=0$，則 $y(t)=a$ 是方程 $y'=f(y)$ 的平衡解。若所有足夠接近的初值都產生趨向 $a$ 的解，就說這個平衡點吸引附近的解。}{If $f(a)=0$, then $y(t)=a$ is an equilibrium solution of $y'=f(y)$. The equilibrium attracts nearby solutions when every sufficiently close initial condition gives a solution tending to $a$.}
+\begin{equation}
+ D(P)=100-2P,\qquad S(P)=10+P,\qquad D(P)-S(P)=-3(P-30).
+\end{equation}
+\Pair{取一日為時間單位。每元價格偏差造成三件供求差。係數 $p$ 把件數差換成每日調價速率。右端的正負號決定此刻的方向，還沒有指定每次相隔多久才更新。}{Measure time in days. A one-unit price deviation changes excess demand by three items in the opposite direction. The coefficient $p$ converts that imbalance into a daily price adjustment rate. Its sign gives a direction at the current instant, before we choose an update interval.}
+% DEVELOPMENT
+\Prop{每隔 $h>0$ 日按期初速率調價一次，$p>0$。對任意起價都收斂至三十元的充分必要條件是 $0<3ph<2$。若 $3ph>1$，每個非零偏差在下一次更新時反號。}{Adjust the quote every $h>0$ days using the rate at the beginning of that interval, with $p>0$. Convergence to thirty from every initial quote holds exactly when $0<3ph<2$. For $3ph>1$ every nonzero deviation reverses sign on the next update.}
+\Cue{證明}{Proof}
+\Pair{記 $z_n=P_n-30$。一次改變為速率乘時間。每步的乘數相同，先算兩步，再將相同乘法連續做 $n$ 次。}{Write $z_n=P_n-30$. One change is rate times time. The multiplier is the same at every step. Expand two steps and repeat the multiplication $n$ times.}
+\begin{align}
+ P_{n+1}&=P_n-3ph(P_n-30),\\
+ z_{n+1}&=(1-3ph)z_n,\qquad z_n=(1-3ph)^nz_0.
+\end{align}
+\Pair{令 $r=1-3ph$。若 $|r|<1$，等比數列的絕對值趨零。若 $|r|\ge1$，從任何非零偏差起步，絕對值都不會縮小。解開 $-1<1-3ph<1$ 即得範圍。最後看 $r$ 的正負即可。}{Set $r=1-3ph$. For $|r|<1$ the geometric magnitude tends to zero. For $|r|\ge1$ a nonzero magnitude never shrinks. Solving $-1<1-3ph<1$ gives the range. The sign of $r$ decides whether the quote crosses equilibrium. \hfill\(\square\)}
+\Remark{在 $3ph=1$ 時只需一步。到 $3ph=2$ 時，非零偏差只換方向，大小不變。若模型預測負價或負需求，應重新檢查線性供求式的有效範圍，不能直接當作市集的真實預測。}{At $3ph=1$ one update suffices. At $3ph=2$ a nonzero deviation merely changes sign. A negative quote or demand would call for a review of the range of the linear functions before interpreting the market prediction.}

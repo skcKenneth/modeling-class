@@ -9,7 +9,7 @@ const {t}=Astro.props
 const entries=[t,...t.parts]
 const lesson=byUnit[t.unit]
 ---
-<Shell title={t.id+' · '+kinds[t.type]} chapter={Number(t.unit.split('.')[0])}>
+<Shell title={t.id+' · '+kinds[t.type]} chapter={Number(t.unit.split('.')[0])-1}>
 <div class="crumb"><a href={url('core/practice/')}>← 課本改編題 · Textbook practice</a>
 <a href={practiceUnit(t.unit)}>{t.unit}　同課練習 · Related problems</a></div>
 <div class="eyebrow">{t.id.startsWith('G')?'GIORDANO':'姜 · JIANG'}　/　{kinds[t.type]}</div>

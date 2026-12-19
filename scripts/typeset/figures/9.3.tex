@@ -1,0 +1,21 @@
+\begin{tikzpicture}[font=\small\sffamily,text=Ink,>=stealth]
+\node[anchor=east] at (2.65,3.55){秒 / Seconds};
+\node at (4.16,3.55){第一棒 / Leg 1};
+\node at (6.94,3.55){第二棒 / Leg 2};
+\node[anchor=east] at (2.65,2.46){甲 / Runner A};
+\node[anchor=east] at (2.65,1.22){乙 / Runner B};
+\fill[Paper] (2.78,1.84) rectangle (8.33,3.08);
+\draw[Tone,thick] (2.78,.6) rectangle (8.33,3.08);
+\draw[Rule,thick] (2.78,1.84)--(8.33,1.84);
+\draw[Rule,thick] (5.55,.6)--(5.55,3.08);
+\foreach \x/\t in {4.16/10,6.94/11}{
+  \node[draw=Accent,circle,very thick,minimum size=8mm,inner sep=1pt] at (\x,2.46){$\t$};
+}
+\node at (4.16,1.22){$12$};
+\node at (6.94,1.22){$16$};
+\draw[Ink,thick] (8.56,3.08)--(8.71,3.08)--(8.71,1.84)--(8.56,1.84);
+\node[anchor=west,align=left] at (8.89,2.46){每人最多一棒\\One leg at most\\per runner};
+\node[anchor=west,align=left] at (8.89,1.08){每棒恰好一人\\One runner per leg};
+\draw[Accent,very thick] (1.94,.03) circle (4.2pt);
+\node[anchor=west] at (2.27,.03){該棒最快時間 / Fastest time for the leg};
+\end{tikzpicture}

@@ -1,0 +1,34 @@
+\Cue{例一再探　先重排批量，再扣額外費用}{Reallocate production before deducting the fee}
+\Pair{原來有四小時，最優批量是兩批曲奇、兩批蛋糕。若買了額外工時卻照舊生產，利潤在扣費前仍是 10 元。若容許重排，還有材料多做一批蛋糕。比較方案時，先分開生產本身的收益和購買額外時間的費用。}{With four hours the best mix is two cookie batches and two cake batches. Buying time while keeping production unchanged leaves profit before the fee at 10. Replanning allows one further cake batch from the remaining ingredients. Separate production profit from the cost of buying extra time.}
+\begin{center}
+\small\setlength{\tabcolsep}{6pt}
+\begin{tabular}{c c r r r}
+\toprule
+工時 / Hours & 批量 / Mix & $V(b)$ & 加時費 / Fee & 扣費後 / Net\\
+\midrule
+4 & $(2,2)$ & 10 & 0 & 10\\
+5 & $(2,3)$ & 12 & 1.5 & 10.5\\
+6 & $(2,3)$ & 12 & 3 & 9\\
+\bottomrule
+\end{tabular}
+\end{center}
+\Pair{表中只有超過原有四小時的部分要收費。由四小時加至六小時，總共多賺 $12-10=2$ 元生產收益，平均每小時一元，低於每小時 1.5 元的收費。若可以分開購買，只買第五小時則仍有 0.5 元淨增益。購買單位會改變決策。}{Only time beyond the original four hours incurs a fee. Moving from four to six yields $12-10=2$ extra units of production profit, averaging one per hour, below the hourly fee of 1.5. If hours can be bought separately, buying hour five alone still gains 0.5 after fees. The available purchase size changes the decision.}
+\begin{equation}
+ \frac{V(5)-V(4.5)}{0.5}=\frac{12-11}{0.5}=2,
+ \qquad
+ \frac{V(5.5)-V(5)}{0.5}=\frac{12-12}{0.5}=0 .
+\end{equation}
+\Pair{在五小時處，焗爐恰好用盡。少給半小時會損失一元，多給半小時卻沒有額外收益。判斷要買還是要退工時，先在圖上指出移動方向，才選用相應的斜率。}{At five hours the oven is fully used. Losing half an hour costs one unit of profit, while adding half an hour yields nothing extra. Mark the direction of the proposed change on the graph before choosing a slope for a purchase or a reduction.}
+\Cue{例二再探　固定時間，只改曲奇每批的收益}{Hold time fixed and vary cookie profit}
+\Pair{回到四小時，令目標為 $px+2y$，其中 $p>0$。兩種產品都有正收益，若尚有工時而且仍有一種產品未達上限，就可以增加收益。兩者都達上限要五小時，所以四小時的最優計劃必用盡工時。}{Return to four hours and use objective $px+2y$ with $p>0$. Both products earn positive profit. With spare time and either product below its cap, we could still improve profit. Reaching both caps would take five hours, so any optimal four-hour plan must use all available time.}
+\begin{align}
+ y&=4-x,\qquad 0\le x\le2,\qquad 0\le4-x\le3,\\
+ 1&\le x\le2,\qquad px+2(4-x)=8+(p-2)x .
+\end{align}
+\Pair{每多做一批曲奇就要讓出一批蛋糕，淨改變為 $p-2$。例如 $p=1.5$ 時向右移一批會少賺 0.5 元，選左端 $(1,3)$。若 $p=3$ 則多賺 1 元，選右端 $(2,2)$。當 $p=2$，全段收益都是 8 元。容許分批時中點也入選，只做整批時該線段上只有兩個整數點。}{A further cookie batch displaces one cake batch, changing profit by $p-2$. For $p=1.5$ a one-batch move to the right loses 0.5, favouring the left endpoint $(1,3)$. For $p=3$ it gains one, favouring the right endpoint $(2,2)$. At $p=2$ profit is 8 all along the segment. Its midpoint qualifies with divisible batches, while only the two endpoints have integer coordinates.}
+% LAB
+\Cue{追蹤半小時刻度　遇到上限時哪個值被保留？}{Trace which value survives each cap}
+\Pair{\texttt{range(15)} 依次產生 0 至 14，代表半小時的個數。\texttt{hours = half\_hours / 2} 把它換成小時。每輪都按該次的工時上限重新計算，前一輪生產的批數不會累積到下一輪。}{The loop \texttt{range(15)} supplies 0 through 14, counting half-hours. The expression \texttt{hours = half\_hours / 2} converts to hours. Each pass recalculates output under that time allowance. Production from one pass does not carry into the next.}
+\Pair{當計數為 3，工時為 1.5，第一個 \texttt{min} 選 1.5，剩餘工時為零，印出 \texttt{xy 1.5 4.5}。當計數為 5，第一個 \texttt{min} 選 2，第二個以剩餘的 $2.5-2=0.5$ 和 3 比較，故 \texttt{plan 2 0.5} 對應 \texttt{xy 2.5 7.0}。}{At count 3 the time allowance is 1.5. The first \texttt{min} selects 1.5, leaving no time, and the program prints \texttt{xy 1.5 4.5}. At count 5 the first \texttt{min} selects 2. The second compares the remaining $2.5-2=0.5$ with 3. Thus \texttt{plan 2 0.5} accompanies \texttt{xy 2.5 7.0}.}
+\Pair{計數為 11 時有 5.5 小時，剩餘 3.5 小時只能做三批蛋糕，末兩項輸出是 \texttt{xy 5.5 12} 和 \texttt{plan 2 3}。以 $5.5-2-3=0.5$ 核對空置工時。圖上的值未扣加時費，這也是它到達平台後保持水平的原因。}{At count 11 there are 5.5 hours. The remaining 3.5 hours allow only three cake batches under the cap. This pass prints \texttt{xy 5.5 12} and \texttt{plan 2 3}. Check unused time as $5.5-2-3=0.5$. The plot excludes extra fees, which is why it stays flat once both caps bind.}
+\Pair{把刻度改為四分之一小時而又想保留七小時終點，要一起修改除數和迴圈次數。用整批限制時，另存實際可用工時作橫座標，僅把能排進去的完整一小時時段交給生產計算。若改收益係數，還要重檢先排曲奇的理由。}{To switch to quarter-hours while retaining the seven-hour endpoint, change both the divisor and the loop count. With whole batches, keep actual available time on the horizontal axis and pass only complete one-hour slots to the production calculation. If profits change, revisit the reason for assigning cookies first.}

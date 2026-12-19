@@ -1,0 +1,28 @@
+\Cue{例一再探　先算每升色素，再算每分鐘流失}{From grams per litre to grams lost per minute}
+\Pair{畫一條線框住水缸，框內跟蹤的是色素質量 $M$，單位為克。等量水進出令體積維持 20 升。當缸內有 10 克色素，每升含 $10/20=0.5$ 克。此時每分鐘排出 2 升，色素流出率為每分鐘 1 克。這個每分鐘 1 克是初刻速率，因為濃度正隨時間降低。}{Draw a boundary around the tank and track the dye mass $M$ in grams inside it. Equal water flows maintain a volume of 20 litres. At 10 grams, the concentration is $10/20=0.5$ grams per litre. An outflow of two litres per minute then carries dye away at one gram per minute. This is the initial rate, as the concentration starts declining immediately.}
+\begin{equation}
+ \underbrace{2}_{\mathrm{L/min}}\,
+ \underbrace{\frac{M}{20}}_{\mathrm{g/L}}
+ =\underbrace{0.1M}_{\mathrm{g/min}},\qquad
+ M'=0-0.1M .
+\end{equation}
+\Pair{若從零克開始，代入方程便有 $M'=0$，一直維持零克符合方程。若由 10 克開始，先在 $M>0$ 的時段求解。把 $M'$ 除以 $M$，就是計算對數的斜率。積分下限取初刻，便會自然出現初始質量。}{With a zero start the constant zero solution has $M'=0$ and satisfies the equation. With a 10 gram start, first solve on an interval where $M>0$. Dividing $M'$ by $M$ gives the logarithmic slope. Integrating from time zero brings the starting mass into the calculation.}
+\begin{align}
+ \int_0^t\frac{M'(s)}{M(s)}\,ds&=\ln\frac{M(t)}{M(0)}=-0.1t,\\
+ M(t)&=10e^{-0.1t},\qquad M(0)=10 .
+\end{align}
+\Pair{對數裏是兩個同單位質量的比值，故沒有單位。指數在任何有限時間都大於零，所得解符合先前除法的條件。設 $M(t)/10=1/2$，兩邊取對數便有 $-0.1t=-\ln 2$，所以半量時間約 6.931 分鐘。}{The logarithm takes a dimensionless ratio of masses in the same units. The exponential stays positive at every finite time, validating the earlier division. Setting $M(t)/10=1/2$ and taking logarithms gives $-0.1t=-\ln 2$, a half-time of about 6.931 minutes.}
+\Cue{例二再探　持續滴入後，哪一個量會減半？}{What halves when dye keeps entering?}
+\Pair{現在入流每分鐘帶來 2 克色素。先找一個流出量恰好抵消入量的狀態。解 $0.1M_*=2$，得 $M_*=20$ 克。初值 10 克低於這個平衡，所以質量應上升。這個判斷可用來檢查積分時的符號。}{Incoming water now adds two grams of dye per minute. Seek a state where dye leaves exactly as fast as it enters. Solving $0.1M_*=2$ gives $M_*=20$ grams. The initial ten grams lie below equilibrium, so mass should rise. This prediction helps check signs during integration.}
+\begin{align}
+ \left(e^{0.1t}M(t)\right)' &=2e^{0.1t},\\
+ e^{0.1t}M(t)-10&=\int_0^t 2e^{0.1s}\,ds
+ =20(e^{0.1t}-1),\\
+ M(t)&=20-10e^{-0.1t}.
+\end{align}
+\Pair{右方積分的 20 可由求導反查。$20e^{0.1s}$ 的導數是 $20(0.1)e^{0.1s}=2e^{0.1s}$。再將解減去平衡量，得 $M(t)-20=-10e^{-0.1t}$。每過 $10\ln2$ 分鐘，距離平衡的差距減半，所以 10 克先升至 15 克，再升至 17.5 克。}{Check the factor 20 by differentiating. The derivative of $20e^{0.1s}$ is $20(0.1)e^{0.1s}=2e^{0.1s}$. Subtracting the equilibrium from the solution gives $M(t)-20=-10e^{-0.1t}$. Every $10\ln2$ minutes the distance to equilibrium halves, so the mass rises from 10 grams to 15 and then 17.5.}
+% LAB
+\Cue{逐行核對　用兩種收支算式找同一個速率}{Check the rate using two balance expressions}
+\Pair{程式以 \texttt{feed} 表示每分鐘流入的色素克數。\texttt{target = feed / 0.1} 先算平衡質量，兩組依次是 0 和 20 克。內圈選取三個讀數時刻，\texttt{log(2)} 表示自然對數。每次都從精確式直接求值，這三個時刻不用等距。}{The variable \texttt{feed} denotes incoming grams per minute. The expression \texttt{target = feed / 0.1} gives equilibrium masses of 0 and 20 grams for the two cases. The inner loop chooses three observation times. The function \texttt{log(2)} gives the natural logarithm. Direct evaluation of the exact formula allows uneven spacing.}
+\Pair{在 $t=10\ln2$，兩組都乘上 $e^{-\ln2}=1/2$。補清水時質量是 $0+(10-0)/2=5$ 克，淨變率為 $-0.5$ 克每分鐘。持續滴入時質量是 $20+(10-20)/2=15$ 克，淨變率為 $2-1.5=0.5$ 克每分鐘。對照輸出 \texttt{0 6.931 5.0 -0.5} 及 \texttt{2 6.931 15.0 0.5}。}{At $t=10\ln2$ both cases use $e^{-\ln2}=1/2$. With clear water the mass is $0+(10-0)/2=5$ grams and the net rate is $-0.5$ grams per minute. Continuous feed gives $20+(10-20)/2=15$ grams and $2-1.5=0.5$ grams per minute. Compare \texttt{0 6.931 5.0 -0.5} and \texttt{2 6.931 15.0 0.5}.}
+\Pair{\texttt{isclose} 比較由偏差求出的速率和「流入減流出」。兩式使用同一個質量值，故仍應另查初值和長期方向。若要改水流量，可先定義 \texttt{k = Q / V}，再把平衡式、指數、速率及驗算中的 0.1 一起改成 \texttt{k}，並以 $\ln2/k$ 更新半量時間。此做法要求 $Q,V>0$ 且進出水量相等。}{The function \texttt{isclose} compares the rate computed from the gap with inflow minus outflow. Both expressions use the same mass, so check the initial condition and long-term direction separately. For a new water flow, define \texttt{k = Q / V}, replace 0.1 by \texttt{k} in the target, exponent, rate and check, and use $\ln2/k$ for the half-time. This requires $Q,V>0$ and equal water flows.}

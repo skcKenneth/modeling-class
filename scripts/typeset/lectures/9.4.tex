@@ -1,0 +1,17 @@
+\Pair{運送一封急件時，每經一條路，行程時間便相加。運送一整天的貨物時，同一箱貨沿途多次佔用容量，不能將各段上限累加當作抵達量。先決定要跟蹤的是一條路徑，還是全網各段的流量。}{For an urgent letter every road adds travel time. In a daily freight operation one crate consumes capacity on several roads. Adding their limits would count the same crate repeatedly. Decide whether to follow a path or a collection of arc flows.}
+\Defn{源點 $s$ 發出貨物，終點 $t$ 接收貨物。弧 $u\to v$ 的時間為 $w_{uv}$ 分鐘，容量為 $c_{uv}$ 箱每日。記 $d(v)$ 為一個頂點標號，$f_{uv}$ 為實際安排的日流量。}{The source $s$ dispatches goods and the sink $t$ receives them. Arc $u\to v$ takes $w_{uv}$ minutes and carries at most $c_{uv}$ crates per day. Use $d(v)$ for a vertex label and $f_{uv}$ for the scheduled daily flow.}
+\begin{equation}
+ F=\sum_v f_{sv}-\sum_v f_{vs},\qquad
+ \sum_v f_{uv}=\sum_v f_{vu}\quad(u\ne s,t).
+\end{equation}
+\Pair{只對存在的弧求和。$F$ 是源點的淨流出，扣除退回源點的貨。中間點的等式要求同一日內沒有存貨變化。若准許存倉，必須在等式中加上跨日的存量差。}{Sum only over arcs that exist. Net outflow $F$ deducts goods returning to the source. Each intermediate equality assumes no change in stock over the day. Storage requires a separate inventory change across days.}
+% DEVELOPMENT
+\Prop{若 $d(s)=0$，且每弧都滿足 $d(v)-d(u)\le w_{uv}$，則每條從 $s$ 到 $t$ 的路徑至少需 $d(t)$ 分鐘。若某條路徑的每一弧都取等號，它就是一條最短路徑。}{Suppose $d(s)=0$ and $d(v)-d(u)\le w_{uv}$ on every arc. Each path from $s$ to $t$ then takes at least $d(t)$ minutes. A path with equality on each of its arcs is shortest.}
+\Cue{證明}{Proof}
+\Pair{將途經的點依次記作 $v_0=s,\ldots,v_m=t$。把沿途的限制加起來。所有中間標號各出現一次正號、一次負號，只留下兩端之差。}{List the vertices as $v_0=s,\ldots,v_m=t$. Add the inequalities along the path. Each intermediate label occurs once with each sign, leaving the difference at the endpoints.}
+\begin{equation}
+ d(t)-d(s)=\sum_{i=1}^{m}\big[d(v_i)-d(v_{i-1})\big]
+ \le \sum_{i=1}^{m}w_{v_{i-1}v_i}.
+\end{equation}
+\Pair{程式中的網絡取 $d(S),d(A),d(B),d(T)$ 依次為 $0,1,2,2$。由 B 往 T 的標號差為零，小於三分鐘。其他三弧都取等號，故經 A 的兩分鐘路徑達界。}{For the example network use the labels $0,1,2,2$ at $S,A,B,T$ respectively. The label difference from B to T is zero, below the three minutes allowed. The remaining three arcs are tight, so the two-minute path via A attains the bound. \hfill\(\square\)}
+\Remark{上述核對只需掃過每條弧一次。它與尋路過程分開，甚至可以核對含負權的候選標號。稍後的逐點固定法則必須另用非負邊權保證固定次序正確。}{This check needs one pass over the arcs. It works independently of the search and can even verify proposed labels in the presence of negative weights. The greedy settling order discussed next separately relies on nonnegative weights.}

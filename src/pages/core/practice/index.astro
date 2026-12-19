@@ -1,6 +1,6 @@
 ---
 import Shell from '../../../components/Shell.astro'
-import {url,palette} from '../../../lib/course.mjs'
+import {url,palette,fmt} from '../../../lib/course.mjs'
 import {groups,kinds,practicePath} from '../../../lib/practice.mjs'
 import {units} from '../../../lib/foundation.mjs'
 import '../../../styles/foundation.css'
@@ -18,10 +18,10 @@ const mapped=units.filter(u=>groups.some(t=>t.unit===u.id))
 {Object.entries(kinds).filter(([k])=>groups.some(t=>t.type===k)).map(([k,v])=><option value={k}>{v}</option>)}</select>
 <output id="total" aria-live="polite"></output>
 </div>
-<div class="list">{groups.map(t=><a class="item" href={practicePath(t)} style={palette(Number(t.unit.split('.')[0]))}
+<div class="list">{groups.map(t=><a class="item" href={practicePath(t)} style={palette(Number(t.unit.split('.')[0])-1)}
 data-unit={t.unit} data-type={t.type} data-terms={[t.id,...t.parts.map(s=>s.id),...t.prompt].join(' ')}>
 <div class="meta"><b>{t.id}</b><span>{kinds[t.type]}</span><span>{t.unit}　/　{t.parts.length} 分題 · parts</span></div>
-<div>{t.prompt[0].split('。')[0]}。<small lang="en">{t.prompt[1].split(/\. /)[0].replace(/\.$/,'')}.</small></div>
+<div><span set:html={fmt(t.prompt[0].split('。')[0]+'。')}/><small lang="en" set:html={fmt(t.prompt[1].split(/\. /)[0].replace(/\.$/,'')+'.')}/></div>
 <strong>→</strong></a>)}</div>
 <p id="empty" hidden>未找到題組，試下清除篩選。<small lang="en">No match. Try clearing the filters.</small></p>
 </Shell>
@@ -30,6 +30,7 @@ data-unit={t.unit} data-type={t.type} data-terms={[t.id,...t.parts.map(s=>s.id),
 .meta{display:grid;align-content:start;gap:.2rem;font-size:.91rem}
 .item strong{align-self:center}
 .item small{font-size:.95rem}
+.item>div{min-width:0;overflow-wrap:anywhere;overflow-x:auto}
 @media(max-width:720px){.item{grid-template-columns:1fr;gap:.4rem}.meta{display:flex;flex-wrap:wrap;gap:.6rem}.item strong{display:none}}
 </style>
 <script is:inline>

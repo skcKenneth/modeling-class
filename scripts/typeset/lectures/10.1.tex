@@ -1,0 +1,18 @@
+\Pair{在路程圖上選一個點，用直尺連到右方另一點，再把第二點向左移。只要兩點仍有不同的時刻，連線就量度一段時間的平均速率。要定義某一刻的速率，先看這些平均數能否穩定地靠近同一個數。}{Choose a point on a distance graph and connect it to a second point on the right. Slide that point left. While the times differ, the line measures an average speed over an interval. To define speed at an instant we ask whether these averages approach a single value.}
+\Defn{對內點 $t$，若 $h$ 從正負兩邊趨近零時，差商都趨向同一個有限數，便稱這個數為 $s$ 在 $t$ 的導數。撇號讀作「一階導數」。若 $s$ 是位置，導數有方向。}{At an interior time $t$, the derivative of $s$ is the common finite value approached by the difference quotient as $h$ tends to zero from either side. The prime denotes a first derivative. For a position coordinate it measures signed velocity.}
+\begin{equation}
+ s'(t)=\lim_{h\to0}\frac{s(t+h)-s(t)}{h},
+ \qquad [s'(t)]=\frac{\mathrm m}{\mathrm s}.
+\end{equation}
+\Pair{例如 $s(t)=t^2$ 時，若要差商跟 $2t$ 相差少於 $0.01$，任何滿足 $0<|h|<0.01$ 的步長都可。這裏以秒和米的數值代入，二次項係數為每平方秒一米。}{For $s(t)=t^2$, every step with $0<|h|<0.01$ makes the quotient differ from $2t$ by less than $0.01$. We use numerical values in seconds and metres. The quadratic coefficient has units of metres per second squared.}
+% DEVELOPMENT
+\Prop{若位置是二次函數 $s(t)=at^2+bt+c$，在同一時刻左右各量一段等長時間，兩段平均速度的算術平均恰好是該時刻的導數。}{For a quadratic position $s(t)=at^2+bt+c$, take equal time intervals immediately before and after an instant. The arithmetic mean of the two average velocities equals the derivative at that instant.}
+\Cue{證明}{Proof}
+\Pair{取 $h>0$ 且兩端都在模型區間內。左右兩個平均速度都用較後的位置減較早的位置。展開平方，常數項消去，$h^2$ 項除以 $h$ 後分別留下負號和正號。}{Take $h>0$ with both endpoints in the model interval. For each velocity subtract the earlier position from the later position. Expand the squares. The constant cancels and the quadratic terms divided by $h$ leave opposite signs.}
+\begin{align}
+ v_-&=\frac{s(t)-s(t-h)}{h}=2at+b-ah,\\
+ v_+&=\frac{s(t+h)-s(t)}{h}=2at+b+ah,\\
+ \frac{v_-+v_+}{2}&=\frac{s(t+h)-s(t-h)}{2h}=2at+b=s'(t).
+\end{align}
+\Pair{最後的等號來自前兩行各自的極限。兩邊平均後，正負誤差恰好抵消。若小車剛到計時終點，右方讀數尚未取得，就不能直接套用對稱公式。}{The last equality follows from the separate limits of the first two lines. Opposite errors cancel exactly in the mean. At the end of a timed run a later reading may be unavailable, so the symmetric formula may be unusable. \hfill\(\square\)}
+\Remark{假設兩個端點各有最多 $\delta$ 米的量度誤差。位置差最多多出或少了 $2\delta$ 米，故對稱速度的量度誤差可達 $\delta/h$。盲目縮短間隔會放大讀數誤差。}{Suppose each endpoint reading has error at most $\delta$ metres. Their difference can be wrong by $2\delta$ metres, giving a possible velocity error of $\delta/h$. Shrinking the interval can amplify measurement errors.}

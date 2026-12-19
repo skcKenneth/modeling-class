@@ -1,0 +1,29 @@
+\begin{tikzpicture}[font=\small\sffamily,text=Ink,>=stealth]
+\begin{scope}[x=2.04cm,y=.416cm]
+\foreach \v in {3,6,9}{
+  \draw[Rule] (0,\v)--(3,\v);
+  \node[left] at (0,\v){\v};
+}
+\foreach \u in {1,2,3}{
+  \draw[Rule] (\u,0)--(\u,9);
+  \draw[Ink] (\u,0)--(\u,-.25) node[below]{\u};
+}
+\draw[Ink,->] (0,0)--(3.32,0);
+\draw[Ink,->] (0,0)--(0,10.2);
+\node[below left] at (0,0){0};
+\draw[Ink,very thick] (0,0)--(3,9);
+\draw[Accent,very thick] plot[domain=0:3,samples=51,variable=\t] (\t,{\t*\t});
+\draw[Tone,thick,dashed] (1.5,0)--(3,9);
+\fill[Ink] (0,0) circle(2.55pt);
+\fill[Ink] (3,9) circle(2.55pt);
+\node[above left] at (3,9){$(3,9)$};
+\node[rotate=90] at (-.48,4.6){路程 / Distance (m)};
+\node[below] at (1.5,-1.13){時間 / Time (s)};
+\end{scope}
+\draw[Ink,very thick] (7.22,3.35)--(8.08,3.35);
+\node[anchor=west] at (8.24,3.35){直線 / Line \quad $s=3t$};
+\draw[Accent,very thick] (7.22,2.23)--(8.08,2.23);
+\node[anchor=west] at (8.24,2.23){曲線 / Curve \quad $s=t^2$};
+\draw[Tone,thick,dashed] (7.22,1.11)--(8.08,1.11);
+\node[anchor=west,align=left] at (8.24,1.11){曲線末端的切線\\Tangent at $t=3$};
+\end{tikzpicture}

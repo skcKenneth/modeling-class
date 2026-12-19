@@ -1,0 +1,33 @@
+\begin{tikzpicture}[font=\small\sffamily,text=Ink,>=stealth]
+\begin{scope}[x=1.84cm,y=1.04cm]
+\fill[Paper] (0,0)--(2,0)--(2,2)--(1,3)--(0,3)--cycle;
+\foreach \v in {1,2,3}{
+  \draw[Rule] (0,\v)--(2,\v);
+  \node[left] at (0,\v){\v};
+}
+\foreach \u in {1,2}{
+  \draw[Rule] (\u,0)--(\u,3);
+  \node[below] at (\u,0){\u};
+}
+\draw[Ink,->] (0,0)--(2.85,0) node[right]{$x$};
+\draw[Ink,->] (0,0)--(0,3.74) node[above]{$y$};
+\node[below left] at (0,0){0};
+\draw[Ink,thick] (0,3)--(1,3);
+\draw[Ink,thick] (2,0)--(2,2);
+\draw[Tone,dashed,thick] (1,3)--(2,3)--(2,2);
+\draw[Accent,very thick] (.48,3.52)--(2.7,1.3);
+\foreach \u/\v in {0/0,2/0,2/2,1/3,0/3}{\fill[Ink] (\u,\v) circle(2.5pt);}
+\draw[Ink,thick] (2,3) ++(-3pt,-3pt)--++(6pt,6pt);
+\draw[Ink,thick] (2,3) ++(-3pt,3pt)--++(6pt,-6pt);
+\node[rotate=90] at (-.51,1.65){蛋糕 / Cakes};
+\node[below] at (1.17,-.46){曲奇 / Cookies};
+\end{scope}
+\draw[Ink,thick,fill=Paper] (6.04,3.03) rectangle ++(.62,.42);
+\node[anchor=west] at (6.84,3.24){可行批數 / Feasible batches};
+\draw[Accent,very thick] (6.04,2.23)--(6.66,2.23);
+\node[anchor=west] at (6.84,2.23){工時 / Time \quad $x+y=4$};
+\fill[Ink] (6.35,1.22) circle (2.5pt);
+\node[anchor=west] at (6.84,1.22){角點 / Vertex};
+\node at (6.35,.21){$\boldsymbol{\times}$};
+\node[anchor=west] at (6.84,.21){超時 / Over time};
+\end{tikzpicture}

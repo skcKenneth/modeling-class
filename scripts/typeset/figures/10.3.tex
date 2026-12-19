@@ -1,0 +1,20 @@
+\begin{tikzpicture}[font=\small\sffamily,text=Ink,>=stealth]
+\fill[Paper] (3.18,.55) rectangle (8.42,3.01);
+\draw[Ink,line width=1.08pt] (3.18,3.86)--(3.18,.55)--(8.42,.55)--(8.42,3.86);
+\draw[Tone,thick] (3.18,3.01)--(8.42,3.01);
+\foreach \x/\y in {3.7/.99,4.2/1.33,3.75/1.79,4.4/2.48,7.37/2.54,7.78/1.95,7.55/1.28,7.04/.86}{
+  \fill[Accent] (\x,\y) circle(1.8pt);
+}
+\node at (5.8,2.46){$V=20$ L};
+\node at (5.8,1.82){色素 / Dye \quad $M$ g};
+\node at (5.8,1.14){$M/20$ g/L};
+\draw[Ink,very thick,->] (.32,3.76)--(3.94,3.76)--(3.94,3.08);
+\node[anchor=west] at (.18,4.17){流入 / Inflow};
+\node[anchor=west] at (.18,3.29){$2$ L/min};
+\node[anchor=west,align=left] at (.18,2.27){色素 / Dye\\$I$ g/min};
+\draw[Accent,very thick,->] (8.42,1.19)--(11.85,1.19);
+\node[anchor=west] at (8.82,1.61){$2$ L/min};
+\node[anchor=west] at (8.82,2.12){流出 / Outflow};
+\node[anchor=west] at (8.82,.72){$2(M/20)$ g/min};
+\node at (5.8,.09){均勻混合 / Well mixed};
+\end{tikzpicture}

@@ -1,0 +1,18 @@
+\Pair{最短接力時間有兩個不同的問題。若每棒都可自由選人，可以逐欄找最小值。若每名隊員只能跑一棒，第一棒的決定會改變第二棒的候選名單。這個相互影響必須出現在模型內。}{Two versions of the relay problem lead to different calculations. With unrestricted selection we could take the minimum in each column. A limit of one leg per runner makes the first assignment change the candidates for the second. The model must record this dependence.}
+\Defn{在一張 $n$ 人、$n$ 棒的表中，若每行每欄恰有一個 1，其餘格子皆為 0，便稱為置換矩陣。$x_{ij}=1$ 表示把第 $i$ 人派往第 $j$ 棒。每一個合法排列對應一張這樣的表。}{A permutation matrix for $n$ runners and $n$ legs has precisely one entry equal to one in each row and column, with zeros elsewhere. Set $x_{ij}=1$ when runner $i$ takes leg $j$. Each legal order corresponds to such a table.}
+\begin{equation}
+ \sum_{i=1}^n x_{ij}=1,\qquad \sum_{j=1}^n x_{ij}=1,\qquad
+ C=\sum_{i=1}^n\sum_{j=1}^n c_{ij}x_{ij}.
+\end{equation}
+\Pair{沒有資格限制時，第一棒有 $n$ 種選擇，下一棒只餘 $n-1$ 種，直至最後一人。乘積 $n!=n(n-1)\cdots1$ 隨人數急增。若有禁止配對，可以直接刪去包括該格的排列。}{With unrestricted eligibility there are $n$ choices for the first leg, $n-1$ for the next, down to one. Their product $n!=n(n-1)\cdots1$ grows rapidly. An ineligible pairing rules out every order containing its cell.}
+% DEVELOPMENT
+\Prop{為每名隊員寫一個數 $u_i$、每一棒寫一個數 $v_j$。若每個允許的格子都滿足 $u_i+v_j\le c_{ij}$，任何完整的方形指派的總時間至少是全部行數與欄數之和。}{Give each runner a number $u_i$ and each leg a number $v_j$. If $u_i+v_j\le c_{ij}$ on each permitted cell, every complete square assignment takes at least the sum of these row and column values.}
+\Cue{證明}{Proof}
+\Pair{只在打上 1 的格子取不等式並相加。每個行值和欄值都恰好出現一次，因此右方下界完全不依賴排列。}{Sum the inequalities over selected cells. Each row and column value appears exactly once, so the lower bound is independent of the assignment.}
+\begin{equation}
+ C\ge\sum_{i,j}(u_i+v_j)x_{ij}
+ =\sum_i u_i\sum_jx_{ij}+\sum_j v_j\sum_ix_{ij}
+ =\sum_i u_i+\sum_jv_j .
+\end{equation}
+\Pair{以講義的兩人表為例。逐行取最小值得 $(10,12)$，扣掉行值後兩列餘量是 $(0,1)$ 和 $(0,4)$。再逐欄取最小值得 $(0,1)$，故任何安排至少需 $10+12+0+1=23$ 秒。乙先甲後剛好達界。}{In the two-runner example the row minima are $(10,12)$. Subtracting them leaves rows $(0,1)$ and $(0,4)$. Column minima are then $(0,1)$. Any order takes at least $10+12+0+1=23$ seconds. Sending B before A attains this bound. \hfill\(\square\)}
+\Remark{若有後備隊員，部分行的和可以為零，不能照抄最後一步。可為每個空缺補一個零成本的後備位置，再對方形表使用同一論證。}{With reserve runners, some row sums can be zero and the last equality need not hold. Add a zero-cost reserve position for each surplus runner to obtain a square table before applying the argument.}

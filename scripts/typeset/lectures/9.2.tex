@@ -1,0 +1,15 @@
+\Pair{由整批改為連續生產後，紙上兩個格點中間也有無限多個候選點。要用有限次代數運算找出最佳值，首先要明白在甚麼情況下可以只檢查邊界交點。}{Allowing continuous production places infinitely many candidates between two grid points. To find the best value with finitely many algebraic operations we first need to understand when boundary intersections suffice.}
+\Defn{若集合中任意兩點連成的整條線段都留在集合內，便稱它為凸集。不能表示為兩個不同可行點之間內分點的可行點，稱為極點。在有面積的有界凸多邊形內，極點正是角點。}{A set is convex if it contains the segment joining every pair of its points. A feasible point strictly between no two distinct feasible points is an extreme point. For a bounded convex polygon of positive area these are the corners.}
+\begin{equation}
+ P=(x_1,y_1),\quad Q=(x_2,y_2),\qquad R=P+t(Q-P),\quad 0\le t\le1.
+\end{equation}
+\Pair{任取一行限制 $ax+by\le c$。若兩端都有餘量，則 $R$ 的餘量是兩個餘量按 $1-t,t$ 加權的平均數。即使其中一端的餘量為零，結果仍然非負。因此多個閉半平面的交集是凸的。}{Consider one constraint $ax+by\le c$. At $R$ its slack is the weighted mean of the two endpoint slacks with weights $1-t,t$. Even if one slack is zero the result is nonnegative. An intersection of closed half-planes is therefore convex.}
+% DEVELOPMENT
+\Prop{在由有限個閉半平面圍成、有界且有內點的多邊形上，線性目標至少有一個最佳角點。若不同角點同時最佳，兩點間整條線段也最佳。}{On a bounded polygon with interior defined by finitely many closed half-planes, a linear objective has an optimal vertex. When two different vertices are optimal, the whole segment joining them is optimal.}
+\Cue{證明}{Proof}
+\Pair{令 $z(x,y)=ux+vy$。將線段上的座標代入，所得函數對 $t$ 的斜率是常數，正負只決定應向哪個端點走。若斜率為零，兩端與中間點同分。}{Let $z(x,y)=ux+vy$. Substitute the coordinates along a segment. Its slope in $t$ is constant and the sign determines which endpoint to approach. A zero slope means the entire segment ties.}
+\begin{equation}
+ z(R)=z(P)+t\,[z(Q)-z(P)]\le \max\{z(P),z(Q)\}.
+\end{equation}
+\Pair{從內點向左右畫水平線。閉性和有界性保證兩邊都有最遠的可行點。挑較好的一端，若尚在某條邊的中間，就沿邊再做一次。每一可行點都由某個不差的角點代表，故有限個角點中最佳者足以代表全域。}{Draw a horizontal line through an interior point. Closedness and boundedness give a last feasible point on each side. Take the better endpoint. If it lies inside an edge, repeat along that edge. Every feasible point is matched or beaten by a vertex, so the best of finitely many vertices is globally optimal. \hfill\(\square\)}
+\Remark{把兩條邊界聯立只會得到候選點。兩直線平行沒有唯一交點，重合時亦然。若第三條限制切去交點，該點就必須剔除。可行域若只餘一段線，直接用上式比較兩端。}{Solving two boundary equations gives only a candidate. Parallel or coincident lines have no unique intersection. A third constraint may cut that point away. If the feasible set reduces to a segment, the same inequality directly compares its endpoints.}

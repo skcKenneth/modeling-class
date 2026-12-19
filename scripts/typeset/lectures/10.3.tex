@@ -1,0 +1,18 @@
+\Pair{把容器畫成一個有入口和出口的盒。先記錄盒內真正累積的量，再看每一分鐘有多少進出。水量不變只表示水的收支相抵，兩端的色素濃度可以不同。}{Draw a box with an inlet and an outlet. Identify what accumulates inside it before accounting for the rates entering and leaving. A constant volume means the water flows balance. The two dye concentrations may still differ.}
+\Defn{設 $V$ 為固定水量，$q$ 為每分鐘流入和流出的公升數，$F$ 為每分鐘帶入的色素克數，$M(t)$ 為缸內的克數。完全混合表示出口濃度為 $M(t)/V$。令 $k=q/V>0$，單位為每分鐘。}{Let $V$ be the fixed volume, $q$ the litres entering and leaving per minute, $F$ the incoming grams of dye per minute and $M(t)$ the grams present. Perfect mixing gives outlet concentration $M(t)/V$. Put $k=q/V>0$, measured in inverse minutes.}
+\begin{equation}
+ M'=F-\frac{q}{V}M,\qquad M(0)=M_0,\qquad M_*=\frac{F}{k}.
+\end{equation}
+\Pair{撇號表示每分鐘的瞬時變化率。若質量正好是 $M_*$，右方為零。沒有色素注入時平衡質量才等於零。以下取固定的 $F\ge0$ 和 $M_0\ge0$，只考慮開始後的時間。}{The prime gives instantaneous change per minute. At mass $M_*$ the right side vanishes. The equilibrium mass is zero only in the absence of incoming dye. Take constant $F\ge0$ and $M_0\ge0$ and consider time from the start onwards.}
+% DEVELOPMENT
+\Prop{在這些條件下，每一個初始質量對應唯一的解。質量一直留在初始值與平衡值之間。若兩者不同，離平衡的距離每隔 $(\ln2)/k$ 分鐘減半。}{Under these conditions each initial mass gives a unique solution. The mass stays between the initial and equilibrium values. If those values differ, the distance from equilibrium halves every $(\ln2)/k$ minutes.}
+\Cue{證明}{Proof}
+\Pair{先移去固定部分。令 $D(t)=M(t)-M_*$，則 $D'=-kD$。乘上增長因子 $e^{kt}$，其導數為 $ke^{kt}$。乘積法則正好令兩項抵消。}{Remove the constant part. Put $D(t)=M(t)-M_*$, so $D'=-kD$. Multiply by the growing factor $e^{kt}$, whose derivative is $ke^{kt}$. The two product-rule terms cancel.}
+\begin{align}
+ (e^{kt}D(t))'&=e^{kt}\left(kD(t)+D'(t)\right)=0,\\
+ e^{kt}D(t)&=D(0),\\
+ M(t)&=e^{-kt}M_0+(1-e^{-kt})M_*.
+\end{align}
+\Pair{導數一直是零的函數在區間內不變，因此任何解都必須取上述形式。反過來，直接微分最後一行並代入零時刻，便驗證它確是解。兩個係數非負且和為一，故不會越過平衡。}{A function with zero derivative throughout an interval is constant there. Every solution must therefore have the displayed form. Differentiating it and checking the initial value verifies existence. The two coefficients are nonnegative and sum to one, which prevents overshoot.}
+\Pair{經過額外的 $H$ 分鐘，偏差乘上 $e^{-kH}$。令因子為 $1/2$ 即得半量時間。整個推導沒有除以 $D$，故也保留了初值剛好等於平衡值的常數解。}{After another $H$ minutes the deviation is multiplied by $e^{-kH}$. Set this factor equal to $1/2$ for the half-time. No step divided by $D$, so the constant solution at equilibrium is included. \hfill\(\square\)}
+\Remark{若進出水速率不同，分母 $V$ 將隨時間變化。應先寫水量方程，並限定水未排乾、缸未溢出的時段。}{Unequal flows make the denominator $V$ time dependent. Write a volume balance first and restrict the model to times before emptying or overflow.}

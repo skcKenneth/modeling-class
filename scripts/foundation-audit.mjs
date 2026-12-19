@@ -4,6 +4,7 @@ import {readFileSync} from 'node:fs'
 const hash=bytes=>createHash('sha256').update(bytes).digest('hex')
 import {refs,old,units,chapters,available,content,tasks,keyFor,byUnit,unitPath,legacyItems} from '../src/lib/foundation.mjs'
 import {byId,colors,base} from '../src/lib/course.mjs'
+import {groups,practicePath} from '../src/lib/practice.mjs'
 
 const sizes={G:[4,5,4,4,5,3,6,5,4,7,7,5,4,5,5],J:[8,10,9,8,10,9,8,9,8,6]}
 const distinct=(xs,label)=>assert.equal(new Set(xs).size,xs.length,'Duplicate '+label)
@@ -90,6 +91,22 @@ export async function checkFoundation({get,pair,py,record}){
    record.push({id,path,chapter:unit.chapter,sub:[],tasks:items.map(t=>t.id)})
  }
  distinct(taskIds,'task ID');distinct(prompts,'practice prompt')
+ const bank=get('core/practice/index.html')
+ const bankIds=[]
+ for(const t of groups){
+   assert(bank.includes('href="'+practicePath(t)+'"'),t.id+' missing from practice list')
+   const doc=get('core/practice/'+t.id+'/index.html')
+   assert(doc.includes('href="'+unitPath(t.unit)+'"'),t.id+' lesson link')
+   for(const question of [t,...t.parts]){
+     pair(question.prompt,question.id)
+     pair(question.hint,question.id)
+     bankIds.push(question.id)
+     assert(doc.includes('data-entry="'+question.id+'"'),question.id)
+   }
+ }
+ distinct([...bankIds,...taskIds],'student exercise ID')
+ totals.textbookProblems=groups.length
+ totals.textbookParts=bankIds.length-groups.length
  console.log('Foundation checks',totals)
  return {...totals,planned:ids.length,sourceSections:refs.length,legacyLinks:Object.keys(old).length}
 }

@@ -1,0 +1,26 @@
+\begin{tikzpicture}[font=\small\sffamily,text=Ink,>=stealth]
+\begin{scope}[x=.92cm,y=.29cm]
+\foreach \v in {6,10,12}{
+  \draw[Rule] (0,\v)--(7,\v);
+  \node[left] at (0,\v){\v};
+}
+\draw[Ink,->] (0,0)--(7.44,0);
+\draw[Ink,->] (0,0)--(0,13.9);
+\foreach \u in {0,1,...,7}{
+  \draw[Ink] (\u,0)--(\u,-.42) node[below]{\u};
+}
+\foreach \u/\v in {2/6,4/10,5/12,6/12}{
+  \draw[Tone,densely dashed] (\u,0)--(\u,\v);
+}
+\draw[Ink,very thick] (0,0)--(2,6)--(5,12)--(7,12);
+\draw[Accent,line width=2pt] (4,10)--(5,12);
+\foreach \u/\v in {2/6,4/10,5/12,6/12}{\fill[Ink] (\u,\v) circle (2.55pt);}
+\node[rotate=90] at (-1.13,6.4){收益 / Profit (元)};
+\node[below] at (3.5,-2.04){可用工時 / Oven hours};
+\end{scope}
+\draw[Ink,very thick] (7.24,3.19)--(8.08,3.19);
+\node[align=left,anchor=west] at (8.23,3.19){最佳收益 $V(b)$\\Optimal profit};
+\draw[Accent,line width=2pt] (7.24,1.97)--(8.08,1.97);
+\node[align=left,anchor=west] at (8.23,1.97){第 5 小時\\Hour five};
+\node[align=left,anchor=west] at (7.15,.61){額外費用 / Extra fee\\$1.5$ 元 / h};
+\end{tikzpicture}

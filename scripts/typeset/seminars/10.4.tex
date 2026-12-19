@@ -1,0 +1,40 @@
+\Cue{例一再探　從斜率到一行完整的更新}{From slope to one complete update}
+\Pair{面對 $y'=t-y$，先把每個已知點理解為一張指示卡。卡上記錄「現在在哪裏」和「假如此刻的斜率維持一小段，會走到哪裏」。同一行的 $t_n$ 和 $y_n$ 一定要來自同一個舊點。}{For $y'=t-y$, treat each known point as an instruction card. It records where we are and where we would go if the current slope persisted briefly. In each row, $t_n$ and $y_n$ must describe the same starting point.}
+\begin{center}
+\small\setlength{\tabcolsep}{5.5pt}
+\begin{tabular}{c c c c c c}
+\toprule
+步 / Step & $t_n$ & $y_n$ & 斜率 / Slope & 改變 / Change & 新值 / Next $y$\\
+\midrule
+1 & $0$ & $2$ & $0-2=-2$ & $0.5(-2)=-1$ & $2-1=1$\\
+2 & $0.5$ & $1$ & $0.5-1=-0.5$ & $0.5(-0.5)=-0.25$ & $1-0.25=0.75$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\Pair{若第二行忘了把時間推到 0.5，算出的斜率會是 $0-1=-1$，末值就變成 0.5。要找錯，從第一個不一致的欄位往前追。若斜率已不對，先查舊座標。若斜率正確但改變量不對，再看有沒有乘步長。}{Forgetting to advance time to 0.5 in row two gives slope $0-1=-1$ and final value 0.5. Work back from the first column that disagrees. An incorrect slope calls for checking the old coordinates. A correct slope with an incorrect change calls for checking the multiplication by the step size.}
+\Pair{要另找核對基準，可試 $y=t-1+3e^{-t}$。代 $t=0$ 得 2，求導得 $1-3e^{-t}$，恰好也等於 $t-y$。因此在 $t=1$ 的精確值為 $3/e\approx1.10364$，兩步歐拉值仍低了約 0.35364。逐行算式全對，仍可能有切線近似的誤差。}{For a reference, try $y=t-1+3e^{-t}$. At $t=0$ it gives 2. Its derivative $1-3e^{-t}$ also equals $t-y$. Thus the exact value at $t=1$ is $3/e\approx1.10364$, about 0.35364 above the two-step Euler value. Correct row arithmetic can still leave tangent approximation error.}
+\Cue{例二再探　把溫度改寫成與室溫的差}{Track excess temperature above room level}
+\Pair{令 $D=T-20$，初始差值為 60 度。因室溫固定，$D'=T'=-0.2D$。連續解每過 $h$ 分鐘保留原偏差的 $e^{-0.2h}$ 倍，始終為正。歐拉法把初刻斜率用足一整步，保留的倍數換成 $1-0.2h$。}{Set $D=T-20$, starting 60 degrees above room temperature. Since the room stays fixed, $D'=T'=-0.2D$. Over $h$ minutes the continuous solution retains a fraction $e^{-0.2h}$ of the old difference, always positive. Euler applies the starting slope for the whole step and uses the multiplier $1-0.2h$.}
+\begin{align}
+ h=6:\qquad T_1&=80+6(-12)=8,\\
+ h=3:\qquad T_1&=80+3(-12)=44,\qquad
+ T_2=44+3[-0.2(44-20)]=29.6 .
+\end{align}
+\Pair{第一種做法在第 5 分鐘已把溫差用完，卻繼續用每分鐘降 12 度的舊斜率。第二種做法在第 3 分鐘重算斜率，降溫速度已變成每分鐘 4.8 度。比較兩者，終點都是第 6 分鐘，與連續式比較時也要代入 6。}{The first straight step uses up the temperature difference by minute 5 and continues with the old cooling rate of 12 degrees per minute. The second approach refreshes the slope at minute 3, when its estimated cooling rate has fallen to 4.8 degrees per minute. Both computations end at minute 6, so evaluate the continuous reference there too.}
+% LAB
+\Cue{固定終點　每次重設初值再縮步}{Refine the step at one fixed endpoint}
+\Pair{外圈 \texttt{steps} 是總步數，\texttt{h = 6 / steps} 才是步長。每輪都要把水溫重設為 80。內圈 \texttt{range(steps)} 控制更新次數。這個例子的斜率只依賴當前溫度，所以迴圈變數 \texttt{n} 沒有出現在右方。若換回例一，則要用當時的 $t_n$。}{The outer value \texttt{steps} counts updates. The step size is \texttt{h = 6 / steps}. Restart the water at 80 for each run. The inner \texttt{range(steps)} controls how many updates occur. Here the slope depends only on the current temperature, so the loop index \texttt{n} does not occur on the right. Example one would require the current $t_n$.}
+\Pair{當步數為 6，步長為一分鐘，初兩次更新得 68 和 58.4 度。用溫差連乘核對，六步末值應為 $20+60(0.8)^6=35.72864$。末欄 \texttt{temp >= 20} 印出 \texttt{True}，這只說明最後一個讀數沒低於室溫。}{With six one-minute steps, the first two updates give 68 and 58.4 degrees. Check by multiplying the excess repeatedly. The final value should be $20+60(0.8)^6=35.72864$. The last column \texttt{temp >= 20} prints \texttt{True}, establishing only that the final reading is at least room temperature.}
+\begin{center}
+\small\setlength{\tabcolsep}{6pt}
+\begin{tabular}{r r r r}
+\toprule
+$h$ (min) & $T(6)$ 近似 / Estimate & 絕對誤差 / Error & 前次誤差比 / Ratio\\
+\midrule
+1 & 35.7286 & 2.3430 & ---\\
+0.5 & 36.9458 & 1.1259 & 2.081\\
+0.25 & 37.5193 & 0.5523 & 2.038\\
+\bottomrule
+\end{tabular}
+\end{center}
+\Pair{比值取前一次誤差除以本次誤差，用未取整數值計算。兩個比值都接近 2，符合固定總時間下縮步的預期。若更改總時長，最好用同一變數同時設定 \texttt{exact} 和 \texttt{h}。另在內圈加入逐步下界檢查，避免漏掉途中曾經越界的情況。}{Divide the preceding error by the current error using unrounded values. Both ratios lie near two, consistent with refinement over a fixed duration. If the duration changes, use the same variable to set both \texttt{exact} and \texttt{h}. Check the bound inside the loop as well to catch any intermediate crossing.}

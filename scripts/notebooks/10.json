@@ -1,0 +1,152 @@
+{
+  "10.1": {
+    "theoryIndex": 1,
+    "predict": [
+      "同一條曲線在第三秒向前、向後各量一小段，哪邊的平均速度較大？兩個估計的平均數會如何變？",
+      "At three seconds, compare average speeds over short intervals immediately before and after. What happens to the mean of these estimates?"
+    ],
+    "baseline": [
+      "正步長 0.2 秒給出割線斜率 6.2 米每秒。表中 0.04 米是切線估計的路程誤差，兩欄單位不同。下方只研究小車。",
+      "A positive 0.2 s step gives a secant slope of 6.2 m/s. The tangent misses distance by 0.04 m. The columns use different units. Focus on the car below."
+    ],
+    "change": [
+      "起始間隔先用一秒，再試半秒。每次連續減半。把第一對速度寫在紙上，然後用圖判斷極限。",
+      "Start with a one-second interval, then try half a second. Halve repeatedly in each run. Write the first pair of speeds by hand before judging the limit."
+    ],
+    "control": "first_gap = 1.0\nassert 0.1 <= first_gap <= 2",
+    "compute": "from math import isclose\ndef distance(t):\n    return t*t\ngaps = [first_gap / 2**n for n in range(7)]\nahead, behind = [], []\nfor h in gaps:\n    f = (distance(3+h)-distance(3))/h\n    b = (distance(3)-distance(3-h))/h\n    ahead.append(f)\n    behind.append(b)\n    assert isclose((f+b)/2,6.0)\n    print(\"間隔 / Gap (s)\", h, \"左右 / Left and right (m/s)\",round(b,5),round(f,5))",
+    "plot": "steps = range(len(gaps))\nax.plot(steps,behind,label=\"Earlier interval\",**series(0))\nax.plot(steps,ahead,label=\"Later interval\",**series(1))\nax.axhline(6,linestyle=\":\",color=ink)\nax.set(xticks=list(steps),xlabel=\"Number of halvings\",ylabel=\"Average speed (m/s)\")\nax.legend(ncol=2,loc=\"upper center\",bbox_to_anchor=(.5,1.18))",
+    "interpret": [
+      "展開平方，早一段的斜率是 $6-h$，晚一段是 $6+h$。兩者離六的差距每次減半。虛線的高度代表瞬時速度。",
+      "Expanding the squares gives $6-h$ on the left and $6+h$ on the right. Their distances from six halve at each step. The dotted line gives instantaneous speed."
+    ],
+    "pitfall": [
+      "橫軸是減半次數，向右代表更短的間隔。不能把 h 直接改成零，因為差商的分母也會變成零。",
+      "The horizontal axis counts halvings. Moving right shortens the interval. Setting h to zero would also make the denominator zero."
+    ],
+    "challenge": [
+      "換成 $s(t)=t^3$，先推算瞬時速度，再改動程式的驗算條件和參考線。左右平均是否每次都剛好等於瞬時速度？",
+      "Use $s(t)=t^3$. Derive the instantaneous speed before changing the check and reference line. Is the two-sided average exact at every step?"
+    ]
+  },
+  "10.2": {
+    "theoryIndex": 1,
+    "predict": [
+      "報價高於均衡水平時，連續調價會向下走。每日只改一次價錢，會否一下子跌到均衡水平以下？",
+      "Continuous adjustment lowers an above-equilibrium quote. Can a once-daily update overshoot the equilibrium in one step?"
+    ],
+    "baseline": [
+      "原程式用三個調價強度各試四天。這次固定一個強度，看看七天內每個觀測時刻的差別。",
+      "The original program tests three adjustment strengths over four days. Choose one strength and compare observations across seven days."
+    ],
+    "change": [
+      "先用 0.4，再試 0.2、2/3 和 0.7。每次先預測方向有否翻轉，以及偏差會否縮小。",
+      "Start at 0.4. Try 0.2, 2/3 and 0.7. Predict sign changes and whether deviations shrink."
+    ],
+    "control": "p = 0.4\nassert 0 < p <= 0.7",
+    "compute": "from math import exp, isclose\ndays = list(range(8))\ndaily = [40.0]\nfor n in days[1:]:\n    old = daily[-1]\n    daily.append(old + p*(90-3*old))\n    assert isclose(daily[-1],30+10*(1-3*p)**n)\ntimes = [i/20 for i in range(141)]\nsmooth = [30+10*exp(-3*p*t) for t in times]\nprint(\"偏差倍數 / Daily multiplier\", round(1-3*p,4))\nprint(\"報價 / Daily quotes\", [round(v,2) for v in daily])",
+    "plot": "ax.plot(times,smooth,color=ink,label=\"Continuous adjustment\")\nax.plot(days,daily,**series(1),label=\"Daily update\")\nax.axhline(30,linestyle=\":\",color=ink,label=\"Equilibrium\")\nax.set(xticks=days,xlabel=\"Elapsed time (days)\",ylabel=\"Quote (currency units)\")\nax.legend(loc=\"upper center\",ncol=3,bbox_to_anchor=(.5,1.18))",
+    "interpret": [
+      "把報價減去 30，每天的偏差乘上 $1-3p$。負號令方向反轉，絕對值大於一才令偏差擴大。連續曲線的偏差則一直為正。",
+      "Subtract 30 from the quote. Each day multiplies the deviation by $1-3p$. A negative multiplier reverses the sign. Its magnitude must exceed one for deviations to grow. The continuous deviation stays positive."
+    ],
+    "pitfall": [
+      "連接每日讀數的虛線用於追蹤次序。實際按日調價時，日內毋須報出虛線上的價格。",
+      "The dashed line connects successive daily observations. A once-daily policy need not quote any intermediate price."
+    ],
+    "challenge": [
+      "把起價改成 20。同步修改連續式和驗算式。兩種機制首次出現可量度差異的時間，會如何受量度精度影響？",
+      "Start at 20 and adjust the continuous expression and check. How would measurement precision affect the first detectable difference between the policies?"
+    ]
+  },
+  "10.3": {
+    "theoryIndex": 3,
+    "predict": [
+      "流出色素的瞬時速率為每分鐘 $0.1M$ 克，其中 $M$ 是缸內色素克數。持續補入色素時，總質量和離平衡的差距，哪一個會按固定時間減半？",
+      "The instantaneous removal rate is 0.1 times the current mass per minute. With a steady input, which halves over fixed intervals, total mass or its distance from equilibrium?"
+    ],
+    "baseline": [
+      "清水流入時，10 克降至 5 克。每分鐘補 2 克，同一時間後卻升至 15 克。兩者最初都離各自的平衡值 10 克。",
+      "With fresh water, ten grams fall to five. Feeding two grams per minute raises the mass to fifteen in the same time. Each starts ten grams from its own equilibrium."
+    ],
+    "change": [
+      "把 feed 設為每分鐘 2 克，再試 0、0.5 和 1。水量和流速不變。記錄第一個半量時間前後的質量。",
+      "Set feed to 2 g/min, then try 0, 0.5 and 1. Keep volume and water flows fixed. Record the mass before and after one half-time."
+    ],
+    "control": "feed = 2.0\nassert 0 <= feed <= 3",
+    "compute": "from math import exp, log, isclose\ntarget = feed/0.1\nhalf = log(2)/0.1\ndef mass(t):\n    return target+(10-target)*exp(-0.1*t)\ntimes = [i*half/20 for i in range(81)]\nmasses = [mass(t) for t in times]\nmarks = [n*half for n in range(5)]\nfor n,t in enumerate(marks):\n    gap = mass(t)-target\n    assert isclose(gap,(10-target)/2**n,abs_tol=1e-10)\n    print(\"分鐘 / min\",round(t,2),\"克 / g\",round(mass(t),3),\"差 / Gap\",round(gap,3))",
+    "plot": "ax.plot(times,masses,color=ink,label=\"Dye mass\")\nax.axhline(target,color=accent,ls=\"--\",label=\"Equilibrium\")\nax.scatter(marks,[mass(t) for t in marks],color=ink,s=40,zorder=4)\nax.set(xlabel=\"Elapsed time (min)\",ylabel=\"Mass (g)\",xticks=marks,\n       xticklabels=[f\"{t:.1f}\" for t in marks],ylim=(0,max(10,target)*1.12))\nax.legend(loc=\"upper center\",ncol=2,bbox_to_anchor=(.5,1.18))",
+    "interpret": [
+      "每隔約 6.93 分鐘，標記到虛線的垂直距離減半。補入率是每分鐘一克時，兩條線重合，偏差從一開始就是零。",
+      "Every 6.93 minutes or so, the vertical distance from the marker to the dashed line halves. At one gram per minute the lines coincide and the deviation starts at zero."
+    ],
+    "pitfall": [
+      "feed 是克每分鐘。若給定的是流入濃度，先乘每分鐘流入的公升數。程式用帶符號的差，低於平衡時是負數。",
+      "Feed is in grams per minute. Convert an inlet concentration by multiplying by litres per minute. The signed gap is negative below equilibrium."
+    ],
+    "challenge": [
+      "保持 20 升水量，將進出水流速同時加倍，色素補入率不變。重新推算移除率、平衡值和半量時間，再改程式。",
+      "Hold volume at 20 litres and double both water flows while keeping the dye feed fixed. Derive the new removal coefficient, equilibrium and half-time before revising the program."
+    ]
+  },
+  "10.4": {
+    "theoryIndex": 3,
+    "predict": [
+      "只做一步，能否把一杯熱水「冷卻」到室溫以下？預測哪個步長會第一次穿過室溫。",
+      "Can a single update cool hot water below room temperature? Predict the step size at which undershooting first becomes possible."
+    ],
+    "baseline": [
+      "原表比較六分鐘的末值。一步走完時，按起初每分鐘降十二度的速率一直推算，竟然只剩八度。現在畫出過程。",
+      "The table compares endpoints at six minutes. Using the initial cooling rate of twelve degrees per minute for a single step predicts eight degrees. Now trace the whole path."
+    ],
+    "change": [
+      "先用一步，再改為兩步、六步及十二步。總時間固定六分鐘，記錄末值誤差和有否跌破室溫。",
+      "Try one step, then two, six and twelve. Hold the duration at six minutes. Record the endpoint error and any fall below room temperature."
+    ],
+    "control": "steps = 1\nassert type(steps) is int and 1 <= steps <= 60",
+    "compute": "from math import exp, isclose\nh = 6/steps\ntimes = [n*h for n in range(steps+1)]\nestimates = [80.0]\nfor n in range(steps):\n    old = estimates[-1]\n    estimates.append(old-0.2*h*(old-20))\n    assert isclose(estimates[-1]-20,60*(1-0.2*h)**(n+1))\nfine = [n/20 for n in range(121)]\nexact = [20+60*exp(-0.2*t) for t in fine]\nprint(\"步長 / Step (min)\", h, \"末值誤差 / End error (°C)\", round(abs(estimates[-1]-exact[-1]),4))\nprint(\"全程達下界 / Lower bound respected\", min(estimates) >= 20)",
+    "plot": "ax.plot(fine,exact,color=ink,label=\"Exponential solution\")\nax.plot(times,estimates,label=\"Euler steps\",**series(1))\nax.axhline(20,color=ink,ls=\":\",label=\"Room temperature\")\nax.set(xlabel=\"Time (min)\",ylabel=\"Temperature (°C)\",xticks=range(7),ylim=(0,86))\nax.legend(ncol=3,loc=\"upper center\",bbox_to_anchor=(.5,1.18))",
+    "interpret": [
+      "每步溫差乘以 $1-0.2h$。步長超過五分鐘，乘數為負。減至三分鐘雖能留在室溫以上，末值仍有誤差。",
+      "The temperature excess is multiplied by $1-0.2h$. A step longer than five minutes makes the multiplier negative. A three-minute step keeps the value above room temperature but leaves endpoint error."
+    ],
+    "pitfall": [
+      "驗算式只檢查遞推有沒有寫對。要判斷步長是否可接受，還須與指數解或更細的步長比較。",
+      "The assertion checks the recurrence. Compare against the exponential solution or a finer step to assess accuracy."
+    ],
+    "challenge": [
+      "要求六分鐘時的溫度誤差少於一度。由最少的整數步數起找第一個合格者，並交代驗收條件。",
+      "Require less than one degree of error at six minutes. Search upward from one step to find the first passing count and state your acceptance criterion."
+    ]
+  },
+  "10.5": {
+    "theoryIndex": 3,
+    "predict": [
+      "兩館只互相轉移訪客。若計算第二館時偷用了第一館的新數值，總數會偏大還是偏小？",
+      "Visitors move only between two halls. If you use the updated first count when computing the second, will the total be too high or too low?"
+    ],
+    "baseline": [
+      "同一行把兩個新值一起寫回，總數保持 100。這次故意加入一種錯誤更新，每一步都和正確版本並排記錄。",
+      "Writing both updated values together keeps the total at 100. Introduce a deliberate update error and compare the two rules at every step."
+    ],
+    "change": [
+      "總時長保持一小時，把更新次數從 2 改為 4、8 和 16。每次都核對總人數和兩館差值。",
+      "Keep a one-hour horizon and change the step count from 2 to 4, 8 and 16. Check total visitors and the difference in occupancy."
+    ],
+    "control": "steps = 2\nassert type(steps) is int and 1 <= steps <= 64",
+    "compute": "from math import isclose, exp\nh = 1/steps\nx,y = 80.0,20.0\na,b = x,y\nsame, mixed = [x+y],[a+b]\nfor _ in range(steps):\n    transfer = h*0.5*(x-y)\n    x,y = x-transfer,y+transfer\n    a = a-h*0.5*(a-b)\n    b = b+h*0.5*(a-b)  # 故意使用新 a / Deliberately reuse updated a\n    same.append(x+y)\n    mixed.append(a+b)\n    assert isclose(x+y,100) and min(x,y) >= 0\nassert isclose(mixed[1],100-15*h*h)\nprint(\"總數 / Totals\", round(same[-1],3),round(mixed[-1],3))\nprint(\"同步法差值誤差 / Gap error, simultaneous\",round(x-y-60*exp(-1),4))",
+    "plot": "t = [i*h for i in range(steps+1)]\nax.plot(t,same,**series(0),label=\"Same old state\")\nax.plot(t,mixed,**series(1),label=\"Mixed states (fault)\")\nax.set(xlabel=\"Time (h)\",ylabel=\"Total occupancy (visitors)\")\nax.ticklabel_format(axis=\"y\",useOffset=False)\nax.legend(loc=\"upper center\",ncol=2,bbox_to_anchor=(.5,1.18))",
+    "interpret": [
+      "混用新舊值時，第一步甲減少 $30h$，乙卻只增加 $30h-15h^2$。圖上兩條線之間的距離代表程式憑空減少的人數。",
+      "Mixing states removes $30h$ from A in the first step but adds only $30h-15h^2$ to B. The vertical separation measures visitors lost through the coding error."
+    ],
+    "pitfall": [
+      "總數正確仍可能分配錯誤，應另看兩館差值的誤差。人數小數是連續近似，計算中途不取整。",
+      "A correct total can hide an incorrect split. Also check the error in the occupancy difference. Fractional counts represent a continuous approximation. Avoid rounding mid-calculation."
+    ],
+    "challenge": [
+      "交換初始兩館的人數。重推第一步的錯誤總數和準確差值，更新兩項檢查。先前的程式錯誤現在會造成甚麼假象？",
+      "Reverse the initial counts. Derive the faulty first total and exact occupancy difference again. Update both checks. What illusion does the same bug create now?"
+    ]
+  }
+}

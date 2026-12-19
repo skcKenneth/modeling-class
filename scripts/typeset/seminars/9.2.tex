@@ -1,0 +1,38 @@
+\Cue{例一再探　沿可行域走一圈}{Walk around the feasible boundary}
+\Pair{先把曲奇批數 $x$ 固定，想像用一把直尺沿圖上某條豎線向上移動。蛋糕批數同時受到材料和時間限制。每條豎線保留的部分是由零至兩個上限中較小的一個。}{Hold the cookie count $x$ fixed and move up a vertical line in the diagram. Both ingredients and time limit the cake count. The allowed segment of each vertical line runs from zero to the smaller of those two ceilings.}
+\begin{equation}
+ 0\le y\le \min\{3,4-x\}
+ =\begin{cases}
+ 3,&0\le x\le1,\\
+ 4-x,&1\le x\le2 .
+ \end{cases}
+\end{equation}
+\Pair{工時線在 $x=1$ 開始壓低蛋糕上限。在斜邊上，由 $(1,3)$ 向右移半批，同時把蛋糕減半批，得到 $(1.5,2.5)$。工時仍是四小時，收益由 9 增至 9.5 元，顯示整數清單會漏掉可行方案。}{The time limit starts lowering the cake ceiling at $x=1$. Move half a batch to the right from $(1,3)$ along the sloping boundary, cutting cake production by half a batch. This gives $(1.5,2.5)$. It still takes four hours, and profit rises from 9 to 9.5. A list of integer pairs misses this feasible point.}
+\Pair{在每條豎線上，增加 $y$ 一定提高收益，所以只需看線段的頂端。左段收益是 $3x+6$，右段是 $3x+2(4-x)=x+8$。兩段隨 $x$ 增加而上升，最大值在 $x=2$ 取得。沿下面的表核對角點時，每一行都必須有三個非負餘量。}{On each vertical line, increasing $y$ raises profit, so examine the top endpoint. Profit there is $3x+6$ on the left piece and $3x+2(4-x)=x+8$ on the right. Both increase with $x$, giving the maximum at $x=2$. In the vertex check below, every row must have three nonnegative slacks.}
+\begin{center}
+\small\setlength{\tabcolsep}{7pt}
+\begin{tabular}{c r r r r}
+\toprule
+角點 / Vertex & $2-x$ & $3-y$ & $4-x-y$ & 收益 / Profit\\
+\midrule
+$(0,0)$ & 2 & 3 & 4 & 0\\
+$(2,0)$ & 0 & 3 & 2 & 6\\
+$(2,2)$ & 0 & 1 & 0 & 10\\
+$(1,3)$ & 1 & 0 & 0 & 9\\
+$(0,3)$ & 2 & 0 & 1 & 6\\
+\bottomrule
+\end{tabular}
+\end{center}
+\Cue{例二再探　把「設為零」還原成圖上的操作}{What does setting a variable to zero do on the graph?}
+\Pair{換到第二例，兩列資源上限已改成 6 和 8。令 $s_1=0$ 等於要求第一列剛好用盡，令 $y=0$ 表示落在橫軸上。把它們同時設零就是找第一條邊界和橫軸的交點。}{In the second example the resource limits have changed to 6 and 8. Setting $s_1=0$ exhausts the first resource. Setting $y=0$ puts the plan on the horizontal axis. Setting both to zero finds the intersection of the first boundary with that axis.}
+\begin{align}
+ y=s_1=0&:\quad x=6,\quad s_2=8-2(6)=-4,\\
+ y=s_2=0&:\quad 2x=8,\quad x=4,\quad s_1=6-4=2 .
+\end{align}
+\Pair{第一個交點要額外四單位第二種資源，不能把負餘量直接改成零，否則等式會失效。第二個交點 $(4,0)$ 可行。這也能直接由橫軸上同時滿足 $x\le6$ 和 $2x\le8$ 看出。}{The first intersection needs four extra units of the second resource. Replacing a negative slack by zero would break the equality. The second intersection $(4,0)$ is feasible. This also follows by enforcing both $x\le6$ and $2x\le8$ on the horizontal axis.}
+\Pair{若改為 $s_1=s_2=0$，相減求出唯一的 $(2,4)$。這次留下的是 $x,y$ 兩欄，兩列的係數比例不同，故能唯一決定兩個未知量。一般選基底時，先問有沒有唯一解，再查它是否非負。}{With $s_1=s_2=0$, subtraction instead gives the unique point $(2,4)$. Here the remaining columns are $x,y$. The two rows have different coefficient ratios and determine the unknowns uniquely. When selecting a basis, first check uniqueness of the solution, then nonnegativity.}
+% LAB
+\Cue{清單的盲點　通過檢查是否已列齊角點？}{Can a checked list still omit a vertex?}
+\Pair{程式回到第一例。\texttt{vertices} 裏每對小括號裝兩個座標，\texttt{for x, y in vertices} 逐對拆開。第三輪取到 $(2,2)$，三個條件都成立，於是印出 \texttt{xy 2 2} 和 \texttt{profit 10}。}{The code returns to the first example. Each pair of parentheses in \texttt{vertices} holds two coordinates. The loop \texttt{for x, y in vertices} unpacks them in turn. On pass three the pair $(2,2)$ satisfies all three checks, producing \texttt{xy 2 2} and \texttt{profit 10}.}
+\Pair{\texttt{max} 每輪比較舊紀錄和當前收益，紀錄依次是 $0,6,10,10,10$，最後印出 \texttt{best 10}。若有並列，這個數字只記錄最高金額。要收集方案，可在算出最高值後再巡一次清單，保留收益等於該值的所有點。}{The function \texttt{max} compares the old record with the current profit. The successive records are $0,6,10,10,10$, ending in \texttt{best 10}. With ties this number records only the top amount. To collect plans, scan the list again and keep every point attaining the recorded profit.}
+\Pair{做兩個故障測試。先加入 $(2,3)$，在啟用斷言的正常執行下，\texttt{assert} 會因工時超出而中止。還原後再刪去 $(2,2)$，其餘點仍通過檢查，程式卻只報 9。把原清單還原，沿邊界走一圈逐點核對，才可把計算結果用於整個可行域。}{Try two fault tests. First add $(2,3)$. In a normal run with assertions enabled, \texttt{assert} halts on excess time. Restore the list and then remove $(2,2)$. Every remaining point passes, yet the program reports only 9. Restore the original list and check every turn around the boundary before applying the result to the entire region.}

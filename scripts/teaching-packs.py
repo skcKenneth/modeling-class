@@ -24,10 +24,24 @@ def template(name,replacements):
         text=text.replace('@@'+k+'@@',v)
     assert '@@' not in text,name
     return text
+def legible(hex_color,paper,ratio):
+    """Keep each chapter's hue. Darken strokes and labels against its lightest fill."""
+    def channels(s):return [int(s[k:k+2],16) for k in (0,2,4)]
+    def luminance(rgb):
+        def linear(c):
+            x=c/255
+            return x/12.92 if x<=.04045 else ((x+.055)/1.055)**2.4
+        return sum(w*linear(c) for w,c in zip((.2126,.7152,.0722),rgb))
+    bg=luminance(channels(paper))
+    for percent in range(100,-1,-1):
+        rgb=[round(x*percent/100) for x in channels(hex_color)]
+        if (bg+.05)/(luminance(rgb)+.05)>=ratio:return ''.join('%02X'%c for c in rgb)
+    raise ValueError('Invalid background '+paper)
 def identity(l):
     i=int(l['id'].split('.')[0])-1
     main,sub,accent,light,paper=COLORS[i][2].split()
-    return dict(UNIT=l['id'],CHAPTER=str(i+1),ZH=escape(l['title'][0]),EN=escape(l['title'][1]),MAIN=main,SECOND=accent,
+    return dict(UNIT=l['id'],CHAPTER=str(i+1),ZH=escape(l['title'][0]),EN=escape(l['title'][1]),MAIN=main,
+                TEXTTONE=legible(main,paper,4.6),SECOND=legible(accent,'FFFFFF',4.5),
                 LIGHT=paper,MUTED=sub,URL=URL+l['id']+'/',STAGE=str(MAP['chapters'][i]['stage']))
 def split_pair(v):
     # Keep translations paired at legitimate sentence boundaries.

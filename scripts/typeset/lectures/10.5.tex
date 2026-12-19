@@ -1,0 +1,16 @@
+\Pair{用兩個座標描述同一時刻，可以把兩座展館的入場數畫成平面上的一點。這張圖的兩條軸都代表人數。時間藏在移動的方向裏，必須加箭頭或時刻標籤，才讀得出先後。}{Represent the two hall occupancies at a common instant by one point in the plane. Both axes measure people. Time enters through motion along a path, so arrows or time stamps are needed to show the order of events.}
+\Defn{狀態為 $(x,y)$，速度向量為 $(x',y')$。若沿每一條解曲線，某個狀態函數的數值始終不變，便稱它為守恆量。平衡點則要求兩個速度分量同時為零。}{The state is $(x,y)$ and its velocity vector is $(x',y')$. A function of the state that stays constant along every solution is a conserved quantity. An equilibrium requires both velocity components to vanish.}
+\begin{equation}
+ x'=-ax+by,\quad y'=ax-by,\qquad a,b>0,\qquad x(0),y(0)\ge0 .
+\end{equation}
+\Pair{各訪客從甲館到乙館的每小時轉移率為 $a$，反向為 $b$。在短時間 $\Delta t$ 內，甲到乙的轉移量約為 $ax\Delta t$。同一項在兩個方程中一負一正。}{The hourly transfer rate per visitor from A to B is $a$ and the reverse rate is $b$. In a short interval $\Delta t$, about $ax\Delta t$ visitors move from A to B. The same term enters the equations with opposite signs.}
+% DEVELOPMENT
+\Prop{在沒有外來進出時，總量 $S=x+y$ 守恆。對固定總量 $S$，長期甲乙兩館的人數比例由兩個方向的轉移率決定。甲館人數趨向 $bS/(a+b)$，乙館趨向 $aS/(a+b)$。}{With no external arrivals or departures, total occupancy $S=x+y$ is conserved. At a fixed total, the two rates determine the long-run split. A approaches $bS/(a+b)$ visitors and B approaches $aS/(a+b)$.}
+\Cue{證明}{Proof}
+\Pair{相加得 $S'=0$，故整條軌線留在 $x+y=S$ 上。用 $S-x$ 代替 $y$，就得到上一課熟悉的一階方程。將平衡位置記為 $x_*$，便可用偏差求解。}{Addition gives $S'=0$, confining the trajectory to $x+y=S$. Substituting $S-x$ for $y$ produces a familiar first-order equation. Denote the equilibrium position by $x_*$ and solve for its deviation.}
+\begin{align}
+ x'&=bS-(a+b)x,\qquad x_*=\frac{bS}{a+b},\\
+ x(t)&=x_*+(x(0)-x_*)e^{-(a+b)t},\qquad y(t)=S-x(t).
+\end{align}
+\Pair{因為 $a+b>0$，指數項趨零。兩館人數各自介乎初始值與平衡值之間，故全程非負。平衡時兩向流量相等，若館內有人，門口仍會有人通過。}{Since $a+b>0$, the exponential tends to zero. Both occupancies stay between their initial and equilibrium values and remain nonnegative. At equilibrium the flows agree. With a positive total, visitors still cross the doors. \hfill\(\square\)}
+\Remark{若每次都由同一組舊值計算兩個新值，歐拉法會保留總量。要對所有非負起點都保證下一步非負，還須 $ha\le1$ 和 $hb\le1$。試把所有人放在同一館，就能看出每個上限為何必要。}{Euler updates using the same old state preserve the total. To guarantee a nonnegative next step for every nonnegative starting state we also need $ha\le1$ and $hb\le1$. Placing everyone in one hall at a time explains the necessity of each bound.}

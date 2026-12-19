@@ -1,0 +1,16 @@
+\begin{tikzpicture}[font=\small\sffamily,text=Ink,>=stealth,
+  place/.style={circle,draw=Ink,thick,minimum size=8.5mm,inner sep=1pt,fill=Paper}]
+\node[place] (src) at (0,2){$S$};
+\node[place] (top) at (3.63,3.66){$A$};
+\node[place] (bot) at (3.63,.34){$B$};
+\node[place] (dst) at (7.26,2){$T$};
+\draw[Ink,thick,->] (src)--node[above,sloped]{$(1,2)$}(top);
+\draw[Ink,thick,->] (top)--node[above,sloped]{$(1,2)$}(dst);
+\draw[Accent,very thick,->] (src)--node[below,sloped]{$(2,4)$}(bot);
+\draw[Accent,very thick,->] (bot)--node[below,sloped]{$(3,4)$}(dst);
+\node[align=center] at (3.63,2){單向運輸\\One-way routes};
+\draw[Rule,thick] (8.07,.5)--(8.07,3.5);
+\node[anchor=west] at (8.3,3.26){標示 / Label \quad $(t,c)$};
+\node[anchor=west,align=left] at (8.3,2.14){$t$　時間（分鐘）\\\phantom{$t$}　Time (min)};
+\node[anchor=west,align=left] at (8.3,.9){$c$　每日容量（箱）\\\phantom{$c$}　Capacity (boxes/day)};
+\end{tikzpicture}

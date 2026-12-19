@@ -1,0 +1,42 @@
+\Cue{例一再探　同一幅路網的兩張鄰接表}{Compare one-way and two-way adjacency}
+\Pair{把四個地點一律排成 $S,A,B,T$。查表時先找出發點的橫行，再找目的地的直欄。以下左表記雙向連接，右表按圖中的箭頭記單向連接。一格內的 1 只回答能否直接走這一步。}{Use the order $S,A,B,T$ for all four locations. Read across the starting row to the destination column. The left matrix records two-way connections. The right follows the arrows in the figure. A one tells us only that this direct step is available.}
+\begin{equation}
+ M_{\text{two-way}}=
+ \begin{pmatrix}
+ 0&1&1&0\\1&0&0&1\\1&0&0&1\\0&1&1&0
+ \end{pmatrix},
+ \qquad
+ M_{\text{one-way}}=
+ \begin{pmatrix}
+ 0&1&1&0\\0&0&0&1\\0&0&0&1\\0&0&0&0
+ \end{pmatrix}.
+\end{equation}
+\Pair{左表對稱，因為沿 $SA$ 來回都可走。把各行相加得到 $2,2,2,2$，每條無向邊在兩端各記一次，故有 $8/2=4$ 條邊。右表各行和為 $2,1,1,0$，各欄和為 $0,1,1,2$，分別給出出度和入度。兩組總和都是四，各自把每支箭頭數了一次。}{The left matrix is symmetric because $SA$ is usable both ways. The row sums $2,2,2,2$ count each undirected edge at both ends, giving $8/2=4$ edges. In the right matrix, row sums $2,1,1,0$ give outdegrees and column sums $0,1,1,2$ give indegrees. Each list totals four because it counts each arrow once.}
+\Pair{在右表中 $S$ 行、$T$ 欄是零，仍可由 $S$ 到達 $T$。沿 $S$ 行的兩個 1 分別查 $A$ 行和 $B$ 行，它們在 $T$ 欄都有 1，於是重建了兩條各走兩步的路徑。}{The entry in row $S$, column $T$ on the right is zero, yet $T$ is reachable. Follow the two ones in row $S$ to rows $A$ and $B$. Each has a one in column $T$, recovering two routes of two steps each.}
+\Cue{例二再探　時間相加，流量逐站守恆}{Add travel times and balance flow at each stop}
+\Pair{若一箱貨物沿 $S\to A\to T$ 前進，兩段都要走完，時間為 $1+1=2$ 分鐘。若一天送 $a$ 箱走這條路，兩段都各經過同樣的 $a$ 箱。每段各能通過兩箱，整條路每天仍只能通過兩箱。}{One box travelling $S\to A\to T$ must finish both segments, taking $1+1=2$ minutes. If $a$ boxes use this route in a day, the same $a$ boxes traverse each segment. Each segment handles two boxes per day, so the complete route can carry only two per day.}
+\begin{align}
+ f_{SA}=f_{AT}=a,\quad &0\le a\le\min\{2,2\}=2,\\
+ f_{SB}=f_{BT}=b,\quad &0\le b\le\min\{4,4\}=4,\\
+ F=f_{SA}+f_{SB}&=a+b\le6 .
+\end{align}
+\Pair{兩條路可分別運貨，因此把兩條路的容量相加。取 $a=2,b=4$，核對 $A$ 和 $B$ 各自收發相同，終點合收六箱。上式最後一行也是將 $S$ 單獨分到一側所得的割上界。若要預測最後一箱到達的時刻，還須知道每箱何時出發和能否同時運輸。}{The routes can carry separate loads, so their capacities add. Choose $a=2,b=4$. Receipts equal dispatches at each of $A$ and $B$, and six boxes reach the destination. The last line is also the cut bound obtained by placing $S$ alone on one side. Predicting the final arrival time would require departure times and information about simultaneous transport.}
+% LAB
+\Cue{追蹤暫距　兩個點同為兩分鐘時}{Trace a tie at two minutes}
+\Pair{\texttt{roads} 是一層套一層的字典。外層鍵是出發點，內層鍵是直接鄰點，數值是分鐘。\texttt{dist} 先把所有暫距設為無窮大，再將起點設為零。\texttt{done} 是已固定點的集合，同一點只會加入一次。}{The nested dictionary \texttt{roads} uses a starting vertex as its outer key and a neighbour as its inner key. Values are minutes. The dictionary \texttt{dist} begins with infinite distances except for zero at the source. The set \texttt{done} records settled vertices, each added once.}
+\begin{center}
+\small\setlength{\tabcolsep}{6pt}
+\begin{tabular}{c c c c c c}
+\toprule
+輪次 / Step & 固定 / Settled & $d(S)$ & $d(A)$ & $d(B)$ & $d(T)$\\
+\midrule
+0 & --- & 0 & $\infty$ & $\infty$ & $\infty$\\
+1 & $S$ & 0 & 1 & 2 & $\infty$\\
+2 & $A$ & 0 & 1 & 2 & 2\\
+3 & $B$ & 0 & 1 & 2 & 2\\
+4 & $T$ & 0 & 1 & 2 & 2\\
+\bottomrule
+\end{tabular}
+\end{center}
+\Pair{表中每行記該輪更新鄰點後的暫距。第二輪由 $A$ 提出 $1+1=2$，改善了 $T$ 的暫距。第三輪的候選 $B,T$ 同為 2。\texttt{min} 配合 \texttt{key=dist.get} 比較暫距，並列時取迭代中先遇到的 $B$。由 $B$ 再試 $2+3=5$，仍保留較小的 2。}{Each row shows distances after updating neighbours. In step two, $A$ offers $1+1=2$, improving the distance to $T$. Candidates $B,T$ now tie at 2. The function \texttt{min} with \texttt{key=dist.get} compares distances and selects $B$, encountered first in iteration. Trying $2+3=5$ via $B$ leaves the smaller 2 in place.}
+\Pair{四個輸出點是 $(1,0),(2,1),(3,2),(4,2)$。要測試並列次序，可把外層字典的 $T$ 項放到 $B$ 前，再比較 \texttt{settled} 行和點列。程式只記距離。若要重建路線，須在候選嚴格改善時同步記錄前一點。每日容量從未輸入此段程式。}{The four output points are $(1,0),(2,1),(3,2),(4,2)$. To test tie handling, put the outer entry for $T$ before $B$ and compare the \texttt{settled} lines with the plotted points. The program stores distances alone. Route recovery would also require recording the predecessor on every strict improvement. Daily capacities never enter this code.}

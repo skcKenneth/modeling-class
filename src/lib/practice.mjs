@@ -10,7 +10,7 @@ const parts=new Map()
 export const kinds={practice:'練習 · Practice',open:'開放題 · Open problem',comprehensive:'綜合題 · Synthesis'}
 if(all.size!==tasks.length)throw Error('Duplicate practice identifiers')
 for(const t of tasks){
- if(!/^[GJ]5-[a-zA-Z0-9._-]+$/.test(t.id)||!byUnit[t.unit]||!Object.hasOwn(kinds,t.type)||
+ if(!/^(G5|J)-[a-zA-Z0-9._-]+$/.test(t.id)||!byUnit[t.unit]||!Object.hasOwn(kinds,t.type)||
    Object.keys(t).sort().join()!=='hint,id,parent,prompt,type,unit'||
    [t.prompt,t.hint].some(pair=>pair.length!==2||pair.some(s=>typeof s!=='string'||!s.trim())))
    throw Error('Invalid exercise '+t.id)

@@ -1,0 +1,868 @@
+[
+  {
+    "id": "10.1",
+    "title": [
+      "由差分到變化率",
+      "From differences to rates of change"
+    ],
+    "lead": [
+      "模擬小車在三秒內走了九米。第三秒末的車速一定是每秒三米嗎？先用兩條不同的路程曲線說服同桌。本章場景和數據均為合成。",
+      "A simulated cart travels nine metres in three seconds. Must its speed at the end be three metres per second? Convince a partner using two different distance curves. All scenarios and data in this chapter are synthetic."
+    ],
+    "explore": [
+      "畫 $s=3t$ 和 $s=t^2$。兩者通過同一對端點。從 $t=3$ 往回取 1 秒、0.5 秒、0.1 秒，分別連線到終點。哪條曲線的割線愈來愈陡？",
+      "Draw $s=3t$ and $s=t^2$. Both share the same endpoints. Join the endpoint at $t=3$ to points 1, 0.5 and 0.1 seconds earlier. Which curve has increasingly steep secants?"
+    ],
+    "theory": [
+      [
+        "第 4 章的一步改變量是差分。這裏可選任意短的時間 $h\\ne0$。平均變化率 $[s(t+h)-s(t)]/h$ 的單位是米每秒。若兩側的比值趨向同一有限數，就稱它為導數 $s'(t)$ 或 $ds/dt$，即切線的斜率。",
+        "In Chapter 4 one step gave a difference. We now choose any short interval $h\\ne0$. The average rate $[s(t+h)-s(t)]/h$ has units of metres per second. If the ratio tends to one finite number from both sides, that number is the derivative $s'(t)$ or $ds/dt$, the tangent slope."
+      ],
+      [
+        "知道初值和斜率便能在附近估計 $s(t+h)\\approx s(t)+hs'(t)$。彎曲越明顯，長步越不可靠。反過來，速率乘時間是路程。把短段累加，極限就是速率曲線下的面積，稱為定積分。",
+        "A known value and slope give the local estimate $s(t+h)\\approx s(t)+hs'(t)$. Strong curvature makes long steps risky. Conversely speed times time gives distance. Summing over shrinking intervals gives the area under the speed curve, a definite integral."
+      ],
+      [
+        "若小車初速 $v_0$，每秒減速 $a>0$，則 $v=v_0-at$ 只用到首次停下。若改看人數 $P$，每人每年對總量的淨貢獻為 $r$，模型便是 $P'=rP$，另給 $P(0)=P_0$ 才能定尺度。",
+        "A cart with initial speed $v_0$ and constant deceleration $a>0$ has $v=v_0-at$ up to its first stop. For population $P$ with net contribution $r$ per person per year, the model is $P'=rP$. The initial value $P(0)=P_0$ fixes the scale."
+      ],
+      [
+        "自然指數 $e^u$ 是在 0 取 1、每處斜率等於函數值的曲線，$e\\approx2.71828$。自然對數 $\\ln b$ 就是令 $e^u=b$ 的指數，要求 $b>0$。時間加 $h$ 時 $e^{rt}$ 乘 $e^{rh}$，故 $P_0e^{rt}$ 的斜率為 $rP$。",
+        "The natural exponential $e^u$ takes value 1 at zero and has slope equal to its value everywhere, with $e\\approx2.71828$. The natural logarithm $\\ln b$ gives the exponent in $e^u=b$ for $b>0$. Increasing time by $h$ multiplies $e^{rt}$ by $e^{rh}$, giving $P_0e^{rt}$ slope $rP$."
+      ]
+    ],
+    "proof": [
+      [
+        "先展開再約去非零的 $h$，$[(t+h)^2-t^2]/h=2t+h$。當 $h$ 趨零，斜率趨 $2t$。切線估算漏去 $h^2$，把步長減半會令這項縮至四分之一。",
+        "Expand before cancelling nonzero $h$ to get $[(t+h)^2-t^2]/h=2t+h$. As $h$ tends to zero the slope tends to $2t$. The tangent estimate omits $h^2$. Halving the step quarters this term."
+      ],
+      [
+        "同理，$[P(t+h)-P(t)]/h=P(t)(e^{rh}-1)/h$。利用指數在零的斜率為 1，最後的商趨 $r$。若每整年只更新一次，切線給因子 $1+r$，準確因子則是 $e^r$，兩者只在小增幅時接近。",
+        "Likewise $[P(t+h)-P(t)]/h=P(t)(e^{rh}-1)/h$. The slope of the exponential at zero is 1, so the final quotient tends to $r$. An annual tangent update has factor $1+r$ versus the exact $e^r$. They are close only for small changes."
+      ],
+      [
+        "恆減速至停下需時 $v_0/a$。速率圖的三角形面積給停車路程 $d=v_0^2/(2a)$。初速加倍同時加倍三角形的底和高，所以路程變成四倍。",
+        "Constant deceleration takes time $v_0/a$ to stop. The triangular speed graph gives stopping distance $d=v_0^2/(2a)$. Doubling initial speed doubles both base and height, quadrupling distance."
+      ]
+    ],
+    "concepts": [
+      {
+        "name": [
+          "短段斜率與切線誤差",
+          "Short intervals and tangent error"
+        ],
+        "example": [
+          "若 $s=t^2$ 米，$t=3$ 時速度是 6 米每秒。向前 0.2 秒，估計路程讀數為 $9+6(0.2)=10.2$ 米，實值 10.24 米。誤差 0.04 米恰是步長的平方乘原式係數。",
+          "For $s=t^2$ metres the speed at $t=3$ is 6 m/s. After 0.2 s the predicted reading is $9+6(0.2)=10.2$ m versus 10.24 m exactly. The 0.04 m error is the squared step times the quadratic coefficient."
+        ],
+        "now": {
+          "prompt": [
+            "$s=2t^2+t$ 米，時間以秒計。用差商求第 2 秒末速度，估計 2.1 秒讀數並核實誤差。",
+            "For $s=2t^2+t$ metres with time in seconds, use a difference quotient to find the speed at 2 s. Predict the reading at 2.1 s and check the error."
+          ],
+          "hint": [
+            "展開 $s(2+h)$，保留二次項至最後。",
+            "Expand $s(2+h)$ and keep the quadratic term to the end."
+          ]
+        },
+        "later": {
+          "prompt": [
+            "半徑 5 厘米的圓盤增大 0.2 厘米。以半徑作輸入，推導面積導數，比較線性估計和實際增量。",
+            "A disk of radius 5 cm gains 0.2 cm in radius. Derive the area derivative with respect to radius and compare the linear and actual increases."
+          ],
+          "hint": [
+            "面積差先除以半徑差。分清導數和面積的單位。",
+            "Divide the area change by the radius change. Distinguish derivative and area units."
+          ]
+        },
+        "repair": {
+          "prompt": [
+            "一個水箱由第 2 至第 5 分鐘從 17 升減到 8 升。列出有符號平均變化率，解釋能否確定末刻斜率。",
+            "A tank falls from 17 L at minute 2 to 8 L at minute 5. Find the signed average rate and explain whether it determines the final slope."
+          ],
+          "hint": [
+            "先寫終值減初值，再想像一條彎曲路徑。",
+            "Subtract start from finish, then imagine a curved path."
+          ]
+        },
+        "stretch": {
+          "prompt": [
+            "位置 $x(t)=|t-4|$ 米。分別從左、右求 4 秒的差商極限，判斷瞬時速度是否存在。",
+            "Position is $x(t)=|t-4|$ metres. Take the left and right difference quotient limits at 4 s. Does instantaneous velocity exist?"
+          ],
+          "hint": [
+            "分開 $h>0$ 和 $h<0$。",
+            "Separate $h>0$ from $h<0$."
+          ]
+        }
+      },
+      {
+        "name": [
+          "連續增長與分期更新",
+          "Continuous growth and periodic updates"
+        ],
+        "example": [
+          "100 個單位每月連續增長率為 0.06。兩月後為 $100e^{0.12}\\approx112.75$。若按月末才加當月初值的 6%，得 $100(1.06)^2=112.36$。要完全匹配，月末增幅應取 $e^{0.06}-1$。",
+          "Start with 100 units at continuous rate 0.06 per month. After two months $100e^{0.12}\\approx112.75$. Adding 6% of the opening value at each month end gives $100(1.06)^2=112.36$. Exact matching requires a monthly increment of $e^{0.06}-1$."
+        ],
+        "now": {
+          "prompt": [
+            "初值 200、連續年率 0.04。比較三年連續值和每年按 4% 更新的值，解釋差異及推導準確年增幅。",
+            "Start at 200 with continuous annual rate 0.04. Compare three years of continuous growth with annual 4% updates. Explain the gap and derive the matching annual increment."
+          ],
+          "hint": [
+            "先對一年使用切線近似，再考慮連乘。",
+            "First use a one-year tangent approximation, then repeated multiplication."
+          ]
+        },
+        "later": {
+          "prompt": [
+            "模擬社團由 250 人到 500 人用了 14 年。推導等比年增幅，解釋為何可用 70 除以倍增年數來估計百分率，並核對差距。",
+            "A simulated club doubles from 250 to 500 over 14 years. Derive the annual compound increase, explain the percentage rule of 70 divided by doubling time and check the gap."
+          ],
+          "hint": [
+            "對倍增因子取自然對數。可用 $\\ln2\\approx0.693$ 及指數的短步近似。",
+            "Log the doubling factor. Use $\\ln2\\approx0.693$ and the short-step exponential approximation."
+          ]
+        },
+        "repair": {
+          "prompt": [
+            "若每週總量乘 1.08，求等價的每週連續率，並將它代回核對。",
+            "A quantity multiplies by 1.08 each week. Find and check the equivalent continuous weekly rate."
+          ],
+          "hint": [
+            "令兩個一週因子相等。",
+            "Equate the one-week multipliers."
+          ]
+        },
+        "stretch": {
+          "prompt": [
+            "甲地的出生率較乙低、死亡率較乙高，乙地人口持續遷往甲。構造兩地的每年人均出生和死亡率及遷移規則，反駁總人口必趨零。",
+            "Region A has lower birth and higher death rates than B, with ongoing migration from B to A. Construct annual per-capita birth and death rates and a migration rule disproving inevitable extinction of the combined population."
+          ],
+          "hint": [
+            "把兩地淨變化相加，分辨內部遷移與整體增減。",
+            "Add the two net changes. Distinguish internal transfers from changes to the total."
+          ]
+        }
+      }
+    ],
+    "capstone": {
+      "prompt": [
+        "模擬玩具車初速 $v$ 以米每秒計，舊標籤寫停車路程 $25v^2$ 厘米。換成米，推算恆減速度。訓練點 $(v,d)$ 為 (1,0.24)、(2,1.02)、(3,2.24)，路程以米計。畫 $d$ 對 $v^2/2$，以過原點最小平方估減速度，再比較固定停車時間模型 $d=bv$。保留 (4,3.86) 檢驗。末值上下改 0.15 米會否改選？",
+        "A simulated toy cart starts at $v$ m/s. An old label gives stopping distance $25v^2$ cm. Convert to metres and infer constant deceleration. Training pairs $(v,d)$ are (1,0.24), (2,1.02), (3,2.24), with distances in metres. Plot $d$ against $v^2/2$ and estimate deceleration by least squares through the origin. Compare a fixed stopping time model $d=bv$. Hold out (4,3.86). Would shifting the last distance by 0.15 m either way change the choice?"
+      ],
+      "hint": [
+        "對任一輸入 $x$，過原點斜率是 $\\sum xd/\\sum x^2$。分清斜率和它的倒數。",
+        "For any input $x$, the through-origin slope is $\\sum xd/\\sum x^2$. Distinguish the slope from its reciprocal."
+      ]
+    },
+    "code": "from math import exp, isclose\nfor h in (0.2, 0.1, 0.05):\n    slope = ((3 + h)**2 - 9) / h\n    error = (3 + h)**2 - (9 + 6*h)\n    assert isclose(error, h*h)\n    print(h, round(slope, 4), round(error, 5))\nr = 0.06\nprint(round(100 * exp(2*r), 2), round(100 * (1+r)**2, 2))",
+    "lab": [
+      "三欄依次是步長、割線斜率和切線低估量。把正步改成負步，預測哪些欄會變。最後一行另比兩個月的總量。",
+      "The columns give step, secant slope and tangent underestimate. Predict which change for negative steps. The last line separately compares two-month totals."
+    ],
+    "check": [
+      "能否由兩點求平均速率、解釋瞬時斜率所需的額外假設，並說出減速度的單位？",
+      "Can you find an average speed from two points, state what else is needed for an instantaneous slope and give deceleration units?"
+    ],
+    "extension": [
+      [
+        "加入容量 $K$，把淨率改成 $r(1-P/K)$，先比較容量上下的符號。濾層厚度也可作自變量，假設每毫米移去固定比例。兩種模型的自變量和率的單位有何不同？",
+        "With capacity $K$, replace the net rate by $r(1-P/K)$ and compare signs above and below capacity. Filter thickness can also be an input if each millimetre removes a fixed fraction. How do the independent variables and rate units differ?"
+      ],
+      [
+        "垂直運動可同時記錄高度與速度。試比較常數向下加速度和隨距離平方反比改變的加速度。先界定適用高度，再於 10.5 寫成兩條方程。",
+        "Track both height and velocity in vertical motion. Compare constant downward acceleration with inverse-square dependence on distance. Specify a height range before writing paired equations in 10.5."
+      ]
+    ]
+  },
+  {
+    "id": "10.2",
+    "title": [
+      "平衡點、方向場與定性圖像",
+      "Equilibria, direction fields and qualitative graphs"
+    ],
+    "lead": [
+      "校園交換市集的報價愈高，想買的人愈少。若每次都按供求差調價，報價一定會平穩下來嗎？",
+      "A higher asking price at a school exchange attracts fewer buyers. Will adjusting the quote to excess demand always settle the price?"
+    ],
+    "explore": [
+      "畫時間為橫軸、價格為縱軸的格紙。在 20、30、40 元三行分別標出需求 $100-2P$ 和供應 $10+P$。供不應求畫上斜短線，反之向下。試從兩個起點沿短線畫曲線。",
+      "Draw a grid with time horizontal and price vertical. At prices 20, 30 and 40 mark demand $100-2P$ and supply $10+P$. Sketch upward segments for excess demand and downward ones for excess supply. Follow the segments from two starting prices."
+    ],
+    "theory": [
+      [
+        "微分方程 $y'=f(t,y)$ 在每一點指定斜率。把小線段畫滿格點就是方向場。若右方只看當前狀態 $y$，同一高度各線段平行，可把整幅圖縮成一條狀態軸，稱為相線。",
+        "A differential equation $y'=f(t,y)$ assigns a slope to each point. Short segments on a grid form a direction field. If only the current state $y$ matters, segments at each height are parallel. Compress the grid to a single state axis called a phase line."
+      ],
+      [
+        "解 $f(y)=0$ 找常數解，再在根之間選試點。正值往較大的狀態走，負值往較小的狀態走。附近兩側都走向該點便是漸近穩定，有一側離開且可走遠便不穩定。邊界只考慮可行一側。",
+        "Solve $f(y)=0$ for constant solutions, then test between roots. Positive values move to larger states and negative ones to smaller states. Attraction from both nearby sides gives asymptotic stability here. Escape on either side gives instability. At a boundary consider only the feasible side."
+      ],
+      [
+        "若斜率本身隨狀態增加而下降，沿上升曲線看見的斜率會愈來愈小。這就是向下彎。更一般地 $y''=f'(y)y'$，要同看斜率的正負與它如何改變。",
+        "If slope decreases as state increases, a rising solution becomes less steep. It bends downward. More generally $y''=f'(y)y'$, so inspect both the slope sign and how slope changes."
+      ],
+      [
+        "資源開採量每期為 $q$，收入 $R(q)$，成本 $C(q)$，利潤是兩者之差。邊際收入和邊際成本分別是 $R'$ 和 $C'$。利潤斜率由正轉負給局部峰值。有限存量還要另外核對累計用量。",
+        "For extraction rate $q$, profit per period is revenue $R(q)$ minus cost $C(q)$. Marginal revenue and marginal cost are $R'$ and $C'$. A profit slope changing from positive to negative identifies a local peak. Finite stock requires a separate cumulative check."
+      ]
+    ],
+    "proof": [
+      [
+        "把 $P'=p(90-3P)$ 中的平衡價 30 移到原點，令 $z=P-30$。由 $z'=-3pz$ 得 $z(t)=z(0)e^{-3pt}$，代回可核實。對 $p>0$，偏差保留符號並趨零。",
+        "Shift the balance price 30 to the origin in $P'=p(90-3P)$ by setting $z=P-30$. Then $z'=-3pz$ gives $z(t)=z(0)e^{-3pt}$ by substitution. For $p>0$ the gap keeps its sign and tends to zero."
+      ],
+      [
+        "若只在每日末調價一次，$P_{n+1}=P_n+p(90-3P_n)$。兩邊減 30 得 $z_{n+1}=(1-3p)z_n$，故所有初值都收斂須 $|1-3p|<1$。離散調價可以跨過平衡價。",
+        "For one adjustment at each day end, $P_{n+1}=P_n+p(90-3P_n)$. Subtracting 30 gives $z_{n+1}=(1-3p)z_n$, so convergence for every start requires $|1-3p|<1$. Discrete quotes can cross equilibrium."
+      ]
+    ],
+    "concepts": [
+      {
+        "name": [
+          "從方向場讀出長期走勢",
+          "Reading long-run behaviour from a field"
+        ],
+        "example": [
+          "考慮 $y'=y(4-y)$ 且 $y\\ge0$。在 0、4 畫水平線。1 處斜率 3，5 處為 $-5$，故 0 不穩定，4 吸引附近軌線。由 1 出發先愈升愈快，到 2 的斜率最大，然後放慢。從 5 出發一路下降變平。",
+          "For $y'=y(4-y)$ with $y\\ge0$, draw horizontals at 0 and 4. Slopes at 1 and 5 are 3 and $-5$. Zero is unstable and 4 attracts nearby paths. From 1 the rise steepens until 2, where slope peaks, then slows. From 5 the fall gradually flattens."
+        ],
+        "now": {
+          "prompt": [
+            "對 $y'=y(1-y/6)$、$y\\ge0$ 畫相線，分類平衡點，從 0、2、8 畫三條時間曲線並標明彎向。",
+            "For $y'=y(1-y/6)$ on $y\\ge0$ draw a phase line, classify equilibria and sketch time curves from 0, 2 and 8, marking concavity."
+          ],
+          "hint": [
+            "先找右方二次式的頂點。",
+            "Find the vertex of the quadratic on the right."
+          ]
+        },
+        "later": {
+          "prompt": [
+            "對 $y'=y(y-3)$、$y\\ge0$ 分類平衡點，比較從 1、3、4 起步的曲線，判斷可否斷言每條曲線都延續至任意長時間。",
+            "Classify equilibria of $y'=y(y-3)$ for $y\\ge0$. Compare paths from 1, 3 and 4. Can all paths be assumed to exist for arbitrarily long times?"
+          ],
+          "hint": [
+            "在高位可改看 $w=1/y$。驗證其斜率為 $3w-1$。",
+            "At high values try $w=1/y$. Check that its slope is $3w-1$."
+          ]
+        },
+        "repair": {
+          "prompt": [
+            "對 $y'=6-2y$，填入 $y=2,3,4$ 三行斜率，在每行畫兩段，再由上下各畫一條解曲線並分類平衡點。",
+            "For $y'=6-2y$, fill in slopes at $y=2,3,4$, draw two segments per row, sketch solutions from above and below and classify the equilibrium."
+          ],
+          "hint": [
+            "同一高度換時間，右方有改變嗎？",
+            "Does changing time at a fixed height affect the right side?"
+          ]
+        },
+        "stretch": {
+          "prompt": [
+            "對 $y'=y(1-y)(y-0.4)$、$0\\le y\\le1$，畫相線並分類所有平衡點。比較起點 0.39 和 0.41 的極限，標出分界解。",
+            "For $y'=y(1-y)(y-0.4)$ on $0\\le y\\le1$, sketch a phase line and classify all equilibria. Compare limits from 0.39 and 0.41 and mark the separating solution."
+          ],
+          "hint": [
+            "每個開區間選一點，逐因子寫正負。",
+            "Test one point in each open interval and list signs factor by factor."
+          ]
+        }
+      },
+      {
+        "name": [
+          "連續反應與逐期調節",
+          "Continuous response and periodic adjustment"
+        ],
+        "example": [
+          "沿用市集，初價 40 元，偏差 10 元。每日末以 $p=0.2$ 調價，偏差因子 0.4，兩天後為 1.6 元。若持續調節，同時刻偏差 $10e^{-1.2}\\approx3.01$ 元。平衡價相同，速度有別。",
+          "At the exchange the starting quote 40 is 10 above balance. Daily updates with $p=0.2$ multiply the gap by 0.4, leaving 1.6 after two days. Continuous adjustment leaves $10e^{-1.2}\\approx3.01$ at that time. The balance agrees while speeds differ."
+        ],
+        "now": {
+          "prompt": [
+            "沿用市集，從 40 元起，以 $p=0.5$ 逐日算前三次報價，再比較連續模型能否跨過平衡價。",
+            "Starting at 40 in the same market, compute three daily quotes for $p=0.5$. Can the continuous model cross equilibrium?"
+          ],
+          "hint": [
+            "先看偏差的乘數正負，再看絕對值。",
+            "Inspect the sign and magnitude of the gap multiplier."
+          ]
+        },
+        "later": {
+          "prompt": [
+            "改為需求 $80-P$、供應 $20+2P$，起價 24 元。試每日 $p=0.7$，求三次報價、長期判斷和收斂的參數範圍。",
+            "Change demand to $80-P$ and supply to $20+2P$, starting at 24. Try daily $p=0.7$. Give three quotes, long-run behaviour and the parameter interval for convergence."
+          ],
+          "hint": [
+            "先找新平衡，再把報價寫成平衡加偏差。",
+            "Find the new equilibrium and write the quote as balance plus gap."
+          ]
+        },
+        "repair": {
+          "prompt": [
+            "若利潤 $F(q)=(q-4)^2-5$，找邊際收入等於邊際成本之處，並檢查它是否峰值。",
+            "If profit is $F(q)=(q-4)^2-5$, find where marginal revenue equals marginal cost and check for a peak."
+          ],
+          "hint": [
+            "看斜率在兩側的符號。",
+            "Check the slope signs on both sides."
+          ]
+        },
+        "stretch": {
+          "prompt": [
+            "售出 $q$ 件時所有貨品每件均售 $20-0.5q$ 元。推導多售一件的總收入變化，把新一件收入和舊貨減價分列，再與連續邊際收入比較。",
+            "If $q$ units sell, all fetch $20-0.5q$ each. Derive the revenue change from one more sale. Separate the new sale from the markdown on existing sales and compare with continuous marginal revenue."
+          ],
+          "hint": [
+            "計算 $R(q+1)-R(q)$ 時，舊貨也改價。",
+            "In $R(q+1)-R(q)$ existing units are repriced too."
+          ]
+        }
+      }
+    ],
+    "capstone": {
+      "prompt": [
+        "模擬礦場存量 24 噸，初速 $q(0)=2$ 噸每日。每日成本 $C=2q+q^2/2$。甲假設單價固定 12 元，乙假設所有單位同價 $12-q/2$ 元。用 $dq/dt=0.5(dR/dq-dC/dq)$，導出兩條速率曲線和穩定性，以第 2 日末讀數 4.6 噸每日比較。核對四日累計會否耗盡，再改存量為 16 噸。",
+        "A simulated mine holds 24 tonnes and starts at $q(0)=2$ tonnes per day. Daily cost is $C=2q+q^2/2$. Model A holds price at 12 per tonne. Model B prices every tonne at $12-q/2$. Using $dq/dt=0.5(dR/dq-dC/dq)$, derive rate curves and stability and compare with a day-2 rate of 4.6 tonnes per day. Check depletion over four days and repeat for 16 tonnes."
+      ],
+      "hint": [
+        "若 $q'=k(L-q)$，用偏差求解，再由 $q=L-q'/k$ 累計。存量為零便停。",
+        "For $q'=k(L-q)$ solve for the gap, then accumulate via $q=L-q'/k$. Stop at zero stock."
+      ]
+    },
+    "code": "from math import exp\nfor p in (0.2, 0.4, 0.7):\n    quote = 40.0\n    for day in range(1, 5):\n        quote += p * (90 - 3*quote)\n        smooth = 30 + 10*exp(-3*p*day)\n        print(p, day, round(quote, 3), round(smooth, 3))",
+    "lab": [
+      "每換一個參數就重設起價。第三欄是逐日報價，第四欄為連續模型。把起價改成 20 時也要改連續式的初始偏差。",
+      "Reset the opening price for each parameter. Column three gives daily quotes and column four the continuous model. Changing the start to 20 also requires updating the initial continuous gap."
+    ],
+    "check": [
+      "能否指出相線的箭頭和時間曲線的斜率有何關連？為何市場達到邊際平衡，仍不能保證有足夠資源？",
+      "Can you relate phase-line arrows to slopes on time curves? Why does marginal balance fail to guarantee sufficient stock?"
+    ],
+    "extension": [
+      [
+        "若需求加上週期項 $5\\sin(2\\pi t/7)$，同一高度的斜率也會隨星期改變。把每週拆成兩段規則，檢查交界的價格是否連續。",
+        "With periodic demand term $5\\sin(2\\pi t/7)$, slopes at one height vary by weekday. Split each week into two regimes and check price continuity at the switch."
+      ],
+      [
+        "比較兩隊競爭的反應曲線交點，思考單一相線缺少哪個變量。再以分段跑速為例，區分提高即時速度和限制全程耗用的目標。",
+        "Compare intersections of two teams’ response curves. Which variable does a single phase line omit? Use running stages to distinguish higher instantaneous speed from a limit on total expenditure."
+      ]
+    ]
+  },
+  {
+    "id": "10.3",
+    "title": [
+      "分離變量和一階線性方程",
+      "Separation of variables and linear equations"
+    ],
+    "lead": [
+      "透明缸先注入一次食用色素，之後只補清水。若改成一直滴入色素，還能每隔相同時間就剩一半嗎？",
+      "A clear tank receives one pulse of food dye and then only fresh water. If dye drips continuously instead, will the amount still halve at equal intervals?"
+    ],
+    "explore": [
+      "畫一個 20 升缸，每分鐘流入和流出各 2 升。先在缸內放 10 克色素，假設隨時均勻。算初刻每分鐘流出多少克。若缸內只餘 5 克，同一條水管每分鐘帶走多少？",
+      "Draw a 20 L tank with inflow and outflow both 2 L/min. Start with 10 g of dye and assume perfect mixing at every instant. Find the initial removal rate. How much does the same outlet carry per minute with only 5 g left?"
+    ],
+    "theory": [
+      [
+        "若 $F'=f$，就稱 $F$ 為 $f$ 的反導數。面積函數 $A(t)=\\int_0^t f(s)\\,ds$ 每多一小段 $h$ 約加 $hf(t)$。連續時其斜率就是 $f(t)$，所以定積分等於 $F(t)-F(0)$。曲線在軸下的部分計負值。",
+        "If $F'=f$, then $F$ is an antiderivative of $f$. The area function $A(t)=\\int_0^t f(s)\\,ds$ gains about $hf(t)$ over a short step $h$. For continuous $f$ its slope is $f(t)$, so the integral equals $F(t)-F(0)$. Areas below the axis count negatively."
+      ],
+      [
+        "複合函數的斜率等於外層斜率乘內層斜率，因為兩個相鄰變化比的中間單位可約去。從 $e^{\\ln x}=x$ 微分得 $x(\\ln x)'=1$，故 $1/x$ 在不跨零的區間有反導數 $\\ln|x|$。",
+        "For nested functions multiply outer and inner slopes, as intermediate units cancel in successive change ratios. Differentiating $e^{\\ln x}=x$ gives $x(\\ln x)'=1$. Thus $1/x$ has antiderivative $\\ln|x|$ on any interval avoiding zero."
+      ],
+      [
+        "遇上 $y'=g(t)h(y)$ 可先找 $h(y)=0$ 的常數解。在其餘區間把兩邊除以 $h(y)$ 後積分，得到 $\\int dy/h(y)=\\int g(t)\\,dt+C$。用初值定常數，最後檢查分母及對數範圍。",
+        "For $y'=g(t)h(y)$ first find constant solutions from $h(y)=0$. Elsewhere divide by $h(y)$ and integrate to get $\\int dy/h(y)=\\int g(t)\\,dt+C$. Fix the constant from the initial value and check denominators and logarithm domains."
+      ],
+      [
+        "若形式是 $y'+p(t)y=q(t)$，找一個乘數 $\\mu=e^{\\int p(t)\\,dt}$，使左邊變成整個乘積的導數。混合缸中的色素質量 $M$ 滿足 $M'+(Q/V)M=I(t)$，右方為流入克數每分鐘，$Q$ 為流量，$V$ 為固定體積。",
+        "For $y'+p(t)y=q(t)$ take a factor $\\mu=e^{\\int p(t)\\,dt}$ to turn the left side into a product derivative. Dye mass $M$ follows $M'+(Q/V)M=I(t)$ with incoming grams per minute $I$, flow $Q$ and constant volume $V$."
+      ]
+    ],
+    "proof": [
+      [
+        "兩個量 $u,v$ 同時小改，乘積增量是 $u\\Delta v+v\\Delta u+\\Delta u\\Delta v$。除以時間差，最後一項趨零，故 $(uv)'=uv'+u'v$。",
+        "When $u,v$ both change slightly, the product increment is $u\\Delta v+v\\Delta u+\\Delta u\\Delta v$. Divide by elapsed time. The last term vanishes in the limit, so $(uv)'=uv'+u'v$."
+      ],
+      [
+        "由 $\\mu'=p\\mu$ 得 $(\\mu y)'=\\mu(y'+py)=\\mu q$。兩邊從 0 積到 $t$，便有 $\\mu(t)y(t)=\\mu(0)y(0)+\\int_0^t\\mu(s)q(s)\\,ds$。乘數恆正，所以最後可以除回去。",
+        "Since $\\mu'=p\\mu$, we get $(\\mu y)'=\\mu(y'+py)=\\mu q$. Integrating from 0 to $t$ gives $\\mu(t)y(t)=\\mu(0)y(0)+\\int_0^t\\mu(s)q(s)\\,ds$. The factor is always positive so we can divide at the end."
+      ]
+    ],
+    "concepts": [
+      {
+        "name": [
+          "分離變量與遺漏的解",
+          "Separation and missing solutions"
+        ],
+        "example": [
+          "補清水時 $M'=-0.1M$。先記 $M=0$。若初值為 10 克，除以正數 $M$ 得 $(\\ln M)'=-0.1$，即 $\\ln(M/10)=-0.1t$。故 $M=10e^{-0.1t}$，半量時間 $10\\ln2$ 分鐘。",
+          "With fresh inflow $M'=-0.1M$. Keep $M=0$ separately. For initial mass 10 g, divide by positive $M$ to get $(\\ln M)'=-0.1$, so $\\ln(M/10)=-0.1t$. Thus $M=10e^{-0.1t}$ with half-time $10\\ln2$ minutes."
+        ],
+        "now": {
+          "prompt": [
+            "清水等量進出一個 30 升缸，每分鐘 3 升。初有 18 克色素。列方程、求餘量及降至 6 克的時間，另檢查零初值。",
+            "Fresh water enters and mixture leaves a 30 L tank at 3 L/min. Start with 18 g of dye. Model the remaining amount, find when it reaches 6 g and check zero initial mass."
+          ],
+          "hint": [
+            "先以濃度乘流量，再分離變量。",
+            "Multiply concentration by flow before separating."
+          ]
+        },
+        "later": {
+          "prompt": [
+            "解 $y'=(y-2)^2$，包括常數解。取 $y(0)=3$ 寫出包含 0 的最大適用區間。",
+            "Solve $y'=(y-2)^2$, including constant solutions. For $y(0)=3$ give the largest valid interval containing zero."
+          ],
+          "hint": [
+            "令 $u=y-2$，核對 $(-1/u)'=u'/u^2$。",
+            "Set $u=y-2$ and check $(-1/u)'=u'/u^2$."
+          ]
+        },
+        "repair": {
+          "prompt": [
+            "驗證 $y=7e^{-2t}$ 滿足 $y'+2y=0$，並寫出初值。",
+            "Verify $y=7e^{-2t}$ satisfies $y'+2y=0$ and state its initial value."
+          ],
+          "hint": [
+            "先求外層指數的斜率，再乘內層斜率。",
+            "Differentiate the exponential and multiply by the inner slope."
+          ]
+        },
+        "stretch": {
+          "prompt": [
+            "對 $y'=y(1-y/8)$、$y(0)=2$ 分離變量，求達到 6 所需時間，並核對兩條常數解。",
+            "Separate $y'=y(1-y/8)$ with $y(0)=2$, find time to reach 6 and check both constant solutions."
+          ],
+          "hint": [
+            "試把 $8/[y(8-y)]$ 寫成兩個簡單分式的和。",
+            "Split $8/[y(8-y)]$ into two simple fractions."
+          ]
+        }
+      },
+      {
+        "name": [
+          "積分因子和持續流入",
+          "Integrating factors and continuous input"
+        ],
+        "example": [
+          "改成每分鐘入 2 克，$M'+0.1M=2$。乘 $e^{0.1t}$ 後左邊為乘積導數，右邊的反導數是 $20e^{0.1t}$。故 $M=20+Ce^{-0.1t}$。初有 10 克，$C=-10$。長期每分鐘入、出各 2 克。",
+          "Feed 2 g/min instead. For $M'+0.1M=2$ multiply by $e^{0.1t}$ to form the product derivative. An antiderivative on the right is $20e^{0.1t}$. Thus $M=20+Ce^{-0.1t}$. Initially 10 g gives $C=-10$. Ultimately both fluxes approach 2 g/min."
+        ],
+        "now": {
+          "prompt": [
+            "用積分因子解 $y'+4ty=2t$ 的通解，寫明有效區間，再套入 $y(0)=2$ 驗算。",
+            "Find the general solution of $y'+4ty=2t$ using an integrating factor. State its interval and check $y(0)=2$."
+          ],
+          "hint": [
+            "找一個指數函數，使它的導數等於自身乘 $4t$。",
+            "Find an exponential whose derivative equals itself times $4t$."
+          ]
+        },
+        "later": {
+          "prompt": [
+            "雨水缸的示蹤量滿足 $M'+M=3e^{-t}$、$M(0)=1$。求 $M(t)$，判斷何時由增轉減。時間以小時計。",
+            "Tracer mass in a rain tank satisfies $M'+M=3e^{-t}$ and $M(0)=1$. Find $M(t)$ and when it changes from rising to falling. Time is in hours."
+          ],
+          "hint": [
+            "先把整條方程乘同一因子，再檢查導數正負。",
+            "Multiply the entire equation by one factor and then inspect derivative signs."
+          ]
+        },
+        "repair": {
+          "prompt": [
+            "某缸 $M'+0.25M=5$，質量以克、時間以分鐘計。求平衡質量，並判斷由 12 克起的初始方向。",
+            "A tank follows $M'+0.25M=5$ in grams and minutes. Find equilibrium mass and the initial direction from 12 g."
+          ],
+          "hint": [
+            "平衡時流入和流出抵銷。",
+            "Inflow balances outflow at equilibrium."
+          ]
+        },
+        "stretch": {
+          "prompt": [
+            "缸始有 10 升清水，每分鐘入 2 升濃度 1 克每升的水，出 1 升均勻混合液。未溢出前求色素質量和濃度，檢查初刻及長期極限，假設缸足夠大。",
+            "Start with 10 L of water. Feed 2 L/min at 1 g/L and remove 1 L/min of mixture. Find mass and concentration before overflow. Check initial and long-time limits assuming unlimited capacity."
+          ],
+          "hint": [
+            "先寫變動體積，再求 $1/V(t)$ 的反導數。",
+            "Write the changing volume before finding an antiderivative of $1/V(t)$."
+          ]
+        }
+      }
+    ],
+    "capstone": {
+      "prompt": [
+        "40 升均勻混合缸等量進出，每分鐘 4 升，初無色素。甲每分鐘入 2 克維持 10 分鐘，乙每分鐘入 1 克維持 20 分鐘，此後均補清水。比較兩模型的峰值與第 20 分鐘餘量，用該刻 12.5 克的模擬讀數判別，並改流量為每分鐘 5 升、保持入色素克率不變再驗。",
+        "A well-mixed 40 L tank has equal flows of 4 L/min and starts dye-free. A supplies 2 g/min for 10 minutes. B supplies 1 g/min for 20 minutes. Both switch to clean water afterwards. Compare peaks and amounts at minute 20. Use a simulated reading of 12.5 g then to discriminate. Repeat at 5 L/min keeping incoming dye rates fixed."
+      ],
+      "hint": [
+        "每段的末值成為下一段的初值。檢查流出總量和缸內餘量能否合回總投入。",
+        "Pass each endpoint to the next stage as its initial value. Check whether cumulative loss plus remaining dye recovers total input."
+      ]
+    },
+    "code": "from math import exp, log, isclose\nfor feed in (0, 2):\n    target = feed / 0.1\n    for t in (0, 10*log(2), 20):\n        mass = target + (10 - target)*exp(-0.1*t)\n        rate = -0.1*(mass - target)\n        assert isclose(rate, feed - 0.1*mass)\n        print(feed, round(t, 3), round(mass, 3), round(rate, 3))",
+    "lab": [
+      "每行顯示投入率、時間、質量、淨變率。比較兩組在同一半量時間的「離平衡差」。把投入率改成 1，預測哪些欄會不再改變。",
+      "Rows show feed, time, mass and net rate. Compare distances to equilibrium at the same half-time. Try a feed of 1 and predict which columns become constant."
+    ],
+    "check": [
+      "分離法中除過哪一個可能為零的量？換入流方式時，哪個量要連續，哪個量可以跳變？",
+      "Which potentially zero quantity did you divide by? At a switch in feed, what must be continuous and what may jump?"
+    ],
+    "extension": [
+      [
+        "改為每隔相同時間瞬間投入相同克數。兩次投入之間按指數衰減，投入一刻則要加上跳幅。用左右兩個讀數避免把一次投入算兩遍。",
+        "Try equal instantaneous pulses at regular intervals. Use exponential decay between pulses and a jump at each pulse. Distinguish left and right readings to avoid double counting."
+      ]
+    ]
+  },
+  {
+    "id": "10.4",
+    "title": [
+      "歐拉法與步長核對",
+      "Euler’s method and step size"
+    ],
+    "lead": [
+      "一杯 80 度的水放在 20 度房間。程式畫出一條平滑曲線，卻說水比房間還冷。模型有問題，還是每步跨得太遠？",
+      "Water at 80 degrees sits in a room at 20 degrees. A program draws a smooth curve but puts the water below room temperature. Is the model wrong or is the step too large?"
+    ],
+    "explore": [
+      "假設攝氏溫度滿足 $T'=-0.2(T-20)$，時間以分鐘計。初刻每分鐘下降 12 度。先把這個速度延用六分鐘，再試每分鐘重算一次。兩種預測為何不同？",
+      "Assume Celsius temperature follows $T'=-0.2(T-20)$ with time in minutes. Initially it falls by 12 degrees per minute. Carry that rate over six minutes, then recompute each minute. Why do predictions differ?"
+    ],
+    "theory": [
+      [
+        "把 10.1 的短步切線反覆使用。對 $y'=f(t,y)$ 和已知起點 $(t_0,y_0)$，顯式歐拉法先算左端斜率 $k_n=f(t_n,y_n)$，再算 $y_{n+1}=y_n+hk_n$ 和 $t_{n+1}=t_n+h$。",
+        "Reuse the short tangent of 10.1. For $y'=f(t,y)$ from $(t_0,y_0)$, explicit Euler first computes the left slope $k_n=f(t_n,y_n)$ and then $y_{n+1}=y_n+hk_n$ and $t_{n+1}=t_n+h$."
+      ],
+      [
+        "每列都保留時間、舊值、斜率、改變量、新值。中間不四捨五入。若總時間除不盡步長，縮短最後一步。比較兩次計算必須停在同一時刻。",
+        "Record time, old value, slope, increment and new value in each row. Keep full precision internally. Shorten the final step if needed. Two runs must stop at the same time to be compared."
+      ],
+      [
+        "有解析解就算絕對誤差。沒有時先比較 $h,h/2,h/4$ 的末值，再核對正負、總量和平衡。兩次末值很接近，也可能是方程或初值同時寫錯。",
+        "Use absolute error if an exact solution is known. Otherwise compare terminal values for $h,h/2,h/4$, then check signs, totals and equilibrium. Two close answers can still share a wrong equation or initial value."
+      ],
+      [
+        "對 $D'=-kD$、$k>0$，每步乘 $1-kh$。乘數在 0 和 1 之間時保持非負且不增加。介乎 $-1$ 與 0 時正負交替而幅度縮小。絕對值大於 1 則偏差會放大。",
+        "For $D'=-kD$ with $k>0$, each step multiplies by $1-kh$. From 0 to 1 the factor preserves nonnegativity and prevents growth. Between $-1$ and zero the sign alternates while magnitude shrinks. Magnitude above 1 amplifies errors."
+      ]
+    ],
+    "proof": [
+      [
+        "若一小步內沿準確曲線的斜率每單位時間最多改變 $B$，則末端斜率差最多 $Bh$。左端矩形與真面積之差被一個底 $h$、高 $Bh$ 的三角形夾住，所以單步誤差不超過 $Bh^2/2$。",
+        "If the exact slope changes by at most $B$ per unit time, its endpoint change is at most $Bh$. A triangle of base $h$ and height $Bh$ bounds the gap between the left rectangle and true area, so one-step error is at most $Bh^2/2$."
+      ],
+      [
+        "在冷卻模型且 $|1-kh|\\le1$ 時，舊誤差不被放大。固定總時長 $L$、等步數 $L/h$，把上界相加得 $BLh/2$。這解釋步長減半時總誤差常約減半，也交代了所需條件。",
+        "For cooling with $|1-kh|\\le1$, old errors do not grow. Over fixed duration $L$ and $L/h$ equal steps, summing gives $BLh/2$. This explains why errors often roughly halve with the step under these conditions."
+      ]
+    ],
+    "concepts": [
+      {
+        "name": [
+          "左端斜率與逐步計算",
+          "Left slopes and a step table"
+        ],
+        "example": [
+          "設 $y'=t-y$，$y(0)=2$，$h=0.5$。首列斜率 $-2$，改變 $-1$，到 $(0.5,1)$。次列用 $0.5-1=-0.5$，改變 $-0.25$，到 $(1,0.75)$。若只更新 $y$ 而沒更新 $t$，第二列就會錯。",
+          "Take $y'=t-y$, $y(0)=2$ and $h=0.5$. Slope $-2$ changes the value by $-1$ to $(0.5,1)$. Next use $0.5-1=-0.5$, giving change $-0.25$ to $(1,0.75)$. Forgetting to update $t$ spoils row two."
+        ],
+        "now": {
+          "prompt": [
+            "對 $y'=t(2-y)$、$y(1)=0$、$h=0.25$ 算三步，列出每步斜率與新值，最後顯示至四位小數。",
+            "Take three steps for $y'=t(2-y)$, $y(1)=0$, $h=0.25$. Tabulate slopes and updated values and display four decimals at the end."
+          ],
+          "hint": [
+            "每次先記下目前時間和舊值。",
+            "Record current time and old value before each step."
+          ]
+        },
+        "later": {
+          "prompt": [
+            "對 $y'=2-y/t$、$y(2)=1$、$h=0.5$ 算三步，另以 $h=0.25$ 算至同一終點，解釋為何不可從 0 開始。",
+            "Use three steps for $y'=2-y/t$, $y(2)=1$, $h=0.5$. Repeat with $h=0.25$ to the same endpoint. Explain why starting at zero is invalid."
+          ],
+          "hint": [
+            "第二次先計算所需步數。",
+            "Compute the required second step count first."
+          ]
+        },
+        "repair": {
+          "prompt": [
+            "$y'=(2t+1)y$，$y(0)=1$，$h=0.2$。算三步，在表中分開斜率和改變量。",
+            "For $y'=(2t+1)y$, $y(0)=1$, $h=0.2$, take three steps. Keep slope and increment in separate columns."
+          ],
+          "hint": [
+            "只有改變量含步長因子。",
+            "Only the increment includes the step factor."
+          ]
+        },
+        "stretch": {
+          "prompt": [
+            "$y'=y^2(1+2t)$，$y(0)=1$。先以 $h=0.25$ 算三步至 0.75，再用分離法檢查精確解能否由初值延續至該時刻。",
+            "For $y'=y^2(1+2t)$ from $y(0)=1$, take three steps of $h=0.25$ to 0.75. Use separation to check whether the exact path can reach that time."
+          ],
+          "hint": [
+            "檢查倒數先在哪裏變成零。",
+            "Check where the reciprocal first becomes zero."
+          ]
+        }
+      },
+      {
+        "name": [
+          "同時刻誤差與物理界限",
+          "Errors at a common time and physical bounds"
+        ],
+        "example": [
+          "冷卻例子中一步跨 6 分鐘得 8 度，偏差乘數 $-0.2$。改用兩步各 3 分鐘，得 $20+60(0.4)^2=29.6$ 度。真值 $20+60e^{-1.2}\\approx38.07$ 度。回到合理範圍後仍須核對大小。",
+          "One six-minute cooling step gives 8 degrees with gap factor $-0.2$. Two three-minute steps give $20+60(0.4)^2=29.6$ degrees. The exact value is $20+60e^{-1.2}\\approx38.07$. Returning to plausible bounds still leaves a size check."
+        ],
+        "now": {
+          "prompt": [
+            "某熱杯滿足 $T'=-0.25(T-18)$、$T(0)=66$。以 2、1、0.5 分鐘步長算至 4 分鐘，對照解析解和誤差比。",
+            "A cup follows $T'=-0.25(T-18)$ and $T(0)=66$. Compute to 4 minutes with steps of 2, 1 and 0.5 minutes. Compare with the exact solution and error ratios."
+          ],
+          "hint": [
+            "先減去室溫，再反覆乘同一因子。",
+            "Subtract room temperature before repeated multiplication."
+          ]
+        },
+        "later": {
+          "prompt": [
+            "擴散簡化成濃度差 $D'=-1.5D$、$D(0)=8$。時間以分鐘計。找出不反號及幅度嚴格收縮的兩個步長範圍，試 $h=1$ 至 2 分鐘，判斷符號是否可信。",
+            "Model a concentration gap by $D'=-1.5D$ from $D(0)=8$ in minutes. Find step ranges for no sign reversal and for strict magnitude contraction. Try $h=1$ to minute 2. Are the signs credible?"
+          ],
+          "hint": [
+            "分別要求乘數非負及絕對值小於 1。",
+            "Separately require a nonnegative factor and magnitude below 1."
+          ]
+        },
+        "repair": {
+          "prompt": [
+            "總時長 5 分鐘，平常步長 2 分鐘。寫出每個左端時刻和實際步長，指出直接走三個整步有何問題。",
+            "Cover 5 minutes with usual step 2 minutes. List left times and actual step lengths. What goes wrong with three full steps?"
+          ],
+          "hint": [
+            "以剩餘時間限制最後一步。",
+            "Limit the last step by the remaining duration."
+          ]
+        },
+        "stretch": {
+          "prompt": [
+            "模擬點數初值 150，連續年率 8%，不增減外來點數。由分期複利推導微分方程與首條切線。畫出全年步長 1、0.5、0.25 年三條歐拉折線，對照精確年末值及偏差方向。",
+            "Simulated credits start at 150 with continuous annual rate 8% and no external changes. Derive the differential equation and first tangent from periodic compounding. Plot annual Euler paths for steps 1, 0.5 and 0.25 years. Compare with the exact year-end value and explain bias."
+          ],
+          "hint": [
+            "短期增量先除時長。畫折線時保留沿途各點。",
+            "Divide the short increment by its duration. Retain every point for the plot."
+          ]
+        }
+      }
+    ],
+    "capstone": {
+      "prompt": [
+        "兩格之間的模擬色素濃度差初值為 12 克每升。甲假設 $D'=-0.4D$，乙假設通道逐漸打開，$D'=-(0.2+0.2t)D$，時間以分鐘計。兩者都吻合第 2 分鐘的 $12e^{-0.8}$。分別推解析式，試步長 1、0.5、0.25 到 3 分鐘。以獨立讀數 2.8 克每升比較模型，若讀數有上下 0.3 的誤差會否改選？",
+        "Two cells initially differ by 12 g/L of dye. A assumes $D'=-0.4D$. B opens a channel gradually with $D'=-(0.2+0.2t)D$ in minutes. Both match $12e^{-0.8}$ at minute 2. Derive exact solutions and test steps 1, 0.5 and 0.25 to minute 3. Compare with an independent reading of 2.8 g/L. Could a reading error of 0.3 either way change the choice?"
+      ],
+      "hint": [
+        "分開報告數值誤差和觀測差。時間係數要取左端。",
+        "Report numerical and observation errors separately. Use the left time in the varying coefficient."
+      ]
+    },
+    "code": "from math import exp\nexact = 20 + 60*exp(-0.2*6)\nfor steps in (1, 2, 6, 12, 24):\n    h = 6 / steps\n    temp = 80.0\n    for n in range(steps):\n        temp += h * (-0.2*(temp - 20))\n    print(h, round(temp, 4), round(abs(temp-exact), 4), temp >= 20)",
+    "lab": [
+      "末欄只核對室溫下界。比較最後三行的誤差比，然後把總時長及真值一併改為 12 分鐘，檢查最粗一步。",
+      "The last column checks only the room-temperature lower bound. Compare error ratios in the final three rows. Change both duration and reference to 12 minutes and inspect the coarsest step."
+    ],
+    "check": [
+      "一個數字落在合理範圍內，還要做哪兩項檢查才可用來選模型？試舉步長太大導致的假象。",
+      "Which two further checks should precede model choice even for a plausible number? Give an artefact of a large step."
+    ],
+    "extension": [
+      [
+        "把每一步末端的預測斜率與起點斜率取平均，再重算這一步。固定計算斜率的總次數，與較小步長的歐拉法比較誤差。",
+        "Average the predicted end slope with the initial slope and redo each step. Compare errors with finer Euler steps at a fixed number of slope evaluations."
+      ]
+    ]
+  },
+  {
+    "id": "10.5",
+    "title": [
+      "耦合系統及相圖",
+      "Coupled systems and phase portraits"
+    ],
+    "lead": [
+      "兩座相連的展館一直互相輸送訪客。若總人數沒有改變，是否代表每座展館的人數也固定？",
+      "Two connected galleries keep exchanging visitors. Does a constant total mean attendance in each gallery is fixed?"
+    ],
+    "explore": [
+      "甲館有 80 人，乙館有 20 人。每小時流往另一館的速率各為本館人數的一半。用兩支箭頭標出此刻的人流。若先更新甲館，再用新值算乙館，總數還守恆嗎？",
+      "Gallery A holds 80 visitors and B holds 20. Each sends visitors to the other at half its occupancy per hour. Label both flows now. Would updating A first and using that new value for B preserve the total?"
+    ],
+    "theory": [
+      [
+        "把兩個狀態作為平面座標。$x'=f(x,y)$ 決定水平分量，$y'=g(x,y)$ 決定垂直分量。相圖上的點是一對同時讀數。時間沿箭頭前進，要讀歷時則另加時標。",
+        "Make the two states the coordinates of a plane. $x'=f(x,y)$ sets the horizontal component and $y'=g(x,y)$ the vertical one. A phase point is a simultaneous pair. Time runs along arrows. Add time labels to recover elapsed time."
+      ],
+      [
+        "先畫 $f=0$ 和 $g=0$ 兩組零變化線。第一組只有垂直分量，第二組只有水平分量，交集才是平衡。兩條方程都要檢查座標軸上的解，不能一開始就約去 $x$ 或 $y$。",
+        "Draw the nullclines $f=0$ and $g=0$. Only vertical motion remains on the first set and horizontal motion on the second. Intersections give equilibria. Test axes before cancelling $x$ or $y$."
+      ],
+      [
+        "相互作用有時隨兩量乘積增加。用無量綱的食餌與捕食者指數 $x,y$ 示意，$x'=x(1-y)$、$y'=y(x-2)$。第一項自行增加，接觸令它減少。第二項自行減少，接觸令它增加。此處只研究假想方程。",
+        "Interactions may scale with the product of two states. Illustrate with dimensionless prey and predator indices $x,y$ following $x'=x(1-y)$ and $y'=y(x-2)$. The first grows alone and loses through encounters. The second declines alone and gains through encounters. We study only the hypothetical equations."
+      ],
+      [
+        "同步歐拉法用同一對舊值算兩個斜率，才一起更新。縮短步長時還要檢查總和、差值或其他已知關係。曲線看來封閉，單靠幾步不能證明週期。",
+        "Simultaneous Euler computes both slopes from one old pair and updates together. On refinement also check sums, gaps or other known relations. A few steps resembling a closed path cannot prove periodicity."
+      ]
+    ],
+    "proof": [
+      [
+        "展館模型是 $x'=-x/2+y/2$、$y'=x/2-y/2$。相加得總量 $S'=0$，相減得差值 $D'=-D$。所以 $S=S_0$、$D=D_0e^{-t}$，再由 $x=(S+D)/2$、$y=(S-D)/2$ 還原。",
+        "For galleries $x'=-x/2+y/2$ and $y'=x/2-y/2$. Adding gives total $S'=0$ and subtracting gives difference $D'=-D$. Thus $S=S_0$ and $D=D_0e^{-t}$. Recover $x=(S+D)/2$ and $y=(S-D)/2$."
+      ],
+      [
+        "食餌模型在正象限有 $(\\ln x)'=1-y$。若一段時間後回到原先位置，對數增量為零，故該段 $y$ 的時間平均等於 1。這是已知回到起點時的推論。",
+        "In the positive quadrant the prey model gives $(\\ln x)'=1-y$. If the state returns to its starting point, the log change is zero, so the time average of $y$ on that interval equals 1. This inference assumes a return."
+      ]
+    ],
+    "concepts": [
+      {
+        "name": [
+          "零變化線、方向與均值",
+          "Nullclines, directions and averages"
+        ],
+        "example": [
+          "示意食餌方程的平衡為 $(0,0)$、$(2,1)$。在 $(3,0.5)$，分量為 $(1.5,0.5)$，箭頭向右上。到 $y=1$ 且 $x>2$ 時只向上。再越過該線時水平分量轉負，因此 $x$ 在此達局部峰值。",
+          "The example has equilibria $(0,0)$ and $(2,1)$. Components at $(3,0.5)$ are $(1.5,0.5)$, pointing up and right. At $y=1$ with $x>2$ motion is upward. Crossing this line changes the horizontal sign to negative, giving a local peak of $x$."
+        ],
+        "now": {
+          "prompt": [
+            "對 $x'=x(2-y)$、$y'=y(x-3)$ 找非負平衡及零變化線，畫 $(4,1)$、$(4,2)$、$(4,3)$ 處箭頭，判斷哪一量在轉向。",
+            "For $x'=x(2-y)$ and $y'=y(x-3)$ find nonnegative equilibria and nullclines. Draw arrows at $(4,1)$, $(4,2)$ and $(4,3)$. Which state turns?"
+          ],
+          "hint": [
+            "把每個乘積的兩個因子逐個設為零。",
+            "Set each factor of each product to zero in turn."
+          ]
+        },
+        "later": {
+          "prompt": [
+            "對 $x'=x(3-2y)$、$y'=y(2x-5)$ 的一條正週期解，推導 $x,y$ 的時間平均。說明只取相圖最左和最右兩點的中點有何缺陷。",
+            "For a positive periodic solution of $x'=x(3-2y)$ and $y'=y(2x-5)$ derive both time means. Why might the midpoint of the leftmost and rightmost points mislead?"
+          ],
+          "hint": [
+            "對兩條方程分別取對數變率，再累計一週期。",
+            "Integrate both logarithmic rates over a full period."
+          ]
+        },
+        "repair": {
+          "prompt": [
+            "驗證 $x=-2e^t$、$y=2e^t$ 是否解 $x'=-y$、$y'=-x$。寫出初值和初刻箭頭。",
+            "Check whether $x=-2e^t$ and $y=2e^t$ solve $x'=-y$ and $y'=-x$. Give the initial state and arrow."
+          ],
+          "hint": [
+            "分別對照兩個分量。",
+            "Compare components separately."
+          ]
+        },
+        "stretch": {
+          "prompt": [
+            "加入自身限制 $x'=x(4-x-y)$、$y'=y(x-2)$。求非負平衡，判斷邊界點穩定性。對正平衡以 $H=x-2\\ln x+y-2\\ln y$ 的最小值及沿途變化，判斷小擾動會否逃離。",
+            "Add self-limitation with $x'=x(4-x-y)$ and $y'=y(x-2)$. Find nonnegative equilibria and assess the boundary points. For the positive point use the minimum and change of $H=x-2\\ln x+y-2\\ln y$ to decide whether small disturbances escape."
+          ],
+          "hint": [
+            "邊界先看座標軸或附近增長方向。正象限內把兩個對數的導數代入。",
+            "Check axes or nearby growth on the boundary. Inside the positive quadrant substitute both log derivatives."
+          ]
+        }
+      },
+      {
+        "name": [
+          "同步更新與守恆檢查",
+          "Simultaneous steps and conservation"
+        ],
+        "example": [
+          "展館由 $(80,20)$ 起，半小時一步，初斜率 $(-30,30)$ 人每小時。首步到 $(65,35)$，次步到 $(57.5,42.5)$。總數保持 100。小數表示平均佔用量。準確的一小時差值是 $60/e$，可見守恆仍有數值誤差。",
+          "Starting at $(80,20)$ with half-hour steps, the initial slopes are $(-30,30)$ visitors per hour. Steps give $(65,35)$ and $(57.5,42.5)$, totalling 100. Fractions represent mean occupancy. The exact one-hour gap is $60/e$, so conservation leaves room for numerical error."
+        ],
+        "now": {
+          "prompt": [
+            "兩館由 $(60,20)$ 起，$x'=-0.25x+0.5y$、$y'=-x'$。以半小時一步算兩步，核對總量和長期平衡。",
+            "Start two galleries at $(60,20)$ with $x'=-0.25x+0.5y$ and $y'=-x'$. Take two half-hour steps. Check the total and long-run balance."
+          ],
+          "hint": [
+            "平衡需要兩股流量相等。",
+            "Equilibrium requires equal flows."
+          ]
+        },
+        "later": {
+          "prompt": [
+            "解算 $x'=-2x+y$、$y'=x-2y$，初值 $(3,1)$。用和差求精確解，再用步長 0.2 算三步、0.1 算六步，逐個相同時刻比較。",
+            "Solve $x'=-2x+y$, $y'=x-2y$ from $(3,1)$ via sum and difference. Take three steps of 0.2 and six of 0.1. Compare with the exact solution at shared times."
+          ],
+          "hint": [
+            "分開檢查總量和差值各自的衰減率。",
+            "Check decay rates of total and gap separately."
+          ]
+        },
+        "repair": {
+          "prompt": [
+            "對 $x'=y-x$、$y'=x-y$ 由 $(6,2)$ 走一步 0.25。比較同步計算和先改 $x$ 才算 $y$ 的總量。",
+            "For $x'=y-x$ and $y'=x-y$ take a step of 0.25 from $(6,2)$. Compare totals for simultaneous updates and updating $x$ before computing $y$."
+          ],
+          "hint": [
+            "用兩行分列舊值和新值。",
+            "Use separate rows for old and new states."
+          ]
+        },
+        "stretch": {
+          "prompt": [
+            "簡諧系統 $x'=y$、$y'=-x$。證明精確解的 $x^2+y^2$ 不變，再算歐拉一步對該量的乘數，判斷向外螺旋是否可信。",
+            "For $x'=y$ and $y'=-x$, prove that exact $x^2+y^2$ stays constant. Derive the one-step Euler multiplier for this quantity. Is an outward spiral credible?"
+          ],
+          "hint": [
+            "先用乘積求導，再把兩個新座標各自平方。",
+            "Differentiate products, then square both updated coordinates."
+          ]
+        }
+      }
+    ],
+    "capstone": {
+      "prompt": [
+        "兩室有相同體積，初有色素 $(x,y)=(9,3)$ 克。從甲到乙的淨轉移率為 $0.3(x-y)$ 克每分鐘。模型 A 只有轉移，B 另假設各室每分鐘褪色率為 0.1。建立系統並畫相圖上的路徑，用和差求精確式，步長 0.5 及 0.25 核對第 2 分鐘。以獨立讀數 (5.6,4.2) 克選模型。若兩讀數同時上調 0.7 克會否改選？",
+        "Equal chambers start with dye masses $(x,y)=(9,3)$ g. Net transfer from the first chamber to the second is $0.3(x-y)$ g/min. Model A allows transfer alone. Model B adds fading at rate 0.1 per minute in each chamber. Build both systems and plot phase paths. Solve by sums and gaps and check minute 2 at steps 0.5 and 0.25. Select by independent readings (5.6,4.2) g. Would a common increase of 0.7 g change the choice?"
+      ],
+      "hint": [
+        "先約定兩室平方誤差和。用總量判斷流失，差值判斷兩室接近程度。",
+        "Use the sum of squared errors across chambers. The total tests loss and the gap tests mixing."
+      ]
+    },
+    "code": "from math import exp, isclose\nfor steps in (2, 4, 8):\n    x, y = 80.0, 20.0\n    h = 1 / steps\n    for i in range(steps):\n        flow = 0.5*(x - y)\n        x, y = x - h*flow, y + h*flow\n        assert isclose(x + y, 100)\n    print(h, round(x, 3), round(y, 3), round(x-y-60*exp(-1), 3))",
+    "lab": [
+      "逗號兩邊的新值先一起算好，才覆寫舊值。末欄為一小時後的差值誤差。將起始兩數互換時，也要重設準確差值的符號。",
+      "The right-hand pair is computed before either old value is overwritten. The final column is the one-hour gap error. Swapping the starts also requires reversing the sign of the exact gap."
+    ],
+    "check": [
+      "能否用同一個初值，同時交出有方向的相圖、時間表、守恆檢查和縮步誤差？",
+      "Can you supply a directed phase path, time table, conservation check and refinement error for the same starting state?"
+    ],
+    "extension": [
+      [
+        "將相遇項改成讓兩方都減少，再比較競爭與單向得益的零變化線。把位置和速度作座標，加入阻力後檢查擺動幅度。資本與勞動力也可作一對狀態，各項須有相應的每年單位。",
+        "Let encounters reduce both states and compare competition nullclines with one-sided gain. For position and velocity inspect oscillation amplitude after adding drag. Capital and labour also form a state pair with matching per-year units in each equation."
+      ],
+      [
+        "把校園消息分成未讀、正在轉發、停止轉發三組。為每支箭頭寫一對相反的增減量，再用總數消去一個變量，檢查能否在三角形內畫相圖。",
+        "Group readers of a school notice into unread, actively forwarding and finished. Write equal and opposite changes for each arrow. Eliminate one state using the total and test for a triangular phase domain."
+      ]
+    ]
+  }
+]

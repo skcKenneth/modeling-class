@@ -1,0 +1,30 @@
+\Cue{例一再探　由斜率的符號畫出一段軌線}{Build a time curve from slope signs}
+\Pair{對 $y'=y(4-y)$，時間是橫座標，狀態 $y$ 是縱座標。右方沒有時間，所以在同一高度畫出的短線都平行。一支上斜短線表示沿時間向右走一小步時，狀態會增加。它的長度是繪圖選擇，不能當成一次更新量。}{For $y'=y(4-y)$, time runs horizontally and the state $y$ vertically. There is no time on the right side, so short segments at the same height are parallel. An upward slope indicates that the state increases over a small move to the right in time. The segment length is a drawing choice and carries no fixed update amount.}
+\begin{center}
+\small\setlength{\tabcolsep}{7pt}
+\begin{tabular}{l c c c c c c}
+\toprule
+狀態 / State $y$ & 0 & 1 & 2 & 3 & 4 & 5\\
+\midrule
+斜率 / Slope $y(4-y)$ & 0 & 3 & 4 & 3 & 0 & $-5$\\
+方向 / Direction & $\to$ & $\nearrow$ & $\nearrow$ & $\nearrow$ & $\to$ & $\searrow$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\Pair{當 $0<y<4$，兩個因子都為正，曲線向上。當 $y>4$，第二個因子轉負，曲線向下。剛好由零開始則保持零，稍微高於零卻會上升離開。由 4 上下兩側起步的狀態都朝 4 移動。}{For $0<y<4$, both factors are positive and the curve rises. For $y>4$ the second factor turns negative and the curve falls. Starting exactly at zero keeps the state there, whereas a small positive start moves away. States just above and below 4 both move towards 4.}
+\begin{equation}
+ y(4-y)=4-(y-2)^2\le4 .
+\end{equation}
+\Pair{把斜率配方後就能判斷彎向。從 1 向 2 上升時，與 2 的距離縮短，斜率增加。越過 2 後，斜率雖然仍為正，卻逐漸減小。若從 5 下降，斜率從負值逐漸靠近零。圖上最陡的上升處在 $y=2$，到達這個高度所需的時間要另外求。}{Completing the square reveals the curvature. As the state rises from 1 towards 2 its distance from 2 shrinks and the slope increases. Beyond 2 the slope remains positive up to 4 but decreases. Starting at 5, the negative slope moves towards zero as the state falls. The steepest ascent occurs at height $y=2$. The time to reach that height is a separate calculation.}
+\Cue{例二再探　連續斜率和一天的總改變}{Distinguish a continuous slope from a day's change}
+\Pair{在市集例中，需求減供應為 $(100-2P)-(10+P)=90-3P$。報價 40 元時，差額是 $-30$。取 $p=0.2$，若只在收市時更新一次，就用同一個開市差額把報價下調 6 元。若隨時可以改價，價錢一下降，供應過剩的幅度也隨即縮小。}{In the market example, demand less supply is $(100-2P)-(10+P)=90-3P$. At a quote of 40 the gap is $-30$. With $p=0.2$, one closing update uses that opening imbalance to cut the price by 6. Under continuous adjustment, the excess supply starts shrinking as soon as the price falls.}
+\begin{align}
+ P_1&=40+0.2(-30)=34,&P_2&=34+0.2(90-102)=31.6,\\
+ P(1)&=30+10e^{-0.6}\approx35.488,&P(2)&=30+10e^{-1.2}\approx33.012 .
+\end{align}
+\Pair{用偏差看得更清楚。逐日規則將偏差乘 $1-3p=0.4$。連續模型每過一天乘 $e^{-3p}\approx0.5488$。第二天末的 1.6 和約 3.012 是偏差，還要加回 30 才是報價。以上兩個乘數都介乎零和一之間，偏差保持正值並縮小。}{The gaps show the comparison directly. The daily rule multiplies the gap by $1-3p=0.4$. One day of continuous adjustment multiplies it by $e^{-3p}\approx0.5488$. The figures 1.6 and about 3.012 at the end of day two are gaps. Add 30 to recover the quotes. Both multipliers here lie between zero and one, preserving positive gaps while shrinking them.}
+% LAB
+\Cue{追蹤兩層迴圈　逐日遞推和直接代入}{Trace a recurrence alongside a direct evaluation}
+\Pair{外圈每次更換 \texttt{p}，先執行 \texttt{quote = 40.0}。內圈 \texttt{range(1, 5)} 代表第 1 至第 4 天。把起價重設移到內圈，會令每一天都從 40 開始，失去前一天的累積影響。}{Each new \texttt{p} in the outer loop begins with \texttt{quote = 40.0}. The inner \texttt{range(1, 5)} gives days 1 to 4. Moving the reset inside that loop would restart every day at 40 and erase the effect of past updates.}
+\Pair{在首組，\texttt{quote +=} 先用舊價算右方的改變，再加回舊價。第二天改變為 $0.2(-12)=-2.4$，印出 \texttt{0.2 2 31.6 33.012}。第四天逐日偏差是 $10(0.4)^4=0.256$，故輸出 \texttt{0.2 4 30.256 30.907}。}{In the first group, \texttt{quote +=} evaluates the change using the old quote, then adds it to that quote. The day-two change is $0.2(-12)=-2.4$, giving \texttt{0.2 2 31.6 33.012}. By day four the daily gap is $10(0.4)^4=0.256$, giving \texttt{0.2 4 30.256 30.907}.}
+\Pair{\texttt{smooth} 每次都由起點和總天數計算。若把起價放進 \texttt{start}，可把式子中的 10 改成 \texttt{(start - 30)}，並用 \texttt{quote = start} 重設。先以 30 元作測試，任何一組的兩個模型都應連續四天印出 30，才能確認平衡值沒有被意外改動。}{The expression for \texttt{smooth} uses the starting value and total days each time. Store the initial price in \texttt{start}, replace 10 by \texttt{(start - 30)} and reset with \texttt{quote = start}. Try an initial 30 first. Both models in every group should print 30 for four days, checking that the equilibrium remains intact.}

@@ -1,0 +1,25 @@
+\begin{tikzpicture}[font=\small\sffamily,text=Ink,>=stealth]
+\node[anchor=east,align=right] at (2.54,2.55){工單 / Orders};
+\node[anchor=east,align=right] at (2.54,1.18){焗爐 / Oven};
+\foreach \i/\name in {1/C_1,2/C_2,3/K_1,4/K_2,5/K_3}{
+  \pgfmathsetmacro{\leftedge}{2.8+1.74*(\i-1)}
+  \ifnum\i<3\relax
+    \draw[Ink,thick,fill=Paper] (\leftedge,2.15) rectangle ++(1.6,.8);
+  \else
+    \draw[Accent,thick,fill=Accent!12!white] (\leftedge,2.15) rectangle ++(1.6,.8);
+  \fi
+  \node at ({\leftedge+.8},2.55){$\name$};
+  \ifnum\i<5\relax
+    \draw[Tone,thick] (\leftedge,.78) rectangle ++(1.6,.8);
+    \pgfmathtruncatemacro{\starttime}{\i-1}
+    \node at ({\leftedge+.8},1.18){\starttime--\i\,h};
+  \else
+    \draw[Tone,densely dashed] (\leftedge,.78) rectangle ++(1.6,.8);
+    \node[font=\sffamily\bfseries] at ({\leftedge+.8},1.18){?};
+  \fi
+}
+\draw[Ink,thick] (2.8,.55)--(2.8,.43)--(9.62,.43)--(9.62,.55);
+\node[below] at (6.21,.43){可用四小時 / Four hours available};
+\node at (4.47,3.42){曲奇 / Cookies};
+\node at (8.82,3.42){蛋糕 / Cakes};
+\end{tikzpicture}

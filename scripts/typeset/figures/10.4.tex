@@ -1,0 +1,31 @@
+\begin{tikzpicture}[font=\small\sffamily,text=Ink,>=stealth]
+\begin{scope}[x=1.06cm,y=.05cm]
+\foreach \v in {20,40,60,80}{
+  \draw[Rule] (0,\v)--(6.36,\v);
+  \node[left] at (0,\v){\v};
+}
+\draw[Ink,->] (0,0)--(6.55,0);
+\draw[Ink,->] (0,0)--(0,87);
+\foreach \u in {0,1,...,6}{
+  \draw[Ink] (\u,0)--(\u,-2) node[below]{\u};
+}
+\draw[Tone,densely dashed,thick] (0,20)--(6.36,20);
+\draw[Accent,very thick] plot[domain=0:6,samples=61,variable=\t] (\t,{20+60*exp(-.2*\t)});
+\draw[Ink,thick,dashed] (0,80)--(6,8);
+\draw[Ink,very thick] (0,80)--(3,44)--(6,29.6);
+\foreach \u/\v in {0/80,3/44,6/29.6}{\fill[Ink] (\u,\v) circle(2.5pt);}
+\draw[Ink,thick,fill=white] (6,8) ++(-2.8pt,-2.8pt) rectangle ++(5.6pt,5.6pt);
+\node[rotate=90] at (-1.12,42){水溫 / Water ($^\circ$C)};
+\node[below] at (3,-9.6){時間 / Time (min)};
+\end{scope}
+\draw[Accent,very thick] (7.46,3.62)--(8.31,3.62);
+\node[anchor=west] at (8.46,3.62){精確解 / Exact};
+\draw[Ink,thick,dashed] (7.46,2.7)--(8.31,2.7);
+\draw[Ink,thick,fill=white] (7.885,2.7) ++(-2.8pt,-2.8pt) rectangle ++(5.6pt,5.6pt);
+\node[anchor=west] at (8.46,2.7){一步 / One step};
+\draw[Ink,very thick] (7.46,1.78)--(8.31,1.78);
+\fill[Ink] (7.885,1.78) circle(2.5pt);
+\node[anchor=west] at (8.46,1.78){兩步 / Two steps};
+\draw[Tone,densely dashed,thick] (7.46,.86)--(8.31,.86);
+\node[anchor=west] at (8.46,.86){室溫 / Room};
+\end{tikzpicture}

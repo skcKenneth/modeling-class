@@ -1,0 +1,27 @@
+\begin{tikzpicture}[font=\small\sffamily,text=Ink,>=stealth]
+\begin{scope}[x=1.43cm,y=.152cm]
+\foreach \v in {20,25,30,35,40}{
+  \draw[Rule] (0,\v)--(4.45,\v);
+  \node[left] at (0,\v){\v};
+  \foreach \u in {.36,1.22,2.08,2.94,3.8}{
+    \draw[Ink,thick,->] ({\u-.232},{\v-.232*.6*(30-\v)})--({\u+.232},{\v+.232*.6*(30-\v)});
+  }
+}
+\draw[Ink,->] (0,17)--(4.52,17);
+\draw[Ink,->] (0,17)--(0,43.8);
+\foreach \u in {0,...,4}{
+  \draw[Ink] (\u,17)--(\u,16.45) node[below]{\u};
+}
+\draw[Accent,very thick] plot[domain=0:4.23,samples=65,variable=\t] (\t,{30+10*exp(-.6*\t)});
+\draw[Accent,very thick] plot[domain=0:4.23,samples=65,variable=\t] (\t,{30-10*exp(-.6*\t)});
+\foreach \v in {20,40}{\fill[Accent] (0,\v) circle(2.65pt);}
+\node[rotate=90] at (-.79,30){報價 / Price (元)};
+\node[below] at (2.07,13.82){時間 / Time (days)};
+\end{scope}
+\node[anchor=west] at (7.16,5.91){$P'=0.2(90-3P)$};
+\draw[Ink,thick,->] (7.19,4.78)--(8.03,5.08);
+\node[anchor=west] at (8.16,4.93){斜率 / Slope};
+\draw[Accent,very thick] (7.19,4.03)--(8.03,4.03);
+\node[anchor=west,align=left] at (8.16,4.03){連續調價\\Continuous price};
+\node[anchor=west] at (7.16,3.14){初價 / Start \quad $20,40$};
+\end{tikzpicture}

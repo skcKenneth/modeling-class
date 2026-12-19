@@ -1,0 +1,856 @@
+[
+  {
+    "id": "9.1",
+    "title": [
+      "決策量和線性限制",
+      "Decision variables and linear constraints"
+    ],
+    "lead": [
+      "校園義賣有四小時可用焗爐。曲奇最多做兩批，蛋糕最多三批，每批都佔用一小時。若兩組都按自己的上限準備，為甚麼時間表會出問題？",
+      "A school sale has four oven hours. The cookie team can make up to two batches and the cake team up to three. Each batch needs one hour. What goes wrong if both teams plan to use their own limits?"
+    ],
+    "explore": [
+      "用四格紙代表四小時。試把五張工單排進去，再拿走其中一張。若曲奇每批淨賺 3 元、蛋糕 2 元，哪張應該拿走？半批也能做時，你會怎樣記錄選擇？",
+      "Use four squares for four hours. Fit five job cards into the schedule, then remove one. With profit 3 per cookie batch and 2 per cake batch, which card should go? How would you record a choice if half batches were allowed?"
+    ],
+    "theory": [
+      [
+        "線性規劃中的「規劃」是安排資源。先定時間單位和決策者。以 $x,y$ 代表這次義賣的兩種批數。每批利潤是已知係數，總利潤 $z=3x+2y$ 是要盡量大的目標函數。",
+        "Programming here means allocating resources. Set the planning period and decision maker. Let $x,y$ be the two batch counts for this sale. Profits per batch are coefficients. Total profit $z=3x+2y$ is the objective to maximise."
+      ],
+      [
+        "同時滿足所有限制的選擇是可行解。義賣要求 $0\\le x\\le2,0\\le y\\le3,x+y\\le4$。上限用「不超過」，最低要求用「至少」，必須剛好達到才用等號。批數若不可分，還要限制為整數。",
+        "A feasible choice meets every constraint. Here $0\\le x\\le2,0\\le y\\le3,x+y\\le4$. Use upper bounds for capacities, lower bounds for minimum requirements and equality for exact balance. Indivisible batches require integers."
+      ],
+      [
+        "在線性模型中，每多做一單位的資源消耗和收入固定，各項可相加。例如每升甲、乙乳製品分別需原奶 2、1 升及工時 1、3 分鐘，便分列 $2x+y$ 升與 $x+3y$ 分鐘，不能把不同單位直接相加。",
+        "A linear model assumes fixed resource use and return per extra unit, with additive contributions. If dairy products A and B use 2 and 1 litres of raw milk and 1 and 3 minutes per litre, write $2x+y$ litres and $x+3y$ minutes separately. Keep different units apart."
+      ],
+      [
+        "可連續分配的原料可取實數。整箱購買、設備開關或達量折扣會改變模型。先檢查零產量、只做一種、極端組合，再交給程式。",
+        "Divisible inputs allow real quantities. Whole cartons, on-off decisions and volume discounts change the model. Test zero production, single products and extreme mixes before coding."
+      ]
+    ],
+    "proof": [
+      [
+        "只要有兩個有效的上限，就能乘以非負數再相加，因為每項都保持方向。義賣中 $3x+2y=x+2(x+y)\\le2+2(4)=10$。這是所有可行方案共同的上界。",
+        "Multiply valid upper bounds by nonnegative numbers and add them, preserving the inequality signs. At the sale $3x+2y=x+2(x+y)\\le2+2(4)=10$. This bounds every feasible plan."
+      ],
+      [
+        "取 $x=2,y=2$，三條上限全通過，目標剛好等於 10。因此任何連續或整批方案都不會更好。求最低成本時可反過來組合下限，再找能達到該下限的方案。",
+        "Taking $x=2,y=2$ passes all three bounds and attains 10. No divisible or whole-batch plan can do better. For minimum cost, combine lower bounds and seek a plan attaining the result."
+      ]
+    ],
+    "concepts": [
+      {
+        "name": [
+          "將文字譯成資源表",
+          "Translate a brief into resource rows"
+        ],
+        "example": [
+          "兩種乳製品每天共可用原奶 16 升、工時 18 分鐘。按上面的配方，$2x+y\\le16,x+3y\\le18$。試做 $(6,4)$ 正好用盡兩者。若每升淨賺 5、3 元，該日利潤 42 元。",
+          "Two dairy products share 16 L of milk and 18 minutes daily. The recipes give $2x+y\\le16,x+3y\\le18$. A trial $(6,4)$ exhausts both. At profits 5 and 3 per litre the daily profit is 42."
+        ],
+        "now": {
+          "prompt": [
+            "甲乙飲品每升分別需原奶 1、2 升及工時 3、2 分鐘。每日上限 14 升及 24 分鐘，利潤每升 4、5 元。建模並核對生產 (5,4) 升的餘量與利潤。",
+            "Drinks A and B use 1 and 2 L of milk and 3 and 2 minutes per litre. Daily limits are 14 L and 24 minutes. Profits are 4 and 5 per litre. Formulate and check slack and profit at (5,4) L."
+          ],
+          "hint": [
+            "每列先寫單位。",
+            "Label each resource row."
+          ]
+        },
+        "later": {
+          "prompt": [
+            "兩種手作套裝每盒分別用 2、5 顆珠，包裝各需 4、1 分鐘。共 45 顆及 35 分鐘，且乙至少 4 盒。寫出限制並檢驗 (7,6) 及 (5,7)。",
+            "Two kits use 2 and 5 beads and 4 and 1 packing minutes per box. There are 45 beads and 35 minutes. Make at least four B. Write constraints and check (7,6) and (5,7)."
+          ],
+          "hint": [
+            "上限與下限分開核對。",
+            "Check ceilings and floors separately."
+          ]
+        },
+        "repair": {
+          "prompt": [
+            "每批要 2 小時，可用 9 小時。寫限制並分別求連續和整批上限。",
+            "Each batch needs two hours and nine are available. Write the constraint and find divisible and whole-batch limits."
+          ],
+          "hint": [
+            "先將 9 除以每批時間。",
+            "Divide nine by the time per batch."
+          ]
+        },
+        "stretch": {
+          "prompt": [
+            "三種展品每件淨得 (5,6,4) 點。紙、木、工時、機時四列用量依次為 (2,1,1)、(1,2,0)、(2,2,1)、(0,1,2)，上限 (12,9,16,8)。列最大化整件模型，查 (3,3,2)，說明為何要分列資源，檢查有否可由其他列推出的限制。",
+            "Three displays earn (5,6,4) points. Rows for paper, wood, labour and machine use are (2,1,1), (1,2,0), (2,2,1), (0,1,2) with limits (12,9,16,8). Formulate whole-item maximisation, test (3,3,2), explain separate resource rows and check for redundant constraints."
+          ],
+          "hint": [
+            "每列做一次係數乘件數。",
+            "Multiply each row by counts."
+          ]
+        }
+      },
+      {
+        "name": [
+          "辨認下限與驗證最優",
+          "Read floors and certify an optimum"
+        ],
+        "example": [
+          "每包甲乙分別供 2、1 點紅色及 1、2 點藍色，兩色各至少 6 點，包價均為 3 元。兩條下限相加得 $3x+3y\\ge12$。各買兩包正好達標，證明 12 元最低。",
+          "Packs A and B supply 2 and 1 red points and 1 and 2 blue points. Each colour needs at least six. Each pack costs 3. Adding the floors gives $3x+3y\\ge12$. Two of each meet both, certifying minimum cost 12."
+        ],
+        "now": {
+          "prompt": [
+            "甲乙材料每份分別提供 (3,1)、(1,2) 點兩項指標，至少要 (9,8)，成本分別為 4、3 元。求最低成本的連續組合並核對。",
+            "Materials A and B supply (3,1) and (1,2) points towards two targets (9,8). Unit costs are 4 and 3. Find and verify the cheapest continuous blend."
+          ],
+          "hint": [
+            "兩列相加對應甚麼？",
+            "What does adding the rows give?"
+          ]
+        },
+        "later": {
+          "prompt": [
+            "兩條生產線可開 $x,y$ 小時。要求 $x+2y\\ge10,2x+y\\ge8$，時薪成本分別為 3、3。證明最低工資並核對時數。",
+            "Two lines run $x,y$ hours. Require $x+2y\\ge10,2x+y\\ge8$. Both cost 3 per hour. Prove the minimum wage bill and verify hours."
+          ],
+          "hint": [
+            "若兩條都剛好滿足，解聯立方程。",
+            "Try simultaneous equality."
+          ]
+        },
+        "repair": {
+          "prompt": [
+            "物料每包供 4 點，至少要 13 點，只准整包。可否買 3 包？最低包數是多少？",
+            "Four points per whole pack, at least 13 required. Are three enough? Find the least count."
+          ],
+          "hint": [
+            "用乘法反查。",
+            "Check by multiplication."
+          ]
+        },
+        "stretch": {
+          "prompt": [
+            "最小化 $2x+4y$，限制 $x+2y\\ge8,x+y\\le6,x,y\\ge0$，容許小數。找出全部最優組合，說明利潤或成本相同時還能怎樣選。",
+            "Minimise $2x+4y$ given $x+2y\\ge8,x+y\\le6,x,y\\ge0$ with divisible amounts. Find all optimisers and propose a tie-break."
+          ],
+          "hint": [
+            "先令成本達到由第一列給出的下界。",
+            "Seek equality in the first row's cost bound."
+          ]
+        }
+      }
+    ],
+    "capstone": {
+      "prompt": [
+        "模擬配料課用甲乙原料，每升成本 3、4 元，供三項教學指標分別為甲 (2,1,1)、乙 (1,2,1)，至少要 (8,10,5) 點。比較散裝與只可用整桶（每桶 3 升、開桶全用）的最低成本。用原式核對。若可改用 2 升桶，能節省多少？",
+        "Ingredients A and B cost 3 and 4 per litre, giving three classroom scores (2,1,1) and (1,2,1) per litre. Require at least (8,10,5). Compare the cheapest bulk mix with whole 3 L drums, using every opened drum fully. Verify all rows. What do 2 L drums save?"
+      ],
+      "hint": [
+        "先用非負權重把前兩列組成成本，再按桶數列舉。",
+        "Combine the first two rows with nonnegative weights to bound cost. Enumerate drum counts."
+      ]
+    },
+    "code": "best = -1\nplans = []\nfor x in range(3):\n    for y in range(4):\n        if x + y <= 4:\n            score = 3*x + 2*y\n            print(\"xy\", x, y)\n            if score > best:\n                best = score\n                plans = [(x, y)]\n            elif score == best:\n                plans.append((x, y))\nprint(\"best\", best, plans)",
+    "lab": [
+      "每個點代表可行整批數，橫軸曲奇、縱軸蛋糕。只把曲奇利潤改為 2，觀察可行點及並列方案。若焗爐容量增至五小時，應修改哪一列？",
+      "Each point is a feasible whole-batch mix, cookies horizontal and cakes vertical. Change only cookie profit to 2. Watch the feasible points and ties. Which row changes for five oven hours?"
+    ],
+    "check": [
+      "交一份標明單位和決策範圍的資源表，列出目標、全部限制、可行方案與最優性依據。",
+      "Submit resource rows with units and decision domains, the objective, all constraints, a feasible plan and evidence of optimality."
+    ]
+  },
+  {
+    "id": "9.2",
+    "title": [
+      "圖解、代數與基本可行解",
+      "Graphical methods and basic feasible solutions"
+    ],
+    "lead": [
+      "只試整數點，能證明容許小數的計劃也最佳嗎？回到義賣的四小時焗爐，把一張逐點清單改畫成所有可行方案的圖。",
+      "Does testing integer points settle a divisible plan? Return to the four-hour bake sale and turn the list into a picture of all feasible choices."
+    ],
+    "explore": [
+      "在橫軸標曲奇批數 $x$、縱軸標蛋糕批數 $y$。畫 $0\\le x\\le2,0\\le y\\le3$ 的長方形，再畫 $x+y=4$。代入原點判斷應保留哪一邊，標出被截去的角。",
+      "Put cookie batches $x$ horizontally and cake batches $y$ vertically. Draw the rectangle $0\\le x\\le2,0\\le y\\le3$ and the line $x+y=4$. Test the origin to choose the retained side and mark the removed corner."
+    ],
+    "theory": [
+      [
+        "直線把平面分成兩個半平面。先把每條不等式改為等號作圖，再找一個線外點代回決定方向。滿足所有限制的交集是可行域。兩條不平行邊界的交點還須通過其餘限制。",
+        "A line splits the plane into two half-planes. Draw each inequality as equality, then test a point off the line to choose the side. Their intersection is the feasible region. An intersection of two nonparallel boundaries must still pass every other constraint."
+      ],
+      [
+        "直線 $3x+2y=z$ 表示相同利潤。改變 $z$，整條線平行移動。若最後接觸可行域的是一整邊，該邊每點並列。無可行點叫不可行，若目標可無限增加則稱最大化問題無界。",
+        "The line $3x+2y=z$ represents equal profit. Varying $z$ shifts it parallel to itself. If its last contact is a whole edge, every point on that edge ties. No feasible points means infeasibility. Unlimited objective growth means an unbounded maximisation."
+      ],
+      [
+        "把剩餘工時記作非負鬆弛變數 $s$，則 $x+y\\le4$ 化為 $x+y+s=4$。若有 $m$ 條獨立等式，選 $m$ 個線性獨立的變數欄作基底，把其他變數設零，解聯立方程。所得基本解全部非負才是基本可行解。",
+        "Introduce nonnegative slack $s$ for unused hours, turning $x+y\\le4$ into $x+y+s=4$. For $m$ independent equations choose $m$ independent variable columns as a basis. Set the others to zero and solve. This basic solution is feasible if all entries are nonnegative."
+      ],
+      [
+        "供水或貨運可把每條路線當一個變數。供應點各列總流出上限，需求點各列必須收到的數量。若兩個來源供同一地點，先由需求等式消去其中一個來源的運量，可降至兩個變數畫圖。",
+        "For water or freight, use one variable per route. Bound total outflow at each source and specify required receipts at each destination. With two sources for one site, use its demand equation to eliminate one shipment and reduce the drawing to two variables."
+      ]
+    ],
+    "proof": [
+      [
+        "若兩個可行點為 $P,Q$，取 $0\\le t\\le1$，中間點為 $(1-t)P+tQ$。每項資源用量也是兩端用量的相同比例加權，仍不超過上限。線性目標值為 $(1-t)z(P)+tz(Q)$，不會比兩端都高。",
+        "For feasible points $P,Q$ and $0\\le t\\le1$, the point $(1-t)P+tQ$ uses the same weighted mix of endpoint resources, staying within limits. Its linear objective $(1-t)z(P)+tz(Q)$ cannot exceed both endpoints."
+      ],
+      [
+        "在非空且有界的閉多邊形內，穿過內點的直線兩端都可延至邊界。至少一個邊界點不比內點差。沿該邊再用同一論證便得到一個不差的角點。因此比較全部角點足夠。線段或單點直接比較端點即可。",
+        "In a nonempty bounded closed polygon, extend a line through an interior point to the boundary in both directions. One boundary point is at least as good. Apply the same argument along its edge to reach a vertex. Comparing all vertices suffices. For a segment or point check endpoints directly."
+      ]
+    ],
+    "concepts": [
+      {
+        "name": [
+          "畫可行域，篩選交點",
+          "Draw the region and filter intersections"
+        ],
+        "example": [
+          "義賣的 $x+y=4$ 在 $x=2$ 交於 $(2,2)$，在 $y=3$ 交於 $(1,3)$。沿邊界走一圈，角點為 $(0,0),(2,0),(2,2),(1,3),(0,3)$，利潤依次為 0、6、10、9、6。右上角 $(2,3)$ 因超時被排除。",
+          "At the sale $x+y=4$ meets $x=2$ at $(2,2)$ and $y=3$ at $(1,3)$. In boundary order the vertices $(0,0),(2,0),(2,2),(1,3),(0,3)$ give profits 0, 6, 10, 9, 6. Corner $(2,3)$ exceeds oven time."
+        ],
+        "now": {
+          "prompt": [
+            "在 $x,y\\ge0,x\\le4,y\\le3,x+y\\le5$ 畫圖，列全部角點並最大化 $2x+3y$。",
+            "Draw $x,y\\ge0,x\\le4,y\\le3,x+y\\le5$. List vertices and maximise $2x+3y$."
+          ],
+          "hint": [
+            "逐邊走一圈，不漏座標軸。",
+            "Trace the perimeter including both axes."
+          ]
+        },
+        "later": {
+          "prompt": [
+            "兩產品 $x,y\\ge0$，有 $x+2y\\le8,2x+y\\le8$。求最大 $x+y$。把最佳點兩個座標各四捨五入到整數，再檢查。",
+            "For $x,y\\ge0$ with $x+2y\\le8,2x+y\\le8$, maximise $x+y$. Round both optimal coordinates to nearest integers and check."
+          ],
+          "hint": [
+            "相加得總量上界。",
+            "Add rows for a total bound."
+          ]
+        },
+        "repair": {
+          "prompt": [
+            "畫 $x+2y\\le6$ 在第一象限含軸的部分。求截距並檢查 (1,2)、(3,2)。",
+            "Draw $x+2y\\le6$ in the first quadrant including axes. Find intercepts and test (1,2) and (3,2)."
+          ],
+          "hint": [
+            "分別令一個座標為零。",
+            "Set one coordinate to zero at a time."
+          ]
+        },
+        "stretch": {
+          "prompt": [
+            "在 $x,y\\ge0,x-y\\le1$ 下，分別最大化 $x+y$ 和 $x-y$。哪個無界？另一個有哪些最優點？",
+            "On $x,y\\ge0,x-y\\le1$, maximise $x+y$ and $x-y$ separately. Which is unbounded? Give all optimisers for the other."
+          ],
+          "hint": [
+            "沿 $x=y$ 和 $x=y+1$ 移動。",
+            "Move along $x=y$ and $x=y+1$."
+          ]
+        }
+      },
+      {
+        "name": [
+          "從等式讀出基本可行解",
+          "Read basic feasible solutions from equations"
+        ],
+        "example": [
+          "設 $x+y+s_1=6,2x+y+s_2=8$，全非負。令 $s_1=s_2=0$，兩式相減得 $x=2$，再得 $y=4$。改令 $y=s_1=0$ 則 $x=6,s_2=-4$。後者是基本解但不可行。",
+          "For nonnegative $x+y+s_1=6,2x+y+s_2=8$, set $s_1=s_2=0$. Subtraction gives $x=2$, then $y=4$. Setting $y=s_1=0$ instead gives $x=6,s_2=-4$. That basic solution is infeasible."
+        ],
+        "now": {
+          "prompt": [
+            "全非負，$x+y+s=7,x+3y+t=13$。分別令 $(s,t)$、$(x,s)$、$(x,y)$ 為零，找出各基本解及可行性。",
+            "All variables are nonnegative in $x+y+s=7,x+3y+t=13$. Set each pair $(s,t)$, $(x,s)$ and $(x,y)$ to zero in turn. Find and classify each basic solution."
+          ],
+          "hint": [
+            "餘下兩個變數由兩式決定。",
+            "Solve the two equations for the remaining pair."
+          ]
+        },
+        "later": {
+          "prompt": [
+            "甲乙兩倉最多供 4、6 噸，兩地正好需 3、5 噸。甲到兩地距離 2、6 公里，乙為 5、3。以甲送兩地的量作變數，求最少噸公里。若乙上限降至 4 噸呢？",
+            "Stores A and B supply at most 4 and 6 tonnes to sites needing exactly 3 and 5 tonnes. Distances are 2, 6 km from A and 5, 3 from B. Use A's shipments to minimise tonne-km. Repeat with B limited to four tonnes."
+          ],
+          "hint": [
+            "先由需求寫出乙的兩筆運量。",
+            "Use demand to express both B shipments."
+          ]
+        },
+        "repair": {
+          "prompt": [
+            "限制 $3x+2y\\le17$。在 (3,2) 求鬆弛量並改寫為等式。",
+            "For $3x+2y\\le17$ find slack at (3,2) and write the equality."
+          ],
+          "hint": [
+            "用上限減實耗。",
+            "Subtract usage from capacity."
+          ]
+        },
+        "stretch": {
+          "prompt": [
+            "在非負限制 $x+s=2,y+t=3,x+y+u=5$ 中，列出對應 (2,3) 的全部鬆弛量。選兩組不同的三欄基底得到同一點，解釋為何只算一次。",
+            "For nonnegative $x+s=2,y+t=3,x+y+u=5$, give all slacks at (2,3). Choose two different three-column bases yielding this point. Why count it once?"
+          ],
+          "hint": [
+            "可讓一個基本變數剛好等於零。",
+            "A basic variable may itself be zero."
+          ]
+        }
+      }
+    ],
+    "capstone": {
+      "prompt": [
+        "木工作坊做甲乙兩類產品，按可分批量 $x,y\\ge0$ 計。木料、木工、打磨分別限 $2x+y\\le8,x+2y\\le10,x+y\\le7$。比較最高收益 $5x+4y$ 和最多批量 $x+y$。畫圖、列基本可行解，以單純形代換核對收益，再檢查整批可行性及打磨上限改為 5 的結果。",
+        "A workshop makes divisible batches $x,y\\ge0$ under wood, labour and finishing limits $2x+y\\le8,x+2y\\le10,x+y\\le7$. Compare maximum profit $5x+4y$ with maximum volume $x+y$. Draw the region, list basic feasible solutions, check profit by simplex substitution, then test whole batches and a finishing cap of 5."
+      ],
+      "hint": [
+        "先由木料、木工得交點。工序用量達上限時，對應鬆弛量為零。",
+        "Intersect wood and labour limits first. Binding resources have zero slack."
+      ]
+    },
+    "code": "vertices = [(0, 0), (2, 0), (2, 2), (1, 3), (0, 3)]\nbest = -1\nfor x, y in vertices:\n    assert 0 <= x <= 2 and 0 <= y <= 3 and x+y <= 4\n    profit = 3*x + 2*y\n    print(\"xy\", x, y)\n    print(\"profit\", profit)\n    best = max(best, profit)\nprint(\"best\", best)",
+    "lab": [
+      "橫軸及縱軸是兩種批數。將利潤改成 $2x+2y$，找出並列角點及中間方案。若改的是工時上限，原角點清單為何要重算？",
+      "Axes give the two batch counts. Try profit $2x+2y$. Find tied vertices and points between them. Why must a change of capacity trigger a new vertex list?"
+    ],
+    "check": [
+      "能區分兩條直線的交點和可行角點，列出鬆弛量及並列方案，並以另一方法核對最優值。",
+      "Distinguish line intersections from feasible vertices. Report slacks and ties, then verify the optimum by a second method."
+    ],
+    "extension": [
+      [
+        "單純形法從可行基底開始。以 $x+y+s_1=6,2x+y+s_2=8$ 最大化 $3x+2y$。從原點增加 x，最多到 $\\min(6,8/2)=4$，第二列先用盡。把 $x=4-(y+s_2)/2$ 代回，得 $s_1=2-y/2+s_2/2$。",
+        "Simplex starts at a feasible basis. Maximise $3x+2y$ with $x+y+s_1=6,2x+y+s_2=8$. Raising x from zero stops at $\\min(6,8/2)=4$ when row two binds. Substitute $x=4-(y+s_2)/2$ to get $s_1=2-y/2+s_2/2$."
+      ],
+      [
+        "目標變成 $12+y/2-3s_2/2$。保持 $s_2=0$，增加 y 到 4，$s_1$ 先到零。解出 $y=4-2s_1+s_2$，代回目標得到 $14-s_1-s_2$，最高 14。單純形表以係數記下每次消元。",
+        "Profit becomes $12+y/2-3s_2/2$. Hold $s_2=0$ and raise y to 4 when $s_1$ reaches zero. Solve for $y=4-2s_1+s_2$ and substitute to get $14-s_1-s_2$, at most 14. A simplex tableau records these eliminations as coefficients."
+      ],
+      [
+        "修訂單純形法只按需要解基底方程。若基底矩陣是 $B$，資源向量為 $b$，先解 $Bv=b$。新欄 $a$ 加入前解 $Bd=a$。讓新變數增加 $t$，原基本量變 $v-td$。只有 $d_i>0$ 的列會限制步長。",
+        "Revised simplex solves basis systems as needed. For basis matrix $B$ and resource vector $b$, solve $Bv=b$. For an entering column $a$, solve $Bd=a$. A step $t$ changes the basic quantities to $v-td$. Only rows with $d_i>0$ limit the step."
+      ]
+    ]
+  },
+  {
+    "id": "9.3",
+    "title": [
+      "整數、指派和排程",
+      "Integers, assignments and scheduling"
+    ],
+    "lead": [
+      "接力隊三棒各需一人，最快的同學恰好兩棒都最快。若每棒各自選第一名，誰能同時出現在兩處？",
+      "Three relay legs need one runner each. The same student is fastest on two legs. If we choose each leg separately, who could be in two places at once?"
+    ],
+    "explore": [
+      "兩位同學跑第一、二棒的秒數分別是甲 (10,11)、乙 (12,16)。先給第一棒最快的人，再試對調兩棒。把兩次總時間寫出來。",
+      "Times for legs one and two are A (10,11) and B (12,16) seconds. Give the first leg to the quickest runner, then swap assignments. Write both totals."
+    ],
+    "theory": [
+      [
+        "整數規劃把不可分的決策限制在整數。二元變數 $x_{ij}$ 只取 0 或 1。若選學生 i 跑第 j 棒便填 1，否則填 0。表中禁止的配對直接填 0。用二元格而非學生編號，才可把不同選擇相加。",
+        "Integer programming restricts indivisible decisions to integers. Binary $x_{ij}$ is 1 when student i runs leg j and 0 otherwise. Set ineligible pairs to zero. Binary cells let us count choices without adding student ID numbers."
+      ],
+      [
+        "每棒剛好一人，對每個 j 有 $\\sum_i x_{ij}=1$。每人最多一棒，對每個 i 有 $\\sum_j x_{ij}\\le1$。若用時為 $c_{ij}$，總時間為 $\\sum_i\\sum_j c_{ij}x_{ij}$。未入選者的橫行全為零。",
+        "For each leg j require $\\sum_i x_{ij}=1$. For each student i require $\\sum_j x_{ij}\\le1$. With times $c_{ij}$, total time is $\\sum_i\\sum_j c_{ij}x_{ij}$. Unselected students have all-zero rows."
+      ],
+      [
+        "排班改用每種班次的人數作變數。列出每班在各時段有否當值，將各時段的當值人數加起來，要不少於當段需求。午休、維修與換班時段均不能重複計入可用人力或機時。",
+        "Scheduling can use the number of people on each shift pattern. Mark when each pattern is active and add the available people in each period to meet its demand. Lunch, maintenance and handovers reduce usable staff or machine time."
+      ],
+      [
+        "小問題可逐項列舉。若已有可行費用 $U$，且各班成本 $c_i>0$，任何不更貴的方案都必須有 $n_i\\le U/c_i$。向下取整就得到有理由的搜尋上限。",
+        "Small problems permit enumeration. With a feasible cost $U$ and positive shift costs $c_i$, every equally cheap or cheaper plan must satisfy $n_i\\le U/c_i$. Rounding down gives a justified search bound."
+      ]
+    ],
+    "proof": [
+      [
+        "把整數限制暫時改成連續區間，原來可行的方案仍在其中。故最大化時連續最佳值是整數最佳值的上界。最小化時則是下界。若找到一個整數方案達界，便可停止。",
+        "Relax integrality to continuous intervals. Every original plan remains feasible. For maximisation the relaxed optimum bounds the integer optimum above. For minimisation it bounds it below. An integer solution attaining the bound certifies optimality."
+      ],
+      [
+        "例如 $2x+2y\\le7$，整數總量只能到 3，連續可到 3.5。若先取連續解 $(1.75,1.75)$ 再分別四捨五入，得到 (2,2)，用量 8 已超限。",
+        "For $2x+2y\\le7$, an integer total reaches at most 3 while continuous choices reach 3.5. Rounding the continuous solution $(1.75,1.75)$ coordinate by coordinate gives (2,2), using 8 and exceeding capacity."
+      ]
+    ],
+    "concepts": [
+      {
+        "name": [
+          "從資格表建立一對一指派",
+          "Build assignments from eligibility"
+        ],
+        "example": [
+          "兩棒例先派甲跑第一棒、乙跑第二棒，總時間 $10+16=26$ 秒。交換後 $12+11=23$ 秒。兩人都必須上陣，第一棒只有兩種選法，第二棒隨即確定，故已列完所有方案。",
+          "A first and B second take $10+16=26$ seconds. Swapping gives $12+11=23$ seconds. Both must run, and each first-leg choice fixes the second, exhausting both options."
+        ],
+        "now": {
+          "prompt": [
+            "三人跑三棒，時間表逐人為甲 (9,10,14)、乙 (10,14,11)、丙 (12,9,10) 秒。列六個指派，找全部最快組合。",
+            "Three runners have times A (9,10,14), B (10,14,11) and C (12,9,10) seconds. List six assignments and all fastest teams."
+          ],
+          "hint": [
+            "次序 ABC 表示甲第一棒、乙第二棒、丙第三棒。",
+            "ABC means A first, B second and C third."
+          ]
+        },
+        "later": {
+          "prompt": [
+            "三個崗位各需一人，每人最多一崗。甲可做 1、2，乙只可做 2，丙和丁只可做 3。列全部安排。若乙失去崗位 2 的資格，還能排滿嗎？",
+            "Fill three posts with distinct people. A qualifies for 1 and 2, B for 2 only, C and D for 3 only. List all assignments. If B loses qualification for 2, can all posts still be filled?"
+          ],
+          "hint": [
+            "先找只有一人可做的崗位。",
+            "Start with posts having a single candidate."
+          ]
+        },
+        "repair": {
+          "prompt": [
+            "兩行代表兩人，兩欄代表兩棒。表格第一行 (1,1)，第二行 (0,0)。檢查每欄和每行，修正成合法指派。",
+            "Rows are runners and columns are legs. Rows (1,1) and (0,0) are proposed. Check row and column sums and correct the assignment."
+          ],
+          "hint": [
+            "每人最多一棒。",
+            "At most one leg per runner."
+          ]
+        },
+        "stretch": {
+          "prompt": [
+            "甲乙、甲丙、乙丙每月通話 8、3、1 分鐘。三地 12、13、23 之間每分鐘費率是 1、4、2 元。每地派一人，費率雙向相同。列舉使總費最低的指派。為何不能直接列每人固定費用？",
+            "Monthly calls AB, AC and BC last 8, 3 and 1 minutes. City pairs 12, 13 and 23 cost 1, 4 and 2 per minute in either direction. Assign one person per city. Enumerate the cheapest plan. Why is a fixed cost per person inadequate?"
+          ],
+          "hint": [
+            "每對只計一次，按兩人所在城市收費。",
+            "Count each pair once using both assigned cities."
+          ]
+        }
+      },
+      {
+        "name": [
+          "按覆蓋和先後排程",
+          "Schedule coverage and sequence"
+        ],
+        "example": [
+          "三時段需 (2,3,1) 人。早班覆蓋前兩段，晚班覆蓋後兩段。若人數為 $a,b$，須 $a\\ge2,a+b\\ge3,b\\ge1$。各班成本相同時，兩早一晚以三人達到中段下界。",
+          "Three periods need (2,3,1) staff. Early shifts cover the first two and late shifts the last two. Counts $a,b$ require $a\\ge2,a+b\\ge3,b\\ge1$. Equal costs make two early and one late optimal at the middle-period lower bound of three."
+        ],
+        "now": {
+          "prompt": [
+            "三段需 (1,4,2) 人。早班包前兩段，每人 3 點。晚班包後兩段，每人 5 點。求最低成本並核對每段。",
+            "Three periods require (1,4,2) people. Early shifts cover the first two at 3 points each. Late shifts cover the last two at 5. Minimise and check coverage."
+          ],
+          "hint": [
+            "先保留首末段必需人手。",
+            "Reserve the opening and closing requirements first."
+          ]
+        },
+        "later": {
+          "prompt": [
+            "機器三天正常日產能 4 件，必選一天全日檢修。每日需求為 (3,2,3)，初存 1 件，先生產再出貨，不能欠貨。列所有可行檢修日和可開工日滿產時的每日餘量。",
+            "A machine can make four units per day and must close one of three days for maintenance. Daily demand (3,2,3), initial stock one. Produce before shipping, no backlogs. List feasible maintenance days and stocks at full available output."
+          ],
+          "hint": [
+            "先按每個可開工日滿產測試。",
+            "Test full output on each available day."
+          ]
+        },
+        "repair": {
+          "prompt": [
+            "兩位同學各值三節，其中一位第二節休息，另一位第三節休息。列每節當值人數。若需求為 (2,2,1)，哪節不足？",
+            "Two students cover three periods, one resting in period two and the other in period three. List active counts. Where does demand (2,2,1) fail?"
+          ],
+          "hint": [
+            "休息格填零。",
+            "Use zero in rest periods."
+          ]
+        },
+        "stretch": {
+          "prompt": [
+            "原管長 10，每管最多切三件，成品長 3 或 4，餘料最多 1，忽略鋸縫。列所有可行模式。要正好交 7 件長 3 和 2 件長 4，能用哪些模式及各多少管？",
+            "Stock rods have length 10. Cut at most three pieces of length 3 or 4 with scrap at most one, ignoring kerf. List valid patterns. Deliver exactly seven 3s and two 4s. How many rods of each pattern?"
+          ],
+          "hint": [
+            "對整數 $a,b$ 夾住 $3a+4b$。",
+            "Bound $3a+4b$ for whole counts."
+          ]
+        }
+      }
+    ],
+    "capstone": {
+      "prompt": [
+        "服務中心四時段需 (2,3,3,2) 人。全班成本 7，四段中只在第 2 或第 3 段休一段。短班成本 4，連續工作兩段。求短班最多兩人時最低成本，與禁用及不限短班比較，列各時段人數。若第二段需求升至 4，重算兩人上限方案。",
+        "A centre needs (2,3,3,2) staff in four periods. Full shifts cost 7 and rest only in period 2 or 3. Short shifts cost 4 and cover two consecutive periods. Minimise cost with at most two short workers, then none and unlimited. Report coverage. Raise period-two demand to 4 and repeat the capped case."
+      ],
+      "hint": [
+        "將全班按休息時間分成兩類，短班按起點分三類。",
+        "Use two full shifts by break time and three short shifts by start."
+      ]
+    },
+    "code": "from itertools import permutations\ntimes = [[10, 11], [12, 16]]\nfor order in permutations(range(len(times))):\n    total = 0\n    for leg, runner in enumerate(order):\n        total += times[runner][leg]\n    print(\"xy\", order[0] + 1, total)\n    print(\"order\", order, \"seconds\", total)",
+    "lab": [
+      "permutations 產生不重複次序，程式編號由零開始。圖中橫軸是第一棒的學生號碼（由 1 起），縱軸總秒數。改變乙的第二棒時間，找出指派改變的門檻。",
+      "Permutations generate distinct orders. Code indices start at zero. The graph uses the first runner's one-based ID and total seconds. Change B's second-leg time and find where the assignment changes."
+    ],
+    "check": [
+      "交出整數或二元變數的含義、覆蓋表、搜尋上限及核對。說明直接按每欄選最小值會在哪裏重用同一人。",
+      "Submit variable meanings, coverage, search bounds and checks. Explain where independent column minima could double-book a person."
+    ],
+    "extension": [
+      [
+        "若自製一批要先付開機費，可設二元量 $z$ 和產量 $x$，以 $0\\le x\\le Uz$ 連接，其中 $U$ 是實際產能。外購量 $y$ 可與自製量共同滿足需求。目標加入固定費 $Fz$ 及兩種單位成本。",
+        "For in-house production with setup cost, link binary $z$ to output $x$ by $0\\le x\\le Uz$ using actual capacity $U$. Purchased amount $y$ can complete demand. Include fixed cost $Fz$ and both unit costs."
+      ],
+      [
+        "切割大量原料時，每個變數代表某種切法要用多少根原管。先篩出長度、件數及餘料都合格的模式，再把不同長度的交付數分列。若限制切法種類，另用二元量記有否採用。",
+        "In cutting stock, each variable counts rods using one pattern. Filter by length, piece count and waste before writing delivery rows for each size. A cap on distinct patterns requires binary indicators for the patterns selected."
+      ]
+    ]
+  },
+  {
+    "id": "9.4",
+    "title": [
+      "圖、路徑與網絡流",
+      "Graphs, paths and network flows"
+    ],
+    "lead": [
+      "一個運輸網有一條很短但很窄的路。運第一箱最快的路，能否同時運完今天所有貨物？把每段路的時間和每天容量分開標示。",
+      "A delivery network has a very short but narrow road. Can the fastest route for the first crate carry today's full order? Label travel time and daily capacity separately."
+    ],
+    "explore": [
+      "由 S 到 T 須經 A 或 B。經 A 的兩段各需 1 分鐘，每段每天只運 2 箱。經 B 需 2 和 3 分鐘，各段可運 4 箱。畫出箭嘴。分別為一箱和六箱選路。",
+      "Reach T from S through A or B. Each A arc takes one minute and carries two crates daily. The B arcs take two and three minutes and each carries four daily. Draw arrows and route one crate, then six."
+    ],
+    "theory": [
+      [
+        "圖 $G=(V,E)$ 用頂點集 $V$ 表示位置，邊集 $E$ 表示直接連接。無向邊 AB 可雙向走，有向弧 $A\\to B$ 只許指定方向。相鄰指有直接連接。無向簡單圖中連到一頂點的邊數叫度數。",
+        "A graph $G=(V,E)$ has vertices $V$ for locations and edges $E$ for direct connections. An undirected edge AB works both ways, a directed arc $A\\to B$ only as shown. Adjacent vertices share a link. Degree counts incident edges in a simple undirected graph."
+      ],
+      [
+        "鄰接矩陣第 i 橫行、第 j 欄在有弧 $i\\to j$ 時填 1，否則填 0。循環賽可由勝方畫向負方，橫行和為勝場數。若兩人互有間接勝路，單靠勝場未必能排出唯一名次。",
+        "An adjacency matrix places 1 in row i, column j when $i\\to j$ exists and 0 otherwise. For a round robin draw arrows from winners to losers. Row sums count wins. Indirect victories in both directions can leave ranks tied."
+      ],
+      [
+        "路徑長是沿途邊權之和。若權重非負，Dijkstra 法由起點距離 0 開始，其餘暫記無窮大。每步固定尚未處理且暫距最短的點 u，再以 $d(u)+w_{uv}$ 嘗試縮短鄰點 v 的暫距。記下更新來源才能重建路徑。",
+        "Path length adds edge weights. With nonnegative weights, Dijkstra starts with zero at the source and infinity elsewhere. Finalise the unsettled vertex u of least tentative distance and try $d(u)+w_{uv}$ for each neighbour v. Record predecessors to recover the route."
+      ],
+      [
+        "流量 $f_{ij}$ 受 $0\\le f_{ij}\\le c_{ij}$ 限制。中途不儲存，則流入總和等於流出總和。固定送貨量時可最小化每段單價乘運量的總和。若只求一次能送多少，便最大化源點的淨流出。",
+        "Each flow satisfies $0\\le f_{ij}\\le c_{ij}$. Without storage, intermediate inflow equals outflow. For a fixed shipment minimise total unit cost times flow over arcs. For maximum throughput maximise net flow from the source."
+      ]
+    ],
+    "proof": [
+      [
+        "為何最短暫距可以固定？任何未完成的路徑首次走出已固定區時，該一步已經被試過。到達這個新點的代價至少是當前所有暫距中的最小值。其後邊權非負，不可能把代價降得更低。若允許負權便失去這個保證。",
+        "Why finalise the smallest tentative distance? A path first leaving the settled set uses a step already tested. Its cost on reaching that new vertex is at least the smallest tentative value. Nonnegative later steps cannot reduce it. Negative weights remove this guarantee."
+      ],
+      [
+        "把頂點分成含源點及含終點的兩側，叫一個割。將源點側各點的流出減流入相加，內部弧會抵消，剩跨割淨流。逆向流非負，故總流量不超過正向跨割容量的和。若找到等量可行流，便證明已達最大。",
+        "A cut separates source from sink. Sum net outflows on the source side. Internal arcs cancel, leaving net flow across the cut. Reverse flow is nonnegative, so total flow is bounded by forward cut capacity. A feasible flow attaining it proves maximality."
+      ]
+    ],
+    "concepts": [
+      {
+        "name": [
+          "從連接表讀出結構",
+          "Read graph structure from connections"
+        ],
+        "example": [
+          "四條無向路 SA、AT、SB、BT 構成一圈。每個頂點度數 2，度數和 8。每條無向邊有兩個端點，故度數和恆為邊數兩倍。若改成從 S 指向 T 的單向路，S 的出度 2、入度 0。",
+          "Undirected roads SA, AT, SB and BT form a cycle. All degrees equal two and sum to eight. Every undirected edge contributes two endpoints, so degrees sum to twice the edge count. Directing the roads from S towards T gives S outdegree two and indegree zero."
+        ],
+        "now": {
+          "prompt": [
+            "四點無向圖中，A 連 B、C，B 另連 C、D，C 另連 D。列邊集、與 B 相接的邊、C 的鄰點、A 的度數及總邊數。",
+            "In an undirected graph A links B and C, B also links C and D, and C also links D. List the edges, edges incident to B, neighbours of C, degree of A and edge count."
+          ],
+          "hint": [
+            "每對端點只記一次。",
+            "Record each unordered pair once."
+          ]
+        },
+        "later": {
+          "prompt": [
+            "同學若合作過就連一條無向邊。阿明到隊長目前最少要三條邊。日後只加入新合作關係，最短距離會否變長？給出變短及不變的例子。",
+            "Link students who have worked together. Ming is three edges from the captain. If only new collaborations are added, can this distance grow? Give examples of a decrease and no change."
+          ],
+          "hint": [
+            "原來的路是否仍在？",
+            "Does the original path remain?"
+          ]
+        },
+        "repair": {
+          "prompt": [
+            "三點有向圖只有 $A\\to B,B\\to C$。按 A、B、C 寫鄰接矩陣。能否從 C 返回 A？",
+            "A directed graph has only $A\\to B,B\\to C$. Write its adjacency matrix in A, B, C order. Can C reach A?"
+          ],
+          "hint": [
+            "每橫行代表出發點。",
+            "Rows denote origins."
+          ]
+        },
+        "stretch": {
+          "prompt": [
+            "四人循環賽，勝者指向負者。A 勝 B、C，B 勝 C、D，C 勝 D，D 勝 A。檢查任兩人能否沿箭嘴互達。找兩條恰經每人一次的有向路徑，再按勝場和同分對賽排位。",
+            "A beats B and C, B beats C and D, C beats D and D beats A. Direct wins to losses. Check mutual reachability. Find two directed paths visiting each player exactly once and rank by wins, breaking ties head-to-head."
+          ],
+          "hint": [
+            "先找穿過四人的有向圈。",
+            "Look for a cycle through all four players."
+          ]
+        }
+      },
+      {
+        "name": [
+          "分清最短路、最大流與覆蓋",
+          "Distinguish shortest path, maximum flow and cover"
+        ],
+        "example": [
+          "開首例中，經 A 需 2 分鐘，經 B 需 5 分鐘。若每天只運一箱，經 A 最快。由 S 發出的兩段合共最多運 6 箱。分配 A 兩箱、B 四箱，兩個中途點流入等於流出，達到上界。",
+          "Through A takes two minutes and through B five. A is quickest for one crate. The two arcs from S allow at most six crates daily. Sending two via A and four via B conserves flow at both intermediate vertices and attains the bound."
+        ],
+        "now": {
+          "prompt": [
+            "有向路段 SA、SB、AB、AT、BT 所需分鐘為 2、6、1、7、3。用最短路算法列固定次序、暫距更新及 S 到 T 的路徑。",
+            "Directed arcs SA, SB, AB, AT, BT take 2, 6, 1, 7, 3 minutes. Trace the settling order, distance updates and shortest S to T route."
+          ],
+          "hint": [
+            "每次更新保存前驅。",
+            "Save each predecessor when updating."
+          ]
+        },
+        "later": {
+          "prompt": [
+            "有向弧 SA、SB、AB、AT、BT 每日容量為 4、2、2、2、4。找最大流及證明上界的割。若 AB 停用呢？",
+            "Directed arcs SA, SB, AB, AT, BT have daily capacities 4, 2, 2, 2, 4. Give a maximum flow and a bounding cut. Repeat with AB closed."
+          ],
+          "hint": [
+            "試把 S 和 A 放在割的同側。",
+            "Try keeping S and A on one side of a cut."
+          ]
+        },
+        "repair": {
+          "prompt": [
+            "中轉點收到 3 箱和 4 箱。沒有儲存，已向甲送出 2 箱，其餘走容量為 4 的乙路。此安排是否可行？",
+            "A hub receives three crates and four more. With no storage it sends two to A and the rest on route B of capacity four. Is this feasible?"
+          ],
+          "hint": [
+            "先算乙需要運多少。",
+            "Find the required B flow first."
+          ]
+        },
+        "stretch": {
+          "prompt": [
+            "無向路 AB、BC、CD、DA、AC 各要至少一端設站。求最少站數及所有最小配置。寫二元規劃，用 Python 驗算。",
+            "Each road AB, BC, CD, DA and AC needs a station at one end or both. Find the least number and all minimum placements. Write a binary model and verify in Python."
+          ],
+          "hint": [
+            "每條邊寫一個兩端變數相加的限制。",
+            "For each edge constrain the sum of its endpoint variables."
+          ]
+        }
+      }
+    ],
+    "capstone": {
+      "prompt": [
+        "由 S 向 T 運 7 箱，每弧標（容量，單價）。SA(6,3)、SB(3,5) 是採購，AH(3,1)、HT(3,1)、AT(4,4)、BT(4,1) 是運輸。求最大可送量及 7 箱最低成本，核對流量守恆。分別把甲或乙採購價提高 1，再各自把採購容量加 1。哪個改動對費用及調貨最有影響？",
+        "Ship 7 crates from S to T. Each arc lists (capacity, unit cost). Purchase on SA(6,3), SB(3,5) and ship on AH(3,1), HT(3,1), AT(4,4), BT(4,1). Find maximum throughput and least cost for seven. Verify balance. In separate runs raise each purchase price by one, then each purchase capacity by one. Compare cost and routing effects."
+      ],
+      "hint": [
+        "將經 H 的量、甲直送量及乙直送量分開，列出並列方案。",
+        "Separate H shipments and the two direct routes. Keep tied plans."
+      ]
+    },
+    "code": "roads = {\"S\": {\"A\": 1, \"B\": 2}, \"A\": {\"T\": 1},\n         \"B\": {\"T\": 3}, \"T\": {}}\ndist = {v: float(\"inf\") for v in roads}\ndist[\"S\"] = 0\ndone = set()\nwhile len(done) < len(roads):\n    u = min((v for v in roads if v not in done), key=dist.get)\n    if dist[u] == float(\"inf\"):\n        break\n    done.add(u)\n    print(\"xy\", len(done), dist[u])\n    print(\"settled\", u)\n    for v, minutes in roads[u].items():\n        assert minutes >= 0\n        dist[v] = min(dist[v], dist[u] + minutes)",
+    "lab": [
+      "橫軸是固定次序，縱軸是由 S 出發的最短分鐘數。把 AT 改為 6 分鐘。先手算 T 的兩次候選，再查程式。若暫距並列，固定次序可不同。",
+      "Plot shortest minutes from S against settling order. Change AT to six minutes. Predict both candidate times at T, then check. Tied distances can lead to different valid orders."
+    ],
+    "check": [
+      "交圖、方向、每個權重的單位、逐步路徑或流量表。用割核對上限，用中途點守恆核對數量。",
+      "Submit directions, weight units and a route or flow trace. Check bounds with a cut and balance at each intermediate vertex."
+    ],
+    "extension": [
+      [
+        "頂點覆蓋以二元量表示有否選頂點，每條邊至少有一端入選。若每站成本不同，便由最少站數改成最低總成本。大型網絡可只存每點的鄰點及弧資料，避免儲存大量零。",
+        "A vertex cover uses binary selections with at least one endpoint chosen per edge. Unequal site costs change the objective from fewest stations to lowest cost. For large networks store neighbours and arcs to avoid arrays of zeros."
+      ],
+      [
+        "最大流可沿仍有空位的路增加流量。若早先分配阻擋改善，須容許沿反向弧撤回部分已送流量。每次增加量不超過整條路最小剩餘容量，最後以同值割驗證。",
+        "Increase flow along a path with spare capacity. If earlier choices block improvement, reverse arcs allow cancellation of existing flow. Each addition is bounded by the least residual capacity on its path. Certify the result with a matching cut."
+      ]
+    ]
+  },
+  {
+    "id": "9.5",
+    "title": [
+      "資源變化及敏感度",
+      "Resources and sensitivity"
+    ],
+    "lead": [
+      "焗爐多開一小時要收 1.5 元。在義賣利潤最高的安排下，這一小時值多少錢？若再多開一小時，它還值相同價錢嗎？",
+      "An extra oven hour costs 1.5. At the best sale plan, what is an hour worth? Would a second additional hour have the same value?"
+    ],
+    "explore": [
+      "曲奇、蛋糕最多做 2、3 批，每批各用 1 小時，淨賺 3、2 元。先試 3、4、5、6 小時，每次重新選組合。比較「固定原方案」和「容許重排」的收入。",
+      "Cookies and cakes allow up to two and three batches, each needing one hour and earning 3 and 2 respectively. Replan for 3, 4, 5 and 6 hours. Compare keeping the old mix with reallocating."
+    ],
+    "theory": [
+      [
+        "敏感度分析問輸入改變後，最優值和決策各有何變化。只改資源上限會移動可行邊界。只改一個單位收益則保留原來的可行域，但同分直線會轉動。每次先固定其餘條件。",
+        "Sensitivity analysis tracks changes in both optimal value and decisions. A capacity change moves a boundary. A unit-profit change keeps the region and can rotate an equal-profit line. Hold other inputs fixed for each test."
+      ],
+      [
+        "記資源量為 $b$，重新最優化所得價值為 $V(b)$。多 $h>0$ 單位資源，平均每單位價值是 $[V(b+h)-V(b)]/h$。若附近一段為直線，其斜率稱為該段影子價格。單位是目標單位除以資源單位。",
+        "Let $V(b)$ be optimal value after replanning at capacity $b$. For $h>0$ the average gain per extra unit is $[V(b+h)-V(b)]/h$. On a locally linear segment, its slope is the shadow price in objective units per resource unit."
+      ],
+      [
+        "用盡的資源叫緊限制，但多給一點仍可能沒有收益。若有鬆弛，少給不超過當前餘量且其他條件不變，原方案仍可行。最大化的候選集合只會縮小，所以最佳值不變。",
+        "A fully used resource is binding, yet extra units may bring no gain. With slack, a reduction within that slack keeps the old plan feasible when other conditions stay fixed. The candidate set only shrinks, so the maximum stays unchanged."
+      ],
+      [
+        "檢查方案時分兩步。先用已知的小例及極端輸入核對程式，再用未參與設定的另一日記錄比較預測與實際。延續第 6 章，殘差為觀察減預測。若用該日調參，下一次驗證要另選日期。",
+        "Check the code first with small known cases and extreme inputs. Then compare predictions with a separate day unused for fitting. As in Chapter 6, residuals are observed minus predicted. Retuning on that day requires a fresh validation date."
+      ]
+    ],
+    "proof": [
+      [
+        "以連續批量安排焗爐。若蛋糕已有產量、曲奇仍有餘額，把可行的同量蛋糕換成曲奇，每換一批多賺 1 元。故先做曲奇，直到滿兩批或工時用盡，再做最多三批蛋糕。",
+        "For divisible batches, if cakes are made while cookie capacity remains, exchange equal feasible quantities for cookies to gain 1 per batch. Make cookies until two batches or the time limit, then at most three batches of cakes."
+      ],
+      [
+        "因此 $0\\le b\\le2$ 時 $V=3b$。$2\\le b\\le5$ 時 $V=6+2(b-2)=2b+2$。$b\\ge5$ 時 $V=12$。每段的斜率依次是 3、2、0。在轉折點增加和減少資源，要分開計算。",
+        "Thus $V=3b$ for $0\\le b\\le2$, $V=6+2(b-2)=2b+2$ for $2\\le b\\le5$, and $V=12$ for $b\\ge5$. The slopes are 3, 2 and 0. At a corner evaluate increases and reductions separately."
+      ]
+    ],
+    "concepts": [
+      {
+        "name": [
+          "資源的局部價值",
+          "Local value of a resource"
+        ],
+        "example": [
+          "焗爐由 4 小時增加至 5，收益由 10 到 12，多賺 2 元。支付 1.5 元後仍多 0.5 元。再增至 6，兩種材料都已用盡，多付 1.5 元卻沒有增加收入。",
+          "Increasing oven time from four to five hours raises profit from 10 to 12. After a fee of 1.5, net gain is 0.5. A sixth hour costs another 1.5 and both ingredients are already exhausted."
+        ],
+        "now": {
+          "prompt": [
+            "可分批 $x,y$ 各最多 3、2，每批需 1 小時，收益 6、4 元。由 2.5 小時增至 4 小時，求前後最優計劃、總增益及每小時平均價值。",
+            "Divisible $x,y$ allow at most three and two batches. Each needs one hour, earning 6 and 4. Increase time from 2.5 to 4 hours. Find both optima, total gain and gain per extra hour."
+          ],
+          "hint": [
+            "中途有哪種產品用盡額度？",
+            "Which product reaches its cap on the way?"
+          ]
+        },
+        "later": {
+          "prompt": [
+            "兩機串聯，每小時最多各處理 8 件，整線產量是兩者較小值。分別增加甲一件、乙一件及兩者各一件的容量，比較產量和兩個緊限制的價值。",
+            "Two serial machines can each process eight units per hour. Output is the lesser capacity. Add one to A, one to B and one to both separately. Compare output and the value of each binding limit."
+          ],
+          "hint": [
+            "每次都取更新後兩者較小值。",
+            "Take the smaller updated capacity each time."
+          ]
+        },
+        "repair": {
+          "prompt": [
+            "上限 15 千克，目前最優方案用 11 千克。若其他條件不變，上限降至 12，還能沿用嗎？降至 10 呢？",
+            "An optimal plan uses 11 kg under a 15 kg cap. Can it remain optimal at caps of 12 and 10 with all else fixed?"
+          ],
+          "hint": [
+            "先算鬆弛量。",
+            "Calculate slack first."
+          ]
+        },
+        "stretch": {
+          "prompt": [
+            "服務站每輪到達 (4,2,5) 人，初始空隊，先到再服務。每輪容量為 2、3、4 時各求輪末隊長及其峰值。另一天用容量 3 預測相同的到達序列，實測輪末 (1,1,2)。算殘差及 MAE，提出一項調查。",
+            "Arrivals (4,2,5) join an empty queue before each service round. For capacities 2, 3 and 4 find closing queues and peaks. Another day with the same arrivals and planned capacity 3 records (1,1,2). Find residuals and MAE. Propose one check."
+          ],
+          "hint": [
+            "輪末量不能負。比較另一日逐輪可用人手。",
+            "Clip queues at zero. Check actual staffing by round."
+          ]
+        }
+      },
+      {
+        "name": [
+          "係數變化會否改選方案",
+          "When a changed coefficient changes the choice"
+        ],
+        "example": [
+          "義賣固定 4 小時，曲奇每批收益改為 $p>0$。角點 (2,2) 與 (1,3) 的收益分別為 $2p+4$ 和 $p+6$。其他角點被其中一個方案逐項超越。相減得 $p-2$，故 $p=2$ 時整條連線並列。",
+          "With four hours and cookie profit $p>0$, corners (2,2) and (1,3) earn $2p+4$ and $p+6$. Other corners are dominated by one of these plans. The difference $p-2$ makes the full connecting edge optimal at $p=2$."
+        ],
+        "now": {
+          "prompt": [
+            "可行域角點為 (0,0)、(4,0)、(3,2)、(0,4)。收益 $5x+py$，$p\\ge0$。求使 (3,2) 仍最佳的完整範圍並說明邊界平手。",
+            "Vertices are (0,0), (4,0), (3,2), (0,4). For profit $5x+py$ with $p\\ge0$, find the full range retaining (3,2) as optimal. Explain ties at its boundaries."
+          ],
+          "hint": [
+            "把指定角點與每個對手分別比較。",
+            "Compare the chosen corner with every rival."
+          ]
+        },
+        "later": {
+          "prompt": [
+            "甲方案每期固定 12 元，每單 2 元。乙方案每期固定 4 元，每單 3 元。求非負整數訂單量下各自較便宜的範圍。若甲固定費升至 15 呢？",
+            "Plan A costs 12 per period plus 2 per order. B costs 4 plus 3 per order. For nonnegative whole orders find when each is cheaper. Repeat if A's fixed fee rises to 15."
+          ],
+          "hint": [
+            "列出兩個總成本的差。",
+            "Subtract total costs."
+          ]
+        },
+        "repair": {
+          "prompt": [
+            "三個方案淨值為 $p+2,2p,7$。分別在 $p=2$ 及 4 選最高者。",
+            "Three plans yield $p+2,2p,7$. Choose the greatest at $p=2$ and 4."
+          ],
+          "hint": [
+            "先同時代入全部三式。",
+            "Evaluate all three at each input."
+          ]
+        },
+        "stretch": {
+          "prompt": [
+            "沿用非負連續木工模型，最大化 $5x+4y$，限制 $2x+y\\le8,x+2y\\le10,x+y\\le7$。逐一改兩個收益係數，求原方案 (2,4) 保持最佳的範圍。再逐一改三個資源量，找前兩列交點仍可行且最佳的範圍與各段局部價值。",
+            "Maximise $5x+4y$ over nonnegative divisible batches with $2x+y\\le8,x+2y\\le10,x+y\\le7$. Vary each profit alone to retain (2,4). Vary each resource alone to keep the first two rows' intersection feasible and optimal. Give intervals and local values."
+          ],
+          "hint": [
+            "把目標寫成前兩列的非負組合。改資源時先求新交點。",
+            "Express profit as a nonnegative sum of the first two rows. Recompute their intersection as capacities change."
+          ]
+        }
+      }
+    ],
+    "capstone": {
+      "prompt": [
+        "回到散裝配料。以非負實數 $x,y$ 滿足 $2x+y\\ge8,x+2y\\ge10,x+y\\ge5$，使成本 $3x+4y$ 最低。各最低需求單獨加一，再把乙原料單價單獨加 1。比較固定原配方與重新最適化的可行性和成本。求乙單價可維持原配方最佳的完整非負範圍。",
+        "Revisit bulk blending. Minimise $3x+4y$ for nonnegative real $x,y$ with $2x+y\\ge8,x+2y\\ge10,x+y\\ge5$. Raise each minimum separately by one, then raise only B's price by one. Compare keeping the recipe with replanning for feasibility and cost. Find the full nonnegative price range retaining the original optimum."
+      ],
+      "hint": [
+        "分開記錄原方案是否合格和新最小值。用交點及成本下界互相驗證。",
+        "Record old feasibility and new minima separately. Check intersections against cost bounds."
+      ]
+    },
+    "code": "for half_hours in range(15):\n    hours = half_hours / 2\n    cookies = min(hours, 2)\n    cakes = min(hours - cookies, 3)\n    value = 3*cookies + 2*cakes\n    print(\"xy\", hours, value)\n    print(\"plan\", cookies, cakes)",
+    "lab": [
+      "橫軸可用工時，縱軸最優收益。找出兩處轉折。把增量細分為四分之一小時，再只容許整批，觀察直線何時變成階梯。",
+      "Plot optimal profit against available hours. Locate both turns. Use quarter-hour steps, then permit only whole batches and watch where lines become stairs."
+    ],
+    "check": [
+      "我能分開資源和價格變動，交出原方案、新最優值、臨界條件和重跑記錄，指出何時不可沿用同一影子價格。",
+      "Separate capacity and price changes. Report the original plan, revised optimum, thresholds and replay record. Explain where a shadow price ceases to apply."
+    ]
+  }
+]

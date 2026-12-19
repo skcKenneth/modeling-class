@@ -1,0 +1,32 @@
+\Cue{例一再探　誰在哪一棒最能節省時間？}{Where does the faster runner save more time?}
+\Pair{兩棒接力的時間表是「學生為行，棒次為欄」。甲的兩個時間都是各欄最小值。相加得 $10+11=21$ 秒，這可以作為所有合法方案的時間下界。要跑出這個數字，甲就必須跑兩棒，違反每人最多一棒的規定。}{In the two-leg table, rows represent students and columns represent legs. A has the smaller time in both columns. Their sum $10+11=21$ seconds gives a lower bound on all legal totals. Achieving it would require A to run twice, violating the one-leg limit.}
+\Pair{為了補回一棒給乙，先算把甲換成乙會多花多少時間。第一棒代價是 $12-10=2$ 秒，第二棒代價是 $16-11=5$ 秒。只需要換一棒，較小的代價出現在第一棒。故由乙先跑，總時間為 $21+2=23$ 秒。}{To allocate a leg to B, calculate the cost of replacing A. It is $12-10=2$ seconds on leg one and $16-11=5$ seconds on leg two. One replacement suffices, and the cheaper one is on leg one. Starting with B gives $21+2=23$ seconds.}
+\begin{equation}
+ X_{\mathrm{AB}}=
+ \begin{pmatrix}1&0\\0&1\end{pmatrix},\quad
+ X_{\mathrm{BA}}=
+ \begin{pmatrix}0&1\\1&0\end{pmatrix},\qquad
+ T=10x_{11}+11x_{12}+12x_{21}+16x_{22}.
+\end{equation}
+\Pair{每個矩陣讀成一張選人表。以第二張為例，左下格的 1 是乙跑第一棒，右上格的 1 是甲跑第二棒。把其餘兩格的零也代入總時間式，便得 $0+11+12+0=23$。若把第一行誤讀成第一棒，這個對稱的二人例子未必能揭露錯誤，所以要先寫行、欄的意義。}{Read each matrix as a selection table. In the second, the lower-left one assigns B to leg one and the upper-right one assigns A to leg two. Substituting both zero entries as well gives $0+11+12+0=23$. The symmetry of these two-person matrices can hide a row-column mix-up, so label both dimensions first.}
+\Cue{例二再探　把更表轉成每段都能檢查的式子}{Turn a shift pattern into a check for each period}
+\Pair{把每位員工看作一張出勤卡。早班卡在第一、二段各蓋一個印，晚班卡在第二、三段各蓋一個印。每張卡代表一位員工，兩個印代表這位員工當值兩段。}{Think of each worker as holding an attendance card. An early card has stamps in periods one and two. A late card has stamps in periods two and three. Each card represents one worker, while its two stamps represent work in two periods.}
+\begin{center}
+\small\setlength{\tabcolsep}{6pt}
+\begin{tabular}{l c c c c}
+\toprule
+時段 / Period & 早 / Early & 晚 / Late & 當值 / On duty & 需求 / Required\\
+\midrule
+1 & 1 & 0 & $a$ & 2\\
+2 & 1 & 1 & $a+b$ & 3\\
+3 & 0 & 1 & $b$ & 1\\
+\bottomrule
+\end{tabular}
+\end{center}
+\Pair{第一段要兩人，所以早班至少兩人。第三段只由晚班覆蓋，所以晚班至少一人。代 $a=2,b=1$，各段人數恰為 $(2,3,1)$。中段同時需要三人，少於三張卡一定無法覆蓋。每班成本相同且為正時，三人方案即為最低成本。}{Period one needs two workers, so at least two early shifts are required. Period three depends on late shifts alone and needs at least one. With $a=2,b=1$ the counts are exactly $(2,3,1)$. Period two needs three people simultaneously, ruling out fewer than three cards. At equal positive cost per shift, the three-worker plan minimises cost.}
+\Pair{三段合共需要六個人次。以六除以每人工作兩段也得到下界三人。這個除法沒有保留時段資料，例如三人全上早班仍有六個印，第三段卻無人當值。逐段驗算不能省略。}{Six worker-periods are required overall. Dividing by two periods per worker also gives a lower bound of three people. This division discards timing. Three early workers would still provide six stamps, leaving period three empty. Check each period separately.}
+% LAB
+\Cue{逐格讀取　先取跑手，再取棒次}{Index the runner first and the leg second}
+\Pair{\texttt{times} 是一個裝着兩行的清單。\texttt{len(times)} 得 2，\texttt{range(2)} 給出學生編號 0 和 1。\texttt{permutations} 依次產生不重用編號的兩個次序。次序中的位置代表棒次，位置上的值代表該棒跑手。}{The list \texttt{times} contains two rows. Its length \texttt{len(times)} is 2 and \texttt{range(2)} supplies runner indices 0 and 1. The function \texttt{permutations} generates both orders without reusing an index. A position in an order denotes a leg, while its value identifies the runner.}
+\Pair{第一次序為 \texttt{(0, 1)}，\texttt{enumerate} 依次給出「位置、值」兩對 $(0,0),(1,1)$，累計由 0 到 10 再到 26。第二次序為 \texttt{(1, 0)}，先重設 \texttt{total = 0}，再取 \texttt{times[1][0]} 的 12 和 \texttt{times[0][1]} 的 11，累計到 23。}{For \texttt{(0, 1)}, \texttt{enumerate} supplies position-value pairs $(0,0),(1,1)$. The running total goes from 0 to 10 to 26. For \texttt{(1, 0)}, reset \texttt{total = 0}, then read 12 from \texttt{times[1][0]} and 11 from \texttt{times[0][1]}, reaching 23.}
+\Pair{印出的兩點是 \texttt{xy 1 26} 和 \texttt{xy 2 23}。加一只用於顯示第一棒的學生號碼。試只改 \texttt{times[1][1]}，先圈出會讀這一格的次序，預測哪個點會移動。若學生比棒數多，還要指定每個排列的長度為棒數，並另查禁配名單。}{The two points are \texttt{xy 1 26} and \texttt{xy 2 23}. Adding one only changes the displayed ID of the opening runner. Vary just \texttt{times[1][1]}, circle the order that reads this cell and predict which point moves. If runners outnumber legs, specify the number of legs as the permutation length and check forbidden assignments separately.}

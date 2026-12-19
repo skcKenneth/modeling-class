@@ -1,0 +1,17 @@
+\Pair{數值解把一條未知曲線換成一列按時刻排列的近似值。若把每個算出的點順次連起來，折線看來可以十分平滑。判斷可靠程度需要另一項資料，例如可檢查的誤差上界。}{A numerical solution replaces an unknown curve by approximations at selected times. Connecting the computed points may produce a smooth-looking trace. Assessing reliability needs other evidence, such as a verifiable error bound.}
+\Defn{設總時長 $L$ 分為 $N$ 個等長小段，$h=L/N$。$t_n=nh$ 是第 $n$ 個格點，$y(t_n)$ 記理論真值，$Y_n$ 記程式近似。以「真值減近似」定義帶符號的全程累積誤差 $e_n$。}{Divide a duration $L$ into $N$ equal intervals of size $h=L/N$. At time $t_n=nh$, use $y(t_n)$ for the exact value and $Y_n$ for the numerical approximation. Define signed global error $e_n$ as exact value minus approximation.}
+\begin{equation}
+ Y_{n+1}=Y_n+h f(t_n,Y_n),\qquad e_n=y(t_n)-Y_n.
+\end{equation}
+\Pair{另做一個想像實驗。假設每一步都從準確位置開始，只走一步就停。這次的偏差記作 $\tau_n$，它只量度把整段斜率固定在左端的代價，不包括先前算錯的位置。}{Imagine starting a single step at the exact point and stopping immediately afterwards. Denote its error by $\tau_n$. It measures the cost of holding the slope at its left endpoint, excluding any position errors inherited from earlier steps.}
+% DEVELOPMENT
+\Prop{考慮 $y'=-k(y-A)$，其中 $A$ 和 $k>0$ 均為常數。若起點準確，且 $|1-kh|\le1$，全程末端誤差的絕對值不超過各步局部誤差絕對值之和。}{Consider $y'=-k(y-A)$ with constant $A$ and $k>0$. With an exact starting value and $|1-kh|\le1$, the absolute final error is bounded by the sum of the absolute local errors.}
+\Cue{證明}{Proof}
+\Pair{把準確的一步寫成「左端直線加修正」，再扣去程式的一步。相同的 $khA$ 抵消，只留下先前的誤差乘上一個因子，另加本次的修正。}{Write an exact step as its tangent update plus a correction. Subtract the numerical step. The two $khA$ terms cancel, leaving the previous error multiplied by a factor plus the new correction.}
+\begin{align}
+ y(t_{n+1})&=(1-kh)y(t_n)+khA+\tau_n,\\
+ Y_{n+1}&=(1-kh)Y_n+khA,\\
+ |e_{n+1}|&\le |1-kh|\,|e_n|+|\tau_n|\le |e_n|+|\tau_n|.
+\end{align}
+\Pair{從 $e_0=0$ 開始，第一步的界為 $|\tau_0|$，第二步再多 $|\tau_1|$。重複至第 $N$ 步就得到所述上界。若每步都有 $|\tau_n|\le Ch^2$，則總界為 $NCh^2=CLh$。}{Starting from $e_0=0$, the first bound is $|\tau_0|$. The next adds $|\tau_1|$. Repetition to step $N$ gives the stated result. If $|\tau_n|\le Ch^2$ at every step, the total bound is $NCh^2=CLh$. \hfill\(\square\)}
+\Remark{數值誤差不被放大，仍可能預測出越過室溫的結果。溫差保持原符號或變成零，還須 $1-kh\ge0$。因此要把數值穩定、物理合理和誤差大小分成三個問題。}{A method that does not amplify old errors may still cross room temperature. Preserving the sign of the temperature difference or making it zero further requires $1-kh\ge0$. Test stability, physical plausibility and accuracy separately.}

@@ -1,0 +1,152 @@
+{
+  "9.1": {
+    "theoryIndex": 1,
+    "predict": [
+      "焗爐可用時間由四小時縮至三小時，十二個整數組合中還有幾個能做？先圈出要刪的點。",
+      "Oven time falls from four hours to three. Which of the twelve integer pairs must go? Circle them before counting those left."
+    ],
+    "baseline": [
+      "原程式先過濾，再比較利潤。四小時可行的十一個組合中，兩批曲奇加兩批蛋糕賺十元。",
+      "The code filters before comparing profits. Of eleven feasible plans at four hours, two cookie and two cake batches earn ten."
+    ],
+    "change": [
+      "把 hours 由 4 改成 3，再試 0 及 5。每次記下可行方案數、最佳組合和利潤，時間單位是小時。",
+      "Change hours from 4 to 3, then try 0 and 5. Record the feasible count, best mix and profit each time. Time is in hours."
+    ],
+    "control": "hours = 4\nassert type(hours) is int and 0 <= hours <= 6",
+    "compute": "pairs = [(x,y) for x in range(3) for y in range(4)]\nallowed = [(x,y) for x,y in pairs if x+y <= hours]\nrejected = [p for p in pairs if p not in allowed]\nprofits = [3*x + 2*y for x,y in allowed]\nwinners = [p for p,z in zip(allowed,profits) if z == max(profits)]\nassert len(allowed) + len(rejected) == 12\nassert max(profits) == min(hours,2) + 2*min(hours,5)\nprint(\"可行數 / Feasible\", len(allowed))\nprint(\"最佳方案及利潤 / Winners and profit\", winners, max(profits))",
+    "plot": "for points, marker, label, shade in [(allowed,\"o\",\"Feasible\",ink),\n                                    (rejected,\"x\",\"Infeasible\",accent)]:\n    ax.scatter([p[0] for p in points],[p[1] for p in points],\n               s=65, color=shade, marker=marker, label=label)\nax.scatter([x for x,y in winners], [y for x,y in winners], s=210,\n           facecolors=\"none\", edgecolors=ink, linewidth=2, label=\"Best\")\nax.set(xlabel=\"Cookies (batches)\", ylabel=\"Cakes (batches)\",\n       xticks=range(3), yticks=range(4), xlim=(-.4,2.4), ylim=(-.4,3.4))\nax.legend(loc=\"upper center\", ncol=3, bbox_to_anchor=(.5,1.2))",
+    "interpret": [
+      "叉號表示時間不夠，雙圈標記最佳組合。每批先算兩元，曲奇另加一元，因此驗算式先數最多可做幾批，再數幾批可換成曲奇。",
+      "Crosses exceed the time budget. A ring locates the optimum. Give each batch two profit units and add one for a cookie batch. This explains the independent check using total batches and cookie batches."
+    ],
+    "pitfall": [
+      "range(3) 包括 0、1、2。若忘記零批，就會誤判零小時沒有可行方案。",
+      "range(3) includes 0, 1 and 2. Omitting zero batches would wrongly make a zero-hour day infeasible."
+    ],
+    "challenge": [
+      "若開爐後要先預熱半小時，寫出不開爐也適用的規則。舉一個可行性因此改變的方案。",
+      "A half-hour preheat is needed only if the oven is used. Write a rule that covers an idle oven too. Exhibit a plan whose feasibility changes."
+    ]
+  },
+  "9.2": {
+    "theoryIndex": 1,
+    "predict": [
+      "放寬至可分批後，如果每批曲奇和蛋糕都賺兩元，會有幾多個最佳點？試在圖上畫出全部。",
+      "With divisible batches and equal profits of two per batch, how many optimal points are there? Sketch the entire set."
+    ],
+    "baseline": [
+      "五個頂點通過所有限制。在原有利潤下，最高等值線只碰到 (2, 2)。以下只轉動等值線。",
+      "All five vertices satisfy every constraint. With the original profits the highest attainable level touches only (2, 2). We now rotate the level lines."
+    ],
+    "change": [
+      "改每批曲奇的利潤，先試 2，再試 1。蛋糕利潤固定為 2。記下每次所有最佳頂點。",
+      "Set the cookie profit to 2, then 1, keeping cake profit at 2. Record every maximizing vertex."
+    ],
+    "control": "cookie_profit = 3\nassert 0 <= cookie_profit <= 5",
+    "compute": "corners = [(0,0),(2,0),(2,2),(1,3),(0,3)]\nvalues = [cookie_profit*x + 2*y for x,y in corners]\noptimum = max(values)\ntouch = [p for p,z in zip(corners,values) if z == optimum]\nmidpoint = tuple(sum(col)/len(touch) for col in zip(*touch))\nx_mid, y_mid = midpoint\nassert x_mid+y_mid <= 4 and x_mid <= 2 and y_mid <= 3\nassert abs(cookie_profit*x_mid + 2*y_mid - optimum) < 1e-9\nprint(\"接觸頂點 / Contact vertices\", touch)\nprint(\"平均位置及利潤 / Mean position and profit\", midpoint, optimum)",
+    "plot": "xv,yv = zip(*(corners + corners[:1]))\nax.fill(xv,yv,alpha=.13,color=ink)\nax.plot(xv,yv,marker=\"o\",color=ink,label=\"Feasible boundary\")\nxs = [-.1,2.55]\nax.plot(xs,[(optimum-cookie_profit*x)/2 for x in xs],\n        color=accent,linestyle=\"--\",label=\"Best level\")\nax.scatter([x_mid],[y_mid],s=80,color=accent,marker=\"D\",label=\"Mean contact\",zorder=4)\nax.set(xlabel=\"Cookies (batches)\",ylabel=\"Cakes (batches)\",xlim=(-.18,2.55),ylim=(-.2,3.7))\nax.legend(loc=\"upper center\",ncol=3,bbox_to_anchor=(.5,1.2))",
+    "interpret": [
+      "虛線是最佳利潤等值線。當兩個不同頂點都達標，連接兩點的整段也可行且同分。菱形只是其中一點。",
+      "The dashed line gives optimal profit. If two different vertices attain it, their entire segment is feasible and tied. The diamond marks just one point."
+    ],
+    "pitfall": [
+      "程式列出的是最佳頂點。兩點之間能否真的生產，要看分批是否可行。",
+      "The list contains optimal vertices. Operational feasibility between them depends on whether a batch can be split."
+    ],
+    "challenge": [
+      "保持整批要求，改為可用 3.5 小時。找出把小數解向上取整會出錯的原因，再用上一課的列舉法驗算。",
+      "Allow 3.5 hours but require whole batches. Explain the danger of rounding a fractional optimum up, then check by enumeration as in the previous lesson."
+    ]
+  },
+  "9.3": {
+    "theoryIndex": 1,
+    "predict": [
+      "第一位同學兩棒都較快。如果他在第二棒慢了一秒，最佳安排會否改變？先寫兩個可行次序。",
+      "Runner A is faster on both legs. If A takes one extra second on leg two, will the best assignment change? Write down the two feasible orders."
+    ],
+    "baseline": [
+      "次序 (0,1) 表示甲先乙後，用時 10+16 秒。改由乙先甲後則用 12+11 秒。比較的單位是全隊總秒數。",
+      "Order (0,1) sends A then B in 10+16 seconds. Reversing them takes 12+11 seconds. Compare total team time."
+    ],
+    "change": [
+      "只增加甲跑第二棒所需的秒數。先試 1，再試 3、4。預測兩種安排何時並列。",
+      "Add seconds to A on leg two only. Try 1, then 3 and 4. Predict when the two orders tie."
+    ],
+    "control": "delay = 1\nassert 0 <= delay <= 6",
+    "compute": "from itertools import permutations\nclock = [[10,11+delay],[12,16]]\norders = list(permutations([0,1]))\nfirst = [clock[a][0] for a,b in orders]\nsecond = [clock[b][1] for a,b in orders]\ntotals = [a+b for a,b in zip(first,second)]\nassert totals == [26,23+delay]\nassert all(a != b for a,b in orders)\nprint(\"最佳次序 / Best orders\", [p for p,t in zip(orders,totals) if t == min(totals)])\nprint(\"差距（秒）/ Gap (s)\", abs(totals[0]-totals[1]))",
+    "plot": "names = [\"A then B\",\"B then A\"]\nax.barh(names,first,height=.48,color=ink,label=\"Leg 1\")\nax.barh(names,second,left=first,height=.48,color=accent,hatch=\"//\",label=\"Leg 2\")\nfor i,t in enumerate(totals):\n    ax.text(t+.4,i,f\"{t:g} s\",va=\"center\")\nax.set(xlim=(0,33),xlabel=\"Team time (s)\")\nax.legend(loc=\"upper center\",ncol=2,bbox_to_anchor=(.5,1.18))",
+    "interpret": [
+      "兩段長度分別是兩棒用時。若延誤三秒，兩隊次序都用 26 秒。哪一棒改變可從斜紋部分看出。",
+      "Segment lengths show time on each leg. With a three-second delay both orders take 26 seconds. Hatching marks the leg affected by the delay."
+    ],
+    "pitfall": [
+      "clock 的橫行是人，欄是棒次，次序中的數字是人的編號。把橫行當成棒次會錯配分段時間。",
+      "Rows of clock are runners and columns are legs. Each order lists runner indices. Swapping rows and columns can mislabel split times."
+    ],
+    "challenge": [
+      "若第二棒有場地限制，乙不能參加，如何在比較前排除違規次序？寫出失去選擇的時間成本。",
+      "If B is ineligible for leg two, how will you exclude invalid orders before comparison? Quantify the time cost of losing the choice."
+    ]
+  },
+  "9.4": {
+    "theoryIndex": 3,
+    "predict": [
+      "兩條互不共用路段的路線分別需兩分鐘和五分鐘。把快線入口加闊，今日的總運量一定增加嗎？",
+      "Two routes share no roads and take two and five minutes. Must widening the fast entrance increase daily throughput?"
+    ],
+    "baseline": [
+      "原程式每次確定一個頂點的最短時間，到 T 需兩分鐘。下方保留每段時間，另加每日箱數上限。",
+      "The program settles one distance at a time. T is two minutes away. Keep all travel times fixed and add separate daily capacity limits."
+    ],
+    "change": [
+      "把快線入口容量由每天一箱改為兩箱、五箱。出口只能過兩箱。慢線兩段容量分別為四和三。",
+      "Raise the fast entrance from one to two, then five crates per day. Its exit takes only two. The slower route has limits of four and three."
+    ],
+    "control": "entrance = 1\nassert type(entrance) is int and 0 <= entrance <= 6",
+    "compute": "def ship(k):\n    fast = min(k,2)\n    slow = min(4,3)\n    return fast+slow\ninputs = list(range(7))\nthroughput = [ship(k) for k in inputs]\nplans = [(a,b) for a in range(entrance+1) for b in range(5)\n         if a <= 2 and b <= 3]\nassert max(a+b for a,b in plans) == ship(entrance)\nprint(\"最快（分鐘）/ Shortest (min)\", min(1+1,2+3))\nprint(\"每日最大箱數 / Daily maximum\", ship(entrance))",
+    "plot": "ax.plot(inputs,throughput,**series(0),label=\"Both routes\")\nax.plot(inputs,[min(k,2) for k in inputs],**series(1),label=\"Fast route alone\")\nax.scatter([entrance],[ship(entrance)],s=175,facecolors=\"none\",edgecolors=ink,zorder=4)\nax.set(xlabel=\"Fast entrance limit (crates/day)\",ylabel=\"Maximum flow (crates/day)\",\n       xticks=inputs,yticks=range(7),ylim=(-.35,6))\nax.legend(loc=\"lower right\")",
+    "interpret": [
+      "快線到兩箱之後受出口限制。兩線沒有共用路段或共同裝卸上限，故兩個最大運量可以相加。圈內是選定入口下的總量。",
+      "The exit limits the fast route after two crates. With no shared road or handling limit the two maxima add. The ring marks total flow at the chosen entrance capacity."
+    ],
+    "pitfall": [
+      "沿路的時間要相加，容量卻取最小值。把兩段容量相加會重複計算同一批貨。",
+      "Add times along a route and take the minimum capacity. Adding capacities in series would count the same cargo twice."
+    ],
+    "challenge": [
+      "若 T 的卸貨台全日只收四箱，改寫驗算程式。列出一個新方案及限制它的路段或設施。",
+      "Give T a shared unloading limit of four crates per day. Modify the check. Give one new plan and identify the limiting road or facility."
+    ]
+  },
+  "9.5": {
+    "theoryIndex": 1,
+    "predict": [
+      "多租半小時與多租一小時的淨收益有甚麼不同？先分別假設能做半批，或只能做整批。",
+      "Compare net gains from an extra half-hour and a full hour. Predict once for divisible production and once for whole batches."
+    ],
+    "baseline": [
+      "講義曲線允許半批。起初每小時賺三元，兩小時後每小時賺兩元，五小時後再無增加。以下同時檢查整批規則。",
+      "The lecture curve permits half batches. Each hour earns three at first, two after two hours and zero beyond five hours. Add a whole-batch check."
+    ],
+    "change": [
+      "維持時租 1.5 元。只改原有時數 b，由 4 改成 4.5，再試 5。逐次比較多租半小時的結果。",
+      "Keep the hourly rate at 1.5. Change only the initial hours b from 4 to 4.5 and then 5. Compare each extra half-hour."
+    ],
+    "control": "b = 4\nassert 0 <= b <= 6 and 2*b == int(2*b)\nrate = 1.5\nstep = 0.5",
+    "compute": "def continuous(t):\n    return 2*min(t,5) + min(t,2)\ndef whole(t):\n    return max(3*x+2*y for x in range(3) for y in range(4) if x+y <= t)\ngrid = [i/2 for i in range(15)]\nassert all(whole(t) == continuous(int(t)) for t in grid)\nfor label, value in [(\"可分 / Divisible\",continuous),(\"整批 / Whole\",whole)]:\n    gain = value(b+step)-value(b)\n    print(label, \"額外收益 / Gain\",gain,\"淨收益 / Net\",gain-rate*step)",
+    "plot": "ax.plot(grid,[continuous(t) for t in grid],label=\"Divisible\",**series(0))\nax.step(grid,[whole(t) for t in grid],where=\"post\",label=\"Whole batches\",**series(1))\nax.axvspan(b,b+step,color=ink,alpha=.13,label=\"Extra half-hour\")\nax.set(xlabel=\"Oven time (h)\",ylabel=\"Profit before hire (currency units)\",xticks=range(8))\nax.legend(loc=\"lower right\")",
+    "interpret": [
+      "陰影標示多租的半小時。在四小時起步，連續模型多賺一元，整批模型沒有增收。兩者都要再扣 0.75 元。",
+      "The shading marks the rented half-hour. Starting at four hours, divisible production earns one extra unit and whole batches earn zero. Both incur 0.75 in rent."
+    ],
+    "pitfall": [
+      "縱軸尚未扣租金。多租半小時只付半小時的價錢。整批曲線的跳點也不能用直線連接。",
+      "The vertical axis excludes hire costs. Charge just half the hourly price for half an hour. Jumps in the whole-batch curve require steps."
+    ],
+    "challenge": [
+      "找出一段原有時數，使半小時增租在兩個模型下帶來相反的建議。現場哪條資料能決定用哪個模型？",
+      "Find a starting time for which the two models give opposite rental decisions. What observation at the oven would settle the model choice?"
+    ]
+  }
+}

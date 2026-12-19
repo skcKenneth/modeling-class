@@ -1,0 +1,20 @@
+\Pair{額外一小時的合理租金，要從兩張已重新安排的工單比較。若工單保持不變，租回來的時間自然用不上。若同時改了售價，又難以分清利潤變化有多少來自新增時間。}{A sensible price for another hour requires comparing two reoptimised orders. A fixed order cannot use the extra time. A simultaneous change in selling prices would obscure how much of the gain came from the added hour.}
+\Defn{以 $b\ge0$ 記現有資源量，$\mathcal F(b)$ 是當前可行集合，$V(b)$ 是支付加租費用前的最大收益。加租 $h>0$ 單位，若每單位租金是 $r$，淨收益的改變記為 $N(b,h)$。}{Let $b\ge0$ denote the available resource, $\mathcal F(b)$ the feasible set and $V(b)$ the maximum return before hiring extra capacity. For $h>0$ additional units at price $r$ per unit, write $N(b,h)$ for the net gain.}
+\begin{equation}
+ V(b)=\max_{(x,y)\in\mathcal F(b)}(3x+2y),\qquad
+ N(b,h)=V(b+h)-V(b)-rh.
+\end{equation}
+\Pair{這裏每一個 $b$ 都有可行的零產量方案，兩種批數亦各有上限。若只放寬時間，舊工單仍然可行，故 $V(b)$ 不會下降。但 $N$ 還要扣除開支，可以是負數。}{Every budget here admits zero production and both products are capped. Relaxing only the time constraint preserves old orders, so $V(b)$ cannot fall. The net gain $N$ deducts an expense and can be negative.}
+% DEVELOPMENT
+\Prop{設產量可連續分割，其他條件固定。時間可用量取兩個預算的加權平均時，最佳值至少等於兩個最佳值的相同加權平均。這個性質稱為凹性。}{Assume divisible production and fixed remaining conditions. At a weighted mean of two time budgets the optimum is at least the corresponding weighted mean of the optima. This property is called concavity.}
+\Cue{證明}{Proof}
+\Pair{在兩個預算 $b_1,b_2$ 下，各取一張最佳工單 $P_1,P_2$。按比例混合兩張工單，產品上限仍滿足。時間用量是兩次用量的加權平均，亦不超過混合預算。}{Choose optimal orders $P_1,P_2$ for budgets $b_1,b_2$. Mix the orders in the same proportions. Product caps still hold. Time used is the weighted mean of the original uses and therefore respects the mixed budget.}
+\begin{align}
+  P_\lambda&=(1-\lambda)P_1+\lambda P_2,\qquad 0\le\lambda\le1,\\
+  V((1-\lambda)b_1+\lambda b_2)&\ge z(P_\lambda)=(1-\lambda)V(b_1)+\lambda V(b_2).
+\end{align}
+\Pair{取預算 $b,b+2h$ 的正中間，將上式兩邊乘二再移項，可得連續兩段等長加租的收益關係。這個證明無須使用導數。}{Take the midpoint of budgets $b,b+2h$. Multiply by two and rearrange to compare the gains from two successive equal additions. The argument requires no derivative.}
+\begin{equation}
+ V(b+h)-V(b)\ \ge\ V(b+2h)-V(b+h).
+\end{equation}
+\Remark{整批生產時，混合工單可能包含半批，證明因而失效。例如最初不開爐，首半小時賺零元，再加半小時便可賺三元。先確認產量單位，才可將局部價格用於租賃決策。}{With whole batches a mixture may contain half a batch, invalidating the argument. Starting from zero, the first half-hour earns nothing, while the next enables three units of profit. Check divisibility before using a local price to decide on a rental.}

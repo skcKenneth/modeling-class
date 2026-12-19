@@ -1,0 +1,17 @@
+\Pair{義賣結束後，怎樣向同學說明沒有錯過更賺錢的安排？列出所有可能是一個方法。另一個方法從資源本身推斷利潤的極限，然後交出一張剛好達到極限的生產單。兩份證據可以分別檢查。}{At the end of the fair, how can we show that no more profitable plan was missed? We could list every possibility. Alternatively, deduce a profit ceiling from the available resources, then produce an order that attains it. The two pieces of evidence can be checked separately.}
+\Defn{對第 $j$ 類產品，$x_j$ 記數量，$c_j$ 是單位淨收入。每單位產品耗用第 $i$ 項資源 $a_{ij}$ 單位，當日可用量為 $b_i$。記號 $\sum_j$ 表示按產品逐項相加。}{For product $j$, let $x_j$ denote quantity and $c_j$ net revenue per unit. One unit uses $a_{ij}$ units of resource $i$, of which $b_i$ are available today. The symbol $\sum_j$ instructs us to add over products.}
+\begin{equation}
+ \max z=\sum_j c_jx_j,\qquad
+ \sum_j a_{ij}x_j\le b_i\quad(\text{each }i),\qquad x_j\ge0.
+\end{equation}
+\Pair{每一橫行的單位只需在該行內相同。焗爐一行以小時計，產量上限一行以批計。若把上限視作一種稀有的生產許可，每做一批就用掉一張許可，便能像工時一樣寫進表內。}{Units must agree within each row. Oven capacity is measured in hours and output limits in batches. An output limit can be treated as a scarce permit. Each batch consumes one permit, so the limit fits into the same table as oven hours.}
+% DEVELOPMENT
+\Prop{給每單位資源一個非負估價 $p_i$。若每種產品所用資源的估價總和至少等於該產品的單位收入，任何可行方案的收入都不超過庫存總估價。}{Give each resource a nonnegative value $p_i$ per unit. Suppose the inputs of every product are valued at least as highly as its unit revenue. The total value of the stock then bounds the revenue of every feasible plan from above.}
+\Cue{證明}{Proof}
+\Pair{先把每件產品的收入換成較大的資源估價，這一步用到產量非負。把同一筆帳改按資源排列，最後將實際用量換成可用上限，這一步需要估價非負。}{Replace each revenue by the value of the inputs used. This uses nonnegative production. Regroup the same terms by resource, then replace usage by capacity. The last step needs nonnegative resource values.}
+\begin{equation}
+ \sum_j c_jx_j\le\sum_j\left(\sum_i p_i a_{ij}\right)x_j
+ =\sum_i p_i\left(\sum_j a_{ij}x_j\right)\le\sum_i p_i b_i.
+\end{equation}
+\Pair{第一與最後兩項相等時，中間兩個不等式都必須取等號。故有餘量的資源估價只能為零。反過來，若一種產品的資源估價嚴格高於收入，達界的計劃不能生產它。}{Equality of the first and last expressions forces equality at each step. Every unused surplus must therefore have zero unit value. Likewise a product whose inputs are valued strictly above its revenue cannot be made in a plan attaining the bound. \hfill\(\square\)}
+\Remark{為焗爐每小時估值二元、每批曲奇許可估值一元，蛋糕許可估值零元。這些數的作用是核對上界。它們並非市場報價，亦未計算租用新設備所需的一次性開支。}{Value an oven hour at two, a cookie permit at one and a cake permit at zero. These values certify a bound. They give no market quotation and include no fixed cost of hiring new equipment.}

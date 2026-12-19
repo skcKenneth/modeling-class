@@ -1,0 +1,36 @@
+\Cue{例一再探　倒看最後一段路程}{Look back over the final interval}
+\Pair{兩車都從零米到九米，三秒平均速率都是每秒三米。要知道接近終點時誰走得較快，先把視線縮到最後一秒。直線模型在兩秒時已走六米，曲線模型只走四米，故它們在最後一秒分別走了三米和五米。}{Both cars cover nine metres starting at position zero in three seconds, averaging three metres per second. To compare motion near the finish, look at just the final second. At two seconds the linear model has covered six metres and the quadratic model four. In the last second they cover three and five metres respectively.}
+\Pair{用正數 $k$ 表示回望的秒數。斜率的分子與分母都按「較後減較早」計算。對 $s=t^2$，將平方展開後，可以在有限長度的區間上直接看見平均速度和末刻速度的關係。}{Use $k>0$ for the number of seconds we look back. In both numerator and denominator take the later reading minus the earlier one. For $s=t^2$, expanding the square connects the average over a finite interval with the speed at its end.}
+\begin{equation}
+ \frac{s(3)-s(3-k)}{3-(3-k)}
+ =\frac{9-(9-6k+k^2)}{k}
+ =6-k .
+\end{equation}
+\begin{center}
+\small\setlength{\tabcolsep}{6pt}
+\begin{tabular}{c c c c}
+\toprule
+回望 / Window (s) & 起點 / Start (s) & 路程差 / Distance (m) & 速率 / Speed (m/s)\\
+\midrule
+1 & 2 & $9-4=5$ & 5\\
+0.5 & 2.5 & $9-6.25=2.75$ & 5.5\\
+0.1 & 2.9 & $9-8.41=0.59$ & 5.9\\
+\bottomrule
+\end{tabular}
+\end{center}
+\Pair{由左邊逼近，平均速率愈來愈近每秒六米。若同一條二次式在三秒後仍有效，向前看 $h>0$ 秒所得斜率為 $6+h$，也逼近六。只觀測到三秒時，向前一段屬於模型外推，沒有這項延續假設就只能從資料左側檢查。}{From the left the averages approach six metres per second. If the same quadratic remains valid after three seconds, looking ahead $h>0$ gives slope $6+h$, also tending to six. With observations ending at three seconds, that forward step is an extrapolation. Without the continuation assumption we can check only from the left.}
+\Pair{向前 0.2 秒時，切線用固定速度預計多走 $6(0.2)=1.2$ 米，二次式給 $3.2^2-9=1.24$ 米。兩者相差 0.04 米。這是路程誤差。若問割線斜率與末刻速度相差多少，要再除以 0.2 秒，才得到每秒 0.2 米。}{Over the next 0.2 seconds the tangent predicts an extra $6(0.2)=1.2$ metres at a fixed speed. The quadratic gives $3.2^2-9=1.24$ metres. The discrepancy of 0.04 metres is a distance error. For the discrepancy between the secant slope and the speed at three seconds, divide again by 0.2 seconds to obtain 0.2 metres per second.}
+\Cue{例二再探　月末的乘數從哪裏來？}{Which multiplier belongs at month end?}
+\Pair{連續率 $r=0.06$ 每月的意思是，總量為 100 時初始斜率是每月 6 個單位。總量剛超過 100，斜率也超過 6。若整月只在月底用月初總量加一次，首月只增加 6 個單位。}{A continuous rate $r=0.06$ per month gives an initial slope of six units per month at a quantity of 100. As soon as the quantity exceeds 100, the slope exceeds six. A single update at month end using the opening quantity adds exactly six units in month one.}
+\begin{align}
+ P(1)&=100e^{0.06}\approx106.18365,&
+ P(2)&=100(e^{0.06})^2\approx112.74969,\\
+ P_1&=100(1.06)=106,&
+ P_2&=106(1.06)=112.36 .
+\end{align}
+\Pair{要讓月末讀數吻合連續模型，每月乘數應為 $e^{0.06}$，即增加約 $6.18365\%$。這只能保證整月時刻相同。若每個月內一直維持舊值直到月底，月中的讀數就會與平滑曲線不同。}{To match the continuous model at month ends, multiply each month by $e^{0.06}$, a gain of about $6.18365\%$. This ensures agreement at whole months. Holding each value fixed until the next update still gives different readings within a month.}
+% LAB
+\Cue{逐行追蹤　斜率和誤差的單位}{Trace the units of the slope and error}
+\Pair{\texttt{**2} 表示平方。首輪 \texttt{h} 是 0.2，\texttt{slope} 先算出路程差 1.24，再除以 0.2，得到 6.2。\texttt{error} 把實值減切線讀數，故首行輸出 \texttt{0.2 6.2 0.04}。}{The operator \texttt{**2} squares a number. With \texttt{h} equal to 0.2, \texttt{slope} first forms the distance difference 1.24 and divides by 0.2 to give 6.2. The variable \texttt{error} subtracts the tangent prediction from the exact value. The first line is \texttt{0.2 6.2 0.04}.}
+\Pair{步長減至 0.1 和 0.05 秒，後兩行為 \texttt{0.1 6.1 0.01} 和 \texttt{0.05 6.05 0.0025}。\texttt{isclose} 容許電腦小數表示產生的微小差異，\texttt{assert} 則在檢查失敗時指出問題。輸出前才用 \texttt{round}，避免先把小差值捨去。}{Steps of 0.1 and 0.05 seconds produce \texttt{0.1 6.1 0.01} and \texttt{0.05 6.05 0.0025}. The function \texttt{isclose} allows small discrepancies in floating-point arithmetic, while \texttt{assert} flags a failed check. Apply \texttt{round} only at display time to avoid discarding small differences early.}
+\Pair{測試回望時，取負的非零步長，保留原來的 $3+h$。若步長非常小，兩個接近 9 的讀數相減會失去有效數字，可用化簡式 $6+h$ 交叉核對。最後的 \texttt{112.75 112.36} 來自迴圈外的增長模型，\texttt{exp(u)} 表示 $e^u$。}{To test a backward step choose a negative nonzero step and keep $3+h$. Extremely small steps can lose significant digits when subtracting two readings near 9. Cross-check with $6+h$. The final \texttt{112.75 112.36} comes from the growth model outside the loop, where \texttt{exp(u)} denotes $e^u$.}
