@@ -1,0 +1,282 @@
+[
+  {
+    "id": "G5-1.1-P-01",
+    "parent": null,
+    "unit": "4.1",
+    "type": "practice",
+    "prompt": [
+      "校園數學展有四個獨立的計分器，顯示值可以是分數。每按一次按鈕就更新一次。請在每一小題記錄起始值 $x_0$ 和其後四次的讀數，寫出四步代入式，並用一句話描述讀數的變化。",
+      "Four independent counters at the school maths fair can display fractional scores. Each press updates a counter once. For each part, record the start $x_0$ and the next four readings, show all four substitutions and describe what happens in one sentence."
+    ],
+    "hint": [
+      "畫五格，第一格先填初值。每按一次，將上一格的整個數值代入右邊所有 $x_n$ 的位置。",
+      "Draw five boxes and put the starting value in the first. On each press, use the entire previous reading for every occurrence of $x_n$ on the right."
+    ]
+  },
+  {
+    "id": "G5-1.1-P-01-a",
+    "parent": "G5-1.1-P-01",
+    "unit": "4.1",
+    "type": "practice",
+    "prompt": [
+      "甲機設定為 $x_0=2$，$x_{n+1}=4x_n$。請列出五個讀數，並找一個不用重算整列的逐步核對方法。",
+      "Counter A starts at $x_0=2$ with $x_{n+1}=4x_n$. List five readings and give a check that works one step at a time."
+    ],
+    "hint": [
+      "比較連續兩格的比值。",
+      "Compare the ratio of adjacent readings."
+    ]
+  },
+  {
+    "id": "G5-1.1-P-01-b",
+    "parent": "G5-1.1-P-01",
+    "unit": "4.1",
+    "type": "practice",
+    "prompt": [
+      "乙機設定為 $x_0=0$，$x_{n+1}=3x_n+4$。列出五個讀數，判斷先加後乘會否有同一結果。",
+      "Counter B starts at $x_0=0$ with $x_{n+1}=3x_n+4$. List five readings and decide whether adding before multiplying would give the same result."
+    ],
+    "hint": [
+      "第一步把零也寫進算式，另試把括號加在 $x_n+4$ 外面。",
+      "Keep the zero visible in step one. Then try parentheses around $x_n+4$."
+    ]
+  },
+  {
+    "id": "G5-1.1-P-01-c",
+    "parent": "G5-1.1-P-01",
+    "unit": "4.1",
+    "type": "practice",
+    "prompt": [
+      "丙機設定為 $x_0=1$，$x_{n+1}=x_n(x_n+2)$。列出五個讀數。再試將每個讀數加一，找一個核對最後一步的方法。",
+      "Counter C starts at $x_0=1$ with $x_{n+1}=x_n(x_n+2)$. List five readings. Add one to every reading and find a way to check the last update."
+    ],
+    "hint": [
+      "兩個因子都要用同一個舊讀數。把 $x(x+2)+1$ 展開再因式分解。",
+      "Use the same old reading in both factors. Expand and factor $x(x+2)+1$."
+    ]
+  },
+  {
+    "id": "G5-1.1-P-01-d",
+    "parent": "G5-1.1-P-01",
+    "unit": "4.1",
+    "type": "practice",
+    "prompt": [
+      "丁機設定為 $x_0=2$，$x_{n+1}=x_n^2/2$。列出五個讀數。若起點改為 $1$，再列五個讀數，判斷原來的現象是否仍會出現。",
+      "Counter D starts at $x_0=2$ with $x_{n+1}=x_n^2/2$. List five readings. Start again at $1$, list five more and decide whether the original behaviour persists."
+    ],
+    "hint": [
+      "先算平方，再除以二。改起點後用分數保留精確值。",
+      "Square first, then divide by two. Keep exact fractions for the second start."
+    ]
+  },
+  {
+    "id": "G5-1.1-P-02",
+    "parent": null,
+    "unit": "4.1",
+    "type": "practice",
+    "prompt": [
+      "數學社的動畫程式遺失了四條公式，只剩下每條由第 $0$ 幀至第 $4$ 幀的五個參數值。已知程式只用常數、固定公比數列，或先把各項加上同一常數後才成等比的數列。請依各題限制重建 $x_n$，代回五幀核對，預測 $x_5$。若不限制公式種類，五個值能否決定第六個值？",
+      "A maths club has lost four animation formulas. For each one, only the parameter values at frames $0$ through $4$ remain. The program used a constant, a geometric sequence, or a sequence that becomes geometric after the same constant is added to every term. Reconstruct $x_n$ under the rule in each part, check all five frames and predict $x_5$. Do five values determine the sixth without restrictions on the formula?"
+    ],
+    "hint": [
+      "若 $y_n$ 每幀都乘 $r$，從第 $0$ 幀到第 $n$ 幀一共乘了多少次？想像一個只在第 $5$ 幀才開始改動的版本。",
+      "If $y_n$ is multiplied by $r$ every frame, how many multiplications lead from frame $0$ to frame $n$? Imagine a version that changes only from frame $5$ onwards."
+    ]
+  },
+  {
+    "id": "G5-1.1-P-02-a",
+    "parent": "G5-1.1-P-02",
+    "unit": "4.1",
+    "type": "practice",
+    "prompt": [
+      "亮度參數鎖定為常數，記錄是 $9,9,9,9,9$。寫出公式和下一幀預測。",
+      "A brightness parameter is locked at a constant. Its log reads $9,9,9,9,9$. Give the formula and the next prediction."
+    ],
+    "hint": [
+      "把同一個數寫成不含幀號的式子。",
+      "Write a value that does not depend on the frame number."
+    ]
+  },
+  {
+    "id": "G5-1.1-P-02-b",
+    "parent": "G5-1.1-P-02",
+    "unit": "4.1",
+    "type": "practice",
+    "prompt": [
+      "圖塊的複本數按固定公比增加，記錄為 $2,6,18,54,162$。求公式和下一幀預測。",
+      "The number of tile copies grows at a fixed ratio. The log reads $2,6,18,54,162$. Find the formula and next prediction."
+    ],
+    "hint": [
+      "公比和第一個複本數不一定相同。先算第二項除以第一項。",
+      "The ratio can differ from the starting count. Divide the second term by the first."
+    ]
+  },
+  {
+    "id": "G5-1.1-P-02-c",
+    "parent": "G5-1.1-P-02",
+    "unit": "4.1",
+    "type": "practice",
+    "prompt": [
+      "光帶寬度以格為單位，按固定公比縮小。記錄為 $2/3,2/9,2/27,2/81,2/243$。求公式及下一幀的寬度。",
+      "A band of light shrinks at a fixed ratio. Its widths in grid units are $2/3,2/9,2/27,2/81,2/243$. Find the formula and the next width."
+    ],
+    "hint": [
+      "將分母改寫成同一底數的冪，對照第 $0$ 幀的指數。",
+      "Rewrite the denominators as powers of a common base and check the exponent at frame $0$."
+    ]
+  },
+  {
+    "id": "G5-1.1-P-02-d",
+    "parent": "G5-1.1-P-02",
+    "unit": "4.1",
+    "type": "practice",
+    "prompt": [
+      "螢幕顯示的點數為 $2,8,26,80,242$。每幀都有相同數目的點被邊框遮住。補回後總點數按固定公比增長。求被遮住的點數、顯示公式及下一幀預測。",
+      "The screen shows $2,8,26,80,242$ dots. A border hides the same number in each frame. Including the hidden dots, the total grows at a fixed ratio. Find the hidden count, the display formula and the next prediction."
+    ],
+    "hint": [
+      "相鄰兩幀相減會消去固定的遮擋數。先比較相鄰增量的比值，再用頭兩幀求遮擋數。",
+      "Subtract adjacent frames to cancel the fixed hidden count. Compare ratios of successive increases, then use the first two frames to find the hidden count."
+    ]
+  },
+  {
+    "id": "G5-1.1-P-03",
+    "parent": null,
+    "unit": "4.1",
+    "type": "open",
+    "prompt": [
+      "資訊社測試一個圖像產生器，記下每輪顯示的圖點數 $x_n$，第一個數是 $x_0$。每組記錄都要提出兩種只看當前點數的更新模型。先列相鄰增量，再寫成 $x_{n+1}-x_n=G(x_n)$，逐步核對所有轉移。兩個模型要對下一輪有不同預測。說明再讀一次如何分辨模型，以及一次新讀數的證據限制。",
+      "A computing club tests an image generator. Each log lists the displayed dot count $x_n$ starting at $x_0$. For each log propose two update models using only the current count. List consecutive changes, write $x_{n+1}-x_n=G(x_n)$ and check every transition. The models should disagree about the next round. Explain how one more reading could distinguish them and what a single new reading cannot establish."
+    ],
+    "hint": [
+      "一個版本可延續增長，另一個版本可設定當前點數達到某值時暫停。注意記錄末項曾否充當某一步的輸入。",
+      "One version may keep growing while another may pause once the current count reaches a threshold. Check whether the last recorded value has ever been an input to an observed step."
+    ]
+  },
+  {
+    "id": "G5-1.1-P-03-a",
+    "parent": "G5-1.1-P-03",
+    "unit": "4.1",
+    "type": "open",
+    "prompt": [
+      "第一組為 $4,9,14,19,24$。先試每輪增加同一數目的圖點，再提出第二個模型。",
+      "Log A reads $4,9,14,19,24$. Test a constant number of new dots per round, then propose a second model."
+    ],
+    "hint": [
+      "先將每一對相鄰數相減，第二個模型可考慮暫停條件。",
+      "Subtract each pair of neighbours. Consider a pause condition for the second model."
+    ]
+  },
+  {
+    "id": "G5-1.1-P-03-b",
+    "parent": "G5-1.1-P-03",
+    "unit": "4.1",
+    "type": "open",
+    "prompt": [
+      "第二組為 $3,9,81,6561$。先試用當前點數乘以自身生成下一幀，再轉寫成增量，並提出第二個模型。",
+      "Log B reads $3,9,81,6561$. Try multiplying the current count by itself to generate the next frame, then express the update as an increment and propose a second model."
+    ],
+    "hint": [
+      "將下一輪的點數減去當前點數，檢查相減後的函數是否仍可直接用作下一輪點數。",
+      "Subtract the current count from the next count. Check whether the difference itself could serve as the next count."
+    ]
+  },
+  {
+    "id": "G5-1.1-P-03-c",
+    "parent": "G5-1.1-P-03",
+    "unit": "4.1",
+    "type": "open",
+    "prompt": [
+      "第三組為 $1,3,10,31,94$。嘗試以同一條直線 $G(x)=ax+b$ 描述所有增量。若不合，找出矛盾步驟，保留全部讀數，提出兩個能通過逐步檢查的模型。",
+      "Log C reads $1,3,10,31,94$. Try one straight line $G(x)=ax+b$ for all increments. If it fails, identify the conflicting step, keep every reading and propose two models that pass every transition check."
+    ],
+    "hint": [
+      "以橫軸為舊值、縱軸為增量。從末三個轉移尋找斜率，再回頭檢查第一個輸入。",
+      "Plot the old value horizontally and the change vertically. Use the last three transitions to find a slope, then check the very first input."
+    ]
+  },
+  {
+    "id": "G5-1.1-P-03-d",
+    "parent": "G5-1.1-P-03",
+    "unit": "4.1",
+    "type": "open",
+    "prompt": [
+      "第四組為 $2,11,47,191,767$。先用 $G(x)=ax+b$，寫出求 $a,b$ 的方程，另找一種可分辨的模型。",
+      "Log D reads $2,11,47,191,767$. Start with $G(x)=ax+b$, write the equations for $a,b$ and find a distinguishable alternative model."
+    ],
+    "hint": [
+      "將首兩個增量分別配對它們的起點。求得係數後，留下兩個轉移作核對。",
+      "Match each of the first two changes to its starting value. Reserve the other two transitions for checking the coefficients."
+    ]
+  },
+  {
+    "id": "G5-1.1-P-04",
+    "parent": null,
+    "unit": "4.1",
+    "type": "practice",
+    "prompt": [
+      "工程社為四個模擬水缸各設一條流量規則。$x_n$ 是第 $n$ 分鐘開始時的水量，單位為升。每分鐘淨流入量為 $\\Delta x_n=x_{n+1}-x_n$，負值表示排走水。對每個水缸寫出下一時刻的水量公式，列出 $x_0$ 至 $x_4$ 及其間每次的淨流入量，解釋增減方向。模型容許分數升，過程中保留精確值。",
+      "An engineering club programs four simulated tanks. The volume $x_n$ in litres is measured at the start of minute $n$. Net inflow over that minute is $\\Delta x_n=x_{n+1}-x_n$. A negative value means drainage. For each tank give a formula for the next volume, list $x_0$ through $x_4$ and all four net inflows, and explain the directions of change. Fractional litres are allowed. Keep exact values throughout."
+    ],
+    "hint": [
+      "每一列寫「原有水量、淨流入量、更新後水量」。逐分鐘把末欄抄到下一列首欄。",
+      "Use columns for starting volume, net inflow and updated volume. Copy the final column into the first column of the next row."
+    ]
+  },
+  {
+    "id": "G5-1.1-P-04-a",
+    "parent": "G5-1.1-P-04",
+    "unit": "4.1",
+    "type": "practice",
+    "prompt": [
+      "甲缸有 $x_0=81$ 升，$\\Delta x_n=x_n/3$。請列出水量和流量，指出每分鐘水量的倍數。",
+      "Tank A starts at $x_0=81$ L with $\\Delta x_n=x_n/3$. List volumes and flows and find the factor applied to the volume each minute."
+    ],
+    "hint": [
+      "把原來的一整份與增加的三分之一份相加。",
+      "Add a whole starting amount to the extra third."
+    ]
+  },
+  {
+    "id": "G5-1.1-P-04-b",
+    "parent": "G5-1.1-P-04",
+    "unit": "4.1",
+    "type": "practice",
+    "prompt": [
+      "乙缸有 $x_0=625$ 升，$\\Delta x_n=0.02x_n$。列出水量和流量。若每次都加最初水量的 $2\\%$，從哪一筆水量開始會看見差別？",
+      "Tank B starts at $x_0=625$ L with $\\Delta x_n=0.02x_n$. List volumes and flows. If each inflow were $2\\%$ of the initial volume throughout, at which reading would a difference first appear?"
+    ],
+    "hint": [
+      "在第二輪分別圈出兩種規則拿來乘 $0.02$ 的數。",
+      "In the second round circle the two volumes used as the base for $0.02$."
+    ]
+  },
+  {
+    "id": "G5-1.1-P-04-c",
+    "parent": "G5-1.1-P-04",
+    "unit": "4.1",
+    "type": "practice",
+    "prompt": [
+      "丙缸有 $x_0=4$ 升，$\\Delta x_n=(68-x_n)/4$。列出水量和流量，解釋按這條規則以後會否越過 $68$ 升。",
+      "Tank C starts at $x_0=4$ L with $\\Delta x_n=(68-x_n)/4$. List volumes and flows, then explain whether this rule can ever carry the volume past $68$ L."
+    ],
+    "hint": [
+      "把距離目標還差的水量記為 $68-x_n$，檢查每次還剩下原本差距的哪一部分。",
+      "Track the shortfall $68-x_n$. Find the fraction of the previous shortfall left after one step."
+    ]
+  },
+  {
+    "id": "G5-1.1-P-04-d",
+    "parent": "G5-1.1-P-04",
+    "unit": "4.1",
+    "type": "practice",
+    "prompt": [
+      "丁缸有 $x_0=112$ 升，$\\Delta x_n=1.25(48-x_n)$。列出水量和流量。說明水量在目標兩側交替，是否代表偏離目標愈來愈遠。",
+      "Tank D starts at $x_0=112$ L with $\\Delta x_n=1.25(48-x_n)$. List volumes and flows. Does alternating across the target mean the volume is moving farther from it?"
+    ],
+    "hint": [
+      "把有方向的偏差 $x_n-48$ 和無方向的距離 $\\lvert x_n-48\\rvert$ 分欄比較。",
+      "Compare the signed deviation $x_n-48$ and the distance $\\lvert x_n-48\\rvert$ in separate columns."
+    ]
+  }
+]

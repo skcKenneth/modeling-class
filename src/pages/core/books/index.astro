@@ -1,6 +1,7 @@
 ---
 import Shell from '../../../components/Shell.astro'
 import {url} from '../../../lib/course.mjs'
+import {groups,practiceBook} from '../../../lib/practice.mjs'
 import {units,anchor,refs,sources,byUnit} from '../../../lib/foundation.mjs'
 import '../../../styles/foundation.css'
 const extra=[['A','歷屆競賽','Past contests','14.1'],['B','升降機模擬','Elevator simulation','7.4'],['C','修訂單純形法','Revised simplex','9.2'],['D','積分複習','Integration review','10.3']]
@@ -8,6 +9,9 @@ const extra=[['A','歷屆競賽','Past contests','14.1'],['B','升降機模擬',
 <Shell title="按書找課 · Book index">
 <div class="crumb"><a href={url('core/')}>← 共同基礎 · Foundations</a><span>G + J　/　158</span></div>
 <h1>按書找課<small lang="en">Find a unit by textbook</small></h1>
+<div class="actions"><a href={url('core/practice/')}>課本改編題 · Textbook practice ↗</a>
+{refs.filter(r=>groups.some(t=>t.id.startsWith(r.book+'5-'+r.section+'-'))).map(r=>
+ <a href={practiceBook(r.book,r.section)}>{r.book} {r.section} ↗</a>)}</div>
 <p>兩本第五版課本按主題合併。每節列出主要去向，未上線的單元會連到課程目錄。<small lang="en">Look up each numbered section by its main topic. Units in preparation link to the course outline.</small></p>
 <div class="filters lookup">
 <label class="search">⌕ <input id="ref-filter" type="search" placeholder="G 2.1、姜 1.3、排隊、queues" aria-label="查找課本章節 Search references" /></label>

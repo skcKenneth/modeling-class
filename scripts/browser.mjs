@@ -194,6 +194,48 @@ if(process.env.FULL){
   }
  }
  console.log('Verified all three modes and lesson links on',units.length,'units at 375, 768 and 1366 px')
+ await go('core/unit/4.1/')
+ await page.click('.practice-link')
+ await page.waitForURL('**/core/practice/?unit=4.1')
+ const group='G5-1.1-P-03'
+ await page.fill('#find',group+'-c')
+ assert.equal(await page.locator('.item:visible').count(),1)
+ await page.locator('.item:visible').click()
+ await page.waitForSelector('#bank')
+ const part=page.locator('[data-entry="'+group+'-c"]')
+ await part.locator('[data-field=first]').fill('起步 step 1')
+ await part.locator('.help summary').click()
+ await part.locator('.help span').waitFor({state:'visible'})
+ await part.locator('.revision summary').click()
+ await part.locator('[data-field=revision]').fill('再試 step 2')
+ const saving=page.waitForEvent('download')
+ await page.click('#export')
+ const saved=await (await saving).path()
+ const bank=JSON.parse(await readFile(saved,'utf8'))
+ assert.equal(bank.entries.filter(r=>r.usedHint).length,1)
+ await page.reload()
+ assert.equal(await part.locator('[data-field=revision]').inputValue(),'再試 step 2')
+ await part.locator('[data-field=first]').fill('Edit')
+ await page.setInputFiles('#restore',file)
+ await page.waitForFunction(()=>document.querySelector('#status').textContent.includes('Invalid'))
+ assert.equal(await part.locator('[data-field=first]').inputValue(),'Edit')
+ page.once('dialog',d=>d.accept())
+ await page.setInputFiles('#restore',saved)
+ await page.waitForFunction(()=>document.querySelector('[data-entry$="-c"] textarea').value==='起步 step 1')
+ await go('core/books/')
+ await page.click('a[href*="practice/?q=G5-1.1-"]')
+ await page.waitForSelector('.item')
+ const paths=await page.locator('.item:visible').evaluateAll(links=>links.map(a=>a.href))
+ assert(paths.length>=4)
+ for(const href of paths){
+  await page.goto(href)
+  await page.locator('details').evaluateAll(els=>els.forEach(d=>d.open=true))
+  for(const width of [1366,375]){
+   await page.setViewportSize({width,height:850});await check()
+   if(href.includes(group))await snap('practice-'+width)
+  }
+ }
+ console.log('Bank, local revisions, hint tracking, backup and mismatched-file protection OK')
 }
 console.log('Browser OK',origin)
 }finally{await browser.close();server.close()}

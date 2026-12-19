@@ -1,6 +1,7 @@
 ---
 import Shell from '../../../components/Shell.astro'
 import Pair from '../../../components/Pair.astro'
+import {groups,practiceUnit} from '../../../lib/practice.mjs'
 import {url,link,lessons} from '../../../lib/course.mjs'
 import {byUnit,available,refs,legacyItems,chapters,taskNames,tasks,keyFor,unitPath,handouts} from '../../../lib/foundation.mjs'
 import '../../../styles/foundation.css'
@@ -33,6 +34,7 @@ const labels=['模型與假設 · Model & assumptions','初稿或預測 · First
 <nav class="tabs" aria-label="學習模式 Study mode">{[['read','電子教科書','Read'],['present','課堂投影','Present'],['lab','實驗室','Lab']].map(([mode,z,e],i)=><button data-mode={mode} aria-pressed={i===0?'true':'false'}>{z}<small lang="en">{e}</small></button>)}</nav>
 <section id="read" class="panel">
 <Pair pair={l.lead}/>
+{groups.some(t=>t.unit===id)&&<a class="practice-link" href={practiceUnit(id)}>同課改編題 · Related textbook practice →</a>}
 <div class="study-nav"><a href="#example">例題與練習 · Examples ↓</a><a href="#independent">獨立練習 · Practice ↓</a><button data-switch="lab">Python ↗</button></div>
 <section class="inquiry"><h2>先試一試 <small>Explore first</small></h2><Pair pair={l.explore}/></section>
 <h2>建立模型 <small>Explain the model</small></h2>

@@ -1,0 +1,58 @@
+---
+import Shell from '../../../components/Shell.astro'
+import {url,palette} from '../../../lib/course.mjs'
+import {groups,kinds,practicePath} from '../../../lib/practice.mjs'
+import {units} from '../../../lib/foundation.mjs'
+import '../../../styles/foundation.css'
+const mapped=units.filter(u=>groups.some(t=>t.unit===u.id))
+---
+<Shell title="課本改編題 · Textbook practice">
+<div class="crumb"><a href={url('core/')}>← 共同基礎 · Foundations</a><a href={url('core/books/')}>按書找課 · Book index ↗</a></div>
+<h1>課本改編題<small lang="en">Textbook practice</small></h1>
+<p>先揀一組，記下初稿，再按需要揭開提示。每組沿用一個原書題號，分題和修訂都算在同一組內。題庫逐節補充。<small lang="en">Choose a problem and make a first attempt before opening hints. Each group corresponds to one textbook problem, including its parts and revisions. More sections are in preparation.</small></p>
+<div class="filters">
+<label class="search">⌕ <input type="search" id="find" placeholder="題號、主題 · ID or topic" aria-label="搜尋題庫 Search problems"/></label>
+<select id="unit" aria-label="課次 Lesson"><option value="">所有課次 · All lessons</option>
+{mapped.map(u=><option value={u.id}>{u.id}　{u.title.join(' · ')}</option>)}</select>
+<select id="kind" aria-label="題型 Type"><option value="">所有題型 · All types</option>
+{Object.entries(kinds).filter(([k])=>groups.some(t=>t.type===k)).map(([k,v])=><option value={k}>{v}</option>)}</select>
+<output id="total" aria-live="polite"></output>
+</div>
+<div class="list">{groups.map(t=><a class="item" href={practicePath(t)} style={palette(Number(t.unit.split('.')[0]))}
+data-unit={t.unit} data-type={t.type} data-terms={[t.id,...t.parts.map(s=>s.id),...t.prompt].join(' ')}>
+<div class="meta"><b>{t.id}</b><span>{kinds[t.type]}</span><span>{t.unit}　/　{t.parts.length} 分題 · parts</span></div>
+<div>{t.prompt[0].split('。')[0]}。<small lang="en">{t.prompt[1].split(/\. /)[0].replace(/\.$/,'')}.</small></div>
+<strong>→</strong></a>)}</div>
+<p id="empty" hidden>未找到題組，試下清除篩選。<small lang="en">No match. Try clearing the filters.</small></p>
+</Shell>
+<style>
+.item{display:grid;grid-template-columns:14rem 1fr 2rem;gap:1rem;padding:1.4rem 0;border-top:1px solid var(--line);color:var(--ink)}
+.meta{display:grid;align-content:start;gap:.2rem;font-size:.91rem}
+.item strong{align-self:center}
+.item small{font-size:.95rem}
+@media(max-width:720px){.item{grid-template-columns:1fr;gap:.4rem}.meta{display:flex;flex-wrap:wrap;gap:.6rem}.item strong{display:none}}
+</style>
+<script is:inline>
+const q=document.getElementById('find'), unit=document.getElementById('unit'), kind=document.getElementById('kind')
+const params=new URLSearchParams(location.search)
+q.value=params.get('q')||''
+unit.value=params.get('unit')||''
+kind.value=params.get('kind')||''
+function filter(){
+ let count=0
+ const needle=q.value.toLowerCase().trim()
+ for(const el of document.querySelectorAll('.item')){
+  const d=el.dataset
+  el.hidden=!!((unit.value&&unit.value!==d.unit)||(kind.value&&kind.value!==d.type)||!d.terms.toLowerCase().includes(needle))
+  if(!el.hidden)count++
+ }
+ document.getElementById('total').textContent=count+' 組 · problems'
+ document.getElementById('empty').hidden=count>0
+}
+for(const field of [q,unit,kind])field.addEventListener('input',()=>{
+ const query=new URLSearchParams({q:q.value,unit:unit.value,kind:kind.value})
+ history.replaceState(null,'','?'+query)
+ filter()
+})
+filter()
+</script>
