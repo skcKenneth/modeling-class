@@ -1,0 +1,310 @@
+[
+  {
+    "id": "J-06.01-Q01",
+    "parent": null,
+    "unit": "4.1",
+    "type": "practice",
+    "prompt": [
+      "校園桌遊可以借用 1200 點。每回合末先把欠額增加 1%，再付相同點數，12 次付清。模擬介面顯示每次 106.62 點，總共 1279.42 點，兩者各自四捨五入至百分位。用遞推和等比和核對。若每次真的只付到百分位，最後如何結算？",
+      "In a school board game a player borrows 1200 credits. At each round end the balance grows by 1% before a level payment. It clears in 12 payments. The simulated display shows 106.62 each and 1279.42 total, each rounded to hundredths independently. Check with a recurrence and geometric sum. How should the last payment work if transfers use hundredths?"
+    ],
+    "hint": [
+      "先把畫面讀數蓋住，寫出第 1、2 回合後的欠額。先不要逐期取整。",
+      "Cover the displayed results and expand the balance after rounds 1 and 2. Keep precision between rounds."
+    ]
+  },
+  {
+    "id": "J-06.01-Q02",
+    "parent": null,
+    "unit": "4.1",
+    "type": "practice",
+    "prompt": [
+      "桌遊欠額為 $P>0$，每回合按餘額增加 $r>0$，共 $n\\ge2$ 次期末付款。甲每次付同一總額，乙每次償還相同本金再付當期增量。證明在不取整時甲的總支付較多。列出 $r=0$ 或 $n=1$ 時的結論。",
+      "A game balance $P>0$ grows at $r>0$ each round before $n\\ge2$ end payments. A pays a fixed total each round. B clears equal principal plus each round’s growth. Without rounding, prove A pays more in total. What if $r=0$ or $n=1$?"
+    ],
+    "hint": [
+      "甲的本金償還部分形成哪一種數列？比較它的前幾項平均與全期平均。",
+      "What sequence describes A’s principal repayments? Compare its prefix average with the full average."
+    ]
+  },
+  {
+    "id": "J-06.02-Q01",
+    "parent": null,
+    "unit": "4.1",
+    "type": "open",
+    "prompt": [
+      "舞台燈的虛擬亮度 $x_0=60$，逐幕按 $x_{k+1}=0.8x_k+c_k$ 更新。原案每幕補光 $c_k=6$。新規定 $c_k\\ge6$，每幕最多減 4 點且不得回升，目標是首次達到 35 或以下。檢查原案。比較固定補光與依亮度調節，提出最快合規方案，再設計一個合規的兩段方案。",
+      "A virtual stage light starts at $x_0=60$ and follows $x_{k+1}=0.8x_k+c_k$ per scene. The old rule adds $c_k=6$. Now $c_k\\ge6$, the drop must be at most 4 points per scene and brightness cannot rise. Aim to reach 35 or below for the first time. Check the old rule. Compare constant and feedback inputs, propose a fastest feasible policy and give a feasible two-stage alternative."
+    ],
+    "hint": [
+      "先寫出下一幕允許的最低亮度。若一直用同一補光值，找它的長期亮度。",
+      "Find the smallest allowed next brightness. For constant input, find the limiting level."
+    ]
+  },
+  {
+    "id": "J-06.03-Q01",
+    "parent": null,
+    "unit": "4.2",
+    "type": "practice",
+    "prompt": [
+      "校內模擬市集以 $x_k$ 表示第 k 期供應量偏離平衡的件數，$y_k$ 是標價偏差。令 $x_{k+1}=b y_k$。比較即期標價 $y_k=-a x_k$ 和兼顧餘貨的 $y_k=-a(x_k+x_{k-1})/2$，其中 $a,b>0$。找出所有起始偏差都會衰減至零的條件，以 $ab=1.5$ 驗算。",
+      "In a school market simulation $x_k$ is the period-k deviation of supply from equilibrium and $y_k$ the price deviation. Let $x_{k+1}=b y_k$. Compare current pricing $y_k=-a x_k$ with carry-over pricing $y_k=-a(x_k+x_{k-1})/2$ for $a,b>0$. Find when every starting deviation decays to zero and check $ab=1.5$."
+    ],
+    "hint": [
+      "消去標價。對二階遞推試 $x_k=z^k$，再看兩根的乘積。",
+      "Eliminate price. Try $x_k=z^k$ in a second-order recurrence and inspect the product of roots."
+    ]
+  },
+  {
+    "id": "J-06.03-Q02",
+    "parent": null,
+    "unit": "4.2",
+    "type": "practice",
+    "prompt": [
+      "模擬市集再把生產規則改為 $x_{k+1}=b(y_k+y_{k-1})/2$，保留 $y_k=-a(x_k+x_{k-1})/2$。偏差相對平衡計，$a,b>0$。這樣能再擴大所有起始偏差都衰減的範圍嗎？導出三階遞推，證明你的判斷，並給一組邊界試算。",
+      "The simulated market now uses $x_{k+1}=b(y_k+y_{k-1})/2$ while retaining $y_k=-a(x_k+x_{k-1})/2$. Deviations are relative to equilibrium with $a,b>0$. Does this further enlarge the range in which every deviation decays? Derive the third-order recurrence, justify the verdict and test a boundary case."
+    ],
+    "hint": [
+      "設 $q=ab/4$。把三次式的一個負根寫成 $-t$，其中 $0<t<1$，用 t 表示另外兩根的乘積。",
+      "Set $q=ab/4$. Write one negative root as $-t$ with $0<t<1$. Express the product of the remaining roots using t."
+    ]
+  },
+  {
+    "id": "J-06.04-Q01",
+    "parent": null,
+    "unit": "4.3",
+    "type": "practice",
+    "prompt": [
+      "海報動畫有新稿、排版、精修三組素材，數量按期望值計。每輪由每份排版及精修分別產生 3 和 4.5 份新稿，新稿有一半升為排版，排版有一半升為精修，其餘離開。初始列向量為 $(160,80,40)^\\top$。列出三輪更新，求長期每輪倍率、相對增幅和三組比例。解釋小數。",
+      "An animation has draft, layout and polished assets counted in expectation. Per round each layout and polished asset generates 3 and 4.5 drafts respectively. Half the drafts advance to layout and half the layouts to polished. Others leave. Start with the column $(160,80,40)^\\top$. Tabulate three updates and find the long-run multiplier, fractional increase and proportions. Interpret fractions."
+    ],
+    "hint": [
+      "先列三條同時更新的式子。若各組都乘同一倍率，後兩式能給出組間比例。",
+      "Write three simultaneous updates. If every group multiplies by the same factor, use the last two equations to find ratios."
+    ]
+  },
+  {
+    "id": "J-06.04-Q02",
+    "parent": null,
+    "unit": "4.3",
+    "type": "practice",
+    "prompt": [
+      "沿用三組動畫規則。列向量 $x=(D,L,P)^\\top$ 分別是留用的新稿、排版及精修。下輪分流前為 $y=(3L+4.5P,D/2,L/2)^\\top$。把每組 y 的一部分送入封存區，其餘須恰好回復原來的正向量 x。兩種方案均以留用新稿 $D=1$ 為尺度，求封存率、留用與封存向量。",
+      "Continue the animation. Retained drafts, layouts and polished assets form a column $x=(D,L,P)^\\top$. The next pre-archive column is $y=(3L+4.5P,D/2,L/2)^\\top$. Archive fractions of each component of y so the remainder exactly restores the positive x. Set retained $D=1$ in both plans. Find archive rates, retained and archived vectors."
+    ],
+    "hint": [
+      "畫出「先生成、再封存」時間線，寫成留用量加封存量等於生成量。",
+      "Draw the generate-then-archive timeline. Retained plus archived equals generated."
+    ]
+  },
+  {
+    "id": "J-06.04-Q02-P01",
+    "parent": "J-06.04-Q02",
+    "unit": "4.3",
+    "type": "practice",
+    "prompt": [
+      "只准封存新稿，其餘兩組全部留用。求解並驗證一輪後三組不變。",
+      "Archive only drafts and retain all other assets. Solve and check all three groups after one round."
+    ],
+    "hint": [
+      "先由第二、三組倒推所需留用量。",
+      "Use the last two groups first."
+    ]
+  },
+  {
+    "id": "J-06.04-Q02-P02",
+    "parent": "J-06.04-Q02",
+    "unit": "4.3",
+    "type": "practice",
+    "prompt": [
+      "各組用相同封存率。求解並比較兩案封存的總量及組成。",
+      "Use a common archive rate. Solve and compare totals and composition in the two plans."
+    ],
+    "hint": [
+      "若留用比例相同，分流前的三組必須是留用向量的同一倍數。",
+      "A shared retention fraction makes the pre-archive vector a common multiple of the retained one."
+    ]
+  },
+  {
+    "id": "J-06.05-Q01",
+    "parent": null,
+    "unit": "4.2",
+    "type": "practice",
+    "prompt": [
+      "動畫圖塊分為待亮 U、亮起 A、鎖定 R，共 N 格。每幀從待亮格選固定比例 u 點亮，並由原來的亮格取比例 v 熄滅，$0\\le u,v\\le1$。比較永亮、熄後可再亮、熄後永久鎖定三種更新。列出差分式，證明數量守恆，指出只記錄 A 何時會漏掉必要資訊。用 $(U,A,R)=(80,20,0)$、$u=1/4,v=1/2$ 試兩幀。",
+      "An animation partitions N tiles into waiting U, lit A and locked R. Each frame lights a fixed fraction u of waiting tiles and switches off fraction v of previously lit tiles, $0\\le u,v\\le1$. Compare permanent lighting, return to waiting and permanent locking. Write updates, prove conservation and identify when tracking only A loses necessary information. Test two frames from $(80,20,0)$ at $u=1/4,v=1/2$."
+    ],
+    "hint": [
+      "同一幀只按舊狀態分流。永亮時不用熄滅規則。數量可視為期望值。",
+      "Use only the old state for transfers. Skip the off rule for permanent lighting. Counts may be expectations."
+    ]
+  },
+  {
+    "id": "J-06.05-Q02",
+    "parent": null,
+    "unit": "4.2",
+    "type": "comprehensive",
+    "prompt": [
+      "校展的模擬燈牆逐幀點亮。第 0 至 9 幀記錄為 10、16、24、37、56、79、108、138、164、181 格。第 10 至 13 幀的核對讀數為 192、196、199、199 格，先蓋住。寫一份短論文，從圖估計容量，再用規格 $N=200$ 比較兩種點亮規則，先固定模型與係數才看核對資料。記錄數為合成，預測可為小數。",
+      "A simulated exhibition wall lights up frame by frame. Counts at frames 0–9 are 10, 16, 24, 37, 56, 79, 108, 138, 164, 181. Cover the check counts 192, 196, 199, 199 at frames 10–13. Write a short paper estimating capacity visually and comparing two rules with specified $N=200$. Freeze both models and coefficients before inspecting the check data. Counts are synthetic and predictions may be fractional."
+    ],
+    "hint": [
+      "把「圖上看似接近的水平」和「設備容許的格數」分開記錄。",
+      "Record the apparent plateau separately from the specified capacity."
+    ]
+  },
+  {
+    "id": "J-06.05-Q02-P01",
+    "parent": "J-06.05-Q02",
+    "unit": "4.2",
+    "type": "practice",
+    "prompt": [
+      "畫首十幀的散點，描述相鄰增加量，給一個有理由的容量猜測。單靠這些點能否唯一確定容量？",
+      "Plot the first ten frames, describe successive increases and suggest a plausible capacity. Do those points determine it uniquely?"
+    ],
+    "hint": [
+      "先看最後三個增量。還有多少格可能尚未亮？",
+      "Inspect the last three increments. How many tiles might still be dark?"
+    ]
+  },
+  {
+    "id": "J-06.05-Q02-P02",
+    "parent": "J-06.05-Q02",
+    "unit": "4.2",
+    "type": "practice",
+    "prompt": [
+      "設已亮格數為 $p_k$。甲的每步增量與已亮數和未亮數的乘積成正比。乙每幀點亮未亮數的固定比例。列出兩條更新式及保證 $0\\le p_k\\le N$ 的係數範圍。",
+      "Let $p_k$ count lit tiles. A adds an amount proportional to lit times unlit counts. B lights a constant fraction of unlit tiles per frame. Give both updates and coefficient ranges ensuring $0\\le p_k\\le N$."
+    ],
+    "hint": [
+      "寫出下一幀未亮格數的因式分解。",
+      "Factor the number of unlit tiles next frame."
+    ]
+  },
+  {
+    "id": "J-06.05-Q02-P03",
+    "parent": "J-06.05-Q02",
+    "unit": "4.2",
+    "type": "practice",
+    "prompt": [
+      "只用 0 至 9 幀的相鄰配對。甲畫每幀相對增量對未亮格數的圖，乙畫每幀絕對增量對未亮格數的圖。兩者都用過原點最小二乘估係數，說明兩種殘差的單位。",
+      "Use adjacent pairs within frames 0–9 only. For A plot relative gain against unlit count. For B plot gain in tiles against unlit count. Estimate both slopes through zero by least squares and state the units of both residuals."
+    ],
+    "hint": [
+      "最後一個可用的輸入是哪一幀？相對增量要用哪個數作分母？",
+      "Which frame supplies the last fitting input? Which count divides relative gain?"
+    ]
+  },
+  {
+    "id": "J-06.05-Q02-P04",
+    "parent": "J-06.05-Q02",
+    "unit": "4.2",
+    "type": "practice",
+    "prompt": [
+      "由第 0 幀起各自遞推至第 13 幀，中途不代回觀測值。畫兩條曲線與實際讀數。用最後四幀的平均絕對誤差選一個規則，說明結論限制。",
+      "Run both rules from frame 0 through 13 without resetting to observations. Plot both curves with readings. Compare mean absolute error on the last four frames, choose a rule and qualify the conclusion."
+    ],
+    "hint": [
+      "預測每一步時要用上一步的預測。最後評分兩者都用格數。",
+      "Use each preceding prediction as the next input. Score both in tiles."
+    ]
+  },
+  {
+    "id": "J-06.06-Q01",
+    "parent": null,
+    "unit": "5.1",
+    "type": "practice",
+    "prompt": [
+      "模擬器只提供密度 $\\rho$、動力黏度 $\\mu$ 和加速度 $g$ 來估算一個速度。已知力等於黏度乘速度梯度再乘面積。以質量 M、長度 L、時間 T 求唯一的單項式尺度。若再加入長度 $R$，原結論要怎樣修改？",
+      "A simulator supplies only density $\\rho$, dynamic viscosity $\\mu$ and acceleration g to scale a speed. Force equals viscosity times velocity gradient times area. Derive the unique monomial scale using mass M, length L and time T. What changes if length $R$ is added?"
+    ],
+    "hint": [
+      "速度梯度的單位為每秒。先把三個未知次方列為三條方程。",
+      "Velocity gradient has units of inverse seconds. Write three equations for the exponents."
+    ]
+  },
+  {
+    "id": "J-06.06-Q02",
+    "parent": null,
+    "unit": "5.1",
+    "type": "practice",
+    "prompt": [
+      "虛擬散熱片的對流係數 $h$ 定義為單位時間、面積和溫差的傳熱量。假設只依賴流速 $v$、密度 $\\rho$、比熱 $c$（能量／質量／溫差）、動力黏度 $\\mu$、熱導率 $k$（功率／長度／溫差）和尺寸 $d$，各量均為正。證明可寫成 $h=(k/d)\\Phi(v\\rho d/\\mu,\\mu c/k)$，並說明為甚麼仍不能報出數值。",
+      "A virtual fin has heat transfer coefficient $h$ defined as energy per time, area and temperature difference. Assume it depends only on positive speed $v$, density $\\rho$, specific heat $c$ (energy per mass per temperature difference), dynamic viscosity $\\mu$, conductivity $k$ (power per length per temperature difference) and size $d$. Justify $h=(k/d)\\Phi(v\\rho d/\\mu,\\mu c/k)$ and explain why this does not give a number."
+    ],
+    "hint": [
+      "加入溫差量綱，查找三個互相獨立的無量綱量。",
+      "Include temperature difference and identify three independent dimensionless groups."
+    ]
+  },
+  {
+    "id": "J-06.06-Q03",
+    "parent": null,
+    "unit": "5.1",
+    "type": "practice",
+    "prompt": [
+      "模擬平板間的力 $F$ 只依賴面積 $S$、板距 $d$、電位差大小 $V$ 和介電參數 $\\epsilon$，各輸入為正。電位差是單位電量的能量，$\\epsilon$ 的量綱由 $F=q_1q_2/(\\epsilon d^2)$ 定義。證明 $F=\\epsilon V^2\\Phi(S/d^2)$。若 F 與面積成正比，能否只用量綱定出前面的數字？",
+      "A simulated plate force $F$ depends only on positive area $S$, gap $d$, voltage magnitude $V$ and dielectric parameter $\\epsilon$. Voltage is energy per charge. The dimensions of $\\epsilon$ follow from $F=q_1q_2/(\\epsilon d^2)$. Justify $F=\\epsilon V^2\\Phi(S/d^2)$. For force proportional to area, can dimensions alone determine the prefactor?"
+    ],
+    "hint": [
+      "選力、長度和電量為基本量。先處理電量的次方。",
+      "Use force, length and charge as base quantities. Eliminate powers of charge first."
+    ]
+  },
+  {
+    "id": "J-06.08-Q01",
+    "parent": null,
+    "unit": "4.3",
+    "type": "comprehensive",
+    "prompt": [
+      "校園社團每年保持總席位不變。初、中、高階的初始比例為行向量 $(0.5,0.3,0.2)$。舊成員按行轉移，三行依次為 $(0.60,0.25,0)$、$(0,0.65,0.15)$、$(0,0,0.90)$，不足 1 的部分離開。每年轉移後補滿空缺，新成員到下一年才參與轉移。比較兩種固定招募規則，另擬一種可行的動態調整，寫成有數表、圖和核對程式的報告。",
+      "A school club keeps the same number of places annually. Initial beginner, intermediate and advanced shares form the row $(0.5,0.3,0.2)$. Existing members transfer according to rows $(0.60,0.25,0)$, $(0,0.65,0.15)$ and $(0,0,0.90)$ respectively. Missing row mass leaves. Refill all vacancies after transfers. Entrants first transfer the following year. Compare two fixed recruitment rules and propose a feasible adaptive rule in a report with a table, plot and verification code."
+    ],
+    "hint": [
+      "先手算第一年留下來的人及空缺。補缺比例以空缺為分母。",
+      "Compute survivors and vacancies in year one by hand. Recruitment shares refer to vacancies."
+    ]
+  },
+  {
+    "id": "J-06.08-Q01-P01",
+    "parent": "J-06.08-Q01",
+    "unit": "4.3",
+    "type": "practice",
+    "prompt": [
+      "甲只招募初階成員。列出每年的空缺和補缺後的三組比例，報告第 5 年結果。",
+      "A recruits only beginners. List annual vacancies and the three shares after refilling through year 5."
+    ],
+    "hint": [
+      "先乘轉移矩陣，再把空缺全放入第一組。",
+      "Multiply by the transfer matrix before adding all vacancies to the first group."
+    ]
+  },
+  {
+    "id": "J-06.08-Q01-P02",
+    "parent": "J-06.08-Q01",
+    "unit": "4.3",
+    "type": "practice",
+    "prompt": [
+      "乙每年的新增名額按初、中、高階 $(0.5,0.2,0.3)$ 分配。從相同初值重算五年。若要求第 5 年高階比例至少 45%，哪個可行？",
+      "B allocates annual vacancies by $(0.5,0.2,0.3)$ across beginner, intermediate and advanced. Restart at the same initial state. Which rule meets an advanced share of at least 45% in year 5?"
+    ],
+    "hint": [
+      "第二次計算也從第 0 年開始。核對每年三項之和。",
+      "Start the second calculation at year zero as well. Check the sum each year."
+    ]
+  },
+  {
+    "id": "J-06.08-Q01-P03",
+    "parent": "J-06.08-Q01",
+    "unit": "4.3",
+    "type": "practice",
+    "prompt": [
+      "分別判斷兩案的第 5 年結構在原規則下是否固定。若由第 6 年改用新招募比例，可否永久維持第 5 年結構？如可行，求新比例。另求原兩案一直採用下去的極限，解釋為何會收斂。",
+      "Test if each year-five structure is fixed under its original rule. Could a new recruitment mix from year 6 maintain that structure indefinitely? If so, find the mix. Give both limits under unchanged rules and explain convergence."
+    ],
+    "hint": [
+      "比較目標向量與只轉移未補缺的向量。如果某組已超出目標，多招人能否修正？",
+      "Compare the target with survivors alone. Can adding members fix a level that already exceeds its target?"
+    ]
+  }
+]

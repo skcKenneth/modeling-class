@@ -1,0 +1,184 @@
+[
+  {
+    "id": "G5-2.3-J-01",
+    "parent": null,
+    "unit": "5.1",
+    "type": "comprehensive",
+    "prompt": [
+      "校際虛擬搬運賽的四台機械人 A、B、C、D 總質量 M 為 16、35、72、133 格，搬起的負載 L 為 60、132、245、374 格。分數原為 L−M，這隱含甚麼基準？另外假設負載正比於承力截面，分別把整機或扣去 8 格固定底座的部分視為同密度相似體。三個基準均通過 A，用 B 至 D 的平均絕對誤差比較。用舊分數及兩種「負載除以幾何預測」分別排名。若 C 少報或多報 6 格負載，首名會變嗎？交一篇附圖表、程式、建議評分規則及補測計劃的短論文。全部數據為模擬值。",
+      "At a virtual lifting contest, robots A, B, C and D have total masses M of 16, 35, 72 and 133 blocks and lift loads L of 60, 132, 245 and 374 blocks. What baseline does the score L−M imply? Now assume load scales with a supporting cross section. Model either the whole robot or its part above a fixed eight-block base as similar solids of constant density. Anchor all three baselines at A and compare mean absolute errors on B through D. Rank the robots by the old score and by load divided by each geometric prediction. Does the winner change if C reports six blocks less or more? Submit a short paper with a figure, table, code, scoring rule and further measurements. All values are simulated."
+    ],
+    "hint": [
+      "把「表現相同時得分相同」寫成等式。分開預測的誤差與比賽的分數。",
+      "Express equal scores at equal performance as an equation. Separate prediction error from contest points."
+    ]
+  },
+  {
+    "id": "G5-2.3-J-02",
+    "parent": null,
+    "unit": "5.1",
+    "type": "comprehensive",
+    "prompt": [
+      "四座相似的虛擬燈塔由相同像素材料構成，質量指數 M 為 1、8、27、64。每分鐘需要補回的光點正比於外表面積。最小塔一分鐘流入 120 點，每次閃動送入 1 點。各塔閃動頻率記作每分鐘 120、62、39、29 至 31 次，末項為閉區間。用下列分題研究由流量推算頻率的條件，交附圖表、程式及未確定因素的短論文。資料均為合成。",
+      "Four similar virtual beacons made from identical pixels have mass indices M of 1, 8, 27 and 64. Points lost per minute scale with surface area. The smallest receives 120 points per minute and one point per flash. Recorded rates in flashes per minute are 120, 62, 39 and an inclusive interval from 29 to 31. Investigate when flow determines frequency in the parts below. Submit a short paper including a figure, table, code and uncertainties. All data are constructed."
+    ],
+    "hint": [
+      "先寫三欄，分別記錄每分鐘光點、每次光點及每分鐘次數。",
+      "Make three columns for points per minute, points per flash and flashes per minute."
+    ]
+  },
+  {
+    "id": "G5-2.3-J-02-a",
+    "parent": "G5-2.3-J-02",
+    "unit": "5.1",
+    "type": "comprehensive",
+    "prompt": [
+      "設沒有儲備、沒有其他消耗，輸入剛好彌補損失。推導每分鐘最少要流入多少光點，列出四塔結果。需要哪些相似條件？",
+      "Assume no reserves or other losses, with input exactly covering loss. Derive the minimum required flow per minute and tabulate all four values. Which similarity conditions matter?"
+    ],
+    "hint": [
+      "想想線長放大兩倍時，表面與內部的像素數各如何改變。",
+      "If lengths double, what happens to surface and interior pixel counts?"
+    ]
+  },
+  {
+    "id": "G5-2.3-J-02-b",
+    "parent": "G5-2.3-J-02",
+    "unit": "5.1",
+    "type": "comprehensive",
+    "prompt": [
+      "考慮每次送入量正比於 M 或固定為 1 點兩種規則，分別預測頻率。用每分鐘最多相差 3 次為標準，最後一筆在整個區間內都要合格。哪個規則通過？若不知每次送入量，可否單從流量確定頻率？",
+      "Predict frequency when each flash carries an amount proportional to M and when it always carries one point. Require errors of at most three flashes per minute across every reading, including the entire last interval. Which rule passes? Can flow alone identify frequency if the amount per flash is unknown?"
+    ],
+    "hint": [
+      "一次送入量乘以每分鐘次數的單位是甚麼？",
+      "What units result from multiplying an amount per flash by flashes per minute?"
+    ]
+  },
+  {
+    "id": "G5-2.3-J-03",
+    "parent": null,
+    "unit": "5.1",
+    "type": "comprehensive",
+    "prompt": [
+      "延續專題 2 的模擬塔。新型號的質量指數為 1、8、27、64、125，每次輸入 M 點，合成頻率依次為每分鐘 120、79、68、60、58 次。規則甲把損失全部歸於表面，規則乙在最小塔每分鐘有 80 點用於表面、40 點用於內部，後者隨體積變化。兩規則均用最小塔作基準。逐塔預測，以第 2 至 5 塔的平均絕對誤差選模型。若保持最小塔總量而把內部改為 30 或 50 點，選擇是否改變？用圖表、程式及補測建議寫成短論文。",
+      "Continue the simulated beacons from project 2. New models have mass indices 1, 8, 27, 64 and 125. A flash carries M points. The constructed rates are 120, 79, 68, 60 and 58 flashes per minute. Rule A attributes all loss to surface. In rule B the smallest beacon uses 80 points per minute on its surface and 40 internally, with internal use proportional to volume. Anchor both rules at the smallest beacon. Predict every rate and select by mean absolute error on beacons 2–5. Does the choice change if internal use starts at 30 or 50 while total input at the smallest stays fixed? Write a short paper with a plot, table, code and a proposed new measurement."
+    ],
+    "hint": [
+      "先把兩類損失相加，再換成每分鐘次數。單獨觀察質量很大的情形。",
+      "Add the two types of loss before converting to flashes per minute. Examine the large-mass limit."
+    ]
+  },
+  {
+    "id": "G5-2.3-J-04",
+    "parent": null,
+    "unit": "5.1",
+    "type": "comprehensive",
+    "prompt": [
+      "展覽工房按圓柱形蠟模直徑 d（cm）預估可用蠟量。合成數表的直徑為 2、3、4、5、6、7，記錄 y 為 1、3、6、13、21、35，每單位代表 10 cm³。先遮住末兩筆用量。假設回收比例相同，依分題寫一篇附圖表與程式的短論文，最後以 cm³ 報告。",
+      "An exhibition workshop predicts usable wax from the diameter d in cm of cylindrical moulds. Simulated diameters are 2, 3, 4, 5, 6 and 7 with readings y of 1, 3, 6, 13, 21 and 35. One recorded unit means 10 cm³. Cover the last two outputs first. Assume a common recovery fraction. Follow the parts to write a short paper with a plot, table and code. Report final volumes in cm³."
+    ],
+    "hint": [
+      "先想像切開一個截面，再問直徑能否決定高度。",
+      "Visualise a circular slice. Does diameter determine height?"
+    ]
+  },
+  {
+    "id": "G5-2.3-J-04-a",
+    "parent": "G5-2.3-J-04",
+    "unit": "5.1",
+    "type": "comprehensive",
+    "prompt": [
+      "先對高度作兩個假設。各模型只可用首四對資料，變換橫軸 z 後，以過原點最小二乘法求 y 對 z 的斜率。推導通式。",
+      "Form two height hypotheses. Use only the first four pairs in each. After transforming the input to z, fit y against z by least squares through the origin. Derive the general formula."
+    ],
+    "hint": [
+      "把各個平方誤差相加後，再對斜率配方。",
+      "Sum squared errors and complete the square in the slope."
+    ]
+  },
+  {
+    "id": "G5-2.3-J-04-a.i",
+    "parent": "G5-2.3-J-04-a",
+    "unit": "5.1",
+    "type": "comprehensive",
+    "prompt": [
+      "若蠟模等高，推導輸入變換及斜率，算出兩筆保留預測和誤差，說明斜率單位。",
+      "If heights are equal, derive the transformed input and slope. Calculate two reserved predictions and errors. Explain the slope unit."
+    ],
+    "hint": [
+      "圓面積用直徑寫時要除以多少？",
+      "What divisor appears when you use diameter in the circle formula?"
+    ]
+  },
+  {
+    "id": "G5-2.3-J-04-a.ii",
+    "parent": "G5-2.3-J-04-a",
+    "unit": "5.1",
+    "type": "comprehensive",
+    "prompt": [
+      "若高度與直徑成正比，重新推導、校準及預測。變換後的斜率是否仍有同一單位？",
+      "When height is proportional to diameter, repeat the derivation, fitting and prediction. Does the slope still carry the same units?"
+    ],
+    "hint": [
+      "把高度換成直徑的固定倍數，才收集直徑的次方。",
+      "Substitute a constant multiple of diameter for height before collecting powers."
+    ]
+  },
+  {
+    "id": "G5-2.3-J-04-b",
+    "parent": "G5-2.3-J-04",
+    "unit": "5.1",
+    "type": "comprehensive",
+    "prompt": [
+      "按保留兩點的平均絕對誤差比較。若兩個保留讀數各自可高或低一記錄單位，排序穩定嗎？可以另量甚麼來判別高度假設？",
+      "Compare the mean absolute errors on the two reserved points. Is the ranking stable if each reserved reading can change independently by up to one recorded unit? What else could distinguish the height hypotheses?"
+    ],
+    "hint": [
+      "某個讀數最多移動一單位，固定預測的絕對誤差最多改變多少？",
+      "If one reading moves by at most one unit, how much can the absolute error of a fixed prediction change?"
+    ]
+  },
+  {
+    "id": "G5-2.3-J-05",
+    "parent": null,
+    "unit": "5.1",
+    "type": "comprehensive",
+    "prompt": [
+      "虛擬划艇賽全程 600 m。1、2、4、8 人艇各有三次模擬用時（秒），分別是 (298,300,302)、(275,277,279)、(253,255,257)、(235,239,240)。艇體及浸水部分分別相似，排水體積正比於人數 n。忽略起步過程，各艇阻力係數相同。假設各艇單場推力不變，穩速時阻力正比於濕面積乘速度平方，功率等於力乘速度。比較跨艇的總推力正比於 n 及總功率正比於 n。用單人艇中位時間校準，按其他三組中位時間的平均絕對誤差選擇。若所有艇的濕面積反而固定，會怎樣？寫附圖表、程式及合理性分析的短論文。",
+      "Virtual crews cover 600 m. For crews of 1, 2, 4 and 8, simulated times in seconds are (298,300,302), (275,277,279), (253,255,257) and (235,239,240). Both hulls and submerged portions are geometrically similar across crews. Displaced volume is proportional to crew size n. Ignore starts and assume a common drag coefficient. Each crew exerts constant force during a trial. At steady speed drag scales with wetted area times speed squared and power equals force times speed. Across crews compare total force proportional to n with total power proportional to n. Calibrate from the solo median time. Select by mean absolute error on the other three medians. What if wetted area stays fixed instead? Write a short paper with a plot, table, code and a plausibility argument."
+    ],
+    "hint": [
+      "先由排水量推面積的倍率。力乘距離是功，除以時間才是功率。",
+      "Infer the area factor from displacement. Force times distance gives work. Divide by time to get power."
+    ]
+  },
+  {
+    "id": "G5-2.3-J-06",
+    "parent": null,
+    "unit": "5.1",
+    "type": "comprehensive",
+    "prompt": [
+      "在遊戲內把一台滑車縮成長度倍率 s=1、0.75、0.5 的相似外形。質量 m=8s³。遊戲減速值 a=min(pA,H)/m，p 是強度，A 是作用方格總面積，H 是推動上限。原版 p=1、A=16、H=16。遊戲把初速 8 的停止距離定為 32/a，手感指標為首拍減速 a/2。若作用面積 A 及 H 乘以 s² 而 p 不變，能維持兩指標嗎？設計兩個保留兩指標的縮放規則，一個固定 p，一個保留 A 的幾何縮放。畫面上承載接觸區 T 另以 m/T=2 決定。比較 A 相對 T 及相對外形面積的變化。交附圖表及程式的短論文。只分析遊戲設定。",
+      "A game shrinks a cart to similar outlines at length factors s=1, 0.75 and 0.5. Mass is m=8s³. Game deceleration is a=min(pA,H)/m with strength p, active tile area A and actuator limit H. Initially p=1, A=16 and H=16. From initial speed 8 the game defines stopping distance as 32/a and response as first-beat deceleration a/2. If A and H scale by s² while p stays fixed, do both indicators stay unchanged? Find two rules preserving both, one keeping p fixed and one using geometric scaling of A. A contact patch T is set separately by m/T=2. Compare A with T and with outline area. Submit a short paper with a figure, table and code. Use only these game rules."
+    ],
+    "hint": [
+      "列出所需的分子，檢查兩個候選上限。問「大了多少」前先說分母是哪一種面積。",
+      "Find the required numerator and check both limits. State the denominator before comparing relative sizes."
+    ]
+  },
+  {
+    "id": "G5-2.3-J-07",
+    "parent": null,
+    "unit": "5.1",
+    "type": "comprehensive",
+    "prompt": [
+      "博物館要標示合成模型鳥的質量。新模型組甲的支柱圍長為 50、100、150、200 mm，質量為 25、200、675、1600 g。假設相似、同密度，改用 cm 推導甲組的立方模型。另一組乙已有公式 M=0.28c³，c 用 cm，M 用 g。目標模型的圍長為 180 mm，讀數最多相差 2 mm。兩式各給甚麼質量及區間？同系列另一件保留樣本圍長 120 mm，質量 458 g，另有量度誤差上限 5 g。用它作決定，再討論若該樣本其實屬於其他系列會怎樣。以附圖表和程式的短論文提出建議。所有數據均為課堂設定。",
+      "A museum wants a mass label for a model bird. In set A support girths of 50, 100, 150 and 200 mm correspond to masses 25, 200, 675 and 1600 g. Under similarity and constant density derive a cubic model for A using cm. Set B uses M=0.28c³ with c in cm and M in g. The target girth reads 180 mm with error bounded by 2 mm. Give both mass estimates and intervals. A separate check from the target family has girth 120 mm and mass 458 g with mass error at most 5 g. Use it to decide. What if the check came from another family? Write a recommendation as a short paper with a plot, table and code. All data are constructed."
+    ],
+    "hint": [
+      "先把全部圍長寫成同一單位。分開圍長的讀數誤差與選錯模型的影響。",
+      "Convert all girths to one unit. Distinguish reading error from model choice."
+    ]
+  }
+]

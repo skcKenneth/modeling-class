@@ -252,7 +252,7 @@ if(process.env.FULL){
  const section13=paths.map(p=>new URL(p).pathname.split('/').at(-2)).filter(id=>id.startsWith('G5-1.3-'))
  assert.equal(section13[0],'G5-1.3-P-01')
  assert.equal(section13.at(-1),'G5-1.3-J-05')
- for(const [term,id] of [['住屋佔一半','J-02.07-Q02'],['模擬放映廳','J-03.08-Q01'],['biggest harvest','G5-2.1-P-03'],['哪兩隊應坐得近','J-04.04-Q01']]){
+ for(const [term,id] of [['住屋佔一半','J-02.07-Q02'],['模擬放映廳','J-03.08-Q01'],['biggest harvest','G5-2.1-P-03'],['哪兩隊應坐得近','J-04.04-Q01'],['G5-2.3-J-04-a.ii','G5-2.3-J-04'],['圓盤計算器','G5-2.3-P-06']]){
    await page.fill('#find',term)
    assert.equal(await page.locator('.item:visible[href*="'+id+'"]').count(),1)
  }
@@ -262,20 +262,40 @@ if(process.env.FULL){
  await page.fill('#find','')
  assert(paths.filter(u=>/\/practice\/(?:G5-\d+\.|J-)/.test(u)).every(u=>covered.has(u)))
  console.log('Section filters verified',sections.length,'groups of textbook links for',paths.length,'problems')
+ const heldCounts={'G5-2.1-P-12':1,'G5-2.1-P-17':3,'G5-2.3-P-07':2,'G5-2.3-P-09':4}
  for(const href of paths){
   await page.goto(href)
   const key=new URL(href).pathname.split('/').at(-2)
-  if(['G5-2.1-P-12','G5-2.1-P-17'].includes(key)){
+  if(key==='G5-2.3-J-04'){
+   const nested=key+'-a.ii'
+   const field=page.locator('[data-entry="'+nested+'"] [data-field=first]')
+   await page.locator('a[href="#'+nested+'"]').click()
+   await field.fill('分題獨立記錄 · Nested draft')
+   const [event]=await Promise.all([page.waitForEvent('download'),page.click('#export')])
+   const backup=await event.path()
+   const {entries}=JSON.parse(await readFile(backup,'utf8'))
+   assert.equal(entries.length,5)
+   assert.equal(entries.filter(x=>x.first==='分題獨立記錄 · Nested draft').length,1)
+   await field.fill('edit')
+   page.once('dialog',d=>d.accept())
+   await page.setInputFiles('#restore',backup)
+   await page.waitForFunction(id=>document.getElementById(id).querySelector('textarea').value.startsWith('分題'),nested)
+   await page.reload()
+   assert.equal(await field.inputValue(),'分題獨立記錄 · Nested draft')
+   assert.equal(await page.locator('[data-entry="'+key+'-a"] textarea').first().inputValue(),'')
+   console.log('Nested practice search, export and independent drafts OK')
+  }
+  if(heldCounts[key]){
    const held=page.locator('details.observations')
    const actual=await held.locator('p').first().textContent()
-   assert.equal((actual.match(/\(/g)||[]).length,key.endsWith('17')?3:1)
+   assert.equal((actual.match(/\(/g)||[]).length,heldCounts[key])
    assert(!(await page.locator('#bank').innerText()).includes(actual))
-   await page.locator('[data-field="first"]').fill('Frozen prediction')
+   await page.locator('[data-field="first"]').first().fill('Frozen prediction')
    await held.locator('summary').click()
    assert((await page.locator('#bank').innerText()).includes(actual))
    assert.equal(await page.locator('.help span:visible').count(),0)
    await page.reload()
-   assert.equal(await page.locator('[data-field="first"]').inputValue(),'Frozen prediction')
+   assert.equal(await page.locator('[data-field="first"]').first().inputValue(),'Frozen prediction')
    assert.equal(await page.locator('details.observations[open]').count(),0)
   }
   if(labs.has(key)){

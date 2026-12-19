@@ -1,0 +1,156 @@
+[
+  {
+    "id": "G5-2.3-P-01",
+    "parent": null,
+    "unit": "5.1",
+    "type": "practice",
+    "prompt": [
+      "把正方形校園畫在坐標紙上，範圍是 $[0,10]\\times[0,10]$。第二張縮圖可平移、旋轉或翻面。先對 $T(x,y)=(2+y/2,\\,1+x/2)$ 找出兩圖代表同一地點而又重疊的點，證明唯一。再把第一個 2 換成 8，結論如何改變？推廣至任意不等比例尺，分清無限平面和有限地圖。",
+      "A square campus occupies $[0,10]\\times[0,10]$. A smaller map may move, rotate or flip. Find and prove uniqueness of a point representing the same place in both positions for $T(x,y)=(2+y/2,\\,1+x/2)$. Replace the first 2 by 8. What changes? Generalize to unequal scales, distinguishing the plane from a finite map."
+    ],
+    "hint": [
+      "把同一點寫在等號兩邊。假如有兩個固定點，兩點間的距離會怎樣變？",
+      "Put the same point on both sides of an equation. How would the distance between two fixed points change?"
+    ]
+  },
+  {
+    "id": "G5-2.3-P-02",
+    "parent": null,
+    "unit": "5.1",
+    "type": "open",
+    "prompt": [
+      "展覽的長腳鳥模型高 12 cm，腿長 5 cm，質量 125 g。放大版用同樣材料，質量 1000 g。若是實心相似體，估計新高度和腿長。若兩者是等厚薄殼，改用表面積估算。甚麼量度能幫你選擇？哪些假設不宜套到活鳥身上？",
+      "A long-legged bird replica is 12 cm tall with 5 cm legs and mass 125 g. A larger replica of the same material weighs 1000 g. Predict height and leg length for geometrically similar solids. Then model both as thin shells of equal thickness using surface area. What measurement could help choose? Which assumptions could fail for living birds?"
+    ],
+    "hint": [
+      "把所有長度放大 s 倍。列一欄記面積，另一欄記體積。",
+      "Scale all lengths by s. Record area in one column and volume in another."
+    ]
+  },
+  {
+    "id": "G5-2.3-P-03",
+    "parent": null,
+    "unit": "5.1",
+    "type": "open",
+    "prompt": [
+      "動畫滑塊沿斜面下降。沿坡驅動力為 $mg\\sin\\theta$，摩擦力為 $\\mu mg\\cos\\theta$，阻力為 $cSv^2$，其中 S 是迎風面積，常數均正。列出能有正終速的條件。比較質量為 1 和 8 的兩塊在相同坡度及係數下的終速比。先假設等密度且幾何相似，再假設迎風面積固定。甚麼條件下不能用終速預測坡底速度？",
+      "An animated slider has downhill drive $mg\\sin\\theta$, sliding friction $\\mu mg\\cos\\theta$ and drag $cSv^2$, where S is frontal area and constants are positive. When can a positive terminal speed exist? Compare terminal speeds at masses 1 and 8 with common slope and coefficients. First assume similar shapes of equal density, then a fixed frontal area. When is terminal speed unsuitable for predicting speed at the bottom?"
+    ],
+    "hint": [
+      "終速時沿坡合力是多少？先保留 S，最後才代入面積與質量的關係。",
+      "What is the net downhill force at terminal speed? Substitute the mass-area relation last."
+    ]
+  },
+  {
+    "id": "G5-2.3-P-04",
+    "parent": null,
+    "unit": "5.1",
+    "type": "practice",
+    "prompt": [
+      "模擬熱盒每平方米的散熱功率相同。邊長 4 與 12 cm 的立方體六面都外露，較大的散熱功率是較小的多少倍？另有長 0.6 m 和 3 m 的相似不規則展品，外露比例相同。小件維持恆溫需 8 W，若補熱剛好抵消散熱，大件維持兩小時需多少 Wh？若大件外露比例只有小件的一半呢？",
+      "All exposed surfaces in a simulation lose the same power per square metre. Compare cubes of side 4 and 12 cm with all faces exposed. Two similar irregular exhibits are 0.6 m and 3 m long with equal exposed fractions. The small one needs 8 W to stay at constant temperature. If heating exactly offsets loss, how many Wh does the large one need for two hours? What if its exposed fraction is half the smaller one’s?"
+    ],
+    "hint": [
+      "分清長度比、面積比、功率比及時間，最後核對單位。",
+      "Separate length, area and power ratios from duration. Check units at the end."
+    ]
+  },
+  {
+    "id": "G5-2.3-P-05",
+    "parent": null,
+    "unit": "5.1",
+    "type": "open",
+    "prompt": [
+      "兩個恆溫互動玩偶幾何相似，長度比大比小為 3。小玩偶每日用 12 枚能量幣恆溫，另用 4 枚驅動內部裝置。假設每枚有效能量固定。只計恆溫時按表面積估計大玩偶的用幣量，並改寫成體積比的函數。再把裝置耗能設為正比於體積。若大玩偶每枚幣的有效能量只有小玩偶的 80%，兩項合計多少？說明由恆溫推論維持體重尚缺甚麼。",
+      "Two temperature-controlled toy figures are similar with length ratio 3 to 1. The smaller uses 12 energy tokens per day for heat and 4 more to run internal parts. Initially assume identical useful energy per token. Estimate heating alone for the larger by surface area, then express the ratio in terms of volume. Add a volume-proportional internal demand. If the larger receives only 80% as much useful energy per token, find its combined daily requirement. What would still be missing in an argument about maintaining body mass?"
+    ],
+    "hint": [
+      "先用小玩偶的一枚幣作能量單位。說明能量流和物質流各自要平衡甚麼。",
+      "Use the useful energy of one small-figure token as a unit. Separate energy balance from material balance."
+    ]
+  },
+  {
+    "id": "G5-2.3-P-06",
+    "parent": null,
+    "unit": "5.1",
+    "type": "open",
+    "prompt": [
+      "為展覽設計一個不用電的圓盤計算器。輸入道具長度 $10\\le L\\le25$ cm 及最大周長 $5\\le G\\le10$ cm。模型給質量 $M=LG^2/10$ g，L、G 代入厘米數值。設計一個可旋轉的連續刻度，另試有限格的直接查表盤。交圖、操作方法、量程和端點測試。以 (18,7.5) 及 (17.3,8.2) 試讀，目標相對誤差不超過 3%。討論刻度誤差。",
+      "Design a paper calculator for exhibit props. Enter length $10\\le L\\le25$ cm and maximum girth $5\\le G\\le10$ cm. Mass in grams follows $M=LG^2/10$ with inputs in cm. Design a rotating continuous scale and compare a finite lookup wheel. Supply a drawing, instructions, range and endpoint tests. Try (18,7.5) and (17.3,8.2) with a 3% relative error target. Discuss reading errors."
+    ],
+    "hint": [
+      "先把最小輸出當作一倍。轉一個角度再轉一次，會把兩次角度相加。想想哪種坐標能把乘積變成和。",
+      "Use the minimum output as one unit. Successive turns add angles. Which coordinate changes products into sums?"
+    ]
+  },
+  {
+    "id": "G5-2.3-P-07",
+    "parent": null,
+    "unit": "5.1",
+    "type": "open",
+    "prompt": [
+      "兩條道具質量規則是 $A=L^3/40$ 和 $B=LG^2/10$。以下為合成紀錄（長 cm，周長 cm，質量 g）。先只用 (10,5,25)、(20,10,200)、(30,15,675) 討論兩式的便利、形狀假設和量度誤差。保留 (20,12,286)、(20,8,130) 作驗證。先寫預測，再看讀數比較平均絕對誤差。若只能量一次長度，建議會否改變？",
+      "Two prop mass rules are $A=L^3/40$ and $B=LG^2/10$. Synthetic records give length in cm, girth in cm and mass in grams. Use only (10,5,25), (20,10,200) and (30,15,675) to discuss convenience, shape assumptions and measurement errors. Reserve (20,12,286) and (20,8,130) for validation. Write predictions before reading the outcomes and compare mean absolute error. What changes if only length can be measured?"
+    ],
+    "hint": [
+      "先檢查三件道具的周長與長度之比。找到能令兩式分歧的外形。",
+      "Examine the three girth-to-length ratios. Identify a shape that separates the rules."
+    ]
+  },
+  {
+    "id": "G5-2.3-P-08",
+    "parent": null,
+    "unit": "5.1",
+    "type": "practice",
+    "prompt": [
+      "設 L 和 G 均為正，用同一長度單位，$A=aL^3$、$B=bLG^2$，a、b 固定為正。求兩式相等的充要條件。取 $a=1/40$、$b=1/10$ 時，同時放大 L 和 G 會改變相等性嗎？若 G 保持不變而 L 加倍呢？說明「兩式同為三次」是否足夠。",
+      "With positive L and G in the same length unit, set $A=aL^3$ and $B=bLG^2$ for fixed positive a and b. Find a necessary and sufficient condition for equality. For $a=1/40$ and $b=1/10$, does scaling both dimensions preserve equality? What if L doubles at fixed G? Is having degree three sufficient?"
+    ],
+    "hint": [
+      "先寫 B 除以 A。分清共同放大與只改一個方向。",
+      "Form B divided by A. Separate uniform scaling from a change along one dimension."
+    ]
+  },
+  {
+    "id": "G5-2.3-P-09",
+    "parent": null,
+    "unit": "5.1",
+    "type": "comprehensive",
+    "prompt": [
+      "四個展品模型都在長 20 cm、最大周長 10 cm 時預測質量 200 g。取 $x=L/20$、$y=G/10$，比較 $A=200x^3$、$B=200xy^2$、$C=200x^2y$、$D=200y^3$。每一式用哪個尺寸代表哪幾個方向？何時四式相等？先看校準組 (10,5,25)、(20,10,200)、(30,15,675)，再預測測試組 (15,10,151)、(24,10,239)、(25,8,164)、(10,10,104)。每列為 (L,G,M)，長度用 cm、質量用 g。交一份含下列推導、逐點預測、誤差圖、量度敏感度和建議的報告。數據為合成。",
+      "Four exhibit models predict 200 g at length 20 cm and maximum girth 10 cm. With $x=L/20$ and $y=G/10$, compare $A=200x^3$, $B=200xy^2$, $C=200x^2y$ and $D=200y^3$. Which dimensions represent the three directions in each rule? When do all four agree? Study calibration cases (10,5,25), (20,10,200), (30,15,675), then predict test cases (15,10,151), (24,10,239), (25,8,164), (10,10,104). Each triple gives (L,G,M) in cm, cm and g. Submit the derivations below, point predictions, an error plot, measurement sensitivity and a recommendation. All data are synthetic."
+    ],
+    "hint": [
+      "用同一組測試點和同一把誤差尺。把只改 G 的測量誤差與真正改變外形分開。",
+      "Use the same test cases and error metric. Separate an error in measuring G from a real change of shape."
+    ]
+  },
+  {
+    "id": "G5-2.3-P-09-a",
+    "parent": "G5-2.3-P-09",
+    "unit": "5.1",
+    "type": "practice",
+    "prompt": [
+      "用位置 s 表示展品由一端量起的距離，連續截面面積為 $A(s)$。把全長 20 cm 的展品切成四個等厚切片，四片的平均截面分別為 6、12、14、8 cm²，計算體積及全長平均截面。再用積分中值定理解釋為何存在一個截面等於平均值。未學積分可先用最小和最大截面面積夾住平均面積，再利用連續函數會取遍中間值的性質。",
+      "Let $A(s)$ be continuous cross-sectional area at distance s from one end. Start with four equally thick slices over 20 cm with mean areas 6, 12, 14 and 8 cm². Compute volume and overall mean area. Then use the integral mean value theorem to explain why some section has that mean area. If integration is new, first bound the mean by the smallest and largest areas, then use the fact that a continuous function takes every intermediate value."
+    ],
+    "hint": [
+      "先把每片的平均面積乘厚度，再以全長除總體積。平均值和取到它的位置是否同一概念？",
+      "Multiply each mean by its thickness, then divide total volume by length. Is an average the same as its location?"
+    ]
+  },
+  {
+    "id": "G5-2.3-P-09-b",
+    "parent": "G5-2.3-P-09",
+    "unit": "5.1",
+    "type": "practice",
+    "prompt": [
+      "若平均截面為 $cG^2$，密度 $\\rho$ 固定，從體積推出質量公式。取 $c=0.05$、$\\rho=2$ g/cm³，與四個模型對照。若只知道最大周長，為何仍需檢查 c 是否固定？",
+      "Suppose mean area is $cG^2$ and density $\\rho$ is constant. Derive the mass law from volume. With $c=0.05$ and $\\rho=2$ g/cm³, identify the matching model. Why must c still be checked if maximum girth is known?"
+    ],
+    "hint": [
+      "先檢查 c 的單位。比較兩端尖削程度不同的展品。",
+      "Check the units of c. Compare exhibits with different taper at their ends."
+    ]
+  }
+]

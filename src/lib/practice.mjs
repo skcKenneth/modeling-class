@@ -23,13 +23,17 @@ for(const t of tasks){
 export function descendants(t){return (parts.get(t.id)||[]).flatMap(child=>[child,...descendants(child)])}
 // Hide only the measured outcomes during prediction. Keep all inputs visible.
 // The measurements are student data, independent of hints and teacher solutions.
-const reservedRows={'G5-2.1-P-12':1,'G5-2.1-P-17':3}
+// [calibration rows, test rows]. Both languages must carry the same ordered triples.
+const reservedRows={
+ 'G5-2.1-P-12':[3,1], 'G5-2.1-P-17':[4,3],
+ 'G5-2.3-P-07':[3,2], 'G5-2.3-P-09':[3,4]
+}
 function splitObservations(t){
- const n=reservedRows[t.id]
- if(!n)return t
+ if(!reservedRows[t.id])return t
+ const [train,n]=reservedRows[t.id]
  const triples=/\((\d+),(\d+),(\d+)\)/g
  const all=t.prompt.map(s=>Array.from(s.matchAll(triples),m=>m[0]))
- if(all[0].length!==n+(n===1?3:4)||all[0].join()!==all[1].join())throw Error('Check observation pairs '+t.id)
+ if(all[0].length!==n+train||all[0].join()!==all[1].join())throw Error('Check observation pairs '+t.id)
  const holdout=all[0].slice(-n)
  const prompt=t.prompt.map(s=>{
    let index=0

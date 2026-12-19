@@ -1,0 +1,324 @@
+[
+  {
+    "id": "J-06.T-Q01",
+    "parent": null,
+    "unit": "4.1",
+    "type": "practice",
+    "prompt": [
+      "動畫社有 9,000 點可分割的虛擬點券。每月先增加當時餘額的 1%，再於月底花 500 點。若不足便花清餘額並停止。建立遞推，列出每個完整年度末的餘額，找首次不足的月份及缺額。若要剛好支付 36 次，每月規則不變，至少應由多少點開始？",
+      "An animation club starts with 9,000 divisible virtual credits. Each month the balance grows by 1%, then 500 credits are spent at month end. If insufficient, spend the remainder and stop. Build a recurrence, report the balance after each full year and find the first short month and its shortfall. What minimum start funds exactly 36 full payments under this rule?"
+    ],
+    "hint": [
+      "先算一個月。求最低初值時，試由最後一次花完後的零餘額倒推。",
+      "Calculate one month. For the minimum start, work backwards from zero just after the final payment."
+    ]
+  },
+  {
+    "id": "J-06.T-Q02",
+    "parent": null,
+    "unit": "4.1",
+    "type": "practice",
+    "prompt": [
+      "一個校史展覽的虛擬時鐘由 100% 開始，每 18 個月剩下一半標記。與時鐘同時啟動的動畫現只剩 6% 標記。建立逐月等比模型，分別估計連續插值的月數和第一次不多於 6% 的整月。若動畫較遲啟動，還能照搬時鐘年齡嗎？",
+      "A virtual clock in a school history display starts at 100% and halves its markers every 18 months. An animation started at the same time has 6% of its markers left. Model the clock with a constant monthly factor. Estimate the elapsed months by continuous interpolation and the first whole month at or below 6%. Could the clock's age be assigned to an animation started later?"
+    ],
+    "hint": [
+      "每月保留比例連乘 18 次後應是多少？先說明時鐘與動畫應遵守甚麼共同規則。",
+      "What should 18 monthly retention factors multiply to? State the rule the clock and animation must share."
+    ]
+  },
+  {
+    "id": "J-06.T-Q03",
+    "parent": null,
+    "unit": "4.1",
+    "type": "practice",
+    "prompt": [
+      "校刊的模擬畫面有 200 格，起初平均每格有 10 個雜點。每天移走一格當日開始時平均含量的雜點，換入含 a 個雜點的一格，然後均分全畫面的雜點。a=1 時列表記錄一年內每隔 30 天的平均值，一年按 360 天。何日末首次不多於 2？如可由第一天起改用另一個非負常數 a，求使第 360 天末達標的最大值。",
+      "A simulated newsletter panel of 200 cells starts with an average of 10 specks per cell. Each day remove one cell carrying the opening mean, insert a cell with a specks and redistribute specks evenly. With a=1, tabulate the mean every 30 days over a 360-day year. At which day end does it first reach 2 or less? Find the largest constant nonnegative a that would meet the target by day 360 if used from day one."
+    ],
+    "hint": [
+      "總數減少一格的舊平均，再加一格的輸入。逐日更新連續 30 天與每 30 天更新一次有甚麼分別？",
+      "Subtract one old mean and add one input to the total. Compare 30 daily updates with a single 30-day update."
+    ]
+  },
+  {
+    "id": "J-06.T-Q04",
+    "parent": null,
+    "unit": "4.1",
+    "type": "practice",
+    "prompt": [
+      "遊戲的光標每拍保留亮度的 80%，要求每次讀數大於 16 且不超過 70。若該拍會補光，先讀取衰減後的亮度，補光後再讀一次。所有數值均為可分割的遊戲點數。",
+      "A game cursor retains 80% of its brightness per beat. Every reading must exceed 16 and be at most 70. On a recharge beat, read the level after fading and then again after recharging. All quantities are divisible game points."
+    ],
+    "hint": [
+      "把同一拍的前後兩次讀數分欄記錄。",
+      "Record the two readings on a recharge beat in separate columns."
+    ]
+  },
+  {
+    "id": "J-06.T-Q04-P01",
+    "parent": "J-06.T-Q04",
+    "unit": "4.1",
+    "type": "practice",
+    "prompt": [
+      "由亮度 60 開始，不補光。列出模型，找出第一個不符合要求的整拍。",
+      "Start at 60 with no recharge. Write the model and find the first noncompliant whole beat."
+    ],
+    "hint": [
+      "逐次乘相同因子，檢查嚴格不等式。",
+      "Multiply by the same factor and check the strict inequality."
+    ]
+  },
+  {
+    "id": "J-06.T-Q04-P02",
+    "parent": "J-06.T-Q04",
+    "unit": "4.1",
+    "type": "practice",
+    "prompt": [
+      "仍從 60 開始。每隔固定整拍加相同點數，使每次補光後恰好回到 60。找出可用的最長間隔及所需點數，證明不限週期都合格。",
+      "Again start at 60. Add a fixed amount at a constant whole-beat interval to return to 60 each time. Find the longest permissible interval and recharge amount. Prove compliance indefinitely."
+    ],
+    "hint": [
+      "最暗的一刻在哪裏？補光前的讀數也要合格。",
+      "Locate the dimmest instant. The pre-recharge reading also counts."
+    ]
+  },
+  {
+    "id": "J-06.T-Q05",
+    "parent": null,
+    "unit": "4.2",
+    "type": "open",
+    "prompt": [
+      "模擬拼圖的亮區面積 x 介乎 0 和 120 格。小於 20 時會縮小，大於 20 而小於 120 時會擴大，0、20、120 都保持不變。設計兩種逐拍更新規則，一種增量隨到三個平衡點的距離乘積變化，另一種分段處理。比較初值 10、20、30、100 和速度參數 r=0.5、1 的首 20 拍，並說明長期行為。面積可分割。",
+      "The lit area x of a simulated puzzle lies between 0 and 120 cells. It shrinks below 20 and grows between 20 and 120. Values 0, 20 and 120 stay fixed. Design two updates, one with a signed change proportional to the product of distances to the three equilibria, the other piecewise. Compare the first 20 beats from 10, 20, 30 and 100 with speed r=0.5 and 1. Discuss long-run behaviour. Area is divisible."
+    ],
+    "hint": [
+      "先畫增量的正負，再確認一步不會跨出範圍。比較兩種模型時固定初值與拍數。",
+      "Sketch signs of the change, then prevent a step from leaving the range. Match starts and horizons across models."
+    ]
+  },
+  {
+    "id": "J-06.T-Q06",
+    "parent": null,
+    "unit": "4.3",
+    "type": "comprehensive",
+    "prompt": [
+      "兩款校園貼圖爭取版面，初始曝光指數為 x=12、y=8，可分割。甲模型假設各自每週增長 20%，互相競爭令兩者的增量各減 kxy，k 取 0.02 或 0.01。乙模型假設下一週共有 80 點，依 ax 與 y 的比例分配，a 取 1.2、1 或 0.8。寫報告比較首 20 週、平衡及長期走勢。甲一旦算出負值，記錄首次異常並停止。若只看見一款長期佔據版面，哪個機制能解釋？設計一次可區分的觀測。",
+      "Two school sticker sets compete for display space. Divisible exposure indices start at x=12 and y=8. Model A gives each a 20% weekly increase minus kxy from each increment, with k=0.02 or 0.01. Model B allocates 80 points next week in proportion to ax and y, with a=1.2, 1 or 0.8. Report the first 20 weeks, equilibria and long-run behaviour. In A record the first negative result and stop if it occurs. Which mechanism could explain one design eventually dominating? Propose a discriminating observation."
+    ],
+    "hint": [
+      "甲先看兩者的差，乙先看兩者的比。把總量也列在圖旁。",
+      "Track a difference in A and a ratio in B. Report totals beside your graphs."
+    ]
+  },
+  {
+    "id": "J-06.T-Q07",
+    "parent": null,
+    "unit": "4.1",
+    "type": "practice",
+    "prompt": [
+      "虛擬畫廊有 80 點可用展示額度。每週先乘固定因子 1.02、1.01 或 0.95，再扣固定 h 點。餘額最低截為零。額度可以分割，初始為第 0 週。",
+      "A virtual gallery has 80 divisible display credits at week 0. Each week multiply by a fixed factor of 1.02, 1.01 or 0.95, then deduct a fixed h credits. Floor the result at zero."
+    ],
+    "hint": [
+      "畫一張只有週數、扣減前和扣減後的表，先填兩週。",
+      "Make a table of week, before deduction and after deduction. Fill two weeks first."
+    ]
+  },
+  {
+    "id": "J-06.T-Q07-P01",
+    "parent": "J-06.T-Q07",
+    "unit": "4.1",
+    "type": "practice",
+    "prompt": [
+      "取 h=0。用 Python 在同一張圖上畫第 0 至 25 週的三條曲線，列出第 25 週額度並描述長期方向。",
+      "Set h=0. Plot all three paths for weeks 0 to 25 on one Python chart. Report week 25 credits and each long-run direction."
+    ],
+    "hint": [
+      "可先試按因子連乘，再以冪次獨立檢查。",
+      "Multiply repeatedly, then check with powers."
+    ]
+  },
+  {
+    "id": "J-06.T-Q07-P02",
+    "parent": "J-06.T-Q07",
+    "unit": "4.1",
+    "type": "practice",
+    "prompt": [
+      "分別取 h=3 及 h=1。三種因子下會否用盡？若會，找出首次用盡的週數。若不會，說明長期走勢。此問不限於 25 週。",
+      "For h=3 and h=1, does each of the three factors lead to depletion? Find the first empty week if any. Otherwise explain the long-run behaviour. This part extends beyond week 25."
+    ],
+    "hint": [
+      "先求未截零規則的平衡，並比較初值。檢查相鄰兩週。",
+      "Find the equilibrium of the unclipped update and compare with the start. Check adjacent weeks."
+    ]
+  },
+  {
+    "id": "J-06.T-Q07-P03",
+    "parent": "J-06.T-Q07",
+    "unit": "4.1",
+    "type": "practice",
+    "prompt": [
+      "現在只採用 0.95，取消扣減，改為每週乘完後補入固定 b 點。要使額度趨近 60，b 應取多少？驗證初值稍有誤差時也可達到同一極限。",
+      "Use only 0.95 and remove the deduction. Instead add a constant b after each multiplication. What value of b makes the balance approach 60? Verify the limit under a small starting error."
+    ],
+    "hint": [
+      "把新餘額和舊餘額各減去目標值。",
+      "Subtract the target from both new and old balances."
+    ]
+  },
+  {
+    "id": "J-06.T-Q08",
+    "parent": null,
+    "unit": "4.3",
+    "type": "practice",
+    "prompt": [
+      "模擬遊戲有可分割的任務量 x 和處理能力 y，每輪同時更新。x 的每輪相對增幅為 $0.08-a y$，y 的相對增幅為 $-0.10+b x$。預設 $a=b=0.002$。寫出聯立差分式，為前三個情境分別畫出第 0 至 50 輪兩變量的曲線並比較。",
+      "A simulation tracks divisible work x and processing capacity y. Both update simultaneously. Their fractional changes per round are $0.08-a y$ for x and $-0.10+b x$ for y. Default $a=b=0.002$. Write coupled updates. In the first three scenarios plot both quantities for rounds 0 through 50 and compare."
+    ],
+    "hint": [
+      "每輪先保留兩個舊值。先想增加工作量會令下輪的處理能力增加還是減少。",
+      "Keep both old values at the start of a round. Decide how extra work affects next-round capacity."
+    ]
+  },
+  {
+    "id": "J-06.T-Q08-P01",
+    "parent": "J-06.T-Q08",
+    "unit": "4.3",
+    "type": "practice",
+    "prompt": [
+      "由 $(45,30)$ 開始。手算第一輪，畫圖後標出第 50 輪的值。",
+      "Start at $(45,30)$. Work out round one by hand, plot and mark the values at round 50."
+    ],
+    "hint": [
+      "用第一輪系數的正負判斷兩量初期方向。",
+      "Use the signs of the first fractional changes to anticipate directions."
+    ]
+  },
+  {
+    "id": "J-06.T-Q08-P02",
+    "parent": "J-06.T-Q08",
+    "unit": "4.3",
+    "type": "practice",
+    "prompt": [
+      "保持係數，改從 $(45,50)$ 開始。哪個量的初始方向改變？比較第 50 輪。",
+      "Keep the coefficients and start from $(45,50)$. Which initial direction changes? Compare round 50."
+    ],
+    "hint": [
+      "用相同的坐標範圍畫兩圖。",
+      "Use matching axis ranges for the first two plots."
+    ]
+  },
+  {
+    "id": "J-06.T-Q08-P03",
+    "parent": "J-06.T-Q08",
+    "unit": "4.3",
+    "type": "practice",
+    "prompt": [
+      "沿用 $(45,50)$，改為 $a=0.0016,b=0.0025$。畫圖並比較第 50 輪，說明這次不能單獨歸因於 a 或 b 的原因。",
+      "Keep $(45,50)$ and use $a=0.0016,b=0.0025$. Plot and compare round 50. Why is attribution to a or b alone unwarranted?"
+    ],
+    "hint": [
+      "另列一組只改 a 的結果作檢查。",
+      "Include one check changing only a."
+    ]
+  },
+  {
+    "id": "J-06.T-Q08-P04",
+    "parent": "J-06.T-Q08",
+    "unit": "4.3",
+    "type": "practice",
+    "prompt": [
+      "求兩組係數在非負象限的全部平衡點及局部穩定性。以微小偏差的更新或等價方法論證。",
+      "Find all equilibria in the nonnegative quadrant for both coefficient sets. Justify local stability or instability by tracking small errors or an equivalent method."
+    ],
+    "hint": [
+      "先分開零量與兩量皆正的情況。代入平衡加偏差，保留一次項。",
+      "Separate zero coordinates from positive ones. Substitute equilibrium plus an error and keep first-order terms."
+    ]
+  },
+  {
+    "id": "J-06.T-Q09",
+    "parent": null,
+    "unit": "4.3",
+    "type": "open",
+    "prompt": [
+      "展覽遊戲有 240 格素材容量。庫存 x 每回合自然增加 $0.5x(1-x/240)$，另有 y 單位工具。令 $u=x/240$。每回合每單位工具耗用 $2f(u)$ 格素材，工具自身流失 60% 並按舊工具量的 $bf(u)$ 比例補回。兩量可分割，同步更新。比較 $f(u)=u$ 和 $f(u)=2u/(1+u)$，預設 b=1。",
+      "A display game has capacity for 240 material cells. Inventory x gains $0.5x(1-x/240)$ naturally per round. There are y tool units. Let $u=x/240$. Each tool uses $2f(u)$ cells per round. Tools lose 60% and gain a fraction $bf(u)$ of their old amount. Both variables are divisible and updated simultaneously. Compare $f(u)=u$ and $f(u)=2u/(1+u)$ with default b=1."
+    ],
+    "hint": [
+      "先列滿庫、空庫和半庫時的消耗與補回，留意補回所用的基數。",
+      "Tabulate usage and replenishment at full, empty and half stock. Identify the base for the gain."
+    ]
+  },
+  {
+    "id": "J-06.T-Q09-P01",
+    "parent": "J-06.T-Q09",
+    "unit": "4.3",
+    "type": "practice",
+    "prompt": [
+      "工具初值都是 20，庫存分別為 80 和 240。就兩模型比較前 50 輪，列出第 1、10、50 輪及正平衡，檢查有效範圍。",
+      "Start with 20 tools and either 80 or 240 inventory cells. Compare both models for 50 rounds. Give rounds 1, 10 and 50 and the positive equilibrium. Check validity."
+    ],
+    "hint": [
+      "平衡時補回的工具量必須剛好抵銷流失。",
+      "At equilibrium, replenishment exactly offsets loss."
+    ]
+  },
+  {
+    "id": "J-06.T-Q09-P02",
+    "parent": "J-06.T-Q09",
+    "unit": "4.3",
+    "type": "practice",
+    "prompt": [
+      "改為 b=0.8，重做比較。舉一個對機制敏感的結果，並提出一個能分辨模型的測試。",
+      "Change b to 0.8 and repeat. Identify a mechanism-sensitive result and propose a discriminating test."
+    ],
+    "hint": [
+      "檢查第 50 輪與平衡的距離，再選一個兩函數相差較大的輸入。",
+      "Inspect distances from equilibrium at round 50. Choose an input where the response functions separate."
+    ]
+  },
+  {
+    "id": "J-06.T-Q10",
+    "parent": null,
+    "unit": "4.1",
+    "type": "practice",
+    "prompt": [
+      "模擬遊戲借用 1,200 點，限 24 個月清還。每期按期初欠額加費，期末歸還。規則一是每期歸還總點數相等，規則二是每期歸還本金相等，另付該期費用。月付費率為 1%，年付只在年末結算，年費率按 12% 計。逐年比較兩種規則下月付合計與年付額，並比較總額。若把年率改為每月複合的等效年率，結論有何改變？",
+      "A game lends 1,200 credits for 24 months. Apply a fee to the opening balance and pay at period end. Rule one uses equal total payments. Rule two returns equal principal plus the current fee. Monthly payments use 1% per month. Yearly payments settle only at each year end with a rate of 12%. For both rules compare each year's sum of monthly payments with the annual payment and compare grand totals. What changes with the effective annual rate from monthly compounding?"
+    ],
+    "hint": [
+      "先為任意期數及每期費率寫一次公式。比較時對齊同一年，最後才取整。",
+      "Write one formula for any period count and rate. Match the same year and round only at the end."
+    ]
+  },
+  {
+    "id": "J-06.T-Q11",
+    "parent": null,
+    "unit": "5.1",
+    "type": "practice",
+    "prompt": [
+      "一個立體像素展品的畫面亮度比為 $B/B_0=F(c,dr^3/V)$。其中 c、d 是正的無量綱設定，r 是顯示半徑，V 是參考體積。縮圖保持 $B_0,c,d$ 不變，V 變成原來的 8/27。應把 r 乘多少，才能不管 F 的具體形式都保持亮度？若只知道某次亮度相等，是否足以反推出該倍率？",
+      "A voxel exhibit uses brightness ratio $B/B_0=F(c,dr^3/V)$. Settings c and d are positive and dimensionless. Radius r is a display length and V a reference volume. A thumbnail keeps $B_0,c,d$ fixed and changes V by a factor of 8/27. How should r scale to preserve brightness for every F? Does a single observed brightness match suffice to infer this factor?"
+    ],
+    "hint": [
+      "先檢查每個輸入的單位，再想一個多個輸入得到同一輸出的函數。",
+      "Check the units of each argument. Think of a function with multiple inputs giving the same output."
+    ]
+  },
+  {
+    "id": "J-06.T-Q12",
+    "parent": null,
+    "unit": "4.3",
+    "type": "comprehensive",
+    "prompt": [
+      "社團按學年管理四級導師。春季各級每人帶來 1、2、2、1 名新生，其中一半可晉級。秋初選留部分合資格新生作一級，原一至三級依次有全部、3/4、2/3 升往下一級，未晉級者和原四級離開。沒有外援，要求每級整數人數年年相同。春夏所有新生參與，秋冬只計新一屆導師。四季各 8 週，每週場地額度依春夏秋冬為 480、820、180、0 點。導師每人每週依次用 2、1、1、2 點，新生依次用 1、2、0、0 點。每季先滿足當季需求，未用點數作廢，只有指定季節的餘額可存到冬季，屆時只剩 80%，點數可分割。甲只可存夏季，乙可存夏秋兩季。寫報告求兩案最大穩定導師總數、每級人數、每年選留人數與冬季所需存量。再試無損儲存，指出瓶頸。",
+      "A school club has four mentor levels. In spring each mentor recruits 1, 2, 2 or 1 newcomers respectively. Half the newcomers qualify to advance. At the start of autumn some eligible newcomers enter level one. All, 3/4 and 2/3 of the old first three levels respectively advance one level. Those who do not advance and the old fourth level leave. No outside recruits enter. Require identical integer counts by level each year. All newcomers participate in spring and summer. Only the new mentor cohort counts in autumn and winter. Each season lasts 8 weeks. Weekly space credits in spring, summer, autumn and winter are 480, 820, 180 and 0. Weekly use per mentor is 2, 1, 1 and 2, and per newcomer 1, 2, 0 and 0. Meet local needs first. Unused credits expire except that surpluses in permitted seasons can be carried to winter at 80% retention. Credits are divisible. Plan A stores only in summer. Plan B stores in summer and autumn. Find the largest steady mentor total, counts by level, annual retention of newcomers and required winter reserve under each plan. Write a report and repeat with lossless storage to identify bottlenecks."
+    ],
+    "hint": [
+      "用一級人數表示其餘三級。先列每週需求，再把冬季收到的點數換成較早時要存入的總點數。",
+      "Express the other levels in terms of level one. List weekly needs, then convert winter receipts into the total deposit required earlier."
+    ]
+  }
+]
