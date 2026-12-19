@@ -92,6 +92,8 @@ Use with Lecture {uid}. Review its notation and definitions first. The numbers a
 Press Shift + Enter from the top. Start with the defaults. After changing a parameter, rerun that cell and all cells below. For a NameError, restart the kernel and run all cells. Plotting requires Matplotlib. No data files are needed.''')
     part('prediction',1,'先作預測','Predict',e['predict'])
     code('prediction-log','# 在引號內記下預測 / Write a prediction inside the quotes\nprediction = ""')
+    if 'provenance' in e:
+        md('provenance','**資料範圍及來源 · Data scope and provenance**\n\n'+pair(e['provenance']))
     part('reference',2,'重現講義算例','Reproduce the example',l['lab'])
     code('reference-code',l['code'])
     md('reference-reading',pair(e['baseline']))

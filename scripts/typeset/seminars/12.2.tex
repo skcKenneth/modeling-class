@@ -1,0 +1,38 @@
+\Cue{例一再探　怎樣證明兩串數字只屬一格？}{How can two digit groups belong to one cell?}
+\Pair{回到香港漁農自然護理署 2023--24 年度開支預算答覆 EEB(F)054(a) 第 121 頁。沿魚類統營處市場吞吐量一行找到 2018 年欄，先辨認原欄格的範圍。空格分開了數字中的千位組，該格的單位是噸。只有確認原來是一格，才可在工作副本中刪除空格。}{Return to page 121 of Hong Kong AFCD's 2023--24 Estimates reply EEB(F)054(a). Follow the Fish Marketing Organization market throughput row to the 2018 column and identify the original cell boundaries. The space groups thousands within the number, measured in tonnes. Confirming the single cell justifies removing the space in the working copy.}
+\begin{center}
+\small\setlength{\tabcolsep}{7pt}
+\begin{tabular}{l l}
+\toprule
+欄位 / Field & 工作副本中的紀錄 / Working record\\
+\midrule
+來源 / Source & EEB(F)054(a), p.\ 121\\
+指標 / Indicator & 市場吞吐量 / Market throughput\\
+年份 / Year & 2018\\
+原文 / Raw text & \texttt{43 825}\\
+數值與單位 / Value and unit & 43825 t\\
+處理 / Transformation & 合併同格的數字 / Join groups in one cell\\
+\bottomrule
+\end{tabular}
+\end{center}
+\Pair{同一份表內可用「指標、年份」定位一格。若合併多份表，就另加來源與版本。兩位同學輸入同一格時，先比較兩次輸入，確定一致後保留一列分析值及兩筆輸入紀錄。若一份寫成 43825，另一份寫成 43852，應回原頁核對，取平均會產生一個表內從未出現的數。}{Within one table, indicator and year locate a cell. Add source and version when combining tables. If two students enter the same cell, compare their entries. On agreement keep one analytical row and both input records. If one says 43825 and the other 43852, return to the page. Averaging would create a number absent from the table.}
+\Pair{這五年數字描述指定市場。若要推算全地區總量 $T$，還要知道同一指標和時段的覆蓋比例 $p$。在 $m=pT$ 中只知道市場量 $m$，不同的 $p$ 可以配上不同的 $T$。這項推算應另開欄位，保留所用假設。}{The five annual figures describe specified markets. A regional total $T$ would require a coverage share $p$ for the same indicator and period. In $m=pT$, knowing the market amount $m$ alone allows different values of $T$ for different shares. Store any such estimate separately with its coverage assumption.}
+\Cue{例二再探　先填兩個預測格才揭開答案}{Fill both forecasts before revealing outcomes}
+\Pair{此處切換到模擬銷量，單位是箱。第三週結束時只見過 12、15、18 箱。若要當下同時訂好第四及第五週的貨，用最近值作固定基準，就應先把兩格都填 18。}{Switch now to simulated sales in boxes. At the end of week three the only observations are 12, 15 and 18. If both weeks four and five must be ordered now, a fixed last-value baseline enters 18 in both forecast cells before seeing either outcome.}
+\begin{center}
+\small\setlength{\tabcolsep}{6pt}
+\begin{tabular}{c r r r r}
+\toprule
+週 / Week & 觀察 / Actual & 預測 / Forecast & 殘差 / Residual & 絕對值 / Magnitude\\
+\midrule
+4 & 20 & 18 & $20-18=2$ & 2\\
+5 & 13 & 18 & $13-18=-5$ & 5\\
+\bottomrule
+\end{tabular}
+\end{center}
+\Pair{兩筆絕對誤差平均為 $(2+5)/2=3.5$ 箱。若在看到第四週後才能下第五週訂單，便可把第二個預測改成 20，第二個殘差變成 $13-20=-7$ 箱。這是新的滾動預測試驗，應另列結果，保留原先在第三週作的兩個預測。}{The two absolute errors average $(2+5)/2=3.5$ boxes. If the second order is placed after observing week four, its forecast can be updated to 20. Its residual becomes $13-20=-7$ boxes. Record this as a separate rolling trial and retain both original forecasts made at week three.}
+% LAB
+\Cue{程式追蹤　回到原表的五個年度數值}{Return to five annual values from the source table}
+\Pair{\texttt{raw} 保留原表五個市場數值的文字。清單中的 \texttt{s.replace(" ", "")} 在工作字串中移走普通空格，再由 \texttt{int} 轉成整數。這段程式假設每個字串已核實屬同一格。遇到空白值或其他分隔符，先標記待查，避免直接合併未知欄。}{The list \texttt{raw} keeps the five market values as source text. The expression \texttt{s.replace(" ", "")} removes ordinary spaces in a working string and \texttt{int} converts it to an integer. The code assumes each string has already been traced to one cell. Flag blanks and unfamiliar separators for review before combining fields.}
+\Pair{Python 從 0 編號。\texttt{cut = 3} 把索引 0、1、2 留作訓練，\texttt{values[cut - 1]} 就是 2020 年的 39520 噸。迴圈只跑 $i=3,4$，由 $2018+i$ 還原年份。首筆殘差 $39850-39520=330$ 噸，次筆 $35672-39520=-3848$ 噸。}{Python uses zero-based indexing. With \texttt{cut = 3}, indices 0, 1 and 2 are for training. Thus \texttt{values[cut - 1]} gives 39520 tonnes for 2020. The loop runs only for $i=3,4$, recovering each year as $2018+i$. Residuals are $39850-39520=330$ tonnes and $35672-39520=-3848$ tonnes.}
+\Pair{圖上保留正負號，\texttt{errors.append(abs(error))} 則收集 330 和 3848，故末行為 \texttt{MAE 2089.0}。若改用訓練平均，先手算前三年合計 $126055$ 噸，核對程式切片有否誤含 2021 年。兩次比較均應以同一批兩年資料計分。}{Plot signed residuals, while \texttt{errors.append(abs(error))} collects 330 and 3848. The final line is \texttt{MAE 2089.0}. When testing a training mean, first total the three training years by hand to get $126055$ tonnes and check the slice excludes 2021. Score both trials on the same two years.}

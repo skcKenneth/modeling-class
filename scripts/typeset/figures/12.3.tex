@@ -1,0 +1,27 @@
+\begin{tikzpicture}[font=\small\sffamily,text=Ink,>=stealth]
+\begin{scope}[x=.156cm,y=.157cm]
+ \foreach \v in {0,8,16,24}{
+   \draw[Rule] (20,\v)--(62,\v);
+   \node[left] at (20,\v){\v};
+ }
+ \draw[Ink,->] (20,0)--(63,0);
+ \draw[Ink,->] (20,0)--(20,26.8);
+ \foreach \v in {20,30,40,50,60}{
+   \draw[Ink] (\v,0)--(\v,-.55) node[below]{\v};
+ }
+ \draw[Tone,densely dashed,thick] (40,0)--(40,16);
+ \draw[Ink,very thick] plot[domain=20:60,samples=41,variable=\u] (\u,{.5*\u*(1-\u/200)});
+ \draw[Accent,very thick,dashed] (20,16)--(60,16);
+ \draw[Tone,very thick,dotted] (20,8)--(60,24);
+ \fill[Ink] (40,16) circle (2.7pt);
+ \node[above left] at (40,16.7){$(40,16)$};
+ \node[rotate=90] at (12.1,13.1){速率 / Rate (t/year)};
+ \node[below] at (40,-3.25){模擬存量 / Simulated stock (t)};
+\end{scope}
+\draw[Ink,very thick] (10.56,3.61)--(11.48,3.61);
+\node[anchor=west,align=left] at (11.6,3.61){自然增長 / Growth\\$0.5N(1-N/200)$};
+\draw[Accent,very thick,dashed] (10.56,2.14)--(11.48,2.14);
+\node[anchor=west,align=left] at (11.6,2.14){定額 / Fixed quota\\$h=16$};
+\draw[Tone,very thick,dotted] (10.56,.67)--(11.48,.67);
+\node[anchor=west,align=left] at (11.6,.67){定強度 / Fixed effort\\$EN=0.4N$};
+\end{tikzpicture}

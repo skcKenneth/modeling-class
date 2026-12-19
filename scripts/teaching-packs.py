@@ -155,7 +155,7 @@ def notes(l):
     add(pair(l['capstone']['prompt']))
     add('\\Working\n')
     # Keep the short final hints together when they would otherwise be split.
-    add('\\clearpage\n' if l['id'] in {'4.1','4.3','4.4'} else '\\Needspace{62mm}\n')
+    add('\\clearpage\n' if l['id'] in {'4.1','4.3','4.4','11.1','11.4'} else '\\Needspace{62mm}\n')
     head('習題提示','Hints')
     for typ in ['now','later','repair','stretch']:
         for k,c in enumerate(l['concepts'],1):

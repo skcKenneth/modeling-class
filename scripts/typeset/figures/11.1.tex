@@ -1,0 +1,22 @@
+\begin{tikzpicture}[font=\small\sffamily,text=Ink]
+\node at (5.25,3.63){晴天 / Dry \quad $7/10$};
+\node at (10.13,3.63){雨天 / Rain \quad $3/10$};
+\foreach \i in {1,...,10}{
+ \pgfmathsetmacro{\pos}{1.35+.975*\i}
+ \ifnum\i<8\relax
+  \draw[Ink,thick,fill=Paper,rounded corners=1pt] (\pos,2.72) ++(-.39,-.44) rectangle ++(.78,.88);
+ \else
+  \draw[Accent,thick,fill=Accent!15!white,rounded corners=1pt] (\pos,2.72) ++(-.39,-.44) rectangle ++(.78,.88);
+ \fi
+ \node at (\pos,2.72){\i};
+}
+\draw[Rule,thick] (8.66,.42)--(8.66,3.92);
+\node[anchor=east] at (3.17,1.69){露天 / Outdoor};
+\node[anchor=east] at (3.17,.86){室內 / Indoor};
+\node at (5.25,1.69){$+100$};
+\node at (5.25,.86){$+40$};
+\node[font=\small\sffamily\bfseries] at (10.13,1.69){$-50$};
+\node at (10.13,.86){$+40$};
+\draw[Rule] (0,1.27)--(11.55,1.27);
+\node at (5.8,.08){每張卡等機會 / Equally likely cards \qquad 淨收益 / Net gain (元)};
+\end{tikzpicture}

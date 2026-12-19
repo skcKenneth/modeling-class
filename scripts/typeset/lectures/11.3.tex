@@ -1,0 +1,16 @@
+\Pair{三個社團要分配有限議席，也可能需要在三位候選人之間選出一位代表。前者的輸出是一列整數，後者的輸出是一個名字或並列名單。使用同一個「公平」字眼之前，要先列出能用資料檢查的條件。}{Three societies may need to divide a fixed number of seats or elect one representative from three candidates. The first output is a list of integers, the second a name or a tie. Before calling either process fair, specify conditions that can be checked against the data.}
+\Defn{設各會人數 $p_i>0$、總人數 $P$、議席總數 $N$。精確配額為 $q_i=Np_i/P$。以 $\lfloor q_i\rfloor$ 記不超過配額的最大整數，餘數 $r_i=q_i-\lfloor q_i\rfloor$ 滿足 $0\le r_i<1$。}{Let society sizes be $p_i>0$, total population $P$ and house size $N$. Exact quotas are $q_i=Np_i/P$. Write $\lfloor q_i\rfloor$ for the greatest integer no larger than the quota. Its remainder $r_i=q_i-\lfloor q_i\rfloor$ lies in $[0,1)$.}
+\begin{equation}
+ R=N-\sum_i\lfloor q_i\rfloor=\sum_i r_i .
+\end{equation}
+\Pair{即使每個餘數都小於一，加總仍是一個整數，恰好等於尚未派發的席數。若有 $m$ 個社團，就有 $0\le R<m$，故最多向每會補一席已足夠。}{Although each remainder is below one, the sum is an integer, precisely the number of unallocated seats. With $m$ societies, $0\le R<m$. At most one additional seat per society is sufficient.}
+% DEVELOPMENT
+\Prop{在每會只能取配額的下整數或上整數、總席數固定的條件下，把剩餘的 $R$ 席給餘數最大的各會，能最小化與配額的絕對偏差總和。}{When each society must receive its lower or upper quota and total seats are fixed, giving the remaining $R$ seats to the largest remainders minimises total absolute deviation from the quotas.}
+\Cue{證明}{Proof}
+\Pair{初步取下整數，該會誤差為 $r_i$。對非整數配額改取上整數後，誤差為 $1-r_i$。補一席引起的誤差變化就是新值減舊值。}{Start at lower quotas, giving error $r_i$ for society $i$. For a nonintegral quota, moving up changes its error to $1-r_i$. Subtract the old value to obtain the change in the objective.}
+\begin{equation}
+ \Delta_i=(1-r_i)-r_i=1-2r_i,\qquad
+ \sum_i |n_i-q_i|=\sum_i r_i+\sum_{i\in B}(1-2r_i).
+\end{equation}
+\Pair{集合 $B$ 記獲補席者，大小必須為 $R$。若其中一個餘數小於集合外某餘數，交換兩者便可減少誤差。反覆交換直到不再能改善，就得到最大餘數法。並列時不同選擇有相同總誤差。}{The set $B$ of extra-seat recipients has size $R$. If an inside remainder is smaller than one outside, swapping their places decreases the error. Repeating yields the largest-remainder rule. Ties give the same total error. \hfill\(\square\)}
+\Remark{上述準則以席位為比較單位。下一個準則比較每名會員所得代表權的差異，並按人數加權。評估投票方式時，還要另問應保護首選、兩兩對決結果，還是整體名次。}{Here the comparison unit is a seat. The next criterion compares representation per member, weighted by group size. Voting rules raise a further question about the relative importance of first choices, pairwise victories and overall rankings.}

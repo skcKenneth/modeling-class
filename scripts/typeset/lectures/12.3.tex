@@ -1,0 +1,17 @@
+\Pair{兩種捕撈規則可以在某個存量下產生相同的年產量，遇上小幅干擾後卻把魚群帶向不同方向。比較它們時要先對齊單位、自然增長式和初始條件，再刻意改動一個起點，觀察干擾如何傳下去。}{Two harvesting rules can give identical annual yields at a particular stock yet drive the population in different directions after a disturbance. Match units, growth law and starting conditions. Then perturb a common initial value and follow the effect.}
+\Defn{設 $N$ 為模擬存量，$G(N)$ 為每年自然淨增長量。定額 $h$ 的單位是噸每年，定強度 $E$ 的單位為每年。若初始資料為 $N_0>0$，設定 $E=h/N_0$ 便能令兩者起初捕撈速率一致。}{Let $N$ be simulated stock and $G(N)$ annual net natural growth. A quota $h$ is measured in tonnes per year and intensity $E$ in inverse years. Given $N_0>0$, setting $E=h/N_0$ matches the two initial harvest rates.}
+\begin{equation}
+ f_h(N)=G(N)-h,\qquad f_E(N)=G(N)-EN,\qquad
+ f_h(N)-f_E(N)=E(N-N_0).
+\end{equation}
+\Pair{等式右方沒有自然增長項，因為兩個方案採用同一個生長模型。若要模擬魚群受到干擾，保留已選的 $E$，只改試驗初值。若每次都重算 $E$，便同時改變了政策。}{The growth terms cancel because both policies share a biological model. To simulate a disturbed stock, retain the selected $E$ while changing the initial value. Recomputing $E$ each time would also change the policy.}
+% DEVELOPMENT
+\Prop{考慮模擬值 $r=0.5$、$K=200$、$h=16$ 和 $E=0.4$。在連續時間模型中，四十噸是兩個規則的共同平衡。定額規則令附近的偏差擴大，定強度規則令附近的偏差縮小。}{Take the simulated parameters $r=0.5$, $K=200$, $h=16$ and $E=0.4$. In continuous time, forty tonnes is an equilibrium of both rules. Nearby deviations grow under the quota and shrink under proportional harvesting.}
+\Cue{證明}{Proof}
+\Pair{在 $G(N)=rN(1-N/K)$ 代入數值，把兩個二次式因式分解。乘積的正負號決定軌線向左還是向右。}{Substitute the values in $G(N)=rN(1-N/K)$ and factor the two quadratics. The signs of the products give the direction of motion on the stock axis.}
+\begin{align}
+ f_h(N)&=\frac{(N-40)(160-N)}{400},\\
+ f_E(N)&=\frac{N(40-N)}{400}.
+\end{align}
+\Pair{對 $0<N<160$，第一個式子的符號跟 $N-40$ 相同，第二個相反。兩者在四十都為零。試在三十九及四十一各畫一支箭頭，便看到一組指向四十，另一組離開四十。}{For $0<N<160$ the first expression has the sign of $N-40$ and the second has the opposite sign. Both vanish at forty. Mark arrows at thirty-nine and forty-one to see one pair point inward and the other outward. \hfill\(\square\)}
+\Remark{「兩個數值步長比較後很接近」只支持計算對步長不太敏感。要將結論用於某個海區，仍需獨立的存量估計、參數證據和捕撈紀錄。教材的模擬參數不來自上一課的市場表。}{Agreement between two numerical step sizes only supports limited sensitivity to the step. Applying a conclusion to a fishing area needs independent stock estimates, parameter evidence and catch records. These simulated coefficients are independent of the preceding market table.}

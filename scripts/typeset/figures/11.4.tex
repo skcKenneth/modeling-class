@@ -1,0 +1,17 @@
+\begin{tikzpicture}[font=\small\sffamily,text=Ink,>=stealth]
+\node at (5.33,4.42){守方選列 / Defender chooses a column};
+\node at (4.03,3.68){左 / Left};
+\node at (6.63,3.68){右 / Right};
+\node[anchor=east] at (2.54,2.62){上路 / Upper};
+\node[anchor=east] at (2.54,1.24){下路 / Lower};
+\draw[Ink,thick,fill=Paper] (2.73,.55) rectangle (7.93,3.31);
+\draw[Tone] (2.73,1.93)--(7.93,1.93);
+\draw[Tone] (5.33,.55)--(5.33,3.31);
+\node at (4.03,2.62){$\mathbf{3}$};
+\node at (6.63,2.62){$-1$};
+\node at (4.03,1.24){$-2$};
+\node at (6.63,1.24){$\mathbf{2}$};
+\node[align=left,anchor=west] at (8.39,2.81){尋寶隊 / Searchers\\選行求大 / Maximise};
+\node[align=left,anchor=west] at (8.39,1.31){守方 / Defender\\選列求小 / Minimise};
+\node at (5.33,-.04){格內為尋寶隊得分 / Entries are points for the searchers};
+\end{tikzpicture}

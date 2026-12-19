@@ -1,0 +1,152 @@
+{
+  "11.1": {
+    "theoryIndex": 1,
+    "predict": [
+      "天氣預報說有三成機會下雨。若現金儲備只有 30 元，單看期望收益會漏掉甚麼條件？",
+      "Rain has probability 0.30. What does an expected-return comparison overlook if the cash reserve is only 30?"
+    ],
+    "baseline": [
+      "期望收益加期望後悔，等於事先知道天氣時可得的平均收益。原程式逐個雨率核對這個等式。",
+      "Expected return plus expected regret equals the mean payoff with perfect weather information. The program checks this at three probabilities."
+    ],
+    "change": [
+      "暫不改兩種場地的收入。將可承受損失由 30 元提高至 50 元。只在合乎限制的場地中比較。",
+      "Keep both venue payoffs fixed. Raise the affordable loss from 30 to 50. Compare only eligible venues."
+    ],
+    "control": "reserve = 30\nassert 0 <= reserve <= 100",
+    "compute": "rain = [k/20 for k in range(21)]\nfield = [100-150*r for r in rain]\nhall = [40 for r in rain]\n# 只要有機會下雨便檢查最壞損失 / Check the rainy loss whenever rain is possible\neligible = [r == 0 or reserve >= 50 for r in rain]\nbest = [max(f,g) if ok else g for f,g,ok in zip(field,hall,eligible)]\nassert field[8] == hall[8]\nprint(\"三成雨率 / At 30% rain\", field[6], hall[6], \"可行最佳 / Feasible best\",best[6])",
+    "plot": "ax.plot(rain,field,label=\"Field\",**series(0))\nax.plot(rain,hall,label=\"Hall\",**series(1))\nax.scatter(rain,best,facecolors=\"none\",edgecolors=\"#293B46\",s=90,zorder=4,label=\"Feasible best\")\nax.set(xlabel=\"Probability of rain\",ylabel=\"Expected gain (currency units)\")\nax.legend(ncol=3,loc=\"upper center\",bbox_to_anchor=(.5,1.18))",
+    "interpret": [
+      "露天與室內在四成雨率打和。空圈標出考慮儲備後能達到的最高期望。若雨率確實為零，模型只保留晴天狀態。",
+      "The two lines meet at 40% rain. Rings mark the best attainable expectation after the reserve check. Exactly zero probability removes rain from this model."
+    ],
+    "pitfall": [
+      "損失上限套在可能出現的單一結果。若誤用平均損失來篩選，仍可能在雨天耗盡儲備。",
+      "The loss limit applies to each possible outcome. Screening by average loss may still exhaust the reserve on a rainy day."
+    ],
+    "challenge": [
+      "若雨率只知道介乎 0.25 和 0.45，逐個方案比較最壞的期望收益，再說明是否需要更多天氣資料。",
+      "If rain probability is only known to lie between 0.25 and 0.45, compare worst expected returns and explain whether more weather information would help."
+    ]
+  },
+  "11.2": {
+    "theoryIndex": 3,
+    "predict": [
+      "警告若在晴天也經常出現，班會是否還應付費？想一個看到預報仍然不會改變訂場決定的例子。",
+      "Should the class still pay if warnings are common on sunny days? Imagine a forecast that never changes a venue choice."
+    ],
+    "baseline": [
+      "一百天中有警告的 38 天包括 24 個雨天，無警告的 62 天包括 6 個雨天。兩枝分別選場地，平均每天收益 68.2 元，較原來多 13.2 元。",
+      "Of 38 warnings, 24 occur on wet days. Six wet days have no warning. Optimising each branch yields 68.2 per day, a gain of 13.2."
+    ],
+    "change": [
+      "固定 30 個雨天、70 個晴天和 24 次正確警告。把晴天誤報次數由 14 改為 56，再試 70。",
+      "Keep 30 wet days, 70 dry days and 24 true warnings. Change false warnings from 14 to 56, then 70."
+    ],
+    "control": "false_alarms = 14\nassert type(false_alarms) is int and 0 <= false_alarms <= 70",
+    "compute": "def branch(wet,dry):\n    return max(-50*wet+100*dry,40*(wet+dry))\ndef information(m):\n    return (branch(24,m)+branch(6,70-m)-branch(30,70))/100\ncounts = list(range(71))\nvalues = [information(m) for m in counts]\nassert min(values) >= 0 and max(values) <= 27\nassert information(56) == 0\nprint(\"警告後雨率 / Rain given warning\",24/(24+false_alarms))\nprint(\"每日資訊值 / Daily signal value\",information(false_alarms))",
+    "plot": "ax.plot(counts,values,color=ink)\nax.scatter([false_alarms],[information(false_alarms)],s=80,color=accent,zorder=3)\nax.set(xlabel=\"False warnings among 70 dry days\",ylabel=\"Information value per day\",xlim=(-2,72))",
+    "interpret": [
+      "誤報增多時，價值可以降至零。極端時晴天反而更常有警告，懂得倒轉解讀也有用。每次取較大收益已容許忽略訊號。",
+      "More false warnings can drive value to zero. At the extreme, warnings become more frequent on dry days and reversing the interpretation can help. Maximisation always allows ignoring the signal."
+    ],
+    "pitfall": [
+      "不應將兩枝的平均收入直接對半相加。程式先加兩枝的總收入，最後才除一百。",
+      "The two branch averages need unequal weights. The code adds branch totals first and divides by one hundred only at the end."
+    ],
+    "challenge": [
+      "若預報每天收五元，找出使用它可帶來嚴格正淨收益的誤報次數，並解釋等號時的決定。",
+      "If a forecast costs five per day, find the false-warning counts yielding a strictly positive net gain and explain ties."
+    ]
+  },
+  "11.3": {
+    "theoryIndex": 0,
+    "predict": [
+      "三個社團分八席。增加一席時，按商數逐席分配，已得的席位會否被收回？最大餘數法又如何？",
+      "Three societies share eight seats. Does awarding one more seat by successive priorities take any seat away? What about largest remainders?"
+    ],
+    "baseline": [
+      "原程式按人數除以 1、3、5 等奇數產生優先次序。每一步只加一席，既有的席數保持或增加。",
+      "The program uses population divided by successive odd numbers to set priorities. It adds one seat at a time, so existing seat counts can only stay fixed or rise."
+    ],
+    "change": [
+      "把席數由 8 改為 9，再試 12。兩種方法沿用相同人數與並列時按 A、B、C 的次序。",
+      "Change the house size from 8 to 9, then 12. Keep the populations fixed and break ties in A, B, C order for both rules."
+    ],
+    "control": "house = 8\nassert type(house) is int and 1 <= house <= 25",
+    "compute": "from fractions import Fraction\npop = [46,32,22]\nquota = [Fraction(house*p,sum(pop)) for p in pop]\nlargest = [int(q) for q in quota]\nrank = sorted(range(3),key=lambda i: quota[i]-largest[i],reverse=True)\nfor i in rank[:house-sum(largest)]:\n    largest[i] += 1\nodd = [0,0,0]\nfor _ in range(house):\n    scores = [Fraction(p,2*s+1) for p,s in zip(pop,odd)]\n    odd[scores.index(max(scores))] += 1\nassert sum(largest) == sum(odd) == house\nprint(\"配額 / Quotas\", [float(q) for q in quota])\nprint(\"最大餘數 / Remainders\",largest,\"奇數除數 / Odd divisors\",odd)",
+    "plot": "ax.bar([i-.19 for i in range(3)],largest,.36,color=ink,label=\"Largest remainders\")\nax.bar([i+.19 for i in range(3)],odd,.36,color=accent,hatch=\"//\",label=\"Odd divisors\")\nax.scatter(range(3),[float(q) for q in quota],color=\"#263642\",marker=\"D\",label=\"Exact quota\",zorder=3)\nax.set(xticks=range(3),xticklabels=list(\"ABC\"),xlabel=\"Society\",ylabel=\"Seats\")\nax.legend(ncol=3,loc=\"upper center\",bbox_to_anchor=(.5,1.18))",
+    "interpret": [
+      "菱形代表準確配額，直條代表實際席位。比較每組直條距離菱形多遠，再說明這個距離能反映哪一種公平。",
+      "Diamonds show exact quotas and bars show whole seats. Compare the distance of each bar from its diamond and identify which notion of fairness that distance measures."
+    ],
+    "pitfall": [
+      "兩條直條相同只表示此例同分配。要推翻「任何人數都相同」，只需找到一組相異結果。",
+      "Equal bars indicate agreement for this case. One disagreement is sufficient to disprove agreement for all populations."
+    ],
+    "challenge": [
+      "固定三組人數，遍試 1 至 25 席。找出兩法有分歧的席數，列出下一席的關鍵商數或餘數。",
+      "Hold populations fixed and try 1 through 25 seats. Find disagreements and report the decisive priority or remainder."
+    ]
+  },
+  "11.4": {
+    "theoryIndex": 2,
+    "predict": [
+      "假設藏寶隊只能按十五個等份選擇走上路的機會。跟十六等份相比，能否保證一樣高的分數？",
+      "Suppose the team can choose its upper-route probability only in fifteenths. Can it guarantee as much as with sixteenths?"
+    ],
+    "baseline": [
+      "十六等份的網格包括交點。若對手知道概率，每次都可以從兩條得分線選較低的一條。",
+      "The grid of sixteenths includes the intersection. An opponent who knows the probability can select the lower of the two expected payoffs."
+    ],
+    "change": [
+      "把 divisions 由 16 改為 15，再試 3、4。保留所有並列的最佳概率，列出與連續最優值的距離。",
+      "Change divisions from 16 to 15 and then 3 and 4. Keep every tied optimum and report the gap to the continuous solution."
+    ],
+    "control": "divisions = 16\nassert type(divisions) is int and 1 <= divisions <= 60",
+    "compute": "from fractions import Fraction\ngrid = [Fraction(j,divisions) for j in range(divisions+1)]\nleft = [5*p-2 for p in grid]\nright = [2-3*p for p in grid]\nfloor = [min(a,b) for a,b in zip(left,right)]\nbest = max(floor)\nwinners = [p for p,s in zip(grid,floor) if s == best]\nbound = Fraction(1,2)\nassert best <= bound\nassert (best == bound) == (divisions%2 == 0)\nprint(\"最佳概率 / Best probabilities\", [str(p) for p in winners])\nprint(\"保證得分 / Guaranteed score\",best,\"差距 / Gap\",bound-best)",
+    "plot": "xs = [float(p) for p in grid]\nax.plot(xs,list(map(float,left)),color=ink,label=\"Defend left\")\nax.plot(xs,list(map(float,right)),color=accent,ls=\"--\",label=\"Defend right\")\nax.scatter(xs,list(map(float,floor)),color=\"#273842\",s=18,label=\"Grid guarantee\",zorder=3)\nax.scatter([float(w) for w in winners],[float(best)]*len(winners),s=128,facecolors=\"none\",edgecolors=ink,zorder=4)\nax.set(xlabel=\"Probability of upper route\",ylabel=\"Expected score\")\nax.legend(ncol=3,loc=\"upper center\",bbox_to_anchor=(.5,1.18))",
+    "interpret": [
+      "黑點顯示每個可選概率的最低得分，圈出最高者。十五等份時，交點左右距離相同的兩個候選點，因兩邊斜率不同而沒有打和。",
+      "Dark dots show the lower payoff at each available probability. The highest is ringed. With fifteenths, the two nearest points are equally far from the crossing but have different scores because the slopes differ."
+    ],
+    "pitfall": [
+      "網格搜尋只證明網格上的最佳值。要排除其他實數概率，仍要使用守方策略給出的上界。",
+      "Grid search proves an optimum only on that grid. Use the opposing strategy for an upper bound covering all real probabilities."
+    ],
+    "challenge": [
+      "用分數寫出奇數等份時的精確差距。找出保證誤差小於 0.1 的最小奇數等份數。",
+      "Derive the exact gap for an odd division count. Find the smallest odd count guaranteeing a gap below 0.1."
+    ]
+  },
+  "11.5": {
+    "theoryIndex": 2,
+    "predict": [
+      "兩組同走近路才要付費。若費用剛好等於節省的時間，兩組一定會分流嗎？",
+      "A fee applies only if both groups use the shortcut. When the fee exactly offsets the time saved, must the groups split?"
+    ],
+    "baseline": [
+      "沒有收費時兩組都走近路，共用十四分鐘。共用時各收相當於四分鐘的點數，分流才穩定，共花十一分鐘。",
+      "With no fee, both take the shortcut for a total of fourteen minutes. A shared-route fee equivalent to four minutes per group makes splitting stable at eleven minutes."
+    ],
+    "change": [
+      "把共用費從 4 調至 1，再試 0、2。每次都找出所有沒有任何一組能單獨嚴格改善的狀態。",
+      "Change the shared-use fee from 4 to 1, then 0 and 2. Find every state in which no group can strictly improve alone."
+    ],
+    "control": "fee = 4\nassert 0 <= fee <= 8",
+    "compute": "def short_cost(n):\n    return 3 if n == 1 else 7+fee\nstates = [0,1,2]\nminutes = [16,11,14]\nstable = []\nfor n in states:\n    leave = n > 0 and short_cost(n) > 8\n    join = n < 2 and short_cost(n+1) < 8\n    if not leave and not join:\n        stable.append(n)\nassert stable == ([2] if fee < 1 else [1,2] if fee == 1 else [1])\nprint(\"均衡近路組數 / Stable shortcut counts\", stable)\nprint(\"總分鐘 / Total minutes\", [minutes[n] for n in stable])",
+    "plot": "ax.bar(states,minutes,width=.56,color=ink,alpha=.32,label=\"Physical time\")\nax.bar(stable,[minutes[n] for n in stable],width=.56,color=accent,hatch=\"//\",label=\"Stable states\")\nax.set(xticks=states,xlabel=\"Groups using shortcut\",ylabel=\"Total travel time (min)\",ylim=(0,18))\nax.legend(ncol=2,loc=\"upper center\",bbox_to_anchor=(.5,1.18))",
+    "interpret": [
+      "斜紋標出穩定狀態。費額剛好一分鐘時，分流與同用近路都屬均衡。一組走近路代表兩種不同的身份安排。",
+      "Hatching marks stable states. With a fee equal to one minute, splitting and sharing the shortcut are both equilibria. One group on the shortcut represents two possible assignments of identities."
+    ],
+    "pitfall": [
+      "自己轉去近路後，人數要加一。費用影響選擇，但這裏用點數繳付，圖中只統計實際通行時間。",
+      "Joining the shortcut adds one user. The fee affects choices but is paid in points, so the graph counts only travel time."
+    ],
+    "challenge": [
+      "若相同成本時兩組都偏好近路，改寫比較符號。這項規則會令臨界費額下哪些狀態消失？",
+      "If both groups prefer the shortcut on ties, revise the comparisons. Which states disappear at the threshold fee?"
+    ]
+  }
+}

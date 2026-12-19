@@ -1,0 +1,856 @@
+[
+  {
+    "id": "11.1",
+    "title": [
+      "期望準則與風險偏好",
+      "Expected outcomes and risk preferences"
+    ],
+    "lead": [
+      "義賣在晴天露天辦可賺 100 元，雨天虧 50 元。借室內場地則穩賺 40 元。如果班會只能承受 30 元虧損，應先問天氣還是先看結餘？本章數據均為模擬。",
+      "A fundraiser outdoors earns 100 in dry weather and loses 50 in rain. Indoors it always earns 40. If the class can absorb a loss of only 30, should you check the weather or the balance first? All chapter data are synthetic."
+    ],
+    "explore": [
+      "用十張卡代表十種等機會結果，七晴三雨。先按兩種場地把淨收益相加，再將每張卡換成「若早知天氣，原可多賺多少」。兩種計分是否選出相同場地？",
+      "Use ten equally likely cards, seven dry and three rainy. Sum net returns for each venue, then replace each return by how much more you could have earned with advance knowledge. Do the two scores pick the same venue?"
+    ],
+    "theory": [
+      [
+        "把可選行動排成行，未知狀態排成列。讀同一列時固定外在條件。若狀態 $j$ 的概率為 $p_j$，行動 $i$ 的期望得益為 $E_i=\\sum_j p_jx_{ij}$。先剔除違反硬限制的行動，再用同一組概率比較。",
+        "Put actions in rows and uncertain states in columns. A column holds outside conditions fixed. If state $j$ has probability $p_j$, action $i$ has expected payoff $E_i=\\sum_j p_jx_{ij}$. Remove actions violating hard limits before comparing the rest under common probabilities."
+      ],
+      [
+        "後悔值是同列最高得益減本格得益。若概率可信，可把後悔值加權。若無可信概率，可選最壞得益最高、最好得益最高，或最大後悔值最低的行動。等機會平均也需要理由。",
+        "Regret equals the best payoff in the column minus this cell. Weight regrets when probabilities are credible. Without reliable probabilities, alternatives include maximising the worst payoff, maximising the best or minimising maximum regret. Equal weighting also requires justification."
+      ],
+      [
+        "樂觀係數 $a$ 介乎 0 和 1，評分為 $a\\max x+(1-a)\\min x$，只看每行兩端。若可拆分資源，比例 $w$ 投向甲，餘下投向乙，就逐列算 $wA_j+(1-w)B_j$，前提是得益隨投入成比例。",
+        "An optimism weight $a$ from 0 to 1 gives $a\\max x+(1-a)\\min x$ using row extremes only. For divisible resources, share $w$ in A and the rest in B gives $wA_j+(1-w)B_j$ in each state when payoffs scale with allocation."
+      ],
+      [
+        "對同一方案設平均數 $m$。變異數 $V=E[(X-m)^2]$ 把兩側偏差都算入。下半變異數 $L=E[\\max(m-X,0)^2]$ 只計低於平均的差距，仍以全部狀態機率加權。兩者的單位都是得益單位的平方。",
+        "For a plan with mean $m$, variance $V=E[(X-m)^2]$ counts deviations on both sides. Lower semivariance $L=E[\\max(m-X,0)^2]$ counts only shortfalls below the mean but retains probabilities over all states. Both use squared payoff units."
+      ]
+    ],
+    "proof": [
+      [
+        "每列最高值記作 $b_j$。期望後悔值 $\\sum_jp_j(b_j-x_{ij})=\\sum_jp_jb_j-E_i$。第一項與行動無關，故最小期望後悔和最大期望得益選出相同的行動集合。",
+        "Let $b_j$ be the best in column $j$. Expected regret is $\\sum_jp_j(b_j-x_{ij})=\\sum_jp_jb_j-E_i$. The first term is common, so minimum expected regret and maximum expected payoff identify the same set."
+      ],
+      [
+        "對兩個狀態，混合後的得益是兩條關於 $w$ 的直線。較低的一條是保證值。交點之間它是直線，故檢查兩端和可行交點便可找出最大保證值。自然狀態在這裏是壓力測試，無須假設天氣有意針對誰。",
+        "With two states, blended payoffs form two lines in $w$. The lower line gives the guarantee. Between crossings it is linear, so endpoints and feasible crossings suffice to maximise it. Nature serves as a stress test without assuming the weather acts strategically."
+      ]
+    ],
+    "concepts": [
+      {
+        "name": [
+          "期望得益與後悔表",
+          "Expected payoff and regret tables"
+        ],
+        "example": [
+          "義賣例子先暫不設虧損上限。露天期望為 $0.7(100)+0.3(-50)=55$ 元，室內 40 元。按晴、雨排列，露天後悔 (0,90)，室內 (60,0)，期望後悔為 27 和 42 元。加入 30 元虧損上限後只剩室內可行。",
+          "Set aside the loss limit first. Outdoor expectation is $0.7(100)+0.3(-50)=55$, versus 40 indoors. In dry and wet order, regrets (0,90) and (60,0) average 27 and 42 respectively. A loss limit of 30 leaves only indoors feasible."
+        ],
+        "now": {
+          "prompt": [
+            "四種客流概率 (0.2,0.3,0.4,0.1)。三個攤位得分 A(16,12,4,2)、B(9,15,10,5)、C(7,8,13,11)。列期望得分、完整後悔表及期望後悔，按兩準則選擇。",
+            "Traffic probabilities are (0.2,0.3,0.4,0.1). Stall scores are A(16,12,4,2), B(9,15,10,5), C(7,8,13,11). Compute means, the full regret table and expected regrets. Choose under both rules."
+          ],
+          "hint": [
+            "在每列最高分上畫圈，檢查後悔表每列至少有一個零。",
+            "Circle each column maximum. Check that each regret column has a zero."
+          ]
+        },
+        "later": {
+          "prompt": [
+            "表演方案甲在人多、人少時得 (85,−15) 分，乙得 (46,24) 分。人多概率 0.65 時選誰？求無差異概率，若禁止負分再判斷。",
+            "Shows A and B score (85,−15) and (46,24) with large and small audiences. Choose at probability 0.65 of a large turnout. Find the tie probability and reconsider if negative scores are forbidden."
+          ],
+          "hint": [
+            "兩種人數的概率和是 1。分開評分與可行性。",
+            "The two probabilities sum to one. Separate scoring from feasibility."
+          ]
+        },
+        "repair": {
+          "prompt": [
+            "兩種結果為淨得 12 分及淨失 6 分，機會比 2 比 1。寫出正規化概率與期望。",
+            "Outcomes are a net gain of 12 and loss of 6 with odds 2 to 1. Normalise the probabilities and compute the expectation."
+          ],
+          "hint": [
+            "比例的分母是全部份數。",
+            "Use total parts as the denominator."
+          ]
+        },
+        "stretch": {
+          "prompt": [
+            "三個策展方案 A(3,6,10)、B(1,16,2)、C(7,6,5)。分別用等權、最大最小、最大最大、樂觀係數 0.6、最小最大後悔五種準則判斷，列明並列結果。",
+            "Exhibits score A(3,6,10), B(1,16,2), C(7,6,5). Apply equal weights, maximin, maximax, optimism weight 0.6 and minimax regret. Report ties."
+          ],
+          "hint": [
+            "最壞後悔要先作列比較，再找每行最大值。",
+            "Compare within columns before taking each row’s largest regret."
+          ]
+        }
+      },
+      {
+        "name": [
+          "分散投入與下行風險",
+          "Diversification and downside risk"
+        ],
+        "example": [
+          "兩種等機會狀態下，甲得 (4,20)，乙得 (12,8)。各投一半時得 (8,14)，平均 11，變異數 9。只有首項低於平均，下半變異數為 $9/2$。若只求最高保證值，解 $12-8w=8+12w$ 得 $w=0.2$，兩邊同得 10.4。",
+          "With two equally likely states A gives (4,20) and B (12,8). Equal allocation gives (8,14), mean 11 and variance 9. Only the first is below average, giving semivariance $9/2$. For the best guarantee solve $12-8w=8+12w$, giving $w=0.2$ and 10.4 on both sides."
+        ],
+        "now": {
+          "prompt": [
+            "兩種等機會狀態下 A 得 (5,17)，B 得 (14,6)。把四分之一投 A，計算組合得分、平均、變異數和下半變異數。",
+            "With equal state probabilities A gives (5,17) and B (14,6). Put one quarter in A. Compute state scores, mean, variance and lower semivariance."
+          ],
+          "hint": [
+            "固定狀態混合後才跨狀態求平均。",
+            "Blend within a state before averaging over states."
+          ]
+        },
+        "later": {
+          "prompt": [
+            "三種等機會狀態下，甲得 (0,9,9)，乙得 (3,3,12)。以平均、變異數及下半變異數比較，解釋評分差別。",
+            "In three equally likely states A gives (0,9,9) and B (3,3,12). Compare means, variances and lower semivariances. Explain the different assessments."
+          ],
+          "hint": [
+            "把兩組得分各自減去平均，再看負偏差的平方。",
+            "Centre each group and inspect squared negative deviations."
+          ]
+        },
+        "repair": {
+          "prompt": [
+            "三個等機會得分為 2、8、14。求平均以下的每個缺口及下半變異數，說明分母。",
+            "Equally likely scores are 2, 8 and 14. Find the shortfall for each and the lower semivariance. Explain your denominator."
+          ],
+          "hint": [
+            "高於平均的狀態仍佔一次機會。",
+            "Above-mean states still carry probability."
+          ]
+        },
+        "stretch": {
+          "prompt": [
+            "無可靠概率時，可任意拆分資源給 A(12,2,8)、B(3,11,7)、C(4,4,5)。找最大保證值及比例，再為三種狀態設一組權重，證明任何比例都不能更高。",
+            "Without reliable probabilities, split resources freely across A(12,2,8), B(3,11,7), C(4,4,5). Maximise the guaranteed score. Give state weights proving no allocation can guarantee more."
+          ],
+          "hint": [
+            "先嘗試只混合 A 和 B，再用兩列加權平均給所有行一個上界。",
+            "Try mixing A and B first. Weight two columns to bound every row."
+          ]
+        }
+      }
+    ],
+    "capstone": {
+      "prompt": [
+        "校刊可把四個等大版位按任意整數個數分給甲、乙，效果按份額線性混合。三種等機會情境下全投甲得 (2,21,22) 分，全投乙得 (16,14,3)。平均至少 12 分時，分別以最小變異數、最小下半變異數決策。列全部方案，將門檻改為 13 再比較，說明你會向編輯建議甚麼。",
+        "A magazine allocates four equal pages to A or B in whole pages. Scores blend linearly by share. Across three equally likely states all A scores (2,21,22) and all B scores (16,14,3). With mean at least 12, minimise variance and lower semivariance separately. List all plans and repeat with threshold 13. Explain your editorial recommendation."
+      ],
+      "hint": [
+        "每一列方案都有自己的平均。以該平均計算偏差，以門檻判斷可行。",
+        "Each plan has its own mean. Centre deviations there and use the threshold for feasibility."
+      ]
+    },
+    "code": "from math import isclose\nfor rain in (0.15, 0.30, 0.55):\n    outside = 100*(1-rain) - 50*rain\n    inside = 40\n    regret_out = 90*rain\n    regret_in = 60*(1-rain)\n    assert isclose(outside + regret_out, inside + regret_in)\n    print(rain, round(outside, 2), inside, round(regret_out, 2), round(regret_in, 2))",
+    "lab": [
+      "每行先報雨天機會，再列兩個期望得益和兩個期望後悔。把雨天機會調至兩選項打和。加入虧損上限後，程式還缺哪個篩選步驟？",
+      "Rows report rain probability, both expected gains and both expected regrets. Find the probability where choices tie. Which filter is still needed under a loss limit?"
+    ],
+    "check": [
+      "可以同時有較高期望得益和較差的最壞結果嗎？若偏差正負互換，哪種風險指標會改變？",
+      "Can a higher expected gain accompany a worse minimum outcome? Which risk measure responds to reversing deviation signs?"
+    ],
+    "extension": [
+      [
+        "把徵費寫成每件固定扣分，再比較供應受限時的情境得分。討論稅負、配額或排隊時間應計入誰的成本，避免把一方支付及另一方收入同時計成總損失。",
+        "Introduce a fixed charge per unit and compare scenarios under limited supply. Identify who bears taxes, quotas and queue time, so that a payment and its receipt are not both counted as social loss."
+      ]
+    ]
+  },
+  {
+    "id": "11.2",
+    "title": [
+      "決策樹和資訊更新",
+      "Decision trees and updating information"
+    ],
+    "lead": [
+      "上節的義賣可以先買天氣預報，看到警告後才訂場。預報偶爾出錯，班會最多願意付多少？",
+      "The fundraiser can buy a weather forecast before booking a venue. Warnings can be wrong. How much should the class be willing to pay?"
+    ],
+    "explore": [
+      "想像 100 個相似日子，30 個有雨。雨天有八成發警告，晴天有兩成誤報。畫四格表，沿着「有警告」那一欄數。收到警告後有雨的機會是否也有八成？",
+      "Imagine 100 comparable days including 30 rainy days. Warnings occur on 80% of rainy and 20% of dry days. Build a two-by-two table and count down the warning column. Is rain 80% likely after a warning?"
+    ],
+    "theory": [
+      [
+        "方框表示此刻可選的行動，圓點表示尚未揭曉的事件，葉端寫最終淨得益。由左至右是當事人的資訊次序。只有已經觀察到的訊號才能影響下一項選擇。",
+        "A square marks a choice available now, a circle an unresolved event and a leaf the final net payoff. Read left to right in the order information becomes available. Only an observed signal can guide the next decision."
+      ],
+      [
+        "求值由右向左。機會節點按條件概率加權，行動節點在當時可行的選項中取最高值。一次性調查費放在購買分支扣一次。若每個葉端已扣，就不要在樹根再扣。",
+        "Evaluate from right to left. Chance nodes use conditional weights and decision nodes take the best available action. Charge a survey once on the purchase branch. If each leaf already includes it, do not subtract again at the root."
+      ],
+      [
+        "記 $R$ 為雨，$W$ 為警告。先算聯合概率 $P(R\\cap W)=P(R)P(W\\mid R)$，再除以整個警告欄 $P(W)$，便得 $P(R\\mid W)$。若警告發生機會為零，不需替該枝計後驗。",
+        "Let $R$ be rain and $W$ a warning. First compute $P(R\\cap W)=P(R)P(W\\mid R)$ and divide by the whole warning column $P(W)$ to get $P(R\\mid W)$. A zero-probability signal needs no posterior."
+      ],
+      [
+        "免費訊號的期望資訊價值等於按訊號調整行動的期望得益，減去無訊號時的最佳期望。若先知道真實狀態，可逐列選最佳行動，得到完美資訊的上限。",
+        "The expected value of a free signal equals the expected payoff from adapting to it minus the best expectation without it. Knowing the true state first permits columnwise choices and gives a perfect-information upper bound."
+      ]
+    ],
+    "proof": [
+      [
+        "若有訊號但全程忽略，依然可做原來選好的事。因此只要觀察免費且不改變可選行動，最佳期望值不會下降。若每種訊號下同一行動都最優，訊號的行動價值就是零。",
+        "Ignoring a signal leaves the original plan available. Hence a free observation preserving all actions cannot lower the best expectation. If one action is optimal under every signal, the signal has zero decision value."
+      ],
+      [
+        "任一真實狀態下，按訊號選的得益不會高於該列最高值。逐列平均，便知訊號價值不會超過完美資訊價值。由 11.1，這個上限亦等於無訊號時最小的期望後悔值。",
+        "Within each true state a signal-based choice cannot exceed that column’s best payoff. Averaging bounds the signal value by the perfect-information value. By 11.1 this bound equals the smallest expected regret without information."
+      ]
+    ],
+    "concepts": [
+      {
+        "name": [
+          "倒推每一個節點",
+          "Rolling back each node"
+        ],
+        "example": [
+          "模擬攤位可即取 18 分，或付 3 分參加抽籤。抽籤一半機會有高需求，可選製作 36 分或轉讓 12 分。低需求時製作得 4 分，也可轉讓 12 分。先取兩枝最佳值 36、12，再平均扣費得 21 分，故選抽籤。",
+          "A stall can take 18 now or pay 3 for a draw. Half the time demand is high and making yields 36 against transferring for 12. Under low demand making yields 4 and transfer still yields 12. Choose 36 and 12 on the two branches, average and deduct the fee to get 21. Take the draw."
+        ],
+        "now": {
+          "prompt": [
+            "營地在旺、平、淡季的概率為 (0.3,0.45,0.25)。自行經營得 (95,42,−26) 分，預先出租固定 39 分。畫樹並選擇，再提出一個可能推翻期望準則建議的限制。",
+            "Camp seasons have high, normal and low probabilities (0.3,0.45,0.25). Operating earns (95,42,−26), leasing in advance earns 39. Draw the tree and choose. Give a constraint that could overturn the expected-score recommendation."
+          ],
+          "hint": [
+            "先選經營或出租，其後才知道季節。",
+            "Choose operation or lease before discovering the season."
+          ]
+        },
+        "later": {
+          "prompt": [
+            "建大、小工場面對高、中、低需求，分別得 (32,14,−9)、(16,11,3) 分。概率先用 (0.35,0.35,0.30)。畫決策樹，固定低需求概率，求高需求概率變化的轉折點。",
+            "Large and small workshops yield (32,14,−9) and (16,11,3) in high, medium and low demand. Start at (0.35,0.35,0.30). Draw the tree and vary high demand with low demand fixed. Find the switch."
+          ],
+          "hint": [
+            "用一個未知數表示高需求，先寫出中需求的概率。",
+            "Represent high demand by one variable and express the medium probability."
+          ]
+        },
+        "repair": {
+          "prompt": [
+            "校展需求高的機率 0.4。積極、平常、保守三方案按高低需求得 (33,−4)、(22,8)、(10,13) 分。畫第一層和兩枝機會，選定方案。",
+            "High demand at a school fair has probability 0.4. Bold, standard and cautious plans score (33,−4), (22,8) and (10,13) for high and low demand. Draw the choice and chance branches and select a plan."
+          ],
+          "hint": [
+            "三個行動共用同一對需求概率。",
+            "Use the same two demand probabilities for all three actions."
+          ]
+        },
+        "stretch": {
+          "prompt": [
+            "轉輪每次獨立等可能給 2、7、15 分。最多轉三次，可取當前值結束或放棄再轉，最後一次必取。不能保留舊分。求各輪停止規則及遊戲開始前的期望。",
+            "A wheel independently gives 2, 7 or 15 with equal probability. Up to three spins are allowed. Keep the current result and stop or discard it. The last spin is compulsory if reached. Find the stopping rule each round and the starting expectation."
+          ],
+          "hint": [
+            "先算只餘一次時的期望，把它當成上一輪繼續的價值。",
+            "Value a single remaining spin and use that expectation as the previous continuation value."
+          ]
+        }
+      },
+      {
+        "name": [
+          "訊號、後驗與價格上限",
+          "Signals, posteriors and a fee ceiling"
+        ],
+        "example": [
+          "義賣假設可以承擔虧損。有警告共 38 天，其中 24 天有雨，雨率超過打和點 0.4，選室內。無警告的 62 天只有 6 天有雨，選露天。百天合計期望 $38(40)+56(100)-6(50)=6820$ 元。每日比原來 55 元多 13.2 元。",
+          "Assume the fundraiser can absorb losses. Of 38 warnings, 24 coincide with rain. This exceeds the tie probability 0.4, so choose indoors. Only 6 of 62 quiet days are wet, so go outdoors. The hundred-day expected total is $38(40)+56(100)-6(50)=6820$, improving on 55 per day by 13.2."
+        ],
+        "now": {
+          "prompt": [
+            "客流高的先驗概率為 0.25。若客流高，問卷顯示熱門的機會 0.9，客流低則為 0.1。收到熱門和普通訊號後的高客流機會各是多少？用兩個後驗恢復先驗。",
+            "Prior high traffic probability is 0.25. A survey says popular with probability 0.9 for high traffic and 0.1 for low. Find posterior high probabilities for popular and normal reports. Recover the prior from them."
+          ],
+          "hint": [
+            "先算兩欄總概率，再分欄相除。",
+            "Find both column probabilities before dividing within columns."
+          ]
+        },
+        "later": {
+          "prompt": [
+            "某報告寫成功先驗 0.48、好評機會 0.6，好評後成功率 0.8、差評後 0.2。檢查四數是否相容。若保留後三數，修正先驗。",
+            "A report gives prior success 0.48, favourable probability 0.6 and success after favourable and unfavourable reports 0.8 and 0.2. Are the four numbers compatible? Retain the last three and repair the prior."
+          ],
+          "hint": [
+            "把成功按好評與差評兩枝相加。",
+            "Add success across the two report branches."
+          ]
+        },
+        "repair": {
+          "prompt": [
+            "80 次試演中有 20 次爆滿，其中 12 次亮燈預告。共 30 次亮燈。分別算爆滿時亮燈和亮燈時爆滿的機率。",
+            "Among 80 rehearsals, 20 were full and 12 of those were flagged. Flags occurred 30 times. Find flag given full and full given flag."
+          ],
+          "hint": [
+            "同一分子，分母由已知事件決定。",
+            "The known event selects the denominator for a shared numerator."
+          ]
+        },
+        "stretch": {
+          "prompt": [
+            "活動成功率 0.7，舉辦的得分為成功 25、失敗 5，取消得 4。即使完全知道結果，資訊值是多少？若取消得分提高至 12 呢？",
+            "An event succeeds with probability 0.7. Holding it scores 25 on success and 5 on failure. Cancellation gives 4. What is perfect information worth? Repeat if cancellation gives 12."
+          ],
+          "hint": [
+            "比較每一列最佳行動是否相同。",
+            "Check whether the same action wins in both columns."
+          ]
+        }
+      }
+    ],
+    "capstone": {
+      "prompt": [
+        "校園展覽可不租場得 0 分，或租場，熱門淨得 140 分，冷清淨失 60 分。熱門先驗 0.4。花 8 分可先調查，熱門時報好評機會 0.75，冷清時 0.25。畫樹比較直接決定與先調查，列後驗、行動、最高值得支付費用及完美資訊上限。若誤報升至 0.45，再決策。",
+        "An exhibition can skip booking for zero or book for net 140 if popular and −60 otherwise. Prior popularity is 0.4. A survey costs 8 and reports favourably with probability 0.75 if popular and 0.25 otherwise. Draw a tree comparing immediate choice and survey. Give posteriors, actions, maximum fee and perfect-information bound. Reconsider at false alarm 0.45."
+      ],
+      "hint": [
+        "先按四種聯合結果列帳。調查費要在看到報告前支付。",
+        "Tabulate the four joint outcomes first. Pay the fee before observing the report."
+      ]
+    },
+    "code": "from math import isclose\nfree = 0\nfor wet, dry in ((24, 14), (6, 56)):\n    outdoor = -50*wet + 100*dry\n    indoor = 40*(wet + dry)\n    print(round(wet/(wet+dry), 3), outdoor, indoor)\n    free += max(outdoor, indoor)\nvalue = free/100 - 55\nassert isclose(free, 6820)\nprint(round(value, 2))",
+    "lab": [
+      "每行以一百天為共同基準，先加同一預報下的得益才取較大值。把兩欄警告分布改成雨天與晴天都一半發警告，刪去固定總值斷言，預測免費訊號的價值。",
+      "Use a common hundred-day base. Aggregate returns for one forecast before taking the maximum. Try warnings on half the wet and half the dry days. Remove the fixed-total assertion and predict the new information value."
+    ],
+    "check": [
+      "能否指出決策時已知甚麼，說明何時可以取最大值，以及為何買錯預報也不應在每條路徑上重複扣費？",
+      "Can you name the information available at each decision, explain when to maximise and show why an inaccurate forecast is still charged only once per path?"
+    ],
+    "extension": [
+      [
+        "若調查要佔用一天，先檢查等待是否會令場地被訂走。可選項若因等待而改變，重新畫樹，分開資訊本身和延遲的代價。",
+        "If a survey takes one day, check whether the venue may disappear while waiting. Redraw the tree when available actions change and distinguish information value from delay cost."
+      ]
+    ]
+  },
+  {
+    "id": "11.3",
+    "title": [
+      "公平分配與投票",
+      "Fair allocation and voting"
+    ],
+    "lead": [
+      "三個社團按人數分八個議席，結果有人應得 2.4 席。不能把一張椅切開。是最接近比例、每人代表權相近，還是最多人支持才算公平？",
+      "Three clubs share eight seats by membership and one quota is 2.4 seats. A chair cannot be split. Should fairness mean matching quotas, equal representation per person or support from the most voters?"
+    ],
+    "explore": [
+      "三會有 46、32、22 人。算出各自的八席配額，分別四捨五入後檢查總和。若多了一席，列出三種減一席的辦法，說明每種辦法對誰影響最大。",
+      "Membership is 46, 32 and 22. Find quotas for eight seats and check the sum after independent rounding. If there is one extra seat, compare the three ways to take it away. Who is most affected?"
+    ],
+    "theory": [
+      [
+        "總席數 $N$，人數 $p_i$，總人數 $P$。理想配額 $q_i=Np_i/P$。最大餘數法先給整數部分，再按小數部分由大至小補席。事前約定同分時依字母順序。",
+        "With $N$ seats, group sizes $p_i$ and total $P$, quotas are $q_i=Np_i/P$. Largest remainders assigns whole parts first, then remaining seats by descending fractional part. Agree in advance to break ties alphabetically."
+      ],
+      [
+        "另一準則是縮小每人席數 $n_i/p_i$ 與全體每人席數 $N/P$ 的差異。以人數加權的平方偏差 $F=\\sum_i p_i(n_i/p_i-N/P)^2$ 可用逐席分配求最小。容許某會得零席時從全零開始。",
+        "Another aim is to reduce differences between local seats per person $n_i/p_i$ and the overall $N/P$. Minimise the population-weighted squared deviation $F=\\sum_i p_i(n_i/p_i-N/P)^2$ by sequential assignment. Start at zero when zero seats are allowed."
+      ],
+      [
+        "選出一人時，相對多數看第一名票數。兩輪決選保留前兩名再逐張比較。逐輪淘汰刪第一名票最少者，Coombs 法則刪末名票最多者。每次刪除後壓緊排名，有人得過半第一票便停止。",
+        "For a single winner, plurality counts first preferences. A runoff retains the top two and compares them on each ballot. Instant runoff removes the fewest firsts, while Coombs removes the most last places. Compress rankings after each removal and stop at a strict first-choice majority."
+      ],
+      [
+        "名次計分法又稱 Borda 法，$m$ 名候選人由首至末得 $m-1$ 至 0 分。逐對比較則只問每張票誰在前。若一人逐對擊敗其餘所有人，便稱為孔多塞勝者。反過來全敗便是孔多塞敗者。",
+        "Borda gives $m-1$ through 0 points for ranks among $m$ candidates. A pairwise comparison asks only which of two names comes earlier on each ballot. Someone beating every rival head to head is a Condorcet winner. Losing to all gives a Condorcet loser."
+      ],
+      [
+        "過半準則要求把超過一半首選票的人選出。孔多塞勝者準則要求有逐對全勝者時選他，敗者準則禁止選出逐對全敗者。無關選項獨立性關心甲乙相對排序能否在每人對兩者的偏好不變下反轉。單調性則問只把勝者排高會否令他落敗。",
+        "The majority criterion selects any candidate with over half the first choices. The Condorcet winner criterion selects a head-to-head champion if one exists. The loser criterion excludes a universal loser. Independence of irrelevant alternatives asks if A and B can reverse socially with individual comparisons unchanged. Monotonicity asks whether promoting a winner alone could make that winner lose."
+      ]
+    ],
+    "proof": [
+      [
+        "展開平方並用 $\\sum n_i=N$，得 $F=\\sum n_i^2/p_i-N^2/P$。後項固定。某會已有 $n$ 席，再加一席使首項增加 $[(n+1)^2-n^2]/p=(2n+1)/p$。",
+        "Expand and use $\\sum n_i=N$ to get $F=\\sum n_i^2/p_i-N^2/P$. The last term is fixed. Adding one seat to a group with $n$ increases the first term by $[(n+1)^2-n^2]/p=(2n+1)/p$."
+      ],
+      [
+        "各會的新增成本隨席數上升。取全體最小的 $N$ 項時，每會被取中的成本必是由第一項開始的一段。故每輪取最小新增成本就能達到總和最小，等價於選最大 $p/(2n+1)$，即韋伯斯特除數法。",
+        "Each group’s marginal costs increase. The smallest $N$ costs overall necessarily form an initial segment for each group. Taking the smallest available cost at every step therefore minimises the sum. This is equivalent to taking the largest $p/(2n+1)$, the Webster divisor rule."
+      ]
+    ],
+    "concepts": [
+      {
+        "name": [
+          "整數席位與代表差距",
+          "Integer seats and representation gaps"
+        ],
+        "example": [
+          "八席配額為 (3.68,2.56,1.76)。普通四捨五入得 (4,3,2)，多一席。最大餘數法從 (3,2,1) 起，餘席先給第三會再給第一會，得到 (4,2,2)。若改成九席，先重算配額，不能假定只在原結果加一。",
+          "For eight seats the quotas are (3.68,2.56,1.76). Ordinary rounding gives (4,3,2), one too many. Largest remainders starts at (3,2,1) and awards the two extras to the third and then the first group, giving (4,2,2). With nine seats recompute the quotas before assuming a simple addition."
+        ],
+        "now": {
+          "prompt": [
+            "社團人數 (49,33,18) 分七席。比較普通四捨五入和最大餘數法，列餘席先後及最大配額絕對誤差。",
+            "Groups of (49,33,18) share seven seats. Compare independent rounding with largest remainders. Give the award order and largest absolute quota error."
+          ],
+          "hint": [
+            "先合計向下取整的結果。",
+            "Sum the floors first."
+          ]
+        },
+        "later": {
+          "prompt": [
+            "三組人數 (60,25,15) 分六席，餘數相同依 A、B、C 次序。比較六席和七席的最大餘數分配，核對是否有組別加總席卻失席。",
+            "Groups (60,25,15) share six seats with ties broken A, B, C. Compare largest remainders for six and seven seats. Does any group lose when the house grows?"
+          ],
+          "hint": [
+            "兩次均從新配額開始，檢查餘數排序。",
+            "Start afresh with each set of quotas and compare remainder ranks."
+          ]
+        },
+        "repair": {
+          "prompt": [
+            "兩組有 17 和 13 人，只得三席。每席理想代表多少人？求兩個理想配額及其和。",
+            "Two groups of 17 and 13 share three seats. How many people should each seat ideally represent? Find both quotas and their sum."
+          ],
+          "hint": [
+            "先用總人數除總席數。",
+            "Divide total membership by total seats."
+          ]
+        },
+        "stretch": {
+          "prompt": [
+            "A、B、C 人數 (52,31,17) 分五席，容許零席。推導為何逐席選最大 $p/(2n+1)$ 能最小化 $F$，列分配次序，再枚舉所有可行分法驗證。",
+            "Groups (52,31,17) share five seats, allowing zero. Derive why repeatedly selecting the largest $p/(2n+1)$ minimises $F$, give the award order and verify by exhaustive enumeration."
+          ],
+          "hint": [
+            "先消去平方展開後的固定項。列前兩組席數即可決定第三組。",
+            "Remove fixed terms after expansion. The first two counts determine the third."
+          ]
+        }
+      },
+      {
+        "name": [
+          "選票排序與實際影響力",
+          "Ranked votes and effective influence"
+        ],
+        "example": [
+          "5 票 ABC、4 票 BCA、2 票 CBA，字母由最喜歡排到最後。第一票 A 領先，決選時 C 的兩票轉 B，B 以 6 比 5 勝。Borda 分數 A 為 10，B 為 15，C 為 8。每票總分 3，合計 33 可核對。",
+          "Read 5 ballots ABC, 4 BCA and 2 CBA from best to worst. A leads on firsts. Both C votes transfer to B in a runoff, so B wins 6 to 5. Borda scores are A 10, B 15 and C 8. Each ballot gives 3 points, checking the total of 33."
+        ],
+        "now": {
+          "prompt": [
+            "6 票 ACB、5 票 BAC、4 票 CBA。列相對多數、兩輪決選和 Borda 結果，核對總分。",
+            "For 6 ACB, 5 BAC and 4 CBA, compute plurality, runoff and Borda results. Check total points."
+          ],
+          "hint": [
+            "決選時只比較留在場內的兩人。",
+            "For the runoff compare only the two finalists."
+          ]
+        },
+        "later": {
+          "prompt": [
+            "4 票 XYZ、4 票 YZX、3 票 ZXY。逐對計票，畫出每對勝者指向敗者的箭頭。能否排出符合所有兩兩多數的次序？",
+            "For 4 XYZ, 4 YZX and 3 ZXY, count each pair and draw arrows from winner to loser. Can one ranking respect every pairwise majority?"
+          ],
+          "hint": [
+            "每次遮住第三個名字。",
+            "Cover the third name in each comparison."
+          ]
+        },
+        "repair": {
+          "prompt": [
+            "有 3 票 CAB 和 2 票 BCA。刪去 C，寫出兩組新次序和各自票數，再找勝者。",
+            "There are 3 CAB and 2 BCA. Withdraw C, write both new rankings with counts and find the winner."
+          ],
+          "hint": [
+            "刪除名字時保留餘下的相對次序。",
+            "Keep the relative order of remaining names."
+          ]
+        },
+        "stretch": {
+          "prompt": [
+            "七位代表來自 M 兩人、G 三人、獨立兩人，四票通過。M、G 可各自決定是否綑綁為一個投票單位。對四種情況枚舉其餘單位的支持集合，計某單位加入才足四票的次數。以各單位次數之和正規化，報 M、G、獨立三組的總權力。",
+            "Seven delegates comprise two M, three G and two independents. Four votes pass a motion. M and G may each vote as a single bloc. For all four cases enumerate sets of other supporting units. Count when adding one unit first reaches four votes. Normalise by all such counts and report total power for M, G and independents."
+          ],
+          "hint": [
+            "綑綁後單位的權重等於所含人數。獨立代表始終各自表決。",
+            "A bloc carries its membership weight. Independents always vote separately."
+          ]
+        }
+      }
+    ],
+    "capstone": {
+      "prompt": [
+        "校會四項活動，9 票 ACBD、7 票 BDCA、5 票 CBAD、2 票 DABC。按相對多數、兩輪決選、逐輪淘汰、Coombs、Borda 選出優勝者。列全部逐對票數，檢查本例的過半、孔多塞勝者及敗者準則。D 退出後重算 Borda，說明無關選項獨立性與單調性有何不同。",
+        "For four activities there are 9 ACBD, 7 BDCA, 5 CBAD and 2 DABC ballots. Find plurality, runoff, instant-runoff, Coombs and Borda winners. Give all pair counts. Test majority and Condorcet winner and loser criteria on this profile. Recompute Borda after D withdraws. Distinguish independence of irrelevant alternatives from monotonicity."
+      ],
+      "hint": [
+        "記下每輪仍在場的名字。刪人不等於在同一候選名單中把一人提高名次。",
+        "Record the remaining names each round. Withdrawal differs from promoting one name on a fixed list."
+      ]
+    },
+    "code": "from fractions import Fraction\npeople = [46, 32, 22]\nseats = [0, 0, 0]\nfor k in range(8):\n    priority = [Fraction(p, 2*n+1) for p, n in zip(people, seats)]\n    winner = priority.index(max(priority))\n    seats[winner] += 1\n    assert sum(seats) == k+1\n    print(k+1, \"ABC\"[winner], seats)",
+    "lab": [
+      "分數型別保留精確商值。若最高商並列，index 取先出現的組別。把總席改成九，先用最大餘數法手算，再比較程式的除數法。",
+      "Fractions preserve exact priorities. When tied, index picks the first group. Change to nine seats, calculate largest remainders by hand and compare with the programmed divisor rule."
+    ],
+    "check": [
+      "能否在列出得票結果前先說清公平準則？一套選票沒有違例，足以證明規則對所有選票公平嗎？",
+      "Can you name a fairness criterion before reporting a result? Does one profile without a violation establish fairness for all ballots?"
+    ],
+    "extension": [
+      [
+        "把「加入後才通過」的次數除以全部人的次數和，得到正規化班扎夫權力指數。比較投票權重相同但結盟方式不同的情境，並交代哪些支持集合被看作等可能。",
+        "Normalising pivotal counts by the sum over players gives the normalised Banzhaf power index. Compare different bloc structures under the same voting weights and specify which support sets are treated as equally likely."
+      ]
+    ]
+  },
+  {
+    "id": "11.4",
+    "title": [
+      "得益矩陣、純策略與混合策略",
+      "Payoffs, pure strategies and mixtures"
+    ],
+    "lead": [
+      "尋寶賽中，一隊選上路或下路，另一隊同時選守左或守右。若交替走兩條路，對手看到紀錄後能否猜中下一步？",
+      "In a treasure contest one team chooses upper or lower and the other guards left or right simultaneously. If the first team alternates routes, could an opponent use the record to predict the next move?"
+    ],
+    "explore": [
+      "按守左、守右排列，尋寶隊上路得 (3,−1)，下路得 (−2,2)，守方得相反分數。先遮住一列，選較高分的行。再遮住一行，替守方選較低分的列。哪格會被兩方同時選中？",
+      "Against left and right respectively, upper earns (3,−1) and lower earns (−2,2). The guard receives the opposite. Cover one column and pick the higher row. Then cover one row and pick the lower column for the guard. Which cell is selected by both?"
+    ],
+    "theory": [
+      [
+        "純策略每局固定一個行動。零和博弈只需列行方得分，行方要大，列方要小。固定一列時，找該列最大值是行方最佳反應。固定一行時，找該行最小值是列方最佳反應。",
+        "A pure strategy fixes one action. In a zero-sum game show the row score alone. Row maximises and column minimises. Given a column, the largest entry is a best row response. Given a row, the smallest entry is a best column response."
+      ],
+      [
+        "每行最低分中最高的為純策略保證值 $L$，每列最高分中最低的為上界 $U$。同時是行最小及列最大的格叫鞍點。若有多格並列，保留所有符合者。",
+        "The greatest row minimum is the pure guarantee $L$. The least column maximum gives upper bound $U$. A cell minimal in its row and maximal in its column is a saddle. Keep all tied cells that satisfy both conditions."
+      ],
+      [
+        "混合策略是各行動的一組概率。若行方以 $p$ 選首行，第二行概率 $1-p$，對每一列的期望分數成一直線。對手能選使分數最低的列，所以最大化兩線中較低者。列方則把每一行的期望上界壓低。",
+        "A mixed strategy assigns probabilities to actions. If row selects the first with probability $p$ and the second with $1-p$, its expected score against each column is a line. The opponent can select the lower score, so maximise the lower envelope. Column minimises the upper envelope over rows."
+      ],
+      [
+        "十二碼中可用入球概率作得益，行是射門方向，列是門將方向。兩人行動需同時而且互不預知當次抽籤。若門將先看到確切方向才選，便須改用 11.2 的先後次序。",
+        "For a penalty kick use scoring probability as payoff, shot direction in rows and goalkeeper direction in columns. Neither knows the other’s current draw. If the goalkeeper observes the actual shot direction first, model the sequence as in 11.2."
+      ]
+    ],
+    "proof": [
+      [
+        "任一格 $a_{ij}$ 不小於該行最小值，不大於該列最大值。選給出 $L$ 的行和給出 $U$ 的列，就得 $L\\le a_{ij}\\le U$。若兩界相等，交格必為鞍點。",
+        "Each $a_{ij}$ lies between its row minimum and column maximum. Select a row giving $L$ and a column giving $U$ to obtain $L\\le a_{ij}\\le U$. Equality of the bounds forces a saddle at their intersection."
+      ],
+      [
+        "若某個行混合對每列都至少得 $v$，任一列混合的加權平均也至少是 $v$。若另有列混合令每行都不超過 $v$，兩方都不能單獨改善。交點在區間外時要改查端點。",
+        "If a row mix gives at least $v$ against each column, any column blend also averages at least $v$. If a column mix holds all rows to at most $v$, neither can improve alone. If a crossing falls outside the interval, check the endpoints."
+      ]
+    ],
+    "concepts": [
+      {
+        "name": [
+          "最佳反應和鞍點",
+          "Best responses and saddles"
+        ],
+        "example": [
+          "尋寶矩陣的行最小為 −1、−2，列最大為 3、2，故 $L=-1<U=2$。從上左出發，守方改右，上路就改下路，守方又想改左，最後尋寶隊想走上路。四格都有一方可改善。",
+          "Treasure row minima are −1 and −2. Column maxima are 3 and 2, so $L=-1<U=2$. From upper left the guard switches right, the searcher moves lower, the guard switches left and the searcher goes upper. Every cell admits an improvement."
+        ],
+        "now": {
+          "prompt": [
+            "行方得分上行 (8,8)、下行 (6,1)。列出兩界、每格可嚴格改善的箭頭及全部純策略鞍點。",
+            "Scores are top (8,8), bottom (6,1). Find both bounds, draw all strict improvement arrows and identify all pure saddles."
+          ],
+          "hint": [
+            "同分時兩者都是最佳反應，毋須畫嚴格改善箭頭。",
+            "Tied best replies both count and need no strict-improvement arrow."
+          ]
+        },
+        "later": {
+          "prompt": [
+            "擊球手按猜快、猜慢兩行面對兩種球，平均得分為 (0.48,0.12)、(0.34,0.29)。畫單方改善箭頭並檢查有沒有純策略解。",
+            "A batter guessing fast or slow faces two pitches. Mean scores are (0.48,0.12) and (0.34,0.29). Draw unilateral improvement arrows and check for a pure solution."
+          ],
+          "hint": [
+            "投手的目標是減少得分。",
+            "The pitcher tries to lower the score."
+          ]
+        },
+        "repair": {
+          "prompt": [
+            "若上行 (4,7)、下行 (1,9)，固定第一列應選哪行？固定首行應選哪列？核對該交點。",
+            "With rows (4,7) and (1,9), which row answers column one? Which column answers the first row? Check that intersection."
+          ],
+          "hint": [
+            "先把不能改的對手行動圈起。",
+            "Circle the opponent action being held fixed."
+          ]
+        },
+        "stretch": {
+          "prompt": [
+            "三行得分 A(6,2)、B(1,7)、C(0,1)。證明刪去 C 不會降低行方最大保證值，並檢查原矩陣有沒有純策略鞍點。",
+            "Rows are A(6,2), B(1,7), C(0,1). Prove that deleting C cannot lower the best guarantee for row. Test for a pure saddle in the full matrix."
+          ],
+          "hint": [
+            "將給 C 的概率整體轉給另一行，比較每一列。",
+            "Move all probability on C to another row and compare each column."
+          ]
+        }
+      },
+      {
+        "name": [
+          "混合比例與雙方保證",
+          "Mixed probabilities and two-sided guarantees"
+        ],
+        "example": [
+          "尋寶隊走上路概率 $p$。守左時得 $5p-2$，守右時得 $2-3p$。較低者先升後降，交於 $p=1/2$。守左概率 $q$ 令 $4q-1=2-4q$，得 $q=3/8$。代回四個單方選項都是期望 0.5 分，兩界相合。",
+          "With upper probability $p$, guarding left gives $5p-2$ and right gives $2-3p$. The lower line rises then falls, meeting at $p=1/2$. Left probability $q$ satisfies $4q-1=2-4q$, giving $q=3/8$. All four pure replies return expected score 0.5, matching the bounds."
+        ],
+        "now": {
+          "prompt": [
+            "行方兩行得分 (2,6)、(8,1)。令雙方各自使對手無差異，求混合概率及值。再以兩行內差距及兩列內差距反向配權核對。",
+            "Row scores are (2,6) and (8,1). Make each opponent indifferent to find both mixes and the value. Check with reversed weights from within-row and within-column gaps."
+          ],
+          "hint": [
+            "混合行時要令兩列之差為零。將正負差額分開。",
+            "Mix rows so the difference between columns vanishes. Separate the positive and negative gaps."
+          ]
+        },
+        "later": {
+          "prompt": [
+            "尋寶者選紅箱或藍箱，守方同時守一箱。撞上守衛得零，否則紅箱得 9、藍箱得 6。建立零和矩陣，求雙方混合及價值。",
+            "A searcher chooses red or blue while a guard covers one box. A match earns zero. Otherwise red is worth 9 and blue 6. Build the zero-sum matrix and find both mixes and the value."
+          ],
+          "hint": [
+            "列序用守紅、守藍。先求每列對行混合的得益。",
+            "Order columns guard red then guard blue. Compute payoffs against each column first."
+          ]
+        },
+        "repair": {
+          "prompt": [
+            "上行 (10,−3)、下行 (2,5)。若上行機率 0.3，對兩個純列的期望各多少？對手會選哪一列？",
+            "Rows are (10,−3) and (2,5). With top probability 0.3, find both columnwise expectations and the opponent’s choice."
+          ],
+          "hint": [
+            "同一列內加權，保留負號。",
+            "Weight entries within a column and retain the minus sign."
+          ]
+        },
+        "stretch": {
+          "prompt": [
+            "十二碼入球率按射左、射右分行為 (0.54,0.90)、(0.86,0.62)，列為撲左、撲右。以兩個不等式寫最大保證率規劃，求雙方混合。若門將先知道實際射向，保證率如何改變？",
+            "Penalty scoring probabilities by shot direction are (0.54,0.90) and (0.86,0.62). Columns are dives left and right. Write a two-constraint guarantee programme and solve both mixes. How does the guarantee change if the keeper first observes the exact direction?"
+          ],
+          "hint": [
+            "未知數設為射左概率及保證率。另畫觀察後反應的樹。",
+            "Use shot-left probability and guaranteed rate as unknowns. Draw a separate tree for observed shots."
+          ]
+        }
+      }
+    ],
+    "capstone": {
+      "prompt": [
+        "擊球手猜快或慢，投手選快或慢。投手甲的擊球得分矩陣按行為 (0.52,0.14)、(0.22,0.44)，乙為 (0.47,0.23)、(0.17,0.53)。教練先公開選一名投手，再同時猜球及投球。比較兩套最優混合與價值。若乙的右下得分下降 0.15，選人會否改變？核對單方改策及公開隨機選人的效果。",
+        "A batter guesses fast or slow and a pitcher throws fast or slow. Batter score rows for pitcher A are (0.52,0.14), (0.22,0.44) and for B (0.47,0.23), (0.17,0.53). The coach announces a pitcher before simultaneous guessing and pitching. Compare optimal mixtures and values. Would reducing B’s bottom-right score by 0.15 change selection? Check unilateral changes and a publicly revealed random pitcher selection."
+      ],
+      "hint": [
+        "每個投手先獨立求行方保證與列方上界，再站在教練角度選擇。",
+        "For each pitcher match the row guarantee to the column bound before choosing from the coach’s perspective."
+      ]
+    },
+    "code": "from fractions import Fraction\nscores = []\nfor i in range(17):\n    p = Fraction(i, 16)\n    worst = min(5*p - 2, 2 - 3*p)\n    scores.append((worst, p))\nvalue, upper = max(scores)\nleft = Fraction(3, 8)\nassert value == 4*left - 1 == 2 - 4*left\nprint(upper, left, value)",
+    "lab": [
+      "程式先在 17 個點找最高下界，再用守方比例核對上界。改用 15 等份並暫時移除相等斷言，記錄網格誤差。網格沒有交點時，用代數補證。",
+      "The program searches 17 points then checks the guard’s upper bound. Try 15 intervals with the equality assertion temporarily removed. Measure the grid error and use algebra when the grid misses a crossing."
+    ],
+    "check": [
+      "你算出的概率是自己採用的比例，還是令自己無差異的對手比例？能否把兩者代回每個純行動驗證？",
+      "Is your probability your own mix or the opponent’s mix that makes you indifferent? Can you verify both against every pure move?"
+    ],
+    "extension": [
+      [
+        "較大矩陣可用第 9 章的線性規劃。行概率非負且和為一，逐列要求期望至少達保證值，再最大化保證值。列方反向建立上界，以兩界差檢查數值解。",
+        "For larger tables use Chapter 9 linear programming. Nonnegative row probabilities sum to one. Require each column expectation to reach a common guarantee and maximise it. Build the opposite column bound and inspect the gap."
+      ]
+    ]
+  },
+  {
+    "id": "11.5",
+    "title": [
+      "非零和互動及制度設計",
+      "Non-zero-sum games and incentives"
+    ],
+    "lead": [
+      "兩組同學都想選最近的入口。兩組一起走近路會排隊，最後可能比各走一邊更慢。若每組都已選了自己的最佳路線，為何全體仍可改善？",
+      "Two teams want the nearest entrance. Queues can make sharing it slower than splitting up. If both have already chosen their own best route, how might everyone still gain?"
+    ],
+    "explore": [
+      "兩組同走近路各花 7 分鐘，只有一組走近路則花 3 分鐘。遠路一律 8 分鐘。列四個配搭的個別時間和總時間，再在每格只改一方的選擇。",
+      "Both teams on the short route take 7 minutes each. A lone team takes 3. The long route always takes 8. List individual and total times for each pair, then change only one choice at a time."
+    ],
+    "theory": [
+      [
+        "非零和博弈每格記 $(u,v)$，前者是行方得益，後者是列方得益。兩人各自求大。遇到成本便取負數作得益，或清楚標明雙方求小。固定對手時無人可嚴格改善，該配搭就是納殊均衡。",
+        "A non-zero-sum cell $(u,v)$ records row then column payoff. Each maximises their own. Use negative costs as payoffs or state that both minimise. A Nash equilibrium allows no strict unilateral improvement with the other choice fixed."
+      ],
+      [
+        "若另一配搭可讓所有人不變差而至少一人變好，就稱為帕累托改善。總和增加本身未必滿足這項要求。設計規則時要分清實際總時間、個人負擔及支付給管理者的費用。",
+        "A Pareto improvement helps at least one participant while harming none. A higher sum alone need not suffice. Rule design should separate total physical time, private burden and charges transferred to an organiser."
+      ],
+      [
+        "若一條路已有 $n$ 人，每人花 $c(n)$ 分鐘，有人離開後其餘人會更快。新來者決策時應看加入後的時間。對同一策略配搭，檢查已在路上的人和想轉過來的人，兩個人數不同。",
+        "If a route serves $n$ people, each takes $c(n)$ minutes. One departure may speed up those remaining. A new entrant must consider the time after joining. Check incumbents and potential entrants at their respective counts."
+      ],
+      [
+        "公平也可進入個人目標。若 $x_i$ 是自己的點數，$U_i=x_i-a\\sum_{j\\ne i}\\max(x_j-x_i,0)$ 會扣去落後他人的不滿，$a\\ge0$。需要先說明誰在乎哪一種差距。",
+        "Fairness can enter an individual objective. With own points $x_i$, utility $U_i=x_i-a\\sum_{j\\ne i}\\max(x_j-x_i,0)$ penalises disadvantage relative to others for $a\\ge0$. State whose preferences include which gaps."
+      ]
+    ],
+    "proof": [
+      [
+        "近路總時間由 $(n-1)c(n-1)$ 增至 $nc(n)$，相減等於 $c(n)+(n-1)[c(n)-c(n-1)]$。第一項由新來者承擔，第二項是對原有各人的額外耽擱。",
+        "Short-route total time rises from $(n-1)c(n-1)$ to $nc(n)$. Subtraction gives $c(n)+(n-1)[c(n)-c(n-1)]$. The entrant bears the first term. The second is the delay imposed on existing users."
+      ],
+      [
+        "若管理者按額外耽擱收取等價點數，且大家按相同換算率行動，加入者比較的便是新增總成本。要驗證效果，仍須枚舉均衡，尤其留意同分時舊均衡會否保留。",
+        "If a charge reflects the imposed delay and users share the same conversion rate, an entrant compares marginal social costs. Enumerate equilibria to test the result, especially whether ties preserve the old outcome."
+      ]
+    ],
+    "concepts": [
+      {
+        "name": [
+          "單方改善與共同選擇",
+          "Unilateral gains and joint choices"
+        ],
+        "example": [
+          "探索題中，另一組走近路時，自己比較 7 和 8 分鐘。另一組走遠路時，自己比較 3 和 8 分鐘。近路總是較快，故兩組都走近路，總時間 14 分鐘。若分流，總時間 11 分鐘，但被分到遠路的一組多花 1 分鐘。",
+          "In the opening case compare 7 with 8 minutes when the other team goes short, and 3 with 8 when it goes long. Short always wins, giving 14 minutes in total. Splitting reduces total time to 11 but costs the long-route team one extra minute."
+        ],
+        "now": {
+          "prompt": [
+            "每格為行、列得益。上行 (4,7)、(2,1)，下行 (6,3)、(1,0)。畫改善箭頭，求全部純均衡。若行方先公開承諾某行，能否改善？",
+            "Cells give row and column payoffs. Top cells are (4,7), (2,1). Bottom cells are (6,3), (1,0). Draw improvement arrows and find all pure equilibria. Could row improve by committing to a row first?"
+          ],
+          "hint": [
+            "固定首行時只比較列方的第二個數。",
+            "With the top row fixed compare only second coordinates."
+          ]
+        },
+        "later": {
+          "prompt": [
+            "兩隊合辦晚會，上行 (6,4)、(1,1)，下行 (0,0)、(4,6)。找所有純均衡及雙方都隨機化的均衡。若可事前公開抽籤在兩個協調結果間各取一半，雙方會否願意照做？",
+            "Two teams jointly host a show. Top cells are (6,4), (1,1), bottom cells (0,0), (4,6). Find pure and fully mixed equilibria. Would both follow a public fair draw between the two coordinated outcomes?"
+          ],
+          "hint": [
+            "各自令對方兩個行動的期望得益相等。抽籤後另檢查偏離。",
+            "Make each opponent indifferent. Recheck deviations after the public draw."
+          ]
+        },
+        "repair": {
+          "prompt": [
+            "雙方各有兩行動，某配搭得 (5,2)。行方單改得 (4,8)，列方單改得 (9,2)。是否均衡？改到 (6,3) 是否帕累托改善？",
+            "A pair earns (5,2). Row alone can switch to (4,8), column alone to (9,2). In this two-action game is the pair an equilibrium? Is (6,3) a Pareto improvement?"
+          ],
+          "hint": [
+            "平手不算嚴格改善。",
+            "A tie is not a strict improvement."
+          ]
+        },
+        "stretch": {
+          "prompt": [
+            "上行 (3,4)、(8,2)，下行 (1,7)、(9,5)。求純均衡。若行方承諾只在列方選右時送 3 點給列方，重畫得益表、求均衡並檢查雙方是否都受益。",
+            "Top cells are (3,4), (8,2) and bottom cells (1,7), (9,5). Find the pure equilibrium. Row can commit to pay column 3 points only when column chooses right. Rebuild the table, solve and check whether both benefit."
+          ],
+          "hint": [
+            "轉移須在同一格由一方扣、另一方加。",
+            "Subtract from one player and add to the other in the same cell."
+          ]
+        }
+      },
+      {
+        "name": [
+          "改變誘因與公平規則",
+          "Changing incentives and fairness rules"
+        ],
+        "example": [
+          "沿用兩組入口，在兩組同用近路時各收相當於 4 分鐘的點數，單用不收。已有一組用近路，另一組比較 11 與 8，便選遠路。若近路空置，改走近路只需 3。故兩種分流配搭均穩定，總實際時間 11 分鐘。",
+          "Return to the two entrances. Charge each team the equivalent of 4 minutes when both use the short route, and zero when alone. With one there, the other compares 11 and 8 and takes the long route. An empty short route costs only 3 to join. Both split assignments are stable with actual total time 11."
+        ],
+        "now": {
+          "prompt": [
+            "兩人選快線或慢線。獨用快線需 4 分鐘，共用各 9 分鐘，慢線恆 10 分鐘。若只在共用快線時向每人收相當於 2 分鐘的點數，列收費前後所有純均衡與實際總時間。",
+            "Two people choose express or regular. Express takes 4 minutes alone or 9 each together. Regular always takes 10. Charge 2 minutes’ worth of points per person only on shared express. List all pure equilibria and physical totals before and after."
+          ],
+          "hint": [
+            "把實際用時和決策時比較的負擔分兩欄。",
+            "Keep actual time and perceived cost in separate columns."
+          ]
+        },
+        "later": {
+          "prompt": [
+            "甲提供場地，單獨值 6 分。甲乙合作值 14、甲丙值 18，三人合共 26，沒有甲都得零。列六種加入次序，按新增價值的平均數即夏普利值分配，再比較均分是否令任何一組兩人想退出。",
+            "A provides a venue worth 6 alone. AB earns 14, AC earns 18 and ABC earns 26. Without A value is zero. List all six arrival orders and allocate average marginal contributions, the Shapley values. Under equal division would any pair prefer to leave?"
+          ],
+          "hint": [
+            "先寫每個次序中聯盟總值如何增加，再將增量歸回人名。",
+            "Track coalition value along each order and credit increments to the entrant."
+          ]
+        },
+        "repair": {
+          "prompt": [
+            "兩人分 14 點，自己得 4，對方得 10。用 $a=0.5$ 計自己的效用，與各得 7 比較。",
+            "Two people split 14 points. You receive 4 and the other 10. Compute your utility at $a=0.5$ and compare equal shares of 7."
+          ],
+          "hint": [
+            "只對自己落後的部分扣分。",
+            "Penalise only the amount by which you trail."
+          ]
+        },
+        "stretch": {
+          "prompt": [
+            "提議者在 10 點中給出 $s=0,2,4$ 之一。兩名回應者同時接受或拒絕。若有人接受，等機會抽一名接受者獨得 $s$，提議者留餘額，另一人得零。全拒則全零。回應者用 $a=0.25$，提議者只看自己點數。檢查每個提議下兩人都接受是否均衡，再比較平手時接受或拒絕對提議的影響。",
+            "A proposer offers $s=0,2,4$ from 10 points. Two responders simultaneously accept or reject. If anyone accepts, a uniformly chosen accepter receives $s$, the proposer keeps the rest and the other responder gets zero. All rejection gives everyone zero. Responders use $a=0.25$. The proposer values only own points. Check mutual acceptance for each offer and compare accepting or rejecting when indifferent."
+          ],
+          "hint": [
+            "分別計自己中選、別人中選和無人成交的效用，再按對手是否接受分類。",
+            "Compute utility when selected, when the other wins and when no deal occurs. Condition on the other response."
+          ]
+        }
+      }
+    ],
+    "capstone": {
+      "prompt": [
+        "三組同時選近路或遠路。近路有 $n$ 組時各需 $5+2n$ 分鐘，遠路恆 10 分鐘。以無收費和近路每組固定收相當於 2 分鐘點數兩種制度，列所有純均衡、各組改道的得失及實際總時間。另求全體最省時分流、實現它的費率範圍及公平輪換方案。",
+        "Three groups simultaneously choose short or long. With $n$ on short, each takes $5+2n$ minutes. Long always takes 10. Compare no charge with a constant charge equivalent to 2 minutes per short-route group. List all pure equilibria, unilateral switching gains and actual time totals. Find the social optimum, charge interval implementing it and a fair rotation."
+      ],
+      "hint": [
+        "按近路人數枚舉。區分「省時分流是其中一個均衡」和「所有均衡都省時」。",
+        "Enumerate by short-route count. Distinguish making the optimum one equilibrium from making every equilibrium optimal."
+      ]
+    },
+    "code": "for fee in (0, 4):\n    for n in range(3):\n        short = 3 + 4*(n-1) if n else 0\n        stay_short = n == 0 or short + (fee if n == 2 else 0) <= 8\n        stay_long = n == 2 or 8 <= 3 + 4*n + (fee if n == 1 else 0)\n        total = n*short + (2-n)*8\n        print(fee, n, stay_short and stay_long, total)",
+    "lab": [
+      "這裏的費用只在兩組共用近路時收。每行列費額、近路組數、是否均衡及實際總時間。試把費額調到恰好打和，檢查哪些舊配搭仍然穩定。",
+      "Here only shared short-route use triggers a fee. Rows show charge, short-route count, equilibrium flag and physical total. Try a charge that creates indifference and check which old assignments remain stable."
+    ],
+    "check": [
+      "你能指出誰可以單獨改變甚麼、改後要用哪個人數，以及制度降低總成本時誰可能仍會反對嗎？",
+      "Can you identify each unilateral move, the count after it and who might object even when total cost falls?"
+    ],
+    "extension": [
+      [
+        "把路線改為兩家攤位同時定價，分開列客流、收入與成本。若改成合作，先寫每個小聯盟可獨得多少，再檢查分配是否足以維持合作。",
+        "Replace routes with two stalls posting simultaneous prices. Separate traffic, revenue and cost. For cooperation first value every smaller coalition, then test whether its members would stay."
+      ]
+    ]
+  }
+]

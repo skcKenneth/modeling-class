@@ -1,0 +1,10 @@
+\begin{tikzpicture}[font=\small\sffamily,text=Ink,>=stealth]
+\node[draw=Ink,fill=Paper,thick,rounded corners=2pt,align=center,minimum width=2cm,minimum height=1cm] (start) at (1.15,2.08){兩組\\Two groups};
+\node[draw=Ink,fill=Paper,thick,rounded corners=2pt,align=center,minimum width=1.85cm,minimum height=1cm] (end) at (11.13,2.08){入口\\Gate};
+\draw[Accent,very thick,->] (start.east)--(end.west);
+\node at (6.2,3.63){近路 / Short route};
+\node at (6.2,2.85){一組 / One \quad $3$ min \qquad 兩組 / Both \quad $7$ min};
+\draw[Ink,thick,rounded corners=5pt,->] (start.south)--(1.15,.24)--(11.13,.24)--(end.south);
+\node at (6.2,1.18){遠路 / Long route \quad $8$ min};
+\node at (6.2,-.37){每組所需時間 / Travel time per group};
+\end{tikzpicture}

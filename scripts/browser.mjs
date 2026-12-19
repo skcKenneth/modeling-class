@@ -236,6 +236,24 @@ if(process.env.FULL){
   }
  }
  console.log('Bank, local revisions, hint tracking, backup and mismatched-file protection OK')
+ await go('core/unit/1.2/#revisit')
+ const candidate=page.locator('[data-recall]:visible')
+ assert.equal(await candidate.count(),1)
+ const first=await candidate.getAttribute('data-recall')
+ await page.click('#swap-review')
+ assert.notEqual(await candidate.getAttribute('data-recall'),first)
+ await page.click('#swap-review')
+ if(await candidate.getAttribute('data-recall')!=='1.1-1-later'){
+   for(let j=0;j<8&&await candidate.getAttribute('data-recall')!=='1.1-1-later';j++)await page.click('#swap-review')
+ }
+ await candidate.locator('a').click()
+ await page.waitForURL('**#task-1.1-1-later')
+ const previous=page.locator('[data-task="1.1-1-later"]')
+ assert.equal(await previous.locator('[data-attempt="initial"]').inputValue(),'Second')
+ assert.equal(await previous.locator('details.task-hint[open]').count(),0)
+ await previous.locator('a[href$="#revisit"]').click()
+ await page.waitForURL('**/1.2/#revisit')
+ console.log('Cross-unit review returned to the originating lesson and retained the original draft')
 }
 console.log('Browser OK',origin)
 }finally{await browser.close();server.close()}

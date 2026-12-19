@@ -1,0 +1,20 @@
+\begin{tikzpicture}[font=\small\sffamily,text=Ink]
+\node[anchor=east,align=right] at (2.48,2.85){理想配額\\Ideal quotas};
+\node[anchor=east,align=right] at (2.48,1.17){整席\\Whole seats};
+\begin{scope}[shift={(2.83,0)},x=1.15cm,y=1cm]
+ \draw[Ink,thick,fill=Paper] (0,2.35) rectangle (3.68,3.35);
+ \draw[Ink,thick,fill=Accent!17!white] (3.68,2.35) rectangle (6.24,3.35);
+ \draw[Ink,thick,fill=white] (6.24,2.35) rectangle (8,3.35);
+ \node at (1.84,2.85){A \quad $3.68$};
+ \node at (4.96,2.85){B \quad $2.56$};
+ \node at (7.12,2.85){C \ $1.76$};
+ \foreach \v in {0,1,...,8}{
+   \draw[Tone,densely dashed] (\v,2.35)--(\v,1.61);
+ }
+ \foreach \i in {1,...,8}{
+   \draw[Ink,thick] ({\i-.96},.74) rectangle ({\i-.04},1.61);
+   \node at ({\i-.5},1.17){\i};
+ }
+ \node at (4,.12){共 100 人，8 席 / 100 members, 8 seats};
+\end{scope}
+\end{tikzpicture}

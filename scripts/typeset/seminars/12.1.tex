@@ -1,0 +1,28 @@
+\Cue{例一再探　觀察時間改變時，下降的是甚麼？}{What declined when observation time changed?}
+\Pair{先把校園觀鳥當作一組課堂示例。每次目擊記一筆，同一隻鳥可以先後出現多次。把 55 次和 44 次直接相減，第二輪少 11 次，相對第一輪少 $11/55=20\%$。但觀察時長也從五小時減至四小時，同樣少了 $20\%$。}{Treat the campus bird counts as a classroom example. Each sighting produces a record, so the same bird may appear more than once. Comparing 55 with 44 gives 11 fewer sightings, a drop of $11/55=20\%$. Observation time also fell by $20\%$, from five hours to four.}
+\begin{center}
+\small\setlength{\tabcolsep}{8pt}
+\begin{tabular}{c r r r}
+\toprule
+輪次 / Round & 目擊 / Sightings & 時數 / Hours & 每小時 / Per hour\\
+\midrule
+1 & 55 & 5 & $55/5=11$\\
+2 & 44 & 4 & $44/4=11$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\Pair{若第二輪也觀察五小時，並假設每小時目擊率維持 11，推算是 55 次。這是把不同時長換到共同尺度的推算，原來第二輪的紀錄仍是 44。即使兩輪的觀察率相同，也可能一輪鳥多而難看見，另一輪鳥少卻容易看見。}{With five hours in the second round and a rate held at 11 per hour, the projection is 55 sightings. This comparison uses a common duration. The second round still recorded 44. Equal rates could arise from many hard-to-see birds in one round and fewer, easier-to-see birds in the other.}
+\Pair{下一次可先約定相同路線、起步時間、觀察者及時長，逐段記錄目擊，再比較每小時目擊率。若新一輪沒有較低的率，就撤回「這次標準化觀察錄得下降」這個主張。要判斷長期趨勢，還需要多天重複觀察和天氣紀錄。}{For another comparison, agree on the route, start time, observer and duration before collecting sightings by segment. If the new hourly rate is no lower, withdraw the claim that this standardised comparison recorded a decline. A long-term trend would require repeated days and weather records.}
+\Cue{例二再探　從原表欄名限制一句結論}{Use the original heading to limit a claim}
+\Pair{這次改讀香港漁農自然護理署的原表。來源卡記錄 2023--24 年度開支預算答覆、問題 1439、EEB(F)054(a)、檔案 \texttt{AFCD\_e1\_2324.pdf} 第 121 頁。答覆年度與表內資料年份分欄記下。要比較的欄位是 2018 和 2019 年，指標是新增貸款宗數。}{Now use the table from Hong Kong's Agriculture, Fisheries and Conservation Department. Record the 2023--24 Estimates reply, question 1439, EEB(F)054(a), file \texttt{AFCD\_e1\_2324.pdf}, page 121. Keep the document year separate from the years represented in the table. Compare 2018 and 2019 in the new-loan count row.}
+\begin{equation}
+ \Delta n=570-610=-40,\qquad
+ \frac{\Delta n}{610}=-\frac{40}{610}\approx-6.56\% .
+\end{equation}
+\Pair{可寫成「表列新增貸款宗數由 610 降至 570，減少約 6.56\%」。若要比較平均每宗金額，還欠兩年的總金額。作一個假設測試，若兩年總額同為正數 $A$，則 $A/570>A/610$。這個假設反例已足以說明宗數下降不能推出平均金額也下降。}{A supported statement is that new loans in the table fell from 610 to 570, about 6.56\%. Comparing average amounts per loan additionally requires each year's total amount. As a hypothetical test, suppose both totals were the same positive value $A$. Then $A/570>A/610$. This counterexample shows why the fall in counts cannot establish a fall in average amount.}
+\Pair{若檢索結果只讓你看見一個 570，卻找不到指標名稱、年份或單位，先在日誌標為待核，寫下缺少哪一欄。遇到另一份轉述同一張表的報告，可以用來追查原表位置，但兩份轉述來自同一筆原始記錄。}{If a search result shows 570 without an indicator, year or unit, log it as pending and name the missing field. A report quoting the same table can help locate it, but multiple retellings still trace to one original record.}
+% LAB
+\Cue{模擬試驗　四個存量為何畫成水平線？}{Why do four simulated stocks form a horizontal line?}
+\Pair{以下數字全部來自程式的假設。把 \texttt{effort} 固定為 16 船日，\texttt{stock} 的起始尺度取 150 噸，\texttt{rate} 取每船日 0.01。它們與上一段的原表貸款宗數沒有換算關係。}{All numbers below are simulation assumptions. Fix \texttt{effort} at 16 vessel-days, use 150 tonnes as the starting scale \texttt{stock} and set \texttt{rate} to 0.01 per vessel-day. These quantities have no conversion from the published loan counts above.}
+\Pair{首輪 \texttt{factor} 為 1，計算 $150(16)(0.01)=24$ 噸。第二輪存量乘二，捕獲係數除二，所以 $300(16)(0.005)=24$ 噸。第三、四輪亦相同。橫座標依次是 150、300、450、600，縱座標同為 24，另列的 \texttt{per day 1.5} 是 $24/16$ 噸每船日。}{With \texttt{factor} equal to 1 the first calculation gives $150(16)(0.01)=24$ tonnes. Pass two doubles stock and halves catchability, yielding $300(16)(0.005)=24$ tonnes. The next two give the same. Horizontal values are 150, 300, 450 and 600, each at height 24. The separate \texttt{per day 1.5} means $24/16$ tonnes per vessel-day.}
+\Pair{改程式前先記下哪些量保持不變。若把 \texttt{catchability} 固定為 \texttt{rate}，四輪只改魚量。比較兩次圖形時，應把「係數是否固定」寫進圖說。即使某個假設能產生合理的圖形，仍要靠獨立調查決定現實中哪個假設可信。}{Before editing, record what is held fixed. Setting \texttt{catchability} equal to \texttt{rate} varies only stock over the four passes. When comparing the two plots, state whether catchability is fixed in the caption. Even a plausible plot requires an independent survey to decide which assumption is credible in practice.}

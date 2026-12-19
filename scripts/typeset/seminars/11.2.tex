@@ -1,0 +1,22 @@
+\Cue{例一再探　在哪一步可以選較好的行動？}{At what point may we choose the better action?}
+\Pair{由最後一刻倒推。在抽籤枝，輪到製作或轉讓時已知需求。高需求就比較 36 和 12，保留 36。低需求就比較 4 和 12，保留 12。兩種需求各有一半機會，選抽籤時還不知道會走哪一枝。}{Work backwards from the last decision. On the draw branch, demand is known when choosing whether to produce or transfer. High demand gives a choice between 36 and 12, retaining 36. Low demand gives 4 or 12, retaining 12. At entry neither outcome is known and each has probability one half.}
+\begin{align}
+ V_{\text{entry}}&=\tfrac12\max(36,12)+\tfrac12\max(4,12)-3=21,\\
+ V_{\text{start}}&=\max(18,21)=21 .
+\end{align}
+\Pair{核對費用可把 3 分放到各個葉端。兩個選中的末端就變成 33 和 9，平均仍為 21。每次實際只會走一條路，若已在末端扣過，再在入口扣一次就少算了 3 分。}{For a fee check, deduct three at each leaf instead. The two selected leaves then become 33 and 9, still averaging 21. Only one path is realised on any play. Charging again at entry after deducting at the leaves would understate the value by three.}
+\Pair{若必須在需求揭曉前承諾製作或轉讓，製作期望是 $(36+4)/2=20$，轉讓固定 12。先比較這兩個值才扣費，得到 17 分，低於即取的 18 分。改變資訊到達時刻，便能改變起點決策。}{If production or transfer must be chosen before demand is revealed, production averages $(36+4)/2=20$ and transfer gives 12. Compare those two values and deduct the fee to get 17, below the immediate 18. The timing of information can change the initial decision.}
+\Cue{例二再探　警告日與雨天有不同的分母}{Warning days and rainy days have different denominators}
+\Pair{義賣例容許承擔雨天虧損。用 100 個模擬日追蹤兩種條件。先取 30 個雨天，其中 $0.8(30)=24$ 天有警告。再取 70 個晴天，其中 $0.2(70)=14$ 天也有警告。收到警告後，可能的日子已縮窄為 $24+14=38$ 天。}{The sale can absorb a rain loss here. Use 100 simulated days to track the two conditions. Of 30 rainy days, $0.8(30)=24$ have an alert. Among 70 dry days, $0.2(70)=14$ have an alert as well. After an alert, the relevant pool has narrowed to $24+14=38$ days.}
+\begin{equation}
+ P(R\mid W)=\frac{24}{38},\quad
+ P(R\mid W^c)=\frac{6}{62},\quad
+ \frac{38}{100}\frac{24}{38}+\frac{62}{100}\frac{6}{62}=\frac{30}{100}.
+\end{equation}
+\Pair{用兩種訊號各自的天數加權，可以回復原來 30 天有雨的比例。假設收到訊號後的雨率是 $r$，露天相對室內的平均優勢是 $100(1-r)-50r-40=60-150r$。所以在 $r=0.4$ 打和。警告日選室內，無警告日選露天。}{Weighting each conditional rain rate by its share of days recovers the original 30 rainy days per hundred. With posterior rain probability $r$, the outdoor advantage over inside is $100(1-r)-50r-40=60-150r$. The actions tie at $r=0.4$. Choose inside after an alert and outside otherwise.}
+\Pair{每天有免費訊號時平均得 68.2 元。若先知道實際天氣，最高平均為 $0.7(100)+0.3(40)=82$ 元。以無訊號時的 55 元為共同起點，預報最多值 13.2 元，完美資訊最多值 27 元。若費用恰為 13.2 元，購買和不買的期望相同。}{A free signal gives 68.2 per day on average. Knowing the actual weather first would allow $0.7(100)+0.3(40)=82$. Relative to the same no-signal baseline of 55, the forecast is worth at most 13.2 and perfect information 27. A fee of exactly 13.2 makes buying and declining equal in expectation.}
+% LAB
+\Cue{兩輪迴圈　先按訊號分組，再取最大值}{Group by signal before maximising}
+\Pair{\texttt{for wet, dry in ...} 把每對數依次拆成雨天數和晴天數。第一輪是有警告組。露天合計 $-50(24)+100(14)=200$，室內合計 $40(38)=1520$，印出 \texttt{0.632 200 1520}。此處兩個選項都以 38 天為分母，可以直接比較總額。}{The loop \texttt{for wet, dry in ...} unpacks each pair as wet and dry counts. The first pass covers alerts. Outdoor total is $-50(24)+100(14)=200$, inside $40(38)=1520$, producing \texttt{0.632 200 1520}. Both actions share a denominator of 38 days, so their totals are directly comparable.}
+\Pair{第二輪印出 \texttt{0.097 5300 2480}。\texttt{free += max(...)} 把當組的較大總額加進累計，先到 1520，再到 $1520+5300=6820$。最後用全體 100 天平均，再減去原來每天 55 元，印出 \texttt{13.2}。}{The second pass prints \texttt{0.097 5300 2480}. The statement \texttt{free += max(...)} adds the better group total, taking the running sum to 1520 and then $1520+5300=6820$. Divide by all 100 days before subtracting the original daily 55, producing \texttt{13.2}.}
+\Pair{重設警告規則時，先核對兩組合共有 30 個雨天和 70 個晴天。可把原本只適用於這套數據的 6820 斷言換成上下界，檢查每日最佳平均在 55 和 82 之間。若某組天數是零，須跳過該組的除法。}{When changing the alert rule, first verify that the groups still contain 30 wet days and 70 dry days altogether. Replace the scenario-specific assertion of 6820 by bounds checking that daily optimum lies between 55 and 82. Skip the division for any group with zero days.}

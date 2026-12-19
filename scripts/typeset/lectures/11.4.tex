@@ -1,0 +1,20 @@
+\Pair{尋寶隊想選一條不易被守住的路。守方知道隊伍選路的概率，卻要在看到這一局的實際路線之前決定守哪一邊。若守方可以觀察後才出手，以下保證便不再適用。}{A team wants a route that is difficult to guard. The guard knows the team's route probabilities but commits before seeing the current route. If the guard can observe the realised move first, the following guarantee no longer applies.}
+\Defn{設得益矩陣為 $A$。行方走上路的概率是 $p$，列方守左的概率是 $q$。兩方獨立抽選，行方希望平均得分高，列方希望它低。列方的得分是行方得分的相反數。}{Let $A$ be the payoff matrix. The row player goes high with probability $p$ and the column player guards left with probability $q$. The draws are independent. The row player maximises the expected score while the column player receives its negative.}
+\begin{equation}
+ A=\begin{pmatrix}a&b\\c&d\end{pmatrix},\qquad
+ u(p,q)=pq a+p(1-q)b+(1-p)qc+(1-p)(1-q)d .
+\end{equation}
+\Pair{四個係數是四種配搭的概率，全部非負且和為一。固定 $p$，將同一列的兩項合併，就能看出守方在兩個純行動之間如何改變期望分數。}{The four coefficients are outcome probabilities, all nonnegative and summing to one. Fix $p$ and group terms by column to see how the guard changes the expected score by mixing two pure actions.}
+% DEVELOPMENT
+\Prop{令 $D=a-b-c+d\ne0$。若下列兩個數都在 $[0,1]$ 內，便給出一對雙方均無法單獨改善的概率。}{Put $D=a-b-c+d\ne0$. If both displayed numbers belong to $[0,1]$, they form a pair of probabilities from which neither player can improve unilaterally.}
+\begin{equation}
+ p_*=\frac{d-c}{D},\qquad q_*=\frac{d-b}{D},\qquad v=\frac{ad-bc}{D}.
+\end{equation}
+\Cue{證明}{Proof}
+\Pair{要令守方兩個純行動給出相同期望，先解第一行的等式。第二行反過來，讓行方兩個純行動給相同得分。兩個方程分別只含一個未知數。}{Equalise the expected scores against the two pure guard choices in the first equation. Reverse roles in the second to equalise the two pure row choices. Each equation has a single unknown.}
+\begin{align}
+ c+(a-c)p_* &= d+(b-d)p_* =v,\\
+ b+(a-b)q_* &= d+(c-d)q_* =v.
+\end{align}
+\Pair{分別移項後得到上列兩個概率，代回得公共值 $v$。若行方用 $p_*$，列方任意混合都只是對兩個 $v$ 取平均。固定 $q_*$ 亦同理。這樣就直接核實雙方的保證。}{Rearranging gives the stated probabilities and substitution gives the common value $v$. Against $p_*$ every column mixture averages two copies of $v$. The same holds with $q_*$ fixed. This checks both guarantees. \hfill\(\square\)}
+\Remark{若 $D=0$，兩條得分線斜率相同。若交點在區間外，也不能把負數當成概率。這些情況可直接畫出較低的得分線，核對兩端及所有並列。}{When $D=0$ the score lines have equal slopes. An intersection outside the interval cannot supply legal probabilities either. Inspect the lower envelope, including endpoints and all ties.}

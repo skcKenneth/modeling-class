@@ -1,0 +1,16 @@
+\Pair{把原始表格轉成可供預測的資料時，先做一份任何人都可以重建的工作副本。每個數保留原文、對應單位、處理規則及輸出。再把資料按時間分開，避免無意間把後來發生的事帶進較早的決策。}{To prepare a forecasting table, produce a working copy that another reader can reconstruct. Preserve the raw string, unit, transformation and output for every number. Separate the data chronologically so later observations cannot influence an earlier decision.}
+\Defn{以 $y_t$ 表示魚類統營處市場在年份 $t$ 的吞吐量。設定截止年 $T$，選定一個只使用截至 $T$ 資料的固定預測值 $c$。預留年份集合記作 $H$，每個年份均大於 $T$，且 $H$ 非空。}{Let $y_t$ denote annual throughput at Fish Marketing Organization markets. Set a cutoff $T$ and choose a fixed forecast $c$ using data only through $T$. Let $H$ be a nonempty set of evaluation years, each later than $T$.}
+\begin{equation}
+ e_t=y_t-c,\qquad \mathrm{MAE}_H(c)=\frac{1}{|H|}\sum_{t\in H}|e_t|.
+\end{equation}
+\Pair{本課以\href{https://www.afcd.gov.hk/english/publications/publications_others/files/AFCD_e1_2324.pdf\#page=121}{漁護署 EEB(F)054(a)} 的市場行示範。分組空格可由工作副本移除，原始字串仍須保留。缺值不可隨意改成零。負殘差表示預測偏高。}{Use the market row of \href{https://www.afcd.gov.hk/english/publications/publications_others/files/AFCD_e1_2324.pdf\#page=121}{AFCD EEB(F)054(a)}. Remove grouping spaces in the working copy while preserving the original strings. Missing values do not automatically mean zero. A negative residual indicates an overprediction.}
+% DEVELOPMENT
+\Prop{用一個常數預測訓練期內的全部觀測，若以絕對誤差總和評價，任何樣本中位數均為最佳選擇。若樣本數為偶數，中間兩個數之間任何常數都同樣最佳。}{For a single constant fitted to training observations, every sample median minimises the sum of absolute errors. With an even sample size every constant between the two central observations is equally good.}
+\Cue{證明}{Proof}
+\Pair{對排好次序的兩個數 $a\le b$，由 $a$ 經過 $c$ 走到 $b$，路程至少等於端點之差。走出區間就要折返，故等號恰好在 $c$ 落在區間內時成立。}{For an ordered pair $a\le b$, travelling from $a$ to $b$ through $c$ takes at least the distance between the endpoints. Leaving the interval requires backtracking. Equality occurs exactly for $c$ in the interval.}
+\begin{equation}
+ |a-c|+|b-c|\ge b-a,\qquad
+ \text{equality}\ \Longleftrightarrow\ a\le c\le b .
+\end{equation}
+\Pair{將最小值配最大值，次小配次大，依此類推。這些區間逐層包含，中間位置同時使每對達到下界。奇數個觀測還剩正中一個數，取它便令最後一項為零。}{Pair the smallest observation with the largest, then the next smallest with the next largest, and continue. These intervals are nested. A central value attains every pairwise bound. For an odd sample choose the remaining middle observation to make its own term zero. \hfill\(\square\)}
+\Remark{訓練集上的最佳常數隨誤差準則改變。比較預測時，要在查看預留年之前寫下候選基準和計分準則。若看過結果才增添中位數基準，應列為探索分析，另找未見資料再驗證。}{The best training constant depends on the loss criterion. Record candidates and metrics before inspecting held-out years. Adding a median baseline after seeing the results is exploratory and needs new observations for evaluation.}

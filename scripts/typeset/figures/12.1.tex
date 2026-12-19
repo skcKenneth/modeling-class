@@ -1,0 +1,11 @@
+\begin{tikzpicture}[font=\small\sffamily,text=Ink,>=stealth]
+\node[draw=Tone,thick,dashed,align=center,minimum width=3.4cm,minimum height=1.65cm] (stock) at (1.86,2.1){期初魚量 / Stock\\$N$ (t)\\待估 / Unknown};
+\node[draw=Ink,thick,fill=Paper,align=center,minimum width=3.18cm,minimum height=1.65cm] (fish) at (6.35,2.1){季內漁獲 / Catch\\$C$ (t)\\船隊 / Fleet};
+\node[draw=Ink,thick,fill=Paper,align=center,minimum width=3.7cm,minimum height=1.65cm] (market) at (11,2.1){市場吞吐量\\Market throughput (t)\\指定市場 / Markets};
+\draw[Accent,very thick,->] (stock.east)--(fish.west);
+\draw[Tone,thick,dashed,->] (fish.east)--(market.west);
+\node[align=center] at (4.16,3.75){假設 / Assumption\\$C=qEN$};
+\node[align=center] at (8.84,3.75){覆蓋範圍？\\Which transactions?};
+\node at (6.4,.58){存量在一刻量度，漁獲和交易按時段累計。};
+\node at (6.4,.07){Stock is measured at an instant. Catch and trade accumulate over a period.};
+\end{tikzpicture}

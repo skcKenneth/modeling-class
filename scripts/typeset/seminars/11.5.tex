@@ -1,0 +1,27 @@
+\Cue{例一再探　個人比較與兩組總時間}{Compare one group's choice with total travel time}
+\Pair{把甲組放在橫行，乙組放在直欄。每格第一個數是甲的分鐘數，第二個數是乙的分鐘數，兩組都想減少自己的時間。要測試甲能否單獨改善，沿同一欄上下移動，只看第一個數。乙改道時沿同一行左右移動，只看第二個數。}{Put group A in the rows and B in the columns. Each pair gives A's minutes first and B's second. Both seek less travel time. To test A's unilateral improvement, move vertically in one column and compare only first entries. For B move horizontally in one row and compare only second entries.}
+\begin{center}
+\small\setlength{\tabcolsep}{9pt}
+\begin{tabular}{l c c}
+\toprule
+實際分鐘 / Actual minutes & 乙近 / B short & 乙遠 / B long\\
+\midrule
+甲近 / A short & $(7,7)$ & $(3,8)$\\
+甲遠 / A long & $(8,3)$ & $(8,8)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\Pair{以右上格 $(3,8)$ 為例。若乙轉到近路，近路就有兩組，乙需要七分鐘，自己省一分鐘。甲的時間卻由三變七，多四分鐘。總時間由 11 增至 14 分鐘。這亦可由 $2(7)-1(3)=11$ 算出近路多接一組時的新增總時間，再扣原本遠路的八分鐘。}{Consider the upper-right pair $(3,8)$. If B moves to the short route it will then carry both groups. B takes seven minutes and saves one, while A rises from three to seven minutes, losing four. Total time increases from 11 to 14. Equivalently, the extra load on the short route is $2(7)-1(3)=11$ minutes. Subtract the eight minutes previously spent on the long route.}
+\Pair{兩組都走近路後，任何一組單獨改走遠路都會由七變八，故處於均衡。若管理者要求兩組分流，省下的三分鐘是兩組合計。被安排走遠路的一組反而多花一分鐘，所以這次分流未能令雙方都不變差。}{Once both use the short route, either group moving alone would go from seven to eight minutes, so the outcome is stable. Requiring a split saves three minutes in aggregate. The group assigned the long route loses one minute, so this move fails to leave both groups at least as well off.}
+\Cue{例二再探　收費進入哪一本帳？}{Which calculation includes the fee?}
+\Pair{新增一組造成的外部延誤為 $7-3=4$ 分鐘。只在兩組共用近路時，各收相當於四分鐘的點數。此時實際行程仍是 $(7,7)$，個人比較用的負擔則為 $(11,11)$。其餘三格都不收費。}{The extra delay imposed on the group already present is $7-3=4$ minutes. Charge each group the equivalent of four minutes only when both share the short route. Physical travel still takes $(7,7)$, while individual decisions compare burdens of $(11,11)$. The other three outcomes incur no fee.}
+\begin{align}
+ (7+4,7+4)&\longrightarrow(3,8),\\
+ (3,8)&:\quad 3<8,\qquad 8<7+4 .
+\end{align}
+\Pair{第一行表示乙可以由負擔 11 降到 8。第二行要分別站在甲和乙的位置看。甲若離開近路，便由 3 變 8。乙若加入，則會由 8 變 11。兩者都不願單獨轉向。交換組別同樣成立。若連續兩天輪流走遠路，每組都走一次 3 分鐘和一次 8 分鐘，兩天合計各 11 分鐘。}{The first line lets B reduce its burden from 11 to 8. Read the second line from each group's position. A would go from 3 to 8 by leaving the short route. B would go from 8 to 11 by joining it. Neither benefits from switching alone. Interchanging groups gives the other stable split. Alternating the longer route over two days gives each group one three-minute and one eight-minute trip, totalling 11 each.}
+% LAB
+\Cue{讀懂條件式　改道後近路有多少組？}{How many groups would use the short route after a switch?}
+\Pair{外圈 \texttt{fee} 選制度，內圈 \texttt{range(3)} 令 \texttt{n} 逐一取 0、1、2，代表目前走近路的組數。\texttt{if n else 0} 在近路空置時給總時間算式一個零值。第一組真正加入時的行程要另用三分鐘。}{The outer \texttt{fee} selects a rule. The inner \texttt{range(3)} makes \texttt{n} run through 0, 1 and 2 groups currently on the short route. The phrase \texttt{if n else 0} supplies a zero placeholder for an empty route in the total. The first actual entrant would take three minutes.}
+\Pair{固定 $n=1$，近路組比較 $3\le8$。遠路組考慮加入後，近路會有兩組，所以比較的是 $8\le7+\texttt{fee}$。無費時這句為假，收取相當於四分鐘的費用時為真。相應兩行為 \texttt{0 1 False 11} 和 \texttt{4 1 True 11}，實際總時間都仍是 11。}{At $n=1$ the short-route group checks $3\le8$. If the long-route group joins, the short route will carry two groups, so the test is $8\le7+\texttt{fee}$. This is false with no charge and true with a charge of four. The lines \texttt{0 1 False 11} and \texttt{4 1 True 11} retain the same actual total of 11.}
+\Pair{當 $n=0$ 或 $n=2$，其中一條路沒有人。\texttt{or} 允許跳過空路的留守檢查，最後用 \texttt{and} 要求兩邊都沒有嚴格改善。六行中只有 \texttt{0 2 True 14} 和 \texttt{4 1 True 11} 通過。後一行代表兩種具名分流。測試打和時保留小於等於符號，因為相同負擔不算嚴格改善。}{At $n=0$ or $n=2$ one route is empty. The operator \texttt{or} bypasses its stay test, then \texttt{and} requires no strict improvement on either side. Only \texttt{0 2 True 14} and \texttt{4 1 True 11} pass among the six lines. The latter covers two labelled splits. Retain weak inequalities when testing ties because an equal burden offers no strict gain.}

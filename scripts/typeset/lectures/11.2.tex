@@ -1,0 +1,17 @@
+\Pair{同一份預報可以很準，卻沒有改變任何一次訂場。要量度它對決策者的用處，必須寫出預報出現前後各可選甚麼，以及何時必須付款。}{A forecast can be accurate yet leave every venue booking unchanged. To measure its usefulness, list the choices available before and after the forecast and specify when payment is due.}
+\Defn{設 $S$ 是天氣，$W$ 是訊號，$p_{sw}$ 是兩者同時出現的概率。把聯合表中同一訊號的一欄加起來得 $p_w$。只在 $p_w>0$ 時，以該欄總和作分母計算條件概率。}{Let $S$ be weather, $W$ the signal and $p_{sw}$ their joint probability. Sum one signal column to obtain $p_w$. Use the column total as a denominator for conditional probabilities only when $p_w>0$.}
+\begin{equation}
+ p_w=\sum_s p_{sw},\qquad
+ \Pr(S=s\mid W=w)=\frac{p_{sw}}{p_w}.
+\end{equation}
+\Pair{要預測警告後有多少天會下雨，分母應是收到警告的日數。若改用雨天數，就回答了另一個問題，即多少個雨天有事先警告。}{To predict rain following a warning, the denominator counts days with warnings. Dividing by rainy days instead answers how many wet days had advance warning.}
+% DEVELOPMENT
+\Prop{行動和狀態皆有限，且收到訊號後的可行行動集合保持不變。免費訊號的期望價值等於各訊號下因應新資料而改選所增加的期望得益，按訊號概率加權後的總和。}{Assume finitely many actions and states, with the same eligible actions after observing the signal. The value of a free signal equals the probability-weighted improvement from adapting the action to each signal.}
+\Cue{證明}{Proof}
+\Pair{用 $i_0$ 表示未看預報時的最佳行動。把它的期望得益按訊號分組。即使事前不知道訊號，每個結果仍屬於其中一組。收到訊號後，可在每組內另選行動。}{Let $i_0$ be optimal without the forecast. Group its expectation by signal. Even before the signal is known, each possible outcome belongs to one group. Observing the signal lets us optimise inside that group.}
+\begin{align}
+ B_i(w)&=\sum_s p_{sw}x_{is},\qquad V_0=\sum_w B_{i_0}(w),\\
+ V_W-V_0&=\sum_w\left[\max_i B_i(w)-B_{i_0}(w)\right]\ge0 .
+\end{align}
+\Pair{對正概率的訊號，$B_i(w)$ 等於條件期望乘 $p_w$，比較大小時共同的正因子可保留。零概率欄自動給零。每項均非負，故總和為零恰好表示原行動在每個可能訊號下都仍然最佳，包括並列。}{For positive-probability signals, $B_i(w)$ is the conditional expectation times $p_w$. The common positive factor preserves the ordering. A zero-probability column contributes zero. Each term is nonnegative, so the sum vanishes precisely when the original action remains optimal after every possible signal, ties included. \hfill\(\square\)}
+\Remark{這一上限適用於比較期望貨幣收益且可承受各狀態損失的決策者。若預報要預付費用，或收到結果時已過訂場期限，需重新列出可行集合與付費時刻。}{The resulting willingness to pay applies to expected monetary returns when all state losses are affordable. Advance charges or a forecast arriving after the booking deadline require a fresh account of feasibility and payment timing.}

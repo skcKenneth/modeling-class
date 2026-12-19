@@ -1,0 +1,46 @@
+---
+import {available,byUnit,tasks,unitPath} from '../lib/foundation.mjs'
+import Pair from './Pair.astro'
+const {index}=Astro.props
+const candidates=[1,3,7].filter(n=>index>=n).map(n=>available[index-n])
+const cards=candidates.flatMap(u=>tasks(byUnit[u.id]).filter(t=>t.type==='later').map(t=>({...t,unit:u.id})))
+---
+{cards.length>0&&<section class="revisit" id="revisit">
+<h3>隔課再試 <small lang="en">Recall an earlier problem</small></h3>
+<p>先選方法，寫低理由，再決定是否看提示。用原題號作答可以保留之前的草稿。<small lang="en">Choose a method and explain why before looking at hints. Work under the original task ID to keep your previous drafts together.</small></p>
+{cards.map((t,i)=><div data-recall={t.id} data-lesson={t.unit} hidden={i!==0}>
+<Pair pair={t.prompt}/>
+<a href={unitPath(t.unit)+'?review='+t.id+'&back='+available[index].id+'#task-'+t.id}>前往作答 · Attempt this problem →</a>
+</div>)}
+<div class="roll"><button id="swap-review" type="button">換一題 · Another problem</button>
+<output id="recall-status" aria-live="polite"></output></div>
+</section>}
+<style>
+.revisit{margin:2.25rem 0;padding:1.35rem clamp(.9rem,3vw,2.5rem);border-left:4px solid var(--tone);background:color-mix(in srgb,var(--paper) 33%,white)}
+.revisit h3,.revisit p{margin:.25rem 0}
+.roll{display:flex;align-items:center;flex-wrap:wrap;gap:1rem;margin-top:1rem}
+.roll output{font-size:.92rem}
+</style>
+<script>
+const items=[...document.querySelectorAll<HTMLElement>('[data-recall]')]
+const button=document.querySelector<HTMLButtonElement>('#swap-review')
+if(items.length&&button){
+ const ranked=items.map(el=>{
+  const key=el.dataset.recall!, id=el.dataset.lesson!
+  let log:Record<string,{initial?:string,complete?:boolean}>={}
+  try{log=JSON.parse(localStorage.getItem('mc:v1:foundation-'+id)||'null')?.work?.tasks||{}}catch{}
+  const later=log[key], now=log[key.replace(/-later$/,'-now')]
+  const done=Boolean(later?.complete)
+  const ready=Boolean(now?.complete||typeof now?.initial==='string'&&now.initial.trim())
+  return {el,score:done?3:typeof later?.initial==='string'&&later.initial.trim()?1:ready?0:2,done}
+ }).sort((a,b)=>a.score-b.score)
+ let current=0
+ function display(){
+   for(const [i,{el}] of ranked.entries())el.hidden=i!==current
+   document.querySelector('#recall-status')!.textContent=(current+1)+' / '+items.length+
+     (ranked[current].done?'　已自行核對 · Previously checked':'')
+ }
+ button.addEventListener('click',()=>{current=(current+1)%ranked.length;display()})
+ display()
+}
+</script>

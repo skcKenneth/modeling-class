@@ -1,0 +1,35 @@
+\Cue{例一再探　只改自己可以控制的選擇}{Change only your own action}
+\Pair{矩陣只填尋寶隊分數。守方若守左，尋寶隊比較同一列的 3 和 $-2$，會選上路。若守右，則比較 $-1$ 和 2，會選下路。現在把視角交給守方。固定上路時，守右能把對方得分壓至 $-1$。固定下路時，守左可壓至 $-2$。}{Entries give the searchers' points. Against a left guard, compare 3 with $-2$ in that column and choose the upper route. Against a right guard, compare $-1$ with 2 and choose the lower route. Now switch to the defender's perspective. Facing the upper route, guarding right reduces the opposing score to $-1$. Facing the lower route, guarding left reduces it to $-2$.}
+\begin{center}
+\small\setlength{\tabcolsep}{7pt}
+\begin{tabular}{l r r r}
+\toprule
+尋寶隊 / Searchers & 守左 / Left & 守右 / Right & 行最小 / Row min\\
+\midrule
+上路 / Upper & $3$ & $-1$ & $-1$\\
+下路 / Lower & $-2$ & $2$ & $-2$\\
+\midrule
+列最大 / Column max & $3$ & $2$ & \\
+\bottomrule
+\end{tabular}
+\end{center}
+\Pair{若先公開承諾走上路，守方針對它就可令尋寶隊只得 $-1$。承諾走下路只保住 $-2$。因此行方公布一個固定行動最多保證 $-1$。反過來，守方公布一個固定行動，最多只能把行方所得壓到 2。兩個界未重合，四格均無鞍點。}{If the searchers announce the upper route, a response can leave them with $-1$. Announcing the lower route guarantees only $-2$. The best guarantee from a fixed row is therefore $-1$. Conversely a defender announcing a fixed choice can limit the searchers' best reply to 2 at best. The bounds differ and no cell is a saddle point.}
+\Cue{例二再探　誰的概率令誰無差異？}{Whose probability creates indifference?}
+\Pair{令 $p$ 為上路概率。先保持守方行動不變，再將上下兩個得分按 $p,1-p$ 加權。對左、右兩列分別得到 $3p-2(1-p)=5p-2$ 和 $-p+2(1-p)=2-3p$。守方希望行方分數低，故行方只能保證兩式中較小者。}{Let $p$ be the upper-route probability. Hold the defender fixed and weight the two row scores by $p,1-p$. Against left and right this gives $3p-2(1-p)=5p-2$ and $-p+2(1-p)=2-3p$. The defender seeks a low row score, so the searchers can guarantee only the smaller expression.}
+\begin{equation}
+ g(p)=\min\{5p-2,\,2-3p\}
+ =\begin{cases}
+ 5p-2,&0\le p\le1/2,\\
+ 2-3p,&1/2\le p\le1.
+ \end{cases}
+\end{equation}
+\Pair{第一段上升，第二段下降。由 $5p-2=2-3p$ 得 $p=1/2$，使守方守左守右都讓尋寶隊平均得 $1/2$ 分。要證明尋寶隊也不能做得更好，另設 $q$ 為守左概率，分別計算固定走上、下路的分數。}{The first piece rises and the second falls. Solving $5p-2=2-3p$ gives $p=1/2$, making either defence yield half a point on average for the searchers. To prove the searchers cannot do better, let $q$ be the probability of guarding left and evaluate each fixed route.}
+\begin{equation}
+ 3q-(1-q)=4q-1,\qquad -2q+2(1-q)=2-4q .
+\end{equation}
+\Pair{兩式相等時 $8q=3$，即 $q=3/8$。代回兩條路各得 $1/2$，任何加權平均也相同。兩方保證上下界相合。若上、下路按已知次序輪流出現，即使長期比例正好各半，對手仍可能預知下一局，這會破壞同時且保密的抽選假設。}{Equality gives $8q=3$, hence $q=3/8$. Substitution gives $1/2$ on either route, so any weighted average gives the same. The guarantees meet. Alternating routes in a known order could reveal the next play even with equal long-run frequencies, breaking the assumption of simultaneous private draws.}
+% LAB
+\Cue{追蹤分數網格　清單裏的兩個位置}{Track the two fields of a grid entry}
+\Pair{\texttt{range(17)} 產生 0 至 16，兩端都要試。\texttt{Fraction(i, 16)} 產生精確概率。每輪把 \texttt{(worst, p)} 存入清單，前一格放保證值，後一格放產生它的上路概率。}{The loop \texttt{range(17)} gives indices 0 through 16, including both probability endpoints. The call \texttt{Fraction(i, 16)} produces exact probabilities. Each entry \texttt{(worst, p)} stores the guarantee first and the upper-route probability that produced it second.}
+\Pair{在 $i=7,8,9$ 三輪，較小值依次是 $3/16,8/16,5/16$。\texttt{max(scores)} 先比較每對數的第一格，若相等才比較第二格。這次最高保證值只有一處，輸出 \texttt{1/2 3/8 1/2}，依次是上路概率、守左概率、博弈值。}{At $i=7,8,9$ the smaller scores are $3/16,8/16,5/16$. The call \texttt{max(scores)} compares first fields, using the second only to break ties. Here the maximum is unique. The output \texttt{1/2 3/8 1/2} gives upper-route probability, left-guard probability and game value in that order.}
+\Pair{改分格數時，分母與取點數要一起改，取點數比分格數多一。若離散清單沒有交點，仍可用守方推得的上界減去清單最高保證值，量度尚未解釋的差距。}{When changing the grid, change both the denominator and the point count. There is one more point than interval. If the crossing is missing, subtract the best grid guarantee from the defender's upper bound to measure the remaining gap.}

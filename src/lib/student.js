@@ -135,3 +135,16 @@ all('[data-down]').forEach(b=>b.onclick=()=>{
  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([file],{type:'application/octet-stream'}));a.download='model-'+id+'.'+ext;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)
 })
 sync();show(0);choose(location.hash.slice(1),false)
+if(work){
+ const params=new URLSearchParams(location.search)
+ const source=params.get('back'), task=params.get('review')
+ const card=all('[data-type="later"]').find(el=>el.dataset.task===task)
+ const target=routes['foundation-'+source]
+ if(card&&target){
+  const resume=document.createElement('a')
+  resume.href=target+'#revisit'
+  resume.textContent='↩ 返回第 '+source+' 課 · Back to lesson '+source
+  card.append(resume)
+  if(location.hash==='#task-'+task)requestAnimationFrame(()=>card.scrollIntoView({block:'start'}))
+ }
+}

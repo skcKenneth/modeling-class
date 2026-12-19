@@ -1,6 +1,7 @@
 ---
 import Shell from '../../../components/Shell.astro'
 import Pair from '../../../components/Pair.astro'
+import Revisit from '../../../components/Revisit.astro'
 import {groups,practiceUnit} from '../../../lib/practice.mjs'
 import {url,link,lessons} from '../../../lib/course.mjs'
 import {byUnit,available,refs,legacyItems,chapters,taskNames,tasks,keyFor,unitPath,handouts} from '../../../lib/foundation.mjs'
@@ -46,6 +47,7 @@ const labels=['模型與假設 · Model & assumptions','初稿或預測 · First
  <div class="example"><h3>{i+1}　{c.name[0]}<small lang="en">{c.name[1]}</small></h3><Pair pair={c.example}/></div>
  <div data-slot={all[i].id}></div>
 </section>)}
+<Revisit index={pos}/>
 <h2 id="independent">獨立練習 <small>Independent work</small></h2>
 <p>隔一段時間再做延後變式。嘗試先寫做法，然後才開提示。綜合題可跨堂完成。<small lang="en">Come back to the variations after a break. Record your approach before opening a hint. The unit challenge can span several sessions.</small></p>
 <output id="progress" aria-live="polite"></output>
@@ -80,7 +82,7 @@ const labels=['模型與假設 · Model & assumptions','初稿或預測 · First
 <div class="twoup">{labels.map((label,i)=><label>{label}<textarea class="note" data-note={i} rows="4"></textarea></label>)}</div>
 </section>
 <div id="draft-bank" hidden>
-{all.map(t=><section class="exercise-card" data-task={t.id} data-type={t.type}>
+{all.map(t=><section class="exercise-card" id={'task-'+t.id} data-task={t.id} data-type={t.type}>
  <div class="task-heading"><b>{taskNames[t.type].join(' · ')}</b><span class="small-id">{t.id}</span></div>
  <Pair pair={t.prompt}/>
  <label>先寫低你的判斷 · Record your first attempt<textarea rows="3" data-attempt="initial"></textarea></label>

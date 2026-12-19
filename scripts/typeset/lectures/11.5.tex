@@ -1,0 +1,20 @@
+\Pair{兩組同學在走近路和遠路之間選擇。當他們各自試算轉路是否值得，會用到轉路後的擠迫程度。若管理者想減少全校總等候時間，還要記入原來使用該路的人多等了多久。}{Two groups choose between a shortcut and a longer route. A group deciding whether to switch needs the congestion after its move. A coordinator minimising total travel time must also include the delay imposed on those already there.}
+\Defn{設共有 $m$ 組，$n$ 組選近路，其餘走遠路。令 $c(n)$ 表示近路每組所需分鐘，遠路固定為 $L$ 分鐘。若無人能夠單獨改路而嚴格縮短自身時間，就稱該安排為純策略納什均衡。}{Of $m$ groups let $n$ take the shortcut. Its travel time per group is $c(n)$ minutes while the longer route takes $L$ minutes. A pure Nash equilibrium is an arrangement where no group can strictly reduce its own time by switching alone.}
+\begin{equation}
+ n>0\ \Longrightarrow\ c(n)\le L,\qquad
+ n<m\ \Longrightarrow\ L\le c(n+1).
+\end{equation}
+\Pair{第一式檢查已有的近路使用者，第二式檢查遠路使用者。若沒有某類使用者，便毋須替他作比較。兩式都容許等號，因而可能有多個均衡。}{The first condition checks existing shortcut users. The second checks potential entrants. A class with no users needs no comparison. Both inequalities allow equality, so several equilibria may coexist.}
+% DEVELOPMENT
+\Prop{設所有組按相同規則看待時間成本。下列輔助函數在某人改路時的變化，剛好等於該組本身時間的變化。因此，若每一步只讓一組改走嚴格較快的路，有限步後一定停在均衡。}{Suppose every group uses the same time costs. The following auxiliary function changes by exactly the moving group's change in travel time. Consequently, if one group at a time switches to a strictly faster route, the process reaches an equilibrium after finitely many changes.}
+\begin{equation}
+ \Phi(n)=\sum_{j=1}^{n}c(j)+(m-n)L,\qquad T(n)=nc(n)+(m-n)L .
+\end{equation}
+\Cue{證明}{Proof}
+\Pair{當一組由遠路轉到近路，和式多最後一項，遠路的項少一份。由近路轉往遠路時情形相反。把兩個方向分開列出。}{When a group enters the shortcut, the sum gains a final term and the long route loses a term. Leaving reverses these changes. Write the two directions separately.}
+\begin{align}
+ \Phi(n+1)-\Phi(n)&=c(n+1)-L\quad(n<m),\\
+ \Phi(n-1)-\Phi(n)&=L-c(n)\quad(n>0).
+\end{align}
+\Pair{每次嚴格改善都使 $\Phi$ 下降。只有 $m+1$ 個可能的人數，不能回到已經離開的同一個人數。若尚有人能改善便繼續，停下時兩個均衡條件自然成立。}{Each strict improvement decreases $\Phi$. With only $m+1$ possible counts no count can recur. Continue whenever an improvement is available. At termination both equilibrium conditions hold. \hfill\(\square\)}
+\Remark{實際總時間是 $T$，它把同一成本乘以當前人數。輔助函數 $\Phi$ 則把過往逐個加入的成本相加。以兩組同走近路為例，$\Phi(2)=3+7$，但 $T(2)=2(7)$。因此到達均衡仍需另查總時間。}{Actual total time $T$ multiplies current cost by current occupancy. The potential $\Phi$ sums successive entry costs. With two groups on the shortcut, $\Phi(2)=3+7$ whereas $T(2)=2(7)$. Check total time separately after reaching equilibrium.}

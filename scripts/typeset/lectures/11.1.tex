@@ -1,0 +1,18 @@
+\Pair{有些計劃平均賺得多，卻會在某一種天氣下令活動無法結算。為免同一張計分表承擔幾種互相衝突的任務，應先決定哪些結果可以承受，再比較留下來的方案。}{Some plans offer a high average gain yet leave the event unable to pay its bills in one weather state. First decide which outcomes are tolerable. Then compare the remaining plans using a stated criterion.}
+\Defn{用 $i$ 表示行動，用 $j$ 表示狀態。淨得益為 $x_{ij}$，狀態概率為 $p_j\ge0$，且 $\sum_jp_j=1$。如果最多可以虧損 $B$，我們對每一個仍可能發生的狀態逐一設限。}{Index actions by $i$ and states by $j$. Net payoffs are $x_{ij}$ and state probabilities satisfy $p_j\ge0$ and $\sum_jp_j=1$. A maximum affordable loss $B$ imposes a limit in every state still considered possible.}
+\begin{equation}
+ \mathcal A_B=\{i:x_{ij}\ge -B\ \text{whenever }p_j>0\},
+ \qquad E_i=\sum_j p_j x_{ij}.
+\end{equation}
+\Pair{若雨天確實有機會發生，不能因為它的機會很小而跳過資金檢查。若 $\mathcal A_B$ 為空，需要跟負責人討論取消、縮小規模或更改合約，沒有可供排序的計劃。}{Even a rare rainy day must pass the funding check if it can occur. An empty $\mathcal A_B$ calls for a discussion of cancellation, scaling down or changing the contract. There would be no eligible plan to rank.}
+% DEVELOPMENT
+\Prop{考慮兩種狀態，第一種的概率為 $p$。若其得益分別為 $a,b$，變異數等於 $p(1-p)(a-b)^2$。因此相同的期望值可以伴隨十分不同的波動。}{Consider two states with probability $p$ for the first and payoffs $a,b$. Variance equals $p(1-p)(a-b)^2$. The same expectation can therefore accompany very different fluctuations.}
+\Cue{證明}{Proof}
+\Pair{令 $m=pa+(1-p)b$。兩個結果離開平均值的距離並不相等。較常出現的結果把平均值拉近自己。逐一扣去 $m$，再把平方按發生機會加權。}{Put $m=pa+(1-p)b$. Distances to the mean need not be equal. The more frequent outcome pulls the mean towards itself. Subtract $m$ from each outcome and weight the squared deviations by their probabilities.}
+\begin{align}
+ a-m&=(1-p)(a-b),\qquad b-m=-p(a-b),\\
+ V&=p(a-m)^2+(1-p)(b-m)^2\\
+  &=p(1-p)\big[(1-p)+p\big](a-b)^2.
+\end{align}
+\Pair{方括號內等於一，得證。當 $a=b$，或只有一個狀態可能發生，變異數為零。當兩個得益固定，利用 $p(1-p)=1/4-(p-1/2)^2$，可見兩種天氣各半時波動最大。}{The bracket equals one. Equal payoffs or a single possible state give zero variance. At fixed payoffs the identity $p(1-p)=1/4-(p-1/2)^2$ shows that equally likely weather states maximise variance. \hfill\(\square\)}
+\Remark{變異數的單位是元的平方，開平方後的標準差才與淨得益同單位。它對超出平均和低於平均的偏差一視同仁。若只關注資金不足，還要列出低於資金界線的情況和金額。}{Variance is measured in squared currency units. Its square root, the standard deviation, has the payoff unit. It treats upside and downside deviations symmetrically. If funding shortfalls matter, list their states and amounts explicitly.}

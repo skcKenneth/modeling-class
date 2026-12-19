@@ -1,0 +1,31 @@
+\Cue{例一再探　同一疊天氣卡，兩種記分法}{Score the same weather cards in two ways}
+\Pair{先暫時假設班會能承擔虧損。十張等機會卡之中七張晴天、三張雨天。若事前已訂露天場，七張共賺 700 元，三張合共虧 150 元。把合計 550 元除以十，得平均 55 元。這是按模型概率加權的平均。單次活動只會得到 100 元或虧 50 元。}{Temporarily assume the class can cover a loss. Among ten equally likely cards, seven are dry and three rainy. Booking outdoors earns 700 across the dry cards and loses 150 across the rainy ones. Dividing the total of 550 by ten gives a probability-weighted mean of 55. A single outdoor event either earns 100 or loses 50.}
+\begin{center}
+\small\setlength{\tabcolsep}{5pt}
+\begin{tabular}{l rr rr}
+\toprule
+ & \multicolumn{2}{c}{淨收益 / Gain (元)} & \multicolumn{2}{c}{後悔值 / Regret (元)}\\
+場地 / Venue & 晴 / Dry & 雨 / Rain & 晴 / Dry & 雨 / Rain\\
+\midrule
+露天 / Outside & 100 & $-50$ & $100-100=0$ & $40-(-50)=90$\\
+室內 / Inside & 40 & 40 & $100-40=60$ & $40-40=0$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\Pair{想像有人先看卡再訂場，每逢晴天選露天，雨天選室內，平均得 $0.7(100)+0.3(40)=82$ 元。事前選露天時，只有三張雨卡失去每張 90 元的改善機會，平均後悔值為 27 元。室內則只有七張晴卡失去每張 60 元，平均為 42 元。}{Someone who sees the card first would choose outside on dry days and inside on rainy days, averaging $0.7(100)+0.3(40)=82$. Booking outside in advance loses a possible improvement of 90 on each of three rainy cards, averaging 27 in regret. Inside loses 60 on each of seven dry cards, averaging 42.}
+\begin{equation}
+ 55+27=40+42=82 .
+\end{equation}
+\Pair{若規定任何情況下都不可虧多於 30 元，應先逐格檢查下限 $-30$。露天的雨天格為 $-50$，必須剔除。若重新製作只含可行行動的後悔表，室內會成為每列唯一選擇，兩格後悔值都為零。要註明兩張後悔表採用的行動集合。}{If losses may never exceed 30, first check every outcome against the floor of $-30$. The outdoor rain entry of $-50$ excludes that action. A new regret table using only the remaining feasible actions has inside alone in each column, with zero regret in both. Label which actions each table permits.}
+\Cue{例二再探　平均、下行偏差與保證值}{Mean, downside deviation and guaranteed score}
+\Pair{把同一筆資源各分一半。第一個狀態得 $(4+12)/2=8$，第二個狀態得 $(20+8)/2=14$。這一步是按投入比例混合。同一方案在兩個等機會狀態下的平均才是 $(8+14)/2=11$。兩次除以二的理由不同。}{Split the same resource equally. State one gives $(4+12)/2=8$ and state two gives $(20+8)/2=14$. This first averaging uses resource shares. Averaging that plan across the two equally likely states gives $(8+14)/2=11$. The two divisions by two have different meanings.}
+\begin{equation}
+ V=\tfrac12(-3)^2+\tfrac12(3)^2=9,\qquad
+ L=\tfrac12(3)^2+\tfrac12(0)^2=4.5 .
+\end{equation}
+\Pair{改問最差狀態可以保住幾分。若比例 $w$ 給甲，兩種結果是 $12-8w$ 和 $8+12w$。在 $w=0$ 時第二條較低，隨 $w$ 上升。到兩線相交後第一條較低，隨 $w$ 下降。解 $20w=4$ 得 $w=0.2$，此時兩者均為 10.4，高於平均分配的保證值 8。}{Now ask how many points survive the worse state. Giving share $w$ to A produces $12-8w$ and $8+12w$. At $w=0$ the second line is lower and increases with $w$. After the crossing the first is lower and decreases. Solving $20w=4$ gives $w=0.2$ and a common value 10.4, above the equal split's guarantee of 8.}
+% LAB
+\Cue{逐行檢查　還原先看天氣的基準}{Recover the benchmark with advance weather knowledge}
+\Pair{\texttt{rain} 是雨天概率，晴天概率用 \texttt{1-rain}。首輪雨率 0.15，露天平均 $85-7.5=77.5$，室內 40。兩個後悔值為 $90(0.15)=13.5$ 和 $60(0.85)=51$，故首行印出 \texttt{0.15 77.5 40 13.5 51.0}。}{The variable \texttt{rain} gives rain probability, leaving \texttt{1-rain} for dry weather. With 0.15 rain, outside averages $85-7.5=77.5$ and inside 40. Regrets are $90(0.15)=13.5$ and $60(0.85)=51$, so the first line reads \texttt{0.15 77.5 40 13.5 51.0}.}
+\Pair{第二輪兩組總和都是 82。第三輪露天平均降至 17.5，後悔值升至 49.5，兩者之和 67 亦等於室內的 $40+27$。\texttt{isclose} 核對這條數值關係，仍須另外檢查概率是否落在 0 至 1 之間。}{Both sums equal 82 in the second pass. In the third, outdoor gain falls to 17.5 and regret rises to 49.5. Their sum 67 also equals $40+27$ indoors. The function \texttt{isclose} checks this numerical identity. Check separately that probabilities lie between zero and one.}
+\Pair{要測試風險限制，先在紙上把各行最低收益與可承受的下限比較，再用程式重建可行清單。即使等式檢查通過，程式仍未讀入班會的虧損上限。}{To test a loss limit, compare each row minimum with the permitted floor on paper, then rebuild the feasible list in code. The identity can pass even though the program has received no class loss limit.}

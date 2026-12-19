@@ -1,0 +1,22 @@
+\begin{tikzpicture}[font=\small\sffamily,text=Ink,>=stealth]
+\node[anchor=east] at (2.5,3.69){天氣 / Weather};
+\node at (4.36,3.69){警告 / Alert};
+\node at (7.79,3.69){無警告 / No alert};
+\node at (10.93,3.69){合計 / Total};
+\fill[Paper] (2.8,.15) rectangle (5.95,3.27);
+\draw[Rule,thick] (0,3.27)--(12.05,3.27);
+\draw[Rule] (0,2.23)--(12.05,2.23);
+\draw[Rule,thick] (0,1.19)--(12.05,1.19);
+\draw[Tone,thick] (2.8,.15) rectangle (5.95,3.27);
+\draw[Rule,thick] (9.57,.15)--(9.57,3.27);
+\node[anchor=east] at (2.5,2.75){雨 / Rain};
+\node[anchor=east] at (2.5,1.71){晴 / Dry};
+\node[anchor=east] at (2.5,.67){天數 / Days};
+\foreach \y/\a/\b/\c in {2.75/24/6/30,1.71/14/56/70,.67/38/62/100}{
+ \node at (4.36,\y){$\a$};
+ \node at (7.79,\y){$\b$};
+ \node at (10.93,\y){$\c$};
+}
+\draw[Accent,very thick,->] (5.29,2.95)--(5.29,.53);
+\node at (6,-.36){模擬的 100 天 / 100 simulated days};
+\end{tikzpicture}

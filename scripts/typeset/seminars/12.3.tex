@@ -1,0 +1,34 @@
+\Cue{例一再探　怎樣讓兩條規則有相同起點？}{Give both rules the same starting point}
+\Pair{本例的魚量是模擬魚塘在一個時刻的總重量，以下均以噸計。上一課的市場吞吐量是指定市場一段時間內的交易量。即使兩種紀錄都寫「噸」，仍須另外做魚塘調查才知道起始魚量。}{The example uses the total weight of fish in a simulated pond at an instant, in tonnes. The previous lesson measured transactions through particular markets over a period. Although both quantities use tonnes, initial stock would still require a separate pond survey.}
+\Pair{先令兩法在 $N=80$ 噸時的捕撈速率相同。定額是 $h=8$ 噸每年，另一法的速率為 $EN$。解 $80E=8$ 得 $E=0.1$ 每年。$E$ 表示每單位存量對捕撈速率的貢獻。它與第 12.1 課用來表示船日數的同名字母有不同單位。}{First match the harvest rates at $N=80$ tonnes. The quota is $h=8$ tonnes per year, while the other rule harvests at rate $EN$. Solving $80E=8$ gives $E=0.1$ per year. Here $E$ gives the contribution per unit stock to the harvest rate. The same letter counted vessel-days in lesson 12.1, with different units.}
+\begin{center}
+\small\setlength{\tabcolsep}{6pt}
+\begin{tabular}{r r r r}
+\toprule
+存量 / Stock (t) & 定額 / Quota (t/year) & 定強度 / Effort (t/year) & 差 / Gap (t/year)\\
+\midrule
+80 & 8 & $0.1(80)=8$ & 0\\
+50 & 8 & $0.1(50)=5$ & 3\\
+\bottomrule
+\end{tabular}
+\end{center}
+\Pair{把兩組都改成 50 噸，仍保留 $h$ 和 $E$。若此時再將 $E$ 改成 $8/50$，便會迫使兩模型第二次吻合，失去檢查原規則的機會。表中差額是這一刻兩個速率之差。若存量隨時在變，還須累積各小段的捕獲量才能得到實際全年差額。}{Reset both groups to 50 tonnes while keeping $h$ and $E$ fixed. Replacing $E$ by $8/50$ now would force another match and lose the test of the original rules. The table shows differences in rates at one instant. With changing stocks, cumulative catches over short intervals are needed to obtain an annual difference.}
+\Cue{例二再探　相同的平衡點能有不同的方向}{How can the same equilibrium have different local directions?}
+\Pair{另開一個模擬，使用 $r=0.5$ 每年、$K=200$ 噸、$h=16$ 噸每年和 $E=0.4$ 每年。自然增長式為 $G(N)=0.5N-N^2/400$。在 $N=40$ 時，$G(40)=16$，兩法也都取 16，所以兩條淨速率均為零。}{Start a separate simulation with $r=0.5$ per year, $K=200$ tonnes, $h=16$ tonnes per year and $E=0.4$ per year. Natural growth is $G(N)=0.5N-N^2/400$. At $N=40$ growth is 16 and both rules also take 16, giving zero net rates.}
+\begin{align}
+ G(N)-16&=-\frac{(N-40)(N-160)}{400},\\
+ G(N)-0.4N&=\frac{N(40-N)}{400}.
+\end{align}
+\Pair{略低於 40 時，第一式的兩個括號都負，前面的負號令淨速率為負。第二式中 $N>0$ 且 $40-N>0$，淨速率為正。略高於 40 時，第一式為正，第二式為負。故在這個參數設定下，40 噸對定額規則是不穩定平衡，對定強度規則則是吸引附近狀態的平衡。}{Just below 40, both factors in the first expression are negative and the leading minus makes the net rate negative. In the second, both $N$ and $40-N$ are positive, giving a positive net rate. Just above 40 the first rate is positive and the second negative. With these parameters, 40 tonnes is unstable under the quota and locally attracting under fixed effort.}
+\Pair{以 36 噸檢查，增長為 $0.5(36)(1-36/200)=14.76$ 噸每年。兩個淨速率分別是 $14.76-16=-1.24$ 和 $14.76-0.4(36)=0.36$ 噸每年。符號與前面的方向判斷相同。}{At 36 tonnes, growth is $0.5(36)(1-36/200)=14.76$ tonnes per year. The two net rates are $14.76-16=-1.24$ and $14.76-0.4(36)=0.36$ tonnes per year. Their signs agree with the direction test.}
+% LAB
+\Cue{同步追蹤　圖上一點代表同一時刻的兩個存量}{Each plotted point pairs stocks at the same time}
+\Pair{橫座標 \texttt{a} 記定額模型，縱座標 \texttt{b} 記定強度模型。程式先印出目前存量，才做一步歐拉更新。因此第一個點是 \texttt{xy 36.0 36.0}，旁邊的時間為零。每一步是四分之一年，要將年速率乘以 \texttt{dt} 才可加到噸數上。}{Coordinate \texttt{a} tracks the quota and \texttt{b} fixed effort. The program prints the current stocks before each Euler update. Its first point is \texttt{xy 36.0 36.0} at time zero. Each step spans a quarter year, so multiply annual rates by \texttt{dt} before adding changes to tonnes.}
+\begin{align}
+ a_1&=36+0.25(-1.24)=35.69, &
+ b_1&=36+0.25(0.36)=36.09,\\
+ a_2&\approx35.3551, &
+ b_2&\approx36.1782 .
+\end{align}
+\Pair{第二步的自然增長須分開算。代 $35.69$ 得 $14.66055975$，代 $36.09$ 得 $14.78877975$。後者要扣 $0.4(36.09)=14.436$，再乘步長。若沿用同一個增長值，就會把不同存量的作用抹去。}{Recompute natural growth separately for step two. At $35.69$ it is $14.66055975$, while at $36.09$ it is $14.78877975$. For the latter subtract $0.4(36.09)=14.436$ before multiplying the difference by the step size. Reusing one growth value would erase the effects of different stocks.}
+\Pair{預設 $\texttt{steps}=12$，迴圈印出第 0 至 12 個時刻，最後印出 \texttt{xy 30.0481 36.9667} 和 \texttt{years 3.0}。最後一次印出後，\texttt{break} 令迴圈直接結束，兩個變數保留三年末值。縮步時先用總年數除以步長求更新次數，再加一個起點。另記截零前的候選值，才能查出何時越界。}{With twelve steps the loop prints times indexed 0 through 12, ending with \texttt{xy 30.0481 36.9667} and \texttt{years 3.0}. The final \texttt{break} exits immediately after printing, preserving the three-year stocks outside the loop. On refinement divide the duration by the step size for the update count, then include the starting point. Record candidates before clipping to zero to locate any boundary crossing.}

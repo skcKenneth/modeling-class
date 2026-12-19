@@ -1,0 +1,104 @@
+{
+  "12.1": {
+    "theoryIndex": 3,
+    "provenance": [
+      "[漁護署 2023–24 答覆 EEB(F)054(a)，PDF 第 121 頁](https://www.afcd.gov.hk/english/publications/publications_others/files/AFCD_e1_2324.pdf#page=121) 列出年度統計。下方的魚群重量、船日和可捕比例均為教學假設，沒有用這張表估計。",
+      "[AFCD 2023–24, EEB(F)054(a), PDF page 121](https://www.afcd.gov.hk/english/publications/publications_others/files/AFCD_e1_2324.pdf#page=121) lists annual indicators. The stock, boat-days and catchability below are hypothetical and have not been estimated from that table."
+    ],
+    "predict": [
+      "若兩船隊每船日漁獲一樣，能否據此推斷兩地魚量相等？先列出要保持不變的條件。",
+      "If two fleets have equal catch per boat-day, must fish stocks match? List what would have to stay the same."
+    ],
+    "baseline": [
+      "原程式把魚量乘上一個倍數，同時把可捕比例除以相同倍數。兩項乘積不變，所以十六個船日的漁獲一直是 24 噸。",
+      "The program scales stock up and catchability down by the same factor. Their product stays fixed, giving 24 tonnes in sixteen boat-days."
+    ],
+    "change": [
+      "把 effort_days 從 16 改為 8，再試 20。比較兩個假設下的總漁獲和每船日漁獲。",
+      "Change effort_days from 16 to 8, then 20. Compare total catch and catch per boat-day under both assumptions."
+    ],
+    "control": "effort_days = 16\nassert type(effort_days) is int and 1 <= effort_days <= 20",
+    "compute": "from math import isclose\nstocks = [150*j for j in range(1,5)]\nfixed = [0.01*effort_days*n for n in stocks]\nadjusted = [0.01*150/n*effort_days*n for n in stocks]\nassert all(isclose(c/effort_days,1.5) for c in adjusted)\nassert all(c <= n for c,n in zip(fixed,stocks))\nfor n,a,b in zip(stocks,fixed,adjusted):\n    print(\"存量 / Stock\",n,\"總量 / Totals\",a,b,\"每船日 / Per boat-day\",a/effort_days,b/effort_days)",
+    "plot": "ax.plot(stocks,fixed,label=\"Constant catchability\",**series(0))\nax.plot(stocks,adjusted,label=\"Inverse catchability\",**series(1))\nax.set(xlabel=\"Initial stock (tonnes)\",ylabel=\"Total catch (tonnes)\",xticks=stocks)\nax.legend(loc=\"upper center\",ncol=2,bbox_to_anchor=(.5,1.18))",
+    "interpret": [
+      "水平線上各點代表不同存量卻有相同漁獲。另一條線上存量加倍會令漁獲加倍。實際推論取決於有沒有證據支持可捕比例保持固定。",
+      "Points on the horizontal line have different stocks but identical catch. On the other line doubling stock doubles catch. Inference depends on evidence that catchability stays constant."
+    ],
+    "pitfall": [
+      "橫軸是預設的假想魚量，並非問卷或年報測得的數字。只掌握漁獲及船日，不能把兩條線都當作驗證。",
+      "Horizontal coordinates are assumed stocks. They were never measured in a survey or annual report. Catch and effort alone cannot validate both curves."
+    ],
+    "challenge": [
+      "設計一次額外調查，說明它量度哪個未知量、用甚麼單位，以及哪一種結果能排除其中一條線。",
+      "Design one additional survey. Specify an unknown, its unit and an observation that would rule out one curve."
+    ]
+  },
+  "12.2": {
+    "theoryIndex": 4,
+    "provenance": [
+      "原始數字取自[香港漁護署 EEB(F)054(a) 原表](https://www.afcd.gov.hk/english/publications/publications_others/files/AFCD_e1_2324.pdf#page=121)，PDF 第 121 頁，2018–2022 年魚類統營處市場吞吐量，單位為噸。下方基準和誤差由本實驗計算。",
+      "Data come from [AFCD reply EEB(F)054(a)](https://www.afcd.gov.hk/english/publications/publications_others/files/AFCD_e1_2324.pdf#page=121), PDF page 121. The row measures 2018–2022 throughput at Fish Marketing Organization markets in tonnes. Forecasts and errors are calculated here."
+    ],
+    "predict": [
+      "年度市場吞吐量有升有跌。只用最初三年預測其後兩年，最近值和歷年平均值，哪個基準會較準？",
+      "Market throughput rises and falls. Predict the final two years from the first three. Will the last value or the historical mean perform better?"
+    ],
+    "baseline": [
+      "最初三年最後一年是 2020 年，基準為 39,520 噸。2021 年實測高於它，2022 年則低於它。先比較方向，再計絕對值。",
+      "The initial three years end in 2020 at 39,520 tonnes. The 2021 observation lies above that baseline and the 2022 observation below. Inspect signs before taking absolute values."
+    ],
+    "change": [
+      "以 2020 作為最後訓練年，然後改為 2019。每一輪都讓兩個方法使用同一訓練集和同一核對集。",
+      "End training in 2020, then in 2019. Keep training and evaluation years identical across methods within each run."
+    ],
+    "control": "last_year = 2020\nassert last_year in [2019,2020]\n# 原表空格分組 / Preserve the original digit grouping\nrecords = [\"43 825\",\"42 710\",\"39 520\",\"39 850\",\"35 672\"]",
+    "compute": "years = list(range(2018,2023))\ntonnes = [int(s.replace(\" \",\"\")) for s in records]\nassert len(years) == len(tonnes) and tonnes[0] == 43825\ncut = years.index(last_year)+1\ntrain, actual = tonnes[:cut],tonnes[cut:]\ntest = years[cut:]\nlast_error = [y-train[-1] for y in actual]\nmean_error = [y-sum(train)/len(train) for y in actual]\nassert test[0] > last_year and len(last_error) == len(mean_error)\nfor label,err in [(\"最近 / Last\",last_error),(\"平均 / Mean\",mean_error)]:\n    print(label, \"年份 / Years\",test, \"殘差 / Residuals\",err)\n    print(\"MAE (t)\",round(sum(abs(v) for v in err)/len(err),2))",
+    "plot": "ax.bar([y-.19 for y in test],last_error,.36,color=ink,label=\"Last training year\")\nax.bar([y+.19 for y in test],mean_error,.36,color=accent,label=\"Training mean\",hatch=\"//\")\nax.axhline(0,color=\"#36434b\",lw=1)\nax.set(xticks=test,xlabel=\"Evaluation year\",ylabel=\"Observed minus forecast (tonnes)\")\nax.legend(loc=\"upper center\",ncol=2,bbox_to_anchor=(.5,1.18))",
+    "interpret": [
+      "直條向下表示預測偏高。預設以最近值預測的兩個殘差為 330 和 −3,848 噸，平均絕對誤差是 2,089 噸。核對期只有兩年。",
+      "A downward bar means an overprediction. The default last-value residuals are 330 and −3,848 tonnes, giving a mean absolute error of 2,089 tonnes over just two evaluation years."
+    ],
+    "pitfall": [
+      "改動最後訓練年同時改變核對年份。跨輪比較時要逐年列出共同年份的誤差，不能把兩個不同時段的平均值直接歸因於方法。",
+      "Changing the training cutoff changes the test years. Compare shared years individually across runs. A difference between averages over different periods cannot be attributed solely to method."
+    ],
+    "challenge": [
+      "若另一張表把魚重量以公斤列出，設計一次轉換和兩次獨立核對。列出會令兩張表無法合併的市場範圍差異。",
+      "Design one conversion and two independent checks for a second table in kilograms. Identify a difference in market coverage that would prevent merging the two tables."
+    ]
+  },
+  "12.3": {
+    "theoryIndex": 2,
+    "provenance": [
+      "本節所有魚量、增長及政策參數均為模擬值。上一節量度的是市場吞吐量，沒有提供此處的魚群初值。",
+      "Stock, growth and policy inputs here are simulated. Market throughput in the previous lesson supplies no initial stock measurement."
+    ],
+    "predict": [
+      "若兩項政策在 40 噸時的收穫速率相同，起點稍低或稍高時會否仍然接近？先判斷兩個方向。",
+      "Both policies harvest at the same rate at 40 tonnes. Will they stay close when starting slightly below or above? Predict both directions."
+    ],
+    "baseline": [
+      "示範輸出將兩方案在同一時間的魚量配成一點。這次改用時間作橫軸，並將每步減半重做一次。",
+      "The example pairs stocks at the same time as a single point. Here the horizontal axis is time. Repeat the comparison at half the step size."
+    ],
+    "change": [
+      "起點先用 36 噸，再試 40 及 44 噸。兩法用同一初值和三年時段，定額及強度保持不變。",
+      "Start at 36 tonnes, then try 40 and 44. Keep the same initial stock and three years for both rules. Hold quota and effort intensity fixed."
+    ],
+    "control": "start = 36\nassert start in [36,40,44]",
+    "compute": "def simulate(n0,steps_per_year,proportional):\n    path = [n0]\n    for _ in range(3*steps_per_year):\n        n = path[-1]\n        harvest = 0.4*n if proportional else 16\n        net = 0.5*n*(1-n/200)-harvest\n        next_n = n + net/steps_per_year\n        assert next_n >= 0, \"Stop and check stock before continuing\"\n        path.append(next_n)\n    return path\nquota_path = simulate(start,4,False)\neffort_path = simulate(start,4,True)\nt = [j/4 for j in range(13)]\nfor mode,coarse in [(False,quota_path),(True,effort_path)]:\n    fine = simulate(start,8,mode)\n    print(\"按比例 / Proportional\", mode, \"末值 / Final\",round(coarse[-1],4),round(fine[-1],4))\n    print(\"最大差距 / Max difference\",max(abs(a-b) for a,b in zip(coarse,fine[::2])))\n    assert all(v == 40 for v in simulate(40,4,mode))",
+    "plot": "ax.plot(t,quota_path,**series(0),label=\"Fixed quota\")\nax.plot(t,effort_path,**series(1),label=\"Proportional harvest\")\nax.axhline(40,ls=\":\",color=\"#344451\",lw=1)\nax.set(xlabel=\"Elapsed time (years)\",ylabel=\"Simulated stock (tonnes)\")\nax.legend(ncol=2,loc=\"upper center\",bbox_to_anchor=(.5,1.18))",
+    "interpret": [
+      "在 40 噸，年自然增長與兩法收穫量同為 16 噸。由 36 噸起，定額會使存量下降，按比例則令它向 40 噸回升。",
+      "At 40 tonnes, natural growth and both harvest rates equal 16 tonnes per year. Starting at 36, the quota lowers stock while proportional harvesting moves it back towards 40."
+    ],
+    "pitfall": [
+      "每年八步的清單每隔兩格才跟每年四步的時間重合。直接按同一位置相減會比較不同日期。",
+      "Every second entry in the eight-step-per-year run aligns with a four-step time point. Matching equal indices would compare different dates."
+    ],
+    "challenge": [
+      "另留一個初值作壓力測試。先寫明要記錄的最低魚量、首次越界時間及停止規則，再改動輸入範圍。",
+      "Reserve another starting stock for a stress test. Define the minimum stock statistic, first crossing time and stopping rule before extending the input range."
+    ]
+  }
+}

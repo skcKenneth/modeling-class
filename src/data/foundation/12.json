@@ -1,0 +1,512 @@
+[
+  {
+    "id": "12.1",
+    "title": [
+      "拆解新題與檢索文獻",
+      "Defining a question and finding sources"
+    ],
+    "lead": [
+      "報章標題寫「今年魚少了」。記者看到的數字可能是市場售出的重量、船隊捕獲量，或海裡仍有多少魚。你需要甚麼證據，才肯把其中一種改寫成另一種？",
+      "A headline says there are fewer fish this year. The figure might concern market sales, fleet catches or fish still in the sea. What evidence would let you translate one into another?"
+    ],
+    "explore": [
+      "畫三張卡，分別寫一個決策、一項可觀測量和一個未知量。同伴只看觀測卡，試提出兩種都能解釋紀錄的故事。交換角色，指出一項能分辨兩個故事的新資料。",
+      "Make three cards for a decision, an observable quantity and an unknown. Give a partner only the observation card and ask for two explanations of the record. Swap roles and name a measurement that would distinguish them."
+    ],
+    "theory": [
+      [
+        "先寫清誰在甚麼時刻作選擇、可控制甚麼、觀察哪個群體及多久。把「改善漁業」改為可核對的問題，例如下一季按甚麼規則分配調查船日，才可縮小不同海區的估算差距？",
+        "Identify who decides when, what they control, the target population and the observation period. Turn a broad aim into a question that can be checked. For instance, how should survey vessel-days be allocated next season to reduce discrepancies between area estimates?"
+      ],
+      [
+        "檢索分兩條線。用「漁護署　漁業產量　噸」及 AFCD fisheries production tonnes 找量度定義，再用「單位努力漁獲量」及 catch per unit effort assumptions 找方法限制。保留檢索詞、日期、納入理由及至少一個被排除來源的原因。",
+        "Search along two lines. Try 漁護署 漁業產量 噸 and AFCD fisheries production tonnes for measurement definitions. Try 單位努力漁獲量 and catch per unit effort assumptions for methodological limits. Record search terms, date, inclusion reasons and a reason for excluding at least one source."
+      ],
+      [
+        "把搜尋摘要追到原表。來源卡填機構、文件版本、頁與欄、網址或文件號、範圍、單位及可支持的句子。香港漁護署 2023–24 開支預算答覆 EEB(F)054(a)，問題 1439，檔案 AFCD_e1_2324.pdf 第 121 頁列出四個指標。逐行看單位，再核對註釋。",
+        "Follow snippets to the original table. Record agency, version, page, column, URL or identifier, scope, unit and a claim the source supports. Hong Kong AFCD’s 2023–24 Estimates reply EEB(F)054(a), question 1439, lists four indicators on PDF page 121 of AFCD_e1_2324.pdf. Read the units row by row and check the notes."
+      ],
+      [
+        "研究前先定接受或否決建議的條件。模型可以幫你指出應量度甚麼。假設某季捕獲量 $C=qEN$，$E$ 是船日，$N$ 是期初魚量，$q$ 是每船日可捕比例。這是假設的觀察關係，需記錄船具、漁區及調查方法來檢查。",
+        "Set conditions for accepting or rejecting a proposal in advance. A model can identify missing measurements. Suppose seasonal catch $C=qEN$ with vessel-days $E$, starting stock $N$ and catchable fraction per vessel-day $q$. This observation rule is a hypothesis. Check gear, location and survey methods."
+      ]
+    ],
+    "proof": [
+      [
+        "若 $q,E,N$ 都為正，把 $N$ 乘以任意 $k>1$ 並把 $q$ 除以 $k$。乘積 $(q/k)E(kN)=qEN$。兩組不同魚量產生完全相同的漁獲，即使知道船日也無法單靠這個式子把兩者分開。",
+        "For positive $q,E,N$, multiply $N$ by any $k>1$ and divide $q$ by $k$. The product $(q/k)E(kN)=qEN$ is unchanged. Different stocks yield identical catches, even if effort is known."
+      ],
+      [
+        "若可另外證明兩季的 $q$ 相同，才可用兩季 $C/E$ 的比值推算 $N$ 的比值。逐個寫出分子分母，消去共同的 $q$。這仍然沒有給出存量的絕對值。",
+        "If separate evidence supports a common $q$ across two seasons, the ratio of the two $C/E$ values gives the stock ratio. Write out the numerator and denominator and cancel the common $q$. Absolute stock remains unknown."
+      ]
+    ],
+    "concepts": [
+      {
+        "name": [
+          "把主張變成能被推翻的問題",
+          "Make a claim testable"
+        ],
+        "example": [
+          "校園觀鳥隊前後記到 55、44 次，觀察 5、4 小時。每小時皆為 11 次。把問題改成「相同路線、時段及觀察者下，每小時目擊率有否下降？」若新一輪標準化計數不低，便要修訂下降的說法。",
+          "A bird club records 55 and 44 sightings over five and four hours. Both rates are eleven per hour. Ask whether sightings per hour fall under matched routes, times and observers. A new standardised rate at least as high would challenge the decline claim."
+        ],
+        "now": {
+          "prompt": [
+            "兩季捕獲 72、63 噸，分別用 12、9 船日。算兩季的每船日漁獲，判斷「船隊效率及海中魚量一起下跌」的兩部分，補寫一項可查證的研究問題。",
+            "Two seasons yield 72 and 63 tonnes over 12 and 9 vessel-days. Compute catch per vessel-day. Assess both parts of a claim that fleet productivity and stock fell together. Write a testable question."
+          ],
+          "hint": [
+            "先圈出分母，再寫哪些量沒有量過。",
+            "Circle the denominators and identify what was never measured."
+          ]
+        },
+        "later": {
+          "prompt": [
+            "兩個海灘分別撿到 84、96 件垃圾，隊伍共用了 7、12 人時。比較總量和每人時件數，替清潔隊設計下一輪比較，列兩個要固定的條件。",
+            "Teams collect 84 and 96 litter items at two beaches over 7 and 12 person-hours. Compare totals and rates. Design a follow-up for the cleaning team, fixing two conditions."
+          ],
+          "hint": [
+            "回收量也會受搜尋方法影響。",
+            "Recovery depends on the search protocol."
+          ]
+        },
+        "repair": {
+          "prompt": [
+            "「今年漁況變好」少了甚麼？用年度、地點、單位和一個明確比較對象重寫，指出甚麼結果會推翻你的句子。",
+            "What is missing from a claim that fishing improved this year? Rewrite it with a year, place, unit and comparator. Specify a result that would refute it."
+          ],
+          "hint": [
+            "把「好」換成可量度的指標。",
+            "Replace better with a measurable indicator."
+          ]
+        },
+        "stretch": {
+          "prompt": [
+            "模擬池塘每季可供 900 份食物，每尾最少需 5 份。乾旱可能使食物減少三成。比較維持 120 尾及 160 尾的每尾供應，提出保留餘量的目標，說明為何食物足夠仍不能保證存活。",
+            "A pond has 900 food portions each season and each fish needs at least five. Drought may remove 30%. Compare per-fish supply for 120 and 160 fish. Propose a buffered target and explain why food alone cannot guarantee survival."
+          ],
+          "hint": [
+            "假設平均分配，再列一個令此假設失效的情況。",
+            "Assume equal allocation and give a reason it could fail."
+          ]
+        }
+      },
+      {
+        "name": [
+          "給證據劃定適用範圍",
+          "Specify what a source supports"
+        ],
+        "example": [
+          "EEB(F)054(a) 的新增貸款一欄以宗數計，2018 年有 610 宗，2019 年 570 宗，少 40 宗。它支持貸款宗數的比較。要說每宗金額也下降，還須各年的總貸款額和相同口徑。",
+          "The new-loans row in EEB(F)054(a) counts cases. It reports 610 in 2018 and 570 in 2019, a drop of 40. This supports a comparison of counts. A claim about loan size also needs comparable yearly totals of money lent."
+        ],
+        "now": {
+          "prompt": [
+            "查 EEB(F)054(a) 的捕撈漁業產量行，2019、2020 年為 123000、116000 噸。填來源卡、算差額，判斷這一行能否證明個別船隻平均收入下跌。",
+            "Locate capture production of 123000 and 116000 tonnes for 2019 and 2020 in EEB(F)054(a). Complete a source card, compute the change and assess whether the row proves a fall in mean vessel income."
+          ],
+          "hint": [
+            "檢查收入還需要甚麼欄。",
+            "Identify the fields required for income."
+          ]
+        },
+        "later": {
+          "prompt": [
+            "資料甲記 80 艘船每船每日平均捕獲 45 公斤，資料乙記另外 20 艘每船每日平均 75 公斤。每船都恰好記一天。求合併平均。若兩表有重疊船隻且沒有識別碼，還能沿用嗎？列查核方法。",
+            "Source A covers 80 vessels averaging 45 kg per vessel-day. B covers another 20 averaging 75 kg. Each vessel contributes one day. Find the pooled mean. If vessels overlap without identifiers, can the result stand? Give a check."
+          ],
+          "hint": [
+            "先還原總量，合併前核對是否重複。",
+            "Recover totals and check duplication before pooling."
+          ]
+        },
+        "repair": {
+          "prompt": [
+            "搜尋摘要寫「產量 2.8」，原表題頭是千噸。將它換成噸，列出引用這個數字之前仍需核對的兩項資料。",
+            "A search snippet says production was 2.8. The original heading says thousand tonnes. Convert it to tonnes and list two more facts to verify before citation."
+          ],
+          "hint": [
+            "想一想何時、在哪裏量度。",
+            "Consider when and where it was measured."
+          ]
+        },
+        "stretch": {
+          "prompt": [
+            "兩份報告都引同一份港口紀錄 360 噸，另有獨立調查估計 420 噸。若將三份報告等權平均，與按兩個原始來源等權平均相差多少？設計一條追溯規則及一項不能合併的條件。",
+            "Two reports cite the same port record of 360 tonnes. An independent survey estimates 420. Compare equal weighting of three reports with equal weighting of two underlying sources. Give a tracing rule and a condition preventing pooling."
+          ],
+          "hint": [
+            "畫出每份報告指向哪一個原始觀測。",
+            "Draw each report’s link to its underlying observation."
+          ]
+        }
+      }
+    ],
+    "capstone": {
+      "prompt": [
+        "模擬水庫期初有 210 噸魚，季末至少留 205 噸。估計先自然淨增 30 至 46 噸，中心值 38，再捕撈。去年捕獲 48 噸，用 240 船日。比較按中心值及按最不利情境制定的最大配額。若實際多捕 3 噸呢？查 EEB(F)054(a) 的一行，列雙語檢索詞、來源卡及適用限制。設計魚量調查、每日收報、停捕規則和一年一改的執行檢查。",
+        "A simulated reservoir starts with 210 tonnes of fish and must retain at least 205. Net growth before harvest is estimated at 30–46 tonnes, centred on 38. Last year’s catch was 48 tonnes over 240 vessel-days. Compare maximum quotas under central and worst-case growth. What if actual catch exceeds the quota by three tonnes? Check one row of EEB(F)054(a), giving bilingual search terms, a source card and scope limits. Design a stock survey, daily reporting, closure rule and checks for annual revisions."
+      ],
+      "hint": [
+        "分開寫估計值、最低要求、公告額及實際捕獲量。",
+        "Separate estimates, the required floor, the announced quota and actual catch."
+      ]
+    },
+    "code": "effort = 16\nstock = 150\nrate = 0.01\nfor factor in [1, 2, 3, 4]:\n    fish = stock * factor\n    catchability = rate / factor\n    catch = fish * effort * catchability\n    print(\"xy\", fish, round(catch, 3))\n    print(\"per day\", round(catch / effort, 3))",
+    "lab": [
+      "橫軸為假設存量（噸），縱軸為推算漁獲（噸）。先看四個點。再把 catchability 改成固定的 rate，哪一個假設令圖形改變？把兩次程式輸出放進來源卡旁。",
+      "Plot assumed stock in tonnes horizontally and calculated catch in tonnes vertically. Inspect the four points. Now fix catchability at rate. Which assumption changes the graph? File both outputs beside your source card."
+    ],
+    "check": [
+      "交一頁研究構想，附兩組雙語檢索詞、原始來源卡、被排除來源、觀察不到的量及推翻條件。保留個人初稿，標示同伴建議帶來的一處修改。",
+      "Submit a one-page proposal with two bilingual searches, a primary-source card, an excluded source, an unobserved quantity and a falsification condition. Keep your personal draft and mark a change prompted by feedback."
+    ]
+  },
+  {
+    "id": "12.2",
+    "title": [
+      "整理真實資料和建立基準",
+      "Preparing real data and a baseline"
+    ],
+    "lead": [
+      "同學把一份年度統計表貼入試算表，第一個年份旁邊多了兩格「43」和「825」。這是兩筆觀測，還是一個被拆開的數字？你會先改哪一份檔案？",
+      "After a yearly table is pasted into a spreadsheet, the first year has two extra cells, 43 and 825. Are these two measurements or a split number? Which file should you edit first?"
+    ],
+    "explore": [
+      "回看香港漁護署 2023–24 開支預算答覆 EEB(F)054(a) 第 121 頁。找魚類統營處市場吞吐量一行，用紙遮住最後一年。先估下一年會是多少噸，寫低依據，再揭開並記錄誤差。",
+      "Return to Hong Kong AFCD’s 2023–24 Estimates reply EEB(F)054(a), PDF page 121. Find throughput at Fish Marketing Organization markets. Cover the last year. Estimate the next value in tonnes and write down your reasoning before uncovering it and recording the error."
+    ],
+    "theory": [
+      [
+        "保存原表不動，為工作副本建立資料字典。每列代表一個年份及一項指標，兩者合成識別鍵。記錄年份、原文、換算值、單位、範圍、來源頁碼和修訂原因。確認原排版的空格是千位分隔後，才合回同一數字。",
+        "Keep the source table unchanged. Give the working copy a dictionary. A row represents one year and one indicator, which together form a key. Record year, raw text, converted value, unit, scope, source page and reason for changes. Join spaced digits only after confirming thousands grouping in the original layout."
+      ],
+      [
+        "原表市場吞吐量由 2018 至 2022 年依次是 43 825、42 710、39 520、39 850、35 672 噸。數字有明確的市場範圍。若想由部分市場推到全地區，還要知道覆蓋比率及未經這些市場的交易。",
+        "The market row for 2018–2022 reports 43 825, 42 710, 39 520, 39 850 and 35 672 tonnes in order. These figures refer to particular markets. Estimating a regional total would also require coverage and transactions outside those markets."
+      ],
+      [
+        "若樣本量 $m$ 佔母體總量 $T$ 的比例為 $p>0$，則 $T=m/p$。試用不同的合理 $p$，比較推算結果。資料字典須分開記錄直接量度和依假設推算的欄。",
+        "If an observed amount $m$ covers a fraction $p>0$ of a total $T$, then $T=m/p$. Try plausible coverage fractions and compare the resulting totals. Distinguish measured fields from assumption-dependent estimates in the dictionary."
+      ],
+      [
+        "先把年份按時間排好。用較早年份建立基準，如以最近一年作預測。保留後來的年份逐一核對。固定起點預測要一次寫完，滾動預測則等每年公布後才更新下一年。兩者可用的資訊不同。",
+        "Sort years chronologically. Use earlier years for a baseline such as the last observation. Reserve later years for checking. A fixed-origin forecast commits to all horizons at once. A rolling forecast updates only after each release. They use different information."
+      ],
+      [
+        "以 $e_t=y_t-\\hat y_t$ 表示實測減預測。平均絕對誤差 $\\mathrm{MAE}=\\sum|e_t|/n$ 衡量一般偏差大小，最大絕對誤差 $\\max |e_t|$ 顯示最差一年。$n$ 是同一批有實測值的核對年份數。",
+        "Use $e_t=y_t-\\hat y_t$ for observed minus predicted. Mean absolute error $\\mathrm{MAE}=\\sum|e_t|/n$ measures typical magnitude. Maximum absolute error $\\max |e_t|$ records the worst year. Use the same $n$ observed check years for both methods."
+      ]
+    ],
+    "proof": [
+      [
+        "為甚麼常數基準可選訓練平均 $\\bar y$？若要使平方誤差和最小，把 $y_i-c$ 拆成 $(y_i-\\bar y)+(\\bar y-c)$。平方後相加，中間交叉項含 $\\sum(y_i-\\bar y)=0$。",
+        "Why choose the training mean $\\bar y$ as a constant baseline? To minimise squared error, split $y_i-c$ into $(y_i-\\bar y)+(\\bar y-c)$. Square and add. The cross term contains $\\sum(y_i-\\bar y)=0$."
+      ],
+      [
+        "所以 $\\sum(y_i-c)^2=\\sum(y_i-\\bar y)^2+n(\\bar y-c)^2$。最後一項非負，$n>0$ 時只在 $c=\\bar y$ 取零。這證明了訓練集上的平方誤差性質。未來年份的 MAE 還要另查。",
+        "Thus $\\sum(y_i-c)^2=\\sum(y_i-\\bar y)^2+n(\\bar y-c)^2$. The last term is nonnegative and, for $n>0$, vanishes only at $c=\\bar y$. This establishes a training-set squared-error property. Check future MAE separately."
+      ]
+    ],
+    "concepts": [
+      {
+        "name": [
+          "由原表建立可審核的資料列",
+          "Build an auditable record"
+        ],
+        "example": [
+          "市場吞吐量的第一個原文值是「43 825」。回到市場行和 2018 年欄確認它佔一格，故工作副本記 43825 噸。若第二位同學再輸入同一格，以來源、年份及指標追查重複，保留原始紀錄。",
+          "The first raw market value is ‘43 825’. Its position in the 2018 column confirms a single cell. Record 43825 tonnes in the working copy. If another student enters the same cell, use source, year and indicator to trace duplication. Retain the raw records."
+        ],
+        "now": {
+          "prompt": [
+            "原表兩格分別是 2020 年捕撈「116 000」噸及市場「39 520」噸，後者被重貼一次。整成資料列，標唯一鍵、清理規則和保留列數。可否相加為區內總產量？",
+            "Two original 2020 cells give capture ‘116 000’ tonnes and market throughput ‘39 520’ tonnes. The latter was pasted twice. Form records with keys, cleaning rules and retained row count. Can their sum represent regional production?"
+          ],
+          "hint": [
+            "同一年也可有不同指標。",
+            "The same year can have multiple indicators."
+          ]
+        },
+        "later": {
+          "prompt": [
+            "抽查車站共錄得 840 人次，估計覆蓋全區人次的 60% 至 75%。界定母體，求全區人次範圍。若同一人可多次過站，能否改稱人數？",
+            "Sampled stations record 840 visits, estimated to cover 60% to 75% of district visits. Define the population and bound total visits. If one person can pass repeatedly, can this be called the number of people?"
+          ],
+          "hint": [
+            "先找出哪個分母使總量最大。",
+            "Which denominator makes the total largest?"
+          ]
+        },
+        "repair": {
+          "prompt": [
+            "原值為 0、空白、1.8 千噸。另建噸數欄並標缺失。求已知值平均數，解釋把空白填零的影響。",
+            "Raw values in thousand tonnes are zero, blank and 1.8. Create a tonnes column with a missing flag. Find the observed mean and explain the effect of filling the blank with zero."
+          ],
+          "hint": [
+            "量過為零與沒有量度有不同含義。",
+            "A measured zero and an absent reading have different meanings."
+          ]
+        },
+        "stretch": {
+          "prompt": [
+            "兩區居民量為 800 和 200。各抽 50 人，其中 10 和 35 人每週購魚。分別用直接合併和按區人口加權推算全區購魚人數。說明兩法各自需要的抽樣假設，另提一項偏差檢查。",
+            "Two districts have 800 and 200 residents. Samples of 50 each include 10 and 35 weekly fish buyers. Estimate total buyers by pooling and by population weighting. State each method’s sampling assumptions and propose a bias check."
+          ],
+          "hint": [
+            "先比較樣本的地區比例與人口比例。",
+            "Compare sample and population area shares."
+          ]
+        }
+      },
+      {
+        "name": [
+          "凍結基準後才核對",
+          "Freeze the baseline before checking"
+        ],
+        "example": [
+          "模擬銷量的前三星期為 12、15、18 箱。固定使用最近值 18 預測兩星期。實際是 20、13，殘差為 2、−5，MAE 是 3.5 箱，最差為 5 箱。若第二次偷偷換成 20，已改成滾動預測。",
+          "Simulated weekly sales start at 12, 15 and 18 crates. Freeze the last value at 18 for two forecasts. Actual sales of 20 and 13 give residuals 2 and −5, MAE 3.5 crates and worst error 5 crates. Substituting 20 for the second forecast changes the design to rolling prediction."
+        ],
+        "now": {
+          "prompt": [
+            "三期訓練量為 21、24、27 噸，核對期為 26、32 噸。凍結訓練平均，求兩個殘差、MAE 和最大絕對誤差。指出哪兩期不可用來定平均。",
+            "Training totals are 21, 24 and 27 tonnes. Check totals are 26 and 32. Freeze the training mean. Find residuals, MAE and maximum absolute error. Which periods cannot enter the mean?"
+          ],
+          "hint": [
+            "先標訓練與核對的分界線。",
+            "Mark the training cutoff first."
+          ]
+        },
+        "later": {
+          "prompt": [
+            "上星期實測 40 箱，之後三星期為 45、50、43 箱。比較固定預測 40 和每週公布後更新的最近值預測。逐週列可用資訊和 MAE。哪一法可用來一次訂足三星期？",
+            "Last week recorded 40 crates, followed by 45, 50 and 43. Compare fixed forecasts of 40 with the latest value updated after each release. List available information and MAE by method. Which is available when ordering all three weeks at once?"
+          ],
+          "hint": [
+            "每次寫下預測作出的日期。",
+            "Write each forecast’s issue date."
+          ]
+        },
+        "repair": {
+          "prompt": [
+            "一筆實測 81 公斤，預測 93。求帶正負號的殘差和絕對誤差，指出是高估還是低估。",
+            "Observed mass is 81 kg against a forecast of 93. Find the signed residual and absolute error. Was the forecast high or low?"
+          ],
+          "hint": [
+            "先寫實測減預測。",
+            "Subtract the forecast from the observation."
+          ]
+        },
+        "stretch": {
+          "prompt": [
+            "兩方案在四期的殘差分別為甲 (0,0,0,20)、乙 (6,6,6,6) 公斤。分別按 MAE、最大絕對誤差選擇。若任何一期都不可偏差超過 10 公斤，應先做哪個檢查？",
+            "Residuals over four periods are A (0,0,0,20) and B (6,6,6,6) kg. Select by MAE and by maximum absolute error. If no error may exceed 10 kg, which check comes first?"
+          ],
+          "hint": [
+            "把硬限制和排序準則分開。",
+            "Separate hard limits from ranking criteria."
+          ]
+        }
+      }
+    ],
+    "capstone": {
+      "prompt": [
+        "原表 EEB(F)054(a) 養殖漁業產量 2018 至 2022 年依次為「3 527」「3 284」「3 322」「3 381」「2 764」噸。交來源卡、五列資料字典紀錄和清理日誌。只用首三年擬合常數平均，與凍結最近值比較。用 2021 年絕對誤差先選一法，再用 2022 年獨立核對，保留原選擇。列兩法兩年的殘差、MAE 和最差偏差。若決策只容許最差偏差 600 噸，應如何報告？",
+        "The culture production row of EEB(F)054(a) for 2018–2022 reads ‘3 527’, ‘3 284’, ‘3 322’, ‘3 381’, ‘2 764’ tonnes. Submit a source card, dictionary with five records and cleaning log. Fit a constant mean to the first three years only and compare it with a frozen last value. Select by 2021 absolute error, then check separately against 2022 without changing the selection. Report both methods’ two residuals, MAE and worst error. How should a 600-tonne worst-error limit be reported?"
+      ],
+      "hint": [
+        "先保留分數，寫下選模年份。已公開的歷史年份可作回顧核對。",
+        "Keep fractions and record the selection year. Published historical years support a retrospective check."
+      ]
+    },
+    "code": "raw = [\"43 825\", \"42 710\", \"39 520\", \"39 850\", \"35 672\"]\nvalues = [int(s.replace(\" \", \"\")) for s in raw]\ncut = 3\nbase = values[cut - 1]\nerrors = []\nfor i in range(cut, len(values)):\n    error = values[i] - base\n    errors.append(abs(error))\n    print(\"xy\", 2018 + i, error)\n    print(\"actual\", values[i], \"forecast\", base)\nprint(\"MAE\", sum(errors) / len(errors))",
+    "lab": [
+      "用原表的市場吞吐量核對空格轉換。橫軸是年份，縱軸是帶方向的噸數殘差。將基準改為 sum(values[:cut]) / cut。兩次必須核對相同年份。切勿把市場行當作養殖量。",
+      "Check space removal against the market row. Plot year horizontally and signed residual in tonnes vertically. Change the baseline to sum(values[:cut]) / cut. Compare the same years both times. Keep market throughput distinct from culture production."
+    ],
+    "check": [
+      "交原始數字、清理日誌、資料字典、最後訓練年及核對表。用一段話區分研究母體、觀測範圍及無法驗證的推論。將選擇模型前後的紀錄分開保存。",
+      "Submit raw figures, cleaning log, data dictionary, final training year and check table. Distinguish the population, observed coverage and unsupported inferences. Preserve separate records before and after model selection."
+    ]
+  },
+  {
+    "id": "12.3",
+    "title": [
+      "選兩個可比較的模型",
+      "Choosing two comparable models"
+    ],
+    "lead": [
+      "同一漁場，甲提議每年取固定噸數，乙提議按現有魚量決定捕撈速率。若目前兩者收穫相同，你會用甚麼試驗令它們的差別顯現？",
+      "One proposal removes a fixed tonnage per year. Another sets the harvest rate in proportion to current stock. If both yield the same amount today, what test would make their differences visible?"
+    ],
+    "explore": [
+      "用籌碼代表魚量。兩組從相同數量開始，一組每回合拿同樣多，另一組按比例拿。先不加自然增長，第二回合交換記錄核對。再討論讓兩組用不同初值會怎樣影響比較。",
+      "Use counters for stock. Start both groups with the same number. One removes a fixed count each round and the other a proportion. Omit natural growth at first and exchange records after round two. Discuss what would happen with unequal starting counts."
+    ],
+    "theory": [
+      [
+        "把比較表先鎖定。兩個模型須回答同一問題，採相同初始資料、觀測時間、可用資訊和評分方式。先列不可違反的限制，再定如何排序。另留一個沒有用於調整規則的情境，事後按原規則核對。",
+        "Lock the comparison plan. Ask the same question with common starting data, observation times, available information and scoring. Specify hard constraints before ranking. Reserve a scenario that was never used to adjust either rule and apply the original rules to it."
+      ],
+      [
+        "令 $N$ 為魚群總重量（噸），$r$ 為低密度年增長係數，$K$ 為環境承載量。自然淨增長率 $G(N)=rN(1-N/K)$ 以噸／年計。魚量越近 $K$，食物競爭等限制使每噸增長變慢。這是一個可檢驗的假設。",
+        "Let $N$ be stock mass in tonnes, $r$ the low-density growth coefficient per year and $K$ carrying capacity. Natural net growth $G(N)=rN(1-N/K)$ is in tonnes per year. Competition and other limits slow growth per tonne near $K$. This is a testable assumption."
+      ],
+      [
+        "由第 10 章的變化率，短時間 $\\Delta t$ 內的改變約為淨速率乘時間。固定額模型令 $dN/dt=G(N)-h$。固定強度模型令 $dN/dt=G(N)-EN$，其中 $E$ 是每年的捕撈係數。若存量降至零便停捕，兩式只用於正存量。",
+        "From Chapter 10, change over a short interval $\\Delta t$ is approximately net rate times time. A fixed quota gives $dN/dt=G(N)-h$. Constant effort gives $dN/dt=G(N)-EN$, where $E$ is a harvest coefficient per year. Stop fishing at zero. Apply the equations only at positive stock."
+      ],
+      [
+        "淨速率為零的存量是平衡點。畫一條數線，在每個平衡點兩旁各試一個值。正號向右、負號向左。兩旁都指向該點，附近偏離會回復。兩旁都指離該點，小偏差便會擴大。",
+        "An equilibrium has zero net rate. Draw a number line and try values on each side of every equilibrium. Positive means right and negative means left. Inward arrows imply nearby deviations tend back. Outward arrows imply small deviations grow."
+      ],
+      [
+        "估計存量與估計產量是兩個問題。12.2 的年度統計不能直接充當 $N$。以下參數只供模擬。若要轉作實地研究，須另取同一魚群的存量調查、捕撈力度及自然增長紀錄。",
+        "Estimating stock and estimating production are different tasks. The annual figures in 12.2 cannot directly stand in for $N$. Parameters below are simulated. Field use would require stock surveys, effort and natural growth records for a common population."
+      ]
+    ],
+    "proof": [
+      [
+        "把增長式展開再配方，$G(N)=rN-rN^2/K=rK/4-(r/K)(N-K/2)^2$。當 $r,K>0$，扣除的平方項不會小於零。因此自然增長最多是 $rK/4$，只有 $N=K/2$ 達到。",
+        "Expand and complete the square to get $G(N)=rN-rN^2/K=rK/4-(r/K)(N-K/2)^2$. For $r,K>0$ the subtracted term is nonnegative. Thus growth never exceeds $rK/4$ and only $N=K/2$ attains it."
+      ],
+      [
+        "對正平衡，強度模型的兩邊除以 $N$ 得 $r(1-N/K)=E$，所以 $N_*=K(1-E/r)$。正平衡要求 $0\\le E<r$。此時淨速率是 $(r/K)N(N_*-N)$，可直接讀取正負號。",
+        "For positive equilibrium under effort control, divide by $N$ to obtain $r(1-N/K)=E$. Thus $N_*=K(1-E/r)$, positive for $0\\le E<r$ with nonnegative effort. Net rate is $(r/K)N(N_*-N)$, so the signs are visible."
+      ]
+    ],
+    "concepts": [
+      {
+        "name": [
+          "先約定比較方式",
+          "Agree on a fair comparison"
+        ],
+        "example": [
+          "模擬魚塘有 80 噸，試驗一年的配額速率為 8 噸／年，另一規則取 $E=0.1$。初始速率相同。把存量改為 50 噸重算，兩個速率為 8 和 5 噸／年。這次只改存量，可把差異追到捕撈規則。",
+          "At 80 tonnes compare an annual quota rate of 8 tonnes per year and $E=0.1$. Initial rates match. Change stock to 50 tonnes and recompute to get 8 and 5 tonnes per year. Only stock changed, isolating the response of the rules."
+        ],
+        "now": {
+          "prompt": [
+            "基準魚量 150 噸，定額 21 噸／年。選強度使兩法的初始捕撈速率相同，再以 90 噸試兩法。寫下兩個要保持不變的條件及一個另留的測試情境。",
+            "At 150 tonnes a quota removes 21 tonnes per year. Match the initial effort rate and test both rules at 90 tonnes. Give two conditions to hold fixed and one extra scenario to reserve."
+          ],
+          "hint": [
+            "用基準量做一次校準。第二次不要重調。",
+            "Calibrate once at baseline. Keep the parameter unchanged."
+          ]
+        },
+        "later": {
+          "prompt": [
+            "升降機在第 2、5、8 分鐘開門，每次載兩人，先到先上。三位乘客在第 0、1、3 分鐘到達。逐人算等候及平均，再用每分鐘區間的等候人數總和驗算。若只保留三個抵達人次的總數，還能求平均嗎？",
+            "A lift opens at minutes 2, 5 and 8, carrying two per trip in arrival order. Riders arrive at minutes 0, 1 and 3. Find individual waits and their mean. Recheck by adding queue sizes over one-minute intervals. Would an arrival total of three alone suffice?"
+          ],
+          "hint": [
+            "逐格列在地面等候、未上車的人。",
+            "Count riders still waiting in each interval."
+          ]
+        },
+        "repair": {
+          "prompt": [
+            "甲模型在 2019 至 2021 年的 MAE 為 11 噸，乙在 2022 年為 13 噸。可直接選甲嗎？寫出公平重算所需的資料和時間界線。",
+            "A has MAE 11 tonnes over 2019–2021. B has MAE 13 tonnes in 2022. May we choose A? State the data and cutoff required for a fair rerun."
+          ],
+          "hint": [
+            "先對齊預測的年份和事前可見資料。",
+            "Align forecast years and information available beforehand."
+          ]
+        },
+        "stretch": {
+          "prompt": [
+            "模擬漁場年配額 96 噸。12 艘船各月最多捕 4 噸，假定皆滿載至停捕。若希望作業至少延續四個月，分別設計限船數及限每船月捕量的政策。比較閒置、分配公平、執行與規避風險。",
+            "A simulated fishery has a 96-tonne yearly quota. Twelve vessels take four tonnes per vessel-month until closure. To keep fishing open at least four months, design a vessel limit and a monthly per-vessel limit. Compare idle capacity, fairness, enforcement and evasion risks."
+          ],
+          "hint": [
+            "各方案總配額不變，先求容許的每月總量。",
+            "Keep the yearly quota fixed and derive the allowable monthly total."
+          ]
+        }
+      },
+      {
+        "name": [
+          "用平衡及小擾動核對持續收穫",
+          "Check sustainable harvest by equilibrium and perturbation"
+        ],
+        "example": [
+          "若 $r=0.5,K=200$，則 $G(40)=16$ 噸／年。定額 16 在 40 噸處剛好平衡。若存量降到 36，$G(36)=14.76$，低於定額，會繼續下降。改用 $E=0.4$，此時只取 14.4，淨增長為正。",
+          "With $r=0.5,K=200$, growth $G(40)=16$ tonnes per year. A quota of 16 balances at 40 tonnes. At 36 tonnes, $G(36)=14.76$, below quota, leading to further decline. Effort $E=0.4$ now takes 14.4, leaving a positive net rate."
+        ],
+        "now": {
+          "prompt": [
+            "令 $r=0.8,K=90,h=16$。求全部正平衡點，列各區間的增減方向，判斷從 25 噸和 55 噸出發的趨勢。",
+            "Set $r=0.8,K=90,h=16$. Find every positive equilibrium, mark the direction between roots and predict trends from 25 and 55 tonnes."
+          ],
+          "hint": [
+            "先求增長上限，再解平方方程。",
+            "Find the growth ceiling and then solve the quadratic."
+          ]
+        },
+        "later": {
+          "prompt": [
+            "令 $r=0.6,K=250,E=0.18$。求強度政策的正平衡魚量與持續收穫速率。若強度升至 0.66，解釋正平衡與長期趨勢。",
+            "Use $r=0.6,K=250,E=0.18$. Find positive equilibrium and sustainable yield. If effort rises to 0.66, discuss positive equilibrium and the long-run trend."
+          ],
+          "hint": [
+            "分清每年比例和每年噸數。",
+            "Distinguish a yearly fraction from tonnes per year."
+          ]
+        },
+        "repair": {
+          "prompt": [
+            "某時魚量 75 噸，自然增長和捕撈分別是每年 23 及 15 噸。用四分之一年一步的近似，求新魚量及增減方向。",
+            "Stock is 75 tonnes. Natural growth and harvesting run at 23 and 15 tonnes per year. Approximate the new stock after a quarter-year and state the direction."
+          ],
+          "hint": [
+            "變化量等於淨速率乘步長的近似值。",
+            "Approximate the change by net rate times step length."
+          ]
+        },
+        "stretch": {
+          "prompt": [
+            "若實際自然增長改為 $G(N)=rN\\ln(K/N)$，捕撈仍為 $EN$，其中 $r,K>0,E\\ge0,N>0$。求正平衡和穩定性，再求平衡收穫最大的強度、魚量和收穫速率。可用 $d(e^x)/dx=e^x$ 及乘積法則。",
+            "Change growth to $G(N)=rN\\ln(K/N)$ with harvest $EN$ and $r,K>0,E\\ge0,N>0$. Find the positive equilibrium and its stability. Maximise equilibrium harvest over effort and report effort, stock and yield. You may use $d(e^x)/dx=e^x$ and the product rule."
+          ],
+          "hint": [
+            "先解 $\\ln(K/N)=E/r$，再將平衡量代入收穫式。",
+            "Solve $\\ln(K/N)=E/r$ before inserting stock into the yield."
+          ]
+        }
+      }
+    ],
+    "capstone": {
+      "prompt": [
+        "模擬 $K=120$ 噸、$r=0.6$ 每年。定額 $h=10,18,21$ 噸／年時，分別求正平衡、穩定性及最大持續收穫。再求使平衡收穫最大的固定強度。以兩法各自的最大持續收穫參數，比較由 54、90 噸開始的趨勢。先寫下「低於目標能否回復」的判準，再把 $r$ 單獨降至 0.45 作壓力測試，不重調參數。用 Python 比較一年一步和半年一步的首年結果，交建議與失效條件。",
+        "Simulate $K=120$ tonnes and $r=0.6$ per year. For fixed quotas $h=10,18,21$ tonnes per year find positive equilibria, stability and the maximum sustainable yield. Find the constant effort maximising equilibrium yield. Under each policy’s maximum-yield setting compare trends from 54 and 90 tonnes. State a recovery test for stock below target. Then reduce only $r$ to 0.45 as a stress test without retuning. Use Python to compare the first year with annual and half-year steps. Give a recommendation and failure conditions."
+      ],
+      "hint": [
+        "將固定政策參數、初值和改變的環境參數分成三欄。用速率正負核對模擬。",
+        "Separate policy settings, initial states and the environmental change. Check simulation against rate signs."
+      ]
+    },
+    "code": "growth = 0.5\ncapacity = 200\nquota = 16\neffort = 0.4\na = 36.0\nb = 36.0\ndt = 0.25\nsteps = round(3 / dt)\nassert abs(steps * dt - 3) < 1e-9\nfor i in range(steps + 1):\n    print(\"xy\", round(a, 4), round(b, 4))\n    print(\"years\", i * dt)\n    if i == steps:\n        break\n    ga = growth * a * (1 - a / capacity)\n    gb = growth * b * (1 - b / capacity)\n    a = max(0, a + dt * (ga - quota))\n    b = max(0, b + dt * (gb - effort * b))",
+    "lab": [
+      "橫軸是定額下的魚量，縱軸是定強度下的魚量，同一點表示同一時刻。以同樣初值改跑 40 及 44 噸。若 dt 減半，要怎樣改迴圈才比較相同三年？截為零只表示停捕，須另查哪一步先越界。",
+      "Plot stock under quota horizontally against stock under effort vertically at matching times. Rerun both from 40 then 44 tonnes. If dt halves, how should the loop change to retain three years? Clipping at zero signals closure. Check separately when a step first crosses the boundary."
+    ],
+    "check": [
+      "獨立提交基準、兩模型、核對準則、共同輸入、預留情境和不能推斷的結論。把 12.1 的來源卡及 12.2 的資料字典附上，標清實測、假設和模擬，留給第 13 章重跑。",
+      "Individually submit a baseline, two models, assessment rule, shared inputs, reserved scenario and limits of inference. Attach the source card from 12.1 and dictionary from 12.2. Identify observations, assumptions and simulations for the Chapter 13 rerun."
+    ],
+    "extension": [
+      [
+        "把升降機中的逐人事件與總量比較。若每人只等一次、由抵達等到上車，完整觀測期內每個人每等一分鐘，就為該分鐘的隊列貢獻一個人分鐘。逐人加和與逐時段加和應相等。若有人尚未上車，須截到同一觀測終點。",
+        "Compare passenger events with totals in a lift model. If each person waits once from arrival to boarding, each waiting minute contributes one person-minute to the queue. Summing by passenger or by time should agree over complete observation. For passengers still waiting, truncate at a common endpoint."
+      ],
+      [
+        "漁業管制亦可限制船數或作業時間。若船隻技術不同，兩艘船未必代表兩倍的有效捕撈強度。把每船的作業日和效率分開記錄，再檢查從逐船行為加總的捕撈量能否解釋市場以外的去向。",
+        "Fishing rules may restrict vessels or operating time. With different gear, two vessels need not mean twice the effective effort. Record days and efficiency separately and examine whether vessel-level catches account for destinations outside the observed markets."
+      ]
+    ]
+  }
+]

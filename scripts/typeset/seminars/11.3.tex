@@ -1,0 +1,33 @@
+\Cue{例一再探　先核對總席數，再比較代表差距}{Check the seat total and representation gaps}
+\Pair{三會共有 100 人，所以八席中每人理想上佔 $8/100=0.08$ 席。把各會人數乘以 0.08，得到 $3.68,2.56,1.76$。相加正好八席。三個小數部分都超過一半，若各自向上取整便有九席，多出一席。}{The three clubs have 100 members. Each person's ideal share is $8/100=0.08$ seats. Multiplying by club sizes gives $3.68,2.56,1.76$, summing to eight. Each fractional part exceeds one half, so rounding all three up produces nine seats, one too many.}
+\begin{center}
+\small\setlength{\tabcolsep}{5pt}
+\begin{tabular}{c r r r r r}
+\toprule
+社團 / Club & 人數 / Size & 配額 / Quota & 整數 / Floor & 餘數 / Remainder & 席數 / Seats\\
+\midrule
+A & 46 & 3.68 & 3 & 0.68 & 4\\
+B & 32 & 2.56 & 2 & 0.56 & 2\\
+C & 22 & 1.76 & 1 & 0.76 & 2\\
+\bottomrule
+\end{tabular}
+\end{center}
+\Pair{先配六席後只餘兩席。最大餘數法按 $0.76>0.68>0.56$ 補給 C 和 A。所得席數減理想配額為 $(0.32,-0.56,0.24)$，合計零，表示總席數吻合。這個總和不能告訴我們各會每位成員代表權是否接近。}{Six seats are assigned first, leaving two. Largest remainders award them to C and A in the order $0.76>0.68>0.56$. Actual seats less quotas give $(0.32,-0.56,0.24)$, summing to zero as the seat total agrees. This sum alone says little about how closely members' representation rates agree.}
+\Pair{若按每人席數衡量，三會分別為 $4/46\approx0.0870$、$2/32=0.0625$ 和 $2/22\approx0.0909$。把它們各自與 0.08 相減，平方，再乘各會人數，可讓每個人都在指標中佔一份。用化簡式交叉核對如下。}{Measured in seats per member, the three rates are $4/46\approx0.0870$, $2/32=0.0625$ and $2/22\approx0.0909$. Subtract 0.08 from each, square and multiply by the club's size to give each member one contribution to the measure. The simplified formula provides this cross-check.}
+\begin{equation}
+ F=\frac{4^2}{46}+\frac{2^2}{32}+\frac{2^2}{22}-\frac{8^2}{100}
+ =\frac{741}{50600}\approx0.01464 .
+\end{equation}
+\Cue{例二再探　哪些選票在決選時改變作用？}{Which votes change the runoff?}
+\Pair{十一張選票中 A 有五張首選、B 有四張、C 有兩張。相對多數只比較這三個數。若要求過半，十一票至少需要六張。決選留下 A 和 B，逐張刪去 C，原本的兩張 CBA 就會變成 BA。}{Of eleven ballots, A receives five first preferences, B four and C two. Plurality compares these counts alone. A majority requires at least six of eleven. The runoff keeps A and B. Deleting C turns the two CBA ballots into BA.}
+\begin{align}
+ A&:5(2)+4(0)+2(0)=10,\\
+ B&:5(1)+4(2)+2(1)=15,\\
+ C&:5(0)+4(1)+2(2)=8 .
+\end{align}
+\Pair{上式是對原來三人排序做 Borda 計分，每張首、次、末名分別得 2、1、0 分。B 在兩組非首選選票中都排第二，仍得 $5+2=7$ 分。總分 $10+15+8=33$，與 $11(2+1+0)$ 相同。決選和 Borda 都選 B，但兩個結果用到的排序資料不同。}{The equations score the original three-person rankings by Borda with 2, 1 and 0 points. B is second in both groups that put someone else first, still gaining $5+2=7$ points. Total points $10+15+8=33$ equal $11(2+1+0)$. The runoff and Borda both select B, using different ranking information.}
+% LAB
+\Cue{逐席追蹤　為甚麼只有一個分母要改？}{Why does just one denominator change?}
+\Pair{程式使用除數法。\texttt{zip(people, seats)} 將同一社團的人數 $p$ 和已得席數 $n$ 配成一對。\texttt{Fraction(p, 2*n+1)} 以精確分數記錄優先商。第一輪是 $46,32,22$，所以 A 先取一席。第二輪只有 A 的分母由 1 變成 3，B 以 32 取得第二席。}{The program uses a divisor method. The expression \texttt{zip(people, seats)} pairs each club size $p$ with its current seat count $n$. The call \texttt{Fraction(p, 2*n+1)} stores its priority as an exact fraction. Round one gives $46,32,22$, awarding A the first seat. Only A's denominator changes from 1 to 3, so B takes seat two with priority 32.}
+\Pair{逐席結果為 A、B、C、A、B、A、C、A。第七席分出後為 $(3,2,2)$。最後比較 $46/7,32/5,22/5$，用 $46(5)=230>224=32(7)$ 核實 A 勝 B，末行印出 \texttt{8 A [4, 2, 2]}。}{The seat order is A, B, C, A, B, A, C, A. After seat seven the counts are $(3,2,2)$. The final comparison is $46/7,32/5,22/5$. Cross multiplication $46(5)=230>224=32(7)$ confirms A leads B, and the last line is \texttt{8 A [4, 2, 2]}.}
+\Pair{\texttt{index} 找出最高商第一次出現的位置，並列時會採清單中的先後次序。斷言只核對總席數。若要檢驗平方偏差準則，可另列所有 $n_A+n_B+n_C=8$ 的非負整數組合，逐組計算 $F$，比較最小值。兩法在本例一致，未能推出它們在所有人數分布都相同。}{The method \texttt{index} finds the first occurrence of the maximum, using list order to break ties. The assertion checks the total alone. To test the squared-gap criterion separately, enumerate nonnegative integer triples with $n_A+n_B+n_C=8$, calculate $F$ for each and compare the minimum. Agreement of the two allocation methods here does not establish agreement for every population.}
