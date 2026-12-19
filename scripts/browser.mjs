@@ -236,10 +236,29 @@ if(process.env.FULL){
  }
  await go('core/practice/')
  const paths=await page.locator('.item:visible').evaluateAll(links=>links.map(a=>a.href))
+ const section13=paths.map(p=>new URL(p).pathname.split('/').at(-2)).filter(id=>id.startsWith('G5-1.3-'))
+ assert.equal(section13[0],'G5-1.3-P-01')
+ assert.equal(section13.at(-1),'G5-1.3-J-05')
+ for(const term of ['住屋佔一半','Jupyter Notebook']){
+   await page.fill('#find',term)
+   assert.equal(await page.locator('.item:visible[href*="J-02.07-Q02"]').count(),1)
+ }
+ await page.fill('#find','')
  assert(paths.filter(u=>/\/practice\/(?:G5-\d+\.|J-)/.test(u)).every(u=>covered.has(u)))
  console.log('Section filters verified',sections.length,'groups of textbook links for',paths.length,'problems')
  for(const href of paths){
   await page.goto(href)
+  if(href.endsWith('/J-02.07-Q02/')){
+   const btn=page.locator('[data-practice-notebook][download]')
+   const target=await btn.evaluate(el=>el.href)
+   assert(target.endsWith('/foundation/practice/J-02.07-Q02.ipynb'))
+   const data=await page.request.get(target)
+   assert(data.ok())
+   const doc=await data.json()
+   const code=doc.cells.filter(c=>c.cell_type==='code')
+   assert(code.length>0&&code.every(c=>!c.outputs.length&&c.execution_count===null))
+   console.log('Practice notebook download verified',doc.cells.length,'cells')
+  }
   await page.locator('details').evaluateAll(els=>els.forEach(d=>d.open=true))
   for(const width of [1366,375]){
    await page.setViewportSize({width,height:850});await check()

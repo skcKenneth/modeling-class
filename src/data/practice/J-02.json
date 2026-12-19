@@ -1,0 +1,534 @@
+[
+  {
+    "id": "J-02.01-Q01",
+    "parent": null,
+    "unit": "2.1",
+    "type": "open",
+    "prompt": [
+      "展板加一層隔熱材料，漏貼五分之一會有多大影響？面積 $2$ 平方米，兩側溫差 $12$ K。舊板厚 $0.04$ m、導熱係數 $0.20$，新層厚 $0.02$ m、係數 $0.05$，單位均為 W/(m·K)。只考慮穩態一維傳導，求未加、全貼、局部貼的熱流率和節省比例，設計一次可區分後兩種模型的檢查。",
+      "How much does missing one fifth of an insulating layer matter on a display panel? Area is $2$ square metres and the temperature difference is $12$ K. The panel is $0.04$ m thick with conductivity $0.20$ and the extra layer is $0.02$ m thick with conductivity $0.05$, both in W/(m·K). Assume steady one-dimensional conduction. Compare heat rates and fractions saved before, after full coverage and after partial coverage. Design a check to distinguish the two upgrades."
+    ],
+    "hint": [
+      "同一路徑各層流率相同，可用每單位面積熱阻 $d/k$。並排區域則各自送熱。",
+      "Layers along one path carry the same rate. Use resistance per unit area $d/k$. Adjacent patches carry heat separately."
+    ]
+  },
+  {
+    "id": "J-02.02-Q01",
+    "parent": null,
+    "unit": "5.1",
+    "type": "practice",
+    "prompt": [
+      "兩組同人數的模型艇隊，相差約百分之五的用時是否合理？假設輸出功率與隊伍質量 $m$ 成正比，阻力為 $cSv^2$，功率等於力乘速度。乙隊質量為甲隊的 1.20 倍，有效面積為 1.04 倍。求同程用時比，並測試忽略面積變化的後果。",
+      "Can two model-boat crews of equal size differ by about five percent in time? Power is proportional to crew mass $m$, drag is $cSv^2$ and power equals force times speed. Crew B has 1.20 times the mass and 1.04 times the effective area of A. Compare their times over the same course, then ignore area changes and repeat."
+    ],
+    "hint": [
+      "先消去共同的比例常數。同程的時間比和速度比互為倒數。",
+      "Cancel common factors first. Time ratios invert speed ratios for a fixed course."
+    ]
+  },
+  {
+    "id": "J-02.03-Q01",
+    "parent": null,
+    "unit": "4.4",
+    "type": "practice",
+    "prompt": [
+      "社團想令最受歡迎的服務時數由 2 增至 5，怎樣比較兩種積分制？學生選擇 $0\\le t\\le8$ 小時，得到 $w$ 分，自評效用為 $U=w-t^2$。先說明決策者、目標和單位，再完成以下三步。",
+      "A club wants to move the preferred service commitment from two hours to five. How should it compare two reward schedules? A student chooses $0\\le t\\le8$ hours, receives $w$ credits and values them at $U=w-t^2$. Identify decision makers, objectives and units before the three steps below."
+    ],
+    "hint": [
+      "把學生的選擇和社團付出的總積分分開寫。",
+      "Separate the student's choice from the club's total credits issued."
+    ]
+  },
+  {
+    "id": "J-02.03-Q01-P01",
+    "parent": "J-02.03-Q01",
+    "unit": "4.4",
+    "type": "practice",
+    "prompt": [
+      "在橫軸時數、縱軸積分的平面畫 $U=4,13,25$。比較相鄰兩個一小時區間內維持同一效用所需的額外積分。",
+      "Plot $U=4,13,25$ with hours horizontal and credits vertical. Compare the extra credits required over consecutive one-hour intervals to maintain utility."
+    ],
+    "hint": [
+      "固定效用後，將積分寫成時數的函數。",
+      "Fix utility and express credits in terms of hours."
+    ]
+  },
+  {
+    "id": "J-02.03-Q01-P02",
+    "parent": "J-02.03-Q01",
+    "unit": "4.4",
+    "type": "practice",
+    "prompt": [
+      "若每小時一律給 $r$ 分，$0\\le r\\le16$，求學生最偏好的時數並標出最優點的軌跡。超過 16 又如何？",
+      "For a flat rate $0\\le r\\le16$ credits per hour find the preferred hours and trace the optimal points. What changes above 16?"
+    ],
+    "hint": [
+      "把 $rt-t^2$ 配方，檢查頂點是否在容許範圍。",
+      "Complete the square in $rt-t^2$ and check the vertex against the allowed interval."
+    ]
+  },
+  {
+    "id": "J-02.03-Q01-P03",
+    "parent": "J-02.03-Q01",
+    "unit": "4.4",
+    "type": "practice",
+    "prompt": [
+      "原制每小時 4 分。比較全程改為每小時 10 分，與僅在首兩小時以後改為 10 分。兩制均能達標嗎？社團和學生各如何看？",
+      "The old rate is 4 per hour. Compare paying 10 throughout with paying 10 only beyond the first two hours. Do both reach the target? Compare the club and student perspectives."
+    ],
+    "hint": [
+      "分段時要比較每段的最佳值，包括分界點。",
+      "Compare the best attainable value on each piece, including the join."
+    ]
+  },
+  {
+    "id": "J-02.04-Q01",
+    "parent": null,
+    "unit": "6.1",
+    "type": "practice",
+    "prompt": [
+      "桌上小車收到信號後還會走多遠？模擬初速為 1、2、3、4、5 cm/s，對應距離為 0.78、1.97、3.76、6.00、8.75 cm。假設先維持初速 $v$ 共 $a$ 秒，再以固定減速度停下。推導 $d=av+bv^2$，用最小平方擬合並畫圖，反推減速度，檢查殘差。",
+      "How far does a tabletop cart roll after a signal? Simulated speeds of 1, 2, 3, 4, 5 cm/s give distances of 0.78, 1.97, 3.76, 6.00, 8.75 cm. It holds speed $v$ for $a$ seconds and then decelerates uniformly to rest. Derive $d=av+bv^2$, fit by least squares, plot, recover the deceleration and inspect residuals."
+    ],
+    "hint": [
+      "畫速度與時間圖。最小平方解的殘差與 $v$ 及 $v^2$ 的乘積各自加總為零。",
+      "Draw speed against time. At the least-squares fit, residuals multiplied by either $v$ or $v^2$ sum to zero."
+    ]
+  },
+  {
+    "id": "J-02.04-Q02",
+    "parent": null,
+    "unit": "6.1",
+    "type": "practice",
+    "prompt": [
+      "桌上小車排成等速車列，每車佔用長度 $L+0.5v+0.25v^2$ cm，$v$ 以 cm/s 計。先用 $L=4$ 比較每秒通過的車數，試整數速度 1 至 8，再求所有正速度下的上限。把 $L$ 改為 9 並解釋差異。",
+      "Each cart in a steady tabletop procession occupies $L+0.5v+0.25v^2$ cm with $v$ in cm/s. With $L=4$, compare carts passing per second for integer speeds 1 through 8, then maximize over positive speeds. Repeat with $L=9$ and interpret the change."
+    ],
+    "hint": [
+      "看相鄰車通過同一標記的時間差，嘗試用兩個正數的算術平均與幾何平均不等式。",
+      "Consider the time gap at a marker and try the arithmetic–geometric mean inequality for two positive terms."
+    ]
+  },
+  {
+    "id": "J-02.05-Q01",
+    "parent": null,
+    "unit": "8.1",
+    "type": "practice",
+    "prompt": [
+      "抽幾張編號卡才能估到全盒數量？以編號 1 至 1000 做模擬，每次等機率無放回抽 $n=5,12,20$ 張，另起一次前把卡放回。令 $u,M$ 為最小及最大編號，$z$ 為中位數。比較 $2\\bar x-1$、$2z-1$、$u+M-1$、$(1+1/n)M-1$ 和 $(2nM-1)/(2n-1)$。每種樣本量先跑 100 次，再擴至 1000 次。報告未取整的平均誤差、樣本標準差和平均絕對誤差，分辨抽多些卡與多做實驗。",
+      "How many numbered cards should we draw to estimate the box size? Simulate uniform draws without replacement from 1 through 1000, using $n=5,12,20$ and restoring the box between trials. Let $u,M$ be the extremes and $z$ the median. Compare $2\\bar x-1$, $2z-1$, $u+M-1$, $(1+1/n)M-1$ and $(2nM-1)/(2n-1)$. Extend 100 trials to 1000 at each sample size. Report mean error, sample standard deviation and mean absolute error before rounding. Distinguish drawing more cards from running more trials."
+    ],
+    "hint": [
+      "同一次抽樣供五式共用。把每次估值減 1000，先記錄正負號，再取絕對值。",
+      "Use the same draw for all five rules. Subtract 1000 and keep the signed errors before taking magnitudes."
+    ]
+  },
+  {
+    "id": "J-02.05-Q02",
+    "parent": null,
+    "unit": "8.1",
+    "type": "open",
+    "prompt": [
+      "展品連號但首號未知。從 $N$ 件中等機率無放回抽取 $n$ 件，$2\\le n\\le N$。這次抽到 43、45、48。請提出兩個估計總件數的方法，檢查全部號碼加 100 後結果是否改變。在 41 至 48 的小盒中窮舉抽三張的結果，說明無偏的含義。",
+      "An exhibit has consecutive labels with an unknown starting number. Draw $n$ of $N$ items uniformly without replacement, $2\\le n\\le N$. The sample is 43, 45, 48. Propose two estimates for the total and test a shift of all labels by 100. Enumerate draws of three from 41 through 48 to explain unbiasedness."
+    ],
+    "hint": [
+      "畫出最小號之前、抽中號之間和最大號之後未抽到的空格。區分間距與含兩端的件數。",
+      "Mark unseen gaps before, between and after sampled labels. Distinguish a difference from an inclusive count."
+    ]
+  },
+  {
+    "id": "J-02.06-Q01",
+    "parent": null,
+    "unit": "8.4",
+    "type": "open",
+    "prompt": [
+      "校際起重模型賽想按機架質量調整成績。六個質量級 $w$ 為 30、40、50、60、70、80 g，各級起重紀錄為 $y$ 克。用三式折算到 50 g 再排位，分數越高越好，同分並列，依次為 $70y/(w+20)$、$y(50/w)^{2/3}$、$y[30/(w-20)]^{1/3}$。依以下模擬榜單比較冠軍，並訂出日後收集真實榜單的規則。",
+      "A school lifting-machine contest wants to adjust scores for frame mass. Classes $w$ are 30, 40, 50, 60, 70, 80 g and lifts $y$ are in grams. Rank by three conversions to 50 g, highest first with ties sharing a rank, using $70y/(w+20)$, $y(50/w)^{2/3}$ and $y[30/(w-20)]^{1/3}$. Compare winners for the simulated lists below and specify a protocol for collecting real results."
+    ],
+    "hint": [
+      "先驗證標準級別的分數。分開歷屆最佳、單屆成績和不同組別。",
+      "Check the reference class first. Separate all-time records, single-event results and divisions."
+    ]
+  },
+  {
+    "id": "J-02.06-Q01-P01",
+    "parent": "J-02.06-Q01",
+    "unit": "8.4",
+    "type": "practice",
+    "prompt": [
+      "甲組歷屆紀錄 A 依次為 46、58、69、75、84、91 g。列三個排名並指明冠軍。",
+      "Division A records are 46, 58, 69, 75, 84, 91 g. Give all three rankings and winners."
+    ],
+    "hint": [
+      "按未取整分數排序，同分並列，再顯示小數。",
+      "Sort at full precision, keep ties and then round for display."
+    ]
+  },
+  {
+    "id": "J-02.06-Q01-P02",
+    "parent": "J-02.06-Q01",
+    "unit": "8.4",
+    "type": "practice",
+    "prompt": [
+      "單屆決賽 B 依次為 45、54、64、74、85、94 g。重排三榜並解釋第一與第二名是否穩定。",
+      "Finals B give 45, 54, 64, 74, 85, 94 g. Rank under each rule and discuss stability of the top two."
+    ],
+    "hint": [
+      "留意 70 和 80 g 兩級的分數差。",
+      "Compare score gaps for the 70 and 80 g classes."
+    ]
+  },
+  {
+    "id": "J-02.06-Q01-P03",
+    "parent": "J-02.06-Q01",
+    "unit": "8.4",
+    "type": "practice",
+    "prompt": [
+      "乙組歷屆紀錄 C 依次為 39、47、53、62、69、73 g。重排三榜，檢查甲組結論能否直接沿用。",
+      "Division C records are 39, 47, 53, 62, 69, 73 g. Rank under all rules and check whether the conclusion for A transfers."
+    ],
+    "hint": [
+      "逐級保留原始克數和折算後分數。",
+      "Keep raw and converted results by class."
+    ]
+  },
+  {
+    "id": "J-02.06-Q02",
+    "parent": null,
+    "unit": "8.4",
+    "type": "open",
+    "prompt": [
+      "從模擬歷屆 A 榜估計 $y=aw^b$，與固定 $b=2/3$ 比較，再用兩個模型重排 B 榜。兩榜級別同為 30、40、50、60、70、80 g。A 的起重為 46、58、69、75、84、91 g，B 為 45、54、64、74、85、94 g。要求列出對數殘差平方和及決賽名次。",
+      "Fit $y=aw^b$ to simulated records A, compare with fixed $b=2/3$ and rescore B under both models. Classes are 30, 40, 50, 60, 70, 80 g. Lifts A are 46, 58, 69, 75, 84, 91 g and B are 45, 54, 64, 74, 85, 94 g. Report sums of squared log residuals and final rankings."
+    ],
+    "hint": [
+      "以自然對數把乘法變為加法。比較時將兩式都換算到 50 g。",
+      "Use natural logs to turn products into sums. Normalize both rules at 50 g."
+    ]
+  },
+  {
+    "id": "J-02.07-Q01",
+    "parent": null,
+    "unit": "3.2",
+    "type": "practice",
+    "prompt": [
+      "澳門綜合消費物價指數在 2024 年 11 月至 12 月的按月變動由 −0.01% 變成 +0.20%，按年變動卻由 +0.30% 降至 +0.23%。利用 2023 年 12 月按月升 0.27% 解釋兩者能否並存。資料來自澳門統計暨普查局 2024 年 12 月報告第 2、4 頁。",
+      "Macao's Composite CPI monthly change moved from −0.01% in November to +0.20% in December 2024 while its annual change fell from +0.30% to +0.23%. Use December 2023 monthly growth of 0.27% to explain whether the figures are consistent. Data are from the December 2024 DSEC report, pages 2 and 4."
+    ],
+    "hint": [
+      "分別寫出今年和去年的十二月指數與十一月的比值。把百分數轉回小數。",
+      "Write December divided by November for each year. Convert percentages to decimals."
+    ]
+  },
+  {
+    "id": "J-02.07-Q02",
+    "parent": null,
+    "unit": "3.2",
+    "type": "open",
+    "prompt": [
+      "同一組物價數字可以回答哪些問題？以澳門統計暨普查局 2020、2024 年 12 月消費物價指數報告為依據，按下列三步分開比較月度、年度和家庭開支結構。表格數值已列在各步。交一幅有來源、單位及基期的圖組和一段限制說明。",
+      "Which questions can one price series answer? Use the December 2020 and 2024 Consumer Price Index reports from Macao's DSEC. Separate monthly movements, annual changes and household expenditure composition in three steps. The data are supplied below. Submit a figure with sources, units and base periods plus a note on limitations."
+    ],
+    "hint": [
+      "先辨認指數點、百分率和百分點，再決定哪些數列可共用一個縱軸。",
+      "Distinguish index points, percentages and percentage points before choosing shared axes."
+    ]
+  },
+  {
+    "id": "J-02.07-Q02-P01",
+    "parent": "J-02.07-Q02",
+    "unit": "3.2",
+    "type": "practice",
+    "prompt": [
+      "2024 年 1 至 12 月綜合指數依次為 100.56、101.10、100.81、100.79、100.77、100.76、101.00、100.96、100.87、100.77、100.76、100.96，基期為 2023 年 7 月至 2024 年 6 月。按年百分率為 1.01、1.46、1.09、0.92、0.77、0.64、0.82、0.74、0.59、0.33、0.30、0.23。已知一月按月 −0.17%，估算其餘月份按月變動，分圖比較水平與兩種變動率。",
+      "From January to December 2024 the composite levels are 100.56, 101.10, 100.81, 100.79, 100.77, 100.76, 101.00, 100.96, 100.87, 100.77, 100.76, 100.96 on the July 2023 to June 2024 base. Annual changes in percent are 1.01, 1.46, 1.09, 0.92, 0.77, 0.64, 0.82, 0.74, 0.59, 0.33, 0.30, 0.23. January monthly growth was −0.17%. Estimate remaining monthly changes and plot levels separately from the two growth series."
+    ],
+    "hint": [
+      "把每個月除以上一個月。首月要用額外資料，避免將年尾當成前一月。",
+      "Divide each level by its predecessor. Use the supplied first-month value to avoid wrapping to December."
+    ]
+  },
+  {
+    "id": "J-02.07-Q02-P02",
+    "parent": "J-02.07-Q02",
+    "unit": "3.2",
+    "type": "practice",
+    "prompt": [
+      "2015 至 2024 年全年通脹率依次為 4.56、2.37、1.23、3.01、2.75、0.81、0.03、1.04、0.94、0.74%。令 2014 年為 100，逐年重建指數，分圖畫出兩列。解釋為何不用兩份月報各自的原始指數直接相接。",
+      "Annual inflation from 2015 through 2024 was 4.56, 2.37, 1.23, 3.01, 2.75, 0.81, 0.03, 1.04, 0.94, 0.74 percent. Set 2014 to 100, rebuild the series and plot the series in separate panels. Explain why directly splicing raw index levels from two releases would be misleading."
+    ],
+    "hint": [
+      "每一步把上年水平乘本年增長因子，留到最後才取整。",
+      "Multiply the previous level by the growth factor and round only for display."
+    ]
+  },
+  {
+    "id": "J-02.07-Q02-P03",
+    "parent": "J-02.07-Q02",
+    "unit": "3.2",
+    "type": "open",
+    "prompt": [
+      "澳門月報的食物、煙酒、衣履、住屋、家居、醫療、運輸、資訊通訊、康樂文化、教育、雜項權重依次為 29.47、0.77、1.91、34.47、3.43、4.39、8.33、3.54、3.04、3.30、7.35%。姜書表 4 的 2011 年八類為食品、煙酒及用品、衣著、家庭設備及服務、醫療保健個人用品、交通通信、娛樂教育文化、居住，依次佔 31.79、3.49、8.52、5.64、9.64、9.95、13.75、17.22%。試合併可比類別，標出無法直接配對的項目。另假設只有住屋上升 2%，比較全體與住屋佔一半的家庭。",
+      "Macao weights for food, tobacco and alcohol, clothing, housing, household goods, health, transport, communications, recreation and culture, education and miscellaneous are 29.47, 0.77, 1.91, 34.47, 3.43, 4.39, 8.33, 3.54, 3.04, 3.30, 7.35 percent. Jiang Table 4 gives the 2011 weights for food, tobacco and alcohol, clothing, household equipment and services, health and personal goods, transport and communications, recreation with education and culture, and housing as 31.79, 3.49, 8.52, 5.64, 9.64, 9.95, 13.75, 17.22 percent. Combine plausible matches and flag unmatched items. If only housing rises by 2%, compare the aggregate with a household spending half on housing."
+    ],
+    "hint": [
+      "先核對兩邊的分類年份和總權重。不要把所有雜項硬塞進一類。",
+      "Check classification years and total weight. Avoid forcing all miscellaneous items into one class."
+    ]
+  },
+  {
+    "id": "J-02.08-Q01",
+    "parent": null,
+    "unit": "10.2",
+    "type": "practice",
+    "prompt": [
+      "兩個閱讀站互相引流。甲站投放 $x\\ge0$ 個宣傳單位時，乙站所需的接待量 $y$ 滿足 $y\\exp(-kx/y)=b$，其中 $b,k>0$。以 $y$ 表示 $x$，再以 $s=x/y$ 表示兩座標。解釋起點、增減、斜率和遠端趨勢。",
+      "Two reading stations refer visitors to one another. For $x\\ge0$ units of outreach at A, reception capacity $y$ at B satisfies $y\\exp(-kx/y)=b$ with $b,k>0$. Write $x$ in terms of $y$, then express both coordinates using $s=x/y$. Describe the starting point, monotonicity, slope and long-run trend."
+    ],
+    "hint": [
+      "自然對數可把指數移到前面。若未學導數，可先比較相同 $y$ 增量所需的 $x$ 增量。",
+      "Natural logs bring down the exponent. Before using derivatives compare the changes in $x$ required for equal increments of $y$."
+    ]
+  },
+  {
+    "id": "J-02.08-Q02",
+    "parent": null,
+    "unit": "10.2",
+    "type": "practice",
+    "prompt": [
+      "兩個閱讀站的連續接待量 $x,y$ 互相影響。模型為 $x\\exp(-hy/x)=a$ 及 $y\\exp(-kx/y)=b$。由 $a=b=10,h=k=0.4$ 開始。先解基準並解釋正解為何唯一，再逐一測試以下變動，每次從基準重設，代回原式核對。",
+      "The continuous capacities $x,y$ of two reading stations interact according to $x\\exp(-hy/x)=a$ and $y\\exp(-kx/y)=b$. Start with $a=b=10,h=k=0.4$. Solve this baseline and explain uniqueness of the positive solution. Reset to baseline before each change below and substitute your answers back into the original equations."
+    ],
+    "hint": [
+      "令 $r=x/y$，兩式相除後取對數，把問題縮成一個正數的搜尋。",
+      "Set $r=x/y$, divide and take logs to reduce the search to one positive number."
+    ]
+  },
+  {
+    "id": "J-02.08-Q02-P01",
+    "parent": "J-02.08-Q02",
+    "unit": "10.2",
+    "type": "practice",
+    "prompt": [
+      "只有 $k$ 增至 0.7。預測兩站改變的方向並計算。",
+      "Increase only $k$ to 0.7. Predict and compute both changes."
+    ],
+    "hint": [
+      "保持舊比值代入新方程，檢查左方的符號。",
+      "Evaluate the new equation at the old ratio and check its sign."
+    ]
+  },
+  {
+    "id": "J-02.08-Q02-P02",
+    "parent": "J-02.08-Q02",
+    "unit": "10.2",
+    "type": "practice",
+    "prompt": [
+      "只有 $a$ 降至 7。解釋為何只改甲站也會影響乙站。",
+      "Reduce only $a$ to 7. Explain why changing A alone also affects B."
+    ],
+    "hint": [
+      "先看比值，再用不含 $a$ 的一式算乙站。",
+      "Find the ratio first, then compute B from the expression without $a$."
+    ]
+  },
+  {
+    "id": "J-02.08-Q02-P03",
+    "parent": "J-02.08-Q02",
+    "unit": "10.2",
+    "type": "practice",
+    "prompt": [
+      "乙站需求增加而對甲站的引流減弱。比較 $(b,h)=(12,0.2)$ 和 $(25,0.3)$，判斷甲站變化方向能否只靠參數升跌決定。",
+      "B has higher basic demand but sends fewer referrals to A per unit. Compare $(b,h)=(12,0.2)$ and $(25,0.3)$. Do directions of change alone determine A's response?"
+    ],
+    "hint": [
+      "檢查指數內的比值 $h/r$ 是否必然同向改變。",
+      "Check whether $h/r$ in the exponent must change in a single direction."
+    ]
+  },
+  {
+    "id": "J-02.08-Q02-P04",
+    "parent": "J-02.08-Q02",
+    "unit": "10.2",
+    "type": "practice",
+    "prompt": [
+      "兩站需求同時增至 $a=b=A$，引流同降至 $h=k=0.2$。分別試 $A=11,14$，再求兩站剛好維持原量的 $A$。",
+      "Raise both base demands to $a=b=A$ and lower both referral coefficients to $h=k=0.2$. Try $A=11,14$ and find the value of $A$ that leaves capacity unchanged."
+    ],
+    "hint": [
+      "對稱性及正解唯一使兩站可用同一未知量表示。",
+      "Symmetry and uniqueness reduce the two capacities to one unknown."
+    ]
+  },
+  {
+    "id": "J-02.09-Q01",
+    "parent": null,
+    "unit": "5.1",
+    "type": "open",
+    "prompt": [
+      "桌上風帆以東方為零度，航向 $\\theta$ 可由 10° 至 90° 每 5° 選一次，帆角 $0\\le\\alpha\\le\\theta$ 可連續調節。沿目標角 $\\beta$ 的無量綱進度模型為 $[\\sin(\\theta-\\alpha)\\sin\\alpha-0.05\\cos\\theta]\\cos(\\theta-\\beta)$。比較 $\\beta=0°$ 及 $30°$ 時的最佳組合。再檢查必須沿目標方向直行時跟投影最大化比較會有何分別。",
+      "A tabletop sailboat measures angles from east. Choose heading $\\theta$ from 10° to 90° in steps of 5° and a continuous sail angle $0\\le\\alpha\\le\\theta$. Dimensionless progress toward bearing $\\beta$ is $[\\sin(\\theta-\\alpha)\\sin\\alpha-0.05\\cos\\theta]\\cos(\\theta-\\beta)$. Compare optimal choices for $\\beta=0°$ and $30°$. What changes if travel must follow the target line?"
+    ],
+    "hint": [
+      "用積化和差固定航向後先選帆角。Python 三角函數接收弧度。",
+      "Use a product-to-sum identity to optimize the sail at a fixed heading. Python trigonometric functions take radians."
+    ]
+  },
+  {
+    "id": "J-02.10-Q01",
+    "parent": null,
+    "unit": "4.1",
+    "type": "practice",
+    "prompt": [
+      "染色布樣每輪留下 1 杯液體。第一輪用 $u_1\\ge1$ 杯清水，第二輪加 $u_2\\ge0$ 杯。每輪混勻再排水，剩餘染料比例為 $1/[u_1(u_2+1)]$。使比例不超過 $1/64$，最少共需多少清水？與忽略第二輪舊水的估算比較。",
+      "A dyed swatch retains one cup of liquid per rinse. Use $u_1\\ge1$ cups initially and add $u_2\\ge0$ next. Mixing and draining leave a dye fraction $1/[u_1(u_2+1)]$. Minimize fresh water subject to a fraction at most $1/64$. Compare with ignoring the retained water in cycle two."
+    ],
+    "hint": [
+      "先固定兩個有效體積的乘積，找和最小的情形。",
+      "Fix the product of the effective volumes and minimize their sum."
+    ]
+  },
+  {
+    "id": "J-02.10-Q02",
+    "parent": null,
+    "unit": "4.1",
+    "type": "practice",
+    "prompt": [
+      "同一布樣先用 $u_1\\ge1$ 杯，再兩次各加 $u\\ge0$ 杯，每輪混勻後留 1 杯。推導總餘量比例，仍以 $1/64$ 為上限，求最少用水。比較忽略留水和兩輪精確方案。",
+      "Use $u_1\\ge1$ cups first and add the same $u\\ge0$ twice, retaining one cup after mixing in each cycle. Derive the final dye fraction and minimize water for a target of $1/64$. Compare with neglecting carryover and with the exact two-cycle plan."
+    ],
+    "hint": [
+      "把三個保留比例相乘。可用三個正數的算術平均不小於幾何平均。",
+      "Multiply the three retention fractions. The arithmetic mean of three positive numbers bounds their geometric mean from above."
+    ]
+  },
+  {
+    "id": "J-02.10-Q03",
+    "parent": null,
+    "unit": "4.1",
+    "type": "open",
+    "prompt": [
+      "布樣排水後保留 1 杯液體，下輪加 $u$ 杯清水。假設每次只有現存染料的比例 $r$ 能混入液體，其餘留在布上。建立多輪遞推，與每輪全部可混合及永久鎖住部分染料的情況比較。測試 $r=0.75,u=3$ 的兩輪餘量，說明可用甚麼數據區分機制。",
+      "A swatch retains one cup before each refill of $u$ cups. A fraction $r$ of the remaining dye enters the liquid each time and the rest stays on the cloth. Build a recurrence. Compare full mixing and permanently bound dye. Test two refills at $r=0.75,u=3$ and identify data that distinguish mechanisms."
+    ],
+    "hint": [
+      "分開計算沒溶出的量與溶出後隨留水留下的量。試 $r=0$ 和 $u=0$。",
+      "Track unreleased dye separately from the dissolved dye left in the retained cup. Test $r=0$ and $u=0$."
+    ]
+  },
+  {
+    "id": "J-02.T-Q01",
+    "parent": null,
+    "unit": "5.1",
+    "type": "practice",
+    "prompt": [
+      "為甚麼同類顏料的大包裝每克可能較便宜？假設盒形相似、顏料密度固定，材料按質量、盒身按表面積、標籤按盒計費。建立總價及單價模型，再檢查它的適用條件。",
+      "Why might a larger pack of the same pigment cost less per gram? Assume similar boxes and constant density. Pay for pigment by mass, box material by surface area and labels by box. Model total and unit price, then check when the explanation applies."
+    ],
+    "hint": [
+      "想像盒的邊長全部放大兩倍，觀察不同開支如何變化。",
+      "Double every box dimension and compare how the costs scale."
+    ]
+  },
+  {
+    "id": "J-02.T-Q01-P01",
+    "parent": "J-02.T-Q01",
+    "unit": "5.1",
+    "type": "practice",
+    "prompt": [
+      "以 $w>0$ 表示質量。寫出含三個正係數的總價式，指出每項的單位。另用係數 2、3、4，按材料、盒身、標籤次序計算 $w=1,8$ 的總價。",
+      "Let $w>0$ be mass. Form a total price with three positive coefficients and identify the units. With coefficients 2, 3 and 4 for contents, casing and label, compute prices at $w=1,8$."
+    ],
+    "hint": [
+      "把幾何常數和密度都吸收到盒身係數。",
+      "Absorb density and geometry into the casing coefficient."
+    ]
+  },
+  {
+    "id": "J-02.T-Q01-P02",
+    "parent": "J-02.T-Q01",
+    "unit": "5.1",
+    "type": "practice",
+    "prompt": [
+      "畫出 $1\\le w\\le32$ 的每克價格。證明它下降並趨平，解釋大包裝的節省為何有上限。",
+      "Graph price per gram over $1\\le w\\le32$. Show that it falls and flattens. Explain the limit on savings."
+    ],
+    "hint": [
+      "除以質量後分別比較每一項。可先比較固定增量下的單價降幅。",
+      "Divide by mass and compare terms. Start with price drops over equal increments."
+    ]
+  },
+  {
+    "id": "J-02.T-Q02",
+    "parent": null,
+    "unit": "6.1",
+    "type": "open",
+    "prompt": [
+      "估算八個實心燈飾模型的質量。模擬長度 $L$ 為 10、12、14、16、18、20、22、24 cm，中段周長 $G$ 為 8、10、9、12、12、15、13、16 cm，質量為 13、23、24、45、53、89、76、122 g。以體積構建兩個模型，分別只用長度和同時用周長。用前六件最小平方定參，最後兩件比較平均絕對誤差。",
+      "Estimate masses of eight solid lantern models. Simulated lengths $L$ are 10, 12, 14, 16, 18, 20, 22, 24 cm. Midsection girths $G$ are 8, 10, 9, 12, 12, 15, 13, 16 cm and masses are 13, 23, 24, 45, 53, 89, 76, 122 g. Build volume models using length alone and length with girth. Fit by least squares on six items and compare mean absolute error on the last two."
+    ],
+    "hint": [
+      "近似為相似立體或橫截面相似的柱體。通過原點的最小平方直線斜率為 $\\sum xy/\\sum x^2$。",
+      "Try similar solids or columns with similar cross sections. A least-squares line through the origin has slope $\\sum xy/\\sum x^2$."
+    ]
+  },
+  {
+    "id": "J-02.T-Q03",
+    "parent": null,
+    "unit": "9.1",
+    "type": "open",
+    "prompt": [
+      "在寬 10、高 7.3 的長方卡紙上剪半徑 1 的圓。比較直排、錯排和轉向後的排法。列出可重建圓心的規則，檢查邊界和重疊，說明你能否斷言達到全域最佳。允許相切，忽略裁切縫。",
+      "Cut discs of radius 1 from a rectangular sheet of width 10 and height 7.3. Compare aligned rows, staggered rows and rotated layouts. Give reproducible center coordinates or rules, check boundaries and overlaps, and assess whether you can claim global optimality. Tangencies are allowed and cuts have zero width."
+    ],
+    "hint": [
+      "畫出相鄰三個相切圓的圓心三角形。轉向時再數一次每行能放幾個。",
+      "Draw the triangle joining centers of three touching discs. Recount each row after rotation."
+    ]
+  },
+  {
+    "id": "J-02.T-Q04",
+    "parent": null,
+    "unit": "5.1",
+    "type": "open",
+    "prompt": [
+      "相似形狀的展櫃保持固定內外溫差。若能量只從外殼散失，每日補充量如何隨尺寸變化？另考慮櫃內每單位體積另需相同電量。模擬邊長 1、2、3 對應每日用量 6、28、90 單位。只用前兩筆定參，預測第三筆並檢查限制。",
+      "Similar display cases maintain a fixed temperature difference. How does daily replacement energy scale if heat escapes only through the shell? Also allow a fixed extra electricity demand per unit volume. Simulated lengths 1, 2, 3 correspond to 6, 28, 90 energy units per day. Calibrate using only the first two observations and test the third."
+    ],
+    "hint": [
+      "外殼面積和內部體積有不同的長度次方。先指定純表面模型的擬合準則。",
+      "Surface area and internal volume involve different powers of length. Specify a fitting rule for the surface-only model."
+    ]
+  },
+  {
+    "id": "J-02.T-Q05",
+    "parent": null,
+    "unit": "6.2",
+    "type": "open",
+    "prompt": [
+      "不同質量的相似裝置靠脈衝維持展品溫度。每次輸入能量正比於質量 $m$，散熱功率正比於面積。推導每分鐘脈衝數 $f$ 的尺度律，再用模擬質量 1、2、4、8、16、32、64、128 和頻率 96、79、65、50、41、34、26、22 比較自由冪次擬合。",
+      "Geometrically similar devices use pulses to maintain exhibit temperature. Each pulse supplies energy proportional to mass $m$ and heat loss per minute is proportional to surface area. Derive a scaling law for pulses per minute $f$ and compare with a fitted free exponent using simulated masses 1, 2, 4, 8, 16, 32, 64, 128 and rates 96, 79, 65, 50, 41, 34, 26, 22."
+    ],
+    "hint": [
+      "固定密度下先用質量表示面積。將每次能量乘頻率，才是單位時間的輸入。",
+      "At constant density express area in terms of mass. Multiply energy per pulse by frequency to get input per minute."
+    ]
+  },
+  {
+    "id": "J-02.T-Q06",
+    "parent": null,
+    "unit": "8.1",
+    "type": "comprehensive",
+    "prompt": [
+      "只看抽到的編號卡，可以設計第六種總量估計嗎？編號由 1 連續至未知 $N$。以 $N=1000$ 模擬每次等機率無放回抽 5、12、20 張，各重複 100 再擴至 1000 次。令 $u,M,z$ 為最小、最大和中位數。把新法與 $2\\bar x-1$、$2z-1$、$u+M-1$、$(1+1/n)M-1$、$(2nM-1)/(2n-1)$ 作同樣本比較。交短論文、程式與表格，報告偏差、離散程度、兩種損失及不確定性。",
+      "Can you design a sixth estimator for a box of consecutive cards labeled from 1 to an unknown $N$? Simulate uniform samples without replacement at $N=1000$ for sizes 5, 12 and 20. Extend 100 repetitions to 1000. Write $u,M,z$ for minimum, maximum and median. On matching samples compare your estimator with $2\\bar x-1$, $2z-1$, $u+M-1$, $(1+1/n)M-1$ and $(2nM-1)/(2n-1)$. Submit a short paper, code and tables covering bias, dispersion, two losses and uncertainty."
+    ],
+    "hint": [
+      "預先固定新法的規則。考慮樣本最大值缺少了多少尾端編號。針對每次抽樣計算兩種方法的損失差。",
+      "Fix your rule before testing. Consider the unseen labels beyond the maximum. Compare losses within each draw."
+    ]
+  }
+]

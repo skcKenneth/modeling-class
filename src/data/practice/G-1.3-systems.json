@@ -1,0 +1,422 @@
+[
+  {
+    "id": "G5-1.3-P-01",
+    "parent": null,
+    "unit": "4.2",
+    "type": "practice",
+    "prompt": [
+      "校慶電子畫板有六個獨立效果。$x_n$ 是第 $n$ 次更新後的數值，開場是 $n=0$。每項依文字寫出遞推式，手算頭兩步，再寫能直接算任意非負整數 $n$ 的通項。把通項代回去檢查起點與一步更新，再解各項的小任務。",
+      "The school fair’s digital mural has six independent effects. Let $x_n$ be a reading after update $n$, with $n=0$ at launch. For each, translate the description into a recurrence, compute two steps by hand and find a direct formula for any integer $n\\ge0$. Check the start and one symbolic update before answering the extra question."
+    ],
+    "hint": [
+      "先看每步是否只乘固定倍數。若還有加減，試找更新前後不變的數，改為追蹤與它的差。",
+      "Check whether each step simply multiplies. If there is also an offset, look for a value that stays put and follow the difference from it."
+    ]
+  },
+  {
+    "id": "G5-1.3-P-01-a",
+    "parent": "G5-1.3-P-01",
+    "unit": "4.2",
+    "type": "practice",
+    "prompt": [
+      "碎片效果起初有 1 塊。每次每塊由 4 塊新碎片取代，舊塊消失。寫遞推和通項，求第 4 次後的塊數，並指出把原塊也計入會改變哪個係數。",
+      "Begin with one tile. Each update replaces every tile by four new tiles and removes the old one. Give the recurrence and explicit count after $n$ updates. How many remain after four updates, and which multiplier changes if the original survives?"
+    ],
+    "hint": [
+      "在一塊舊碎片周圍畫出全部接替者，數一數下一格畫面中還看得見哪些。",
+      "Sketch all successors of one tile. Count only what remains visible in the next frame."
+    ]
+  },
+  {
+    "id": "G5-1.3-P-01-b",
+    "parent": "G5-1.3-P-01",
+    "unit": "4.2",
+    "type": "practice",
+    "prompt": [
+      "第一排有 7 點亮光。每次每一點保留，並產生一個複本，位置足夠。寫遞推和通項。哪一次更新後，亮點數首次嚴格多於 200？用前一次和該次的數值核對。",
+      "Start with seven lights in a row. Each light remains and makes one copy each update, with ample space. Give a recurrence and an explicit count. Find the first update with strictly more than 200 lights. Check the previous count as well."
+    ],
+    "hint": [
+      "試把第 0 格也寫進表。檢查連乘的次數是否剛好等於已完成的更新數。",
+      "Include frame zero in your table. Count multiplications against completed updates."
+    ]
+  },
+  {
+    "id": "G5-1.3-P-01-c",
+    "parent": "G5-1.3-P-01",
+    "unit": "4.2",
+    "type": "practice",
+    "prompt": [
+      "一條亮帶開場長 81 厘米，每次從當前長度剪掉三分之一，保留餘下部分。長度容許小數。寫遞推和通項，求第 4 次後的長度。第一刀後有人堅持往後每刀也剪相同厘米數，找最早反例。",
+      "A light strip starts at 81 cm. Each cut removes a third of the current length. Fractional lengths are allowed. Give the recurrence, explicit form and length after cut four. Find the first disagreement with a rule that always removes as many centimetres as the first cut."
+    ],
+    "hint": [
+      "比較第二刀之前兩個假設各自用哪一段長度作基準。",
+      "Ask which length each proposed rule uses as the base for the second cut."
+    ]
+  },
+  {
+    "id": "G5-1.3-P-01-d",
+    "parent": "G5-1.3-P-01",
+    "unit": "4.2",
+    "type": "practice",
+    "prompt": [
+      "開場有 5 個像素點。每次先把總數變成原來的 3 倍，再在整幅畫刪去 4 點。寫遞推、求不變的點數與通項，算第 3 次後的點數，並檢查所給起點下會否不夠點刪。",
+      "Begin with five pixels. Triple the total, then remove four pixels from the entire mural at each update. Give the recurrence, unchanged count and explicit form. Find the count after three updates. Can the deletion ever fail from this start?"
+    ],
+    "hint": [
+      "尋找一個點數，經過放大和一次整體扣除後恰好回到自己。再觀察超出它的部分。",
+      "Find a count restored by a tripling and a single global deduction. Track the excess above it."
+    ]
+  },
+  {
+    "id": "G5-1.3-P-01-e",
+    "parent": "G5-1.3-P-01",
+    "unit": "4.2",
+    "type": "practice",
+    "prompt": [
+      "動畫游標在數線上從 $-2$ 厘米開始。每次先把座標反號，再向右平移 8 厘米。寫遞推和通項，判斷第 101 次後的位置。找一個永遠不移動的起點。",
+      "An animated cursor starts at $-2$ cm on a number line. Each step reverses the sign of its coordinate and then moves it 8 cm right. Give the recurrence and explicit form. Locate it after 101 updates and find a start that never moves."
+    ],
+    "hint": [
+      "別把第 0 格當成第一次反射。將相鄰兩次操作合在一起，先求對任意位置有甚麼作用。",
+      "Frame zero precedes the first reflection. Compose two steps on an arbitrary coordinate."
+    ]
+  },
+  {
+    "id": "G5-1.3-P-01-f",
+    "parent": "G5-1.3-P-01",
+    "unit": "4.2",
+    "type": "practice",
+    "prompt": [
+      "霧光濃度以虛擬單位計，初值 5.6。每次先保留四分之一，再補 1.8 單位。寫遞推、平衡值與通項。第幾次後與平衡值的距離首次不超過 0.1？計算中不要逐步取整。",
+      "The simulated mist level starts at 5.6 units. Keep one quarter, then add 1.8 units each step. Give a recurrence, equilibrium and explicit form. At which update is the distance from equilibrium first at most 0.1? Do not round between steps."
+    ],
+    "hint": [
+      "先用同一更新式處理一般讀數和不變讀數，兩式相減，檢查還剩下哪一項。",
+      "Apply the same update to an arbitrary reading and a fixed reading. Subtract the equations and inspect what remains."
+    ]
+  },
+  {
+    "id": "G5-1.3-P-02",
+    "parent": null,
+    "unit": "4.2",
+    "type": "practice",
+    "prompt": [
+      "聲場模擬器的校正值 $x$ 可正可負。第 a 至 k 項各列出一步規則。分別找出全部平衡值 $s$，即輸入 $s$ 仍輸出 $s$ 的數。把起點挪開一點，依距離縮至零、保持不變、放大，判為吸引、穩定但不吸引、不穩定。沒有平衡時解釋原因。另做六組非線性對照，從 $y_0=0.18$ 以 $y_{n+1}=r y_n(1-y_n)$ 算到 256 步，$r$ 依次取 1.6、2.6、3.2、3.5、3.56、3.8。各畫一幅散點圖。對 $n=225$ 至 256，找使每個 $|y_n-y_{n-p}|<10^{-6}$ 的最小候選 $p\\in\\{1,2,4,8\\}$，找不到也記下。能否憑此證明長期規律？",
+      "A sound simulator accepts signed corrections $x$. For each of a to k find every fixed reading $s$ that returns itself in one step. Perturb it slightly. Use distance shrinking to zero, staying constant or growing to classify attraction, stability without attraction or instability. Explain if no equilibrium exists. For a separate nonlinear comparison, start at $y_0=0.18$, run $y_{n+1}=r y_n(1-y_n)$ through step 256 with $r=1.6,2.6,3.2,3.5,3.56,3.8$, and make six scatterplots. For $225\\le n\\le256$ find the smallest candidate $p\\in\\{1,2,4,8\\}$ satisfying $|y_n-y_{n-p}|<10^{-6}$ at every step, or record no match. Does this prove a long-term law?"
+    ],
+    "hint": [
+      "先算一步後相對平衡的偏差。非線性對照每換參數都要重新起步。把開場值存作清單第 0 項，更新時讀最後一項，再追加新值。每個候選間距檢查 32 個差的絕對值中最大的一個。",
+      "First compute the signed error after one step. Restart each nonlinear run. Store the opening value at list index zero, read the last entry and append the new value. Check the largest of 32 absolute differences for each candidate lag."
+    ]
+  },
+  {
+    "id": "G5-1.3-P-02-a",
+    "parent": "G5-1.3-P-02",
+    "unit": "4.2",
+    "type": "practice",
+    "prompt": [
+      "校正規則為 $x\\mapsto 1.25x$。找出全部平衡並判斷穩定性。若從平衡之上 0.4 單位起步，寫首兩步的有向偏差。",
+      "For $x\\mapsto 1.25x$ find all equilibria and classify their stability. Start 0.4 units above equilibrium. Give the first two signed errors."
+    ],
+    "hint": [
+      "若位置不變，放大所增加的部分必須是多少？",
+      "For an unchanged position, how much can the amplification add?"
+    ]
+  },
+  {
+    "id": "G5-1.3-P-02-b",
+    "parent": "G5-1.3-P-02",
+    "unit": "4.2",
+    "type": "practice",
+    "prompt": [
+      "校正規則為 $x\\mapsto 0.75x$。找出全部平衡並判斷穩定性。若從平衡之下 8 單位起步，經兩步會否越過平衡？",
+      "For $x\\mapsto 0.75x$ find all equilibria and classify their stability. Start eight units below equilibrium. Have you crossed it by step two?"
+    ],
+    "hint": [
+      "看偏差與零的相對位置是否每一步改變。",
+      "Check the side of zero occupied by the error at each step."
+    ]
+  },
+  {
+    "id": "G5-1.3-P-02-c",
+    "parent": "G5-1.3-P-02",
+    "unit": "4.2",
+    "type": "practice",
+    "prompt": [
+      "校正規則為 $x\\mapsto -0.75x$。找出全部平衡並判斷穩定性。從平衡之下 8 單位出發，寫兩步偏差。越過平衡和遠離平衡是一樣的嗎？",
+      "For $x\\mapsto -0.75x$ find all equilibria and classify their stability. From eight units below equilibrium record two signed errors. Is crossing the same as moving farther away?"
+    ],
+    "hint": [
+      "把偏差和它的絕對值並排寫。",
+      "List signed errors alongside their magnitudes."
+    ]
+  },
+  {
+    "id": "G5-1.3-P-02-d",
+    "parent": "G5-1.3-P-02",
+    "unit": "4.2",
+    "type": "practice",
+    "prompt": [
+      "校正規則為 $x\\mapsto x$。找出全部平衡並判斷穩定性。用兩個相差 0.01 的起點，檢查它們是否會靠攏。",
+      "For $x\\mapsto x$ find all equilibria and classify their stability. Use two starts 0.01 apart. Do they ever move closer?"
+    ],
+    "hint": [
+      "檢查固定點方程是只在某個數成立，還是恆等式。",
+      "Check whether the fixed-point equation holds for a particular value or is an identity."
+    ]
+  },
+  {
+    "id": "G5-1.3-P-02-e",
+    "parent": "G5-1.3-P-02",
+    "unit": "4.2",
+    "type": "practice",
+    "prompt": [
+      "校正規則為 $x\\mapsto -1.5x+15$。找出全部平衡並判斷穩定性。從平衡之上 2 單位起步，檢查兩步偏差。",
+      "For $x\\mapsto -1.5x+15$ find all equilibria and classify their stability. Start two units above equilibrium and check two signed errors."
+    ],
+    "hint": [
+      "把負號也帶進固定點方程。平衡可以存在而偏差交替。",
+      "Carry the minus sign into the fixed-point equation. An equilibrium can coexist with alternating errors."
+    ]
+  },
+  {
+    "id": "G5-1.3-P-02-f",
+    "parent": "G5-1.3-P-02",
+    "unit": "4.2",
+    "type": "practice",
+    "prompt": [
+      "校正規則為 $x\\mapsto 1.5x-6$。找出全部平衡並判斷穩定性。選平衡之上和之下各 2 單位的起點，預測兩者在兩步後的座標。",
+      "For $x\\mapsto 1.5x-6$ find all equilibria and classify their stability. Start two units above and below equilibrium. Predict both positions after two steps."
+    ],
+    "hint": [
+      "減量只作用一次。分開比較兩個起點與平衡的差。",
+      "Subtract the offset only once. Compare the two starts with equilibrium separately."
+    ]
+  },
+  {
+    "id": "G5-1.3-P-02-g",
+    "parent": "G5-1.3-P-02",
+    "unit": "4.2",
+    "type": "practice",
+    "prompt": [
+      "校正規則為 $x\\mapsto 0.5x+4$。找出全部平衡並判斷穩定性。從 0 開始，列出頭兩步，說明是否會越過平衡。",
+      "For $x\\mapsto 0.5x+4$ find all equilibria and classify their stability. Start at zero, list two updates and decide whether the reading can cross equilibrium."
+    ],
+    "hint": [
+      "用輸入和固定值各跑一次，將輸出相減。",
+      "Update the input and the fixed value separately, then subtract."
+    ]
+  },
+  {
+    "id": "G5-1.3-P-02-h",
+    "parent": "G5-1.3-P-02",
+    "unit": "4.2",
+    "type": "practice",
+    "prompt": [
+      "校正規則為 $x\\mapsto 0.5x-4$。找出全部平衡並判斷穩定性。從 0 開始列出頭兩步。可以因讀數變成負值就宣告不穩定嗎？",
+      "For $x\\mapsto 0.5x-4$ find all equilibria and classify their stability. Start at zero and list two updates. Is a negative reading enough to declare instability?"
+    ],
+    "hint": [
+      "讀數相對零的位置，與讀數距平衡多遠，是兩個量。",
+      "Separate position relative to zero from distance to equilibrium."
+    ]
+  },
+  {
+    "id": "G5-1.3-P-02-i",
+    "parent": "G5-1.3-P-02",
+    "unit": "4.2",
+    "type": "practice",
+    "prompt": [
+      "校正規則為 $x\\mapsto -0.5x+12$。找出全部平衡並判斷穩定性。由 0 起步，列出兩步，判斷偏差符號和大小的規律。",
+      "For $x\\mapsto -0.5x+12$ find all equilibria and classify their stability. Start at zero. Record two steps and describe the signs and sizes of the errors."
+    ],
+    "hint": [
+      "比較兩次更新後與原來偏差的比，先保留符號。",
+      "Compare the error after two steps with the original error, keeping signs."
+    ]
+  },
+  {
+    "id": "G5-1.3-P-02-j",
+    "parent": "G5-1.3-P-02",
+    "unit": "4.2",
+    "type": "practice",
+    "prompt": [
+      "校正規則為 $x\\mapsto x-7$。找出全部平衡並判斷穩定性。從 15 起步求第 3 步。途經零是否代表有平衡？",
+      "For $x\\mapsto x-7$ find all equilibria and classify their stability. Start at 15 and find step three. Would crossing zero establish an equilibrium?"
+    ],
+    "hint": [
+      "先將輸入與輸出相減。留意每步的變化與起點有沒有關係。",
+      "Subtract the input from the output. Does the change depend on the start?"
+    ]
+  },
+  {
+    "id": "G5-1.3-P-02-k",
+    "parent": "G5-1.3-P-02",
+    "unit": "4.2",
+    "type": "practice",
+    "prompt": [
+      "校正規則為 $x\\mapsto x+5$。找出全部平衡並判斷穩定性。從 $-10$ 起步。若某一步恰為零，下一步是否仍為零？",
+      "For $x\\mapsto x+5$ find all equilibria and classify their stability. Start at $-10$. If one step lands exactly on zero, will the next stay there?"
+    ],
+    "hint": [
+      "固定值必須在再更新一步後仍留在原位。",
+      "Update any proposed fixed reading once more."
+    ]
+  },
+  {
+    "id": "G5-1.3-P-03",
+    "parent": null,
+    "unit": "4.2",
+    "type": "practice",
+    "prompt": [
+      "舞台動畫的水平座標 $x_n$ 以厘米量，向右為正，畫面外也保留座標。對五條獨立規則，先手算兩格，再用 Python 列出第 0 至 8 格的座標和散點圖。標明軸、單位及全部平衡值，若沒有也說明。根據圖形猜測走勢，再以更新前後相對平衡的偏差判定穩定性。",
+      "In a stage animation $x_n$ is horizontal position in cm, positive rightwards. Keep even off-screen coordinates. For each of five independent rules, calculate two frames by hand, then use Python to tabulate and scatter-plot frames 0 through 8. Label axes, units and any equilibria, explaining an absence. Predict the trend from the plot and classify stability by comparing errors before and after a step."
+    ],
+    "hint": [
+      "把初值放入清單。每輪只讀上一格，追加一個新座標。存九個值只要更新八次。要檢查一條平線，試把初值稍微挪動。",
+      "Start a list with the initial value. Read only the latest position and append one new coordinate each time. Nine values require eight updates. Test a flat trace by nudging its starting value."
+    ]
+  },
+  {
+    "id": "G5-1.3-P-03-a",
+    "parent": "G5-1.3-P-03",
+    "unit": "4.2",
+    "type": "practice",
+    "prompt": [
+      "$x_0=12$，$x_{n+1}=-1.25x_n+9$。畫第 0 至 8 格散點圖，求平衡並判穩定。圖中左右擺動的幅度應以甚麼位置量度？",
+      "Use $x_0=12$ and $x_{n+1}=-1.25x_n+9$. Plot frames 0 to 8. Find and classify equilibrium. From what position should the alternating excursions be measured?"
+    ],
+    "hint": [
+      "檢查由固定值量出的距離比，避免用前後兩格座標直接相除。",
+      "Compare distances to the fixed value instead of dividing consecutive raw coordinates."
+    ]
+  },
+  {
+    "id": "G5-1.3-P-03-b",
+    "parent": "G5-1.3-P-03",
+    "unit": "4.2",
+    "type": "practice",
+    "prompt": [
+      "$x_0=20$，$x_{n+1}=0.75x_n-3$。畫第 0 至 8 格散點圖，求平衡並判穩定。哪一格的座標首次為負？",
+      "Use $x_0=20$ and $x_{n+1}=0.75x_n-3$. Plot frames 0 to 8. Find and classify equilibrium. When is the coordinate first negative?"
+    ],
+    "hint": [
+      "在表中圈出改變正負號的相鄰兩格，另用一欄追蹤離平衡多遠。",
+      "Circle neighbouring frames where the sign changes. Keep a separate column for distance to equilibrium."
+    ]
+  },
+  {
+    "id": "G5-1.3-P-03-c",
+    "parent": "G5-1.3-P-03",
+    "unit": "4.2",
+    "type": "practice",
+    "prompt": [
+      "$x_0=-12$，$x_{n+1}=0.75x_n-3$。畫第 0 至 8 格散點圖，求平衡並判穩定。再把起點改成 $-11$，用兩格解釋原圖能提供多少穩定性證據。",
+      "Use $x_0=-12$ and $x_{n+1}=0.75x_n-3$. Plot frames 0 to 8. Find and classify equilibrium. Repeat two steps from $-11$. How much evidence for stability did the first plot provide?"
+    ],
+    "hint": [
+      "能留在某點，與離開一點後會否回來，需要分開檢驗。",
+      "Test staying put separately from returning after a perturbation."
+    ]
+  },
+  {
+    "id": "G5-1.3-P-03-d",
+    "parent": "G5-1.3-P-03",
+    "unit": "4.2",
+    "type": "practice",
+    "prompt": [
+      "$x_0=38$，$x_{n+1}=-0.5x_n+9$。畫第 0 至 8 格散點圖，求平衡並判穩定。每隔兩格取樣會遺漏甚麼現象？",
+      "Use $x_0=38$ and $x_{n+1}=-0.5x_n+9$. Plot frames 0 to 8. Find and classify equilibrium. What can sampling every other frame conceal?"
+    ],
+    "hint": [
+      "將偶數格和奇數格用兩種符號標出。",
+      "Use different markers for even and odd frames."
+    ]
+  },
+  {
+    "id": "G5-1.3-P-03-e",
+    "parent": "G5-1.3-P-03",
+    "unit": "4.2",
+    "type": "practice",
+    "prompt": [
+      "$x_0=22$，$x_{n+1}=x_n-4$。畫第 0 至 8 格散點圖，求平衡並判穩定。若軟件只顯示非負座標，後三格的紀錄應如何解讀？",
+      "Use $x_0=22$ and $x_{n+1}=x_n-4$. Plot frames 0 to 8. Find and classify any equilibrium. How should the final three frames be interpreted if only nonnegative positions are displayed?"
+    ],
+    "hint": [
+      "分開處理軟件看得見的範圍和系統實際儲存的座標。",
+      "Separate what the software displays from the coordinate actually stored."
+    ]
+  },
+  {
+    "id": "G5-1.3-P-04",
+    "parent": null,
+    "unit": "4.2",
+    "type": "practice",
+    "prompt": [
+      "時間軸編輯器用有向刻度 $x_n$ 預覽四種鏡頭運動。從指定起點手算兩步，再將起點換成任意實數 $z$，逐項寫通項、全部平衡及穩定性，討論不同起點的長期行為。特別分辨留在原位、在兩點來回、持續漂移與擺幅擴大。",
+      "A timeline editor uses signed ticks $x_n$ to preview four camera motions. Compute two steps from each stated start, then replace that start by any real $z$. Derive an explicit formula, find and classify all equilibria and explain long-term behaviour across starts. Distinguish staying put, alternating between two points, steady drift and growing excursions."
+    ],
+    "hint": [
+      "先寫出兩步合併的效果。若一步的倍數為 1，直接累加位移。若有平衡，檢查從平衡移開一格後的距離。",
+      "Write the two-step update. For a unit multiplier, add the translations directly. If an equilibrium exists, test a one-tick perturbation."
+    ]
+  },
+  {
+    "id": "G5-1.3-P-04-a",
+    "parent": "G5-1.3-P-04",
+    "unit": "4.2",
+    "type": "practice",
+    "prompt": [
+      "$x_{n+1}=-x_n+10$，$x_0=5$。求通項、平衡與穩定性。再由 3、7 及一般 $z$ 開始，比較偶數與奇數步的長期走勢。",
+      "Use $x_{n+1}=-x_n+10$ from $x_0=5$. Find the formula and classify all fixed points. Compare long-term even and odd steps from 3, 7 and arbitrary $z$."
+    ],
+    "hint": [
+      "若兩次更新會回到原位，還須檢查一次是否已經回到。",
+      "If two updates restore a reading, check whether one already does."
+    ]
+  },
+  {
+    "id": "G5-1.3-P-04-b",
+    "parent": "G5-1.3-P-04",
+    "unit": "4.2",
+    "type": "practice",
+    "prompt": [
+      "$x_{n+1}=x_n+3$，$x_0=-8$。求通項及全部平衡，若存在便分類。第幾步首次非負？換成任意 $z$ 後，能否用選起點的方法阻止長期右移？",
+      "Use $x_{n+1}=x_n+3$ from $x_0=-8$. Give the formula and classify any equilibria. Find the first nonnegative step. Can any real start $z$ prevent eventual rightward drift?"
+    ],
+    "hint": [
+      "找最小的合適整數步。初值只改變圖形哪個位置？",
+      "Find the smallest qualifying integer step. What aspect of the graph does the start shift?"
+    ]
+  },
+  {
+    "id": "G5-1.3-P-04-c",
+    "parent": "G5-1.3-P-04",
+    "unit": "4.2",
+    "type": "practice",
+    "prompt": [
+      "$x_{n+1}=x_n+1.25$，$x_0=0.6$。求通項及全部平衡，若存在便分類。再由 $-0.4$ 開始，兩條路線是否愈來愈靠近？推廣到任意 $z$，解釋長期走勢。",
+      "Use $x_{n+1}=x_n+1.25$ from $x_0=0.6$. Give the formula and classify any equilibria. Start another track at $-0.4$. Do they move closer? Generalise to any $z$ and explain the long-term trend."
+    ],
+    "hint": [
+      "分開問每條路線的位置與兩條路線相隔的距離。",
+      "Consider the positions themselves separately from their separation."
+    ]
+  },
+  {
+    "id": "G5-1.3-P-04-d",
+    "parent": "G5-1.3-P-04",
+    "unit": "4.2",
+    "type": "practice",
+    "prompt": [
+      "$x_{n+1}=-2x_n+9$，$x_0=7$。求通項、平衡與穩定性。若從平衡兩邊或正好在平衡開始，奇數步與偶數步各有甚麼長期走勢？用一般 $z$ 說明。",
+      "Use $x_{n+1}=-2x_n+9$ from $x_0=7$. Find the formula and classify the equilibrium. Compare long-term odd and even steps from either side of the equilibrium and from it exactly. Explain for arbitrary $z$."
+    ],
+    "hint": [
+      "相對平衡的偏差每過兩步乘上哪個數？回到一步的規則檢查奇數步符號。",
+      "What multiplies the deviation in two steps? Check odd-step signs using one step."
+    ]
+  }
+]

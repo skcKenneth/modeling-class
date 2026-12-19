@@ -1,0 +1,282 @@
+[
+  {
+    "id": "G5-1.3-P-05",
+    "parent": null,
+    "unit": "4.2",
+    "type": "practice",
+    "prompt": [
+      "校刊設計遊戲的圖庫由 750 點開始。每輪先按原結餘獲 2% 獎勵，再加入 36 點，容許小數。建立模型，以逐輪數表找出結餘首次達到或超過 2400 點的輪數，列出前兩輪及門檻前後讀數。若加入的 36 點也計入當輪獎勵，達標輪數會否改變？",
+      "The school magazine game starts an image library at 750 points. Each round earns a 2% bonus on the previous balance before 36 points are added. Fractions are allowed. Model and iterate to find the first round at or above 2400. Report the first two readings and those bracketing the target. Does the hitting round change if the 36 new points also earn that round's bonus?"
+    ],
+    "hint": [
+      "把開場定為第零輪。兩種次序只在每輪加入項不同。比較時保留小數。",
+      "Label the opening round zero. The orders differ in the additive term. Keep fractions through the iterations."
+    ]
+  },
+  {
+    "id": "G5-1.3-P-06",
+    "parent": null,
+    "unit": "4.2",
+    "type": "practice",
+    "prompt": [
+      "校慶字幕模擬器尚有 420 單位待處理。每輪先因重排而增加 2% 工作量，再處理最多 40 單位。沒有新檔案，餘量可有小數。寫出未截斷及清空即停的模型。求未截斷模型的平衡值，解釋在其上下有何分別。逐輪找出何時清空及最後實際處理多少，並指出停機規則對零的影響。",
+      "A school fair subtitle simulator has 420 pending work units. Each round adds 2% through reformatting, then processes at most 40 units. No new files arrive and work is divisible. Write the unrestricted recurrence and the version stopping when clear. Interpret the unrestricted equilibrium and behaviour on either side. Iterate to find when the backlog clears and the actual final amount processed. What does stopping do to zero?"
+    ],
+    "hint": [
+      "先找哪個正餘量可令新增量等於處理上限。最後一輪查看處理前的餘量。",
+      "Find the positive balance at which added work equals capacity. Inspect the final balance before service."
+    ]
+  },
+  {
+    "id": "G5-1.3-P-07",
+    "parent": null,
+    "unit": "4.2",
+    "type": "practice",
+    "prompt": [
+      "劇社的模擬渲染佇列起初有 1800 工作單位。每個週期先因修訂增加 1.2% 工作，再處理固定的 $p$ 單位。工作可分割。要求每期都用足 $p$，在第 72 期後恰好清空。寫起點、終點和遞推，先用至少兩個試值夾住 $p$，再用公式核對至 0.001 單位。說明為何不能提早清空。",
+      "A drama club's simulated render queue starts at 1800 work units. Each cycle revisions add 1.2% before a fixed $p$ units are processed. Work is divisible. Use the full $p$ each cycle to finish exactly after cycle 72. Give the endpoints and recurrence, bracket $p$ with at least two trials, then check by formula to 0.001 unit. Explain why the queue cannot clear early."
+    ],
+    "hint": [
+      "試算時可保留負的終值，將它解作處理額過大。把頭三次代入式展開，觀察每次處理的影響。",
+      "Allow a negative trial endpoint to signal excess service. Expand three steps to see how earlier service affects the balance."
+    ]
+  },
+  {
+    "id": "G5-1.3-P-08",
+    "parent": null,
+    "unit": "4.2",
+    "type": "practice",
+    "prompt": [
+      "另一個舞台動畫工作站每期先增加原待辦量的 1.2%，然後處理最多 42 單位，可用 72 期，最後一期可少做。求能在期限內完成的最大初始工作量，寫出邊界條件，以相鄰整數起始值逐輪測試，再分別報告連續上限及只接整數工作量時的上限。",
+      "Another stage-animation workstation adds 1.2% of its backlog before processing up to 42 units each cycle. It has 72 cycles and may use less service in the final cycle. Find the largest initial work it can clear. Give the boundary conditions, iterate two adjacent integer starting loads, and report both the continuous limit and largest whole-number load."
+    ],
+    "hint": [
+      "從最後餘量零往前想。倒推一步要先補回已處理的數量，再消去增加的百分比。",
+      "Work backwards from zero. Undo service before undoing the percentage increase."
+    ]
+  },
+  {
+    "id": "G5-1.3-P-09",
+    "parent": null,
+    "unit": "4.2",
+    "type": "practice",
+    "prompt": [
+      "學校劇場的燈光遊戲有 920 點儲備。每幕先按原餘額增添 1.25%，然後取最多 28 點作特效。若不足，該幕用盡便停止。建立動態模型，求可令完整支出一直維持而儲備不變的正平衡值，判斷穩定性。數值求可完整支援多少幕、在哪一幕耗盡及該幕實際可取多少。",
+      "A school theatre lighting game starts with 920 reserve points. Each scene begins with 1.25% growth, then uses up to 28 points for effects. If insufficient, use the remainder and stop. Model the system, find the positive balance supporting full spending with unchanged reserves, and assess stability. Iterate to find the number of fully supported scenes, exhaustion scene and amount available then."
+    ],
+    "hint": [
+      "比較每幕新增量與 28 點，在不足整筆的一幕仍須先計本幕增加量。",
+      "Compare the gain with 28. Apply the gain even in the final partially funded scene."
+    ]
+  },
+  {
+    "id": "G5-1.3-P-10",
+    "parent": null,
+    "unit": "4.2",
+    "type": "practice",
+    "prompt": [
+      "延續「每步只留下一定比例」的模型。校慶螢幕的模擬殘影初始強度為 80 點，每幀只保留上一幀的 $5/8$，不再增加。找全部平衡值並解釋其意義。若低於 1 點便不顯示，找第一個看不到殘影的幀號，開場為第零幀。這是否代表數學上的強度已等於平衡值？",
+      "Continue the fixed-retention model. A simulated afterimage on a school display starts at intensity 80 in frame zero. Each frame retains $5/8$ of the preceding intensity without additions. Find all equilibria and explain their meaning. Below one point the image is hidden. Find the first invisible frame. Has the intensity reached equilibrium exactly?"
+    ],
+    "hint": [
+      "把平衡代入遞推的兩邊。再比較正數乘多次正比例與顯示門檻。",
+      "Put an equilibrium on both sides of the recurrence. Distinguish repeated positive scaling from the display threshold."
+    ]
+  },
+  {
+    "id": "G5-1.3-P-11",
+    "parent": null,
+    "unit": "4.2",
+    "type": "open",
+    "prompt": [
+      "延續第 1.2 節改編題 6 的屏幕，每輪五分鐘，只保留 75%。演出共 12 輪。開場能量 $X$ 可選 60、80、100 點。每輪扣減後及任何補充後都須嚴格高於 35 且不超過 100。每隔 $j=1,2,3,4$ 輪補充一次，演出結束時不再補。甲每次加同一個 5 至 60 之間的 5 的倍數，乙每次補回開場值，容許小數，每次最多加 60。比較兩種方案的全部可行安排，分別以 $20V+D$ 及 $V+D$ 最小為目標。$V$ 為補充次數，$D$ 為最大單次補充量，開場不計。若同分先選較小的 $X$。列出最佳方案關鍵讀數、補充時間與選擇理由。",
+      "Continue the display in the adaptation of Section 1.2 Problem 6. Each five-minute round retains 75%. The show lasts 12 rounds. Opening points $X$ are 60, 80 or 100. Every post-loss and post-top-up reading must exceed 35 and stay at most 100. Top up every $j=1,2,3,4$ rounds, omitting a final refill at show end. A adds the same multiple of 5 from 5 to 60 each time. B restores the opening level, allowing fractions and at most 60 added per visit. Compare all feasible schedules under both policies. Minimise $20V+D$ and then separately $V+D$, where $V$ counts visits and $D$ is the largest single addition, excluding opening. Prefer smaller $X$ in ties. Report key readings, visit times and reasons for the preferred schedules."
+    ],
+    "hint": [
+      "按先扣後補記錄兩個數，尤其不可漏查最後一輪的扣後值。按固定間隔分組，找各組最小單次上限。",
+      "Log both readings in loss-then-refill order. Include the final loss check. Group trials by interval and find the lowest feasible peak addition."
+    ]
+  },
+  {
+    "id": "G5-1.3-P-12",
+    "parent": null,
+    "unit": "4.2",
+    "type": "practice",
+    "prompt": [
+      "沿用第 1.2 節改編題 8 的夜光卡。在任何時長均依同一指數規律，每九分鐘亮度減半。新紀錄的感應器在關燈時讀 805 點，現在為 19 點，每次都包含固定 5 點背景。估算關燈後多久，精確至 0.1 分鐘，並用相鄰整分鐘核對。若漏扣背景，答案會偏大還是偏小？差多少？",
+      "Use the glow card from the adaptation of Section 1.2 Problem 8. Brightness halves every nine minutes under a common exponential law for all durations. A new sensor reads 805 points at lights-out and 19 now. Both include a constant background of five. Estimate elapsed time to 0.1 minute, checking adjacent whole minutes. If the background is ignored, in which direction and by how much does the estimate change?"
+    ],
+    "hint": [
+      "固定背景不會跟着亮度衰減。先對兩個讀數作同一修正，再找比例。",
+      "The background does not fade with the card. Apply the same correction to both readings before taking their ratio."
+    ]
+  },
+  {
+    "id": "G5-1.3-P-13",
+    "parent": null,
+    "unit": "4.2",
+    "type": "practice",
+    "prompt": [
+      "校園展板的模擬漸變圖面積為 512 平方格，起初有 8 平方格上色。每輪新上色面積與本輪開始時已上色和未上色面積的乘積成正比，係數為 $1/512$，容許小數。建立遞推並列表。若顯示器四捨五入至整格，第一次顯示全滿是哪輪？未經取整的面積能否在有限步恰好全滿？請推導理由。",
+      "A simulated gradient panel at the school exhibition has 512 square units of area, with 8 initially coloured. New area per round is proportional to the product of coloured and uncoloured areas at the start of the round, with coefficient $1/512$. Allow fractions. Model and tabulate the process. If the display rounds to the nearest whole unit, when does it first show full coverage? Can the unrounded area ever reach full coverage in finite time? Justify your answer."
+    ],
+    "hint": [
+      "試把剩餘面積除以總面積，寫出該比例在下一輪的算式。只在顯示時取整。",
+      "Divide remaining area by total area and update that fraction. Round only for display."
+    ]
+  },
+  {
+    "id": "G5-1.3-P-14",
+    "parent": null,
+    "unit": "4.2",
+    "type": "practice",
+    "prompt": [
+      "藝術社有一幅面積 800 平方厘米的虛擬畫布，初始着色面積為 20 平方厘米。每輪可增加當前着色面積的 $r$ 倍，再乘尚未着色的面積比例。以 $x_n$ 表示第 $n$ 輪後的着色量，推導遞推式，說明為何 $0\\le r\\le1$ 時不會越界。四個試驗各由初值重新開始，列第 1、7、14 輪，最終值報至 0.001 平方厘米。過程不取整。",
+      "The art club has a virtual canvas of 800 square centimetres, starting with 20 coloured. Each round adds $r$ times the current coloured area multiplied by the fraction still blank. Let $x_n$ be coloured area after round $n$. Derive the recurrence and show why it stays within bounds for $0\\le r\\le1$. Restart all four trials from the initial state. Report rounds 1, 7 and 14 with final values to 0.001 square centimetre. Do not round during iteration."
+    ],
+    "hint": [
+      "把每輪增加量寫成剩餘面積的一個比例。先檢查比例能否大於一。",
+      "Write each increment as a fraction of the remaining area. Check whether this fraction can exceed one."
+    ]
+  },
+  {
+    "id": "G5-1.3-P-14-a",
+    "parent": "G5-1.3-P-14",
+    "unit": "4.2",
+    "type": "practice",
+    "prompt": [
+      "取 $r=0.8$。列出指定三輪結果，並計算第 14 輪後尚餘多少空白。若螢幕只顯示整數，有何風險？",
+      "Use $r=0.8$. Report the three rounds and the area still blank after round 14. What might a whole-number display conceal?"
+    ],
+    "hint": [
+      "同時保留未取整的着色和空白面積。",
+      "Retain unrounded coloured and blank areas."
+    ]
+  },
+  {
+    "id": "G5-1.3-P-14-b",
+    "parent": "G5-1.3-P-14",
+    "unit": "4.2",
+    "type": "practice",
+    "prompt": [
+      "取 $r=0.08$。列出指定三輪結果，並比較忽略空白比例、每輪直接乘 $1+r$ 的第 14 輪預測。",
+      "Use $r=0.08$. Report the three rounds and compare the round-14 prediction obtained by ignoring the blank fraction and multiplying by $1+r$ each round."
+    ],
+    "hint": [
+      "用同一起點和步數比較兩種預測。",
+      "Keep the same start and horizon in both predictions."
+    ]
+  },
+  {
+    "id": "G5-1.3-P-14-c",
+    "parent": "G5-1.3-P-14",
+    "unit": "4.2",
+    "type": "practice",
+    "prompt": [
+      "取 $r=0.008$。列出指定三輪結果。若每輪都把面積四捨五入至整數再作下一輪起點，會有甚麼差異？",
+      "Use $r=0.008$. Report the three rounds. What changes if area is rounded to a whole number after each round and that rounded value starts the next round?"
+    ],
+    "hint": [
+      "檢查第一輪增量能否令整數讀數改變。",
+      "Check whether the first increment changes a whole-number reading."
+    ]
+  },
+  {
+    "id": "G5-1.3-P-14-d",
+    "parent": "G5-1.3-P-14",
+    "unit": "4.2",
+    "type": "practice",
+    "prompt": [
+      "取 $r=0.0008$。列出指定三輪結果，計算淨增量。將它與 c 的淨增量比較，倍率相差十倍是否使十四步淨增量也恰差十倍？",
+      "Use $r=0.0008$. Report the three rounds and net change. Compare it with part c. Does a tenfold rate difference produce an exactly tenfold change after fourteen rounds?"
+    ],
+    "hint": [
+      "先各自減去初始面積，再用未取整的增量計算比值。",
+      "Subtract the initial area from each result and divide the unrounded changes."
+    ]
+  },
+  {
+    "id": "G5-1.3-P-15",
+    "parent": null,
+    "unit": "4.2",
+    "type": "open",
+    "prompt": [
+      "沿用本節第 13 題的着色規則。新圖面積 1000 平方格，初始着色 20。每輪原擬增加 $k$ 乘當前着色與空白面積的乘積。比較兩個更新模型。甲每輪只算一次，超過容量便只填滿餘下部分。乙每輪分兩次，各以 $k/2$ 和當刻最新面積重算，同樣不許越界。四組試驗各從初值開始跑七輪。列出兩模型第一及第七輪的面積，至小數點後三位，內部保留精度。找出甲首次需截斷的輪次（如有），討論兩種更新假設。",
+      "Continue the colouring rule of Problem 13. The new panel has 1000 square units, initially 20 coloured. A round proposes adding $k$ times the product of coloured and blank areas. Compare model A, one update per round capped at remaining space, with model B, two updates per round, each using $k/2$ and the latest area with the same cap. Restart all four trials and run seven rounds each. Report both models at rounds 1 and 7 to three decimals without intermediate rounding. Identify the first capped round for A, if any, and discuss the two updating assumptions."
+    ],
+    "hint": [
+      "乙每輪的第二次更新要用第一次更新後的面積。甲先保留未截斷的值作診斷。",
+      "For B use the first update’s result in the second. For A record the uncapped proposal for diagnosis."
+    ]
+  },
+  {
+    "id": "G5-1.3-P-15-a",
+    "parent": "G5-1.3-P-15",
+    "unit": "4.2",
+    "type": "practice",
+    "prompt": [
+      "取 $k=0.002$。完成兩模型試算，解釋看似全滿的讀數是否來自截斷。",
+      "Use $k=0.002$. Run both models and explain whether apparently full readings result from capping."
+    ],
+    "hint": [
+      "將每次擬增量除以尚餘空間（未滿時）。",
+      "When space remains, divide each proposed increment by the remaining space."
+    ]
+  },
+  {
+    "id": "G5-1.3-P-15-b",
+    "parent": "G5-1.3-P-15",
+    "unit": "4.2",
+    "type": "practice",
+    "prompt": [
+      "取 $k=0.0002$。完成兩模型試算。若希望第七輪仍有至少 930 平方格空白，兩模型判斷是否一致？",
+      "Use $k=0.0002$. Run both models. Do they agree on whether at least 930 square units will remain blank after seven rounds?"
+    ],
+    "hint": [
+      "把空白要求改寫為着色上限。",
+      "Translate the blank requirement into a cap on coloured area."
+    ]
+  },
+  {
+    "id": "G5-1.3-P-15-c",
+    "parent": "G5-1.3-P-15",
+    "unit": "4.2",
+    "type": "practice",
+    "prompt": [
+      "取 $k=0.00002$。完成兩模型試算，報告末輪兩者相差多少，並說明只顯示整格能否看出差異。",
+      "Use $k=0.00002$. Run both models, report the final gap and check whether whole-unit display reveals it."
+    ],
+    "hint": [
+      "先用原始輸出相減，最後才取整。",
+      "Subtract raw outputs before rounding."
+    ]
+  },
+  {
+    "id": "G5-1.3-P-15-d",
+    "parent": "G5-1.3-P-15",
+    "unit": "4.2",
+    "type": "practice",
+    "prompt": [
+      "取 $k=0.000002$。完成兩模型試算。將兩個模型的第一輪淨增加量與第七輪總淨增加量比較。",
+      "Use $k=0.000002$. Run both models. Compare their first-round gains with their cumulative net gains by round seven."
+    ],
+    "hint": [
+      "末輪數值要先減去 20 才得到總淨增加量。",
+      "Subtract 20 from the final value to obtain cumulative net gain."
+    ]
+  },
+  {
+    "id": "G5-1.3-P-15-e",
+    "parent": "G5-1.3-P-15",
+    "unit": "4.2",
+    "type": "open",
+    "prompt": [
+      "改用 b 的原係數。希望七輪後着色不超過 50 平方格。比較兩個控制方法，一是每輪都把原係數減半，二是只讓第 1、3、5、7 輪更新，其餘暫停。各在甲、乙兩模型試算，列出着色總面積及活動輪數。若選擇準則為先守上限、再令活動輪數最多，應選哪個？哪種偏好會令建議改變？",
+      "Return to the original coefficient in b. Require no more than 50 coloured units after seven rounds. Compare halving the original coefficient in every round with updating only on rounds 1, 3, 5 and 7, pausing otherwise. Test both controls under A and B and report coloured area and number of active rounds. If the cap comes first and active rounds are then maximised, which do you choose? What preference could change the advice?"
+    ],
+    "hint": [
+      "暫停時把狀態原封不動帶到下一輪。將運作輪數和乙的內部更新次數分開。",
+      "Carry the state unchanged through a pause. Separate active rounds from B’s internal updates."
+    ]
+  }
+]

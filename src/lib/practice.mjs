@@ -1,4 +1,4 @@
-import {readFileSync,readdirSync} from 'node:fs'
+import {existsSync,readFileSync,readdirSync} from 'node:fs'
 import {url} from './course.mjs'
 import {byUnit} from './foundation.mjs'
 
@@ -21,7 +21,15 @@ for(const t of tasks){
  }
 }
 export function descendants(t){return (parts.get(t.id)||[]).flatMap(child=>[child,...descendants(child)])}
-export const groups=tasks.filter(t=>!t.parent).map(t=>({...t,parts:descendants(t)}))
+// Keep exercises before projects in each section, independent of authoring batches.
+const order=new Intl.Collator('en',{numeric:true})
+const bookKey=t=>t.id.replace('-J-','-Z-')
+export const groups=tasks.filter(t=>!t.parent)
+ .sort((a,b)=>order.compare(bookKey(a),bookKey(b)))
+ .map(t=>{
+   const file='foundation/practice/'+t.id+'.ipynb'
+   return {...t,parts:descendants(t),notebook:existsSync('public/'+file)?url(file):null}
+ })
 if(groups.reduce((n,t)=>n+1+t.parts.length,0)!==tasks.length)throw Error('Detached practice components')
 export const practicePath=t=>url('core/practice/'+t.id+'/')
 export const practiceUnit=id=>url('core/practice/?unit='+encodeURIComponent(id))

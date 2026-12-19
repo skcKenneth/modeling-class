@@ -1,0 +1,184 @@
+[
+  {
+    "id": "G5-1.3-J-01",
+    "parent": null,
+    "unit": "4.1",
+    "type": "comprehensive",
+    "prompt": [
+      "舞台社用模擬器儲存燈效點數。第 0 週有零點，每週末先按原有餘額獲贈點數，再在第 1 至 6 週各存相同數量，第 7 至 10 週則各用 45 點，不再存入。甲制每週贈餘額的 5%，乙制只就首 100 點贈 5%。兩制餘額都可含小數，任何週末不可為負。完成兩個分題，向社長報告各制的最低需求、逐週核對及只把贈率改為 2% 的結果。所有點數均屬虛構，僅在顯示時取近似值。",
+      "A stage club stores fictional lighting credits in a simulator. Start at zero in week 0. Each week end, first award a bonus on the old balance. Then add the same deposit in weeks 1–6 or spend 45 points in each of weeks 7–10, with no further deposits. A awards 5% of the whole balance. B awards 5% on only the first 100 points. Fractional balances are allowed but no weekly close may be negative. Complete both parts. Report minimum requirements, weekly checks and what changes if only the bonus rate falls to 2%. Round only for display."
+    ],
+    "hint": [
+      "在紙上劃出十個週末，第六週末既是儲存期終點，也是使用期的起始餘額。",
+      "Draw ten week ends. The close of week six is also the opening balance for the spending phase."
+    ]
+  },
+  {
+    "id": "G5-1.3-J-01-a",
+    "parent": "G5-1.3-J-01",
+    "unit": "4.1",
+    "type": "comprehensive",
+    "prompt": [
+      "兩制各自在第 6 週末最少要有多少點才足以連用四週？列第 6 至 10 週週末餘額，用最後一週向前反推，再按時間順序驗算。",
+      "For each rule find the minimum balance at the end of week 6 to fund four uses. List closes for weeks 6–10, working backwards first and then checking forwards."
+    ],
+    "hint": [
+      "由最後一週剛好用完開始。反推時先把已用的點數加回，再判斷餘額在哪一段。",
+      "Start with a final balance of exactly zero. Undo spending before deciding which bonus branch to invert."
+    ]
+  },
+  {
+    "id": "G5-1.3-J-01-b",
+    "parent": "G5-1.3-J-01",
+    "unit": "4.1",
+    "type": "comprehensive",
+    "prompt": [
+      "從零開始，兩制每週應存多少點才達到各自目標？先求可存小數的最低數量，再求只可存整點時的最低數量。用少存一點的方案證明整點建議不能再減。",
+      "Starting at zero, what weekly deposit reaches each target? Find the minimum fractional deposit and the minimum whole-point deposit. Check one point less to justify the integer minimum."
+    ],
+    "hint": [
+      "先寫前兩週的更新，找每次存入可獲多少輪贈點。有上限時要核實哪一週起用另一段。",
+      "Expand the first two updates and count bonus periods for each deposit. With a cap, check the first week using the other branch."
+    ]
+  },
+  {
+    "id": "G5-1.3-J-02",
+    "parent": null,
+    "unit": "4.2",
+    "type": "comprehensive",
+    "prompt": [
+      "校園展板用非負分數表示互動程度。模擬甲制每週更新 $x^+=\\max(0,x+k(M-x)(x-m))$，其中 $M=32,m=8,k=1/40$。乙制每週直接補上與目標差距的四成，即 $x^+=x+0.4(M-x)$。由 6、8、12、24、36 分別起步，兩制各列六輪，判斷第六週是否至少 30 分。求平衡點並解釋下限及超越目標的可能。只改甲制一項再列六輪，分別由 24 起把 $M$ 改為 36，由 12 起把 $m$ 改為 14，由 24 起把 $k$ 改為 $1/10$。兩制在何種起點最值得用實測區分？交圖表和短報告。",
+      "A school display uses a nonnegative engagement score. Simulated rule A updates weekly by $x^+=\\max(0,x+k(M-x)(x-m))$ with $M=32,m=8,k=1/40$. B closes 40% of the gap each week via $x^+=x+0.4(M-x)$. For starts 6, 8, 12, 24 and 36 tabulate six updates under both rules and test a week-six target of at least 30. Find fixed points and explain the floor and possible overshoot. Change only one input of A at a time, rerunning six weeks. Set $M=36$ from 24, then $m=14$ from 12, then $k=1/10$ from 24. Which starting score would best distinguish the rules in observations? Submit a chart and a short report."
+    ],
+    "hint": [
+      "先把未截斷的更新和原分數相減，再和目標相減。零分須直接代入截斷後的規則。不要把六輪近似值當作長期證明。",
+      "Subtract the current score and then the target from the unclipped update. Test zero directly after clipping. Six iterates alone cannot prove a long-run claim."
+    ]
+  },
+  {
+    "id": "G5-1.3-J-03",
+    "parent": null,
+    "unit": "4.1",
+    "type": "comprehensive",
+    "prompt": [
+      "校刊室初時沒有待印頁，$t$ 表示已過的整分鐘，$Q_t$ 是該刻未印頁數。每分鐘先到 11 頁，再按當分鐘產能印刷，不能預印未來的頁。初期每分鐘可印 4 頁。首次在分鐘末達到 20 頁積壓後，從下一分鐘起永久改為每分鐘 6 頁，除非另啟下述支援。先完成沒有支援的三項時間檢查，再比較兩種支援。交一張逐分鐘表和給編輯的建議。所有數值均為模擬。",
+      "The school magazine starts with an empty print queue. At integer minute $t$, $Q_t$ pages remain. Each minute 11 pages arrive before printing. Unused capacity cannot print future pages. Initially four pages can print per minute. The first end-minute backlog of at least 20 permanently raises capacity to six from the next minute, unless superseded by the support below. First check three event times with no support, then compare two support plans. Submit a minute table and advice for the editor. All values are synthetic."
+    ],
+    "hint": [
+      "用一欄記該分鐘的產能，另一欄記印完後的餘頁。達標與改用新產能有先後。",
+      "Record the minute's capacity and the closing queue separately. Reaching a threshold and using the new capacity occur in order."
+    ]
+  },
+  {
+    "id": "G5-1.3-J-03-a",
+    "parent": "G5-1.3-J-03",
+    "unit": "4.1",
+    "type": "comprehensive",
+    "prompt": [
+      "無支援時，首次在分鐘末達到或超過 20 頁是哪一刻？列同一刻及上一刻的餘頁，說明下一分鐘的產能。",
+      "Without support, when does a minute first end with at least 20 pages? Give that backlog and the previous one, then state the next minute’s capacity."
+    ],
+    "hint": [
+      "用到件減實印求淨變化。切換前先核對相鄰兩行。",
+      "Subtract actual prints from arrivals. Check consecutive rows before the switch."
+    ]
+  },
+  {
+    "id": "G5-1.3-J-03-b",
+    "parent": "G5-1.3-J-03",
+    "unit": "4.1",
+    "type": "comprehensive",
+    "prompt": [
+      "無支援時，第一次達到或超過 35 頁是何時？由第一次切換的實際餘頁起算，核對前後兩列。",
+      "Without support, when does the backlog first reach at least 35? Start at the actual switching backlog and check both adjacent rows."
+    ],
+    "hint": [
+      "跨越 20 時可能不剛好等於 20。先記真正起點。",
+      "Crossing 20 may leave a different actual value. Carry it forward."
+    ]
+  },
+  {
+    "id": "G5-1.3-J-03-c",
+    "parent": "G5-1.3-J-03",
+    "unit": "4.1",
+    "type": "comprehensive",
+    "prompt": [
+      "沒有支援時，哪一刻首次違反「每分鐘末餘頁嚴格少於 50」？若恰有 50 頁，是否仍可接受？",
+      "Without support, when is the rule “strictly fewer than 50 pages at every minute end” first broken? Would exactly 50 be acceptable?"
+    ],
+    "hint": [
+      "先寫出違規條件，區分「少於」和「不超過」。",
+      "Write the violation condition. Distinguish below from at most."
+    ]
+  },
+  {
+    "id": "G5-1.3-J-03-d",
+    "parent": "G5-1.3-J-03",
+    "unit": "4.1",
+    "type": "comprehensive",
+    "prompt": [
+      "首次達 20 頁後才可在整點 $s$ 下令，包括剛達標的那一刻。甲由下一分鐘起每分鐘印 15 頁，乙先用一分鐘設定，該分鐘仍印 6 頁，其後每分鐘印 18 頁。兩者均取代原產能直到截止。要求每分鐘末少於 50 頁且第 12 分鐘末清零。分別求最遲下令時刻，核對晚一分鐘的後果。若只把截止改到第 16 分鐘，重做決策並說明限制。",
+      "Order support at integer time $s$ no earlier than the first crossing of 20, including that instant. A prints 15 per minute from the next minute. B takes one setup minute still printing six, then prints 18 per minute. Each replaces normal capacity until the deadline. Require fewer than 50 pages at every minute end and an empty queue at minute 12. Find the latest order for each plan and check one minute later. Repeat for a deadline at minute 16 and discuss limits."
+    ],
+    "hint": [
+      "逐一試每個整數時刻。晚下令可能因超出容量或趕不及清零而失敗，分開記兩項。",
+      "Test each integer order time. Log exceeding the capacity and missing the deadline as distinct failures."
+    ]
+  },
+  {
+    "id": "G5-1.3-J-04",
+    "parent": null,
+    "unit": "4.2",
+    "type": "comprehensive",
+    "prompt": [
+      "校園藝廊用可含小數的展示分數。起初零分。每週先把舊分乘 $q=1/2$，再為當週每張新相片加 6 分。四週為一循環，長期重複。每週末分數不得超過 48。比較每週固定張數和每循環首週一次上載全部兩制。完成兩個分題，交一份排程報告，另把 $q$ 改為 $3/4$ 再檢查容量。這是虛構的版面安排。",
+      "A school gallery uses a fractional display score starting at zero. Each week multiply the old score by $q=1/2$, then add six points for every new photo. Four-week cycles repeat indefinitely. Each weekly close must be at most 48. Compare a fixed count each week with a single batch in the first week of each cycle. Complete both parts in a scheduling report and retest capacity at $q=3/4$. This is a fictional layout rule."
+    ],
+    "hint": [
+      "上限要每一週都符合。先想哪一週的分數在一個循環中最高。",
+      "Check the limit at every week end. Identify the peak week within a cycle."
+    ]
+  },
+  {
+    "id": "G5-1.3-J-04-a",
+    "parent": "G5-1.3-J-04",
+    "unit": "4.2",
+    "type": "comprehensive",
+    "prompt": [
+      "在 $q=1/2$ 時，甲每週加三張，乙每四週的首週加十二張。兩制都列首八週分數，求長期峰值上界。說清楚有限週有沒有達到該值，以及何時首次超限。",
+      "At $q=1/2$, A adds three each week while B adds twelve in the first week of each four-week cycle. Tabulate the first eight weeks, derive the limiting peak of each and say whether a finite week attains it. Identify any first violation."
+    ],
+    "hint": [
+      "甲追蹤每週末，乙追蹤連續兩個上載週末。兩個上載日之間的衰減次數要逐次數清。",
+      "Track every close for A and consecutive upload closes for B. Count how many decays separate uploads."
+    ]
+  },
+  {
+    "id": "G5-1.3-J-04-b",
+    "parent": "G5-1.3-J-04",
+    "unit": "4.2",
+    "type": "comprehensive",
+    "prompt": [
+      "各制度下，長期不超限時每四週最多可上載多少整張相片？甲須每週同一整數張，乙只於首週上載。對兩個 $q$ 都要證明可行，再找超過該制度上限的下一個允許數量首次在哪週超限。",
+      "Under each rule, what is the maximum whole number of photos per four weeks that always respects the cap? A must use the same whole number weekly. B uploads only in week one. For each $q$ prove feasibility and find the first violating week for the next allowed count above each maximum."
+    ],
+    "hint": [
+      "先用峰值界決定可行範圍，再按制度選整數。下一個允許總量未必只多一張。",
+      "Constrain counts using the peak bound before rounding to allowed integers. The next total may add more than one photo."
+    ]
+  },
+  {
+    "id": "G5-1.3-J-05",
+    "parent": null,
+    "unit": "4.2",
+    "type": "comprehensive",
+    "prompt": [
+      "校刊組用工作量點數估計排版壓力。模擬驗收表第 0 至 5 週依次為 (26,19,18,15,14.5,13.5)。甲用一階規則 $A_{t+1}=A_t/2+6$。乙用二階規則 $B_{t+2}=B_{t+1}/6+B_t/3+6$。甲從 26 起，乙由 (26,19) 起。用待定係數法，先試常數特解，再推導兩個可直接計第 $t$ 週的公式。用代入及遞推核對。第 2 至 5 週只作檢驗，按平均絕對誤差選模並預測第 6 週是否高於 13 點。另試由第 2 週更新起把每式的 6 減至 5，前兩週不變。交代長期水平、限制及建議。本題自足，數字均為合成。",
+      "The school magazine uses workload points to plan layout work. A synthetic check series for weeks 0–5 is (26,19,18,15,14.5,13.5). A uses $A_{t+1}=A_t/2+6$. B uses $B_{t+2}=B_{t+1}/6+B_t/3+6$. Start A at 26 and B at (26,19). Use undetermined coefficients, first trying a constant particular solution. Derive direct formulas for week $t$ and check by substitution and recursion. Reserve weeks 2–5 for testing. Select by mean absolute error and predict whether week 6 exceeds 13 points. Then change the constant 6 in each rule to 5 for updates producing week 2 onwards. Keep weeks 0 and 1 unchanged. Discuss limiting levels, limitations and advice. This self-contained task uses synthetic values."
+    ],
+    "hint": [
+      "把常數特解從各項扣去，再試剩餘項為 $r^t$。二階情況可把所得二次式因式分解，利用兩個起始值定兩個係數。",
+      "Subtract the constant particular solution, then try a remaining term of the form $r^t$. For order two, factor the resulting quadratic and use the two starting values to determine two coefficients."
+    ]
+  }
+]
