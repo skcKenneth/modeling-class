@@ -1,0 +1,16 @@
+\Pair{本講研究改變分母如何改變比較結果，並以固定購物籃導出權重。關鍵問題是兩次量度之間，甚麼被固定，甚麼獲准改變。}{This lecture studies how the denominator changes a comparison. A fixed basket of goods gives a direct derivation of the weights. We must specify what stays fixed between measurements.}
+\Defn{在兩個時點 0 及 1，比較同一組商品。$q_i$ 為第 $i$ 類商品在基期的數量，$p_{it}$ 為該商品在時點 $t$ 的價格。基期總開支 $B$ 必須為正。}{Compare the same goods at times 0 and 1. Let $q_i$ be the baseline quantity of item $i$ and $p_{it}$ its price at time $t$. Baseline spending $B$ must be positive.}
+\begin{equation}
+ B=\sum_i q_ip_{i0},\qquad V=\sum_i q_ip_{i1},\qquad I=100\,V/B .
+\end{equation}
+\Pair{這是固定數量的價格指數。它回答按新價格購買原有組合要花多少錢。}{This fixed-quantity price index asks what it costs to purchase the original combination at new prices.}
+% DEVELOPMENT
+\Prop{假設各項基期價格皆正，數量非負。購物籃開支的增長率，等於各項價格增長率以基期開支份額加權的平均。}{For positive baseline prices and nonnegative quantities, the basket growth rate is the average of item price growth rates weighted by baseline expenditure shares.}
+\begin{align}
+r_i&=\frac{p_{i1}-p_{i0}}{p_{i0}}, & w_i&=\frac{q_ip_{i0}}{B},\\
+\frac{V-B}{B}&=\sum_i \frac{q_i(p_{i1}-p_{i0})}{B}
+=\sum_i w_i r_i, & \sum_iw_i&=1.
+\end{align}
+\Proof{將每項價格差寫成 $p_{i0}r_i$，再除以 $B$，每個 $r_i$ 的係數便是 $w_i$。把所有基期開支相加正好得到 $B$，所以權重總和為一。}{Write each difference as $p_{i0}r_i$ and divide by $B$. The coefficient of each $r_i$ is $w_i$. Baseline expenses sum to $B$, so the weights sum to one.}
+\Pair{由於權重非負，總增長率必介乎最低和最高單項增長率之間。若計算結果越界，應先檢查百分比是否轉成小數，以及基期是否一致。}{Nonnegative weights put total growth between the smallest and largest component rates. If a calculation falls outside this interval, check percentage conversion and the reference period.}
+\Remark{若數量也改變，實際開支的變動同時反映價格與數量。要隔離價格效果，先固定比較的數量。}{When quantities also change, spending reflects both price and quantity movements. Fix the comparison quantities to isolate the price component.}

@@ -1,0 +1,20 @@
+\begin{tikzpicture}[font=\small\sffamily,text=Ink,>=stealth]
+\node[font=\sffamily\bfseries] at (2.2,2.55){訓練 / Training};
+\node[font=\sffamily\bfseries] at (9.7,2.55){留出 / Holdout};
+\foreach \x/\d/\v in {0.6/1/3,2.2/2/7,3.8/3/8}{
+  \draw[Ink,thick,fill=Paper] (\x-.71,.28) rectangle (\x+.71,2);
+  \node at (\x,1.54){\d\ km};
+  \draw[Rule] (\x-.57,1.13)--(\x+.57,1.13);
+  \node at (\x,.72){\v\ 元};
+}
+\draw[->,very thick,Tone] (4.91,1.12)--(7.51,1.12);
+\node[above,align=center] at (6.21,1.28){先寫預測\\Predict first};
+\foreach \x/\d in {8.83/4,10.57/5}{
+  \draw[Accent,very thick] (\x-.75,.28) rectangle (\x+.75,2);
+  \node at (\x,1.54){\d\ km};
+  \draw[Accent] (\x-.75,1.16)--(\x,.74)--(\x+.75,1.16);
+  \node[fill=white,inner sep=1pt] at (\x,.74){\textbf{?}};
+}
+\node at (2.2,-.22){已知收費 / Charges (dollars)};
+\node at (9.7,-.22){稍後開封 / Reveal later};
+\end{tikzpicture}

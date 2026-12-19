@@ -1,0 +1,16 @@
+\Pair{本講以尺度分析區分幾何量與材料需求。先建立單位一致的關係，再推導放大圖形的成本如何受長度、面積和耗用率影響。}{We distinguish geometric quantities from material requirements. Dimensional consistency comes first. Scaling then explains how length, area and usage rates affect cost.}
+\Defn{量綱描述一個量屬於哪一類。例如長度的量綱寫成 $L$，面積的量綱寫成 $L^2$。米與厘米是不同單位，但同屬長度。}{A dimension describes a type of quantity. We write $L$ for length and $L^2$ for area. Metres and centimetres are different units of the same dimension.}
+\begin{equation}
+ 1\,\mathrm{m}=100\,\mathrm{cm},\qquad
+ 1\,\mathrm{m}^2=(100\,\mathrm{cm})^2=10^4\,\mathrm{cm}^2.
+\end{equation}
+\Pair{用 $[x]$ 表示 $x$ 的量綱。若 $r$ 表示每單位面積所耗的塗料體積，則 $[r]=L^3/L^2=L$。物理上可以想像成均勻塗層的厚度。}{Write $[x]$ for the dimension of $x$. If $r$ is the volume of paint used per area, then $[r]=L^3/L^2=L$. Think of this as the thickness of a uniform film.}
+% DEVELOPMENT
+\Prop{固定每平方米的耗用率，若把長方形兩條邊都乘以同一個正數 $k$，所需塗料體積便乘以 $k^2$。}{For a fixed usage rate per unit area, multiplying both sides of a rectangle by a positive factor $k$ multiplies the required paint volume by $k^2$.}
+\begin{align}
+ A&=wh, &P&=2(w+h), &V&=rA,\\
+ A'&=(kw)(kh)=k^2A, &P'&=kP, &V'&=k^2V .
+\end{align}
+\Proof{面積計算含兩個長度因子，周界只有一個。耗用率不變，所以體積比正是面積比。這亦解釋為何邊長的換算因子要平方才可用於面積。}{Area contains two factors of length. Perimeter contains only one. Since the usage rate is unchanged, the volume ratio equals the area ratio. This also explains why a length conversion factor must be squared when converting areas.}
+\Pair{若耗用率只能確定在 $[r_-,r_+]$ 之內，非負面積 $A$ 給出 $Ar_-\le V\le Ar_+$。每罐有 $v>0$，要保證足夠，採購量取不小於 $Ar_+/v$ 的最小整數。}{If the rate is known only within $[r_-,r_+]$, a nonnegative area $A$ gives $Ar_-\le V\le Ar_+$. With $v>0$ per tin, the smallest whole number at least $Ar_+/v$ guarantees coverage.}
+\Remark{比例尺決定幾何面積，不能決定塗料吸收率。材料和塗層改變時，需要以試塗數據重新估計 $r$。}{Scale determines geometric area but cannot determine absorption. A different surface or finish requires new measurements of $r$.}

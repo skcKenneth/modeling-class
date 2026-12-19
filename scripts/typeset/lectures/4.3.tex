@@ -1,0 +1,20 @@
+\Pair{單車在兩站之間流動，總數固定。先以每站的流入與流出寫出兩條方程，再以總數消去一個變數。這樣可把兩個互相影響的讀數，化成上一講的一條遞推式。}{Bicycles move between two stations with a fixed total. Write the inflows and outflows at each station, then eliminate one variable using the total. The coupled system reduces to a single recurrence from the preceding lecture.}
+\Defn{第 $n$ 日的狀態以直行向量 $x_n=(A_n,B_n)^\mathsf T$ 表示，$A_n,B_n$ 是兩站的期望車數。$p$ 是由甲到乙的概率，$q$ 是由乙到甲的概率，兩者均介於零與一之間。}{The state on day $n$ is the column vector $x_n=(A_n,B_n)^\mathsf T$ of expected bike counts. Let $p$ be the probability of moving from A to B and $q$ the reverse probability, each between zero and one.}
+\begin{equation}
+ x_{n+1}=Mx_n,\qquad M=\begin{pmatrix}1-p&q\\p&1-q\end{pmatrix},\qquad
+ M\binom{A_n}{B_n}=\binom{(1-p)A_n+qB_n}{pA_n+(1-q)B_n}.
+\end{equation}
+\Pair{矩陣每一欄代表一個出發站，每一橫行代表目的地。計算甲站時讀第一橫行，先乘以兩個出發站的數目，再把兩個來源相加。}{Each column of the matrix refers to an origin and each row to a destination. Read across the first row for A, multiply by the respective origin counts and add the two contributions.}
+% DEVELOPMENT
+\Prop{若 $N=A_0+B_0>0$ 且 $p+q>0$，則給定總數的平衡分佈唯一。從任意初始分佈出發，偏離這個平衡的部分每一步乘 $1-p-q$。}{For $N=A_0+B_0>0$ and $p+q>0$, the equilibrium with the specified total is unique. The deviation of any initial distribution from this equilibrium is multiplied by $1-p-q$ each step.}
+\begin{equation}
+ x_*=\frac{N}{p+q}\binom{q}{p},\qquad x_n-x_*=(1-p-q)^n(x_0-x_*)\qquad(n\ge1).
+\end{equation}
+\Cue{證明}{Proof}
+\Pair{把兩站的更新式相加，得總數不變。平衡時甲流出與流入相等，故 $pA_*=qB_*$。代入 $B_*=N-A_*$，便得到唯一的 $A_*$，繼而確定 $B_*$。}{Adding the two updates preserves the total. At equilibrium the outflow and inflow for A agree, so $pA_*=qB_*$. Substitution of $B_*=N-A_*$ uniquely determines $A_*$ and hence $B_*$.}
+\Pair{甲多一輛，乙就少一輛，所以偏差向量必為 $(d,-d)^\mathsf T$。直接做矩陣乘法，兩個方向有不同的變化倍數。}{An excess of one at A implies a deficit of one at B. Deviations thus take the form $(d,-d)^\mathsf T$. Direct multiplication gives two different multipliers for the two directions.}
+\begin{equation}
+ M\binom{q}{p}=\binom{q}{p},\qquad M\binom{1}{-1}=(1-p-q)\binom{1}{-1}.
+\end{equation}
+\Pair{因 $Mx_*=x_*$，把兩個更新式相減，再逐步套用第二個等式，即得結論。這兩個倍數稱為特徵值。}{Since $Mx_*=x_*$, subtract the equilibrium update and repeatedly apply the second identity. This proves the formula. The two multipliers are called eigenvalues. \hfill\(\square\)}
+\Remark{若 $p=q=0$，每個初值均保持不變。若車輛會離開系統或另有新車加入，必須先處理外部流量才可使用守恆。小數期望值代表多次相同條件下的平均，不能直接用作調車數量。}{With $p=q=0$ every starting state remains unchanged. External arrivals or removals require an adjusted balance. Fractional expectations describe repeated-system averages and need an integer decision rule for actual dispatch.}

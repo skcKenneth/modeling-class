@@ -1,0 +1,46 @@
+% !TeX program = xelatex
+\documentclass[aspectratio=169,10pt]{beamer}
+\usefonttheme{professionalfonts}
+@@SHARED@@
+\setbeamertemplate{navigation symbols}{}
+\setbeamercolor{normal text}{fg=Coal,bg=white}
+\setbeamersize{text margin left=10mm,text margin right=10mm}
+\setbeamercolor{foot}{fg=Ink,bg=Paper!65!white}
+\setbeamertemplate{footline}{%
+\begin{beamercolorbox}[wd=\paperwidth,ht=3.9mm,dp=1.8mm,leftskip=10mm,rightskip=10mm]{foot}
+\fontsize{8}{9}\selectfont 數學建模 \, / \, MODELING \qquad \textbf{\ID}\hfill\LabLink\qquad \insertframenumber
+\end{beamercolorbox}}
+\newcommand{\Pair}[2]{%
+\begin{minipage}[t]{.455\linewidth}\raggedright\color{Coal}\fontsize{12.3}{18.2}\selectfont #1\par\end{minipage}\hfill
+\begin{minipage}[t]{.498\linewidth}\raggedright\color{Slate}\fontsize{11.1}{14.2}\selectfont #2\par\end{minipage}}
+\newcommand{\Concept}[2]{\centering{\color{Ink}\LARGE\bfseries #1\par}\vspace{2mm}{\Large #2\par}\vspace{7mm}{\color{Tone}先預測結果，再核對每一步。\quad Predict first, then check each step.\par}}
+\newcommand{\Program}[1]{\begin{minipage}{.95\linewidth}\ttfamily\fontsize{10}{13}\selectfont #1\end{minipage}}
+\newcommand{\CodeLine}[2]{\noindent\makebox[9mm][l]{\color{Tone}\scriptsize #1}#2\strut\par}
+\newcommand{\Topic}[4]{%
+\begin{frame}[t]
+\vspace{2.7mm}
+{\color{Ink}\Large\bfseries #2\hfill{\color{Tone}#1}\par}
+{\color{Tone}\small #3\par}\vspace{-1mm}
+{\color{Tone}\rule{.15\linewidth}{1pt}}{\color{Rule}\rule{.85\linewidth}{1pt}}\par
+\vfill
+\begin{adjustbox}{max totalsize={\linewidth}{54mm},center}
+\begin{minipage}{\linewidth}#4\end{minipage}
+\end{adjustbox}\par
+\vfill\vspace{2mm}
+\end{frame}}
+\begin{document}
+\begin{frame}[plain]
+\begin{tikzpicture}[remember picture,overlay]
+\fill[Paper!58!white] (current page.south west) rectangle (current page.north east);
+\fill[Tone] (current page.north west) rectangle ([xshift=3mm]current page.south west);
+\end{tikzpicture}
+{\color{Ink}\bfseries 數學建模共同基礎　/　MATHEMATICAL MODELING\hfill STAGE \Stage\par}
+\vspace{9mm}
+{\fontsize{32}{36}\selectfont\color{Tone}\ID\par}\vspace{3mm}
+{\color{Ink}\fontsize{21}{26}\selectfont\bfseries \UnitName\par}
+\vspace{2mm}{\Large\UnitEnglish\par}
+\vspace{7mm}\textcolor{Accent}{\rule{28mm}{1.2pt}}\par
+{\small\color{Slate}課堂投影 \, / \, BEAMER \hfill \LabLink}
+\end{frame}
+@@BODY@@
+\end{document}

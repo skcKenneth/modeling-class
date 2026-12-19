@@ -1,0 +1,26 @@
+\begin{tikzpicture}[font=\small\sffamily,text=Ink,>=stealth]
+\begin{scope}[x=3.5cm,y=.64cm]
+\foreach \y in {0,2,4}{
+  \draw[Rule,thin] (0,\y)--(2.08,\y);
+  \node[left] at (0,\y){\y};
+}
+\draw[Ink,->] (0,0)--(2.14,0);
+\draw[Ink,->] (0,0)--(0,5.03);
+\foreach \x in {0,1,1.5,2}{\draw[Ink] (\x,0)--(\x,-.08) node[below]{\x};}
+\node[below] at (1.05,-.65){時間 / Time (h)};
+\node[rotate=90] at (-.25,2.5){注水量 / Volume (L)};
+\draw[Tone,very thick] (0,0)--(1,4)--(2,4);
+\draw[Accent,very thick,dashed,domain=0:2,samples=55] plot (\x,{6*\x-2*\x*\x});
+\draw[Rule,densely dotted,thick] (1.5,0)--(1.5,4);
+\draw[Ink,thick] (1.5,4.5) circle(2.3pt);
+\foreach \x/\y in {0/0,1/4,2/4}{\fill[Ink] (\x,\y) circle(2.8pt);}
+\end{scope}
+\fill[Ink] (8.36,2.72) circle(2.8pt);
+\node[right] at (8.93,2.72){讀數 / Reading};
+\draw[Tone,very thick] (7.94,1.88)--(8.78,1.88);
+\node[right] at (8.93,1.88){折線 / Linear pieces};
+\draw[Accent,very thick,dashed] (7.94,1.04)--(8.78,1.04);
+\node[right] at (8.93,1.04){二次式 / Quadratic};
+\draw[Ink,thick] (8.36,.2) circle(2.3pt);
+\node[right] at (8.93,.2){峰值 / Peak};
+\end{tikzpicture}

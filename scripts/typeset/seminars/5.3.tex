@@ -1,0 +1,35 @@
+\Cue{例一　從一批米的用量到全年費用}{From one batch to a year's costs}
+\Pair{先畫出由到貨至用完的一段時間。庫存從 $Q$ 千克均勻下降至零。把前後對稱的兩個時刻配成一對，兩個庫存量相加都等於 $Q$，所以時間平均為 $Q/2$。若每次一到貨便用掉大半，這個平均便要重算。}{Sketch the time from delivery to depletion. Stock falls uniformly from $Q$ kilograms to zero. Pair instants equally far from the beginning and end. Their stocks always add to $Q$, so the time average is $Q/2$. Using most of the stock on delivery would change this calculation.}
+\Pair{一年用 400 千克，平均每年訂 $400/Q$ 次。若這個數不是整數，可把它解讀為多年的平均訂貨次數。採購單價固定時，每年買米本身的費用與批量無關，故比較批量時可暫時略去。}{Annual use of 400 kg implies $400/Q$ orders per year on average. A fractional count can represent a long-run rate across years. At a fixed unit price the rice itself costs the same annually for all batch sizes, so we can omit that term when comparing them.}
+\begin{equation}
+ C(Q)=\underbrace{2\,\frac{400}{Q}}_{\text{訂貨 / Orders}}
+ +\underbrace{4\,\frac{Q}{2}}_{\text{保管 / Holding}},
+ \qquad C'(Q)=2-\frac{800}{Q^2}.
+\end{equation}
+\Pair{導數為零表示多訂一點所省的運費剛好抵消新增保管費。將等式乘以 $Q^2$ 得 $2Q^2=800$。由於批量必須為正，只取 $Q=20$。要證實最低，可把任何可行批量的年費與 80 元直接相減。}{At zero slope, marginal delivery savings balance extra holding cost. Multiplying by $Q^2$ gives $2Q^2=800$. A positive batch size leaves only $Q=20$. To verify minimality directly, subtract 80 from the cost of any feasible batch.}
+\begin{equation}
+ C(Q)-80=\frac{2Q^2-80Q+800}{Q}
+        =\frac{2(Q-20)^2}{Q}\ge0\qquad (Q>0).
+\end{equation}
+\Pair{只有 20 千克能使差額為零。若新下限為 30，便要先剔除 20。由 $Q\ge30$ 得 $800/Q^2\le800/900<2$，所以整段導數為正。最低年費在左端，等於 $800/30+60\approx86.67$ 元。}{Only 20 kg makes the gap zero. A new minimum of 30 rules it out. For $Q\ge30$, $800/Q^2\le800/900<2$, so the slope is positive throughout. The left endpoint minimises cost at $800/30+60\approx86.67$ per year.}
+\Cue{例二　哪幾條邊要付出材料？}{Which sides use fencing?}
+\Pair{設深度為 $x$、平行河岸的一邊為 $y$。兩條深度邊都需要圍欄。靠河時只圍一條平行邊，故 $2x+y=200$。離開河岸則兩條平行邊都要圍，故 $2x+2y=200$。代入面積後分別配方。}{Write $x$ for depth and $y$ for width along the bank. Both depth sides require fencing. Beside the river just one width is fenced, giving $2x+y=200$. Away from it both widths count, giving $2x+2y=200$. Substitute into the area and complete the square.}
+\begin{align}
+ A_3&=200x-2x^2=5000-2(x-50)^2,\\
+ A_4&=100x-x^2=2500-(x-50)^2 .
+\end{align}
+\Pair{兩個最大值都在 $x=50$，闊度卻分別是 100 和 50 米。把尺寸代回各自的材料式，都剛好用完 200 米。兩端 $x=0,100$ 各令某一邊長度為零，只能作極限檢查。}{Both maxima occur at $x=50$, but the widths are 100 and 50 metres. Substitution into each fencing equation uses exactly 200 metres. The endpoints $x=0,100$ each collapse a side and serve only as limiting checks.}
+% LAB
+\Cue{逐格追蹤候選和比較準則}{Tracing candidates and their comparison}
+\Pair{\texttt{def cost(q)} 定義一個可重複使用的算式。\texttt{return} 將年費交回使用它的程式行。\texttt{range(10, 61, step)} 從 10 起，每次加上正步距，在 61 前停止。外面的 \texttt{list} 將這些數逐個收進清單。}{The definition gives a reusable function called \texttt{cost}. Its \texttt{return} supplies the annual cost to the calling line. The range starts at 10, advances by a positive step and stops before 61. The surrounding \texttt{list} collects the candidates in order.}
+\begin{equation}
+ \begin{array}{c|rrrrrr}
+ Q&10&15&20&25&30&\cdots\\ \hline
+ 800/Q&80&53.33&40&32&26.67&\cdots\\
+ 2Q&20&30&40&50&60&\cdots\\
+ C(Q)&100&83.33&80&82&86.67&\cdots
+ \end{array}
+\end{equation}
+\Pair{表中循環小數只為閱讀而取近似值。讀完前三行輸出，暫時最好的批量由 10 換到 15 再到 20。第四行成本 82，沒有取代 80。程式仍會把後面的點全部列出，讓我們核對右端點。}{Recurring decimals are rounded only for display. The first three outputs move the running choice from 10 to 15 to 20. The fourth cost of 82 leaves 80 unbeaten. The program still prints every later point for an endpoint check.}
+\Pair{\texttt{min(orders, key=cost)} 比較各批量的費用，交回的是批量。再以 \texttt{cost(best)} 求費用，所以最後印出 \texttt{best 20 cost 80.0}。省略 \texttt{key} 就會選清單中最小的批量，答了另一個問題。}{The call \texttt{min(orders, key=cost)} compares costs and returns the winning quantity. Calling \texttt{cost(best)} then produces the cost, giving \texttt{best 20 cost 80.0}. Omitting \texttt{key} would select the smallest quantity, answering a different question.}
+\Pair{\texttt{orders[-1]} 取最後一項。\texttt{!=} 表示不相等。若最後一項未到 60，便用 \texttt{append} 補回。換步距後，先圈出夾住 20 的相鄰批量，再用上面的平方差額式解釋搜尋損失。}{The index \texttt{[-1]} retrieves the last element. The test \texttt{!=} checks inequality. If the final candidate falls short of 60, \texttt{append} restores the endpoint. After changing the step, circle the neighbours around 20 and use the squared cost gap above to explain any search loss.}

@@ -1,0 +1,29 @@
+\Cue{從排隊到上架，甚麼可以沿用？}{Transferring the service model}
+\Pair{先固定觀察終點為一節課結束。一本待上架的書對應一位等待服務的人。若每人每節獨立完成七本，書量充足時 $h$ 位同學合共可處理 $7h$ 本。這一步假定同學可以同時工作，亦沒有重複登記。}{Fix the observation time at the end of one lesson. Each book corresponds to one waiting customer. If each helper independently shelves seven books per lesson, $h$ helpers have capacity $7h$ when work is available. This assumes parallel work and no duplicate entries.}
+\Pair{為甚麼完成量要取兩個數中較小的？若容量不足，只能完成 $7h$ 本。若容量充足，就算仍有時間，也只可完成原有的 18 本。可把同一個函數寫成分段式，明確指出每段的限制來源。}{Why take the smaller number? When capacity is scarce only $7h$ books can be processed. With ample capacity, there are only 18 books to shelve even if time remains. A piecewise function identifies the binding limit in each case.}
+\begin{equation}
+ S(h)=
+ \begin{cases}
+  7h & 7h<18,\\
+  18 & 7h\ge18.
+ \end{cases}
+ \qquad R(h)=18-S(h).
+\end{equation}
+\Pair{增加第三人只令完成量增加 $18-14=4$ 本。剩餘三個名額屬於閒置能力，不能算成三本仍未上架的書。若只須上架十二本，兩個方案都可行。要推薦兩人，還需交代希望節省人手這個次要準則。}{The third helper adds just $18-14=4$ completions. The three unused slots are spare capacity, distinct from unshelved books. If the target is twelve, both plans work. Recommending two helpers also requires a secondary preference for using fewer staff.}
+\Cue{分母如何改變解讀}{How the denominator changes the interpretation}
+\Pair{平板例題中，分母應包括所有合資格申請者。先寫「獲配人數／申請人數」，再代數值。若每人最多借一部，分子才等於借出部數。比較比例時可交叉相乘，因為兩個分母均為正數。}{The tablet comparison counts all eligible applicants in the denominator. Write recipients divided by applicants before using numbers. The numerator equals the number of loans only if each recipient gets one device. Both denominators are positive, so cross multiplication preserves the inequality.}
+\begin{equation}
+ \frac{18}{20}>\frac{21}{30}
+ \quad\Longleftrightarrow\quad 18\cdot30>21\cdot20
+ \quad\Longleftrightarrow\quad 540>420 .
+\end{equation}
+\Pair{90\% 與 70\% 相差 20 個百分點。若問甲相對乙高多少，分母改成乙的獲配率，結果為 $0.20/0.70\approx28.6\%$。沒有申請者時比率無定義，填零會錯誤暗示有人申請卻無人獲配。}{The gap between 90\% and 70\% is 20 percentage points. Relative to B's rate, the increase is $0.20/0.70\approx28.6\%$. With no applicants the rate is undefined. Recording zero would suggest that people applied and nobody received a device.}
+% LAB
+\Cue{第一次讀程式}{Reading a program for the first time}
+\Pair{由上而下讀。井號後是給讀者看的註解。等號把右方算出的值記在左方的名稱下。讀到 \texttt{capacity} 時，電腦已知道 \texttt{helpers} 是 2，故可把它乘七。引號中的 \texttt{Shelved} 只是顯示標籤。}{Read downwards. A hash introduces a comment for the reader. An assignment stores the value of the right-hand expression under the name on the left. At \texttt{capacity}, the computer already knows that \texttt{helpers} is 2, so it can multiply by seven. The quoted word \texttt{Shelved} is a display label.}
+\begin{center}\begin{tabular}{rrrrr}\toprule
+人手 / Helpers & 容量 / Capacity & 上架 / Shelved & 餘下 / Left & 閒置 / Spare\\\midrule
+2&14&14&4&0\\3&21&18&0&3\\\bottomrule
+\end{tabular}\end{center}
+\Pair{先讀第一行。兩個 \texttt{min} 都回傳 14，故畫面先顯示 \texttt{Shelved 14}，再顯示 \texttt{Left 4}。第二行改動人手後要重跑整段，否則容量可能仍是舊值。表末欄是額外手算的容量減完成量。}{In row one both calls to \texttt{min} return 14, giving \texttt{Shelved 14} and then \texttt{Left 4}. Rerun the entire program after changing the helper count for row two so capacity is recomputed. The last column is a separate hand calculation of capacity minus completions.}
+\Pair{可把書量暫改為零作測試。即使人手充足，完成量與剩餘量都應為零。若實際有兩人共用一台掃描器，請先量度兩人同時工作時的總速率，才可決定是否保留 $7h$。}{Set the book count to zero as a test. Even with helpers, completions and books left should both be zero. If two helpers share a scanner, measure their joint rate before deciding whether $7h$ is defensible.}

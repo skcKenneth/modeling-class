@@ -1,0 +1,32 @@
+\Cue{逐項檢查，保留正負號}{Checking constraints with signed margins}
+\Pair{把限制全寫成「左方至少為零」。對最低供應量，用供給減需求。對最高預算，用預算減支出。這樣每個負號都有同一解讀，即該項未達標。三個數的單位依次是張、張、元，不能相加抵銷。}{Write each constraint with a nonnegative margin. Subtract the required amount from supply for a minimum, and spending from the budget for a maximum. A negative margin then always signals a violation. The three quantities count cards, stickers and currency units, so adding them would be meaningless.}
+\begin{equation}
+ m_1=5x+2y-15,\qquad m_2=2x+5y-12,\qquad m_3=60-12x-10y .
+\end{equation}
+\begin{center}\begin{tabular}{crrrrl}\toprule
+$(x,y)$ & $m_1$ & $m_2$ & $m_3$ & 費用 / Cost & 判斷 / Decision\\\midrule
+$(3,1)$&2&$-1$&14&46&缺貼紙 / Short of stickers\\
+$(2,3)$&1&7&6&54&可行 / Feasible\\
+$(3,2)$&4&4&4&56&可行 / Feasible\\\bottomrule
+\end{tabular}\end{center}
+\Pair{第一張訂單共供應 $17+11=28$ 張，超過合計需求 27 張，仍不合格。把限制相加時，原本分開的兩種物品變成可以互換的總數。因此總量檢查能排除一部分訂單，通過後仍要回到兩條原式。}{The first order supplies $17+11=28$ items against 27 required and still fails. Adding the constraints treats distinct items as interchangeable. The total can eliminate some orders, but a surviving order must still pass both original tests.}
+\Cue{從候選方案到最優性證明}{From a candidate to a proof of optimality}
+\Pair{式中的兩個界限來自不同物品。固定包數 $n$ 後，把一包乙換成一包甲，卡紙增加三張，貼紙減少三張。以下兩行分別限制最少和最多可以買多少包甲。第二行除以負三時，不等號須轉向。}{The two bounds come from different items. For a fixed pack count $n$, replacing B by A adds three cards and loses three stickers. This limits the smallest and largest admissible counts of A. Dividing by negative three in the second line reverses the inequality.}
+\begin{align}
+ 5x+2(n-x)\ge15 &\iff 3x\ge15-2n \iff x\ge (15-2n)/3,\\
+ 2x+5(n-x)\ge12 &\iff -3x\ge12-5n \iff x\le (5n-12)/3.
+\end{align}
+\Pair{為甚麼要反向？若 $u\ge v$，則 $u-v\ge0$。注意 $(-v)-(-u)=u-v$ 仍非負，所以 $-u\le -v$。在第二行先取相反數得 $3x\le5n-12$，再除以正數三，方向便不再改變。}{Why reverse the inequality? If $u\ge v$, then $u-v\ge0$. Since $(-v)-(-u)=u-v$ is still nonnegative, $-u\le -v$. First negate the second inequality to give $3x\le5n-12$, then divide by positive three without changing its direction again.}
+\Pair{取 $n=5$，左端為 $5/3$，右端為 $13/3$，故整數候選為 2、3、4。費用依次為 54、56、58 元，均在預算內。若只寫其中兩個，只能證明誰較便宜。要證明最低，還需用費用隨 $x$ 遞增，以及前面對其他包數的排除。}{For $n=5$, the endpoints are $5/3$ and $13/3$, leaving integers 2, 3 and 4. Their costs are 54, 56 and 58, all affordable. Comparing just two orders ranks that pair. Global optimality uses the increase of cost with $x$ and the elimination of other pack counts above.}
+\Pair{連續放寬可以提供下界，但隨意取整會出問題。把前述 $(2.5,1.5)$ 同時向下取整得 $(2,1)$，卡紙只得 12 張。任何取整規則產生的訂單都要重新檢查全部限制。}{The continuous relaxation can give a lower bound, but careless rounding fails. Rounding both entries of $(2.5,1.5)$ down gives $(2,1)$ and just 12 cards. Recheck every constraint after applying any rounding rule.}
+% LAB
+\Cue{讀出三行輸出}{Interpreting the three printed lines}
+\Pair{程式把 $x=3$、$y=1$ 存為整數。乘法先於加法，故第一行的 \texttt{5*x + 2*y} 先算 15 和 2，再相加。引號保留英文名稱，逗號把名稱和數值分開。}{The program stores $x=3$ and $y=1$ as integers. Multiplication precedes addition, so \texttt{5*x + 2*y} first gives 15 and 2, then adds them. Quotes preserve the English label and a comma separates it from the value.}
+\begin{center}\begin{tabular}{lrrr}\toprule
+輸出 / Output & 代入 / Substitution & 數值 / Value & 要求 / Test\\\midrule
+\texttt{Cards}&$15+2$&17&$17\ge15$\\
+\texttt{Stickers}&$6+5$&11&$11<12$\\
+\texttt{Cost}&$36+10$&46&$46\le60$\\\bottomrule
+\end{tabular}\end{center}
+\Pair{三個 \texttt{print} 只算出訂單結果。要檢查程式是否把兩個包裝的係數寫反，可分別輸入 $(1,0)$ 及 $(0,1)$，把輸出與首頁包裝圖逐欄對照。這兩次測試故意只買一包，無須達到班會的需求。}{The three calls to \texttt{print} evaluate one order. To detect reversed coefficients, run $(1,0)$ and $(0,1)$ separately and compare each output with the pack diagram on the first page. These tests deliberately buy just one pack, so they need not meet the class requirements.}
+\Pair{若輸入小數，Python 仍可能成功算出三個值。這只反映算式可計算。報告訂單時還要列明包數是非負整數，並附上排除其他方案的理由。}{Python can evaluate all three expressions for fractional inputs. The purchasing report must still establish nonnegative integer quantities and explain why other orders can be ruled out.}

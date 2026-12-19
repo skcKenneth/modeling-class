@@ -1,0 +1,470 @@
+[
+  {
+    "id": "1.1",
+    "title": [
+      "辨認誰要做甚麼決定",
+      "Who decides, and what can change?"
+    ],
+    "lead": [
+      "星期五午膳只得十二分鐘。校長想「縮短人龍」，同學想「趕得切食飯」。如果把一條隊分成兩條，人龍短了，大家真的早一點吃飯嗎？",
+      "Friday lunch service lasts twelve minutes. The principal wants shorter lines. Students want to eat sooner. If one line splits into two, does anyone actually get lunch earlier?"
+    ],
+    "explore": [
+      "用十二枚棋子代表學生。全部同時到達，每分鐘只有一份飯可取。先排一行，再排兩行輪流取飯。畫出首三分鐘的情況。比較最長一行和未取飯的總人數。",
+      "Use twelve counters for students arriving together. One meal is ready each minute. Try a single line, then two lines taking turns. Sketch the first three minutes. Compare the longest line with the total number still waiting."
+    ],
+    "theory": [
+      [
+        "實物模型讓我們試動作，圖表模型記錄變化，數學模型則把關係寫成可以計算和檢驗的規則。棋子的顏色可以忽略，取飯的先後次序卻可能影響公平。保留甚麼，取決於要回答的問題。",
+        "A physical model lets us try actions, a diagram records change, and a mathematical model expresses a relationship we can calculate and test. The colour of each counter may be irrelevant. The order of service can matter for fairness. Keep the details that affect the question."
+      ],
+      [
+        "先找能採取行動的人。飯堂主管可改窗口數目，未必可改午膳時長。將可選行動、外來條件和可觀察的結果分開。寫清楚比較對象、期限和單位，才知道怎樣蒐集證據。",
+        "Start with someone who can act. The canteen manager can change the number of counters but may not control the lunch period. Separate actions, external conditions and measurable outcomes. Name the alternatives, time horizon and units before collecting evidence."
+      ],
+      [
+        "設起初有 N 人，每分鐘最多服務 c 人，開始後沒有人加入或離開。若一直有人等就用盡容量，t 分鐘內取飯人數是 $\\min(N,ct)$。min 表示取兩個數中較小的一個。這個模型可估計完成量，沒有記錄個人的排隊次序。",
+        "Let N people be waiting initially and let capacity be c people per minute. Nobody joins or quits. If all available capacity is used while people wait, the number served in t whole minutes is $\\min(N,ct)$. The function min selects the smaller value. This predicts completions without identifying anyone’s place in line."
+      ]
+    ],
+    "proof": [
+      [
+        "一位學生只取一份，總數最多為 N。每分鐘最多取 c 份，t 分鐘最多取 ct 份。若人數足夠，兩個上限中較小的 ct 可以達到。若中途已派完，取飯人數就是 N。分成兩隊沒有改變任何一個上限。",
+        "Each person takes one meal, so no more than N can be served. In t minutes at most ct meals can be handed out. With enough people the smaller bound ct is attained. If the queue empties, N meals have been served. Splitting the line alone changes neither bound."
+      ]
+    ],
+    "concepts": [
+      {
+        "name": [
+          "決策者與可控量",
+          "Who controls the choice?"
+        ],
+        "example": [
+          "圖書館有 18 本書待上架，每位同學每節可處理 7 本。館員能安排兩人或三人。一節分別完成 14 或 18 本。若目標是全部上架，只有三人合格。若只需完成 12 本，兩人已足夠。",
+          "A librarian can assign two or three helpers to shelve 18 books. Each can handle seven per session. The options finish 14 or 18 books. Only three helpers can finish everything. Two suffice if the target is twelve."
+        ],
+        "now": {
+          "prompt": [
+            "有 25 份名牌，一個工作台每輪做 8 份。社長可開兩台或三台。要一輪做好 22 份，誰可作決定？哪個方案可行？",
+            "There are 25 name tags. Each desk produces eight per round. The club chair can open two or three desks. Who decides, and which choice finishes at least 22 in one round?"
+          ],
+          "hint": [
+            "寫出兩個可選動作，再核對總數。",
+            "List the two actions, then check the total."
+          ]
+        },
+        "later": {
+          "prompt": [
+            "一部小巴有 16 位，早上有 37 人要到校。車務員可安排兩班或三班，不能改車型。列出外來量和可控量，建議班次。",
+            "A minibus seats 16. There are 37 travellers. The dispatcher may schedule two or three trips but cannot change vehicles. Separate inputs from choices and recommend a schedule."
+          ],
+          "hint": [
+            "甚麼可以在出車前改變？",
+            "What can change before departure?"
+          ]
+        },
+        "repair": {
+          "prompt": [
+            "有 11 張相片待印，每台機每輪可印 6 張。老師可開一台或兩台。哪個數字由老師決定？要一輪印完應怎樣選？",
+            "Eleven photos await printing. A printer handles six per round. A teacher may open one or two printers. Which number is a choice, and what finishes in one round?"
+          ],
+          "hint": [
+            "用手指圈起動詞「開」。",
+            "Find the verb that names the action."
+          ]
+        },
+        "stretch": {
+          "prompt": [
+            "活動有 30 人。每位導師帶 8 人，但只有 3 個房間且每房限一組。比較多聘一位導師與多借一個房間，現有 3 位導師。要一輪容納全部人，提出最少的資源改動。",
+            "Thirty people need places. Each instructor leads eight, one group per room. Start with three instructors and three rooms. Compare adding a teacher with adding a room. What minimum additions allow one round?"
+          ],
+          "hint": [
+            "一組同時需要哪兩項資源？",
+            "What two resources does each group need?"
+          ]
+        }
+      },
+      {
+        "name": [
+          "量度有意義的結果",
+          "Measure the intended outcome"
+        ],
+        "example": [
+          "甲組借出 18 部平板給 20 位申請者，乙組借出 21 部給 30 位。按總數乙較多。若比較申請者獲分配的比例，甲為 18 ÷ 20 = 90%，乙為 21 ÷ 30 = 70%。兩個答案對應不同決定。",
+          "Group A lends 18 tablets to 20 applicants. B lends 21 to 30. B lends more devices. For access, A reaches 18 ÷ 20 = 90% and B reaches 21 ÷ 30 = 70%. Each ranking answers a different question."
+        ],
+        "now": {
+          "prompt": [
+            "甲車載走 24 名候車者中的 20 人，乙車載走 32 人中的 24 人。按總人數及登車比例各排一次名。",
+            "Bus A takes 20 of 24 waiting passengers. B takes 24 of 32. Rank them by count and by boarding rate."
+          ],
+          "hint": [
+            "每個比例的分母是誰？",
+            "Whose count belongs in each denominator?"
+          ]
+        },
+        "later": {
+          "prompt": [
+            "兩天各有 50 位讀者。星期一派出 45 張預約券，有 36 人到場。星期二派 40 張，有 38 人到場。要知道多少讀者真正參與，應記錄甚麼？比較兩天。",
+            "There are 50 readers each day. Monday issues 45 tickets with 36 attending. Tuesday issues 40 with 38 attending. Which measure represents participation among all readers? Compare the days."
+          ],
+          "hint": [
+            "分清獲發券和有出席。",
+            "Separate ticket receipt from attendance."
+          ]
+        },
+        "repair": {
+          "prompt": [
+            "八人中六人完成，完成比例是多少？若只公佈「六人」，欠缺甚麼？",
+            "Six of eight finish. What fraction finished? What is missing from “six finished”?"
+          ],
+          "hint": [
+            "先寫出全體人數。",
+            "Write down the group size."
+          ]
+        },
+        "stretch": {
+          "prompt": [
+            "第一隊 10 人中 9 人完成，第二隊 2 人中 1 人完成。以兩隊同等重要及每人同等重要分別計算總評，解釋差異。",
+            "Nine of ten people on the first team finish, as does one of two on the second. Compute a score giving teams equal weight and another giving people equal weight. Explain the gap."
+          ],
+          "hint": [
+            "分別試平均比例和合併人數。",
+            "Compare an average of rates with pooled counts."
+          ]
+        }
+      }
+    ],
+    "capstone": {
+      "prompt": [
+        "校慶有早場 30 人、午場 10 人，各人只領一份紀念品。可排 A（24、10）、B（27、7）、C（30、5）份，括號內是兩場的派發上限，不能跨場調動。向學生會建議一個安排，分別以總領取人數及兩場中較低的領取率衡量，並檢查午場增至 14 人時建議是否改變。交一張表及短建議。數據為教學模擬。",
+        "At a school fair, 30 visitors come early and 10 later. Each can receive one gift. Session limits are A (24,10), B (27,7) or C (30,5). Unused capacity cannot transfer. Advise the student council using total recipients and the lower of the two session coverage rates. Test a late turnout of 14. Submit a table and a short recommendation. These are simulated inputs."
+      ],
+      "hint": [
+        "先分場核對領取人數，再問誰容易被平均值掩蓋。",
+        "Check recipients by session before asking whom an average can obscure."
+      ]
+    },
+    "code": "# 圖書館例題 / Library example\nbooks = 18\nhelpers = 2\ncapacity = helpers * 7\nprint(\"Shelved\", min(books, capacity))\nprint(\"Left\", books - min(books, capacity))",
+    "lab": [
+      "按執行看看圖書館的數字。把 helpers = 2 改成 helpers = 3 再跑。星號表示乘法，print 顯示數值。找出哪個數字使結果無法再增加。",
+      "Run the library example. Change helpers = 2 to helpers = 3 and rerun. The asterisk multiplies and print displays a value. Which input caps the result?"
+    ],
+    "check": [
+      "我能否講清楚誰可選甚麼、誰受影響，以及換一個量度方法會否改變建議？",
+      "Can I name who chooses, who is affected and whether a different measure changes my recommendation?"
+    ]
+  },
+  {
+    "id": "1.2",
+    "title": [
+      "圈出目標、限制及未知量",
+      "Objectives, constraints and unknowns"
+    ],
+    "lead": [
+      "班會要買一批活動物資。甲包有較多卡紙，乙包有較多貼紙。有人說「最平就最好」，但如果貼紙不夠全班用呢？",
+      "The class needs craft supplies. Pack A has more card, pack B more stickers. Someone says to buy the cheapest pack. What if there are too few stickers for everyone?"
+    ],
+    "explore": [
+      "把一張紙分成「要做到」「不能違反」「還可以選」三欄。試分類「最多花 60 元」「要 15 張卡紙」「買幾包」「剩得越少越好」。把「最多」改為「大約」，哪一欄要重新討論？",
+      "Divide a sheet into goals, rules and choices. Sort “spend at most 60”, “need 15 cards”, “how many packs” and “leave as little waste as possible”. Replace “at most” with “about”. Which classification needs discussion?"
+    ],
+    "theory": [
+      [
+        "用 x 表示甲包數，y 表示乙包數。未買時兩者都可為零，整包出售便只取非負整數。每包甲含 5 張卡紙、2 張貼紙，乙含 2 張卡紙、5 張貼紙。逐樣累加可以保留單位。",
+        "Let x and y count A and B packs. Either may be zero. Whole packs require nonnegative integers. A contains five cards and two stickers. B contains two cards and five stickers. Add like quantities so units remain meaningful."
+      ],
+      [
+        "要求最少 15 張卡紙、12 張貼紙，寫成 $5x+2y\\ge15$ 和 $2x+5y\\ge12$。每包甲 12 元、乙 10 元。限額為 $12x+10y\\le60$。先找同時滿足所有限制的可行方案，才按總費用由低至高排列。",
+        "At least 15 cards and 12 stickers require $5x+2y\\ge15$ and $2x+5y\\ge12$. A costs 12 and B costs 10, so $12x+10y\\le60$ enforces the budget. Only rank plans by cost after checking all constraints together."
+      ],
+      [
+        "按包裝規格計算數量，屬於從機制建模。若包內可用貼紙數有波動，就要開樣本包量度，再檢驗規則。模型交給採購者之後，售價或包裝改變都要更新。",
+        "Counting from a packing rule is a mechanism-based model. If usable stickers vary, inspect sample packs and test the rule. After the buyer starts using the model, update it whenever the price or contents change."
+      ]
+    ],
+    "proof": [
+      [
+        "每包合共有 7 件，至少要 27 件。三包最多 21 件，所以至少要四包。四包時 $y=4-x$，卡紙要求 $8+3x\\ge15$，故 x 至少 3。貼紙要求 $20-3x\\ge12$，故 x 至多 2。兩者不能同時成立，四包也不夠。",
+        "A pack contains seven items, and at least 27 are needed. Three packs provide only 21, so consider four. With $y=4-x$, cards require $8+3x\\ge15$, so x is at least three. Stickers require $20-3x\\ge12$, so x is at most two. Four packs cannot satisfy both."
+      ]
+    ],
+    "concepts": [
+      {
+        "name": [
+          "把文字翻成限制",
+          "Translate the rules"
+        ],
+        "example": [
+          "甲 3 乙 1 花 46 元，有 17 張卡紙和 11 張貼紙。費用和卡紙過關，貼紙還欠 1 張。這個反例也說明只檢查合計件數不足以判斷可行。",
+          "Three A and one B cost 46 and provide 17 cards and 11 stickers. Cost and card count pass, but one sticker is missing. A sufficient total item count alone cannot guarantee feasibility."
+        ],
+        "now": {
+          "prompt": [
+            "若需求改為至少 17 張卡紙及 13 張貼紙，預算 56 元。甲 2 乙 3 是否可行？把三項限制逐一寫出並核對。",
+            "Now require at least 17 cards and 13 stickers within a budget of 56. Check two A and three B against all three limits."
+          ],
+          "hint": [
+            "把三條限制的左邊各算一次。",
+            "Evaluate each left side separately."
+          ]
+        },
+        "later": {
+          "prompt": [
+            "租細桌每張坐 3 人、租金 8 元，大桌坐 5 人、租金 13 元。最多放 6 桌，要坐 24 人，預算 65 元。建立限制並核對 2 小 4 大。",
+            "Small tables seat three at a cost of 8. Large ones seat five for 13. Fit at most six tables, seat 24 and spend at most 65. Model the rules and check two small and four large."
+          ],
+          "hint": [
+            "桌數、座位及金額的單位各不同。",
+            "Tables, seats and cost have different units."
+          ]
+        },
+        "repair": {
+          "prompt": [
+            "每包 4 張，最少要 13 張。列出不等式並找最少整包數。",
+            "Four sheets come in a pack. Model a need for at least 13 and find the minimum pack count."
+          ],
+          "hint": [
+            "不可拆包。",
+            "Only whole packs are available."
+          ]
+        },
+        "stretch": {
+          "prompt": [
+            "一場表演有 45 人，四人桌和六人桌各可租任意多張。能否剛好坐滿？若容許空位，最少空幾個？展示一個配置。",
+            "Can 45 guests exactly fill tables of four and six? With empty seats allowed, minimise them and exhibit an arrangement."
+          ],
+          "hint": [
+            "所有桌的總座位有甚麼共同性質？",
+            "What do all possible seat totals have in common?"
+          ]
+        }
+      },
+      {
+        "name": [
+          "比較可行方案",
+          "Compare feasible plans"
+        ],
+        "example": [
+          "五包時，甲 2 乙 3 和甲 3 乙 2 都可行，費用分別是 54 和 56 元。因卡紙至少要 15 張，五包之中甲至少兩包。每把一包乙改為一包甲，費用就多 2 元。六包至少 60 元。結合四包不可能的推導，可知 54 元是全局最低。",
+          "With five packs, both (2,3) and (3,2) work, at 54 and 56 respectively. Reaching 15 cards with five packs requires at least two A. Replacing a B with an A adds 2. Six packs cost at least 60. Together with the four-pack contradiction this proves 54 is the minimum."
+        ],
+        "now": {
+          "prompt": [
+            "若甲改售 9 元而乙仍為 10 元，需求不變。找出最平組合及費用，說明有否漏掉更佳方案。",
+            "If A now costs 9 and B still costs 10, keep the same needs. Find the cheapest order and explain why nothing better was missed."
+          ],
+          "hint": [
+            "找出五包中可用的最大甲包數，另檢查六包的下界。",
+            "Bound the number of A packs among five and check the six-pack cost floor."
+          ]
+        },
+        "later": {
+          "prompt": [
+            "三條路線的車費與車程（元，分鐘）為甲 (9,32)、乙 (14,21)、丙 (11,24)。最多坐 25 分鐘時選最便宜的一條。若限時變 22 分鐘呢？",
+            "Routes A, B and C have (fare, minutes) of (9,32), (14,21) and (11,24). Minimise fare with a 25-minute limit. What changes with 22 minutes?"
+          ],
+          "hint": [
+            "每次先剔除超時路線。",
+            "Remove late routes before comparing fares."
+          ]
+        },
+        "repair": {
+          "prompt": [
+            "甲花 10 元可供 6 人，乙花 12 元可供 8 人。只可選一款，至少要供 7 人。選哪款？",
+            "Option A costs 10 and serves six. B costs 12 and serves eight. Choose one to serve at least seven."
+          ],
+          "hint": [
+            "先看人數。",
+            "Check head count first."
+          ]
+        },
+        "stretch": {
+          "prompt": [
+            "單價 2 元的筆最少買 10 支，另一款每支 3 元可散買。只可選一款。需求為正整數 n，容許多買。需求由多少起第一款較便宜？",
+            "Pens at 2 each require an order of at least ten. Pens at 3 are sold singly. Pick one type, allowing extras. From which positive integer demand n is the first type cheaper?"
+          ],
+          "hint": [
+            "分開不足十支和至少十支兩種情況。",
+            "Separate orders below ten from larger ones."
+          ]
+        }
+      }
+    ],
+    "capstone": {
+      "prompt": [
+        "校際活動可租 A 車（12 座、90 元）和 B 車（20 座、140 元），最多 3 輛，預算 380 元。現有 32 人，可能多來 5 人。比較按已確認人數節省租金與按最多人數預留座位兩個方案。列出可行組合，說明臨界人數，向負責人建議何時改訂。模擬數據，假設座位全部可用。",
+        "A school event can rent van A (12 seats, 90) and B (20 seats, 140). Hire at most three, spending at most 380. There are 32 confirmed and up to five more. Compare minimising rent for confirmed riders with reserving for the highest turnout. List feasible combinations, identify turnout thresholds and advise when to change a booking. Simulated data, all seats usable."
+      ],
+      "hint": [
+        "畫出 0 至 3 輛的組合表，保留每一列的座位及成本。",
+        "Tabulate fleets of zero to three vehicles with seats and cost."
+      ]
+    },
+    "code": "# 試一張訂單 / Try one order\nx = 3\ny = 1\nprint(\"Cards\", 5*x + 2*y)\nprint(\"Stickers\", 2*x + 5*y)\nprint(\"Cost\", 12*x + 10*y)",
+    "lab": [
+      "先手算一張訂單，再按執行。x 和 y 右方是包數，星號表示乘法。把 x 改成 1、y 改成 4，檢查哪項限制失效。",
+      "Work out an order on paper, then run it. The numbers assigned to x and y count packs. An asterisk means multiplication. Try x = 1 and y = 4. Which rule fails?"
+    ],
+    "check": [
+      "我有沒有列出每個未知量的單位、取值範圍、所有限制及比較準則？有甚麼證據排除更便宜的組合？",
+      "Have I stated the units, domain, constraints and criterion? What rules out a cheaper combination?"
+    ]
+  },
+  {
+    "id": "1.3",
+    "title": [
+      "用反例修正假設",
+      "Revising assumptions with counterexamples"
+    ],
+    "lead": [
+      "兩班在不同日子各有 12 人到圖書館借書，每人借一本。每天開始時服務枱前沒有其他人，服務枱每分鐘最多借出 4 本。有人預言兩班都能在三分鐘內完成。你願意打賭嗎？",
+      "On separate days, two classes each send twelve readers to borrow one book each. The library desk starts empty and can handle four loans per minute. Someone predicts both groups will finish in three minutes. Would you take that bet?"
+    ],
+    "explore": [
+      "拿十二枚棋子。第一輪把全部放在起點，第二輪只在第三分鐘開始時放下。每分鐘最多拿走四枚。記錄每輪第三分鐘後剩下的數量。哪一個細節推翻了預言？",
+      "Use twelve counters. In round one, put all of them out at the start. In round two, put them out only at the start of minute three. Remove up to four per minute. Record the amount left after minute three. What detail defeats the prediction?"
+    ],
+    "theory": [
+      [
+        "模型把現實簡化成可以推理的關係。列假設時附上一個檢查辦法。例如「一直有人排隊」可以用每分鐘服務前的隊長核對。「每分鐘服務四人」和「每分鐘最多服務四人」意思不同。",
+        "A model simplifies reality into relationships we can reason about. Give each assumption a test. For example, check the queue before service each minute to see if demand is always present. Serving four and being able to serve up to four are different."
+      ],
+      [
+        "要否定「所有情況都成立」，只需一個符合已知條件、結果卻不同的例子。修正有兩條路。可縮小主張，限定到達時間。也可加入狀態，逐分鐘記錄尚未服務人數。",
+        "One case that meets the stated conditions but contradicts the conclusion refutes a universal claim. Either narrow the claim by specifying arrival times or add a state variable and track the number still waiting each minute."
+      ],
+      [
+        "把每分鐘到達人數加到舊隊伍，服務現場人數與容量兩者中較少的一個。沒用的服務機會不能存到下一分鐘。這是一個離散模型。若改研究水位，可能要表示連續的變化。選擇跟問題和量度精度有關。",
+        "Add arrivals to the current queue. Serve the smaller of available people and capacity. Idle service cannot be banked. This model is discrete. A water level may instead call for continuous change. The question and measurement resolution guide the choice."
+      ]
+    ],
+    "proof": [
+      [
+        "若第一分鐘已到齊，三次各服務四人，沒有剩餘。若第三分鐘才到齊，前兩次服務量為零，第三次只可服務四人，留下八人。總人數與總容量相同，結果卻不同，故只看總量無法保證準時完成。",
+        "When all arrive initially, three batches of four clear the queue. If all arrive in minute three, the first two services handle zero and the last handles four. Eight remain. Equal totals and capacity give different outcomes, so totals cannot guarantee completion."
+      ]
+    ],
+    "concepts": [
+      {
+        "name": [
+          "尋找反例",
+          "Find a counterexample"
+        ],
+        "example": [
+          "有人聲稱「平均每天借出 5 本，所以每天備 5 本就夠」。兩天需求分別是 0、10 本，平均正好 5 本。若每天開門只有 5 本且不調撥，第二天欠 5 本。要保證每天足夠，須檢查每天需求的上界。",
+          "“Five loans a day on average means five copies suffice each day.” Demands zero and ten average five. If exactly five are available at opening each day and no transfers occur, day two is short by five. A daily guarantee requires a demand bound."
+        ],
+        "now": {
+          "prompt": [
+            "一台機每節最多掃描 6 張。有人說三節共來 15 張必能掃完。構造一個可完成和一個不可完成的到達序列。各節先到達再掃描。",
+            "A scanner handles at most six pages per session. Someone claims all 15 pages must be processed in three sessions. Give one arrival sequence that works and one that fails. Arrivals precede service."
+          ],
+          "hint": [
+            "把工作盡量集中到最後。",
+            "Move work towards the end."
+          ]
+        },
+        "later": {
+          "prompt": [
+            "每個箱子可裝 10 kg。三件不可拆的物品合計 18 kg，而且每件不超過 10 kg。是否一定放得入兩箱？",
+            "Each crate holds 10 kg. Three indivisible items weigh 18 kg altogether and no item exceeds 10 kg. Must two crates suffice?"
+          ],
+          "hint": [
+            "想想是否任意兩件都無法放在一起。",
+            "Could every pair be too heavy?"
+          ]
+        },
+        "repair": {
+          "prompt": [
+            "兩次分數平均 70 分是否表示每次都達 60 分？用整數分數說明。",
+            "Does a mean of 70 on two tests guarantee at least 60 on both? Use integer scores."
+          ],
+          "hint": [
+            "兩次總分固定。",
+            "Keep the sum fixed."
+          ]
+        },
+        "stretch": {
+          "prompt": [
+            "三個時段各可服務 4 人，共到 12 人，先到達後服務。求一個同時涉及最後一段和最後兩段到達量的條件，保證全部完成，並解釋必要性。",
+            "Capacity is four per period for three periods, with twelve arrivals in total before service. Give conditions on arrivals in the last period and the last two periods that guarantee completion. Explain why they are necessary."
+          ],
+          "hint": [
+            "最後才到的人可用幾次服務？",
+            "How many service opportunities remain for late arrivals?"
+          ]
+        }
+      },
+      {
+        "name": [
+          "檢驗修正後的規則",
+          "Test the revised rule"
+        ],
+        "example": [
+          "三分鐘到達量為 2、7、3，每分鐘最多服務 4 人。首分鐘剩 0 人，第二分鐘剩 3 人，第三分鐘先有 6 人再剩 2 人。服務量 2、4、4，加上剩餘 2 人正好是 12 人。這是守恆檢查。",
+          "Arrivals are 2, 7 and 3, with capacity four each minute. Zero remain after minute one and three after minute two. Six are present before the final service and two remain. The ten served plus two waiting equal all twelve arrivals. This checks conservation."
+        ],
+        "now": {
+          "prompt": [
+            "改用到達量 5、0、7，仍每分鐘最多服務 4 人。寫出每分鐘末的隊長和總服務量，核對守恆。",
+            "Use arrivals 5, 0 and 7 at a capacity of four per minute. Report each ending queue and total served, then check conservation."
+          ],
+          "hint": [
+            "上一分鐘剩下的人會去哪裏？",
+            "Carry over anyone left waiting."
+          ]
+        },
+        "later": {
+          "prompt": [
+            "文印室每日先收到新訂單，再印最多 9 份。首日開門已欠 3 份，兩日新單 8、6 份。用表格核對待印數，指出漏掉初值的影響。",
+            "A print room receives new orders then prints up to nine each day. Three are pending initially and eight and six arrive over two days. Check the backlog in a table. What happens if the initial value is omitted?"
+          ],
+          "hint": [
+            "即使最後剩餘相同，也要檢查途中。",
+            "Check intermediate values even if the final result agrees."
+          ]
+        },
+        "repair": {
+          "prompt": [
+            "早上餘 2 件，新增 3 件，完成 4 件。有人報稱餘 2 件。如何找錯？",
+            "Two jobs were pending, three arrived and four finished. A report says two remain. How can you test it?"
+          ],
+          "hint": [
+            "畫兩欄記錄來源和去向。",
+            "Track inputs and destinations."
+          ]
+        },
+        "stretch": {
+          "prompt": [
+            "到達量 1、4，每段最多服務 3 人。比較先服務再到達和先到達再服務。兩種都守恆，哪一項現場記錄可判斷用哪一種？",
+            "Arrivals are one and four with capacity three. Compare service before arrivals with service after arrivals. Both conserve people. What observation could distinguish them?"
+          ],
+          "hint": [
+            "記錄首位到達者何時獲服務。",
+            "Track the first arrival’s service time."
+          ]
+        }
+      }
+    ],
+    "capstone": {
+      "prompt": [
+        "學校在三個時段派發樂器。三段開始時分別到達 2、7、3 人。每人領一件，無人放棄。兩個排班的容量分別為 A (4,4,4) 和 B (2,5,5)。比較只看總量及逐段排隊兩種方法，按末段餘下人數、再按每段末隊長總和決定排班。另測提早到達 (6,4,2)，寫一段有條件的建議。數據為模擬。",
+        "A school lends instruments over three periods. At the start of each period 2, 7 and 3 people arrive. Each collects one instrument. Nobody leaves early. Staffing gives capacities A (4,4,4) or B (2,5,5). Compare an aggregate prediction with a stepwise queue. Minimise the final queue, breaking ties by the sum of ending queues. Test earlier arrivals (6,4,2) too. Make a conditional recommendation. Data are simulated."
+      ],
+      "hint": [
+        "另列每一段的實際派發量。",
+        "Add a column for actual handouts in each period."
+      ]
+    },
+    "code": "# 先到達，後服務 / Arrivals before service\nfirst = max(0, 2 - 4)\nsecond = max(0, first + 7 - 4)\nthird = max(0, second + 3 - 4)\nprint(\"After each minute\", first, second, third)\nprint(\"xy\", 1, first)\nprint(\"xy\", 2, second)\nprint(\"xy\", 3, third)",
+    "lab": [
+      "max 取兩個數中較大的一個。按執行，圖的橫軸為分鐘，縱軸為隊長。保持三個到達數之和不變，將首分鐘一人改到末分鐘到達，先預測哪一點會改變。",
+      "max takes the larger of two numbers. Run the example. The graph shows queue size against minute. Keep total arrivals fixed but move one arrival from the first to the last minute. Predict which point changes."
+    ],
+    "check": [
+      "我能否寫出反例、指出原先遺漏的條件，並用另一組輸入檢查修正是否有用？",
+      "Can I give a counterexample, name the missing assumption and check the revision on fresh inputs?"
+    ]
+  }
+]

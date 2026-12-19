@@ -1,6 +1,7 @@
 ---
 import Shell from '../components/Shell.astro'
 import Pair from '../components/Pair.astro'
+import {old,anchor} from '../lib/foundation.mjs'
 import {byId,pages,url,link,opt,index,collections,lessons} from '../lib/course.mjs'
 export function getStaticPaths(){return pages}
 const l=byId[Astro.props.id], {id,book,group,section,chapter}=l
@@ -27,6 +28,7 @@ const labels=['模型與假設 · Model & assumptions','初稿或預測 · First
 <div id="station"/>
 <section id="read" class="panel">
 <Pair pair={l.lead}/>
+{old[id]&&<div class="see">新課程對照 · Find this topic in Foundations　{old[id].map(uid=><a href={anchor(uid)}>共同基礎 · Foundations {uid} ↗</a>)}</div>}
 {l.related.length>0&&<div class="see">延伸與先修 · Connections　{l.related.map(k=><a href={link(k)+'?from='+id}>{k}　{byId[k].title.join(' · ')} ↗</a>)}</div>}
 {book&&<details><summary>原有學習目標 · Original learning goals</summary><Pair pair={[book.objectives['zh-Hant'].join('、'),book.objectives.en.join(' · ')]}/></details>}
 {l.checks&&<div class="checks"><h3>自主檢視 · Check for yourself</h3>{l.checks.map((x,i)=><label><input type="checkbox" data-check={i}/>{x.join(' · ')}</label>)}</div>}

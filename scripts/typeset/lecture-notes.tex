@@ -1,0 +1,41 @@
+% !TeX program = xelatex
+\documentclass[a4paper,11pt]{article}
+\usepackage{geometry,fancyhdr,needspace,fvextra,booktabs,hyperref}
+\geometry{top=25mm,bottom=23mm,left=21mm,right=21mm,headheight=16pt}
+@@SHARED@@
+\hypersetup{hidelinks}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{Ink}數學建模　/　MATHEMATICAL MODELING}
+\fancyhead[R]{\small\sffamily\color{Tone}LECTURE NOTES \quad \textbf{\ID}}
+\fancyfoot[L]{\sffamily\small\color{Tone}\LabLink}
+\fancyfoot[R]{\sffamily\small\color{Ink}\ID \quad / \quad \thepage}
+\renewcommand{\headrule}{\color{Tone}\hrule height .55pt}
+\raggedbottom
+\newcounter{topic}
+\newcounter{statement}
+\renewcommand{\theequation}{\ID.\arabic{equation}}
+\newcommand{\Pair}[2]{\par\noindent\begin{minipage}[t]{.455\linewidth}
+\raggedright\color{Coal}\fontsize{10.7}{17}\selectfont #1\par\end{minipage}\hfill
+\begin{minipage}[t]{.508\linewidth}\raggedright\color{Coal}\fontsize{10.9}{14.4}\selectfont #2\par\end{minipage}\par\vspace{2.4mm}}
+\newcommand{\Topic}[2]{\par\Needspace{36mm}\vspace{2mm}\refstepcounter{topic}{\sffamily\color{Ink}\large\bfseries\arabic{topic}\qquad #1\quad{\normalsize\mdseries #2}\par}\vspace{1.5mm}{\color{Rule}\hrule height .65pt}\vspace{3mm}}
+\newcommand{\Cue}[2]{\par\Needspace{23mm}{\sffamily\color{Ink}\bfseries #1\quad\mdseries #2\par}\nobreak\vspace{1.6mm}}
+\newcommand{\Statement}[4]{\par\Needspace{34mm}\refstepcounter{statement}\vspace{1mm}\Cue{#1 \ID.\arabic{statement}}{#2}\Pair{#3}{#4}}
+\newcommand{\Defn}[2]{\Statement{定義}{Definition}{#1}{#2}}
+\newcommand{\Prop}[2]{\Statement{命題}{Proposition}{#1}{#2}}
+\newcommand{\Proof}[2]{\Cue{證明}{Proof}\Pair{#1}{#2 \hfill\(\square\)}}
+\newcommand{\Remark}[2]{\Cue{適用範圍與限制}{Scope and limitations}\Pair{#1}{#2}}
+\newcommand{\Caption}[2]{\par{\footnotesize\sffamily\color{Slate}圖 \ID\quad #1\quad /\quad #2\par}\vspace{2.2mm}}
+\newcommand{\Task}[3]{\par\Needspace{31mm}\vspace{2mm}{\color{Ink}\sffamily\textbf{#2} \, / \, #3\hfill {\small\texttt{#1}}\par}\nobreak\vspace{1mm}}
+\newcommand{\Hint}[3]{\par\Needspace{14mm}\noindent\begin{minipage}{.985\linewidth}\raggedright{\footnotesize\color{Ink}\texttt{#1}}\par\nobreak\vspace{.6mm}
+\begin{minipage}[t]{.455\linewidth}\raggedright\fontsize{9.6}{13.5}\selectfont #2\par\end{minipage}\hfill
+\begin{minipage}[t]{.508\linewidth}\raggedright\fontsize{9.9}{12.5}\selectfont #3\par\end{minipage}\end{minipage}\par\vspace{1.6mm}}
+\newcommand{\Source}[2]{\par\noindent{\small\color{Slate}#1\quad #2\par}}
+\newcommand{\Working}{\par\Needspace{27mm}\Cue{演算與修訂}{Working and revisions}\foreach \i in {1,2,3}{\vspace{6.5mm}{\color{Rule!75!white}\hrule height .35pt}}\par}
+\begin{document}
+{\sffamily\small\color{Tone}共同基礎　/　FOUNDATIONS \hfill STAGE \Stage \quad LECTURE \ID\par}
+\vspace{5mm}
+{\sffamily\LARGE\bfseries\color{Ink}\UnitName\par}
+\vspace{1.2mm}{\Large\color{Tone}\UnitEnglish\par}
+\vspace{4mm}
+@@BODY@@
+\end{document}

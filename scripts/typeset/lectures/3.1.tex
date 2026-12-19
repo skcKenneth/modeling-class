@@ -1,0 +1,15 @@
+\Pair{同一份資料可用來估計「有記錄者的平均」或「全體的平均」。兩個研究問題的分母不同。先決定估計對象，再決定哪些記錄可以合併。}{The same records can be used to estimate a mean among observed cases or a mean for the full group. These targets have different denominators. Specify the target before combining observations.}
+\Defn{以 $O$ 表示有記錄的事件集合，以 $M$ 表示有事件而欠缺讀數的集合。令 $n$ 與 $m$ 分別表示兩組大小。寫 $S=\sum_{i\in O}x_i$，意即把所有已知讀數相加。}{Let $O$ contain events with observed values and $M$ events known to exist but missing a measurement. Their sizes are $n$ and $m$. The notation $S=\sum_{i\in O}x_i$ adds the observed measurements.}
+\begin{equation}
+\bar{x}_{O}=\frac{S}{n}, \qquad
+\bar{x}=\frac{S+\sum_{i\in M}x_i}{n+m}.
+\end{equation}
+\Pair{此處假設 $n>0$，所有讀數均以相同單位量度同一變數。當 $m=0$，空集合的和取為零。}{Assume $n>0$ and common units for a single quantity. When $m=0$, the sum over an empty set is zero.}
+% DEVELOPMENT
+\Prop{若每個缺失讀數都可以在同一區間 $[L,U]$ 內獨立選取，則全體平均的最小可能區間如下。}{If each missing value may independently take any value in $[L,U]$, the tightest interval containing the full mean is}
+\begin{equation}
+\frac{S+mL}{n+m}\le\bar{x}\le\frac{S+mU}{n+m}.
+\end{equation}
+\Proof{逐項使用上下界，缺失總和介乎 $mL$ 和 $mU$。加上 $S$ 並除以正數 $n+m$，不等號方向不變。把所有缺失值同時取下界或上界，便可達到兩個端點。}{Summing the individual bounds places the missing total between $mL$ and $mU$. Adding $S$ and dividing by the positive $n+m$ preserves order. Setting all missing values to the same endpoint attains the respective bound.}
+\Pair{區間寬度是 $m(U-L)/(n+m)$。因此，即使已知讀數沒有誤差，遺漏比例也能決定結論的精度。若全部遺漏，仍能報告外加的上下界，但不能計算觀測平均。}{The interval width is $m(U-L)/(n+m)$. Even perfect recorded measurements leave uncertainty controlled by the fraction missing. With every reading missing we can state imposed bounds, but the observed mean is undefined.}
+\Remark{這是由假設推出的可行區間，沒有附加任何抽樣概率。換用另一個上界時，須同時交代新上界的依據。}{This is a feasible interval under stated assumptions. It has no sampling probability attached. A revised bound needs a documented justification.}

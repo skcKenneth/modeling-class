@@ -1,0 +1,118 @@
+{
+  "6.1": {
+    "predict": [
+      "速遞首末兩張收據決定一條直線，首張收據與原點決定另一條。先不看新收費，預測 4 公里時兩條線的報價相差多少元。",
+      "One line joins the first and last receipts. A second joins the first receipt to the origin. Before reading the new fee, predict the difference between their quotes at 4 km."
+    ],
+    "baseline": [
+      "原程式在 2 公里印出 `fit 5.5 e 1.5`。`xy` 是觀察點。新圖保留三個散點，再用兩條候選線預測另一張模擬收據。",
+      "The original code prints `fit 5.5 e 1.5` at 2 km. Each `xy` records an observation. The new plot keeps the three dots and uses two candidate lines to predict another simulated receipt."
+    ],
+    "control": "# 先鎖定兩條報價線，再讀取模擬收據 / Fix both rules before opening a simulated receipt\nnew_km = 4.0\nnew_fee = 11.0\nassert 0.5 <= new_km <= 6\nassert 0 <= new_fee <= 25",
+    "change": [
+      "固定新收據為 4 公里，把 `new_fee` 改成 12 元。先估計圖中哪些點或線會移動，再比較兩條線的絕對誤差。",
+      "Keep the new route at 4 km and set `new_fee` to 12. Predict which points or lines will move before comparing absolute errors."
+    ],
+    "compute": "# 只用原來的收據計算斜率 / Estimate slopes from original receipts only\nkm, fees = [1, 2, 3], [3, 7, 8]\nslope = (fees[-1] - fees[0]) / (km[-1] - km[0])\noffset = fees[0] - slope * km[0]\ndef endpoints(x):\n    return offset + slope*x\n\ndef proportional(x):\n    return fees[0]*x / km[0]\n\n# 檢查兩種構圖所指定的點 / Verify the defining points of both lines\nassert endpoints(1) == proportional(1) == 3\nassert endpoints(3) == 8 and proportional(0) == 0\nquotes = [endpoints(new_km), proportional(new_km)]\nprint(\"首末線及比例線 / Endpoints and proportional\", quotes)\nprint(\"絕對誤差 / Absolute errors\", [round(abs(new_fee - p), 3) for p in quotes])",
+    "plot": "route = [0, 1, 2, 3, max(3.2, new_km)]\nax.plot(route, [endpoints(x) for x in route], color=ink, label=\"Endpoint line\")\nax.plot(route, [proportional(x) for x in route], color=accent, linestyle=\"--\", label=\"Through origin\")\nax.scatter(km, fees, color=\"0.15\", s=44, zorder=3, label=\"Original receipts\")\nax.scatter([new_km], [new_fee], marker=\"*\", s=200, color=accent, edgecolors=\"0.2\", zorder=4, label=\"New receipt\")\nax.set(xlabel=\"Distance (km)\", ylabel=\"Fee (currency units)\")\nax.legend(ncol=2, loc=\"upper center\", bbox_to_anchor=(0.5, 1.27))",
+    "interpret": [
+      "預設原有收據涵蓋 1 至 3 公里。兩條線在 4 公里分別報 10.5 元及 12 元，對新收費 11 元的絕對誤差為 0.5 和 1 元。這一次是範圍外的檢查，只能說哪條線較接近這一張收據。",
+      "The default original receipts span 1 to 3 km. At 4 km the two quotes are 10.5 and 12, giving absolute errors of 0.5 and 1 against the new fee of 11. This single extrapolation test shows only which line is closer for that receipt."
+    ],
+    "pitfall": [
+      "新收據以星號標示。若把它加入 `km` 和 `fees` 才用最後一項求斜率，便已用這張收據改過模型。保留三個原始點，另設新輸入。",
+      "The star marks the new receipt. Appending it to `km` and `fees` before reading the last item would use it to alter the fitted rule. Keep the three original points and enter the new case separately."
+    ],
+    "challenge": [
+      "把路程設為 2.5 公里，求一個令兩條線絕對誤差相同的模擬收費，再改 `new_fee` 核對。這一次是內插還是外推？",
+      "Set the distance to 2.5 km. Find a simulated fee making both absolute errors equal and check it with `new_fee`. Is the prediction now interpolation or extrapolation?"
+    ]
+  },
+  "6.2": {
+    "predict": [
+      "三張模擬收據為 (1,3)、(2,7)、(3,8)。若只把中間一張增加 2 元，最小二乘斜率會變多少？若把這 2 元改加在最後一張，又會怎樣？",
+      "The simulated receipts are (1,3), (2,7) and (3,8). Predict the change in least-squares slope when adding 2 to the middle fee. What if the same increase goes to the last fee instead?"
+    ],
+    "baseline": [
+      "原程式印出 `a b 1.0 2.5` 和 `S 1.5`。三個中心化距離為 −1、0、1 公里。這次固定距離，分別測試不同位置的同額修訂。",
+      "The original code reports `a b 1.0 2.5` and `S 1.5`. The three centred distances are −1, 0 and 1 km. Keep distances fixed and apply identical fee revisions at different positions."
+    ],
+    "control": "# 修訂幅度和比較位置，以 0 表示首項 / Revision range and position, starting at index zero\nmax_revision = 2\nother_index = 2\nassert isinstance(max_revision, int) and 1 <= max_revision <= 3\nassert isinstance(other_index, int) and other_index in (0, 2)",
+    "change": [
+      "把 `other_index` 從 2 改為 0，保持同一組調整額。先預測斜率對修訂的反應方向會否改變。",
+      "Change `other_index` from 2 to 0 with the same revisions. Predict whether the direction of the slope response will change."
+    ],
+    "compute": "# 分開重擬，每次都由原收據開始 / Refit from the original fees for each revision\ndistances = [1, 2, 3]\ndef revised_fit(index, amount):\n    y = [3, 7, 8]\n    y[index] += amount\n    mx, my = sum(distances)/3, sum(y)/3\n    u = sum((x - mx)**2 for x in distances)\n    v = sum((x - mx)*(fee - my) for x, fee in zip(distances, y))\n    b = v/u\n    a = my - b*mx\n    # 核對兩個殘差等式 / Check both residual identities\n    errors = [fee - a - b*x for x, fee in zip(distances, y)]\n    assert abs(sum(errors)) < 1e-10\n    assert abs(sum(x*e for x, e in zip(distances, errors))) < 1e-10\n    return a, b\n\nrevisions = list(range(-max_revision, max_revision + 1))\nmiddle_slopes = [revised_fit(1, r)[1] for r in revisions]\nother_slopes = [revised_fit(other_index, r)[1] for r in revisions]\nfor i in [1, other_index]:\n    a, b = revised_fit(i, max_revision)\n    print(\"公里 / km\", distances[i], \"截距與斜率 / a and b\", round(a, 4), round(b, 4))",
+    "plot": "ax.plot(revisions, middle_slopes, **series(0), label=\"Change fee at 2 km\")\nax.plot(revisions, other_slopes, **series(1), label=f\"Change fee at {distances[other_index]} km\")\nax.set(xlabel=\"Fee revision (currency units)\", ylabel=\"Slope (currency units / km)\", xticks=revisions)\nax.legend(ncol=2, loc=\"upper center\", bbox_to_anchor=(0.5, 1.18))",
+    "interpret": [
+      "預設加 2 元時，改中間收據的斜率仍是每公里 2.5 元，改最後一張則增至 3.5 元。中間點的中心化距離為零，雖然斜率不變，截距仍會改變。這個結論依賴目前的距離位置。",
+      "Adding two to the middle fee leaves the default slope at 2.5 per km. Adding it to the last fee raises the slope to 3.5 per km. The middle centred distance is zero, but the intercept still changes. This behaviour depends on the current distance positions."
+    ],
+    "pitfall": [
+      "把 `y = [3, 7, 8]` 留在函式內，確保各次修訂獨立。`[1]` 取得回傳的第二個值，即斜率。報告斜率時要寫每公里的金額。",
+      "Keep `y = [3, 7, 8]` inside the function so each revision starts fresh. The index `[1]` extracts the second returned value, the slope. Report currency per kilometre."
+    ],
+    "challenge": [
+      "將 `max_revision` 設為 3，分別測試首末兩張。找出何時截距成為負數。用圖上的斜率和三張收據的新平均解釋，為甚麼不能直接把截距當作真實起步費。",
+      "Set `max_revision` to 3 and test both ends. Find when the intercept becomes negative. Use the plotted slope and the revised mean to explain why the intercept needs evidence before being interpreted as a real starting fee."
+    ]
+  },
+  "6.3": {
+    "predict": [
+      "模擬注水量在 0、1、2 小時分別是 0、4、4 升。兩端讀數一樣的第二小時內，二次式最多比已知終值高多少升？",
+      "Simulated cumulative inflow at hours 0, 1 and 2 is 0, 4 and 4 litres. During the second hour, when the endpoint readings agree, how far above the final reading does the quadratic rise?"
+    ],
+    "baseline": [
+      "原程式在 1.5 小時印出 `xy 1.5 4.5` 和 `line 4 gap 0.5`。兩種插值都穿過三個節點。這次改變末次讀數，再檢查累計量有沒有倒退。",
+      "At 1.5 hours the original code prints `xy 1.5 4.5` and `line 4 gap 0.5`. Both interpolants pass through all three nodes. Change the final reading and check whether a cumulative total ever falls."
+    ],
+    "control": "# 已知首兩次讀數為 0 和 4 升 / First two readings are 0 and 4 litres\nfinal_litres = 4.0\nper_hour = 8\nassert 4 <= final_litres <= 8\nassert isinstance(per_hour, int) and 1 <= per_hour <= 40",
+    "change": [
+      "先保持 `per_hour = 8`，將 `final_litres` 增至 6。預測二次曲線在最後半小時是上升還是下降。",
+      "Keep `per_hour = 8` and increase `final_litres` to 6. Predict whether the quadratic rises or falls in the final half hour."
+    ],
+    "compute": "# 先用 4t 穿過首兩點，再加一項只改變末點 / Start with 4t and correct the final node\nadjustment = (final_litres - 8) / 2\ntimes = [j/per_hour for j in range(2*per_hour + 1)]\nsegments = [4*t if t <= 1 else 4 + (final_litres-4)*(t-1) for t in times]\ncurve = [4*t + adjustment*t*(t-1) for t in times]\n# t(t-1) 在首兩點為零，在末點為 2 / The correction factor is 0, 0 and 2 at the nodes\nfor j, known in enumerate([0, 4, final_litres]):\n    assert abs(segments[j*per_hour] - known) < 1e-10\n    assert abs(curve[j*per_hour] - known) < 1e-10\nassert all(v >= u for u, v in zip(segments, segments[1:]))\ndrops = sum(v < u - 1e-10 for u, v in zip(curve, curve[1:]))\n# 末端斜率來自平方項的導數 / Differentiate the quadratic for the endpoint slope\nend_slope = 4 + 3*adjustment\nprint(\"下降格數 / Falling steps\", drops)\nprint(\"取樣最高點高出末值 / Sampled excess (L)\", round(max(curve) - final_litres, 5))\nprint(\"末端斜率 / Final slope (L/h)\", round(end_slope, 5))",
+    "plot": "ax.plot(times, segments, **series(0), label=\"Linear segments\")\nax.plot(times, curve, **series(1), label=\"Quadratic samples\")\nax.scatter([0, 1, 2], [0, 4, final_litres], color=\"0.15\", s=42, zorder=4, label=\"Readings\")\nax.set(xlabel=\"Time (h)\", ylabel=\"Cumulative inflow (L)\", xticks=[0, 0.5, 1, 1.5, 2])\nax.legend(ncol=3, loc=\"upper center\", bbox_to_anchor=(0.5, 1.18))",
+    "interpret": [
+      "預設二次式在 1.5 小時達到 4.5 升，然後四個小步都下降，末端斜率為每小時 −2 升。累計注入量只記流入，故這條曲線不適合。逐段直線在第二小時保持 4 升。",
+      "The default quadratic reaches 4.5 litres at 1.5 hours, then falls for four sampled steps. Its final slope is −2 litres per hour. Cumulative inflow counts only incoming water, so the declining curve is unsuitable. The segments hold at four litres throughout the second hour."
+    ],
+    "pitfall": [
+      "`zip(curve, curve[1:])` 配對相鄰讀數。沒有錄得下降只表示取樣點通過檢查。讀數太疏時，兩點中間的反常變化仍可能被漏掉。",
+      "The call `zip(curve, curve[1:])` pairs adjacent readings. A zero decline count means only that the sampled points passed. Sparse samples can miss reversals between them."
+    ],
+    "challenge": [
+      "保持末值 4 升，分別試 `per_hour = 1` 和 16。為何取樣圖及下降格數不同，末端斜率卻相同？把判斷連到「過節點」和「符合情境」兩項要求。",
+      "Keep the final reading at 4 L. Try `per_hour = 1` and 16. Why do the plotted samples and decline count change while the final slope stays fixed? Evaluate both agreement at nodes and consistency with cumulative inflow."
+    ]
+  },
+  "6.4": {
+    "predict": [
+      "若模擬十張收據中有八張是 4 公里、兩張是 5 公里，舊報價 3x 和訓練線 1 + 2.5x 哪個 MAE 較小？先沿用每種路程各一張的收費。",
+      "Suppose eight of ten simulated receipts cover 4 km and two cover 5 km. Predict which has smaller MAE, the old quote 3x or the trained line 1 + 2.5x. Reuse the single fee observed at each distance."
+    ],
+    "baseline": [
+      "原程式對兩張留出單各給一半權重。訓練線的殘差為 1、−0.5 元，`MAE 0.75`。現在鎖定報價公式，只改兩種路程的模擬佔比。",
+      "The original code assigns half the weight to each held-out case. Trained residuals are 1 and −0.5 in currency units, with `MAE 0.75`. Freeze both quotes and vary the simulated share of the two route types."
+    ],
+    "control": "# 假設每種路程收費固定 / Use one assumed fee per distance\nfee_4km = 12.0\nfee_5km = 13.0\nshort_count = 8\nassert 8 <= fee_4km <= 16 and 10 <= fee_5km <= 18\nassert isinstance(short_count, int) and 0 <= short_count <= 10",
+    "change": [
+      "先把 `short_count` 改為 5，核對原例。再還原為 8，只把 `fee_5km` 增加 1 元。預測哪條線在 5 公里處的絕對誤差會變。",
+      "First set `short_count` to 5 to recover the original mix. Restore it to 8 and increase only `fee_5km` by one. Predict which rule changes its absolute error at 5 km."
+    ],
+    "compute": "# 每個長度各用一個留出案例，按份額重算 / Reweight two fixed holdout cases\ndef mix_scores(model):\n    e4 = abs(fee_4km - model(4))\n    e5 = abs(fee_5km - model(5))\n    scores = []\n    for n in range(11):\n        score = (n*e4 + (10-n)*e5) / 10\n        # 逐張重算，核對加權式 / Rebuild the ten terms to check the weighted expression\n        replay = [e4]*n + [e5]*(10-n)\n        assert len(replay) == 10 and abs(sum(replay)/10 - score) < 1e-10\n        scores.append(score)\n    return scores\n\ndef old_quote(x):\n    return 3*x\n\ndef trained_quote(x):\n    return 1 + 2.5*x\n\nold_scores = mix_scores(old_quote)\nfit_scores = mix_scores(trained_quote)\nprint(\"短程張數 / Short trips\", short_count)\nprint(\"兩個 MAE / Old and trained MAE\", round(old_scores[short_count], 4), round(fit_scores[short_count], 4))",
+    "plot": "shares = [n*10 for n in range(11)]\nax.plot(shares, old_scores, **series(0), label=\"Old quote\")\nax.plot(shares, fit_scores, **series(1), label=\"Trained quote\")\nax.axvline(short_count*10, linestyle=\":\", color=\"0.35\", label=\"Selected mix\")\nax.set(xlabel=\"Share of 4 km orders (%)\", ylabel=\"MAE (currency units)\", xticks=shares)\nax.legend(ncol=3, loc=\"upper center\", bbox_to_anchor=(0.5, 1.18))",
+    "interpret": [
+      "預設短程佔 80% 時，舊報價的 MAE 為 0.4 元，訓練線為 0.9 元，與等權時的排名相反。兩條線在 60% 處相遇。整張圖只用了兩個留出案例，重複權重並沒有帶來八張新的實測收據。",
+      "At the default 80% share the old MAE is 0.4 and the trained MAE is 0.9, reversing their equal-weight ranking. The lines meet at 60%. The entire plot reuses two holdout cases. Reweighting adds no new observations."
+    ],
+    "pitfall": [
+      "`[e4]*n` 把同一個絕對誤差重複 n 次。這只是檢查權重的算術。若想估計真正的路程分布或收費波動，必須另收新資料。",
+      "The expression `[e4]*n` repeats a single absolute error n times. It checks the weighting arithmetic. Estimating the true route mix or variation in fees requires new observations."
+    ],
+    "challenge": [
+      "將 `fee_4km` 改為 11 元，保持 5 公里收費 13 元。圖上還有交點嗎？先比較每種路程的誤差，再解釋為甚麼混合比例有時能改變選擇，有時不能。",
+      "Set `fee_4km` to 11 and keep the 5 km fee at 13. Do the lines still meet? Compare errors at each distance and explain when a change of mix can affect the choice."
+    ]
+  }
+}

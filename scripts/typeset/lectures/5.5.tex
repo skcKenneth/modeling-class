@@ -1,0 +1,18 @@
+\Pair{當兩個設計量受一條等式約束，可先問其中一個量能否由另一個量唯一還原。這個步驟叫作消元。另一個問題是電腦只檢查有限個設計時，最好的測試結果離真正最優值有多遠。}{When two design variables satisfy an equality, ask whether one can be recovered uniquely from the other. This step is elimination. A separate question concerns how close the best of finitely many trials is to the true optimum.}
+\Defn{設 $F$ 為可行設計的集合，$G\subseteq F$ 為實際測試的非空有限集合。最小化成本時，$m_G$ 是已試成本中的最小值。若全域最小值 $m$ 存在，稱 $m_G-m$ 為這次搜尋的最優值差距。}{Let $F$ denote feasible designs and $G\subseteq F$ the nonempty finite set of tested designs. For a cost minimisation, $m_G$ is the smallest tested cost. If a global minimum $m$ exists, the optimality gap of the search is $m_G-m$.}
+\begin{equation}
+ m=\min_{z\in F}C(z)\le\min_{z\in G}C(z)=m_G,\qquad
+ \max_{z\in G}A(z)\le\max_{z\in F}A(z).
+\end{equation}
+\Pair{理由是每個測試點都是真正容許的設計。若忽略了高度上限或用了負長度，這個包含關係便失去保障。比較連續解與規格表之前，應先驗證每個候選符合相同條件。}{Every test point must be a genuinely admissible design. Ignoring a height limit or allowing negative lengths can break this inclusion. Check candidates against the same constraints before comparing continuous and catalogue solutions.}
+% DEVELOPMENT
+\Prop{考慮密封圓柱，容量 $V>0$ 固定，各面每單位面積同價。令 $s=(V/(2\pi))^{1/3}$。在所有正半徑中，唯一最省面積的半徑為 $s$，相應高度為 $2s$。}{Consider a closed cylinder of prescribed volume $V>0$ with equal material cost per unit area on every face. Put $s=(V/(2\pi))^{1/3}$. Among all positive radii, the unique area minimiser is $s$, with corresponding height $2s$.}
+\Cue{以精確差值證明}{Proof by an exact difference}
+\Pair{由 $V=2\pi s^3$，半徑取 $s$ 時的高度是 $V/(\pi s^2)=2s$，總面積為 $6\pi s^2$。把任意正半徑的面積減去此值，再乘 $r$ 通分。}{Since $V=2\pi s^3$, the height at $s$ is $V/(\pi s^2)=2s$ and the area is $6\pi s^2$. Subtract this area from that at any positive radius and use $r$ as a common denominator.}
+\begin{align}
+ S(r)-S(s)&=2\pi r^2+4\pi s^3/r-6\pi s^2\\
+ &=\frac{2\pi}{r}\big(r^3-3s^2r+2s^3\big)\\
+ &=\frac{2\pi}{r}(r-s)^2(r+2s).
+\end{align}
+\Pair{因 $r,s$ 都是正數，除平方項外各因子都嚴格為正。故差值必非負，且只在 $r=s$ 時消失。此式還能直接算出採用某個市售半徑多花多少面積。}{Both $r$ and $s$ are positive. Every factor except the square is strictly positive. The difference is nonnegative and vanishes only at $r=s$. The identity also quantifies the extra material needed for any available radius. \hfill\(\square\)}
+\Remark{若半徑須落在 $[L,U]$ 且 $L>0$，先查 $s$ 是否在內。若在外，下文導數的符號可以決定應取哪個端點。若直接比較相鄰規格，除平方項外的因子亦隨 $r$ 改變。}{For a radius constrained to $[L,U]$ with $L>0$, first check membership of $s$. If it is outside, the derivative sign below selects the endpoint. When comparing neighbouring manufactured sizes, remember that the factors outside the square vary with $r$ as well.}

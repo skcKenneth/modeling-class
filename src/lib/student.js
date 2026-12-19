@@ -1,8 +1,10 @@
+import {journal} from './task-journal.js'
 const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)]
 const {id,flavor}=$('.lesson').dataset, code=$('#code'),original=code.value, param=$('#p'),notes=all('.note'),checks=all('[data-check]'),run=$('#run'),stop=$('#stop'),result=$('#result'),chart=$('#chart'),slider=$('#slider'),sides=$('#sides')
 const key='mc:v1:'+id, routes=JSON.parse($('#routes').textContent),from=new URLSearchParams(location.search).get('from')
 if(Object.hasOwn(routes,from)){const a=$('#return');a.href=routes[from]+'#example';a.hidden=false;a.textContent='↩ 返回 · Return '+from}
 let timeout,worker,slide=0,mode,valid=true
+const work=journal({code,save,stale})
 const slides=all('article')
 function show(i){
  slide=Math.max(0,Math.min(i,slides.length-1))
@@ -13,6 +15,7 @@ function show(i){
 function choose(m,scroll=true){
  if(!['read','present','lab'].includes(m))m='read'
  mode=m
+ work?.display(m)
  all('.panel').forEach(s=>s.hidden=s.id!==m)
  all('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mode===m)))
  if($('#viz'))$('#'+m+'viz').append($('#viz'))
@@ -27,7 +30,7 @@ document.addEventListener('keydown',e=>{
  if(e.key==='Escape')$('#present').classList.remove('big')
  if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();show(slide+(e.key==='ArrowRight'?1:-1))}
 })
-function snapshot(){return {format:'modeling-class/1',id,code:code.value,notes:notes.map(n=>n.value),checks:checks.map(c=>c.checked),p:param?.value,sides:sides?.value}}
+function snapshot(){return {format:'modeling-class/1',id,code:code.value,notes:notes.map(n=>n.value),checks:checks.map(c=>c.checked),p:param?.value,sides:sides?.value,work:work?.snapshot()}}
 function save(){try{localStorage.setItem(key,JSON.stringify(snapshot()));$('#save').textContent='已儲存 · Saved'}catch{$('#save').textContent='請下載備份 · Download a backup'}}
 function finish(kill=true){
  clearTimeout(timeout)
@@ -88,11 +91,17 @@ $('#reset').onclick=()=>{code.value=original;code.oninput()}
 notes.concat(checks).forEach(n=>n.oninput=save)
 function restore(s){
  if(!s||s.id!==id||s.format!=='modeling-class/1'||typeof s.code!=='string'||!Array.isArray(s.notes)||!Array.isArray(s.checks))throw Error()
+ work?.restore(s.work)
  code.value=s.code
  notes.forEach((n,i)=>n.value=s.notes[i]||'');checks.forEach((c,i)=>c.checked=s.checks[i]===true)
  stale();sync()
 }
-try{localStorage.setItem('mc:v1:last',JSON.stringify({title:id+' '+$('h1').firstChild.textContent,path:location.pathname}));if(localStorage.getItem(key))restore(JSON.parse(localStorage.getItem(key)))}catch{}
+try{
+ const last=JSON.stringify({title:id+' '+$('h1').firstChild.textContent,path:location.pathname})
+ localStorage.setItem('mc:v1:last',last)
+ if(work)localStorage.setItem('mc:foundation:last',last)
+ if(localStorage.getItem(key))restore(JSON.parse(localStorage.getItem(key)))
+}catch{$('#save').textContent='請檢查本機儲存或備份 · Check local storage or your backup'}
 $('#upload').onchange=async e=>{const f=e.target.files[0];if(!f)return
  try{if(f.size>2000000)throw Error();const s=JSON.parse(await f.text());if(s.id!==id)throw Error()
  if(confirm('取代本課草稿？ Replace this lesson draft?')){restore(s);save()}}
@@ -121,7 +130,7 @@ stop.onclick=()=>{finish();result.textContent='已停止 · Stopped'}
 all('[data-down]').forEach(b=>b.onclick=()=>{
  const ext=b.dataset.down
  const lines=s=>s.match(/.*\n|.+$/g)||[]
- const md='# '+id+' '+$('h1').innerText+'\n\n'+notes.map(n=>'## '+n.parentNode.firstChild.textContent+'\n\n'+n.value).join('\n\n')
+ const md='# '+id+' '+$('h1').innerText+'\n\n'+notes.map(n=>'## '+n.parentNode.firstChild.textContent+'\n\n'+n.value).join('\n\n')+(work?'\n\n'+work.report():'')
  const file=({py:code.value,json:JSON.stringify(snapshot(),null,2),md:md+'\n\n~~~python\n'+code.value+'\n~~~\n',ipynb:JSON.stringify({nbformat:4,nbformat_minor:5,metadata:{kernelspec:{name:'python3',language:'python',display_name:'Python 3'}},cells:[{cell_type:'markdown',id:'journal',metadata:{},source:lines(md)},{cell_type:'code',id:'model',execution_count:null,metadata:{},outputs:[],source:lines(code.value)}]},null,2)})[ext]
  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([file],{type:'application/octet-stream'}));a.download='model-'+id+'.'+ext;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)
 })

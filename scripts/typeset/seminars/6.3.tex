@@ -1,0 +1,36 @@
+\Cue{例一再探　從水箱的限制檢驗曲線}{Test a curve against the tank constraint}
+\Pair{在任意兩個時刻，較遲的累計注水量不能較小。只要 $1\le t\le2$，就有 $4\le y(t)\le4$。即使未選插值方法，已經知道這一小時內每一刻的答案。這是檢驗不同模型的獨立依據。}{Cumulative inflow cannot decrease between any two times. Whenever $1\le t\le2$, we must have $4\le y(t)\le4$. This determines every value during that hour before a method is selected. Use it as an independent check on competing models.}
+\Pair{若要一條二次式穿過全部讀數，先寫 $p(t)=at^2+bt+c$。原點給出 $c=0$。用餘下兩點建立兩式，將第二式減去第一式的兩倍，消去 b。}{To pass a quadratic through all readings, write $p(t)=at^2+bt+c$. The origin gives $c=0$. Use the two remaining points and subtract twice the first equation from the second to eliminate b.}
+\begin{align}
+ a+b&=4,&4a+2b&=4,\\
+ 2a&=4-2(4)=-4,& (a,b)&=(-2,6),\\
+ p(t)&=4.5-2(t-1.5)^2,&p'(t)&=6-4t .
+\end{align}
+\Pair{配方可見最高點為 $(1.5,4.5)$。導數顯示第 1.5 小時後斜率變負。這是兩種不同的檢查。若只看節點，兩種插值的殘差都為零，所以按節點誤差排名無法發現問題。}{Completing the square locates the peak at $(1.5,4.5)$. The derivative becomes negative after hour 1.5. These are separate checks. Both interpolation methods give zero residuals at the nodes, so ranking by node errors alone would miss the problem.}
+\Pair{第 0 至第 1 小時的情況不同。只知水量介乎 0 和 4 升。直線估計半小時時有 2 升，還需要假設該段流率固定。若要檢驗這個假設，應在該段中途另取讀數。}{The first hour is different. The total is bounded between zero and four litres. A linear estimate of two litres after half an hour additionally assumes uniform inflow over this segment. An interior reading could test that assumption.}
+\Cue{例二再探　平滑保留了甚麼？}{What survives smoothing?}
+\Pair{把四週收穫 9、15、12、9 寫在時間軸上。第一扇窗口覆蓋第 1 至第 3 週，第二扇向右移一週。移動時拿走 9 又放入 9，所以兩個平均值恰好相同。這不能說明四週收穫都穩定。}{Write the harvests 9, 15, 12 and 9 on a timeline. The first window covers weeks one through three. Slide it right by one week. Removing nine and adding nine leaves the average unchanged. Equal smoothed values offer little evidence that all four harvests were steady.}
+\begin{equation}
+ \frac{y_2+y_3+y_4}{3}-\frac{y_1+y_2+y_3}{3}
+ =\frac{y_4-y_1}{3}=0 .
+\end{equation}
+\Pair{若第 2 週急需安排容器，中心平均用到尚未收穫的第 3 週。可改看當時已完成的幾週，但必須重新標記預測日期並測試延遲效應。保留原始尖峰，另附平滑線。}{Planning containers during week two cannot rely on the future harvest in week three. One could use completed weeks, carefully dating the forecast and checking lag. Preserve the raw peaks alongside the smoothed curve.}
+% LAB
+\Cue{網格追蹤　逐點核對兩條曲線}{Check both curves on the same grid}
+\Pair{函式 \texttt{line} 用 \texttt{if} 選擇線段。當 \texttt{t <= 1} 成立，第一個 \texttt{return} 已完成這次呼叫。其餘時刻才會走到交回 4 的一行。兩式在節點 1 都給 4，可獨立核對接縫。}{The function \texttt{line} selects a segment using \texttt{if}. When \texttt{t <= 1} is true, the first \texttt{return} ends that call. Other times reach the line returning four. Both formulas give four at the join, a useful continuity check.}
+\begin{center}
+\begin{tabular}{r r r r r}
+\toprule
+\texttt{i} & $t=i/4$ & $p(t)$ & \texttt{line(t)} & \texttt{gap}\\
+\midrule
+0 & 0 & 0 & 0 & 0\\
+1 & 0.25 & 1.375 & 1 & 0.375\\
+2 & 0.5 & 2.5 & 2 & 0.5\\
+4 & 1 & 4 & 4 & 0\\
+6 & 1.5 & 4.5 & 4 & 0.5\\
+8 & 2 & 4 & 4 & 0\\
+\bottomrule
+\end{tabular}
+\end{center}
+\Pair{表列部分輪次。第 1 輪更新後，$6(0.25)-2(0.25)^2=1.375$。程式中的 \texttt{gap} 是二次式減直線。中途沒有實測時，不能把兩個模型的差當作觀測殘差。}{The table selects several iterations. At the first positive step $6(0.25)-2(0.25)^2=1.375$. The program's \texttt{gap} subtracts the line from the quadratic. Without an interior measurement this difference compares two predictions rather than measuring an observed residual.}
+\Pair{改用 \texttt{t = i/8} 時要配合 \texttt{range(17)}，最後才會到第 2 小時。只改分母會漏掉後半段。加密網格可顯示更多曲線細節，實際觀察仍只有三筆。}{Use \texttt{range(17)} with \texttt{t = i/8} to reach hour two. Changing the divisor alone loses the second half of the interval. A denser grid reveals more of the curve while the measured sample still contains just three readings.}

@@ -1,0 +1,694 @@
+[
+  {
+    "id": "6.1",
+    "title": [
+      "散點圖與候選關係",
+      "Scatterplots and candidate relationships"
+    ],
+    "lead": [
+      "速遞員有三張教學收據。路程 1、2、3 公里，收費依次 3、7、8 元。下張收據應該按固定每公里收費，還是另收起步費？",
+      "A courier has three simulated receipts. Trips of 1, 2 and 3 km cost 3, 7 and 8. Should the next quote use a single rate per kilometre or include a starting fee?"
+    ],
+    "explore": [
+      "橫軸每格 1 公里，縱軸每格 1 元，標出三點，先不連線。一人畫一條過原點的線，另一人畫一條可截在縱軸其他位置的線。各自記下兩個用來讀斜率的座標，交換圖紙重畫。",
+      "Use 1 km per horizontal square and one currency unit per vertical square. Mark three unconnected points. One student draws a line through zero. Another allows an intercept. Record two coordinates used to read each slope and exchange sketches to reconstruct the lines."
+    ],
+    "theory": [
+      [
+        "同一張收據的一對數組成一點 $(x,y)$。x 是報價時已知的公里數，y 是希望預測的收費。散點圖要註明單位和範圍，保留重複路程的不同觀察。由左至右看方向、彎曲、分群和孤立點。",
+        "Each receipt supplies one point $(x,y)$. Distance x is known at quotation time. The fee y is the target. Label units and ranges. Keep distinct observations at repeated distances. Look from left to right for direction, bends, groups and isolated points."
+      ],
+      [
+        "若零路程一定收零元，可試 $\\hat y=bx$。若有基本收費 a，試 $\\hat y=a+bx$。直線上相距較遠兩點的高度差除以水平差，得每公里增量 b。代回其中一點求 a。畫線時說明用的是哪些點。",
+        "If zero distance always costs zero, try $\\hat y=bx$. A base fee a suggests $\\hat y=a+bx$. Divide the rise by the run between two widely separated points on the drawn line to get b, the rate per kilometre. Substitute either point to find a. Identify the points used."
+      ],
+      [
+        "觀察值減預測值是殘差 $e=y-\\hat y$。點在線上方即低估。先比較同一批點，留起其他收據日後檢驗。圖可提供多個候選，不能單憑上升趨勢斷定路程造成收費差異。",
+        "The residual $e=y-\\hat y$ is observed minus predicted. A point above the line indicates underprediction. Compare on the same points and reserve other receipts to test later. A rising plot suggests candidates but cannot establish that distance caused a fee difference."
+      ],
+      [
+        "圖形彎曲時可換座標。若 $y=kx^2$，用 $u=x^2$ 作橫軸便得到過原點的直線 $y=ku$。若 $y=kx^p$ 且各量為正，可畫 $\\log_2 y$ 對 $\\log_2 x$。$\\log_2 8=3$ 表示 $2^3=8$。",
+        "For a curved plot try new coordinates. If $y=kx^2$, put $u=x^2$ on the horizontal axis to get the line $y=ku$ through zero. For $y=kx^p$ with positive x, y and k, plot $\\log_2 y$ against $\\log_2 x$. The statement $\\log_2 8=3$ means $2^3=8$."
+      ],
+      [
+        "模擬小車收到訊號後先維持速度 v，經 $c_1$ 秒才減速。若以大小 h 的固定減速度停下，所需時間為 $v/h$，平均速度為 $v/2$。總距離 $d=c_1v+v^2/(2h)$。全用米和秒，模型只用於模擬。",
+        "A simulated cart retains speed v for $c_1$ seconds after a signal. With constant deceleration magnitude h, stopping then takes $v/h$ seconds at average speed $v/2$. Total distance is $d=c_1v+v^2/(2h)$. Use metres and seconds throughout this simulation."
+      ]
+    ],
+    "proof": [
+      [
+        "若 $x_2\\ne x_1$，將 $y_2=a+bx_2$ 減去 $y_1=a+bx_1$ 得 $b=(y_2-y_1)/(x_2-x_1)$。若所有 x 相同，資料只能指示那個位置的高度，不能單獨決定斜率。",
+        "When $x_2\\ne x_1$, subtract $y_1=a+bx_1$ from $y_2=a+bx_2$ to get $b=(y_2-y_1)/(x_2-x_1)$. If all x values agree, the data locate the height there but cannot identify a slope."
+      ],
+      [
+        "設 $x=2^u$、$k=2^w$，則 $kx^p=2^{w+pu}$，在雙對數圖上斜率就是 p。擬合後須回到原單位檢查。例如把 2 和 20 各加倍，在對數圖都只上移一格，但原來的誤差相差十倍。",
+        "Write $x=2^u$ and $k=2^w$. Then $kx^p=2^{w+pu}$, giving slope p on log axes. Check again in original units. Doubling 2 and doubling 20 each moves one step up on the log plot, yet the original errors differ tenfold."
+      ]
+    ],
+    "extension": [
+      [
+        "若資料重複出現高峰，從圖讀出週期 T、第一個峰的時刻 h、中線 m 和幅度 A。用弧度寫成 $y=m+A\\cos(2\\pi(t-h)/T)$。相隔 T 的兩個時刻相位差 $2\\pi$，會得到同一高度。再看下一個週期能否重現。",
+        "For repeated peaks, read period T, first peak time h, midline m and amplitude A. In radians try $y=m+A\\cos(2\\pi(t-h)/T)$. Times T apart differ by $2\\pi$ in phase and give the same height. Test on another cycle."
+      ]
+    ],
+    "concepts": [
+      {
+        "name": [
+          "從圖讀直線",
+          "Reading a line from a graph"
+        ],
+        "example": [
+          "速遞例用 $(1,3)$、$(3,8)$ 連線得 $b=5/2$，$a=3-2.5=0.5$。在 2 公里預測 5.5 元，低估 1.5 元。若畫過原點及 $(1,3)$ 的線，2 公里預測 6 元，但 3 公里會高估 1 元。",
+          "Joining $(1,3)$ and $(3,8)$ gives $b=5/2$ and $a=3-2.5=0.5$. It predicts 5.5 at 2 km, low by 1.5. A line through zero and $(1,3)$ predicts 6 at 2 km but overpredicts by 1 at 3 km."
+        ],
+        "now": {
+          "prompt": [
+            "模擬彈簧掛 1、2、3、4 個相同砝碼，伸長 2、4.2、5.8、8 cm。畫散點圖，用原點與最後一點估計每個砝碼的伸長量，核對其餘點。",
+            "A simulated spring extends by 2, 4.2, 5.8 and 8 cm for 1 to 4 identical weights. Plot the points. Use zero and the last point to estimate extension per weight and check the rest."
+          ],
+          "hint": [
+            "預測每個高度再算帶符號的差。",
+            "Predict each height before finding signed differences."
+          ]
+        },
+        "later": {
+          "prompt": [
+            "印 2、4、6 張海報收 9、14、21 元。畫圖，用首末點報價。估起步費、每張增量和中間點殘差。若沒有訂單也要付費嗎？",
+            "Printing 2, 4 and 6 posters costs 9, 14 and 21. Plot the points. Use the endpoints to estimate a base fee, rate and middle residual. Would a customer with no order owe a fee?"
+          ],
+          "hint": [
+            "零張在已知範圍內嗎？",
+            "Is zero inside the observed range?"
+          ]
+        },
+        "repair": {
+          "prompt": [
+            "同為 3 公里的兩筆收費為 8 元和 10 元。標出兩點。它們能決定一個每公里增量嗎？",
+            "Two 3 km trips cost 8 and 10. Mark both points. Do they determine a rate per kilometre?"
+          ],
+          "hint": [
+            "檢查兩點的水平差。",
+            "Check their horizontal separation."
+          ]
+        },
+        "stretch": {
+          "prompt": [
+            "動畫中紙球在第 1、2、3 秒的高度為 3、4、3 格。畫圖。只用後兩點畫直線外推至第 5 秒，與拋物線 $4-(t-2)^2$ 比較。地面高度為零，應在哪裏停止解讀？",
+            "An animated ball is 3, 4 and 3 units high at seconds 1, 2 and 3. Plot it. Extend the last two points linearly to second 5 and compare with $4-(t-2)^2$. With ground at zero, where should interpretation stop?"
+          ],
+          "hint": [
+            "先找落地時刻，再看第 5 秒。",
+            "Find ground contact before interpreting second 5."
+          ]
+        }
+      },
+      {
+        "name": [
+          "轉換座標與機制",
+          "Transformations and mechanisms"
+        ],
+        "example": [
+          "小車在 $v=1,2,3$ 時量得 $d=2.5,6,10.5$。除以 v 得 2.5、3、3.5，畫 $d/v$ 對 v 的斜率為 0.5，截距為 2。故 $\\hat d=2v+0.5v^2$，代回中間點為 6 m。",
+          "A cart at $v=1,2,3$ gives $d=2.5,6,10.5$. Dividing by v yields 2.5, 3 and 3.5. Plotting $d/v$ against v gives slope 0.5 and intercept 2. Thus $\\hat d=2v+0.5v^2$, reproducing 6 m at the middle point."
+        ],
+        "now": {
+          "prompt": [
+            "小車在速度 1、2、4 m/s 時停車距離 2、6、20 m。用變換圖找出線性項和平方項係數，並預測 3 m/s 的距離。",
+            "At 1, 2 and 4 m/s a cart stops over 2, 6 and 20 m. Find the linear and quadratic coefficients from a transformed plot. Predict at 3 m/s."
+          ],
+          "hint": [
+            "橫軸要保留不等距的速度。",
+            "Keep the unequal speed intervals on the horizontal axis."
+          ]
+        },
+        "later": {
+          "prompt": [
+            "紙製模型底寬 x 為 1、2、4、8 cm，容量 y 為 2、8、32、128 mL。畫雙對數圖估 $y=kx^p$，再用原單位核對。",
+            "Paper models with widths x of 1, 2, 4 and 8 cm hold y of 2, 8, 32 and 128 mL. Estimate $y=kx^p$ on a base-two log plot and check in original units."
+          ],
+          "hint": [
+            "橫座標 0 代表原寬 1。",
+            "Horizontal coordinate 0 represents width 1."
+          ]
+        },
+        "repair": {
+          "prompt": [
+            "若 $u=x^2$，把 $(3,18)$ 換成 $(u,y)$。它符合 $y=2u$ 嗎？",
+            "With $u=x^2$, rewrite $(3,18)$ as $(u,y)$. Does it fit $y=2u$?"
+          ],
+          "hint": [
+            "只改橫軸。",
+            "Change only the horizontal coordinate."
+          ]
+        },
+        "stretch": {
+          "prompt": [
+            "每隔 6 小時量得模擬人流 14、10、6、10、14，從第 0 小時開始。試建一條每 24 小時重複的餘弦曲線。設計新觀測去區分它和逐段直線。",
+            "Simulated attendance at six-hour intervals from hour zero is 14, 10, 6, 10, 14. Fit a 24-hour cosine. Design a new observation to distinguish it from straight segments."
+          ],
+          "hint": [
+            "選兩個相鄰樣本之間的時刻。",
+            "Pick a time between adjacent readings."
+          ]
+        }
+      }
+    ],
+    "capstone": {
+      "prompt": [
+        "模擬軌道車在 $v=1,2,3$ m/s 時量得 $d=1.5,4,7.5$ m。畫圖比較 $\\hat d=2v$ 和 $\\hat d=c_1v+c_2v^2$。求令平方殘差和最小的兩個係數，估計減速度大小。最後才用 $(4,12)$ 核對。車距為 $2+\\hat d$ 米，用第二式算四種速度的流量 $v/(2+\\hat d)$，分析固定間隔及兩係數如何影響最大流量。",
+        "Simulated carts give $d=1.5,4,7.5$ m at $v=1,2,3$ m/s. Plot $2v$ and $c_1v+c_2v^2$. Choose both coefficients to minimise squared residuals. Estimate deceleration. Reserve $(4,12)$ for checking. With spacing $2+\\hat d$ metres, use the second fit to compare flows $v/(2+\\hat d)$ at all four speeds. How do the offset and both coefficients affect maximum flow?"
+      ],
+      "hint": [
+        "平方和不會小於零。把流量倒轉，便能分開固定項、速度項與倒數項。",
+        "A sum of squares cannot be negative. Invert the flow to separate constant, speed and reciprocal terms."
+      ]
+    },
+    "code": "trips = [(1, 3), (2, 7), (3, 8)]\na, b = 0.5, 2.5\nfor x, y in trips:\n    prediction = a + b*x\n    print(\"xy\", x, y)\n    print(\"fit\", prediction, \"e\", y - prediction)",
+    "lab": [
+      "xy 輸出原始公里數和收費，只讀點的位置。若網頁把點連起來，連線不代表擬合。把 a、b 改成 0、3，比較 fit 和 e。最後才加入一張新收據，記錄兩個模型的預測。",
+      "Each xy line gives observed distance and fee. Read the dots. Any connecting segments are display aids. Change a and b to 0 and 3 and compare fit and e. Only then add a new receipt and record both predictions."
+    ],
+    "check": [
+      "我能重畫散點圖、由機制提出兩個候選，說明換軸理由並在原單位核對。",
+      "I can redraw the plot, propose two candidates from the mechanism, explain the transformed axes and check in original units."
+    ]
+  },
+  {
+    "id": "6.2",
+    "title": [
+      "誤差準則與最小二乘",
+      "Error measures and least squares"
+    ],
+    "lead": [
+      "同一批速遞單，有人想令每單平均少錯一點，有人最怕有一單差太遠。大家會選同一條線嗎？",
+      "One courier wants smaller typical errors. Another fears a single very large miss. Will they select the same line for the same orders?"
+    ],
+    "explore": [
+      "兩位報價員的殘差依次為 (0,0,6) 和 (3,3,3) 元。先各自投票，再把每人三個殘差的絕對值相加、平方後相加，最後找最大絕對值。試說出三種比較各自關心甚麼。",
+      "Two clerks produce residuals (0,0,6) and (3,3,3). Vote first. For each clerk sum the magnitudes, sum the squares and find the largest magnitude. What does each comparison reward?"
+    ],
+    "theory": [
+      [
+        "有 n 筆資料 $(x_i,y_i)$，下標 i 指第幾筆。以 $e_i=y_i-\\hat y_i$ 記殘差。$\\sum$ 指逐筆相加。正負殘差會抵消，故用平均絕對誤差 $\\mathrm{MAE}=\\sum|e_i|/n$ 描述平均錯多少。",
+        "Use n observations $(x_i,y_i)$ indexed by i. Write $e_i=y_i-\\hat y_i$. The sign $\\sum$ asks us to add over observations. Signed residuals can cancel. Mean absolute error $\\mathrm{MAE}=\\sum|e_i|/n$ reports average magnitude."
+      ],
+      [
+        "平方和 $S=\\sum e_i^2$ 對大誤差加重處理。均方根誤差 $D=\\sqrt{S/n}$ 與最大絕對誤差 $M=\\max_i|e_i|$ 都回到 y 的單位。最小二乘選令 S 最小的模型。若最在意最差一筆，則令 M 最小。",
+        "The sum of squared errors $S=\\sum e_i^2$ penalises large errors strongly. Root mean square error $D=\\sqrt{S/n}$ and maximum absolute error $M=\\max_i|e_i|$ both use y's units. Least squares minimises S. A worst-case criterion minimises M."
+      ],
+      [
+        "對直線 $\\hat y=a+bx$，令 $\\bar x=\\sum x_i/n$、$\\bar y=\\sum y_i/n$。把座標移到平均點，寫 $u_i=x_i-\\bar x$，$w_i=y_i-\\bar y$，則 $\\sum u_i=\\sum w_i=0$。",
+        "For the line $\\hat y=a+bx$, set $\\bar x=\\sum x_i/n$ and $\\bar y=\\sum y_i/n$. Centre the coordinates at the mean point by writing $u_i=x_i-\\bar x$ and $w_i=y_i-\\bar y$. Then $\\sum u_i=\\sum w_i=0$."
+      ],
+      [
+        "只要至少有兩個不同的 x，就可先算 $b_*=\\sum u_iw_i/\\sum u_i^2$，再算 $a_*=\\bar y-b_*\\bar x$。代回原資料算各個殘差，核對它們的總和及與 x 乘積的總和都為零。",
+        "Given at least two different x values, calculate $b_*=\\sum u_iw_i/\\sum u_i^2$, then $a_*=\\bar y-b_*\\bar x$. Recover the residuals and check that both their sum and the sum of their products with x vanish."
+      ]
+    ],
+    "proof": [
+      [
+        "代入得 $e_i=(w_i-bu_i)+(\\bar y-a-b\\bar x)$。平方相加，交叉項含 $\\sum(w_i-bu_i)=0$。所以 $S=\\sum(w_i-bu_i)^2+n(\\bar y-a-b\\bar x)^2$。固定 b，第二項取零最好。",
+        "We have $e_i=(w_i-bu_i)+(\\bar y-a-b\\bar x)$. After squaring and adding, the cross term contains $\\sum(w_i-bu_i)=0$. Thus $S=\\sum(w_i-bu_i)^2+n(\\bar y-a-b\\bar x)^2$. For fixed b, set the second term to zero."
+      ],
+      [
+        "寫 $U=\\sum u_i^2$、$V=\\sum u_iw_i$。第一項展開為 $Ub^2-2Vb+\\sum w_i^2$。配方得 $U(b-V/U)^2+\\sum w_i^2-V^2/U$。若 $U>0$，唯一最低點在 $b=V/U$。",
+        "Write $U=\\sum u_i^2$ and $V=\\sum u_iw_i$. The first term expands to $Ub^2-2Vb+\\sum w_i^2$. Completing the square gives $U(b-V/U)^2+\\sum w_i^2-V^2/U$. If $U>0$, its unique minimum occurs at $b=V/U$."
+      ],
+      [
+        "用第 5 章偏導交叉檢查。固定 b 對 a 微分得 $-2\\sum e_i$，固定 a 對 b 微分得 $-2\\sum x_i e_i$。在最低點兩者為零。若所有 x 相同，則 $U=0$，只能估那位置的平均高度。",
+        "Check with Chapter 5 partial derivatives. Holding b fixed gives $-2\\sum e_i$ for the derivative in a, and holding a fixed gives $-2\\sum x_i e_i$ for b. Both vanish at the minimum. When all x coincide, $U=0$ and we can estimate only the mean height there."
+      ]
+    ],
+    "extension": [
+      [
+        "同一資料和模型族，設 $C$ 為能達到的最小最大絕對誤差。最小二乘的 $S_*$ 不大於達到 C 的模型平方和，後者不超過 $nC^2$。故 $D_*\\le C\\le M_*$。右界來自最小二乘直線也是一個可選方案。",
+        "Within one model family and data set let C be the smallest achievable maximum absolute error. Least-squares $S_*$ cannot exceed the squared sum of a model attaining C, which is at most $nC^2$. Hence $D_*\\le C\\le M_*$. The upper bound follows because the least-squares line is available too."
+      ]
+    ],
+    "concepts": [
+      {
+        "name": [
+          "選擇誤差準則",
+          "Choosing an error criterion"
+        ],
+        "example": [
+          "探索中的甲有 $\\mathrm{MAE}=2$、$S=36$、$M=6$。乙有 3、27、3。按平均絕對誤差選甲，按平方和或最差一筆選乙。若每筆誤差必須不超過 4 元，先排除甲。",
+          "In the investigation A gives $\\mathrm{MAE}=2$, $S=36$, $M=6$. B gives 3, 27 and 3. Average magnitude favours A, while squared sum or worst error favours B. A hard tolerance of four per order rules out A."
+        ],
+        "now": {
+          "prompt": [
+            "甲的殘差為 (−4,0,0,4)，乙為 (−2,2,−2,2)。比較 MAE、S、M。只看殘差總和會漏掉甚麼？",
+            "Residuals are (−4,0,0,4) for A and (−2,2,−2,2) for B. Compare MAE, S and M. What does the signed sum hide?"
+          ],
+          "hint": [
+            "先保留負號，再另列絕對值。",
+            "Keep signs first and tabulate magnitudes separately."
+          ]
+        },
+        "later": {
+          "prompt": [
+            "三次取貨實際需 4、4、10 分鐘。若固定預報 4 或 6 分鐘，哪個方案令 MAE 較低？哪個令平方和較低？",
+            "Three pickups take 4, 4 and 10 minutes. Compare constant forecasts of 4 and 6. Which lowers MAE and which lowers the squared sum?"
+          ],
+          "hint": [
+            "同一個預測要用三次。",
+            "Use each forecast three times."
+          ]
+        },
+        "repair": {
+          "prompt": [
+            "觀察值為 9，預測是 12。寫出殘差、絕對誤差和平方誤差。",
+            "Observe 9 and predict 12. Give the residual, its magnitude and its square."
+          ],
+          "hint": [
+            "先寫觀察值。",
+            "Write the observation first."
+          ]
+        },
+        "stretch": {
+          "prompt": [
+            "求最小 M 時，可加變數 R，要求 $-R\\le e_i\\le R$。若程式只接受非負變數，證明可把任意截距 a 改寫成 $a^+-a^-$，兩項皆非負。舉例說明分拆並不唯一。",
+            "To minimise M, introduce R with $-R\\le e_i\\le R$. If a solver accepts only nonnegative variables, show that any intercept a can be written $a^+-a^-$ with both parts nonnegative. Show nonuniqueness by example."
+          ],
+          "hint": [
+            "分別考慮正、零和負值。",
+            "Consider positive, zero and negative values."
+          ]
+        }
+      },
+      {
+        "name": [
+          "擬合與核對",
+          "Fitting and checking"
+        ],
+        "example": [
+          "速遞三點 (1,3)、(2,7)、(3,8) 的平均點是 (2,6)。中心化得 $u=(-1,0,1)$、$w=(-3,1,2)$。故 $U=2,V=5$，直線 $\\hat y=1+2.5x$。殘差為 (−0.5,1,−0.5)，$S=1.5$。",
+          "The courier points (1,3), (2,7), (3,8) have mean (2,6). Centring gives $u=(-1,0,1)$ and $w=(-3,1,2)$. Thus $U=2,V=5$ and $\\hat y=1+2.5x$. Residuals are (−0.5,1,−0.5), giving $S=1.5$."
+        ],
+        "now": {
+          "prompt": [
+            "為 (0,2)、(1,3)、(2,7) 擬合最小二乘直線。算 S，核對兩個殘差等式。",
+            "Fit a least-squares line to (0,2), (1,3), (2,7). Compute S and check both residual equations."
+          ],
+          "hint": [
+            "先找平均點。",
+            "Locate the mean point first."
+          ]
+        },
+        "later": {
+          "prompt": [
+            "三個班各借 2、4、6 套器材，準備時間 7、9、17 分鐘。估計固定時間和每套增量。若改用秒，兩係數和 S 怎樣變？",
+            "Classes borrow 2, 4 and 6 kits. Setup takes 7, 9 and 17 minutes. Estimate fixed time and the increment per kit. How do the coefficients and S change in seconds?"
+          ],
+          "hint": [
+            "全部時間乘 60，再看平方。",
+            "Scale every time by 60 before squaring."
+          ]
+        },
+        "repair": {
+          "prompt": [
+            "三點為 (2,4)、(2,6)、(2,8)。算 U，找一條水平線使 S 最小。還有別的斜率能達到同一結果嗎？",
+            "For (2,4), (2,6), (2,8) find U and the best horizontal line. Could another slope achieve the same S?"
+          ],
+          "hint": [
+            "只需看 x 等於 2 的高度。",
+            "Only the height at 2 is observed."
+          ]
+        },
+        "stretch": {
+          "prompt": [
+            "從 $\\sum e_i=\\sum x_ie_i=0$ 展開兩條方程，用消元法重新找出 a、b 的公式，指出何時不能除。",
+            "Expand $\\sum e_i=\\sum x_ie_i=0$ and eliminate a variable to recover the formulas for a and b. When does division fail?"
+          ],
+          "hint": [
+            "把第二式減去第一式乘平均 x。",
+            "Subtract the first equation times mean x from the second."
+          ]
+        }
+      }
+    ],
+    "capstone": {
+      "prompt": [
+        "三部模擬打印機在 $x=0,1,2$ 批的時間（分鐘）分別為甲 (2,7,6)、乙 (3,4,8)、丙 (1,4,7)。每部都以 $\\hat y=a+bx$ 分別令 S 及 M 最小，列出 $D_*,M_*,C$ 和殘差圖。若每次最多可差 1.5 分鐘，如何選擇？把甲中間讀數改為 8 再評估。",
+        "At $x=0,1,2$ batches three simulated printers take A (2,7,6), B (3,4,8), C (1,4,7) minutes. For each fit $\\hat y=a+bx$ by minimising S and separately M. Report $D_*,M_*,C$ and residual plots. Which fits meet a 1.5-minute tolerance on every reading? Change A's middle reading to 8 and reassess."
+      ],
+      "hint": [
+        "任何直線在三點的預測都滿足首末和等於中間的兩倍。用 $|e_0-2e_1+e_2|\\le4M$ 找下界。",
+        "For any line the two endpoint predictions sum to twice the middle prediction. Bound M using $|e_0-2e_1+e_2|\\le4M$."
+      ]
+    },
+    "code": "x = [1, 2, 3]\ny = [3, 7, 8]\nmx, my = sum(x)/len(x), sum(y)/len(y)\nu, v = 0, 0\nfor xi, yi in zip(x, y):\n    u += (xi - mx)**2\n    v += (xi - mx)*(yi - my)\nif u > 0:\n    b = v/u\n    a = my - b*mx\n    print(\"a b\", a, b)\n    s = 0\n    for xi, yi in zip(x, y):\n        e = yi - (a + b*xi)\n        print(\"xy\", xi, e)\n        s += e**2\n    print(\"S\", s)\nelse:\n    print(\"same x\")",
+    "lab": [
+      "兩個清單要等長且非空。u、v 累加出 U、V。圖的橫軸為公里，縱軸為殘差（元）。將最後一筆升至 11，再試三個 x 都相同。記下哪一步開始影響結果。",
+      "Use nonempty lists of equal length. Variables u and v accumulate U and V. Plot distance in kilometres against residual on the vertical axis in currency units. Raise the last fee to 11. Then try three identical distances. Locate the first change in each run."
+    ],
+    "check": [
+      "我能由配方找最小二乘直線，核對兩條方程，並說明誤差準則如何改變選擇。",
+      "I can fit a line by completing the square, verify both equations and explain how the error criterion changes the decision."
+    ]
+  },
+  {
+    "id": "6.3",
+    "title": [
+      "插值、平滑與外推風險",
+      "Interpolation, smoothing and extrapolation"
+    ],
+    "lead": [
+      "只有入水的水箱，在 0、1、2 小時的累計注水量依次為 0、4、4 升。若有人畫一條穿過三點的平滑曲線，說第 1.5 小時已注入 4.5 升，你會接受嗎？",
+      "Inflow totals at hours 0, 1 and 2 are 0, 4 and 4 litres. A smooth curve through all three points gives 4.5 litres at hour 1.5. Would you accept this for cumulative inflow?"
+    ],
+    "explore": [
+      "先不用公式。將第 1 至第 2 小時可能的高度範圍塗在圖上。再將最後一次讀數改成 6 升，看看範圍如何改變。記下何時資料和限制已足以確定中間值。",
+      "Before using formulas, shade possible heights between hours 1 and 2. Change the last reading to 6 litres. How does the range change? Record when observations and constraints alone determine an intermediate value."
+    ],
+    "theory": [
+      [
+        "已知節點 $(t_i,y_i)$，時間要按遞增順序排列。穿過所有節點並在範圍內估值叫插值。把規則用到範圍外是外推。平滑則容許預測略偏離讀數，以顯示整體趨勢。",
+        "Order the known nodes $(t_i,y_i)$ by increasing time. Interpolation passes through the nodes and estimates inside their range. Extrapolation applies a rule outside. Smoothing allows departures from readings to reveal a trend."
+      ],
+      [
+        "在相鄰時刻 L、R 之間，已走過的比例是 $q=(t-L)/(R-L)$。直線插值為 $\\hat y=(1-q)y_L+qy_R$。先找包住 t 的區間，再算 q。時間不等距時，中間一行未必代表時間中點。",
+        "Between adjacent times L and R the elapsed fraction is $q=(t-L)/(R-L)$. Linear interpolation gives $\\hat y=(1-q)y_L+qy_R$. Bracket t first. For uneven times the middle record need not mark the midpoint in time."
+      ],
+      [
+        "若每週收穫有起伏，可把某週及左右兩週的重量相加再除以 3。這相當於用三點的最小二乘常數估中間水平。兩端沒有完整窗口，中心平均又用到下一週，不能直接用作即時預報。",
+        "For fluctuating weekly harvests, average a week with the weeks immediately before and after it. This fits a least-squares constant to three local values. The endpoints lack full windows. A centred average needs a future week, so it cannot directly forecast in real time."
+      ],
+      [
+        "判斷低次曲線是否合適，可算一階差商 $s_i=(y_{i+1}-y_i)/(t_{i+1}-t_i)$，再算二階差商 $(s_{i+1}-s_i)/(t_{i+2}-t_i)$。前者近似固定可試直線，後者近似固定可試二次式。最後仍須留出資料比較。",
+        "Compute first divided differences $s_i=(y_{i+1}-y_i)/(t_{i+1}-t_i)$ and second differences $(s_{i+1}-s_i)/(t_{i+2}-t_i)$. Nearly constant first differences suggest a line. Nearly constant second differences suggest a quadratic. Still compare on held-out data."
+      ]
+    ],
+    "proof": [
+      [
+        "範圍內有 $0\\le q\\le1$。假設 $y_R\\ge y_L$，則 $\\hat y-y_L=q(y_R-y_L)\\ge0$，$y_R-\\hat y=(1-q)(y_R-y_L)\\ge0$。直線插值不會越過兩端高度。外推時這個保證會消失。",
+        "Inside the interval, $0\\le q\\le1$. For $y_R\\ge y_L$, both $\\hat y-y_L=q(y_R-y_L)\\ge0$ and $y_R-\\hat y=(1-q)(y_R-y_L)\\ge0$. Linear interpolation stays between endpoint heights. Extrapolation loses this guarantee."
+      ],
+      [
+        "對 $y=at^2+bt+c$，利用平方差分解可得 $s_i=a(t_{i+1}+t_i)+b$。相鄰兩個斜率相減得 $a(t_{i+2}-t_i)$，所以二階差商恆為 a。短表或含雜訊的數據未必能識別真正機制。",
+        "For $y=at^2+bt+c$, factor a difference of squares to obtain $s_i=a(t_{i+1}+t_i)+b$. Adjacent slopes differ by $a(t_{i+2}-t_i)$, so the second divided difference is always a. Short or noisy records may not identify the underlying mechanism."
+      ]
+    ],
+    "extension": [
+      [
+        "n 個不同時刻最多需要 $n-1$ 次插值多項式。每個節點 i 造一個乘積 $L_i(t)=\\prod_{j\\ne i}(t-t_j)/(t_i-t_j)$。它在自己節點為 1，其餘為 0，所以 $\\sum y_i L_i(t)$ 穿過全部點。高次式在點與點之間可能劇烈起伏。",
+        "For n distinct times a polynomial of degree at most $n-1$ suffices. The product $L_i(t)=\\prod_{j\\ne i}(t-t_j)/(t_i-t_j)$ is one at node i and zero at every other node. Thus $\\sum y_i L_i(t)$ passes through all observations. High degrees can oscillate between them."
+      ],
+      [
+        "三次樣條在各段用不同三次式，相接處的高度、斜率和二階導數相同。自然樣條另規定兩端二階導數為零。兩段有 8 個係數，兩段各過兩點，加上中間兩個導數條件及兩個端點條件，合共 8 式。光滑仍不保證單調。",
+        "A cubic spline uses separate cubics matching in height, slope and second derivative at joins. Natural splines add zero second derivatives at the outer ends. Two cubics have eight coefficients. Four endpoint heights, two derivative matches and two end conditions give eight equations. Smoothness alone does not ensure monotonicity."
+      ]
+    ],
+    "concepts": [
+      {
+        "name": [
+          "局部插值與範圍",
+          "Local interpolation and bounds"
+        ],
+        "example": [
+          "注水例在第 1.5 小時有 $q=0.5$，直線給 4 升。二次式 $p(t)=6t-2t^2$ 也穿過三點，卻給 $p(1.5)=4.5$。它要跌回 4 才到末點，違反累計量不可下降的限制。",
+          "At hour 1.5 the inflow example has $q=0.5$, giving 4 litres on the line. The quadratic $p(t)=6t-2t^2$ also passes through all nodes but gives $p(1.5)=4.5$. It must fall back to 4, violating nondecreasing cumulative inflow."
+        ],
+        "now": {
+          "prompt": [
+            "累積印刷量在第 2、5、9 分鐘為 10、25、33 張。用相鄰節點估第 6 分鐘的值，指出線段斜率的單位。",
+            "Cumulative output at minutes 2, 5 and 9 is 10, 25 and 33 sheets. Estimate minute 6 from adjacent nodes and give the slope units."
+          ],
+          "hint": [
+            "先找包含第 6 分鐘的兩個時刻。",
+            "Bracket minute 6 first."
+          ]
+        },
+        "later": {
+          "prompt": [
+            "在時刻 1、3、4 的水位為 8、6、3 cm。用末段直線估 3.5 和 6 的水位。標明哪個屬外推，指出何時必須改模型。",
+            "Levels at times 1, 3 and 4 are 8, 6 and 3 cm. Use the last segment at 3.5 and 6. Identify extrapolation and when the rule must change."
+          ],
+          "hint": [
+            "水位以缸底為零。",
+            "Zero marks the bottom of the tank."
+          ]
+        },
+        "repair": {
+          "prompt": [
+            "若 L=2、R=10、t=4，算 q 和兩端權重。",
+            "For L=2, R=10 and t=4, find q and the two endpoint weights."
+          ],
+          "hint": [
+            "權重相加為 1。",
+            "Weights add to one."
+          ]
+        },
+        "stretch": {
+          "prompt": [
+            "用兩段自然三次樣條連接 (0,0)、(1,2)、(2,0)。列八式，求係數，畫圖並核對中點兩側導數。",
+            "Construct a two-piece natural cubic spline through (0,0), (1,2), (2,0). Write eight equations, solve, plot and check the derivatives from both sides at the join."
+          ],
+          "hint": [
+            "右段用 2−t 作變數，留意一階導數的符號。",
+            "Use 2−t on the right and track the first derivative sign."
+          ]
+        }
+      },
+      {
+        "name": [
+          "平滑與次數選擇",
+          "Smoothing and choice of degree"
+        ],
+        "example": [
+          "模擬四週收穫為 9、15、12、9 kg。兩個中心平均為 $(9+15+12)/3=12$ 及 $(15+12+9)/3=12$。尖峰被壓低 3 kg。若要準備足夠容器，還須報告原來的峰值。",
+          "Simulated harvests of 9, 15, 12 and 9 kg give centred means $(9+15+12)/3=12$ and $(15+12+9)/3=12$. The peak drops by 3 kg. Keep the original peak when planning container capacity."
+        ],
+        "now": {
+          "prompt": [
+            "按時刻 0、1、2、3 的數值 3、7、11、15 列差商表。檢查最低多項式次數，寫出擬合式。",
+            "At times 0, 1, 2, 3 observe 3, 7, 11, 15. Tabulate divided differences, identify the lowest polynomial degree and give the fit."
+          ],
+          "hint": [
+            "一階差商相同時，再算二階。",
+            "If first differences agree, check the second ones."
+          ]
+        },
+        "later": {
+          "prompt": [
+            "時刻 0、1、2、3、4 讀到 1、4、11、22、37。列差商表並選最低多項式次數，代回最後一點核對。",
+            "Readings at times 0 to 4 are 1, 4, 11, 22, 37. Tabulate divided differences and choose the lowest polynomial degree. Check the last point."
+          ],
+          "hint": [
+            "二階差商的分母跨兩段。",
+            "The second denominator spans two intervals."
+          ]
+        },
+        "repair": {
+          "prompt": [
+            "三週收穫 6、12、9 kg。求中間週的三點平均。第二週結束時能算嗎？",
+            "Harvests are 6, 12, 9 kg. Find the centred three-point mean. Is it available at the end of week two?"
+          ],
+          "hint": [
+            "逐一列出必需的星期。",
+            "List the required weeks."
+          ]
+        },
+        "stretch": {
+          "prompt": [
+            "給時刻 0、1、2、3 的累計讀數 0、2、2、3。寫四條方程求不超過三次的插值式，檢查在 1.5 的斜率是否容許。",
+            "Cumulative readings at times 0, 1, 2, 3 are 0, 2, 2, 3. Write four equations for the interpolating polynomial of degree at most three. Is its slope at 1.5 admissible?"
+          ],
+          "hint": [
+            "累計量在兩個相等讀數之間應如何變化？",
+            "How should a cumulative total behave between equal readings?"
+          ]
+        }
+      }
+    ],
+    "capstone": {
+      "prompt": [
+        "校園模擬收穫在週 $t=0,1,3,4$ 為 16、12、8、8 kg。甲用逐段直線，範圍外沿末段延伸。乙用全局最小二乘直線。畫圖並比較擬合期的 MAE 和最大絕對誤差。封存兩式才取出週 2、5 的實測 11、7 kg。以兩週 MAE 選模型。若週 5 改為 5 kg，決定如何改變？",
+        "Simulated school harvests at weeks $t=0,1,3,4$ are 16, 12, 8, 8 kg. A joins adjacent points and extends the final segment. B fits a global least-squares line. Plot both and compare training MAE and maximum absolute error. Freeze both before revealing 11 and 7 kg at weeks 2 and 5. Select by test MAE. What if week 5 gives 5 kg?"
+      ],
+      "hint": [
+        "插值和外推各列一行。",
+        "Give interpolation and extrapolation separate rows."
+      ]
+    },
+    "code": "def line(t):\n    if t <= 1:\n        return 4*t\n    return 4\n\nfor i in range(9):\n    t = i/4\n    p = 6*t - 2*t**2\n    print(\"xy\", t, p)\n    print(\"line\", line(t), \"gap\", p - line(t))",
+    "lab": [
+      "xy 畫二次式，橫軸為小時，縱軸為累計升數。用 line 欄畫出兩段直線。比較節點和中途的差，再把步長改為八分之一小時，保持終點不變。",
+      "The xy plot gives the quadratic in hours and cumulative litres. Sketch the segments from the line column. Compare node and interior differences. Halve the step to an eighth of an hour while keeping the endpoint."
+    ],
+    "check": [
+      "我能區分插值、平滑與外推，列出差商，並以物理限制和保留讀數檢查曲線。",
+      "I can distinguish interpolation, smoothing and extrapolation, form divided differences and check a curve against physical limits and reserved readings."
+    ]
+  },
+  {
+    "id": "6.4",
+    "title": [
+      "留出資料與殘差診斷",
+      "Holdout tests and residuals"
+    ],
+    "lead": [
+      "用首三張收據畫的線，在舊訂單表現不錯。若下一段路程全部更長，應該保留原來的報價方式嗎？",
+      "A line drawn from the first three receipts performs well on earlier orders. Should the courier keep it when all new trips are longer?"
+    ],
+    "explore": [
+      "先只看路程 1、2、3 公里的收費 3、7、8 元。寫下兩條候選規則，在信封上寫好 4、5 公里的預測及評分準則，交給同伴保管。再打開新收據，不能塗改先前的預測。",
+      "Start with fees of 3, 7 and 8 for distances 1, 2 and 3 km. Put two rules, their predictions for 4 and 5 km and the score on an envelope. Give it to a partner before opening the new receipts. Preserve the original forecasts."
+    ],
+    "theory": [
+      [
+        "訓練資料用來估計係數。留出資料模擬尚未看過的新情境。若工作是預測未來，先按時間切分。若要預測新學校，應整間學校留起。讓同一單位的近似副本跨越分界，容易高估預測能力。",
+        "Training data estimate coefficients. Held-out data stand in for unseen cases. Split chronologically when forecasting the future. Hold out whole schools when targeting new schools. Near duplicates across the split can exaggerate predictive performance."
+      ],
+      [
+        "清理規則、平均值和變換也可能由資料估計，只用訓練部分決定。兩個模型用同一組新紀錄，按事前指定的準則和原單位評分。若看過結果再修改模型，這批資料已用作選擇，最後評估要另留一批。",
+        "Estimate cleaning rules, averages and transformations from training data only. Score both models on the same new records in original units with a prespecified measure. If results guide revision, those records have been used for selection. Reserve fresh data for final evaluation."
+      ],
+      [
+        "畫殘差圖，橫軸用時間、輸入或預測值，縱軸用 $e_i=y_i-\\hat y_i$，加零線。連續正值提示低估，兩端高而中間低可能漏掉曲率。散布逐漸張開時，單一誤差幅度難以描述所有區間。",
+        "Plot $e_i=y_i-\\hat y_i$ vertically against time, input or prediction. Add a zero line. A run of positive residuals suggests underprediction. High ends with a low middle can signal missed curvature. A widening spread makes one error scale less informative across the range."
+      ],
+      [
+        "先查異常點的單位和記錄，再比較保留與修正的結果。殘差圖揭示線索，不能單靠圖確定原因。小樣本須列逐筆數值，標明超出訓練範圍的點，並說明選擇在甚麼情況會改變。",
+        "Check units and records for unusual points. Compare retained and corrected versions. Patterns are clues, not a diagnosis of cause. With small samples report individual values, mark points beyond the training range and explain what could reverse the choice."
+      ]
+    ],
+    "proof": [
+      [
+        "對固定的一欄特徵 z，考慮 $\\hat y=kz$。將 $\\sum(y_i-kz_i)^2$ 展開得 $\\sum y_i^2-2k\\sum z_i y_i+k^2\\sum z_i^2$。若 $\\sum z_i^2>0$，配方或微分可得 $k=\\sum z_iy_i/\\sum z_i^2$。只對訓練列求和。",
+        "For a fixed feature z, fit $\\hat y=kz$. Expanding $\\sum(y_i-kz_i)^2$ gives $\\sum y_i^2-2k\\sum z_i y_i+k^2\\sum z_i^2$. For $\\sum z_i^2>0$, completing the square or differentiating gives $k=\\sum z_iy_i/\\sum z_i^2$. Sum over training rows only."
+      ],
+      [
+        "若兩個模型都在同一批資料比較，而且較大模型容許舊模型作特例，那麼較大模型的最小訓練平方和不會更高。理由是它至少可沿用舊預測。這條不等式只涉及擬合時用過的點，沒有保證留出表現。",
+        "On identical data, if a larger model includes the old one as a special case, its minimum training squared sum cannot be higher. It can always reuse the old predictions. This inequality involves the fitted points alone and offers no guarantee on held-out cases."
+      ]
+    ],
+    "extension": [
+      [
+        "在人口推斷練習中，早期增長或可由指數曲線和有上限的曲線同時解釋。鎖定早期擬合，逐期畫其後的殘差。若用全段資料重估上限，只能列作事後診斷，不能用來代替原預測。",
+        "In a population exercise, both exponential and bounded curves may fit early growth. Freeze the early fit and plot later residuals by time. Re-estimating a ceiling with all observations provides a retrospective diagnostic. Preserve the original forecasts for scoring."
+      ]
+    ],
+    "concepts": [
+      {
+        "name": [
+          "公平比較",
+          "A fair comparison"
+        ],
+        "example": [
+          "舊報價 $3x$ 與訓練線 $1+2.5x$ 在 4、5 公里分別預測 (12,15) 和 (11,13.5)。新收費為 (12,13)。殘差為 (0,−2) 和 (1,−0.5)，MAE 是 1 和 0.75 元。後者在這兩單較好。",
+          "The old quote $3x$ and trained line $1+2.5x$ predict (12,15) and (11,13.5) for 4 and 5 km. Actual fees are (12,13). Residuals are (0,−2) and (1,−0.5), giving MAE of 1 and 0.75. The second wins on these two orders."
+        ],
+        "now": {
+          "prompt": [
+            "留出三週的借閱量為 8、11、12。甲預測 9、9、13，乙預測 8、10、15。比較 MAE，再按最大絕對誤差打破平手。",
+            "Three held-out loan counts are 8, 11 and 12. A predicts 9, 9, 13 and B predicts 8, 10, 15. Compare MAE and break ties by maximum absolute error."
+          ],
+          "hint": [
+            "先對齊相同星期。",
+            "Align matching weeks."
+          ]
+        },
+        "later": {
+          "prompt": [
+            "模擬社團首兩期人數為 5、10。固定倍增模型與每期加 5 的模型。第三、四期實測 16、18。以留出 RMSE 選擇，說明為何不能推斷永久上限。",
+            "A simulated club starts at 5 and 10. Freeze a doubling model and a model adding 5 each period. Periods three and four give 16 and 18. Select by held-out RMSE and discuss a permanent ceiling."
+          ],
+          "hint": [
+            "兩個預測期都不可用新實測重設起點。",
+            "Do not reset either forecast using later observations."
+          ]
+        },
+        "repair": {
+          "prompt": [
+            "要用一月至六月資料預測七月。有人先把七月加入才算平均值。指出問題並改正次序。",
+            "To forecast July from January through June, someone includes July when taking the mean. Identify and fix the error."
+          ],
+          "hint": [
+            "報價當刻有甚麼資料？",
+            "What was known at forecast time?"
+          ]
+        },
+        "stretch": {
+          "prompt": [
+            "擬合常數。訓練讀數 2、4、6，留出讀數 12、16。比較只用訓練平均與偷看全部後的平均，計算表面留出 MAE。為何不能把差額當改進？",
+            "Fit a constant to training values 2, 4, 6 and reserve 12, 16. Compare the training mean with a mean computed after seeing all values. Calculate both apparent holdout MAEs. Why is the difference misleading?"
+          ],
+          "hint": [
+            "兩種平均用了哪些列？",
+            "Which rows enter each average?"
+          ]
+        }
+      },
+      {
+        "name": [
+          "殘差圖與修訂",
+          "Residual plots and revisions"
+        ],
+        "example": [
+          "當 x 從 1 到 5，某直線的殘差為 (2,−1,−2,−1,2)。總和是零，兩端卻都低估。先查量度是否一致，再試加入平方項，另留新資料檢驗修訂。",
+          "At x from 1 to 5 a line gives residuals (2,−1,−2,−1,2). The sum is zero but both ends are underpredicted. Check measurement consistency, then try a quadratic term and reserve new data to test the revision."
+        ],
+        "now": {
+          "prompt": [
+            "連續六週殘差為 −2、−1、0、1、2、3。畫零線與散點，判斷後段偏向。提出一項要查的資料和一個可驗證修訂。",
+            "Six weekly residuals are −2, −1, 0, 1, 2, 3. Plot them against a zero line. Describe late bias, identify one record to check and propose a testable revision."
+          ],
+          "hint": [
+            "先辨認末三點位於哪一側。",
+            "Locate the last three points relative to zero."
+          ]
+        },
+        "later": {
+          "prompt": [
+            "小、中、大三組預測量各為 10、20、40。每組有兩個殘差，分別為 (−1,1)、(−2,2)、(−4,4)。畫圖，比較絕對和相對誤差。預測量為零時怎麼辦？",
+            "Small, medium and large predictions are 10, 20, 40 with residual pairs (−1,1), (−2,2), (−4,4). Plot and compare absolute errors and errors relative to predictions. What if prediction is zero?"
+          ],
+          "hint": [
+            "每個絕對值除以該組預測量。",
+            "Divide each magnitude by its group prediction."
+          ]
+        },
+        "repair": {
+          "prompt": [
+            "預測 18、20，實測 16、23。畫以預測值為橫軸的兩個殘差點。哪一筆被低估？",
+            "Forecasts are 18 and 20. Observations are 16 and 23. Plot residuals against predictions. Which is underpredicted?"
+          ],
+          "hint": [
+            "橫軸不是筆數。",
+            "Use the forecast as the horizontal coordinate."
+          ]
+        },
+        "stretch": {
+          "prompt": [
+            "寫函式接收資料對清單和任意預測函式，逐點列預測與殘差，回傳 S、D 和 M。用 (1,3)、(2,5)、(3,8) 及 $\\hat y=1+2x$ 驗算，處理空清單。",
+            "Write a function accepting data pairs and any prediction function. Print each prediction and residual and return S, D and M. Test on (1,3), (2,5), (3,8) with $\\hat y=1+2x$ and handle empty data."
+          ],
+          "hint": [
+            "可把函式名字當作參數。",
+            "Pass a function name as an argument."
+          ]
+        }
+      }
+    ],
+    "capstone": {
+      "prompt": [
+        "模擬方形截面包裹的 (長 L cm、寬 W cm、質量 y g) 訓練列為 (1,1,2)、(2,2,16)、(2,1,4)。甲以 $kL^3$、乙以 $kLW^2$ 各自最小二乘擬合。先解釋機制，再對留出列 (3,2,25)、(1,2,9)、(3,1,7) 畫兩幅殘差圖並按 MAE 選擇。若留出寬度全被多記 1 cm，決策會否翻轉？",
+        "Simulated square-section parcels have training rows (length L cm, width W cm, mass y g) of (1,1,2), (2,2,16), (2,1,4). Fit $kL^3$ and $kLW^2$ separately by least squares. Explain each mechanism. Plot both sets of residuals for (3,2,25), (1,2,9), (3,1,7) and select by MAE. Would the choice reverse if each test width were recorded 1 cm too high?"
+      ],
+      "hint": [
+        "每個模型先產生一欄 z。敏感度測試保留訓練係數。",
+        "Build one z column per model. Keep trained coefficients fixed for sensitivity testing."
+      ]
+    },
+    "code": "orders = [(4, 12), (5, 13)]\nmodel = \"trained\"\nerrors = []\nfor x, y in orders:\n    if model == \"trained\":\n        fit = 1 + 2.5*x\n    else:\n        fit = 3*x\n    e = y - fit\n    errors.append(abs(e))\n    print(\"xy\", x, e)\nprint(\"MAE\", sum(errors)/len(errors))",
+    "lab": [
+      "橫軸是留出路程，縱軸為殘差（元）。把 model 改成 \"old\" 再跑。兩次都記下每個點和 MAE。將最後一筆收費提高 1 元再比較，標明這次是敏感度測試。",
+      "Plot held-out distance horizontally and residual vertically. Set model to \"old\" and rerun. Save each point and MAE from both runs. Raise the last fee by one and repeat as a sensitivity test."
+    ],
+    "check": [
+      "我能交出切分紀錄、兩條固定規則、同一批留出預測、兩幅有零線的殘差圖，以及說明何時會改選的短報告。",
+      "I can submit a split record, two frozen rules, predictions on identical test rows, two residual plots with zero lines and a short report on when I would change my choice."
+    ]
+  }
+]

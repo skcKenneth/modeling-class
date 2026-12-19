@@ -1,0 +1,23 @@
+\Pair{圖上的一個點同時記錄兩件事。報價時已知路程 $x$，送貨後才知道實收 $y$。比較報價與實收，要沿相同的 $x$ 上下量距。若改量點到直線的最短距離，連路程也會跟着改變。}{A point records two quantities. Distance $x$ is known at quotation time and the charge $y$ is recorded after delivery. Compare them vertically at fixed $x$. Measuring the shortest distance to a sloping line would change the distance coordinate as well.}
+\Defn{候選關係是一個指定了適用範圍 $I$ 的函數 $f$。對 $x_i\in I$，預測值是 $\hat y_i=f(x_i)$，殘差 $e_i$ 由預測點向觀察點量度，向上為正。兩個輸入相同的觀察仍各有自己的殘差。}{A candidate relationship is a function $f$ with a stated domain $I$. For $x_i\in I$, the prediction is $\hat y_i=f(x_i)$. The residual $e_i$ runs from prediction to observation, positive upwards. Two observations at the same input each have their own residual.}
+\begin{equation}
+ e_i=y_i-f(x_i),\qquad y_i=\hat y_i+e_i,\qquad [e_i]=[y_i].
+\end{equation}
+\Pair{方括號表示量綱。若 $f(x)=a+bx$，則 $a$ 以元量度，$b$ 以元每公里量度。把 $a$ 固定為零是一項關於收費機制的額外假設。}{Brackets denote dimensions. For $f(x)=a+bx$, the intercept $a$ has currency units and $b$ has currency units per kilometre. Setting $a$ to zero adds an assumption about pricing.}
+% DEVELOPMENT
+\Prop{固定兩個不同的路程 $x_1<x_2$。若兩筆收費各自改動不超過 $\eta$ 元，連接這兩點的直線斜率最多改變 $2\eta/(x_2-x_1)$。這個上界可以達到。}{Fix two distinct distances $x_1<x_2$. If each charge changes by at most $\eta$ currency units, the slope through the two points changes by at most $2\eta/(x_2-x_1)$. The bound is attainable.}
+\Cue{證明}{Proof}
+\Pair{記兩個高度的改動為 $\delta_1,\delta_2$，新舊斜率分別為 $b'$ 和 $b$。橫向距離保持不變，兩個分數有相同分母。相減便只剩下高度改動的差。}{Write the two vertical changes as $\delta_1,\delta_2$ and the new and old slopes as $b'$ and $b$. Horizontal separation stays fixed. The common denominator lets us subtract the numerators, leaving just the difference in changes.}
+\begin{align}
+ b'-b&=\frac{(y_2+\delta_2)-(y_1+\delta_1)}{x_2-x_1}
+        -\frac{y_2-y_1}{x_2-x_1}=\frac{\delta_2-\delta_1}{x_2-x_1},\\
+ |b'-b|&\le\frac{|\delta_2|+|\delta_1|}{x_2-x_1}
+            \le\frac{2\eta}{x_2-x_1}.
+\end{align}
+\Pair{兩個改動都在 $[-\eta,\eta]$ 內，最遠相隔 $2\eta$。把第一點下移 $\eta$、第二點上移 $\eta$ 便達到上界。若兩點同向移動相同距離，斜率不變。}{Both changes lie in $[-\eta,\eta]$, whose endpoints are $2\eta$ apart. Lower the first point by $\eta$ and raise the second by $\eta$ to attain the bound. Equal shifts in the same direction preserve the slope. \hfill\(\square\)}
+\Cue{換軸後怎樣讀誤差？}{What does a transformed error measure?}
+\Pair{若 $y$ 和 $\hat y$ 都為正，兩個以 2 為底的對數相減，表示倍數。把下式兩邊都用作 2 的指數，再用指數相減等於同底冪相除，便可算回原單位的殘差。}{For positive $y$ and $\hat y$, the difference of their base-two logarithms measures a factor. Raise 2 to that difference and use the quotient rule for powers of the same base to recover a residual in the original units.}
+\begin{equation}
+ r=\log_2 y-\log_2\hat y,\qquad 2^r=\frac{y}{\hat y},\qquad e=\hat y(2^r-1).
+\end{equation}
+\Remark{兩點相距較遠可降低高度誤差對斜率的影響，前提是整段仍適合一條直線。若路程也有誤差，分母會跟着改變。若有零收費，對數變換在該筆沒有定義。}{Wider spacing reduces slope sensitivity to vertical changes when a single line remains plausible across the interval. Uncertain distances also change the denominator. A zero charge prevents the logarithmic transformation for that row.}

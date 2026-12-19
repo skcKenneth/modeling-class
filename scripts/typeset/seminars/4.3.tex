@@ -1,0 +1,37 @@
+\Cue{例一再探　先分車，再按目的地合併}{Split by origin and sum by destination}
+\Pair{在紙上把甲站的 30 輛和乙站的 60 輛寫在兩欄頂端。每欄只問一個問題，這批車明天會在哪裏？甲站有 $0.8(30)=24$ 輛留下，餘下 6 輛去乙。乙站有 $0.6(60)=36$ 輛留下，餘下 24 輛去甲。}{Put the 30 bikes at A and the 60 at B at the heads of two columns. Ask one question per column. Where will this group be tomorrow? At A, $0.8(30)=24$ stay and six leave for B. At B, $0.6(60)=36$ stay and 24 leave for A.}
+\begin{center}
+\begin{tabular}{l r r r}
+\toprule
+目的地 / Destination & 從甲 / From A & 從乙 / From B & 合計 / Total\\
+\midrule
+甲 / A & 24 & 24 & 48\\
+乙 / B & 6 & 36 & 42\\
+\midrule
+合計 / Total & 30 & 60 & 90\\
+\bottomrule
+\end{tabular}
+\end{center}
+\Pair{按橫行相加得到明天的車數，按直欄相加則還原今天的車數。若誤把甲站留車率套在明天的 48 輛上，就已經跨進下一次轉移。第二天要另開一張表，兩欄的起點同時改為 48 和 42。}{Row sums give tomorrow's counts. Column sums recover today's counts. Applying A's retention rate to tomorrow's 48 bikes already starts a new transition. Use a fresh table for day two, changing both column totals together to 48 and 42.}
+\begin{equation}
+ \begin{pmatrix}0.8&0.4\\0.2&0.6\end{pmatrix}
+ \begin{pmatrix}48\\42\end{pmatrix}
+ =
+ \begin{pmatrix}38.4+16.8\\9.6+25.2\end{pmatrix}
+ =
+ \begin{pmatrix}55.2\\34.8\end{pmatrix}.
+\end{equation}
+\Pair{平衡時兩站每天仍可互換單車。若甲有 60 輛而乙有 30 輛，雙向流量恰好都是 12 輛。若只檢查總數是 90，則連把兩站對調的錯誤也可能通過。要再核對流向或各站的變化。}{Bikes can still travel at equilibrium. With 60 at A and 30 at B, each direction carries 12 bikes. Checking the total of 90 alone could miss a swap of the station labels. Check the direction of flow or the change at each station as well.}
+\Cue{例二再探　晉升會改變總人數嗎？}{Does promotion change membership?}
+\Pair{把原有的 40 位初級成員分成 28 位留下、8 位晉升和 4 位離開。原有 20 位高級成員有 18 位留下、2 位離開。所有舊成員都分配了去向，最後再把 5 位新成員放入初級組。}{Of the 40 juniors, 28 stay, eight advance and four leave. Of the 20 seniors, 18 stay and two leave. Every original member now has a destination. Only then do five new members enter the junior group.}
+\begin{align}
+ J_1&=40-8-4+5=33,& S_1&=20+8-2=26,\\
+ J_1+S_1&=60-4-2+5=59.&&
+\end{align}
+\Pair{在兩組的收支式各圈出一個 8。晉升使一組少 8，另一組多 8。若把晉升也當作退出，就會重複扣人。這個例子的總數應按外來招募和真正退出的差額改變。}{Circle the two eights in the balances. Promotion subtracts eight from one group and adds eight to the other. Counting promotion as an exit would subtract people twice. Only recruitment and actual departures change total membership here.}
+% LAB
+\Cue{同步賦值　一次儲存兩個結果}{Store both outputs in one assignment}
+\Pair{\texttt{move(a, b)} 用同一對舊值算出兩個結果。\texttt{return} 一行的逗號把答案按次序組成一對。執行 \texttt{a, b = move(a, b)} 時，先完成右邊的呼叫，再把第一個數給 \texttt{a}，第二個給 \texttt{b}。}{The function \texttt{move(a, b)} computes two outputs from the same old pair. The comma on the \texttt{return} line packs them in order. In \texttt{a, b = move(a, b)}, Python finishes the call on the right before giving its first result to \texttt{a} and its second to \texttt{b}.}
+\Pair{每輪的 \texttt{xy} 行用日數和甲站數作圖，隨後一行同時報告乙站和總數。第 0 天為 $(30,60)$。第 1 天應配對讀取 \texttt{xy 1 48.0} 和 \texttt{B 42.0 sum 90.0}。第 2 天的 $(55.2,34.8)$ 可用上面的矩陣乘法核對。}{Each \texttt{xy} line plots the day and A's count. The next line reports B and the total. Day zero starts at $(30,60)$. On day one read \texttt{xy 1 48.0} together with \texttt{B 42.0 sum 90.0}. Check day two's $(55.2,34.8)$ against the matrix product above.}
+\Pair{另開一次試算，把更新拆成兩行，先覆寫甲為 48，才算乙。錯式會給 $0.2(48)+0.6(60)=45.6$，總數變成 93.6。把寫法改回同步賦值，再確認第一次失準已消失。}{In a separate trial, overwrite A with 48 before computing B on another line. This gives $0.2(48)+0.6(60)=45.6$, raising the total to 93.6. Restore simultaneous assignment and check that the first discrepancy disappears.}
+\Pair{分兩次把起點改成 $(90,0)$ 和 $(0,90)$。首輪只會用到矩陣的一欄，可直接核對方向。比較第 10 天甲站的結果，不要把中途的期望數取成整數。每日實際有多少輛車，還要靠逐日觀測。}{Test $(90,0)$ and $(0,90)$ in separate runs. Each first step uses a single matrix column, making direction easy to check. Compare A on day 10. Keep fractional expectations during the updates. Actual daily counts still require observation.}

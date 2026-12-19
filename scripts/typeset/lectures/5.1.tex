@@ -1,0 +1,21 @@
+\Pair{把長度放大，表面和內部會以不同速度增長。要從一件物品推算另一件，先說明哪些形狀、材料性質和收費條件保持不變。本講研究尺度變換，並區分由幾何推出的關係和仍需實驗支持的模型。}{Surface and interior grow at different rates as lengths increase. To transfer a calculation from one object to another, specify which shapes, material properties and charges stay fixed. We separate geometric scaling laws from models that still require experimental support.}
+\Defn{若對所有容許的長度 $\ell>0$ 和倍率 $k>0$，都有 $F(k\ell)=k^\alpha F(\ell)$，就稱 $F$ 為 $\alpha$ 次齊次函數。這裏只考慮放大後仍適用同一規則的物件。}{A function is homogeneous of degree $\alpha$ if $F(k\ell)=k^\alpha F(\ell)$ for all admissible lengths $\ell>0$ and factors $k>0$. We consider changes of scale under which the same physical rule remains applicable.}
+\begin{equation}
+ A(\ell)=6\ell^2,\quad V(\ell)=\ell^3,\quad
+ \frac{A(k\ell)}{A(\ell)}=k^2,\quad \frac{V(k\ell)}{V(\ell)}=k^3.
+\end{equation}
+\Pair{上式以沒有接縫損耗的立方盒為例。先用同一單位量度兩個盒，再把新值除以原值。商沒有單位，表示倍率，不能當作多用的平方厘米。}{The formulas describe a cube without seam losses. Measure both boxes in the same units before dividing the new value by the old one. The dimensionless quotient is a multiplier, distinct from the additional square centimetres used.}
+% DEVELOPMENT
+\Prop{若紙材按面積計費，且總費用另含固定正費用 $F_0$，則在相似放大 $k>1$ 時，總費用倍率嚴格介於 $1$ 與 $k^2$ 之間。設原來紙材費為 $B>0$。}{Suppose material costs scale with surface area and the order also incurs a fixed charge $F_0>0$. Under a similar enlargement by $k>1$, the total cost multiplier lies strictly between $1$ and $k^2$. Let the initial material cost be $B>0$.}
+\begin{align}
+ R&=\frac{F_0+k^2B}{F_0+B}=1+(k^2-1)\frac{B}{F_0+B},\\
+ k^2-R&=(k^2-1)\frac{F_0}{F_0+B}.
+\end{align}
+\Proof{第一行把分子拆成原費用與新增紙價。新增部分為正，所以 $R>1$。第二行的分母與兩個分子因子均為正，所以 $R<k^2$。固定費用為零時，第二個嚴格不等號便變為等號。}{The first line separates the original charge from the positive increase in material cost, giving $R>1$. In the second line the denominator and both numerator factors are positive, so $R<k^2$. With zero fixed charge the second inequality becomes equality.}
+\Cue{量綱如何決定指數}{How dimensions determine exponents}
+\Pair{嘗試以重力加速度 $g$ 及艇長 $\ell$ 表示特徵速度 $g^a\ell^b$。比較兩邊時間與長度的指數即可求 $a,b$。這一步不需要先知道流體方程。}{Seek a characteristic speed $g^a\ell^b$ using gravitational acceleration $g$ and hull length $\ell$. Match time and length exponents to determine $a,b$ without first solving fluid equations.}
+\begin{equation}
+ LT^{-1}=L^{a+b}T^{-2a}\quad\Longrightarrow\quad
+ -2a=-1,\quad a+b=1\quad\Longrightarrow\quad a=b=\tfrac12.
+\end{equation}
+\Remark{因此 $v/\sqrt{g\ell}$ 沒有單位。要求兩艇的這個比值相等是一項建模假設。量綱分析本身沒有證明水阻只受這幾個量支配，也沒有決定一個實際航速。}{Thus $v/\sqrt{g\ell}$ is dimensionless. Matching this ratio between boats is a modelling assumption. Dimensions alone cannot prove that these variables fully govern drag or determine an actual operating speed.}

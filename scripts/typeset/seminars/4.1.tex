@@ -1,0 +1,32 @@
+\Cue{例一再探　每天究竟漏去多少水？}{Reconstruct each day's loss}
+\Pair{拿兩張紙分別記錄先漏後補的甲缸和先補後漏的乙缸。每天都在兩項操作完成後讀數。暫時假定缸足夠大。先圈出真正經歷漏水的體積，再把它乘以 $0.1$。}{Keep separate records for tank A, which leaks first, and tank B, which receives its refill first. Read both after the two operations. Assume enough capacity. Circle the volume actually exposed to leakage before multiplying it by $0.1$.}
+\begin{align}
+ A_1&=40-0.1(40)+5=41,& B_1&=40+5-0.1(45)=40.5,\\
+ A_2&=41-0.1(41)+5=41.9,& B_2&=40.5+5-0.1(45.5)=40.95.
+\end{align}
+\Pair{若兩缸首日都寫成漏去 4 升，相當於假定乙缸新加入的水完全沒有流走。由總收支反查，乙缸兩天共漏 $40+10-40.95=9.05$ 升，恰好是 $4.5+4.55$ 升。}{Recording a first loss of four litres for both tanks exempts the new water in B from leakage. Check its two-day balance independently. Its total loss is $40+10-40.95=9.05$ litres, exactly the sum $4.5+4.55$.}
+\Pair{為甚麼第二天的差額沒有加倍？第一天甲多出的 0.5 升也要漏去一成。到第二天只剩 $0.9(0.5)$ 升，再加新產生的 0.5 升，合計 0.95 升。這也解釋了為何要保留兩缸各自的起點。}{Why does the gap fail to double? A loses a tenth of its first advantage of 0.5 litres. Only $0.9(0.5)$ remains on day two. A fresh difference of 0.5 brings the gap to 0.95 litres. Each tank needs its own starting value on the second day.}
+\Cue{例二再探　哪些讀數可以用來檢驗？}{Separate estimation and testing}
+\Pair{只看 80 和 60 升時，少 20 升和少四分之一都能解釋這一步。先固定這兩條候選規則，蓋住第三個讀數。用 60 升作共同起點，才可公平比較一步預測。}{With just 80 and 60 litres, a drop of 20 litres and a loss of one quarter both explain the change. Fix these two candidate rules before revealing the third reading. For a fair one-step comparison, start both predictions at 60 litres.}
+\begin{equation}
+ \widehat W_{2,A}=60-20=40,\qquad
+ \widehat W_{2,B}=60(1-20/80)=45 .
+\end{equation}
+\Pair{這裏 A、B 改指兩條候選規則。實測減預測分別為 5 和 0 升。由實測 45 升再預測，才得到例中的 25 和 33.75 升。若先用 45 升重估減量，便要另留新讀數作檢驗。}{Here A and B label the two candidate rules. Observed minus predicted gives 5 and 0 litres. Restarting from the observed 45 yields the example's 25 and 33.75 litres. Re-estimating the loss using 45 would require a fresh reading for testing.}
+% LAB
+\Cue{循環追蹤　印出的是哪一天？}{Which day does the loop print?}
+\Pair{\texttt{def} 定義一條可重用的規則。呼叫 \texttt{update(w, 5, 0.1)} 時，函式按位置取得現有水量、補水量和漏水比例。縮排的一行用 \texttt{return} 交回下一次讀數。只定義函式還未更新水缸。}{The keyword \texttt{def} defines a reusable rule. Calling \texttt{update(w, 5, 0.1)} passes the current volume, refill and loss fraction in order. The indented \texttt{return} sends back the next reading. Defining the function alone leaves the tank unchanged.}
+\Pair{每輪先用 \texttt{print} 顯示舊值，標記 \texttt{xy} 讓網上實驗室讀取一個座標。再計算等號右邊的值，最後才把它存回 \texttt{w}。表中最右欄會成為下一行的第二欄。}{Each iteration prints the current value first. The online lab reads \texttt{xy} as a point marker. Python then evaluates the right side of the assignment before storing the result in \texttt{w}. The last column becomes the next row's second column.}
+\begin{center}
+\begin{tabular}{r r l l}
+\toprule
+日 / Day & 起點 / Start & 輸出 / Output & 更新 / Update\\
+\midrule
+0 & 40 & \texttt{xy 0 40} & $0.9(40)+5=41$\\
+1 & 41 & \texttt{xy 1 41.0} & $0.9(41)+5=41.9$\\
+2 & 41.9 & \texttt{xy 2 41.9} & $0.9(41.9)+5=42.71$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\Pair{\texttt{range(8)} 最後印第 7 天。若要看足 40 天後的結果，改用 \texttt{range(41)}。只在顯示時使用 \texttt{round(w, 4)}，讓未經顯示捨入的數值繼續參與運算。}{The last printed day for \texttt{range(8)} is day 7. Use \texttt{range(41)} to see the result after 40 full days. Keep \texttt{round(w, 4)} inside the print statement so that display rounding does not propagate into later steps.}
+\Pair{先把初值改成 60，只改這一項。兩次都以 50 升作參考線，因為此時每天漏去的 5 升剛好補回。比較第 1、2、7 天離參考線的距離。若實際缸容量低於 50 升，就要先把溢出寫進規則。}{Change only the initial value to 60. Draw a reference line at 50 litres for both runs because the daily loss there balances the five-litre refill. Compare distances to the line on days 1, 2 and 7. A real capacity below 50 litres would require an overflow rule.}

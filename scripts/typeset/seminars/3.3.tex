@@ -1,0 +1,33 @@
+\Cue{先辨認方向，再量度距離}{Reading direction before measuring distance}
+\Pair{將借書例子的預測 10 本標在縱軸上。第一天由 10 指向 8 的箭嘴向下，第二天由 10 指向 12 的箭嘴向上。兩支箭同樣長，只有第二天低估。從箭尾到箭頭讀，便不易把相減的次序倒轉。}{Mark the loan forecast of ten on the vertical axis. The first arrow from ten to eight points down. The second from ten to twelve points up. Both have the same length. Only the second day is underestimated. Read from tail to tip to keep the subtraction in order.}
+\Pair{把四支箭按方向分兩堆。第二、四天合共向上三本，第一、三天合共向下三本。前文的 $P$ 和 $N$ 正是這兩個長度總和。計算帶方向的淨差要相減，計算所有箭長則要相加。}{Group the four arrows by direction. Days two and four point up by three books in total. Days one and three point down by three. These lengths are the totals $P$ and $N$ defined earlier. Subtract to find the net error and add to find the combined length.}
+\begin{align}
+ P&=2+1=3, & N&=2+1=3,\\
+ \bar e&=\frac{3-3}{4}=0, &
+ \mathrm{MAE}&=\frac{3+3}{4}=1.5.
+\end{align}
+\Pair{若有人先算平均、最後才取絕對值，得到的是 $|\bar e|$。用剛才的數字核對，兩個答案相差 $2\min(3,3)/4=1.5$ 本。只看淨差，四天互相抵消後便看不到哪一天要多備書。}{Taking an absolute value only after averaging gives $|\bar e|$. Substitution into the earlier identity shows a gap of $2\min(3,3)/4=1.5$ books. The net error hides which days need extra books once opposite errors cancel.}
+\Cue{把一句建議連回圖上的點}{Connecting a recommendation to a plotted point}
+\Pair{先把「足夠」寫成可核查的條件。設每日額外預留 $b\ge0$ 本。第 $i$ 日足夠表示 $10+b\ge y_i$。兩邊減 10 得 $b\ge e_i$。若要每一天都足夠，便要同時滿足四個不等式。}{Define what counts as enough. Let $b\ge0$ be the extra daily reserve. Covering day $i$ means $10+b\ge y_i$. Subtract ten to get $b\ge e_i$. Covering every day requires all four inequalities to hold together.}
+\begin{equation}
+ b\ge\max(0,e_1,e_2,e_3,e_4)=\max(0,-2,2,-1,1)=2.
+\end{equation}
+\Pair{圖上第二日最高。預留再少一本便在這一天不足，因此 12 本是覆蓋這四天的最小固定數量。這個推論假設每日都可重新備書。若借出的副本要一週後才歸還，便要逐日追蹤存量。}{Day two is the highest point. One fewer book would leave a shortage that day, so twelve is the smallest fixed quantity covering these four days. This assumes daily replenishment. A one-week loan period would require a running inventory model.}
+\Pair{在圖說的「四個模擬日」下畫線，再圈出「另用新一週核對」。前者限定證據範圍，後者交代下一步。若實際只記錄借出量，缺貨時未借到的人沒有被計入，還要另記未能滿足的要求。}{Underline the four simulated days in the caption and circle the check on a fresh week. The first phrase limits the evidence. The second describes the next test. A real loan log may omit requests made during a stockout. Record unmet requests separately.}
+% LAB
+\Cue{逐行重建殘差圖}{Rebuilding the residual plot line by line}
+\Pair{\texttt{range(len(actual))} 依次給出 0、1、2、3。程式用 \texttt{actual[i]} 取值，輸出時才把索引加一，令圖上首天標作第 1 日。若取值時已加一，會跳過首項，最後又超出清單。}{The expression \texttt{range(len(actual))} gives 0, 1, 2 and 3. Read each value with \texttt{actual[i]}. Add one only for the printed day label so the graph starts on day one. Adding one when reading skips the first entry and runs past the end.}
+\Pair{\texttt{error} 每輪重新計算，保留方向。\texttt{distance} 每輪在舊總和上加一段長度。兩者的變化如下，最後一欄可直接對照圖上的點。}{Each turn replaces \texttt{error} with a signed residual. The variable \texttt{distance} adds one length to its previous total. Trace both below and compare the last column with the plotted points.}
+\begin{equation}
+ \begin{array}{c|r|r|r|c}
+ i & \texttt{actual[i]} & \texttt{error} & \texttt{distance} & \texttt{xy}\\ \hline
+ 0 & 8 & -2 & 0+2=2 & (1,-2)\\
+ 1 & 12 & 2 & 2+2=4 & (2,2)\\
+ 2 & 9 & -1 & 4+1=5 & (3,-1)\\
+ 3 & 11 & 1 & 5+1=6 & (4,1)
+ \end{array}
+\end{equation}
+\Pair{例如首輪印出 \texttt{xy 1 -2}。最後一個 \texttt{print} 在迴圈外，只執行一次，印出 \texttt{MAE 1.5}。若把 \texttt{distance = 0} 移到迴圈內，每輪都會抹去之前的總和，最後只留下末項的長度。}{The first turn prints \texttt{xy 1 -2}. The last \texttt{print} sits outside the loop and runs once, displaying \texttt{MAE 1.5}. Moving \texttt{distance = 0} inside the loop would erase the running total on each turn, leaving only the last length.}
+\Cue{預測改動的影響}{Predicting the effect of a change}
+\Pair{先保持預測 10 本，只將第二日的觀察由 12 改為 13。第二個點應向上移一格，其他點原地不動。總距離增加一本，所以 MAE 應增加 $1/4$ 本。若四個點都移動了，先檢查改動的是觀察還是固定預測。}{Keep the forecast at ten and change only day two from twelve to thirteen. The second point should rise by one while the others stay fixed. Total distance increases by one, so MAE rises by $1/4$ book. If all four points move, check whether you changed the fixed forecast.}
+\Pair{恢復原清單，再按實驗要求提高每日預測。先畫出整列點會平移的方向，然後核對輸出。每次都要從頭執行，並確認清單非空。空清單沒有可平均的日子，應另行報告資料不足。}{Restore the list and increase the daily forecast as requested in the lab. Sketch the direction all points should move, then check the output. Rerun from the start with a nonempty list. An empty list gives no days to average and calls for a report of insufficient data.}

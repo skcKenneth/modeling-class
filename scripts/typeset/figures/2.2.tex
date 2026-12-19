@@ -1,0 +1,8 @@
+\begin{tikzpicture}[x=7mm,y=7mm,font=\small\sffamily,text=Ink]
+\foreach \y/\k in {2/5,1/8,0/11}{
+\node[anchor=east] at (0,\y){\k};
+\foreach \x in {1,...,\k}{\draw[fill=Paper,draw=Tone] (\x-.8,\y-.3) rectangle ++(.75,.6);}}
+\draw[Accent,thick,dashed] (8.07,-.65)--(8.07,2.65);
+\node[anchor=east] at (8,3.1){庫存 / Stock = 8};
+\node[anchor=east] at (0,3.1){需求 / Demand};
+\end{tikzpicture}

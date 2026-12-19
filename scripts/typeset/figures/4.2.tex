@@ -1,0 +1,9 @@
+\begin{tikzpicture}[font=\small\sffamily,text=Ink,x=1.35cm,y=.049cm]
+\draw[->] (0,0) -- (8.4,0) node[right]{日 / Day};
+\draw[->] (0,0) -- (0,83) node[above right]{水量 / Volume (L)};
+\foreach \y in {10,40,70}{\node[left] at (0,\y){\y};}
+\foreach \x in {0,2,4,6,8}{\node[below] at (\x,0){\x};}
+\draw[gray,dotted] (0,40)--(8,40);
+\draw[Tone,very thick] plot[domain=0:8,samples=9,mark=*] (\x,{40-30*.8^\x});
+\draw[Accent,very thick,dashed] plot[domain=0:8,samples=9,mark=square*] (\x,{40+30*.8^\x});
+\end{tikzpicture}

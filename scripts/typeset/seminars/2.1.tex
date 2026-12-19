@@ -1,0 +1,29 @@
+\Cue{先把面積和耗用率接起來}{Connecting area to a usage rate}
+\Pair{先決定輸出單位。如果答案要以毫升表示，耗用率的分母是平方米，就先求平方米。把單位連同數值一起寫，能找出藏在公式中的換算。換算因子等於一，因為一米和一百厘米是同一長度。}{Choose an output unit first. For millilitres of paint at a rate per square metre, we need area in square metres. Keeping the units in the arithmetic exposes the conversion. The conversion factor equals one since one metre and a hundred centimetres are the same length.}
+\begin{align}
+ V&=(80\,\mathrm{cm})\frac{1\,\mathrm{m}}{100\,\mathrm{cm}}
+       (1.5\,\mathrm m)\frac{150\,\mathrm{mL}}{1\,\mathrm{m}^2}\\
+  &=0.8\cdot1.5\cdot150\,\mathrm{mL}=180\,\mathrm{mL}.
+\end{align}
+\Pair{不用精算也可核對。闊度不足一米，面積必小於 $1.5$ 平方米，故所需必少於 $225$ 毫升。若直接拿 80 去乘 1.5，會得到 18\,000 毫升。這個上界立即指出問題。}{A quick bound checks the result. Width is less than a metre, so area is below $1.5$ square metres and usage must be below 225 mL. Multiplying by 80 directly gives 18\,000 mL, immediately contradicting the bound.}
+\Cue{兩條尺度計算路徑}{Two independent scale calculations}
+\Pair{對圖上的長方形，可以先放大長和闊，再相乘。另一條路是先求圖上面積，再乘面積比。注意一平方米是邊長各一百厘米的正方形，共一萬平方厘米。}{For the drawing, enlarge both sides before multiplying. Alternatively, compute the drawing area first and apply the area ratio. A square metre has sides of a hundred centimetres each, so it contains ten thousand square centimetres.}
+\begin{equation}
+ \left(\frac{6\cdot50}{100}\right)\left(\frac{4\cdot50}{100}\right)
+ =\frac{(6\cdot4)\cdot50^2}{100^2}=6\quad(\mathrm{m}^2).
+\end{equation}
+\Pair{周界用加法，所以只有一個倍數。圖上周界是二十厘米，乘五十得一千厘米，正好是十米。把面積倍數誤用於周界會把同一條邊放大兩次。}{Perimeter uses addition and has only one scale factor. The drawing perimeter is twenty centimetres. Multiplication by fifty gives a thousand centimetres, or ten metres. Using the area ratio for perimeter would scale the same edge twice.}
+\Cue{估算和保證的分別}{Estimation and a guarantee}
+\Pair{兩罐共 900 毫升，剛好等於以每平方米 150 毫升估算的中心值。若要在指定範圍內保證夠用，應以最壞情況檢查。罐數 $k$ 必須是整數，故由 $450k\ge960$ 得 $k\ge3$。}{Two tins supply 900 mL, exactly the central estimate at 150 mL per square metre. A guarantee over the stated range requires testing the worst case. The tin count $k$ is integral, so $450k\ge960$ implies $k\ge3$.}
+\Pair{耗用量上界只涵蓋一面一層，並假定罐內塗料可全數使用。若滾筒會留下塗料，須量度損耗再更新上界。上下界沒有指定各耗用率出現的機會，不能據此說兩罐有一半機會足夠。}{The upper bound covers one coat on one face and assumes the full tin is usable. Paint left on a roller requires a measured loss allowance. The range gives no probabilities for the rates, so it cannot justify a fifty per cent chance that two tins suffice.}
+% LAB
+\Cue{為每個中間量加上單位}{Annotating intermediate values with units}
+\Pair{兩行除以 100 都是把厘米換成米。Python 的斜線表示除法，這裏結果顯示為帶小數點的數值。引號內的 \texttt{m2} 只作標籤，程式不會自行驗證單位是否一致。}{Both divisions by 100 convert centimetres to metres. The slash denotes division, producing decimal values here. The quoted \texttt{m2} is a label only. Python does not verify the units for us.}
+\begin{center}\begin{tabular}{lll}\toprule
+名稱 / Name & 計算 / Computation & 解讀 / Meaning\\\midrule
+\texttt{width} & $6\cdot50/100=3$ & 闊 / Width (m)\\
+\texttt{height} & $4\cdot50/100=2$ & 高 / Height (m)\\
+\texttt{area} & $3\cdot2=6$ & 面積 / Area ($\mathrm{m}^2$)\\
+\texttt{mL} & $6\cdot140,\ 6\cdot160$ & 用量 / Usage (840–960 mL)\\\bottomrule
+\end{tabular}\end{center}
+\Pair{最後一行獨立計算供應量 900 毫升。上下界分別落在它的兩側，故兩罐夠不夠取決於實際耗用率。若只更改闊度那行的比例尺，得到的是橫向拉伸的長方形。可把 50 存作 \texttt{scale} 並在兩行使用同一名稱，減少漏改。}{The last line independently gives 900 mL of supply. The bounds lie on opposite sides of it, so sufficiency depends on actual usage. Changing the scale in the width line only stretches the rectangle horizontally. Storing 50 as \texttt{scale} and using that name twice helps prevent inconsistent changes.}

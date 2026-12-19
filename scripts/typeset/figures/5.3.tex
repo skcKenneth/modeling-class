@@ -1,0 +1,17 @@
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small\sffamily,text=Ink]
+\draw[->,Slate] (0,0)--(7.9,0) node[right]{$Q$};
+\draw[->,Slate] (0,0)--(0,3.55);
+\foreach \q in {10,20,30,40,50,60}{
+\draw[Rule]({.14*(\q-10)},0)--++(0,-.08) node[below,text=Ink]{\q};}
+\foreach \v in {40,80,120}{
+\draw[Rule!50] (0,.024*\v)--(7,.024*\v);
+\node[left] at (0,.024*\v){\v};}
+\draw[Tone,very thick,domain=10:60,samples=80] plot ({.14*(\x-10)},{.024*(800/\x+2*\x)});
+\draw[Accent,dashed,thick,domain=10:60,samples=80] plot ({.14*(\x-10)},{.024*800/\x});
+\draw[Slate,densely dotted,very thick](0,.48)--(7,2.88);
+\draw[Tone,very thick](8.3,2.85)--(9,2.85) node[right,text=Ink]{年費 / Total};
+\draw[Accent,dashed,thick](8.3,2.05)--(9,2.05) node[right,text=Ink]{訂貨 / Ordering};
+\draw[Slate,densely dotted,very thick](8.3,1.25)--(9,1.25) node[right,text=Ink]{保管 / Holding};
+\node at (10,.4){元／年 / Cost per year};
+\node at (3.5,-.8){每次訂量 / Order size (kg)};
+\end{tikzpicture}

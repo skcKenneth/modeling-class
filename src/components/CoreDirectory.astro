@@ -1,0 +1,58 @@
+---
+import {palette,url} from '../lib/course.mjs'
+import {available,chapters,stages,byUnit,unitPath,refs,legacyItems} from '../lib/foundation.mjs'
+import '../styles/foundation.css'
+---
+<section class="foundation">
+<div class="course-intro">
+ <div><div class="eyebrow">01　/　FOUNDATIONS</div>
+ <h1>建模共同基礎<small lang="en">Foundations of mathematical modeling</small></h1>
+ <p>從校園裡的一個決定出發，學會選模型、寫程式及核對假設，最後合寫一篇競賽論文。無需微積分或程式基礎。
+ <small lang="en">Start with a decision at school. Choose a model, write code, check assumptions and work towards a team paper. No calculus or coding experience needed.</small></p>
+ <div class="actions">{available[0]&&<a href={unitPath(available[0].id)} class="btn">從頭開始 · Start →</a>}
+ <a href={url('foundation/start/guided-start.ipynb')} download="guided-start.ipynb">第一次用 Jupyter · First notebook ↓</a>
+ <a href={url('core/books/')}>按原書找課 · Book index ↗</a></div>
+ <a id="last-core" hidden></a>
+ </div>
+ <nav aria-label="四階段 Four stages" class="stage-chart">
+ {stages.map(([z,en],i)=><a href={'#stage-'+(i+1)} style={palette(chapters.find(c=>c.stage===i+1).id-1)}>
+ <b>0{i+1}</b><span>{z}<small lang="en">{en}</small></span><span aria-hidden="true">↓</span></a>)}
+ </nav>
+</div>
+<div class="filters"><label class="search">⌕ <input type="search" id="unit-filter" aria-label="搜尋課程 Search units" placeholder="課名、主題或節號 · Search units"/></label>
+<a href="#archive">重開舊課與草稿 · Previous lessons ↓</a></div>
+<output aria-live="polite" id="unit-status">{available.length} / 58 個單元可閱讀 · Units available</output>
+{stages.map(([zh,en,out,goal],i)=><section class="stage-block" id={'stage-'+(i+1)}>
+ <h2><span class="eyebrow">STAGE　0{i+1}</span>{zh} <small lang="en">{en}</small></h2>
+ <p>{out}<small lang="en">{goal}</small></p>
+ {chapters.filter(ch=>ch.stage===i+1).map(ch=><section class="course-section" style={palette(ch.id-1)}>
+ <h3><b>{String(ch.id).padStart(2,'0')}</b>{ch.title[0]}<small lang="en">{ch.title[1]}</small></h3>
+ <div>{ch.units.map(u=>{
+ const info=byUnit[u.id],links=legacyItems(u.id)
+ const find=[...ch.title,u.id,...u.title,...(info?.title||[]),...refs.filter(r=>r.unit===u.id).flatMap(r=>[r.book+r.section,...r.title])].join(' ')
+ return <div data-unit-search={find} id={'unit-'+u.id} class="unit-row">
+ {info?<a href={unitPath(u.id)} class="unit-link"><b>{u.id}</b><span>{info.title[0]}<small lang="en">{info.title[1]}</small></span><span>→</span></a>:
+ <div class="unit-link pending"><b>{u.id}</b><span>{u.title[0]}<small lang="en">{u.title[1]}</small></span><small>編寫中<br/>In progress</small></div>}
+ {!info&&links.length>0&&<div class="unit-old">可先重溫 · Review　{links.map(l=><a href={l.href}>{l.name} ↗</a>)}</div>}
+ </div>})}</div>
+ </section>)}
+ </section>)}
+</section>
+<script is:inline>
+const input=document.getElementById('unit-filter'), status=document.getElementById('unit-status'),originalCount=status.textContent
+input.oninput=()=>{
+ const q=input.value.trim().toLowerCase()
+ let n=0
+ for(const el of document.querySelectorAll('[data-unit-search]')){
+   el.hidden=!el.dataset.unitSearch.toLowerCase().includes(q)
+   if(!el.hidden)n++
+ }
+ for(const row of document.querySelectorAll('.course-section,.stage-block'))row.hidden=!row.querySelector('[data-unit-search]:not([hidden])')
+ status.textContent=q?n+' 個單元 · Matching units':originalCount
+}
+try{
+ const item=JSON.parse(localStorage.getItem('mc:foundation:last'))
+ const a=document.querySelector('#last-core'),link=item&&Array.from(document.querySelectorAll('a.unit-link')).find(el=>el.pathname===item.path)
+ if(link){a.href=link.href;a.textContent='繼續 · Resume　'+link.textContent;a.hidden=false}
+}catch{}
+</script>

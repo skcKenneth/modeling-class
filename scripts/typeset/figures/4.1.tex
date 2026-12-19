@@ -1,0 +1,8 @@
+\begin{tikzpicture}[font=\small\sffamily,text=Ink,x=1cm,y=.9cm]
+\foreach \y/\l/\r in {2/{漏水 / Leak}/{補水 / Refill},0/{補水 / Refill}/{漏水 / Leak}}{
+\node[fill=Paper,minimum width=19mm,minimum height=10mm] at (0,\y){40 L};
+\node[draw=Tone,minimum width=25mm,minimum height=10mm] at (5.5,\y){? L};
+\node[draw=Tone,minimum width=25mm,minimum height=10mm] at (11,\y){? L};
+\draw[thick,->,Tone] (1,\y) -- (4.15,\y) node[midway,above]{\l};
+\draw[thick,->,Accent] (6.85,\y) -- (9.65,\y) node[midway,above]{\r};}
+\end{tikzpicture}

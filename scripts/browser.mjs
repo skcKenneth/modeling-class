@@ -100,5 +100,72 @@ if(process.env.FULL){
   await page.click('#run');assert.match(await result(),/Current output/)
  }
 }
+if(process.env.FULL){
+ await page.setViewportSize({width:1366,height:850})
+ await go('core/');await snap('foundation-index');await check()
+ await page.fill('#unit-filter','姜不存在xyz')
+ assert.equal(await page.locator('.unit-row:visible').count(),0)
+ await page.fill('#unit-filter','')
+ assert.equal(await page.locator('.unit-row:visible').count(),58)
+ await go('core/books/')
+ assert.equal(await page.locator('.ref-row:visible').count(),158)
+ await page.selectOption('#book','J');assert.equal(await page.locator('.ref-row:visible').count(),85)
+ await page.selectOption('#book','G');await page.fill('#ref-filter','G 2.1')
+ await page.locator('.ref-row:visible').first().click()
+ await page.waitForURL('**/core/unit/1.2/')
+ await go('core/unit/1.1/');await check();await snap('foundation-read')
+ const downloads=page.locator('.lesson-docs [download]')
+ assert.equal(await downloads.count(),4)
+ for(const link of await downloads.all()){
+   const [saved]=await Promise.all([page.waitForEvent('download'),link.click()])
+   const name=saved.suggestedFilename()
+   assert.equal(name,await link.getAttribute('download'))
+   const contents=await readFile(await saved.path())
+   if(name.endsWith('.ipynb')){
+     const book=JSON.parse(contents)
+     assert(book.cells.some(c=>c.id==='chart'))
+     assert.equal(book.metadata.modeling.unit,'1.1')
+   }else assert(contents.toString('ascii',0,5).startsWith(name.endsWith('.zip')?'PK':'%PDF-'),name)
+ }
+ const now='[data-task="1.1-1-now"]',initial=now+' [data-attempt=initial]'
+ await page.fill(initial,'初稿 A');await page.click(now+' .task-hint summary')
+ await page.click(now+' .task-lab')
+ assert.equal(await page.inputValue('#task-selector'),'1.1-1-now')
+ assert.equal(await page.inputValue('#lab-task [data-attempt=initial]'),'初稿 A')
+ await page.fill('#code','print("independent")')
+ await page.click('#run');assert.match(await result(),/independent/)
+ await page.selectOption('#task-selector','1.1-1-later')
+ assert.doesNotMatch(await page.inputValue('#code'),/independent/)
+ await page.fill('#lab-task [data-attempt=initial]','Second')
+ await page.fill('#code','print("later")')
+ await page.reload()
+ assert.equal(await page.inputValue('#task-selector'),'1.1-1-later')
+ assert.equal(await page.inputValue('#code'),'print("later")')
+ const file=await getFile('json'),draft=JSON.parse(await readFile(file,'utf8'))
+ assert.equal(draft.work.tasks['1.1-1-now'].usedHint,true)
+ await page.fill('#lab-task [data-attempt=initial]','editing')
+ page.once('dialog',d=>d.accept())
+ await page.setInputFiles('#upload',file)
+ await page.waitForFunction(()=>document.querySelector('#lab-task [data-attempt=initial]')?.value==='Second')
+ await page.selectOption('#task-selector','1.1-1-now')
+ assert.equal(await page.inputValue('#code'),'print("independent")')
+ await tab('present');await page.keyboard.press('ArrowRight')
+ assert.match(await page.textContent('#number'),/^2 /)
+ assert.equal(await page.locator('textarea:visible').count(),0)
+ await snap('foundation-present');await tab('read');assert.equal(await page.inputValue(initial),'初稿 A')
+ await go('core/');await page.click('#last-core');await page.waitForURL('**/core/unit/1.1/')
+ await go('core/unit/2.3/#lab');await page.click('#run');assert.match(await result(),/Current output/)
+ assert(await page.isVisible('#chart'));await snap('foundation-lab')
+ for(const width of [768,375]){
+  await page.setViewportSize({width,height:850})
+  for(const path of ['core/','core/books/','core/unit/1.2/','core/unit/2.3/']){
+   await go(path);await check()
+   if(path==='core/'&&width===375)await snap('foundation-mobile')
+   if(path.includes('/unit/')){
+    for(const m of ['present','lab','read']){await tab(m);await check()}
+   }
+  }
+ }
+}
 console.log('Browser OK',origin)
 }finally{await browser.close();server.close()}

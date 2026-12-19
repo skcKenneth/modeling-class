@@ -1,0 +1,23 @@
+\Pair{一張按時間排列的表可能有兩種用途。若每筆讀數都是必須遵守的條件，就要找出穿過各點的函數。若讀數會上下波動，則可先估計某一小段的典型水平。兩種目的會改變我們如何檢查殘差。}{A time-ordered table can serve two purposes. If each reading is a required condition, seek a function through every point. If readings fluctuate, estimate a typical level on a short interval. The purpose changes how we assess residuals.}
+\Defn{節點是已知的時刻及讀數 $(t_i,y_i)$，其中 $t_1<\cdots<t_n$。插值函數 $p$ 在節點滿足 $p(t_i)=y_i$。對內部時刻 $t_i$，三點窗口是第 $i-1,i,i+1$ 筆資料，用同一常數 $c$ 代表這三筆便得到一種局部平滑。}{A node is a known time and reading $(t_i,y_i)$ with $t_1<\cdots<t_n$. An interpolant $p$ satisfies $p(t_i)=y_i$ at the nodes. At an interior time $t_i$, a three-point window consists of rows $i-1,i,i+1$. Representing all three by one constant $c$ gives a local smoother.}
+\begin{equation}
+ 2\le i\le n-1,\qquad e_j=y_j-c,\qquad
+ S_i(c)=\sum_{j=i-1}^{i+1}(y_j-c)^2 .
+\end{equation}
+\Pair{求和從 $j=i-1$ 開始，到 $j=i+1$ 結束，首尾都算在內。下標 $i$ 說明窗口的中心，$j$ 則逐一指向窗口內的讀數。}{The sum includes every index from $j=i-1$ to $j=i+1$. Index $i$ names the centre of the window and $j$ visits each reading inside it.}
+% DEVELOPMENT
+\Prop{三點窗口的最小二乘常數是三個讀數的平均 $m_i$。若時刻等距，平滑值與中心讀數的差等於相鄰兩段斜率之差乘以步距的三分之一。}{The least-squares constant on a three-point window is the mean $m_i$. For equally spaced times, the smoothed value minus the centre reading equals the change in adjacent slopes times one third of the time step.}
+\Cue{證明　先確定窗口高度}{Proof by choosing the window height}
+\Pair{把三個讀數相加除以三，得 $m_i$。把新高度寫成 $c=m_i+d$。每個殘差都減去 $d$，展開平方時，交叉項含有三個讀數減去三倍平均的總差。}{Add the three readings and divide by three to obtain $m_i$. Write any new height as $c=m_i+d$. Each residual decreases by $d$. Expanding the squares produces a cross term involving the sum of the three readings minus three times their mean.}
+\begin{align}
+ \sum_{j=i-1}^{i+1}(y_j-m_i)&=y_{i-1}+y_i+y_{i+1}-3m_i=0,\\
+ S_i(m_i+d)&=S_i(m_i)-2d\sum_{j=i-1}^{i+1}(y_j-m_i)+3d^2
+              =S_i(m_i)+3d^2 .
+\end{align}
+\Pair{只有 $d=0$ 才能令額外的平方項為零。再設相鄰時刻相隔 $h>0$，左右斜率分別為 $s_{i-1}$ 和 $s_i$。把中心讀數移到左方，將分子整理成兩個相鄰增量的差。}{Only $d=0$ makes the added square vanish. Now let consecutive times be $h>0$ apart, with slopes $s_{i-1}$ on the left and $s_i$ on the right. Subtract the centre reading and rearrange the numerator into a difference of neighbouring increments.}
+\begin{equation}
+ m_i-y_i=\frac{(y_{i+1}-y_i)-(y_i-y_{i-1})}{3}
+         =\frac h3(s_i-s_{i-1}) .
+\end{equation}
+\Pair{若兩段斜率相同，中心值保持不變。若先升後跌，右斜率較小，平滑值就低於原高峰。此時按本章的符號，中心殘差 $y_i-m_i$ 為正。}{Equal slopes preserve the centre. A rise followed by a fall has a smaller right slope, so smoothing lowers the peak. In the sign convention of this chapter, the central residual $y_i-m_i$ is positive. \hfill\(\square\)}
+\Remark{當時間不等距，平均仍使上述平方和最小，但左右增量跨過的時間不同，不能把同一個 $h$ 提出。面對尚未到來的時刻，中心窗口欠缺右側觀察，應只使用當時能取得的資料。}{Unequal spacing preserves the least-squares mean, but the increments cover different durations and have no common step $h$. For a future time the right-hand observation is unavailable. Use only readings available at the forecast date.}

@@ -1,0 +1,22 @@
+\Pair{兩條報價規則可以在同一批訂單上比賽。若短程與長程的表現不同，最後的排名還會受兩類訂單的比例影響。先寫明要為哪一群客戶作決定，再安排留出資料。}{Two pricing rules can compete on the same orders. When performance differs across short and long trips, the mix of trips can change the ranking. Identify the intended customers before setting aside any observations.}
+\Defn{用 $T$ 表示估計規則的訓練列編號，用 $H$ 表示留作檢驗的列編號。兩者不重疊。把所有係數及預處理規則只從 $T$ 決定，合成預測函數 $f_T$。以下 $G$ 是 $H$ 內含至少一筆的組別，$|G|$ 是該組筆數。}{Let $T$ index the rows used for training and $H$ the rows reserved for evaluation. They are disjoint. Determine all coefficients and preprocessing rules using $T$ alone, giving the prediction function $f_T$. Below, $G$ is a nonempty group within $H$ and $|G|$ its number of rows.}
+\begin{equation}
+ T\cap H=\varnothing,\qquad e_i=y_i-f_T(x_i),\qquad
+ E_G(f_T)=\frac{1}{|G|}\sum_{i\in G}|e_i|.
+\end{equation}
+\Pair{殘差 $e_i$ 保留方向，$E_G$ 衡量該組平均錯多少。下標 $T$ 用來提醒我們，看到留出結果以後若重估係數，評估對象也隨之改變。}{The residual $e_i$ preserves direction, while $E_G$ measures average error magnitude. Subscript $T$ reminds us that refitting after seeing the holdout results changes the object being evaluated.}
+% DEVELOPMENT
+\Prop{若留出資料恰分為兩個非空組別，全體平均絕對誤差就是兩組平均絕對誤差按筆數加權的結果。若兩個模型各在一組勝出，便有唯一一個使加權分數打平的組別比例。}{When two nonempty groups partition a holdout set, the overall mean absolute error weights each group mean by its size. If each of two models wins one group strictly, a unique mixture makes their weighted scores equal.}
+\Cue{證明　先還原誤差總量}{Proof by recovering error totals}
+\Pair{設兩組為 $G_1,G_2$，筆數 $n_1,n_2$。把各組平均乘回筆數，就是該組絕對誤差之和。兩組沒有重疊而且合起來包含全部留出資料，因此可以直接相加。}{Let the groups $G_1,G_2$ contain $n_1,n_2$ rows. Multiply each mean by its count to recover that group's absolute error total. The groups are disjoint and exhaust the holdout set, so add the two totals.}
+\begin{equation}
+ E_H(f)=\frac{n_1 E_{G_1}(f)+n_2 E_{G_2}(f)}{n_1+n_2}
+       =pE_{G_1}(f)+(1-p)E_{G_2}(f),\qquad p=\frac{n_1}{n_1+n_2}.
+\end{equation}
+\Pair{對已固定的甲、乙兩模型，令 $d_j$ 為甲在第 $j$ 組的平均絕對誤差減去乙的。設甲在首組勝、乙在次組勝，便有 $d_1<0<d_2$。讓首組比例 $p$ 從零變到一，兩個加權分數之差是一條直線。}{For fixed models A and B, let $d_j$ be group $j$'s mean absolute error for A minus that for B. If A wins the first group and B wins the second, then $d_1<0<d_2$. As the first group's weight $p$ varies from zero to one, the score difference traces a line.}
+\begin{equation}
+ \Delta(p)=p d_1+(1-p)d_2=d_2-p(d_2-d_1),\qquad
+ \Delta(p)=0\ \Longleftrightarrow\ p=\frac{d_2}{d_2-d_1}.
+\end{equation}
+\Pair{分母比正的分子大，所以交點在零與一之間。由於斜率嚴格為負，交點只有一個。高於此比例時甲的加權誤差較低，低於此比例時乙較低。}{The denominator exceeds the positive numerator, so the crossing lies between zero and one. The strictly negative slope makes it unique. A has the lower weighted error above this share and B below it. \hfill\(\square\)}
+\Remark{把留出比例換成未來訂單比例，等於假設組內誤差水平仍有代表性。若某組完全缺席，便欠缺該組的評分依據。應先按新情境收集資料，再決定能否沿用原規則。}{Replacing observed shares by future ones assumes group-specific errors remain representative. An absent group has no observed score. Collect evidence for the missing setting before deciding whether to retain the rule.}

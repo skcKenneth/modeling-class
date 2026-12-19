@@ -1,0 +1,16 @@
+\Pair{衡量誤差有兩種不同的目的。帶方向的平均量度系統性偏差，距離的平均則量度典型誤差大小。本講證明兩者的關係，並說明何時兩者相等。}{Errors have direction as well as magnitude. The signed average measures directional bias, while the mean distance measures typical error size. We establish their relation and the condition for equality.}
+\Defn{對已保留作核對的 $n>0$ 筆資料，設 $y_i$ 為觀察量，$\hat y_i$ 為固定模型給出的預測量。定義帶符號殘差 $e_i=y_i-\hat y_i$。}{For $n>0$ held-out observations, let $y_i$ be the observed value and $\hat y_i$ the prediction from a fixed model. Define the signed residual as $e_i=y_i-\hat y_i$.}
+\begin{equation}
+\bar e=\frac1n\sum_{i=1}^n e_i,\qquad
+\mathrm{MAE}=\frac1n\sum_{i=1}^n |e_i|.
+\end{equation}
+\Pair{兩個統計量都保留原本的單位。殘差為正時，實際值較預測大。}{Both statistics retain the original units. A positive residual means the observation exceeded the prediction.}
+% DEVELOPMENT
+\Prop{平均殘差的絕對值不超過平均絕對誤差。等號成立當且僅當所有非零殘差方向相同，或者殘差全部為零。}{The magnitude of the mean residual cannot exceed the mean absolute error. Equality holds precisely when all nonzero errors have one sign or every error is zero.}
+\begin{align}
+ P&=\sum_i\max(e_i,0), &N&=\sum_i\max(-e_i,0),\\
+ n\bar e&=P-N, & n\,\mathrm{MAE}&=P+N,\\
+ \mathrm{MAE}-|\bar e|&=\frac{2\min(P,N)}{n}\ge0.&&
+\end{align}
+\Proof{分開累加正誤差及負誤差的大小。若 $P\ge N$，兩總量的差為 $2N$。若 $P<N$，則為 $2P$。所以只要正負兩類都出現，差必定大於零。}{Add positive errors and negative magnitudes separately. When $P\ge N$, the gap between the two totals is $2N$. Otherwise it is $2P$. Having errors of both signs makes the gap strictly positive.}
+\Remark{若人手不足的代價高於閒置成本，低估與高估便不應等價。可以先分開報告 $P$ 及 $N$，再由決策者說明代價。}{When understaffing costs more than idle time, positive and negative errors should carry different consequences. Report $P$ and $N$ separately and ask the decision maker to specify costs.}

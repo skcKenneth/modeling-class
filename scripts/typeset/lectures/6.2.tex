@@ -1,0 +1,25 @@
+\Pair{一條線每次報價都偏高，另一條線有時偏高、有時偏低。要先決定一筆偏差的代價，再把所有訂單放在同一尺度比較。以下假設 $n\ge1$，每筆資料佔相同權重。}{One line always quotes too much. Another alternates between overcharging and undercharging. Choose the cost of one discrepancy before comparing all orders on a common scale. Assume $n\ge1$ equally weighted observations.}
+\Defn{損失函數 $\ell$ 把一個殘差轉為非負代價。對預測直線 $a+bx$，總損失是在固定資料上逐筆相加的結果。最小二乘採用平方損失，容許截距和斜率取任意實數。}{A loss function $\ell$ assigns a nonnegative cost to a residual. For a prediction line $a+bx$, total loss adds the costs over fixed observations. Least squares uses squared loss and lets the intercept and slope range over the real numbers.}
+\begin{equation}
+ e_i=y_i-(a+bx_i),\qquad L(a,b)=\sum_{i=1}^n\ell(e_i),\qquad
+ S(a,b)=\sum_{i=1}^n e_i^2.
+\end{equation}
+\Pair{若把所有收費從元改為分，每個殘差乘 100，平方和就乘 $100^2$。因為所有方案都乘同一正數，按平方和排出的次序保持不變。}{Changing all charges from dollars to cents multiplies each residual by 100 and the sum of squares by $100^2$. Every candidate receives the same positive factor, preserving the ranking by squared error.}
+% DEVELOPMENT
+\Prop{若一條直線的殘差同時通過下列兩個檢查，便已達到全域最小平方和。若橫座標中至少有兩個不同數值，則任何其他直線的平方和都較大。}{A line whose residuals pass both checks below attains the global minimum sum of squares. If the inputs contain at least two distinct values, every different line has a strictly larger sum of squares.}
+\begin{equation}
+ \sum_{i=1}^n e_i=0,\qquad \sum_{i=1}^n x_ie_i=0 .
+\end{equation}
+\Cue{證明　把直線移動和轉動}{Proof by shifting and tilting the line}
+\Pair{取任意實數 $h,k$，把截距加 $h$、斜率加 $k$。第 $i$ 筆預測便增加 $h+kx_i$。由於殘差等於觀察減預測，新殘差須減去這個改動。先算一筆平方的差。}{Take any real $h,k$ and add them to the intercept and slope respectively. Prediction $i$ increases by $h+kx_i$. A residual is observation minus prediction, so subtract this change from the old residual. First compare one pair of squares.}
+\begin{equation}
+ [e_i-(h+kx_i)]^2-e_i^2=(h+kx_i)^2-2he_i-2kx_ie_i .
+\end{equation}
+\Pair{逐筆相加。由於 $h,k$ 對每筆相同，可把它們移到求和號外。兩個檢查正好消去末兩項。}{Sum over observations. Both $h$ and $k$ are common to all rows and can be moved outside the sums. The two checks cancel the last two terms.}
+\begin{align}
+ S(a+h,b+k)-S(a,b)
+ &=\sum_i(h+kx_i)^2-2h\sum_i e_i-2k\sum_i x_ie_i\\
+ &=\sum_i(h+kx_i)^2\ge0 .
+\end{align}
+\Pair{要打平，每一項平方都須為零。若 $x_j\ne x_m$，把 $h+kx_j=0$ 和 $h+kx_m=0$ 相減，得 $k(x_j-x_m)=0$，所以 $k=0$，再代回得 $h=0$。只有原來的線能打平。}{A tie requires every square to vanish. For $x_j\ne x_m$, subtract $h+kx_m=0$ from $h+kx_j=0$. Then $k(x_j-x_m)=0$ forces $k=0$, and substitution gives $h=0$. Only the original line ties. \hfill\(\square\)}
+\Remark{若規定直線必須過原點，就只容許 $h=0$。上面的展開式顯示此時只需第二個檢查。若採用絕對損失，平方差的分解不再適用，須按新準則重算。}{A line constrained through the origin allows only $h=0$. The expansion shows why the second check alone suffices in that case. Absolute loss requires a fresh comparison because the squared-error expansion no longer applies.}

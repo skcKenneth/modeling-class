@@ -1,0 +1,22 @@
+\Pair{前幾講由已知數量預測讀數。今次反過來，從讀數推斷未知數量。除了求解，還要分辨數據是否足以唯一確定答案，以及微小讀數誤差會放大多少。}{Earlier we predicted observations from known counts. Here we infer counts from measurements. We ask when the data determine a unique answer and how strongly measurement errors affect it.}
+\Defn{設 $x,y$ 是兩款商品的件數，$a,b$ 是單價，$N$ 是總件數，$T$ 是總收入。滿足下列兩個觀測方程的非負整數對稱為可行分配。若只有一個可行分配，這次觀測便能唯一識別件數。}{Let $x,y$ be the two item counts, $a,b$ the unit prices, $N$ the total count and $T$ the revenue. A feasible allocation is a pair of nonnegative integers satisfying both observations below. A single feasible allocation identifies the counts uniquely.}
+\begin{equation}
+ \begin{pmatrix}1&1\\a&b\end{pmatrix}\binom{x}{y}
+ =\binom{N}{T},\qquad x,y\in\mathbb Z_{\ge0}.
+\end{equation}
+\Pair{第一橫行用件作單位，第二橫行用元。要把它們相減，須先將第一橫行乘以每件的價格，使兩行都表示收入。}{The first row counts items and the second measures money. Before subtracting, multiply the first row by a price per item so both rows measure money.}
+% DEVELOPMENT
+\Prop{若 $N$ 是非負整數，單價 $a<b$，則可行收入恰好是一列由 $aN$ 至 $bN$、間距為 $b-a$ 的數。每個可行收入都對應唯一分配。}{For nonnegative integer $N$ and prices $a<b$, feasible revenues are precisely the equally spaced values from $aN$ to $bN$ with increment $b-a$. Each feasible revenue corresponds to one allocation.}
+\begin{align}
+ T&=a(N-y)+by=aN+(b-a)y,\\
+ y&\in\{0,1,\ldots,N\}\quad\Longleftrightarrow\quad
+ T\in\{aN+(b-a)k:k=0,\ldots,N\}.
+\end{align}
+\Proof{由全部購買較便宜的款式開始。每替換一件，總件數不變，收入增加 $b-a>0$。替換次數由零到 $N$ 列盡所有可能分配。兩個不同次數的收入相差一個非零倍數的 $b-a$，所以沒有重複。}{Start with the cheaper item only. Each substitution keeps the count fixed and increases revenue by $b-a>0$. Zero through $N$ substitutions exhaust all allocations. Different counts give revenues separated by a nonzero multiple of $b-a$, hence no repetitions.}
+\Cue{讀數有誤差時}{Allowing measurement error}
+\Pair{若讀數為 $T_{\rm obs}$ 且絕對誤差不超過 $\eta$，以收入區間代替單一等式。先減去 $aN$，再除以正數 $b-a$，最後只保留區間內合法的整數。}{When $T_{\rm obs}$ has absolute error at most $\eta$, replace the revenue equality by an interval. Subtract $aN$, divide by the positive gap $b-a$, then retain only legal integers in the resulting interval.}
+\begin{equation}
+ \frac{T_{\rm obs}-\eta-aN}{b-a}\le y\le
+ \frac{T_{\rm obs}+\eta-aN}{b-a},\qquad 0\le y\le N.
+\end{equation}
+\Remark{區間未裁切前的闊度為 $2\eta/(b-a)$。價格差愈小，讀數對分配的辨別力愈低。若價格完全相同，應回到原來兩式，因為不能除以零。}{Before clipping, the interval has width $2\eta/(b-a)$. Smaller price gaps give less discrimination. For equal prices return to the original equations because division by zero is undefined.}

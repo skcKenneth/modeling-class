@@ -1,0 +1,9 @@
+\begin{tikzpicture}[x=1cm,y=.56cm,font=\small\sffamily,text=Ink]
+\draw[->,Rule](-.5,0)--(10.4,0)node[right]{日 / Day};
+\draw[->,Rule](0,-2.6)--(0,3)node[left]{\(e_i\)};
+\foreach \x/\v in {1/-2,2/2,3/-1,4/1}{
+\draw[very thick,Tone](2.3*\x,0)--(2.3*\x,\v);
+\fill[Accent](2.3*\x,\v)circle (1.6mm);
+\node[anchor=west] at (2.3*\x+.15,\v){\v};
+\node at (2.3*\x,-2.9){\x};}
+\end{tikzpicture}

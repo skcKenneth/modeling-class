@@ -1,0 +1,147 @@
+{
+  "5.1": {
+    "predict": [
+      "每邊 5 厘米的盒子要 3 元紙費，每盒另收 1 元運費。若把邊長增至 10 厘米，先估算連運費的單盒費用變成原來幾倍。",
+      "A cube of side 5 cm needs 3 in paper plus a delivery fee of 1 per box. Predict the factor by which total cost changes when the side reaches 10 cm."
+    ],
+    "baseline": [
+      "原程式每輪印出兩行。`xy 125 150` 代表容量 125 立方厘米、用紙 150 平方厘米。最後一個盒子的容量是 1000，用紙 600，紙費 12 元。這次把費用都除以各自首盒的費用。",
+      "The original loop prints two lines per box. `xy 125 150` means 125 cubic cm of volume and 150 square cm of paper. The final box has volume 1000, area 600 and paper cost 12. Divide each cost series by its own starting value."
+    ],
+    "control": "# 每平方厘米的紙價及每盒固定費 / Price per square cm and fee per box\nunit_price = 0.02\ndelivery_fee = 1.0\nassert 0.001 <= unit_price <= 1\nassert 0 <= delivery_fee <= 25",
+    "change": [
+      "保留紙價，把 `delivery_fee` 改為 3。先預測在 10 厘米處兩個倍率之間的距離會增大還是縮小。",
+      "Keep the paper price fixed and set `delivery_fee` to 3. Predict whether the gap between the two factors at 10 cm will widen or narrow."
+    ],
+    "compute": "# 各系列以首盒作基準 / Use the first box as each series' baseline\nsides = list(range(5, 11))\npaper = [6 * s**2 * unit_price for s in sides]\ntotal = [c + delivery_fee for c in paper]\npaper_ratio = [c / paper[0] for c in paper]\ntotal_ratio = [c / total[0] for c in total]\n# 按邊長比核對，固定費在相減時抵消 / Check side ratios and cancellation of fees\nfor s, a, b in zip(sides, paper_ratio, total_ratio):\n    assert abs(a - (s / sides[0])**2) < 1e-10\n    assert abs((b - 1)*total[0] - (a - 1)*paper[0]) < 1e-9\nprint(\"紙費倍率 / Paper factor\", round(paper_ratio[-1], 4))\nprint(\"總費倍率 / Total factor\", round(total_ratio[-1], 4))",
+    "plot": "ax.plot(sides, paper_ratio, **series(0), label=\"Paper alone\")\nax.plot(sides, total_ratio, **series(1), label=\"Paper and delivery\")\nax.set(xlabel=\"Edge length (cm)\", ylabel=\"Cost / initial cost (ratio)\", xticks=sides)\nax.legend(loc=\"upper left\")",
+    "interpret": [
+      "在預設圖，兩線在 5 厘米處都從 1 起步。到 10 厘米時，紙費增至 4 倍，連運費只增至 13/4 即 3.25 倍。縱軸無單位。每盒運費相同是這個比較的假設。",
+      "Both lines begin at one for a 5 cm edge. At 10 cm the default paper factor is four and the delivered factor is 13/4 or 3.25. Ratios are unitless. The comparison assumes the same delivery fee per box."
+    ],
+    "pitfall": [
+      "若把總費用除以首盒的紙費，首點就未必是 1。先查 `total[0]` 是否含運費，再比較增長倍率。",
+      "Dividing total cost by initial paper cost can move the first point away from one. Check that `total[0]` includes delivery before comparing growth factors."
+    ],
+    "challenge": [
+      "將固定費設為零，再只改紙價。哪些數值會變而兩條倍率線卻看不出來？另印出兩個盒子的實際費用作證。",
+      "Set the fixed fee to zero and then vary only the price. Which changes disappear in both ratio curves? Print the costs of two boxes as evidence."
+    ]
+  },
+  "5.2": {
+    "predict": [
+      "半徑 5 厘米的圓片，分別用步長 0.2 和 0.05 厘米向外估算斜率。先估計後者的斜率誤差是前者幾分之一。",
+      "Estimate the slope of disc area at radius 5 cm using outward steps 0.2 and 0.05 cm. Predict what fraction of the first slope error remains in the second."
+    ],
+    "baseline": [
+      "原程式 `xy` 印出的是面積誤差。當步長為 0.2 時約為 0.12566 平方厘米，而 `slope` 約為 32.04425 平方厘米每厘米。這次改畫斜率，並和半徑處的切線比較。",
+      "The original `xy` reports area error, about 0.12566 square cm at step 0.2. The `slope` value is about 32.04425 square cm per cm. Now plot slopes and compare them with the tangent at the starting radius."
+    ],
+    "control": "# 所有半徑及步長以厘米計 / Radii and steps in cm\nradius_cm = 5.0\nlargest_step = 0.2\nassert 1 <= radius_cm <= 20\nassert 0.05 <= largest_step <= radius_cm / 2",
+    "change": [
+      "把 `radius_cm` 改為 8，步長不變。預測切線斜率和兩條割線到切線的垂直距離會怎樣變。",
+      "Set `radius_cm` to 8 without changing the steps. Predict what happens to the tangent slope and the vertical gaps between the secant curves and the tangent level."
+    ],
+    "compute": "from math import pi\n# 用有正負號的步長計算割線 / Use signed steps for the secants\ndef secant(step):\n    return pi * ((radius_cm + step)**2 - radius_cm**2) / step\n\nsizes = [largest_step / 2**j for j in range(5)]\noutward = [secant(h) for h in sizes]\ninward = [secant(-h) for h in sizes]\ntangent = 2 * pi * radius_cm\n# 展開平方後逐項核對 / Check each slope by expanding the square\nfor h, a, b in zip(sizes, outward, inward):\n    assert abs(a - tangent - pi*h) < 1e-8\n    assert abs(b - tangent + pi*h) < 1e-8\nprint(\"切線斜率 / Tangent slope\", round(tangent, 5))\nprint(\"向外斜率誤差 / Outward slope errors\", [round(a-tangent, 5) for a in outward])",
+    "plot": "ax.plot(sizes, outward, **series(0), label=\"Outward\")\nax.plot(sizes, inward, **series(1), label=\"Inward\")\nax.axhline(tangent, color=\"0.35\", linestyle=\":\", label=\"Tangent\")\nax.set(xlabel=\"Step magnitude (cm)\", ylabel=\"Area slope (cm^2 / cm)\")\nax.legend(ncol=3, loc=\"upper center\", bbox_to_anchor=(0.5, 1.18))",
+    "interpret": [
+      "橫軸向左表示步長縮小。預設兩組斜率從不同方向靠近 31.41593 平方厘米每厘米。步長由 0.2 減至 0.05 時，向外斜率誤差約由 0.62832 減至 0.15708。這是圓面積二次式的結果。",
+      "Move left for smaller steps. The default slopes approach 31.41593 square cm per cm from opposite sides. Shrinking the step from 0.2 to 0.05 cuts the outward slope error from about 0.62832 to 0.15708. This pattern follows from the quadratic area formula."
+    ],
+    "pitfall": [
+      "圖的橫軸用步長大小。向內時面積改變和步長都是負數，必須以負步長作分母。若誤用正數，向內斜率便會顯示為負。",
+      "The horizontal axis uses step magnitude. For inward moves both the area change and the step are negative. Dividing by the positive magnitude would make the inward slope appear negative."
+    ],
+    "challenge": [
+      "保留半徑，把 `largest_step` 加倍。將最大步長的斜率誤差乘以步長，再與原程式的面積誤差比較，兩種誤差的倍率一樣嗎？",
+      "Hold the radius fixed and double `largest_step`. Multiply the largest outward slope error by its step and compare with the original area error. Do both errors scale by the same factor?"
+    ]
+  },
+  "5.3": {
+    "predict": [
+      "原來每次訂 20 千克最省。若飯堂每年只用 100 千克，供應商卻要求每次至少 15 千克，連續模型中每次應訂多少？",
+      "The original best batch is 20 kg. If annual use falls to 100 kg and the supplier requires at least 15 kg per order, predict the cheapest continuous order size."
+    ],
+    "baseline": [
+      "原程式用 `key=cost` 比較年費，印出 `best 20 cost 80.0`。這次保持每次運費 2 元、每千克年保管費 4 元，逐個年需求量比較有無上下限的建議。",
+      "The original `key=cost` compares annual costs and prints `best 20 cost 80.0`. Keep delivery at 2 per order and holding at 4 per kg per year. Compare order sizes with and without bounds as annual demand varies."
+    ],
+    "control": "# 每次訂量範圍，以千克計 / Order limits in kg\nminimum_kg = 15\nmaximum_kg = 30\nassert 5 <= minimum_kg < maximum_kg <= 45",
+    "change": [
+      "先將 `minimum_kg` 提至 20。預測哪些年需求量的建議會改變。還原後只把 `maximum_kg` 提至 40，再比較。",
+      "Raise `minimum_kg` to 20. Predict which demands will give different recommendations. Restore it and raise only `maximum_kg` to 40 for a second comparison."
+    ],
+    "compute": "from math import sqrt\n# 年需求由 100 至 1600 千克 / Demand from 100 to 1600 kg per year\ndemands = list(range(100, 1601, 100))\nfree = [sqrt(2 * 2 * d / 4) for d in demands]\nchosen = [min(maximum_kg, max(minimum_kg, q)) for q in free]\nfor d, order in zip(demands, chosen):\n    # 另查區間兩端與內部駐點，按年費比較 / Check endpoints and any interior stationary point by cost\n    candidates = [minimum_kg, maximum_kg]\n    if minimum_kg**2 <= d <= maximum_kg**2:\n        candidates.append(sqrt(d))\n    costs = [2*d/q + 2*q for q in candidates]\n    assert minimum_kg <= order <= maximum_kg\n    assert abs(2*d/order + 2*order - min(costs)) < 1e-9\nfor j in (0, 3, 15):\n    print(\"年需求 / Demand\", demands[j], \"訂量 / Order\", round(chosen[j], 3))",
+    "plot": "ax.plot(demands, free, **series(0), label=\"No order limits\")\nax.plot(demands, chosen, **series(1), label=\"With order limits\")\nax.set(xlabel=\"Annual demand (kg / year)\", ylabel=\"Optimal order size (kg)\")\nax.legend(ncol=2, loc=\"upper center\", bbox_to_anchor=(0.5, 1.18))",
+    "interpret": [
+      "預設年需求 100 千克時，無限制訂量是 10 千克，有限制則取 15。年需求為 400 時兩者同為 20，達 1600 時分別為 40 和 30。平坦部分顯示訂量被邊界限制。這裏容許千克數有小數。",
+      "With default annual demand of 100 kg the free choice is 10 kg and the bounded choice is 15. At 400 both choose 20. At 1600 they choose 40 and 30 respectively. The flat portions indicate binding limits. Fractional kilograms are allowed."
+    ],
+    "pitfall": [
+      "`max` 先防止訂得太少，`min` 再限制過量。年需求的間距為 100 千克，訂量仍按連續值求解。圖上的連線只連接已比較的需求量。",
+      "The inner `max` enforces the minimum and the outer `min` caps the order. Demand is sampled in 100 kg increments while order size remains continuous. Lines only join sampled demands."
+    ],
+    "challenge": [
+      "把訂量限制改為 18 至 32 千克。用講義的駐點公式預測兩個限制切換的年需求量。若原橫軸沒有剛好取到，如何加點核對？",
+      "Set bounds of 18 and 32 kg. Use the stationary point formula to predict the two demand thresholds. How could you check them if the original horizontal grid misses the exact values?"
+    ]
+  },
+  "5.4": {
+    "predict": [
+      "由設定 (2,1) 出發，甲增加 0.1、乙減少 0.1。若兩個改變量同時減半，預測一階估計與實際成本變化的差額還有多少。",
+      "From (2,1), raise A by 0.1 and lower B by 0.1. Predict the gap between the linear estimate and the actual cost change when both movements are halved."
+    ],
+    "baseline": [
+      "原程式最後一輪 `k=-0.1`，`xy` 顯示成本改變約 −0.08，而 `error` 為 0.02。原來只改乙，這次固定兩個改變量的比例，同時縮短步幅。",
+      "At `k=-0.1` in the original loop, `xy` reports a cost change near −0.08 and `error` is 0.02. The original scan varied only B. Here both movements shrink in a fixed ratio."
+    ],
+    "control": "# 甲乙改變量，單位為設定格 / Initial changes in setting units\nmove_a = 0.1\nmove_b = -0.1\nassert -0.5 <= move_a <= 0.5 and -0.5 <= move_b <= 0.5\nassert abs(move_a) + abs(move_b) >= 0.05",
+    "change": [
+      "先把 `move_b` 改為 0.1，預測兩台都調快時，誤差會否仍為正。再讓乙不動，觀察誤差曲線怎樣改變。",
+      "Set `move_b` to 0.1. Predict whether the error stays positive when both settings rise. Then hold B still and observe how the error curves change."
+    ],
+    "compute": "def setting_cost(a, b):\n    return a*a + a*b + 2*b*b\n\n# 同一方向，五種長度 / Five lengths in a common direction\nscales = [0, 0.25, 0.5, 0.75, 1]\nerrors, predicted = [], []\nfor t in scales:\n    h, k = t * move_a, t * move_b\n    change = setting_cost(2 + h, 1 + k) - setting_cost(2, 1)\n    errors.append(change - (5*h + 6*k))\n    # 由平方項獨立重算 / Independently evaluate the quadratic remainder\n    predicted.append((h + k/2)**2 + 7*k*k/4)\n    assert abs(errors[-1] - predicted[-1]) < 1e-12\nprint(\"成本誤差 / Cost errors\", [round(a, 6) for a in errors])\nprint(\"半步比例 / Half-step ratio\", round(errors[2] / errors[-1], 5))",
+    "plot": "ax.plot(scales, errors, **series(0), label=\"Actual minus linear estimate\")\nax.plot(scales, [t * errors[-1] for t in scales], **series(1), label=\"Linear scaling of error\")\nax.set(xlabel=\"Fraction of initial movement\", ylabel=\"Error (cost units)\", xticks=scales)\nax.legend(ncol=2, loc=\"upper center\", bbox_to_anchor=(0.5, 1.18))",
+    "interpret": [
+      "預設整步誤差為 0.02 成本單位，半步變成 0.005。另一條線假設誤差與步幅成正比，半步會給出 0.01。這裏的四分之一關係來自二次成本，並且要求兩個改變量一起縮放。",
+      "The default full-step error is 0.02 cost units and the half-step error is 0.005. The comparison line assumes proportional error and gives 0.01 at half length. The quarter factor follows from this quadratic cost with both movements scaled together."
+    ],
+    "pitfall": [
+      "`change` 是成本變化，`errors` 才是變化減估計。兩台的步幅各自帶正負號。先把 0.1 和 −0.1 代入交叉項，再決定它的正負。",
+      "The variable `change` measures cost movement. The list `errors` subtracts the estimate from it. Each movement carries a sign. Substitute 0.1 and −0.1 into the cross term before deciding its sign."
+    ],
+    "challenge": [
+      "比較 (0.2,0) 及 (0,0.2) 兩種整步。為甚麼兩個半步比例相同，但整步誤差不同？用成本式的係數解釋。",
+      "Compare the full movements (0.2,0) and (0,0.2). Why do the half-step ratios agree while the full errors differ? Explain using the coefficients in the cost."
+    ]
+  },
+  "5.5": {
+    "predict": [
+      "三邊共用 20 米圍料，牆長從 20 米縮至 9 米。若深度只試 0、2、4、6、8、10 米，先估算哪個點會勝出，手算的連續解又會在哪裏。",
+      "Fence three sides with 20 m and shorten the wall from 20 m to 9 m. Predict the winner among depths 0, 2, 4, 6, 8 and 10 m. Where might the best continuous depth lie?"
+    ],
+    "baseline": [
+      "原程式每 2 米試一次，`area 48` 後有兩行 `depth 4` 和 `depth 6`。這次保留相同圍料，另用分段公式檢查牆長生效的位置。",
+      "At two-metre intervals the original program prints `area 48`, followed by `depth 4` and `depth 6`. Keep the fencing budget fixed and check the switch in the wall constraint using a piecewise formula."
+    ],
+    "control": "# 固定圍料 20 米，只調牆長及網格 / Fix 20 m of fencing and vary wall length and grid\nwall_m = 9.0\nstep_m = 2.0\nassert 2 <= wall_m <= 20\nassert step_m in (0.25, 0.5, 1, 2, 2.5, 4)",
+    "change": [
+      "保留牆長 9 米，先預測步距改為 1 和 0.5 米時哪次會試中最佳深度。然後只改 `step_m`，逐次對照損失。",
+      "Keep the wall at 9 m. Predict which step, 1 or 0.5 m, will hit the best depth. Change only `step_m` and compare area losses."
+    ],
+    "compute": "# 同一條圍料限制下比較所有深度 / Use one fencing constraint for all depths\ndef enclosed(x):\n    return x * min(wall_m, 20 - 2*x)\n\ntrials = [j * step_m for j in range(int(10 / step_m) + 1)]\nif trials[-1] < 10:\n    trials.append(10)\nvalues = [enclosed(x) for x in trials]\nwinners = [x for x, a in zip(trials, values) if abs(a - max(values)) < 1e-9]\n# 牆長與圍料限制交會，另查拋物線頂點 / Check the switch and the parabola vertex\nswitch = (20 - wall_m) / 2\npeak = max(5, switch)\noptimum = enclosed(peak)\nassert abs(optimum - max(enclosed(x) for x in (0, switch, 5, 10))) < 1e-10\nassert max(values) <= optimum + 1e-10\nprint(\"格點深度 / Grid depths (m)\", winners)\nprint(\"連續深度 / Continuous depth (m)\", round(peak, 4))\nprint(\"面積損失 / Area loss (m^2)\", round(optimum - max(values), 4))",
+    "plot": "curve_x = sorted([j/40 for j in range(401)] + [switch])\nax.plot(curve_x, [enclosed(x) for x in curve_x], color=ink, label=\"Continuous design\")\nax.scatter(trials, values, s=35, color=accent, zorder=3, label=\"Grid trials\")\nax.scatter([peak], [optimum], s=150, color=ink, marker=\"*\", zorder=4, label=\"Continuous maximum\")\nax.set(xlabel=\"Depth (m)\", ylabel=\"Enclosed area (m^2)\", xticks=range(11))\nax.legend(ncol=3, loc=\"upper center\", bbox_to_anchor=(0.5, 1.18))",
+    "interpret": [
+      "預設牆長 9 米時，兩個闊度上限在深度 5.5 米相遇，連續面積為 49.5 平方米。網格只選出 6 米，得到 48 平方米。星號和格點的高度差為 1.5 平方米。若只准用固定規格，還須查闊度能否製作。",
+      "With the default 9 m wall, the two width limits meet at depth 5.5 m, giving 49.5 square metres. Only 6 m wins on the grid, yielding 48 square metres. The vertical gap is 1.5 square metres. Fixed manufacturing sizes would also require checking the width."
+    ],
+    "pitfall": [
+      "`min` 取兩個闊度上限中的較小者。深度小於交會點時面積沿直線增加，之後才跟拋物線走。頂點 5 米若仍在直線段，就要走到交會點才會開始下降。",
+      "The smaller width limit comes from `min`. Area increases linearly up to the switch and follows a parabola afterwards. If its vertex at 5 m lies in the linear portion, area keeps rising until the switch."
+    ],
+    "challenge": [
+      "把牆長增加到 12 米，分別試步距 2 和 2.5 米。較大的步距有沒有可能給出較小損失？列出兩組深度以解釋。",
+      "Increase the wall to 12 m and compare steps of 2 and 2.5 m. Can the larger step give a smaller loss? Explain with both sets of sampled depths."
+    ]
+  }
+}

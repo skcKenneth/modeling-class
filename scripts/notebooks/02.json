@@ -1,0 +1,89 @@
+{
+  "2.1": {
+    "predict": [
+      "比例尺由 1 比 50 改為 1 比 100，闊度變為兩倍。塗料和罐數也剛好兩倍嗎？",
+      "When the scale changes from 1:50 to 1:100, width doubles. Do paint volume and the number of tins also double?"
+    ],
+    "baseline": [
+      "圖上的 6 厘米與 4 厘米換成 3 米與 2 米。面積 6 平方米，用量介乎 840 和 960 毫升。",
+      "The 6 cm and 4 cm sides represent 3 m and 2 m. The area is 6 square metres, requiring 840 to 960 mL."
+    ],
+    "control": "# 比例尺的分母 / Scale denominator\nscale = 50\ntin_ml = 450\nassert isinstance(scale, int) and 10 <= scale <= 120\nassert isinstance(tin_ml, int) and tin_ml > 0",
+    "change": [
+      "先以預設值畫圖，再只改 `scale` 到 100。比較圓點用量上界和虛線供應量，找出哪種比例尺需要再買一罐。",
+      "Run the defaults, then change only scale to 100. Compare the upper demand marker with the dashed supply line. When is an extra tin needed?"
+    ],
+    "compute": "from math import ceil\n# 面積以平方厘米計，最後轉成平方米 / Convert square centimetres to square metres\narea_cm2 = 6 * 4 * scale**2\nupper_ml = 160 * area_cm2 / 10000\ntins = ceil(upper_ml / tin_ml)\nassert (tins - 1) * tin_ml < upper_ml <= tins * tin_ml\nprint(\"面積 / Area (m²)\", area_cm2/10000)\nprint(\"上界 / Upper (mL)\", upper_ml, \"罐數 / Tins\", tins)",
+    "plot": "sizes = list(range(10, 121))\nax.plot(sizes, [160 * 24 * s**2 / 10000 for s in sizes], color=ink, label=\"Upper use\")\nax.scatter([scale], [upper_ml], color=ink, s=55, zorder=4)\nax.axhline(tins * tin_ml, color=accent, linestyle=\"--\", label=f\"Supply ({tins} tins)\")\nax.set(xlabel=\"Scale denominator\", ylabel=\"Volume (mL)\", ylim=(0, None))\nax.legend(loc=\"upper left\")",
+    "interpret": [
+      "橫軸是比例尺分母，縱軸是毫升數。預設點為 (50,960)，水平線是買三罐後固定的 1,350 毫升。曲線一旦高過水平線，這批罐就不保證足夠。",
+      "Axes show scale denominator and millilitres. The default point is (50,960) and the fixed supply line is 1,350 mL from three tins. Above this line the purchase no longer guarantees coverage."
+    ],
+    "pitfall": [
+      "`**2` 是平方。每條邊都需換算，面積要除以一萬。`ceil` 向上取整，普通四捨五入有機會買少了。",
+      "`**2` means square. Both sides require conversion, so divide area by ten thousand. `ceil` rounds up. Ordinary rounding could leave a shortage."
+    ],
+    "challenge": [
+      "分母固定 50，只改每罐毫升數。能否令三罐剛好等於用量上界？記錄一個邊界測試。",
+      "Hold the denominator at 50. Can three tins match the upper requirement exactly if you change tin size? Record a boundary test."
+    ]
+  },
+  "2.2": {
+    "predict": [
+      "只觀察銷售數量，能否分辨剛好賣完和有三人買不到？",
+      "Can sales alone distinguish an exact sellout from three disappointed customers?"
+    ],
+    "baseline": [
+      "需求 11 份而存貨只有 8 份。兩個輸出行給出實售 8、餘貨 0、未滿足 3、利潤 40。",
+      "Demand is 11 against a stock of eight. The two lines report eight sold, none left, three unmet and profit of 40."
+    ],
+    "control": "# 每次只改存貨 / Change stock only\nopening = 8\nfocus = 11\nassert isinstance(opening, int) and 1 <= opening <= 16\nassert isinstance(focus, int) and 0 <= focus <= 16",
+    "change": [
+      "將當天備貨量 `opening` 改至 12，觀察代表需求 11 的直線與兩組數據相交的位置。",
+      "Set opening stock to 12 and inspect where the vertical line for demand of 11 crosses both series."
+    ],
+    "compute": "# 一次比較十七種需求 / Compare seventeen demand levels\nneeds = list(range(17))\nsales, lost = [], []\nfor d in needs:\n    u = d if d <= opening else opening\n    sales.append(u)\n    lost.append(d - u)\n    assert 0 <= u <= opening and u + lost[-1] == d\nprint(\"銷售 / Sold\", sales[focus], \"缺貨 / Unmet\", lost[focus])\nprint(\"利潤 / Profit\", 9 * sales[focus] - 4 * opening)",
+    "plot": "ax.plot(needs, sales, **series(0), label=\"Sold\")\nax.plot(needs, lost, **series(1), label=\"Unmet\")\nax.axvline(focus, linestyle=\":\", color=\"#394958\", label=\"Chosen demand\")\nax.set(xlabel=\"Demand (portions)\", ylabel=\"Portions\", xticks=needs[::2], ylim=(-0.5, 17))\nax.legend(loc=\"upper center\", bbox_to_anchor=(0.5,1.18), ncol=3)",
+    "interpret": [
+      "橫軸為需求份數。圓點銷售量到達存貨後變平，方點缺貨量開始上升。相同銷售量可對應多種需求。這裏假設不補貨。",
+      "Horizontal position gives demand in portions. Sales flatten at stock while unmet demand rises. Many demand levels can give the same sales. There is no replenishment."
+    ],
+    "pitfall": [
+      "`u = d if ... else opening` 是講義兩個分支的短寫。清單由位置 0 開始。本例恰好把需求從 0 開始逐一排列，才可以用需求作位置。",
+      "The one-line conditional abbreviates the two branches in the notes. Lists start at index zero. Demand doubles as an index only because these levels start at zero and advance by one."
+    ],
+    "challenge": [
+      "固定需求，逐次增加存貨。找出第一次出現銷售不變而利潤下降的情況，解釋每份剩貨的代價。",
+      "Hold demand fixed. Increase stock until sales first stay constant while profit falls. Explain the cost of each leftover."
+    ]
+  },
+  "2.3": {
+    "predict": [
+      "三分鐘的到達量順序反轉，總人數不變。期末隊長和最高隊長是否都不變？",
+      "Reverse the three arrival counts without changing their total. Will both the final and peak queues stay the same?"
+    ],
+    "baseline": [
+      "原來三步的隊長是 0、0、3。`final` 應與最後一個點的高度一致。",
+      "The original closing counts are 0, 0 and 3. The final output must equal the height of the last point."
+    ],
+    "control": "# 比較同一組到達數 / Compare the same set of arrivals\narrivals_case = [1, 2, 6]\ncapacity = 3\nassert len(arrivals_case) == 3 and all(isinstance(a,int) and a >= 0 for a in arrivals_case)\nassert isinstance(capacity,int) and capacity > 0",
+    "change": [
+      "只把 `capacity` 改為 2。比較同一組到達數按正序及倒序處理時的隊長，並逐輪核對人數。",
+      "Change only capacity to two. Compare the original and reversed arrivals and check the count after each step."
+    ],
+    "compute": "def queues(seq, c):\n    path = [0]\n    served = 0\n    for a in seq:\n        waiting = path[-1] + a\n        served += min(c, waiting)\n        path.append(max(0, waiting - c))\n    assert served + path[-1] == sum(seq)\n    return path\n\nforward = queues(arrivals_case, capacity)\nreverse = queues(arrivals_case[::-1], capacity)\nprint(\"正序 / Forward\", forward, \"倒序 / Reverse\", reverse)",
+    "plot": "ax.plot(range(4), forward, **series(0), label=\"Forward\")\nax.plot(range(4), reverse, **series(1), label=\"Reversed\")\nax.set(xlabel=\"Minute\", ylabel=\"People waiting\", xticks=range(4), ylim=(-0.25, max(forward+reverse)+1))\nax.legend(ncol=2, loc=\"upper center\", bbox_to_anchor=(0.5,1.17))",
+    "interpret": [
+      "橫軸由零分鐘開始。預設正序最高三人、結束三人，倒序最高同樣三人但結束零人。實際等候時間還取決於服務次序。",
+      "Time starts at zero. Under the defaults, the forward queue peaks and ends at three. The reverse queue also peaks at three but ends at zero. Individual waiting times also depend on service order."
+    ],
+    "pitfall": [
+      "`[::-1]` 取倒序副本。`path` 必須在函式內、迴圈外建立，使每次新實驗由空隊開始，每一步又能承接上一輪。",
+      "`[::-1]` gives a reversed copy. Initialise path inside the function but before the loop so every run starts empty and every step retains the previous queue."
+    ],
+    "challenge": [
+      "試一組正序與倒序不同但兩條曲線完全相同的數據，說明從隊長還原人流有甚麼困難。",
+      "Find unequal forward and reverse sequences with identical queue paths. Explain why reconstructing arrivals from queue counts is difficult."
+    ]
+  }
+}

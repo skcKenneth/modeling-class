@@ -1,6 +1,7 @@
 ---
 import Shell from '../components/Shell.astro'
 import {link,url,opt,collections} from '../lib/course.mjs'
+import {byUnit,unitPath} from '../lib/foundation.mjs'
 ---
 <Shell title="建模課程 · Modeling courses">
 <section class="hero">
@@ -34,14 +35,14 @@ import {link,url,opt,collections} from '../lib/course.mjs'
 </section>
 <section id="tracks" class="paths"><div class="eyebrow">LEARNING PATHS</div><h2>選擇學習路線 <small>Choose your path</small></h2>
 {[
-['01','建模基礎','Modeling basics','八個共同模組，由個人練習到團隊模擬賽。','Eight modules from solo practice to a team challenge.','core/'],
+['01','建模共同基礎','Foundations','四階段由校園問題到團隊模擬賽，按能力或課本找課。','Four stages from school decisions to a team contest. Browse by topic or textbook.','core/'],
 ['02','最優化','Optimization','自主先修課、Rao 第四版 14 章及附錄。','Open prerequisites, 14 chapters and appendices.',opt],
 ['03','雙語教材庫','Bilingual library','27 個重編單元、原版講義和建模工坊。','27 redesigned units, original notes and workshops.','library/']
 ].map(([n,z,en,d,s,r])=><a href={url(r)}><b>{n}</b><h3>{z}<small>{en}</small></h3><span>{d}<small>{s}</small></span><strong>↗</strong></a>)}
 </section>
 <section class="aside"><h2>其他方向導讀 <small>Explore other fields</small></h2>
-<div class="twoup"><a href={link('lecture-04')}>數值方法 · Numerical Methods ↗<small>用少量觀測估計中間值。Estimate between observations.</small></a>
-<a href={link('lecture-08')}>博弈論 · Game Theory ↗<small>當其他人也在決策。When others make decisions too.</small></a></div></section>
+<div class="twoup"><a href={byUnit['6.3']?unitPath('6.3'):link('lecture-04')}>數值方法 · Numerical Methods ↗<small>用少量觀測估計中間值。Estimate between observations.</small></a>
+<a href={byUnit['11.4']?unitPath('11.4'):link('lecture-08')}>博弈論 · Game Theory ↗<small>當其他人也在決策。When others make decisions too.</small></a></div></section>
 </Shell>
 <script is:inline>
 try{const l=JSON.parse(localStorage.getItem('mc:v1:last')),r=document.querySelector('#resume')

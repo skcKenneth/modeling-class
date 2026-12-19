@@ -1,0 +1,118 @@
+{
+  "4.1": {
+    "predict": [
+      "同樣從 40 L 開始，漏去 10% 和補入 5 L 的次序對調，兩缸第一天相差多少？第七天會是第一天差額的七倍嗎？",
+      "Start both tanks at 40 L. Swap the order of losing 10% and adding 5 L. How far apart are the first readings? Will the day-seven gap be seven times as large?"
+    ],
+    "baseline": [
+      "講義先漏後補。第 0 天有 40 L，第 1 天有 41 L，第 2 天有 41.9 L。`range(8)` 給出八次讀數，最後一筆是第 7 天。",
+      "The lecture leaks first, then fills. Day 0 has 40 L, day 1 has 41 L and day 2 has 41.9 L. `range(8)` gives eight readings ending on day 7."
+    ],
+    "change": [
+      "先跑兩個次序。只把每天補水量 `refill` 由 5 改成 3 L，分別判斷兩缸第一天是升還是跌，再與原來的方向比較。",
+      "Run both orders. Change only daily `refill` from 5 to 3 L. Find whether each tank rises or falls on day one and compare with the original directions."
+    ],
+    "control": "# 每日讀數都在兩個動作完成後記下 / Read after both daily actions\nstart_litres = 40\nrefill = 5\nloss_fraction = 0.10\ndays = 7\nassert start_litres >= 0 and refill >= 0\nassert 0 <= loss_fraction <= 1\nassert isinstance(days, int) and 1 <= days <= 40",
+    "compute": "from math import isclose\n\nday = list(range(days + 1))\nleak_first = [start_litres]\nfill_first = [start_litres]\nkeep = 1 - loss_fraction\nfor n in day[1:]:\n    a = leak_first[-1]\n    b = fill_first[-1]\n    leak_first.append(keep * a + refill)\n    fill_first.append(keep * (b + refill))\n    # 差額也有自己的遞推 / The gap follows its own recurrence\n    gap = leak_first[-1] - fill_first[-1]\n    expected = keep * (a - b) + loss_fraction * refill\n    assert isclose(gap, expected, abs_tol=1e-9)\n    assert leak_first[-1] >= fill_first[-1] - 1e-9\nprint(\"天 / Day | 先漏 / Leak first (L) | 先補 / Fill first (L)\")\nfor n in day:\n    print(n, round(leak_first[n], 3), round(fill_first[n], 3))\nprint(\"末日差額 / Final gap (L)\", round(gap, 3))",
+    "plot": "ax.plot(day, leak_first, **series(0), label=\"Leak first\")\nax.plot(day, fill_first, **series(1), label=\"Fill first\")\nax.set(xlabel=\"Time (days)\", ylabel=\"Water after both actions (L)\")\nif days <= 12:\n    ax.set_xticks(day)\nax.legend(ncol=2, loc=\"upper center\", bbox_to_anchor=(0.5, 1.18))",
+    "interpret": [
+      "同一天兩條線的垂直距離就是相差的升數。預設先漏後補第一天多 0.5 L，第七天約多 2.609 L。每天新產生 0.5 L 差距，但昨天的差距亦會漏去一成。",
+      "The vertical separation on a given day measures the gap in litres. By default, leaking first leaves 0.5 L more on day one and about 2.609 L more on day seven. Each day adds 0.5 L to the gap while a tenth of the old gap leaks away."
+    ],
+    "pitfall": [
+      "`[-1]` 取目前清單最後一筆。先保存兩個舊讀數，再算新讀數。若把剛補入的水也乘保留比例，便已改變補水時間。",
+      "`[-1]` reads the most recent entry. Save both old readings before updating. Applying the retention factor to the added water changes when the refill occurs."
+    ],
+    "challenge": [
+      "先把 `loss_fraction` 設為 0，再還原漏水率並把 `refill` 設為 0。解釋為何兩次都只看到一條線。用一組非零參數做反查。",
+      "Set `loss_fraction` to 0. Restore it and set `refill` to 0. Explain why only one curve is visible in either run. Cross-check with nonzero settings."
+    ]
+  },
+  "4.2": {
+    "predict": [
+      "價格起初為 18 元，市場平衡價為 10 元。若每期只保留上期偏差的一半，把偏差的方向反轉會改變接近平衡的速度嗎？",
+      "Price starts at 18 and equilibrium is 10. If each period keeps half the previous deviation, will reversing the direction of that deviation change the speed of approach?"
+    ],
+    "baseline": [
+      "講義中的 `15 - 0.5 * price` 可寫成 `10 - 0.5 * (price - 10)`。前四個報價為 18、6、12、9 元。先把每個報價減 10，保留正負號。",
+      "The lecture rule `15 - 0.5 * price` equals `10 - 0.5 * (price - 10)`. The first four quotes are 18, 6, 12 and 9. Subtract 10 from each and retain its sign."
+    ],
+    "change": [
+      "兩條規則共用同一個 `retained`。先用 0.5，再只把它改成 0.8。比較兩個情境首次進入平衡價上下 1 元範圍的期數，邊界也算。",
+      "Both rules use `retained`. Try 0.5 first, then change only that input to 0.8. Compare when each scenario first comes within one currency unit of equilibrium, including the boundary."
+    ],
+    "control": "# retained 是保留的偏差比例 / retained is the fraction of the gap kept\nequilibrium = 10\nstart_price = 18\nretained = 0.5\nperiods = 12\nassert equilibrium > 0 and 0 <= start_price <= 2 * equilibrium\nassert 0 <= retained <= 1\nassert isinstance(periods, int) and 1 <= periods <= 30",
+    "compute": "from math import isclose\n\nperiod = list(range(periods + 1))\nsame = [start_price]\nreverse = [start_price]\nfirst = None\nfor n in period:\n    if n > 0:\n        same.append(equilibrium + retained * (same[-1] - equilibrium))\n        reverse.append(equilibrium - retained * (reverse[-1] - equilibrium))\n    # 直接公式核對兩個遞推 / Compare both recurrences to a direct formula\n    distance = abs(start_price - equilibrium) * retained**n\n    assert isclose(abs(same[n] - equilibrium), distance, abs_tol=1e-9)\n    assert isclose(abs(reverse[n] - equilibrium), distance, abs_tol=1e-9)\n    if first is None and distance <= 1 + 1e-9:\n        first = n\n    print(\"期 / Period\", n, \"同側 / Same\", round(same[n], 3),\n          \"反向 / Reversed\", round(reverse[n], 3))\nprint(\"首次進入 / First in band\", first if first is not None else \"未見 / Not yet\")",
+    "plot": "ax.axhspan(equilibrium - 1, equilibrium + 1, color=ink, alpha=0.08)\nax.axhline(equilibrium, color=ink, linewidth=1, linestyle=\":\")\nax.plot(period, same, **series(0), label=\"Keep sign\")\nax.plot(period, reverse, **series(1), label=\"Reverse sign\")\nax.set(xlabel=\"Time (periods)\", ylabel=\"Price (currency units)\")\nif periods <= 12:\n    ax.set_xticks(period)\nax.legend(ncol=2, loc=\"upper center\", bbox_to_anchor=(0.5, 1.18))",
+    "interpret": [
+      "陰影表示離平衡價最多 1 元。預設兩條線都在第 3 期到達邊界，一條在 11 元，另一條在 9 元。偶數期兩點重合。只抽查偶數期，會錯過其中一條規則的來回擺動。",
+      "The band shows prices within one unit of equilibrium. Both default paths reach its edge in period 3, one at 11 and the other at 9. They coincide at even periods. Checking only those periods hides the oscillation."
+    ],
+    "pitfall": [
+      "只反轉偏差的符號。把整個報價乘負數會移走平衡點。`abs` 求距離，已經失去方向，因此要另外保存兩條價格線。",
+      "Reverse only the deviation. Negating the whole price moves the equilibrium. `abs` gives distance and loses the direction, so keep both price paths."
+    ],
+    "challenge": [
+      "把起點改成 2 元，在原來的保留比例下，兩條線何時進入陰影？再將起點改成 10 元，說明此時能否靠觀察價格分辨兩條規則。",
+      "Set the starting price to 2 with the original retention. When do the paths enter the band? Then start at 10 and explain whether observed prices can identify which rule is in use."
+    ]
+  },
+  "4.3": {
+    "predict": [
+      "甲站起初有 30 輛，乙站有 60 輛。每天甲有兩成轉到乙，乙有四成轉到甲。一天後哪一站的車會超過總量的一半？當兩站數目不再改變，還會有車在移動嗎？",
+      "Stations A and B start with 30 and 60 bikes. Each day 20% move from A to B and 40% from B to A. Which station will have a majority after one day? Will bikes still move once station counts stop changing?"
+    ],
+    "baseline": [
+      "講義的 `move` 同時更新兩站，首日甲有 48 輛，乙有 42 輛。原來的 90 輛沒有流失。第 2 天的 55.2 是甲站期望量，可用小數。",
+      "The lecture's `move` updates both stations together. On day one A has 48 bikes and B has 42. All 90 bikes remain in the system. Day two's 55.2 at A represents an expectation, so a fractional value is meaningful."
+    ],
+    "change": [
+      "保留原來的起點。把乙往甲的比例 `b_to_a` 由 0.40 降至 0.25，記錄兩站車數排名首次互換的日子，以及第 10 天甲站的期望車數。",
+      "Keep the initial counts. Lower `b_to_a` from 0.40 to 0.25. Record the first day A overtakes B and the expected count at A on day 10."
+    ],
+    "control": "# 每個比例以出發站為分母 / Each fraction uses the origin station as denominator\nstart_a = 30\nstart_b = 60\na_to_b = 0.20\nb_to_a = 0.40\ndays = 10\nassert start_a >= 0 and start_b >= 0 and start_a + start_b > 0\nassert 0 <= a_to_b <= 1 and 0 <= b_to_a <= 1\nassert a_to_b + b_to_a > 0\nassert isinstance(days, int) and 1 <= days <= 30",
+    "compute": "from math import isclose\n\nday = list(range(days + 1))\ntotal = start_a + start_b\nlevel_a = total * b_to_a / (a_to_b + b_to_a)\nat_a = [start_a]\nat_b = [start_b]\nfor n in day[1:]:\n    a, b = at_a[-1], at_b[-1]\n    sent = a_to_b * a\n    received = b_to_a * b\n    at_a.append(a - sent + received)\n    at_b.append(b - received + sent)\n    # 守恆及矩陣首列核對 / Check conservation and the first matrix row\n    assert isclose(at_a[n] + at_b[n], total, abs_tol=1e-9)\n    assert isclose(at_a[n], (1 - a_to_b)*a + b_to_a*b, abs_tol=1e-9)\n    assert min(at_a[n], at_b[n]) >= -1e-9\nassert isclose(a_to_b * level_a, b_to_a * (total - level_a), abs_tol=1e-9)\nprint(\"天 / Day | 甲 / A | 乙 / B | 合計 / Total\")\nfor n in day:\n    print(n, round(at_a[n], 3), round(at_b[n], 3), round(at_a[n] + at_b[n], 3))\nprint(\"平衡甲站 / A at balance\", round(level_a, 3))\nprint(\"平衡時每日單向車流 / Each daily flow at balance\", round(a_to_b * level_a, 3))",
+    "plot": "ax.plot(day, at_a, **series(0), label=\"Station A\")\nax.plot(day, at_b, **series(1), label=\"Station B\")\nax.axhline(level_a, color=ink, linestyle=\":\", linewidth=1.2, label=\"A at balance\")\nax.set(xlabel=\"Time (days)\", ylabel=\"Expected stock (bikes)\", ylim=(0, total * 1.05))\nif days <= 12:\n    ax.set_xticks(day)\nax.legend(ncol=3, loc=\"upper center\", bbox_to_anchor=(0.5, 1.18))",
+    "interpret": [
+      "預設甲站在第 1 天已超過乙站。甲站的水平虛線是 60 輛。平衡時每天預期有 12 輛由甲去乙，也有 12 輛由乙去甲。車數穩定是因為雙向流量抵消。",
+      "By default A overtakes B on day one. The dotted level for A is 60 bikes. At balance 12 bikes are expected to move each way daily. Station counts are steady because the opposite flows cancel."
+    ],
+    "pitfall": [
+      "先用同一天的兩筆舊數算兩股車流。若更新甲後才按新甲計算乙的流入，可能重複計車。只在 `print` 內四捨五入，保留小數繼續推算。",
+      "Compute both flows from the same two old counts. Using the new A count to calculate arrivals at B can count bikes twice. Round only inside `print` and keep fractions in the recurrence."
+    ],
+    "challenge": [
+      "保留兩個預設轉移比例，分別讓所有車從甲站、乙站出發。比較兩次第 10 天的結果。為何初始位置改了，平衡虛線卻沒有移動？",
+      "Keep the default transfer rates. Start all bikes at A, then all at B. Compare results on day 10. Why does the balance line stay put when the starting locations change?"
+    ]
+  },
+  "4.4": {
+    "predict": [
+      "一張收據記下 30 件商品，共 114 元，兩種單價為 3 元和 5 元。如果收據多記 1 元，反推出來的件數還合理嗎？先猜圖中的兩條線是否會在整數位置相交。",
+      "A receipt lists 30 items for 114 at prices 3 and 5. If it records one extra currency unit, can the inferred counts still make sense? Predict whether the two lines will meet at an integer."
+    ],
+    "baseline": [
+      "講義的 `range(N + 1)` 連同全買乙款的情形也試到。收入 114 元時有一組配對，甲 18 件、乙 12 件。改為 115 元，輸出空清單，表示整數條件未通過。",
+      "The lecture uses `range(N + 1)` to include buying only B. Revenue 114 has one pair, 18 of A and 12 of B. At 115 an empty list means no whole-item solution passed the check."
+    ],
+    "change": [
+      "先保留兩個單價，只把 `receipt` 由 114 改為 115。比較圖上的交點和程式列出的配對。記錄最接近收據數字的兩種可行售價總額。",
+      "Keep both prices and change only `receipt` from 114 to 115. Compare the plotted intersection with the listed pairs. Record the two attainable revenues nearest the receipt."
+    ],
+    "control": "# 以整元為單位 / Prices and revenue are in whole currency units\nitems = 30\nprice_a = 3\nprice_b = 5\nreceipt = 114\nassert isinstance(items, int) and 1 <= items <= 60\nassert all(isinstance(v, int) and v >= 0 for v in (price_a, price_b, receipt))",
+    "compute": "counts_b = list(range(items + 1))\nrevenue = []\npairs = []\nfor y in counts_b:\n    x = items - y\n    value = price_a*x + price_b*y\n    revenue.append(value)\n    if value == receipt:\n        pairs.append((x, y))\n# 用消元法獨立核對清單長度 / Independently check the count by elimination\ngap = price_b - price_a\nextra = receipt - items * price_a\nif gap == 0:\n    expected = items + 1 if extra == 0 else 0\nelse:\n    # % 計餘數，// 計整除商 / % gives remainder and // gives floor quotient\n    possible = extra % gap == 0 and 0 <= extra // gap <= items\n    expected = 1 if possible else 0\nassert len(pairs) == expected\nassert all(x + y == items and price_a*x + price_b*y == receipt for x, y in pairs)\ndistance = min(abs(v - receipt) for v in revenue)\nnearest = sorted({v for v in revenue if abs(v - receipt) == distance})\nprint(\"配對 / Pairs (A, B)\", pairs)\nprint(\"最接近的總額 / Nearest revenues\", nearest)\nprint(\"最小差額 / Minimum gap\", distance)",
+    "plot": "ax.plot(counts_b, revenue, **series(0), label=\"From item counts\")\nax.plot(counts_b, [receipt] * len(counts_b), **series(1), label=\"Receipt\")\nif pairs:\n    ax.scatter([y for x, y in pairs], [receipt] * len(pairs), s=85,\n               facecolors=\"none\", edgecolors=ink, linewidths=1.3, zorder=5)\nax.set(xlabel=\"Number of B items (pieces)\", ylabel=\"Revenue (currency units)\")\nax.set_xticks(counts_b[::max(1, (items + 9) // 10)])\nax.legend(ncol=2, loc=\"upper center\", bbox_to_anchor=(0.5, 1.18))",
+    "interpret": [
+      "預設圖中，乙款每多一件，甲款就少一件，收入淨增 2 元。圓圈標記兩條線在整數件數相遇的位置。連線方便看趨勢，只有橫軸整數上的點才是可售出的組合。",
+      "At the defaults, each extra B replaces one A and adds 2 to revenue. An open circle marks an intersection at a whole count. The connecting lines show the trend. Only points at integer counts represent possible sales."
+    ],
+    "pitfall": [
+      "當兩款同價，收入線變成水平。此時 `gap` 為零，不能直接相除。要先核對收據是否剛好等於件數乘共同單價。",
+      "Equal prices make the revenue line horizontal. Then `gap` is zero and division is undefined. First compare the receipt with the count times the common price."
+    ],
+    "challenge": [
+      "把 `price_b` 改成與 `price_a` 相同，令 `receipt` 恰等於總件數乘共同單價。再只把收據加 1 元。為何兩張圖的可行配對數目差異這麼大？",
+      "Set `price_b` equal to `price_a` and `receipt` to the total count times the shared price. Then add one unit to the receipt. Explain the large difference in the number of feasible pairs."
+    ]
+  }
+}

@@ -1,0 +1,35 @@
+\Cue{例一再探　為甚麼不能把半件四捨五入？}{Why does rounding half an item fail?}
+\Pair{件數式中的每件只計作一件。將整條式子乘以每件 3 元，兩邊都換成元，才可從收入式相減。所得差額是把部分商品由 3 元換成 5 元時增加的收入。}{The count equation gives every item weight one. Multiply both sides by three currency units per item. Both equations now measure money and can be subtracted. The difference is the extra revenue from replacing some three-unit items with five-unit items.}
+\begin{align}
+ 3x+5y&=114,& 3(x+y)&=90,\\
+ (3x+5y)-3(x+y)&=114-90,& 2y&=24 .
+\end{align}
+\Pair{每次替換帶來 2 元，故替換 12 件，留下 18 件原價貨品。另從全部售 5 元的方向核對。最高收入為 150 元，每改售一件 3 元便少 2 元。要少收 $150-114=36$ 元，就須有 18 件較便宜的商品。}{Each switch adds two, so 12 switches leave 18 items at the lower price. Check from the opposite end. Selling everything at five would earn 150. Each cheaper item reduces revenue by two. A reduction of $150-114=36$ requires 18 cheaper items.}
+\Pair{若收據為 115 元，向下取 $y=12$ 得 114 元，向上取 $y=13$ 得 116 元。兩個結果與收據都差一元。因為 $90+2y$ 必為偶數，繼續試其他整數也無法吻合。若收據可能經過調整，須查明原因和容許的誤差才可放寬條件。}{For a receipt of 115, rounding down to $y=12$ gives 114, while rounding up to $y=13$ gives 116. Both miss by one. Every value of $90+2y$ is even for integer y, so searching further cannot help. Investigate any receipt adjustments and their possible size before relaxing the condition.}
+\Cue{例二再探　比較兩種量度的分辨能力}{Compare two ways to distinguish the cells}
+\Pair{亮度可連續變化。先固定總亮度 10，把一單位由第一格轉到第二格。若第二次讀數為 $x+1.02y$，第一格少貢獻 1，第二格多貢獻 1.02。讀數只多 0.02，便足以掩蓋一整單位的轉移。}{Intensities may vary continuously. Hold their sum at 10 and transfer one unit from the first cell to the second. For a reading $x+1.02y$, one contribution drops by one and the other rises by 1.02. An error of just 0.02 can conceal an entire unit of transfer.}
+\begin{equation}
+ \begin{array}{c|cc}
+ (x,y)&x+1.02y & x+2y\\ \hline
+ (6,4)&6+4.08=10.08&6+8=14\\
+ (5,5)&5+5.10=10.10&5+10=15
+ \end{array}
+\end{equation}
+\Pair{改變路徑後要使用新路徑的基準讀數。對 $(6,4)$，基準變成 14。若儀器顯示 14.02，從 $10+y=14.02$ 得 $y=4.02$。相同的讀數誤差，這次對 y 的影響只有原來的五十分之一。}{Changing paths changes the reference reading. For $(6,4)$ the new reference is 14. A reading of 14.02 gives $y=4.02$ from $10+y=14.02$. Under the same measurement error, the change in y is now one fiftieth as large.}
+% LAB
+\Cue{枚舉追蹤　空清單也有含義}{Interpret an empty search result}
+\Pair{程式中 \texttt{a}、\texttt{b} 是兩個單價。外層 \texttt{for} 先令 \texttt{T} 為 114，再令它為 115。每次都建立空清單 \texttt{feasible = []}，防止上一張收據的配對混進下一張。}{The program uses \texttt{a} and \texttt{b} for the two prices. The outer \texttt{for} sets \texttt{T} first to 114 and then to 115. Starting each pass with \texttt{feasible = []} prevents a pair from one receipt carrying over to the next.}
+\Pair{內層依次嘗試 $y=0,1,\ldots,30$。每次令 \texttt{x = N - y} 以滿足件數式。單個等號把結果存入變數，\texttt{==} 才是比較兩個值。條件成立時，\texttt{append} 把整對 $(x,y)$ 加入清單。}{The inner loop tries $y=0,1,\ldots,30$. Setting \texttt{x = N - y} enforces the total. A single equals sign stores a result, while \texttt{==} compares values. When they match, \texttt{append} adds the entire pair $(x,y)$ to the list.}
+\begin{center}
+\begin{tabular}{r r r l l}
+\toprule
+$y$ & $x$ & $3x+5y$ & $T=114$ & $T=115$\\
+\midrule
+11 & 19 & 112 & \texttt{[]} & \texttt{[]}\\
+12 & 18 & 114 & \texttt{[(18, 12)]} & \texttt{[]}\\
+13 & 17 & 116 & \texttt{[(18, 12)]} & \texttt{[]}\\
+\bottomrule
+\end{tabular}
+\end{center}
+\Pair{表內每格是試完該行後累積的清單。最後的 \texttt{print} 退回一層縮排，故每張收據只印一次。把兩個單價改成 4，再比較 120 和 121 元。試說明為甚麼內層循環即使找到配對仍要繼續。}{Each list shows what has accumulated through that row. The final \texttt{print} is indented one level less and runs once per receipt. Set both prices to four and compare totals 120 and 121. Explain why the inner loop must continue after finding a match.}
+\Pair{這個搜尋只列整數。若把它直接用於亮度，便會漏掉 $4.02$ 這類合法數值。選擇演算法前，先在報告中寫明未知量是否可分割。}{The search lists integers only. Applying it directly to intensities would miss legitimate values such as $4.02$. Before choosing an algorithm, state in the report whether fractional values are meaningful.}

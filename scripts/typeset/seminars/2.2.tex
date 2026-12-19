@@ -1,0 +1,25 @@
+\Cue{方程與賦值的閱讀方向}{Reading an equation and an assignment}
+\Pair{在代數中，$s=s+2$ 沒有實數解，因為兩邊減 $s$ 會得到 $0=2$。程式的 \texttt{stock = stock + 2} 卻有明確次序。先讀舊值，加二，再用結果取代原來的數。用時間下標可消除歧義。}{In algebra, $s=s+2$ has no real solution since subtracting $s$ gives $0=2$. The instruction \texttt{stock = stock + 2} has an order. Read the old value, add two, then store the result under the same name. Time subscripts remove the ambiguity.}
+\begin{equation}
+ s_{\mathrm{before}}=8,\quad s_{\mathrm{after}}=s_{\mathrm{before}}+2=10,\quad
+ \texttt{opening}=s_{\mathrm{before}} .
+\end{equation}
+\Pair{先保存開場數字，才能由兩次讀數之差找回補貨量。若最後才寫 \texttt{opening = stock}，兩個名稱都會指向 10，再相減只能得到零。下文的售賣程式另從 8 份開始，沒有這次補貨。}{Saving the opening count first lets us recover replenishment by subtraction. Writing \texttt{opening = stock} at the end would give 10 under both names and a difference of zero. The sales program below starts afresh with eight units and no replenishment.}
+\Cue{找出該測的三種輸入}{Choosing three test inputs}
+\Pair{門檻兩側的規則各有原因。貨多於人，成交數受人數限制。人多於貨，成交數受存貨限制。剛好相等時兩個計算式一致，所以測試應跨過門檻。}{Each side of the threshold has a different limiting factor. With ample stock, customers limit sales. With excess demand, stock limits sales. At equality both expressions agree, so a useful test crosses the threshold.}
+\begin{center}\begin{tabular}{rrrrrr}\toprule
+需求 / Demand & 存貨 / Stock & 售 / Sold & 餘 / Left & 缺 / Unmet & 利潤 / Profit\\\midrule
+5&8&5&3&0&13\\8&8&8&0&0&40\\11&8&8&0&3&40\\\bottomrule
+\end{tabular}\end{center}
+\Pair{每列均滿足 $u+r=s$ 和 $u+m=d$。後兩列的銷售及利潤完全一樣，但缺貨量不同。若只從收銀機看見售出八份，就無法在這兩列之間作判斷。需要另行記下未能購買的人數。}{Each row satisfies $u+r=s$ and $u+m=d$. The last two rows have identical sales and profits but different unmet demand. A till showing eight sales cannot distinguish these rows. A separate count of unsuccessful requests is needed.}
+\Cue{將利潤分解以找出漏算}{Decomposing profit to detect an omission}
+\Pair{每售出一份可賺取售價與單位成本之差。每份剩貨已經花了成本但沒有收入，因此還要扣除這部分。代入 $s=u+r$ 就得到另一種算法。}{Each sale contributes the price minus unit cost. Unsold portions incur cost without revenue, so their cost must also be deducted. Substituting $s=u+r$ produces a second calculation.}
+\begin{equation}
+ 9u-4s=9u-4(u+r)=5u-4r,\qquad 5\cdot5-4\cdot3=13.
+\end{equation}
+\Pair{兩種算法一致是代數核對。若剩貨可退回，應另加回收收入。若有人預付訂金，收入發生的時刻也要重新界定。}{Agreement checks the algebra. Refundable leftovers require a salvage term. Advance deposits also require us to specify when revenue is recognised.}
+% LAB
+\Cue{沿着實際執行路徑讀程式}{Tracing the branch that actually runs}
+\Pair{第一至四行設定四個輸入。條件 \texttt{demand <= stock} 問需求是否小於或等於存貨。用 11 和 8 代入得到 \texttt{False}，故跳過第一段縮排行，執行 \texttt{else} 下面的 \texttt{sold = stock}。}{The first four lines set the inputs. The condition \texttt{demand <= stock} asks whether demand is at most stock. With 11 and 8 the answer is \texttt{False}. The first indented block is skipped and \texttt{sold = stock} runs under \texttt{else}.}
+\Pair{回到最左邊的行在兩條路徑都會執行。先算餘貨 $8-8=0$，再算缺貨 $11-8=3$，最後計 $9\cdot8-4\cdot8=40$。畫面兩行合起來應與上表最後一列相符。}{The lines back at the left margin run after either branch. Compute the remainder $8-8=0$, unmet demand $11-8=3$ and finally $9\cdot8-4\cdot8=40$. Together the two output lines should match the last row of the table.}
+\Pair{測試時先只改需求，保留其他三個輸入。若改變需求後看不到輸出，檢查兩個 \texttt{print} 有否誤縮排進其中一個分支。負需求違反模型假設，仍須在輸入時自行排除。}{Change only demand for the test and retain the other three inputs. If the output disappears, check whether both \texttt{print} calls were accidentally indented into one branch. Exclude negative demand at input because it violates the model assumptions.}

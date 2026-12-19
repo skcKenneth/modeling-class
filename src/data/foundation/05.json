@@ -1,0 +1,880 @@
+[
+  {
+    "id": "5.1",
+    "title": [
+      "比例、相似與量綱",
+      "Proportion, similarity and dimensions"
+    ],
+    "lead": [
+      "禮盒容量要增至八倍，紙張也要買八倍嗎？請先把容量、包裝和紙價交給三位同學，各自在草圖上標單位，再交換計算。",
+      "A gift box must hold eight times as much. Will it take eight times the paper? Assign capacity, wrapping and price to three people. Mark units on the sketches before passing them on."
+    ],
+    "explore": [
+      "在方格紙畫一條先向右 3 格、再向上 4 格的路。每格由 1 米改為 2 米，直線距離與沿街距離各變多少？再想像用同樣比例放大一隻艇。艇長、濕表面積、排水體積，哪個增長最快？",
+      "Draw a route three squares east and four north. Double the map scale from one to two metres per square. How do straight and street distances change? Now enlarge a boat the same way. Which grows fastest, length, wetted area or displaced volume?"
+    ],
+    "theory": [
+      [
+        "直線是 5 格，沿街是 7 格。兩者都加倍，因為原來的比例尺一直乘在長度上。若 $y=cx$，則 $y/x$ 在 $x>0$ 時固定。兩組數同時增加，仍要檢查比值。",
+        "The straight path is five squares and the street route seven. Both double because the scale multiplies every length. If $y=cx$, then $y/x$ is constant for $x>0$. When two quantities rise together, test the ratio."
+      ],
+      [
+        "相似表示對應長度都乘同一個 $k>0$，角度不變。面積有兩個長度因子，體積有三個，故倍率是 $k^2,k^3$。若容量比是 $p$，先找滿足 $k^3=p$ 的正數，再算面積比 $p^{2/3}$。",
+        "Similar objects preserve angles and multiply every corresponding length by the same $k>0$. Area has two length factors and volume three, so their ratios are $k^2,k^3$. Given capacity ratio $p$, solve $k^3=p$ for positive $k$ before using area ratio $p^{2/3}$."
+      ],
+      [
+        "量綱是物理類別。長度、時間、質量記為 $L,T,M$。速度的量綱是 $LT^{-1}$。同類量才能相加，指數全抵消的乘積稱為無量綱組。改用厘米或米，算對的無量綱值相同。",
+        "A dimension describes a physical quantity. Use $L,T,M$ for length, time and mass. Speed has dimension $LT^{-1}$. Add only like quantities. A product with all dimension exponents cancelled is dimensionless and has the same value in consistent centimetre or metre units."
+      ],
+      [
+        "縮尺試驗要先決定保留甚麼作用。若波浪主要受重力控制，可比較 $v/\\sqrt{g\\ell}$，其中 $v$ 是船速、$g$ 是重力加速度、$\\ell$ 是船長。若黏性也重要，要再核對其他比例。",
+        "Choose the effect to preserve in a scale test. For gravity waves, compare $v/\\sqrt{g\\ell}$ using speed $v$, gravitational acceleration $g$ and hull length $\\ell$. If viscosity also matters, check further ratios."
+      ]
+    ],
+    "proof": [
+      [
+        "以單擺為例，固定擺幅、忽略阻力與線重，暫只用週期 $P$、擺長 $\\ell$、$g$ 及擺錘質量 $m$。令 $P\\ell^ag^bm^c$ 無量綱。因 $[g]=LT^{-2}$，時間給 $1-2b=0$，長度給 $a+b=0$，質量給 $c=0$。",
+        "For a pendulum, fix amplitude and neglect drag and string mass. Use period $P$, length $\\ell$, $g$ and bob mass $m$. Require $P\\ell^ag^bm^c$ to be dimensionless. Since $[g]=LT^{-2}$, time gives $1-2b=0$, length gives $a+b=0$ and mass gives $c=0$."
+      ],
+      [
+        "所以 $b=1/2$、$a=-1/2$，得到 $P\\sqrt{g/\\ell}$。若同類試驗保持此值，$g$ 不變時擺長縮至四分之一，週期減半。量綱沒有給出常數。可量十次來回的總時間再除十，重複核對。",
+        "Thus $b=1/2$ and $a=-1/2$, giving $P\\sqrt{g/\\ell}$. If similar tests preserve this value at fixed $g$, quartering the length halves the period. Dimensions leave the constant unknown. Time ten cycles, divide by ten and repeat."
+      ]
+    ],
+    "concepts": [
+      {
+        "name": [
+          "找出真正成比例的量",
+          "Find the proportional quantities"
+        ],
+        "example": [
+          "立方盒邊長由 5 增至 10 厘米。六面用紙由 $6(5)^2=150$ 增至 600 平方厘米，容量由 125 增至 1000 立方厘米。每平方厘米 0.02 元，紙費由 3 增至 12 元，另加固定運費會改變總費用比。",
+          "A cube grows from 5 to 10 cm per side. Its six faces grow from $6(5)^2=150$ to 600 square cm and its volume from 125 to 1000 cubic cm. At 0.02 per square cm paper costs rise from 3 to 12. A fixed delivery fee changes the total cost ratio."
+        ],
+        "now": {
+          "prompt": [
+            "同形密封盒容量由 32 增至 108 升。原用紙 8000 平方厘米，忽略摺邊。求新用量及每平方厘米 0.03 元的費用。",
+            "A similar closed box grows from 32 to 108 litres. The original uses 8000 square cm of paper. Ignore tabs. Find the new area and cost at 0.03 per square cm."
+          ],
+          "hint": [
+            "把容量比寫成立方。",
+            "Write the volume ratio as a cube."
+          ]
+        },
+        "later": {
+          "prompt": [
+            "兩個相似實心獎座同一材質，質量由 250 克增至 2 千克。原塗料 30 毫升，厚度不變。若每件另耗 5 毫升清洗工具，求新總用量。原塗料數字只計表面。",
+            "Similar solid trophies of one material increase in mass from 250 g to 2 kg. The first takes 30 mL on its surface. Keep coating thickness fixed and add 5 mL per item to clean tools. Find the new total."
+          ],
+          "hint": [
+            "先換單位，分開面積耗用和固定耗用。",
+            "Convert units and separate the surface and fixed terms."
+          ]
+        },
+        "repair": {
+          "prompt": [
+            "相片由 4 厘米乘 6 厘米放大成 12 厘米乘 18 厘米。分別計算周界和面積的倍率。",
+            "A 4 by 6 cm photo becomes 12 by 18 cm. Find the ratios of perimeter and area."
+          ],
+          "hint": [
+            "先求兩個周界。",
+            "Find both perimeters first."
+          ]
+        },
+        "stretch": {
+          "prompt": [
+            "正方形標籤邊長由 6 增至 12 厘米，四周外加固定 1 厘米闊白邊。比較整張紙實際倍率與直接用相似比例的預測，解釋差異。",
+            "A square label grows from 6 to 12 cm per side. A fixed 1 cm margin surrounds it. Compare the true paper area ratio with the similarity prediction. Explain the gap."
+          ],
+          "hint": [
+            "白邊在每條邊的兩端各佔一段。",
+            "Count the margin at both ends of each dimension."
+          ]
+        }
+      },
+      {
+        "name": [
+          "檢查縮尺試驗的相似條件",
+          "Test similarity in scale experiments"
+        ],
+        "example": [
+          "艇長由 2 米變 8 米。若 $g$ 相同，保持 $v/\\sqrt{g\\ell}$ 要把 1.5 米每秒變為 3 米每秒。另一假設是划手數與體積成正比、總功率與人數成正比，阻力隨面積乘速度平方。此時功率等於阻力乘速度，故 $k^3=k^2(v_2/v_1)^3$，速度只乘 $\\sqrt[3]{4}$。",
+          "A hull grows from 2 to 8 m. At fixed $g$, preserving $v/\\sqrt{g\\ell}$ takes 1.5 m/s to 3 m/s. If crew and power scale with volume and drag with area times speed squared, power equals drag times speed. Then $k^3=k^2(v_2/v_1)^3$, giving speed factor $\\sqrt[3]{4}$."
+        ],
+        "now": {
+          "prompt": [
+            "同一水池中，1 米模型艇以每秒 0.8 米行駛。要保持重力波相似，9 米真艇應取何速度？用比值反查。",
+            "A 1 m model travels at 0.8 m/s. At the same gravity, what speed should a 9 m hull use for wave similarity? Check the ratio."
+          ],
+          "hint": [
+            "把兩式中的 $g$ 約去。",
+            "Cancel $g$ between the two expressions."
+          ]
+        },
+        "later": {
+          "prompt": [
+            "同地同擺幅，長 36 厘米的擺十次來回共 12 秒。改成 81 厘米，預測十次時間。若實測 19 秒，求相對預測的偏差並提一項核查。",
+            "At fixed gravity and amplitude a 36 cm pendulum takes 12 s for ten cycles. Predict ten cycles at 81 cm. If measured time is 19 s, find the discrepancy relative to prediction and propose a check."
+          ],
+          "hint": [
+            "先算長度比的平方根。",
+            "Start with the square root of the length ratio."
+          ]
+        },
+        "repair": {
+          "prompt": [
+            "已知 $[v]=LT^{-1}$、$[g]=LT^{-2}$、$[d]=L$。檢查 $v^2/(gd)$ 和 $v/(gd)$，哪個無量綱？",
+            "Given $[v]=LT^{-1}$, $[g]=LT^{-2}$ and $[d]=L$, test $v^2/(gd)$ and $v/(gd)$. Which is dimensionless?"
+          ],
+          "hint": [
+            "分母的時間指數是多少？",
+            "What is the time exponent in the denominator?"
+          ]
+        },
+        "stretch": {
+          "prompt": [
+            "划艇線性尺寸增至八倍。若要保持波浪相似，且阻力按面積乘速度平方變化，所需功率要乘多少？若可用功率只隨體積增長，夠用嗎？",
+            "Scale all hull lengths by eight. To retain wave similarity with drag proportional to area times speed squared, what power factor is needed? Is power proportional to volume sufficient?"
+          ],
+          "hint": [
+            "先找速度比，功率再乘一次速度。",
+            "Find the speed ratio. Power includes one more speed factor."
+          ]
+        }
+      }
+    ],
+    "capstone": {
+      "prompt": [
+        "立方禮盒邊長 10、15、20 厘米，試做用紙 640、1410、2484 平方厘米。用 10 厘米一筆校準固定闊度的摺邊，另兩筆作驗證，與純六面模型比較。25 厘米盒每張限 3860 平方厘米，若首筆量度可差 5 平方厘米，應否下單？假設只按面積供紙。",
+        "Cube sides 10, 15 and 20 cm used 640, 1410 and 2484 square cm of paper. Calibrate fixed-width tabs on the first only. Test against the six-face model on the other two. Can a 25 cm box use a 3860 square cm allowance if the first reading may err by 5? Assume area alone matters."
+      ],
+      "hint": [
+        "把額外用紙寫成邊長乘常數，先鎖定係數才看驗證資料。",
+        "Write extra paper as side times a constant. Fix the coefficient before validation."
+      ]
+    },
+    "code": "price = 0.02\nfor side in range(5, 11):\n    area = 6 * side ** 2\n    volume = side ** 3\n    print(\"xy\", volume, area)\n    print(\"side\", side, \"cost\", round(price * area, 2))",
+    "lab": [
+      "橫軸是容量，縱軸是紙面積。將紙價加倍，先預測哪欄會改，再重跑。另把橫軸改成邊長的平方，解釋圖形。",
+      "Plot paper area against volume. Double the price and predict which column changes before rerunning. Then plot area against side squared and explain the shape."
+    ],
+    "check": [
+      "寫出一個會破壞相似的固定尺寸，並指出一個量綱正確但仍要靠觀察決定的常數。",
+      "Name one fixed dimension that breaks similarity and one constant that needs observations even after a dimensional check."
+    ],
+    "extension": [
+      [
+        "白金漢 π 定理中，若量綱矩陣有 $n$ 欄、秩為 $r$，指數方程有 $n-r$ 個自由方向。單擺的三個基本量綱各有獨立欄，故 $4-3=1$。把同一組平方只會把指數加倍，沒有增加獨立方向。",
+        "In Buckingham's π theorem, a dimension matrix with $n$ columns and rank $r$ leaves $n-r$ free exponent directions. A pendulum has three independent dimension columns, giving $4-3=1$. Squaring the group doubles its exponents without adding a direction."
+      ],
+      [
+        "估算帆船推力時，假設只依空氣密度 $\\rho$、相對風速 $u$ 和帆面積 $S$。$\\rho u^2S$ 的量綱為 $MLT^{-2}$，因此可用它作力的尺度。帆角變了，推力係數也可變。",
+        "Estimate sail thrust from air density $\\rho$, relative wind speed $u$ and sail area $S$. The product $\\rho u^2S$ has dimension $MLT^{-2}$, so it sets a force scale. The thrust coefficient may change with sail angle."
+      ],
+      [
+        "同一面積效應也可檢查汽車油耗與體型。定速同效率下，若只計風阻，每公里耗油隨迎風面積。相似動物若肌力隨截面積、體重隨體積，肌力與體重之比隨 $1/k$ 變化。兩項預測都要核對形狀與其他作用。",
+        "Area scaling also applies to mileage and body size. At fixed speed and efficiency, fuel per kilometre from drag alone scales with frontal area. In similar animals, muscle force scaling with cross section divided by weight scaling with volume gives $1/k$. Check shape and other effects in both cases."
+      ]
+    ]
+  },
+  {
+    "id": "5.2",
+    "title": [
+      "極限、導數與局部變化",
+      "Limits, derivatives and local change"
+    ],
+    "lead": [
+      "圓片半徑量多一點，面積會多多少？同學說「把誤差乘一個數就行」。先問這個數會不會隨原來的半徑改變。",
+      "If we overread the radius of a disc, how much area do we add? A classmate suggests multiplying the error by a number. Should that number depend on the starting radius?"
+    ],
+    "explore": [
+      "令 $f(x)=x^2$，由 $x=2$ 出發，選 $h=1,0.1,-0.1,-1$。分別寫出橫向改變 $h$、縱向改變 $f(2+h)-f(2)$ 和兩者的商。為何最後一欄不能填 $h=0$？",
+      "Start at $x=2$ on $f(x)=x^2$ and try $h=1,0.1,-0.1,-1$. Record the horizontal change $h$, the vertical change $f(2+h)-f(2)$ and their quotient. Why is the last column unavailable for $h=0$?"
+    ],
+    "theory": [
+      [
+        "當輸入由左右任一邊充分接近一點時，若輸出能任意接近同一個數，該數就是極限。點值可以缺失。若點值存在且等於極限，就說函數在該點連續。",
+        "A limit is a number the output can be forced arbitrarily close to by taking the input sufficiently close from either side. The point value may be missing. Continuity requires that value to exist and equal the limit."
+      ],
+      [
+        "在圖上連起兩點的線是割線。割線斜率 $D_h=[f(x+h)-f(x)]/h$ 是平均變率，$h\\ne0$。若 $h$ 從正負兩側趨零時有同一有限極限，記作導數 $f'(x)$，即切線斜率。",
+        "A secant joins two points. Its slope $D_h=[f(x+h)-f(x)]/h$ is an average rate for $h\\ne0$. If the same finite limit exists as $h$ approaches zero through both signs, call it the derivative $f'(x)$, the tangent slope."
+      ],
+      [
+        "把平均變率暫以導數代替，得到局部估計 $f(x+h)\\approx f(x)+f'(x)h$。導數的單位是輸出單位除以輸入單位。用「實際值減估計值」記帶符號誤差。",
+        "Replacing the average rate by the derivative gives the local estimate $f(x+h)\\approx f(x)+f'(x)h$. Derivative units are output units divided by input units. Record signed error as actual minus estimated."
+      ],
+      [
+        "常數的改變是零，$bx$ 的改變是 $bh$。相加、乘常數可以逐項做差，故若知道平方的導數，便能處理 $ax^2+bx+c$。對斜率再做同一步得到二階導數 $f''$，它描述斜率怎樣改變。",
+        "A constant changes by zero and $bx$ changes by $bh$. Differences distribute over sums and constant multiples. The derivative of a square therefore unlocks $ax^2+bx+c$. Differentiating the slope gives the second derivative $f''$, the rate of change of slope."
+      ]
+    ],
+    "proof": [
+      [
+        "展開 $(x+h)^2-x^2=2xh+h^2$。在 $h\\ne0$ 時除以 $h$，得 $2x+h$。它與 $2x$ 的距離正是 $|h|$，所以要差少於任何正數 $e$，只需 $0<|h|<e$。這就證出 $(x^2)'=2x$。",
+        "Expand $(x+h)^2-x^2=2xh+h^2$. For $h\\ne0$ divide by $h$ to get $2x+h$. Its distance from $2x$ is exactly $|h|$. For any desired error $e>0$, take $0<|h|<e$. This proves $(x^2)'=2x$."
+      ],
+      [
+        "於是 $f(x)=ax^2+bx+c$ 有 $f'(x)=2ax+b$、$f''(x)=2a$。再展開原式，切線漏掉的項恰是 $ah^2$。步長減半，這個誤差的大小變成四分之一。",
+        "Thus $f(x)=ax^2+bx+c$ has $f'(x)=2ax+b$ and $f''(x)=2a$. Expanding the original function shows the tangent omits exactly $ah^2$. Halving the step quarters the magnitude of this error."
+      ]
+    ],
+    "concepts": [
+      {
+        "name": [
+          "極限、空點與左右趨勢",
+          "Limits, holes and one-sided behaviour"
+        ],
+        "example": [
+          "當 $x\\ne2$，$(x^2-4)/(x-2)=x+2$。在 1.9 和 2.1 得 3.9 和 4.1。由約分式可知雙側極限為 4，但原式在 2 沒有點值，填上 4 才連續。",
+          "For $x\\ne2$, $(x^2-4)/(x-2)=x+2$. Inputs 1.9 and 2.1 give 3.9 and 4.1. Cancellation proves the two-sided limit is 4. The original value at 2 is missing. Filling it with 4 gives continuity."
+        ],
+        "now": {
+          "prompt": [
+            "若 $x\\ne3$ 時 $q(x)=(x^2-9)/(x-3)$，另定 $q(3)=5$，求極限，判斷連續性並修正。",
+            "Let $q(x)=(x^2-9)/(x-3)$ for $x\\ne3$ and $q(3)=5$. Find the limit, test continuity and repair the definition."
+          ],
+          "hint": [
+            "分開列出附近公式和指定點值。",
+            "Write the nearby formula and assigned value separately."
+          ]
+        },
+        "later": {
+          "prompt": [
+            "寄件重量 $w$ 以千克計。$0<w\\le2$ 收 12 元，$w>2$ 收 18 元。比較在 2 的兩側極限。只改正好 2 千克的費用能否連續？",
+            "Shipping costs 12 for $0<w\\le2$ kg and 18 for $w>2$. Compare the limits at 2. Can changing only the price at exactly 2 kg give continuity?"
+          ],
+          "hint": [
+            "從 1.99 和 2.01 開始。",
+            "Start at 1.99 and 2.01."
+          ]
+        },
+        "repair": {
+          "prompt": [
+            "在 $h=-0.2,-0.01,0.01,0.2$ 算 $7+3h$，再用式子求 $h$ 趨零的極限。",
+            "Tabulate $7+3h$ at $h=-0.2,-0.01,0.01,0.2$. Use the formula to find its limit as $h$ approaches zero."
+          ],
+          "hint": [
+            "看它與常數項相差多少。",
+            "Measure the gap from the constant term."
+          ]
+        },
+        "stretch": {
+          "prompt": [
+            "對 $f(x)=|x|$，證明在 0 連續，再分正負 $h$ 算原點差商。原點有導數嗎？",
+            "For $f(x)=|x|$ prove continuity at zero. Compute the quotient at zero for each sign of $h$. Is there a derivative?"
+          ],
+          "hint": [
+            "分段寫 $|h|$。",
+            "Write $|h|$ separately for each sign."
+          ]
+        }
+      },
+      {
+        "name": [
+          "切線預測與誤差",
+          "Tangent estimates and error"
+        ],
+        "example": [
+          "圓片面積 $A=\\pi r^2$。在半徑 5 厘米處，$A'=10\\pi$ 平方厘米每厘米。半徑增加 0.2 厘米，切線預測增加 $2\\pi$，實際增加 $2.04\\pi$ 平方厘米。差額是細小的二次項。",
+          "For a disc $A=\\pi r^2$. At radius 5 cm, $A'=10\\pi$ square cm per cm. Increasing the radius by 0.2 cm gives a predicted gain of $2\\pi$ and an actual gain of $2.04\\pi$ square cm. The gap is the quadratic term."
+        ],
+        "now": {
+          "prompt": [
+            "印刷成本 $C(x)=3x^2+2x+10$ 元，$x$ 為米。由 4 增至 4.1 米，求導數、預測與實際增量及誤差。",
+            "Printing costs $C(x)=3x^2+2x+10$ for $x$ metres. From 4 to 4.1 m find the starting derivative, predicted and actual increases and error."
+          ],
+          "hint": [
+            "把步長和起點分開。",
+            "Separate the step from the starting point."
+          ]
+        },
+        "later": {
+          "prompt": [
+            "球的高度模型 $s(t)=20t-5t^2$ 米。由 1 秒起用切線估計 1.2 秒高度，核對真值。若步長減半，誤差怎樣變？",
+            "A ball has model height $s(t)=20t-5t^2$ metres. Use the tangent at 1 s to estimate the height at 1.2 s. Check the exact value and halve the step. How does the error change?"
+          ],
+          "hint": [
+            "先算初始高度，注意二次項符號。",
+            "Find the initial height and keep the sign of the quadratic term."
+          ]
+        },
+        "repair": {
+          "prompt": [
+            "直線 $f(x)=8+4x$ 在 $x=3$ 取 $h=0.5$ 及 $-0.5$。計兩個差商，解釋切線是否準確。",
+            "For $f(x)=8+4x$ at $x=3$, use $h=0.5$ and $-0.5$. Compute both quotients and explain the tangent accuracy."
+          ],
+          "hint": [
+            "分子和分母都保留正負號。",
+            "Keep the signs in both numerator and denominator."
+          ]
+        },
+        "stretch": {
+          "prompt": [
+            "用 $f(x)=2x^2-x$ 比較前向差商與對稱差商 $[f(x+h)-f(x-h)]/(2h)$。哪個在任何非零步長下都給出真導數？試以 $x^3$ 檢查能否推廣。",
+            "Compare forward and symmetric quotients $[f(x+h)-f(x-h)]/(2h)$ for $f(x)=2x^2-x$. Which is exact for every nonzero step? Test the generalisation on $x^3$."
+          ],
+          "hint": [
+            "展開兩式，看偶次項相減後如何變化。",
+            "Expand both sides and track the even powers of the step."
+          ]
+        }
+      }
+    ],
+    "capstone": {
+      "prompt": [
+        "正方形印版標稱邊長 20 厘米，實際邊長可上下偏差 0.5 厘米。規格要求面積與標稱值相差不超過 20 平方厘米。用切線和精確模型分別驗收，找出可保證合格的最大對稱邊長公差，並檢查收緊至 0.4 厘米後的決定。",
+        "A square plate has nominal side 20 cm with tolerance ±0.5 cm. Area must stay within 20 square cm of nominal. Compare tangent and exact acceptance tests. Find the largest safe symmetric side tolerance and test a tighter 0.4 cm setting."
+      ],
+      "hint": [
+        "找出面積隨邊長的方向，分別檢查加和減的情形。",
+        "Check monotonicity and consider both signs of the change."
+      ]
+    },
+    "code": "from math import pi\nr = 5\nfor h in [-0.2, -0.1, -0.05, 0.05, 0.1, 0.2]:\n    gain = pi * ((r + h)**2 - r**2)\n    estimate = 2 * pi * r * h\n    print(\"xy\", h, gain - estimate)\n    print(\"h\", h, \"slope\", round(gain / h, 5))",
+    "lab": [
+      "圖上畫的是步長與帶符號誤差。把半徑改成 8，先預測哪個量會改變。把步長縮至極小，直接相減可能丟失有效數字，可與展開式比較。",
+      "The graph shows signed error against step. Predict what changes at radius 8. With tiny steps subtraction may lose significant digits. Compare with the expanded expression."
+    ],
+    "check": [
+      "解釋為何差商先要求步長非零，之後仍能研究步長趨零。交出一個量度單位完整的切線估計和核對。",
+      "Explain how a quotient requiring a nonzero step can still have a limit as the step tends to zero. Submit one tangent estimate and check with units."
+    ],
+    "extension": [
+      [
+        "當輸入越來越大時也可以談極限。$x/(x+1)=1-1/(x+1)$，故 $x$ 趨正無窮時極限是 1。要距離 1 少於 0.01，解 $1/(x+1)<0.01$，得 $x>99$。",
+        "Limits can also describe large inputs. Since $x/(x+1)=1-1/(x+1)$, the limit at positive infinity is 1. A gap smaller than 0.01 requires $1/(x+1)<0.01$, so $x>99$."
+      ]
+    ]
+  },
+  {
+    "id": "5.3",
+    "title": [
+      "單變量最值及邊界",
+      "Extrema and boundary points"
+    ],
+    "lead": [
+      "飯堂每年用同樣多的米。一次多訂可以少付運費，卻佔用更多倉位。供應商設了最低訂量，倉庫也有上限。怎樣找出最便宜的一次訂量？",
+      "A canteen uses a fixed amount of rice each year. Larger orders save delivery charges but occupy storage. The supplier sets a minimum and the store has a ceiling. How can we find the cheapest order size?"
+    ],
+    "explore": [
+      "先畫一條從 10 到 60 的數線。在 10、20、40、60 計算 $800/Q+2Q$，分開記錄兩項。若供應商突然要求每次至少訂 30，原來最喜歡的點還能選嗎？",
+      "Draw a line from 10 to 60. At 10, 20, 40 and 60 evaluate $800/Q+2Q$, keeping both terms visible. If the new minimum order is 30, can you still choose your favourite point?"
+    ],
+    "theory": [
+      [
+        "可行域列出容許的輸入。連續函數在包含兩端的有限區間 $[a,b]$ 一定取得最大和最小值。候選包括兩端、內部導數為零的駐點，以及內部導數不存在的點。列全後代回原目標比較。",
+        "The feasible set lists permitted inputs. A continuous function on a closed bounded interval $[a,b]$ attains a maximum and a minimum. Check both ends, interior stationary points where the derivative vanishes and interior points without a derivative. Compare original objective values."
+      ],
+      [
+        "導數在一段內為正，函數在該段遞增。導數由負轉正給局部低點，由正轉負給局部高點。光滑駐點若 $f''>0$ 是局部低點，若 $f''<0$ 是局部高點。$f''=0$ 時要另查。",
+        "A positive derivative on an interval means the function increases there. A change from negative to positive indicates a local low, the reverse a local high. At a smooth stationary point $f''>0$ gives a local low and $f''<0$ a local high. Zero needs another test."
+      ],
+      [
+        "設每年需求 $D$、每次手續費 $K$、每單位年保管費 $H$ 都為正。若每次補滿 $Q$ 後均速用完且即時補貨，每年平均訂 $D/Q$ 次，庫存從 $Q$ 直線降至零，平均 $Q/2$。年相關成本 $C=KD/Q+HQ/2$。",
+        "Let demand per year $D$, order fee $K$ and yearly holding cost per unit $H$ be positive. Constant use and instant replenishment give $D/Q$ orders per year on average. Stock falls linearly from $Q$ to zero, averaging $Q/2$. Relevant annual cost is $C=KD/Q+HQ/2$."
+      ],
+      [
+        "可用相同結構做救火資源的課堂模擬。若額外人手 $x$ 的調配成本為 $ax$，簡化損失為 $b/x$，比較兩者總和。先核對 $x>0$、可用人手和整數要求。損失公式須另用觀察驗證。",
+        "In a classroom fire-response simulation, suppose dispatch costs $ax$ for staffing level $x$ and a toy loss model gives $b/x$. Compare their sum. Check $x>0$, availability and integer staffing. The assumed loss relation needs separate evidence."
+      ]
+    ],
+    "proof": [
+      [
+        "內部最低點左右都可移動，分子 $f(x+h)-f(x)$ 在附近非負。除以正 $h$ 得非負數，除以負 $h$ 得非正數。若兩側極限相同，只能是零。端點只有一側可比較，所以也須檢查。",
+        "Around an interior minimum, $f(x+h)-f(x)$ is nonnegative. Dividing by positive $h$ gives a nonnegative quotient and by negative $h$ a nonpositive one. A common limit must be zero. An endpoint allows only one side and needs its own check."
+      ],
+      [
+        "當 $Q>0$，取非零小步 $h$。通分得 $[1/(Q+h)-1/Q]/h=-1/[Q(Q+h)]$。趨零後得 $-1/Q^2$，故 $C'=H/2-KD/Q^2$。令它為零得 $Q_*=\\sqrt{2KD/H}$。其左導數為負，右為正，故是正半軸全域最低點。",
+        "For $Q>0$ and a small nonzero $h$, combine fractions to get $[1/(Q+h)-1/Q]/h=-1/[Q(Q+h)]$. The limit is $-1/Q^2$, so $C'=H/2-KD/Q^2$. Its zero is $Q_*=\\sqrt{2KD/H}$. Negative slopes to the left and positive to the right give the global minimum on the positive axis."
+      ]
+    ],
+    "concepts": [
+      {
+        "name": [
+          "把訂貨與保管成本放在同一時間尺度",
+          "Match ordering and holding costs in time"
+        ],
+        "example": [
+          "每年用 400 千克，每次收 2 元，每千克每年保管費 4 元，故 $C=800/Q+2Q$。在 $[10,60]$ 上，駐點 20 的年費 80 元，比兩端的 100 與約 133.33 元低。若改為 $[30,60]$，曲線一直上升，取 30。",
+          "Use 400 kg per year at 2 per order and 4 per kg per year. Then $C=800/Q+2Q$. On $[10,60]$ the stationary point 20 costs 80 per year versus 100 and about 133.33 at the ends. On $[30,60]$ the curve rises throughout, so choose 30."
+        ],
+        "now": {
+          "prompt": [
+            "年需 900 千克，每次費 4 元，每千克年保管費 8 元。每次限 15 至 50 千克，求最省的連續訂量並比較兩端。",
+            "Annual demand is 900 kg, with 4 per order and 8 per kg per year. Find the cheapest continuous order in 15 to 50 kg. Check both ends."
+          ],
+          "hint": [
+            "成本式中哪一項要除二？",
+            "Which cost term uses a factor of one half?"
+          ]
+        },
+        "later": {
+          "prompt": [
+            "社團每月耗用 40 米布，每次取貨費 15 元，每米年保管費 4 元。每次可取 20 至 45 米。求最佳訂量及每年成本。",
+            "A club uses 40 m of fabric monthly. Pickup costs 15 per trip and storage 4 per metre per year. Find the best order between 20 and 45 m and the annual cost."
+          ],
+          "hint": [
+            "先統一成年。",
+            "Convert everything to years."
+          ]
+        },
+        "repair": {
+          "prompt": [
+            "年成本 $C=200/Q+2Q$。只准選 5、10、20。逐項列帳，選最低者。",
+            "Annual cost is $C=200/Q+2Q$. Only 5, 10 and 20 are allowed. Tabulate both terms and choose the minimum."
+          ],
+          "hint": [
+            "分別計算倒數項與直線項。",
+            "Compute reciprocal and linear terms separately."
+          ]
+        },
+        "stretch": {
+          "prompt": [
+            "模擬調配 $x$ 隊，整數 1 至 6。每隊成本 5，損失 $64/x$。由連續解縮小整數候選範圍，並檢查損失係數由 64 改至 55 會否換人手。",
+            "A simulation dispatches 1 to 6 whole teams at 5 per team plus loss $64/x$ for $x$ teams. Use the continuous optimum to narrow the integer choices. Does replacing 64 by 55 change the choice?"
+          ],
+          "hint": [
+            "用駐點兩邊的單調性，保留相鄰整數。",
+            "Use monotonicity on either side and keep neighbouring integers."
+          ]
+        }
+      },
+      {
+        "name": [
+          "檢查端點、折角與缺失的邊界",
+          "Check endpoints, corners and missing bounds"
+        ],
+        "example": [
+          "用 200 米圍三邊，餘下一邊靠河。設垂河深度 $x$，面積 $A=x(200-2x)$，$0<x<100$。$A'=200-4x$ 在 50 由正變負，兩端面積趨零。最大面積 5000 平方米。若四邊都圍，改為 $x(100-x)$，最大 2500。",
+          "Fence three sides with 200 m beside a river. Depth $x$ gives $A=x(200-2x)$ on $0<x<100$. The slope $200-4x$ changes from positive to negative at 50. Area tends to zero at each end. Maximum area is 5000 square m. Four fenced sides give $x(100-x)$ and maximum 2500."
+        ],
+        "now": {
+          "prompt": [
+            "沿牆圍三邊共 36 米，兩條等深邊各長 $x$ 米且 $3\\le x\\le7$。求最大面積、尺寸，並解釋沒有選駐點的原因。",
+            "Use 36 m on three sides against a wall. The two depths are each $x$ m with $3\\le x\\le7$. Find maximum area and dimensions. Explain the treatment of the stationary point."
+          ],
+          "hint": [
+            "先列出可行區間。",
+            "List the permitted depths first."
+          ]
+        },
+        "later": {
+          "prompt": [
+            "成本 $C(t)=|t-4|+0.5t$，可在 $0\\le t\\le8$ 小時送貨。求最低和最高費用各在何時，指出容易漏掉的候選。",
+            "Delivery cost is $C(t)=|t-4|+0.5t$ for $0\\le t\\le8$ hours. When are costs lowest and highest? Identify the easy-to-miss candidate."
+          ],
+          "hint": [
+            "把絕對值分成兩段。",
+            "Split the absolute value into two pieces."
+          ]
+        },
+        "repair": {
+          "prompt": [
+            "在 $[1,3]$ 比較 $f(x)=(x-2)^2+1$ 的端點和駐點，列出全部最大、最小點。",
+            "On $[1,3]$ compare endpoints and stationary points of $f(x)=(x-2)^2+1$. Give all maximisers and minimisers."
+          ],
+          "hint": [
+            "平方何時最小？",
+            "When is the square least?"
+          ]
+        },
+        "stretch": {
+          "prompt": [
+            "三邊圍欄共 40 米，深度 $0<x<6$，面積 $x(40-2x)$。有最大值嗎？若只准用 0.1 米的整數倍，答案如何改變？",
+            "With 40 m of fencing on three sides, depth $0<x<6$ gives area $x(40-2x)$. Is a maximum attained? What if depths must be multiples of 0.1 m?"
+          ],
+          "hint": [
+            "注意上界能否取到。",
+            "Check whether the upper bound is allowed."
+          ]
+        }
+      }
+    ],
+    "capstone": {
+      "prompt": [
+        "一年用料 1200 千克，每次運費 12 元，每千克年保管費 8 元，訂量限 25 至 90 千克。先求連續最低成本，再按每袋 25 千克、只買整袋重算。若運費升至 15 元，是否轉方案？找出改選的臨界運費並核對成本。",
+        "Annual use is 1200 kg, delivery costs 12 per order and storage costs 8 per kg per year. Orders must be 25 to 90 kg. Minimise cost continuously and then with whole 25 kg bags. Does a fee of 15 change the order? Find the switching fee and verify costs."
+      ],
+      "hint": [
+        "年需求可按長期平均處理。在袋裝方案間比較成本交點。",
+        "Use long-run annual averages. Find where feasible bag costs cross."
+      ]
+    },
+    "code": "def cost(q):\n    return 800 / q + 2 * q\n\nstep = 5\norders = list(range(10, 61, step))\nif orders[-1] != 60:\n    orders.append(60)\nfor q in orders:\n    print(\"xy\", q, cost(q))\nbest = min(orders, key=cost)\nprint(\"best\", best, \"cost\", cost(best))",
+    "lab": [
+      "先預測把步距改為 7 的影響。程式用 min 的 key 指定比較成本，另把上端點補回。核對網格最好值和手算最低值，說明差距由哪一步產生。",
+      "Predict what a step of 7 will do. The key in min compares costs. The script also restores the upper endpoint. Compare the grid winner with the analytic minimum and explain the gap."
+    ],
+    "check": [
+      "交出候選表，分開標示不可行、可行和只可逼近的值。用原目標函數核對最終決定，附單位。",
+      "Submit a candidate table marking infeasible, attainable and limiting values. Verify the decision in the original objective with units."
+    ],
+    "extension": [
+      [
+        "杯子傾斜時，先畫截面，標出液面剛碰杯口的臨界角。越過該角會溢出，須分段寫體積。選購有折扣的商品也要列價格轉折處及其左右值，尤其要檢查優惠門檻是否包含等號。",
+        "For a tilted glass, sketch the section and mark the angle where liquid first reaches the rim. Overflow calls for a new volume rule. For purchase discounts, list the threshold and one-sided costs. Check whether equality qualifies."
+      ],
+      [
+        "投擲時可在固定出手高度與速度的模型中逐角度找最遠距離，再改變出手高度檢查。影院視角可用「上緣仰角減下緣仰角」。先畫兩條視線，再限定第一排和最後一排，連續最佳位置可能落在兩排之間。",
+        "For a throw, compare ranges by angle at fixed release height and speed, then vary height. A cinema screen subtends the upper sight angle minus the lower. Draw both lines, bound the search by the first and last row and check the rows around any continuous optimum."
+      ]
+    ]
+  },
+  {
+    "id": "5.4",
+    "title": [
+      "偏導與多個決策量",
+      "Partial derivatives and several decisions"
+    ],
+    "lead": [
+      "兩個工作台都可以調速。只把甲調快一格的代價，會不會因為乙的設定而改變？把成本表畫成一張地圖，逐條路線找最低點。",
+      "Two workbenches have adjustable speeds. Could the cost of increasing A by one step depend on B's setting? Draw a cost map and look for the low point along different routes."
+    ],
+    "explore": [
+      "在橫軸取 $x=1,2,3$、縱軸取 $y=1,2,3$，填入 $f=x^2+xy+2y^2$。比較沿同一行把 $x$ 由 1 改至 2 的成本，再換一行。哪一項造成不同？",
+      "Put $x=1,2,3$ across the page and $y=1,2,3$ down it. Fill in $f=x^2+xy+2y^2$. Compare the cost of moving from $x=1$ to 2 in different rows. Which term causes the difference?"
+    ],
+    "theory": [
+      [
+        "固定 $y$，只改 $x$，每一行都是上一課的一元函數。把 $[f(x+h,y)-f(x,y)]/h$ 的極限記為 $f_x$，稱為對 $x$ 的偏導數。固定 $x$ 則得到 $f_y$。按軸的順序把兩者排成梯度 $\\nabla f=(f_x,f_y)$。",
+        "Hold $y$ fixed and change $x$. Each row is a one-variable function. The limit of $[f(x+h,y)-f(x,y)]/h$ is the partial derivative $f_x$. Holding $x$ fixed gives $f_y$. In axis order they form the gradient $\\nabla f=(f_x,f_y)$."
+      ],
+      [
+        "在光滑曲面，移動 $(h,k)$ 的一階成本變化約為 $f_xh+f_yk$。每項都是邊際成本乘該設定的變化量。若兩個方向都可自由微調，內部最值要同時滿足 $f_x=f_y=0$。",
+        "On a smooth surface the first-order cost change for a move $(h,k)$ is approximately $f_xh+f_yk$. Multiply each marginal cost by its own change. If both coordinates vary freely, an interior extremum requires $f_x=f_y=0$."
+      ],
+      [
+        "在長方形內找全域最值，列內部駐點。再依次固定左、右、上、下界，每條邊都成為一元問題，別漏四角。等高線是成本相同的一組點，可幫助發現遺漏的區域。",
+        "For global extrema on a rectangle, list interior stationary points. Fix each of the left, right, upper and lower bounds in turn. Each edge is a one-variable problem. Include the four corners. Contours join equal-cost points and help reveal missed regions."
+      ],
+      [
+        "把偏導再分別求一次偏導，得二階數 $A=f_{xx},B=f_{xy},C=f_{yy}$。對二次式，$D=AC-B^2>0$ 時，駐點在 $A>0$ 是谷、$A<0$ 是峰。$D<0$ 時有升有降，稱為鞍點。$D=0$ 要另查。",
+        "Differentiate the partials again to get $A=f_{xx},B=f_{xy},C=f_{yy}$. For a quadratic, if $D=AC-B^2>0$, a stationary point is a valley for $A>0$ or peak for $A<0$. If $D<0$, some moves rise and others fall, giving a saddle. Zero requires a separate check."
+      ]
+    ],
+    "proof": [
+      [
+        "以 $f=x^2+xy+2y^2$ 為例。展開 $f(x+h,y+k)-f(x,y)$，得到 $(2x+y)h+(x+4y)k+h^2+hk+2k^2$。讓 $k=0$ 再除以 $h$ 取極限，得 $f_x=2x+y$。交換方向得 $f_y=x+4y$。",
+        "For $f=x^2+xy+2y^2$, expanding $f(x+h,y+k)-f(x,y)$ gives $(2x+y)h+(x+4y)k+h^2+hk+2k^2$. Put $k=0$, divide by $h$ and take the limit to get $f_x=2x+y$. Swap directions to get $f_y=x+4y$."
+      ],
+      [
+        "一般二次式在駐點沒有一次變化，兩倍差額為 $Ah^2+2Bhk+Ck^2$。若 $A\\ne0$，配方得 $A(h+Bk/A)^2+(D/A)k^2$。$D>0$ 時兩項同號，$D<0$ 時取 $k=0$ 或 $h=-Bk/A$ 可得相反符號。",
+        "At a stationary point of any quadratic, linear change vanishes. Twice the change is $Ah^2+2Bhk+Ck^2$. For $A\\ne0$ this equals $A(h+Bk/A)^2+(D/A)k^2$. When $D>0$ both terms have the same sign. For $D<0$ take $k=0$ or $h=-Bk/A$ to get opposite signs."
+      ],
+      [
+        "若 $A=0$ 且 $D<0$，便有 $B\\ne0$。固定 $k=1$，改變 $h$ 可使 $2Bh+C$ 有正有負。把找到的兩個方向一同縮短，差額只乘一個正平方，故在任意近處仍有升降。",
+        "If $A=0$ and $D<0$ then $B\\ne0$. Set $k=1$ and vary $h$ so that $2Bh+C$ takes both signs. Shortening each direction multiplies its change by a positive square. Both signs persist arbitrarily close to the point."
+      ]
+    ],
+    "concepts": [
+      {
+        "name": [
+          "沿一個方向量度變化",
+          "Measure change along one coordinate"
+        ],
+        "example": [
+          "在上述成本表的 $(2,1)$，梯度為 $(5,6)$。只把 $x$ 加 0.1，預計增 0.5，實增 0.51。若同時把 $y$ 減 0.1，預計變化 $0.5-0.6=-0.1$，二次項合共 0.02，所以實際減 0.08。",
+          "At $(2,1)$ on the cost map, the gradient is $(5,6)$. Raising $x$ by 0.1 predicts a gain of 0.5 and gives 0.51. Also lower $y$ by 0.1. The forecast is $0.5-0.6=-0.1$ and quadratic terms add 0.02, giving a fall of 0.08."
+        ],
+        "now": {
+          "prompt": [
+            "對 $C=2x^2+3xy+y^2$，求 $(1,2)$ 的梯度。只增加 $y$ 0.2，估計並核對變化。",
+            "For $C=2x^2+3xy+y^2$ find the gradient at $(1,2)$. Raise only $y$ by 0.2. Estimate and verify the change."
+          ],
+          "hint": [
+            "對 $y$ 求導時把 $3x$ 當常數。",
+            "Treat $3x$ as constant when differentiating in $y$."
+          ]
+        },
+        "later": {
+          "prompt": [
+            "花圃面積 $A=xy$。原為 8 米乘 5 米，改成 8.2 米乘 4.9 米。求梯度預測、實際變化和差額來源。",
+            "A garden of area $A=xy$ changes from 8 by 5 m to 8.2 by 4.9 m. Give the gradient estimate, exact change and source of the gap."
+          ],
+          "hint": [
+            "展開兩條新邊長的乘積。",
+            "Expand the product of the new dimensions."
+          ]
+        },
+        "repair": {
+          "prompt": [
+            "對 $f=3x^2+5y$，先固定 $y=2$ 算 $x=1$ 的斜率，再固定 $x=1$ 算 $y=2$ 的斜率。",
+            "For $f=3x^2+5y$ hold $y=2$ and find the slope at $x=1$. Then hold $x=1$ and find the slope at $y=2$."
+          ],
+          "hint": [
+            "每次只留一個字母。",
+            "Leave only one variable each time."
+          ]
+        },
+        "stretch": {
+          "prompt": [
+            "能耗 $E=x^2+2y^2$。在 $(2,2)$，把 $t$ 單位工作由乙移到甲，$0\\le t\\le2$。用梯度估計方向，再找出所有真正節能的 $t$。",
+            "Energy is $E=x^2+2y^2$. At $(2,2)$ move $t$ units from B to A for $0\\le t\\le2$. Predict the direction with the gradient, then find every $t$ that really saves energy."
+          ],
+          "hint": [
+            "先寫位移，再展開實際差額。",
+            "Write the displacement before expanding the exact change."
+          ]
+        }
+      },
+      {
+        "name": [
+          "分辨谷底、鞍點和可行邊界",
+          "Distinguish a valley, saddle and feasible edge"
+        ],
+        "example": [
+          "要在 $0\\le x,y\\le2$ 最小化 $(x-3)^2+2(y-1)^2$。兩個偏導為 $2(x-3),4(y-1)$。無限制的谷底 $(3,1)$ 在界外。第一項最小為 1，第二項最小為 0，兩者在 $(2,1)$ 同時達到。",
+          "Minimise $(x-3)^2+2(y-1)^2$ on $0\\le x,y\\le2$. The partials are $2(x-3),4(y-1)$. The free valley $(3,1)$ lies outside. The first term is at least 1, the second at least 0 and $(2,1)$ achieves both bounds."
+        ],
+        "now": {
+          "prompt": [
+            "在 $0\\le x\\le4,0\\le y\\le3$ 最小化 $f=(x-2)^2+(y-4)^2$。列自由駐點及各邊最低值。",
+            "Minimise $f=(x-2)^2+(y-4)^2$ for $0\\le x\\le4,0\\le y\\le3$. Give the free stationary point and minimum on each edge."
+          ],
+          "hint": [
+            "每條邊先固定一個字母。",
+            "Fix one coordinate on each edge."
+          ]
+        },
+        "later": {
+          "prompt": [
+            "在 $[-1,1]^2$ 考察 $z=x^2-y^2$。分類原點，再列全域最高點和最低點。",
+            "Study $z=x^2-y^2$ on $[-1,1]^2$. Classify the origin and list global high and low points."
+          ],
+          "hint": [
+            "沿兩條座標軸各走一步。",
+            "Move along each coordinate axis."
+          ]
+        },
+        "repair": {
+          "prompt": [
+            "無限制下，求 $f=(x-1)^2+3(y+2)^2$ 的最低點及最小值，用偏導核對。",
+            "Find the unconstrained minimum and minimiser of $f=(x-1)^2+3(y+2)^2$. Check using partial derivatives."
+          ],
+          "hint": [
+            "兩項同時為零需要甚麼條件？",
+            "When do both terms vanish?"
+          ]
+        },
+        "stretch": {
+          "prompt": [
+            "對 $f=x^2+2xy+y^2$，找出全部駐點，解釋為何二階判別不夠。若再加 $y^2$，最小點集合怎樣改變？",
+            "For $f=x^2+2xy+y^2$ find all stationary points. Why is the second derivative test inconclusive? How does adding $y^2$ change the minimisers?"
+          ],
+          "hint": [
+            "先嘗試把原式配成平方。",
+            "Try writing the original expression as one square."
+          ]
+        }
+      }
+    ],
+    "capstone": {
+      "prompt": [
+        "兩台設備的連續設定 $0\\le x\\le5,0\\le y\\le4$，目標分別是 6、2。比較獨立偏差費 $(x-6)^2+(y-2)^2$ 與另加 $a(x-y)^2$ 的協調模型。求 $a=1$ 和 $a=0.25$ 的最佳設定。用同一成本尺度重評原方案，核對邊界並建議如何選擇。",
+        "Two devices have settings $0\\le x\\le5,0\\le y\\le4$ and targets 6 and 2. Compare separate loss $(x-6)^2+(y-2)^2$ with a coordination model adding $a(x-y)^2$. Optimise for $a=1$ and $a=0.25$. Rescore the old plan on the same scale, check boundaries and recommend a choice."
+      ],
+      "hint": [
+        "解兩條偏導方程，若超界便在邊界重算餘下的變數。",
+        "Solve both partial equations. If a bound intervenes, optimise the other coordinate again on that edge."
+      ]
+    },
+    "code": "def cost(x, y):\n    return x*x + x*y + 2*y*y\n\nx, y = 2, 1\nh = 0.1\nfor i in range(11):\n    k = -i / 100\n    exact = cost(x + h, y + k) - cost(x, y)\n    estimate = (2*x + y)*h + (x + 4*y)*k\n    print(\"xy\", k, exact)\n    print(\"k\", k, \"error\", round(exact - estimate, 6))",
+    "lab": [
+      "固定甲增加 0.1，圖中橫軸是乙的改變，縱軸是總成本的實際改變。找出由加價變成省錢的兩個相鄰試點，再把甲的增量減半。",
+      "Hold the increase in A at 0.1. Plot actual cost change against the change in B. Find neighbouring trials that straddle a switch from extra cost to savings. Halve the increase in A."
+    ],
+    "check": [
+      "用自己的話解釋「固定另一量」是甚麼操作。舉一個內部駐點並沿兩方向核對，再說明怎樣處理界外解。",
+      "Explain how to hold the other input fixed. Check one interior stationary point in two directions and explain how to handle a candidate outside the bounds."
+    ],
+    "extension": [
+      [
+        "分支管道的接點 $P=(x,y)$ 可以同時移動。由畢氏定理寫每一段長 $\\sqrt{(x-x_i)^2+(y-y_i)^2}$，再按管徑給權重。若接點恰好落在一個端點，距離函數有尖角，要把它另列候選。",
+        "A pipe junction $P=(x,y)$ moves in two directions. Use Pythagoras to write each length as $\\sqrt{(x-x_i)^2+(y-y_i)^2}$, then weight by pipe size. A junction coinciding with a terminal gives a corner in the distance function. List it as a separate candidate."
+      ],
+      [
+        "若 $x$ 是設備投入、$y$ 是員工薪酬，收益中的 $bxy$ 令增加設備的邊際收益隨薪酬改變。用兩張成本表分別取 $b=0$ 和正值，檢查方案是否翻轉。總預算若固定，下一課要沿可行方向比較。",
+        "For equipment spending $x$ and wages $y$, a return term $bxy$ makes marginal equipment returns depend on wages. Compare tables for zero and positive $b$ to see if the decision changes. A fixed budget requires feasible moves, the topic of the next lesson."
+      ]
+    ]
+  },
+  {
+    "id": "5.5",
+    "title": [
+      "連續限制與數值搜尋",
+      "Continuous constraints and numerical search"
+    ],
+    "lead": [
+      "一個罐要盛載指定容量，半徑和高度便不能各自隨意改。若電腦只試了十個半徑，它找到的是甚麼？先用限制消去高度，再把手算和搜尋結果放在同一張表。",
+      "A can must hold a specified volume, so radius and height cannot vary freely. What has a computer found after trying ten radii? Eliminate height using the constraint and compare hand calculations with search results."
+    ],
+    "explore": [
+      "把 6 單位工作分給兩台機器。甲做 $x$，乙做 $y$，能耗 $E=x^2+2y^2$。先列七個整數分配。若甲增加 0.1，乙要怎樣改？畫出所有連續可行點，指出為何不能直接選兩台都停。",
+      "Share six work units between two machines. A does $x$, B does $y$ and energy is $E=x^2+2y^2$. List the seven integer splits. If A gains 0.1, what happens to B? Draw the continuous feasible set. Why cannot both machines stop?"
+    ],
+    "theory": [
+      [
+        "等式 $x+y=6$ 配合非負條件給 $y=6-x,0\\le x\\le6$。代入得 $E=3x^2-24x+72=3(x-4)^2+24$。最省分配是 $(4,2)$，兩端能耗為 72 和 36。代回原限制是必要的最後一步。",
+        "The equality $x+y=6$ and nonnegativity give $y=6-x,0\\le x\\le6$. Substitution gives $E=3x^2-24x+72=3(x-4)^2+24$. The best split is $(4,2)$ and endpoint energies are 72 and 36. Always substitute back into the original constraint."
+      ],
+      [
+        "若限制是 $2x+y\\le L$，先問還有餘量時能否改進。三邊圍欄、面積 $xy$、$x>0$ 時，只要 $y$ 還可增加，面積便增大。若牆長也有上限，固定 $x$ 後取牆長和 $L-2x$ 之中較小者。",
+        "For $2x+y\\le L$, ask whether slack permits improvement. For a three-sided fence with area $xy$ and $x>0$, increasing $y$ improves area whenever allowed. With a wall limit, fix $x$ and take the smaller of wall length and $L-2x$."
+      ],
+      [
+        "數值搜尋先由起點逐格試，另查兩端和所有規則轉折點。記下最好的可行值，縮小步距再試。格點最優只保證勝過已比較的點。若步距代表產品規格，則要列全真正可選的離散方案。",
+        "For numerical search, scan a grid and check endpoints and rule changes separately. Record the best feasible value and refine. A grid winner beats only the tested points. When spacing is a manufacturing rule, enumerate every genuinely allowed discrete option."
+      ],
+      [
+        "圓柱半徑 $r$、高 $h$，容量 $V=\\pi r^2h$。兩個圓蓋加側面面積 $S=2\\pi r^2+2\\pi rh$。把側面展成闊 $2\\pi r$、高 $h$ 的長方形可核對。取 $r>0$，消去 $h$ 得 $S=2\\pi r^2+2V/r$。",
+        "For a cylinder of radius $r$ and height $h$, volume is $V=\\pi r^2h$. Two discs and the side give $S=2\\pi r^2+2\\pi rh$. Unroll the side to a rectangle of width $2\\pi r$ and height $h$. Eliminate $h$ for $r>0$ to get $S=2\\pi r^2+2V/r$."
+      ]
+    ],
+    "proof": [
+      [
+        "用前兩課的平方及倒數法則，$S'=4\\pi r-2V/r^2$。乘正數 $r^2$ 不改正負，得到隨 $r$ 增加的 $4\\pi r^3-2V$。其零點 $r_*^3=V/(2\\pi)$ 把下降和上升兩段分開。代回得 $h_*=2r_*$，若有尺寸限制，仍須檢查可行性。",
+        "By the square and reciprocal rules $S'=4\\pi r-2V/r^2$. Multiplication by positive $r^2$ preserves sign, giving increasing $4\\pi r^3-2V$. Its zero $r_*^3=V/(2\\pi)$ separates decrease from increase. Substitution gives $h_*=2r_*$. Check any size limits."
+      ],
+      [
+        "圍欄只受總長限制時，$A=x(L-2x)=L^2/8-2(x-L/4)^2$。若兩端都查、相鄰格距最多為 $d$，最佳深度離最近格點最多 $d/2$。代回平方項得面積損失最多 $d^2/2$。這條界限依賴此二次式。",
+        "With only a fence length limit, $A=x(L-2x)=L^2/8-2(x-L/4)^2$. If endpoints are included and gaps are at most $d$, the optimum lies within $d/2$ of a trial. The squared term bounds lost area by $d^2/2$. This bound depends on this quadratic."
+      ]
+    ],
+    "concepts": [
+      {
+        "name": [
+          "消去變數並還原尺寸",
+          "Eliminate a variable and restore dimensions"
+        ],
+        "example": [
+          "密封罐容量 $54\\pi$ 立方厘米，$2\\le r\\le5$ 厘米。由 $r^3=27$ 得半徑 3、高 6、面積 $54\\pi$ 平方厘米。兩端面積分別為 $62\\pi$ 和 $71.6\\pi$。若罐蓋比側面昂貴，便須先改成本式。",
+          "A closed can holds $54\\pi$ cubic cm with $2\\le r\\le5$ cm. From $r^3=27$, radius 3 and height 6 give area $54\\pi$ square cm. Endpoint areas are $62\\pi$ and $71.6\\pi$. If lids cost more per area than sides, revise the cost function."
+        ],
+        "now": {
+          "prompt": [
+            "密封罐容量 $128\\pi$ 立方厘米，$2\\le r\\le6$ 厘米，厚度均勻。求最小面積、尺寸及端點面積。",
+            "A uniform closed can holds $128\\pi$ cubic cm with $2\\le r\\le6$ cm. Find minimum area, dimensions and endpoint areas."
+          ],
+          "hint": [
+            "先求半徑的三次方。",
+            "Find the cube of the radius first."
+          ]
+        },
+        "later": {
+          "prompt": [
+            "把 12 單位工作分給兩台機器，能耗 $3x^2+y^2$，$x+y=12$，$4\\le x\\le10$。求最佳分配，與無此上下限時的非負分配比較。",
+            "Split 12 work units with energy $3x^2+y^2$, $x+y=12$ and $4\\le x\\le10$. Find the best split. Compare with nonnegative allocations without these extra bounds."
+          ],
+          "hint": [
+            "代入後配方，保留可行區間。",
+            "Complete the square after substitution and retain the interval."
+          ]
+        },
+        "repair": {
+          "prompt": [
+            "長方形面積 24 平方米，長 $x$、闊 $y$ 都為正，另需 $y\\le6$。用 $x$ 表示 $y$ 及周界，求 $x$ 的範圍。",
+            "A rectangle has area 24 square m and positive sides $x,y$ with $y\\le6$. Express $y$ and perimeter using $x$. Find the allowed range of $x$."
+          ],
+          "hint": [
+            "乘不等式前先判斷長度的符號。",
+            "Check the sign of a length before multiplying an inequality."
+          ]
+        },
+        "stretch": {
+          "prompt": [
+            "無蓋圓筒容量 $64\\pi$ 立方厘米，底與側同價。由幾何重新推出面積，求最佳半徑與高度，解釋與密封罐的差別。",
+            "An open cylinder holds $64\\pi$ cubic cm. Base and side have equal unit prices. Derive area from geometry, optimise dimensions and explain the difference from the closed can."
+          ],
+          "hint": [
+            "數清有多少個圓面。",
+            "Count the circular faces."
+          ]
+        }
+      },
+      {
+        "name": [
+          "區分網格誤差與模型遺漏",
+          "Separate grid error from omitted constraints"
+        ],
+        "example": [
+          "沿牆圍三邊，總長 20 米。手算得深 5、闊 10、面積 50。深度由 0 每隔 2 米一試，4 和 6 同得 48。步距縮至 1 找回 50。若牆只有 8 米，原方案超界，改用 $y=\\min(8,20-2x)$，最佳為 $(6,8)$。",
+          "With 20 m on three sides the optimum is depth 5, width 10, area 50. Trying depths from 0 every 2 m gives a tie at 4 and 6 with area 48. A step of 1 recovers 50. If the wall is only 8 m, use $y=\\min(8,20-2x)$ instead. The optimum becomes $(6,8)$."
+        ],
+        "now": {
+          "prompt": [
+            "三邊圍欄共 22 米，牆足夠長。在深度 0 至 11 米由 0 每隔 2 米試，另查 11。比較手算和網格最佳面積，核對損失界。",
+            "Fence three sides with 22 m and an ample wall. Try depths from 0 to 11 m in steps of 2 from zero, also checking 11. Compare analytic and grid areas and verify the loss bound."
+          ],
+          "hint": [
+            "配方找最佳深度，再找最近試點。",
+            "Complete the square and locate the nearest trial."
+          ]
+        },
+        "later": {
+          "prompt": [
+            "爐溫 $T$ 限 160 至 185 度，損失 $(T-188)^2$。由 160 每隔 10 度試一次。比較漏查及補查上端點的選擇，求連續最優。",
+            "An oven allows $160\\le T\\le185$ degrees with loss $(T-188)^2$. Try steps of 10 from 160. Compare choices with and without the upper endpoint. Find the continuous optimum."
+          ],
+          "hint": [
+            "斜率在整個區間是甚麼符號？",
+            "What sign does the slope have throughout?"
+          ]
+        },
+        "repair": {
+          "prompt": [
+            "最小化 $(x-3)^2$，只試 $0,2,4,6$。列出所有並列最好值的位置，再加入 3，損失下降多少？",
+            "Minimise $(x-3)^2$ over trials $0,2,4,6$. Give all ties. By how much does loss fall when 3 is added?"
+          ],
+          "hint": [
+            "列一張兩欄表。",
+            "Use a two-column table."
+          ]
+        },
+        "stretch": {
+          "prompt": [
+            "在 $[0,6]$ 最小化 $f(x)=\\min((x-1)^2+1,(x-5)^2)$。先試 $0,1,2,3,6$。若只在首個勝出點附近 $[0,2]$ 加密，能找到全域最小值嗎？說明如何修正。",
+            "Minimise $f(x)=\\min((x-1)^2+1,(x-5)^2)$ on $[0,6]$. Try $0,1,2,3,6$. Can refinement only on $[0,2]$ around the first tested winner find the global minimum? Explain a repair."
+          ],
+          "hint": [
+            "比較每個小谷底，並留意初次試算有沒有平手。",
+            "Compare both valleys and check for ties on the first scan."
+          ]
+        }
+      }
+    ],
+    "capstone": {
+      "prompt": [
+        "溫室靠牆，三邊最多用 30 米圍料，兩條深度各 $x$ 米，沿牆闊 $y$ 米，$2\\le x\\le13$，$0\\le y\\le13$。求最大面積。比較連續裁切和兩種邊長均為整米的組件，用搜尋核對。若可用牆長增至 15 米，兩方案各得益多少？",
+        "A greenhouse uses up to 30 m on three sides against a wall. Two depths are $x$ m, width is $y$ m, with $2\\le x\\le13$ and $0\\le y\\le13$. Maximise area. Compare continuous cutting and whole-metre sides. Verify by search. How much does each gain with 15 m of wall?"
+      ],
+      "hint": [
+        "固定深度，找最大可用闊度。兩個上限相交處是候選。",
+        "Fix depth and find the greatest available width. Include the point where the two limits meet."
+      ]
+    },
+    "code": "length = 20\nwall = 20\nstep = 2\nif step <= 0:\n    raise ValueError(\"Choose a positive step.\")\ndepths = []\nx = 0\nwhile x < length / 2:\n    depths.append(x)\n    x += step\ndepths.append(length / 2)\nareas = []\nfor x in depths:\n    y = min(wall, length - 2*x)\n    areas.append(x*y)\n    print(\"xy\", x, x*y)\nbest = max(areas)\nprint(\"area\", best)\nfor i in range(len(depths)):\n    if abs(areas[i] - best) < 1e-9:\n        print(\"depth\", depths[i])",
+    "lab": [
+      "步距只取正數。先試 2、1、0.5，記下所有並列點。再把牆長設為 8，重複比較。判斷哪一次改動增加了候選，哪一次改變了可行域。",
+      "Use positive steps only. Try 2, 1 and 0.5, recording all ties. Set the wall to 8 and repeat. Which change adds trials and which alters the feasible set?"
+    ],
+    "check": [
+      "交一張設計圖和候選表。寫出可行域、消元、端點、轉折點與搜尋步距。把選出的尺寸代回限制，分開報告求解誤差和模型假設。",
+      "Submit a sketch and candidate table. Show feasibility, elimination, endpoints, rule changes and spacing. Check the chosen dimensions in the constraints and separate numerical error from model assumptions."
+    ],
+    "extension": [
+      [
+        "工作分配沿 $(1,-1)$ 移動。一階變化為零給 $2x-4y=0$，即 $\\nabla E=\\lambda(1,1)$。這也是令 $E-\\lambda(x+y-6)$ 的三個偏導為零所得的條件。解得 $(4,2)$ 和 $\\lambda=8$。端點仍要查。",
+        "Work transfers move along $(1,-1)$. Zero first-order change gives $2x-4y=0$, or $\\nabla E=\\lambda(1,1)$. The three partials of $E-\\lambda(x+y-6)$ give the same conditions. They yield $(4,2)$ and $\\lambda=8$. Still check endpoints."
+      ],
+      [
+        "總工作為 $b$ 時，配方得最低能耗 $2b^2/3$，在 $b=6$ 的導數是 8，解釋了乘子。圍欄面積 $L^2/8$ 對 $L$ 的導數為 $L/4$，表示多一點材料的局部價值。換了生效限制要重算。",
+        "For total work $b$, completing the square gives minimum energy $2b^2/3$. Its derivative at $b=6$ is 8, explaining the multiplier. The derivative of fence area $L^2/8$ is $L/4$, the local value of extra material. Recalculate when the binding limit changes."
+      ],
+      [
+        "若已證成本先降後升，可在區間三等分點比較。左點較低可刪右段，反之刪左段，嚴格單谷下相等可保留中段。冰山運輸若按每單位到岸水量計成本，要先扣融化量，排除零送達量，再核對是否真的只有一個谷。",
+        "For a proven single valley compare the two trisection points. If the left costs less, discard the right third, and conversely. Equal values in a strict valley retain the middle. For iceberg cost per delivered unit, deduct melt, exclude zero delivery and verify the shape first."
+      ]
+    ]
+  }
+]

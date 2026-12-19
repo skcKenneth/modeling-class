@@ -1,0 +1,10 @@
+\begin{tikzpicture}[x=8mm,y=6mm,font=\small\sffamily,text=Ink]
+\foreach \d/\v/\w in {0/1/0,3/2/0,6/3/1}{
+\node at (1+\d,3.4){\v};
+\draw[Rule] (\d,-.7) rectangle ++(2.5,3.6);}
+\foreach \x in {0,6}{\foreach \i in {0,1,2,3}{\foreach \j in {0,1,2}{\fill[Tone] (.47+\x+.52*\i,2.47-2*\x/6-.46*\j) circle(1.35mm);}}}
+\node[anchor=east] at (-.35,2){第一天 / Day 1};
+\node[anchor=east] at (-.35,0){第二天 / Day 2};
+\node[anchor=east] at (-.35,3.4){分鐘 / Minute};
+\node at (4.2,-1.4){每分鐘最多四人 / Up to four readers per minute};
+\end{tikzpicture}

@@ -1,0 +1,22 @@
+\Pair{一個成本同時取決於兩個旋鈕。若每次只移動一個旋鈕，可以沿成本表的一行或一欄計算變化。在兩個旋鈕同時移動時，這兩個單獨量得的變化率能否相加？}{A cost depends on two controls. Moving one control at a time amounts to following a row or column of a table. Can the two rates measured separately be combined when both controls move?}
+\Defn{在 $(x,y)$ 固定第二個輸入，第一個輸入的瞬時變率叫作偏導數 $f_x$。另一方向定義 $f_y$。若存在一個線性近似，且近似誤差除以步長後趨向零，便稱函數在該點可微。}{Holding the second input fixed at $(x,y)$, the instantaneous rate for the first input is the partial derivative $f_x$. Define $f_y$ in the other direction. A function is differentiable at a point if it admits a linear approximation whose error divided by step length tends to zero.}
+\begin{equation}
+ \Delta f=f(x+h,y+k)-f(x,y),\qquad
+ \rho=\sqrt{h^2+k^2},\qquad \Delta f=f_xh+f_yk+R(h,k).
+\end{equation}
+\Pair{這裏 $\rho$ 是移動的直線距離，兩個偏導數都在起點計算。目標是說明 $|R|/\rho$ 沿任何方向都趨向零。兩個控制量若有不同單位，應先選擇各自的尺度再比較距離。}{Here $\rho$ is the distance moved, and both partial derivatives are evaluated at the start. The goal is to show that $|R|/\rho$ tends to zero for all approaches. Controls in different units require reference scales before distances can be compared.}
+% DEVELOPMENT
+\Prop{對 $f(x,y)=x^2+xy+2y^2$，用兩個偏導數作一次近似時，誤差滿足 $0\le R(h,k)\le \tfrac52\rho^2$。因此該近似在任何點都符合可微的要求。}{For $f(x,y)=x^2+xy+2y^2$, the first-order approximation from the two partial derivatives has error $0\le R(h,k)\le \tfrac52\rho^2$. It therefore meets the differentiability requirement at every point.}
+\Cue{證明}{Proof}
+\Pair{展開並按步長的次數排列。含一個 $h$ 或 $k$ 的項湊成梯度預測。剩餘的是二次式，將首兩項配方即可看出非負。}{Expand in powers of the increments. Terms containing a single factor of $h$ or $k$ give the gradient prediction. Complete the square in the remaining quadratic to establish nonnegativity.}
+\begin{align}
+ \Delta f&=(2x+y)h+(x+4y)k+h^2+hk+2k^2,\\
+ R(h,k)&=(h+k/2)^2+\tfrac74 k^2.
+\end{align}
+\Pair{由 $(|h|-|k|)^2\ge0$ 得 $2|hk|\le h^2+k^2$。以此估計中間的交叉項，可得一個不依賴方向的上界。}{The inequality $(|h|-|k|)^2\ge0$ implies $2|hk|\le h^2+k^2$. Bounding the cross term this way gives an upper bound independent of direction.}
+\begin{equation}
+ R\le \tfrac32 h^2+\tfrac52 k^2\le\tfrac52\rho^2,\qquad
+ 0\le R/\rho\le\tfrac52\rho\quad(\rho>0).
+\end{equation}
+\Pair{最後一個上界隨 $\rho$ 趨零，故誤差與步長的比也趨零。這亦解釋為何縮小兩個步長，通常可改善線性預測。}{The last bound tends to zero with $\rho$, so the error relative to step length tends to zero. This also explains the improvement in the linear approximation for shorter steps. \hfill\(\square\)}
+\Remark{只知道兩個座標方向的偏導數存在，對一般函數仍不足以保證可微。這裏的關鍵是對全部方向都有效的餘項界限。在邊界，還要檢查預計移動是否真的可行。}{The existence of partial derivatives along the coordinate axes alone does not guarantee differentiability in general. Here the decisive step is a remainder bound valid in all directions. At a boundary, proposed steps must also be checked for feasibility.}

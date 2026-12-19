@@ -1,0 +1,20 @@
+\Pair{本講用一次庫存交易說明數學函數和程式執行的關係。核心在於辨認觀測不到的需求，以及區分一個數值和儲存該數值的變數。}{A single inventory transaction connects a mathematical function to a running program. We distinguish demand from observed sales and distinguish a value from the variable that stores it.}
+\Defn{存貨 $s$ 與需求 $d$ 均為非負整數。實售量為 $u$，未售存貨為 $r$，未滿足需求為 $m$。每人最多購買一份，每份最多售出一次，現場不補貨。}{Stock $s$ and demand $d$ are nonnegative integers. Let $u$ be units sold, $r$ remaining stock and $m$ unmet demand. Each person requests one unit, each unit can sell once, and no replenishment occurs.}
+\begin{equation}
+ u=\begin{cases}d,&d\le s,\\s,&d>s.\end{cases}
+ \qquad r=s-u,\qquad m=d-u .
+\end{equation}
+\Pair{這是分段定義的函數。程式中的條件判斷只執行其中一段，等號被分配到第一段。}{This function is defined by cases. A conditional executes exactly one branch, with equality assigned to the first.}
+% DEVELOPMENT
+\Prop{在有貨必售且有需求才售的假設下，已知備貨量時，若尚有存貨，實售量唯一確定需求。若售罄，需求只得到一個下界。}{With sales made whenever demand and stock coexist, known opening stock and a positive remainder identify demand exactly. A sellout identifies only a lower bound.}
+\begin{equation}
+ D(u;s)=\{d\in\mathbb Z_{\ge0}:\min(d,s)=u\}=
+ \begin{cases}
+ \{u\},&0\le u<s,\\
+ \{s,s+1,\ldots\},&u=s,\\
+ \varnothing,&u<0\ \text{or}\ u>s .
+ \end{cases}
+\end{equation}
+\Proof{當 $u<s$，取最小值時不可能選中 $s$，所以 $u=d$。當 $u=s$，任何 $d\ge s$ 都給出同一實售量。其餘情況違反存貨或非負限制。}{If $u<s$, the minimum cannot be $s$, so $u=d$. If $u=s$, every $d\ge s$ yields identical sales. The remaining cases violate nonnegativity or stock availability.}
+\Pair{例如 $s=8$ 時，$d=8$ 和 $d=11$ 的銷售紀錄同為 8。要估計被隱藏的需求，可另記缺貨後有多少人嘗試購買。}{With $s=8$, demand of eight and eleven both generate eight sales. To measure hidden demand, also count attempted purchases after a sellout.}
+\Remark{若顧客看見缺貨便直接離開，仍可能漏記。即使程式逐行正確，觀測程序也會限制可作的推論。}{Customers who see an empty shelf and walk away may remain unobserved. Even a correct program cannot eliminate limitations in the observation process.}

@@ -1,0 +1,32 @@
+\Cue{讀懂一行記錄代表甚麼}{What does one row represent?}
+\Pair{在 W2 中，先將每次入隊視為一次事件。若同一人午休時來兩次，便應給兩個事件編號。若同一張計時卡匯出兩次，仍只有一個事件。這項選擇決定了平均值中每一票的含義。}{Take one visit to the queue as the unit in W2. A student joining twice at lunch needs two event IDs. Exporting one timing card twice still gives a single event. This choice determines what gets one vote in the mean.}
+\Pair{先把 K7 原卡的數字和單位一併換算。乘數中的分鐘可約去。再比較事件編號、計時起點和終點，才可判定兩行是否描述同一次輪候。}{Convert the number and unit on the original K7 card together. Minutes cancel in the conversion factor. Check the event ID and the start and end of timing before deciding whether two rows describe one wait.}
+\begin{equation}
+ 1.5\,\mathrm{min}\times\frac{60\,\mathrm{s}}{1\,\mathrm{min}}
+ =90\,\mathrm{s},\qquad \frac{90+90}{2}=90.
+\end{equation}
+\Pair{這個例子有一個陷阱。三行全留、按事件保留兩行、按數值只留一行，平均碰巧都是 90 秒。列出每種做法的筆數和總秒數，才看得出哪兩種做法改變了研究對象。}{There is a trap here. Keeping all three rows, keeping two events or retaining just one distinct value all give a mean of 90 seconds. Count the rows and total the seconds to see which two procedures change the study population.}
+\begin{equation}
+ (n,S)_{\mathrm{raw}}=(3,270),\qquad
+ (n,S)_{\mathrm{event}}=(2,180),\qquad
+ (n,S)_{\mathrm{value}}=(1,90).
+\end{equation}
+\Pair{再作一個反例檢查。假設 K8 改為 30 秒。正確平均為 60 秒，重複計入 K7 會得到 70 秒。多計一次較長輪候，等於讓它在平均中佔了三分之二的權重。}{For a counterexample change K8 to 30 seconds. The correct mean is 60 seconds. Counting K7 twice yields 70 seconds. Repeating the longer wait gives it two thirds of the weight.}
+\Cue{用缺值的影響選擇報告方式}{Choosing what to report with a missing value}
+\Pair{回到 W1。令空白處為 $x$ 秒。已知者平均為 60 秒，要判斷它會高估還是低估全體平均，可先將全體平均減去 60，通分後再看正負。}{Return to W1 and call the blank $x$ seconds. The recorded mean is 60 seconds. To see whether it overstates or understates the full mean, subtract 60 from the full mean, form a common denominator and inspect the sign.}
+\begin{equation}
+ \bar{x}-60=\frac{180+x}{4}-\frac{240}{4}=\frac{x-60}{4}.
+\end{equation}
+\Pair{漏記的輪候每多 4 秒，全體平均便多 1 秒。若只知道 $0\le x\le180$，這個差介乎 $-15$ 和 $30$ 秒。報告可同時列出已觀察的平均及全體範圍，註明 180 秒上界來自假設。}{Each extra four seconds in the missing wait raises the full mean by one second. Under $0\le x\le180$ the difference ranges from $-15$ to $30$ seconds. Report both the observed mean and the full range, labelling 180 seconds as an assumed upper bound.}
+% LAB
+\Cue{跟著兩個變數讀程式}{Tracing two variables}
+\Pair{方括號把四個項目按次序放入清單。等號把右邊的結果存到左邊的名字。每一輪，\texttt{value} 取得下一個項目。縮排在 \texttt{if} 之內的兩行會一起執行或一起略過。}{Brackets hold four ordered entries in a list. Assignment stores the result on the right under the name on the left. Each turn gives \texttt{value} the next entry. The two lines indented inside \texttt{if} run together or are skipped together.}
+\Pair{先在紙上寫出起始狀態 $(0,0)$。在讀取每行後記錄狀態 $(\texttt{total},\texttt{count})$。實測的零會讓計數增加，但不改變總秒數。第三行沒有讀數，兩項均不改變。}{Write down the initial state $(0,0)$. Record $(\texttt{total},\texttt{count})$ after each entry. A measured zero increases the count and leaves the total unchanged. The third entry has no reading, so both values stay put.}
+\begin{equation}
+ (0,0)\xrightarrow{0}(0,1)\xrightarrow{60}(60,2)
+ \xrightarrow{\texttt{None}}(60,2)\xrightarrow{120}(180,3).
+\end{equation}
+\Pair{第一個沒有縮排的 \texttt{print} 等到迴圈結束才執行，輸出 \texttt{seconds 180 records 3}。下一個條件成立，除法得出 \texttt{mean 60.0}。兩處若都印在每輪之內，便會混入未讀完清單的中途結果。}{The first unindented \texttt{print} waits until the loop ends. It displays \texttt{seconds 180 records 3}. The next condition holds and division gives \texttt{mean 60.0}. Printing both inside the loop would mix partial results into the report.}
+\Cue{用小改動找出程式的假設}{Testing the assumptions in the code}
+\Pair{將第二項由 60 改為 64，先預測總秒數會增加 4，計數不變，平均增加 $4/3$ 秒。再恢復原表，僅調換第一和第四項。中途狀態會改變，最後輸出應完全相同。}{Change the second entry from 60 to 64. Predict a total four seconds larger, an unchanged count and a rise of $4/3$ seconds in the mean. Restore the list and swap only its first and last entries. Intermediate states change but the final output should agree.}
+\Pair{程式接收的只有數字及空白。它無法辨認重匯的事件，也看不到原本的分鐘標記。運行前先整理事件和單位，核對最後的計數是否與工作表中有讀數的獨立事件數相同。}{The program receives only numbers and missing entries. It cannot recognise a repeated export or recover a minute label. Resolve events and units first. Check the final count against the number of distinct events with readings in the worksheet.}

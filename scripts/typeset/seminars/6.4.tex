@@ -1,0 +1,30 @@
+\Cue{例一再探　先封存規則，再打開收據}{Freeze each rule before seeing the receipts}
+\Pair{先把訓練和留出兩張表分開。首表只有 1、2、3 公里三筆，第二表起初只展示 4、5 公里。舊規則按每公里 3 元，另一條線的兩個係數來自首表。兩邊都先完成預測，才抄入新收費。}{Keep training and test tables separate. The first has trips of one, two and three kilometres. The second initially reveals only distances four and five. The old rule charges three per kilometre. Both coefficients of the alternative come from the first table. Complete both sets of forecasts before entering the new fees.}
+\begin{center}
+\begin{tabular}{r r r r r r}
+\toprule
+$x$ & $y$ & $\hat y_A=3x$ & $\hat y_B=1+2.5x$ & $e_A$ & $e_B$\\
+\midrule
+4 &12&12&11&0&1\\
+5 &13&15&13.5&$-2$&$-0.5$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\Pair{首單甲完全吻合，乙少報 1 元。次單乙把甲的 2 元誤差降至 0.5 元，追回了 1.5 元。兩單合計，乙的絕對誤差少 0.5 元，故平均每單少 0.25 元。這樣可以逐單解釋總分。}{A matches the first order exactly while B underquotes by one. On the second, B reduces A's error from two to 0.5, saving 1.5. Across both orders, B saves 0.5 in total absolute error or 0.25 per order. The overall score now has an order-by-order explanation.}
+\begin{equation}
+ \mathrm{MAE}_A=\frac{0+2}{2}=1,\qquad
+ \mathrm{MAE}_B=\frac{1+0.5}{2}=0.75 .
+\end{equation}
+\Pair{留出路程都長於舊路程。這次比較只檢查向右外推兩個位置。若實際客戶多數只送一公里，便要另設能代表該群客戶的測試。也不要在看過留出收費後偷偷調整起步費。}{Both test trips exceed all training distances. The result checks two extrapolations to the right. A business serving mainly one-kilometre trips would need a test representing those customers. Keep the starting fee fixed after revealing the test charges.}
+\Cue{例二再探　殘差總和為零仍能漏掉甚麼？}{Read structure in a zero-sum residual series}
+\Pair{依次把五個殘差標在零線兩側。兩端平均為 $(2+2)/2=2$，中間三點平均為 $(-1-2-1)/3=-4/3$。偏差在不同區間互相抵消。單看全體平均便看不到這個方向差異。}{Mark the five residuals around a zero line. The endpoints average $(2+2)/2=2$ while the inner three average $(-1-2-1)/3=-4/3$. The biases cancel across regions. A global average hides this change of direction.}
+\begin{equation}
+ \sum_{i=1}^5 x_i e_i=1(2)+2(-1)+3(-2)+4(-1)+5(2)=0 .
+\end{equation}
+\Pair{這組殘差連最小二乘直線的第二個等式也通過。若懷疑斜率隨路程增加，可以試平方項。先記下預期改善的是哪個區間，再用未參與提議的新單測試。五點不足以單獨判斷收費機制。}{These residuals also pass the second equation for a least-squares line. A quadratic term could represent an increasing rate with distance. Identify the region expected to improve and test new orders that played no role in the proposal. Five points alone cannot establish a pricing mechanism.}
+% LAB
+\Cue{兩次執行　核對同一批訂單}{Score the same orders twice}
+\Pair{\texttt{orders} 只存留出資料。引號內的 \texttt{trained} 是文字標記。\texttt{==} 比較文字，決定走哪一條分支。這段程式會把任何其他字串都當成舊規則，因此每次執行先核對拼寫。}{The list \texttt{orders} contains only held-out observations. The quoted word \texttt{trained} is a text label. The operator \texttt{==} compares text and selects the branch. This script treats every other string as the old rule, so check spelling before each run.}
+\Pair{從空清單 \texttt{errors = []} 開始。第一輪算得 $12-(1+2.5\cdot4)=1$，加入 1。第二輪 $13-13.5=-0.5$，經 \texttt{abs} 後加入 0.5。清單為 \texttt{[1.0, 0.5]}，而圖上的第二點仍須在零線下。}{Start with \texttt{errors = []}. The first pass gives $12-(1+2.5\cdot4)=1$ and appends one. The second gives $13-13.5=-0.5$. Applying \texttt{abs} appends 0.5. The list becomes \texttt{[1.0, 0.5]}, while the second plotted point should remain below zero.}
+\Pair{重新開始，改用舊規則。檢查新清單是否只有兩項。若把兩次輸出接在同一清單內，最後的平均就會混合兩個模型。若清單為空，應先報告沒有可評分的訂單，避免除以零。}{Restart with the old rule. Verify that the new list contains only two entries. Accumulating both runs in one list would mix the two models in the final average. An empty list calls for reporting that no orders are available to score, avoiding division by zero.}
+\Pair{只改最後一張收據，由 13 元改成 14 元。重做兩次計算，說明排名是否穩定。把修改後的收據列為假設情境，與真正留出資料的結果分開保存。}{Change only the last fee from 13 to 14. Run both rules again and explain whether the ranking is stable. Label the changed receipt as a hypothetical scenario and save its scores separately from the original test results.}

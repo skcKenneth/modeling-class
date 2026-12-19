@@ -1,0 +1,89 @@
+{
+  "1.1": {
+    "predict": [
+      "18 本書，兩人增至三人，完成量會增加整整七本嗎？先寫下你估計剩下幾本。",
+      "For 18 books, will a third helper add seven completions? Predict how many books will remain."
+    ],
+    "baseline": [
+      "`min` 取較小的數。兩人容量 14 本，餘下 4 本。留意「仍未上架」和「閒置能力」各自的單位。",
+      "`min` takes the smaller number. Two helpers can shelve 14, leaving four. Distinguish books left from unused slots."
+    ],
+    "change": [
+      "先保留每人七本。把 `total_books` 由 18 改成 22。從第幾位同學開始，增加人手不再提升完成量？",
+      "Keep the rate at seven. Change `total_books` from 18 to 22. Which additional helper first makes no difference?"
+    ],
+    "control": "# 一節內的工作 / Work in a single period\ntotal_books = 18\nrate = 7\nassert isinstance(total_books, int) and total_books >= 0\nassert isinstance(rate, int) and rate > 0",
+    "compute": "# 比較 0 至 5 人 / Compare teams of zero to five\nteam = list(range(6))\ndone = [min(total_books, rate * h) for h in team]\nleft = [total_books - x for x in done]\nprint(\"人手 / Helpers\", team)\nprint(\"上架 / Shelved\", done)\nprint(\"剩餘 / Left\", left)\n# 每本書只計一次 / Count each book once\nassert all(d + r == total_books and r >= 0 for d, r in zip(done, left))",
+    "plot": "ax.plot(team, done, **series(0), label=\"Shelved\")\nax.plot(team, left, **series(1), label=\"Left\")\nax.set(xlabel=\"Helpers (people)\", ylabel=\"Books\", xticks=team, ylim=(0, max(total_books, 1) * 1.18))\nax.legend(ncol=2, loc=\"upper center\", bbox_to_anchor=(0.5, 1.18))",
+    "interpret": [
+      "橫軸為人數，縱軸為書本數。預設到第三人時完成量由 14 升至 18，此後不變。若每人都要用同一掃描器，這條線可能高估產量。",
+      "The axes show helpers and books. At the default, the third helper increases output from 14 to 18, then it levels off. A shared scanner may reduce throughput."
+    ],
+    "pitfall": [
+      "`range(6)` 到 5 為止。方括號中的 `for h in team` 表示逐個人數套入相同算式。若忘記取最小值，上架量便可能超過現有書本。",
+      "`range(6)` ends at 5. The expression `for h in team` applies the same calculation to each team size. Omitting the minimum can produce more completions than books."
+    ],
+    "challenge": [
+      "把處理速度降到每節五本。用圖說明為甚麼要求「全部完成」與「餘下最多三本」可能要安排不同人數。",
+      "Reduce the rate to five per lesson. Use the plot to explain why finishing every book and leaving at most three can require different team sizes."
+    ]
+  },
+  "1.2": {
+    "predict": [
+      "五包之中，把一包乙換成甲，費用、卡紙、貼紙各改變多少？",
+      "With five packs, how does swapping one B for one A change cost, cards and stickers?"
+    ],
+    "baseline": [
+      "第一張訂單的三個輸出是 17、11、46。貼紙比要求少一張。現在將全部整包組合放在同一幅圖。",
+      "The first order gives 17, 11 and 46. It lacks one sticker. We now map all whole-pack combinations within the budget."
+    ],
+    "change": [
+      "保持卡紙需求和預算不變，先預測可行點數目，再把 `stickers_needed` 由 12 改為 15，最後試 20。兩次各有哪些訂單仍可行？",
+      "Keep card demand and budget fixed. Predict the number of feasible points, then change `stickers_needed` from 12 to 15 and finally to 20. Which orders remain feasible each time?"
+    ],
+    "control": "# 只改一個條件 / Change one condition\ncards_needed = 15\nstickers_needed = 12\nbudget = 60\nassert all(isinstance(n, int) and 0 <= n <= 120\n           for n in (cards_needed, stickers_needed, budget))",
+    "compute": "# // 只取整數商 / Floor division gives a whole-pack limit\npossible, rejected = [], []\nfor a in range(budget // 12 + 1):\n    for b in range((budget - 12 * a) // 10 + 1):\n        order = (a, b, 12*a + 10*b)\n        if 5*a + 2*b >= cards_needed and 2*a + 5*b >= stickers_needed:\n            possible.append(order)\n        else:\n            rejected.append(order)\nassert all(cost <= budget for a, b, cost in possible + rejected)\nprint(\"可行訂單數 / Feasible orders\", len(possible))\nif possible:\n    print(\"最低費用 / Minimum cost\", min(cost for a, b, cost in possible))\nelse:\n    print(\"預算內無解 / No feasible order\")",
+    "plot": "for rows, color, marker, label in [(rejected, accent, \"x\", \"Short of supplies\"),\n                                     (possible, ink, \"o\", \"Feasible\")]:\n    ax.scatter([p[0] for p in rows], [p[1] for p in rows], color=color,\n               marker=marker, s=50, label=label)\nax.set(xlabel=\"A (packs)\", ylabel=\"B (packs)\", xticks=range(budget//12+1), yticks=range(budget//10+1))\nax.legend(loc=\"upper right\")",
+    "interpret": [
+      "橫軸、縱軸分別是甲、乙包數。圓點通過全部限制，叉號表示在預算內但至少一項供應不足。預設最低費用 54，對應 (2,3)。圖只顯示預算內的點。",
+      "The axes count A and B packs. Circles meet all rules and crosses are affordable orders that fall short on at least one item. The default minimum is 54 at (2,3). Only affordable points appear."
+    ],
+    "pitfall": [
+      "內層 `range` 用餘下的預算。末端加 1 才會試足最大包數。`append` 是把一個三元組加到清單末尾。沒有可行點時，不能呼叫 `min`。",
+      "The inner `range` uses the remaining budget. Adding 1 includes its largest pack count. `append` adds a triple to the list. Avoid calling `min` on an empty feasible set."
+    ],
+    "challenge": [
+      "先還原貼紙需求至 12，再只改預算，找出圓點剛好全部消失的邊界。用講義的不等式解釋，毋須逐點猜。",
+      "Restore sticker demand to 12. Vary only the budget to locate the threshold at which all circles disappear. Explain it with the inequalities in the notes."
+    ]
+  },
+  "1.3": {
+    "predict": [
+      "同樣有十二人到達，平均每分鐘四人。若把人流平均分散，三分鐘後的隊長會相同嗎？",
+      "Twelve people arrive, averaging four per minute. Would evenly spaced arrivals leave the same final queue?"
+    ],
+    "baseline": [
+      "`max` 阻止隊長變成負數。三個期末讀數為 0、3、2 人。`xy` 是網站用的座標標籤。",
+      "`max` prevents a negative queue. Closing queues are 0, 3 and 2 people. The website uses `xy` to mark coordinates."
+    ],
+    "change": [
+      "把 `arrivals_test` 改為另一組總和十二的三個非負整數，追蹤每分鐘失去的服務名額。",
+      "Replace `arrivals_test` with three nonnegative integers totalling twelve. Track slots that expire each minute."
+    ],
+    "control": "# 新來者立即可服務 / New arrivals qualify immediately\narrivals_test = [2, 7, 3]\nper_minute = 4\nassert len(arrivals_test) == 3 and sum(arrivals_test) == 12\nassert all(isinstance(a, int) and a >= 0 for a in arrivals_test)",
+    "compute": "queue, expired = [0], []\nfor a in arrivals_test:\n    waiting = queue[-1] + a\n    served = min(waiting, per_minute)\n    queue.append(waiting - served)\n    expired.append(per_minute - served)\n# 總容量等於總到達 / Total capacity equals total arrivals\nassert sum(expired) == queue[-1]\nprint(\"期末 / Closing\", queue[1:])\nprint(\"未用 / Expired\", expired)",
+    "plot": "ax.plot(range(4), queue, **series(0), label=\"Test sequence\")\nax.plot(range(4), [0]*4, **series(1), label=\"Even arrivals\")\nax.set(xlabel=\"Minute\", ylabel=\"People waiting\", xticks=range(4), ylim=(-0.25, max(queue)+1.3))\nax.legend(ncol=2, loc=\"upper center\")",
+    "interpret": [
+      "零分鐘是初始讀數。預設第一分鐘浪費兩個名額，第三分鐘末仍有兩人。虛線代表每分鐘來四人的比較組，只適用於同一服務次序。",
+      "Minute zero is the initial reading. Two unused slots in the first minute correspond to two people still waiting at the end. The dashed comparison has four arrivals per minute and uses the same event order."
+    ],
+    "pitfall": [
+      "`queue[-1]` 讀取清單最後一項，`append` 追加新狀態。若每次都讀 `queue[0]`，便會漏計已排隊的人。",
+      "`queue[-1]` reads the latest entry and `append` adds a state. Reading `queue[0]` every time drops the backlog."
+    ],
+    "challenge": [
+      "設計另兩組到達數，令期末相同但最高隊長不同。若只關心走廊可容納人數，應選哪個指標？",
+      "Construct two other sequences with the same closing queue but different peak queues. Which measure matters for corridor capacity?"
+    ]
+  }
+}

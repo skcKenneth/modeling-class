@@ -1,0 +1,19 @@
+\Pair{總需求與總容量是有用的摘要，卻可能抹去時間上的先後關係。本講用反例辨認資料的缺口，再推導一條可以核對每次模擬的守恆關係。}{Totals summarise demand and capacity but discard their ordering. A counterexample reveals what is missing. We then derive a conservation law for checking a simulation.}
+\Defn{第 $t$ 期開始時有 $a_t$ 人到達，服務容量為 $c$，$Q_t$ 表示期末尚未完成的人數。規定初值 $Q_0=0$，無人放棄，未用容量不能移到下一期。}{At the start of period $t$, $a_t$ people arrive. Capacity is $c$, and $Q_t$ counts those left at the end. Start with $Q_0=0$, no abandonment and no banking of unused capacity.}
+\begin{equation}
+ Q_t=\max\{0,Q_{t-1}+a_t-c\}.
+\end{equation}
+\Pair{若一項推論聲稱適用於每個允許的輸入，任何滿足前提而違反結論的輸入都是反例。}{A single admissible input that violates a universal conclusion is a counterexample.}
+% DEVELOPMENT
+\Prop{設 $s_t$ 是第 $t$ 期實際完成人數。在無人放棄、沒有重複計數的系統中，任一個時段末的隊長，等於累計到達人數減去累計完成人數。}{Let $s_t$ count actual completions in period $t$. If nobody abandons the queue and nobody is counted twice, the ending queue equals cumulative arrivals less cumulative completions.}
+\begin{equation}
+s_t=\min\{Q_{t-1}+a_t,c\},\qquad Q_t-Q_{t-1}=a_t-s_t .
+\end{equation}
+\Pair{將同一關係分別寫給首三期。第二、三期的起始人數，正是上一期留下的人數。}{Write this balance for each of the first three periods. The starting count in each later period is exactly the previous ending count.}
+\begin{align}
+ (Q_1-Q_0)+(Q_2-Q_1)+(Q_3-Q_2)
+ &= (a_1-s_1)+(a_2-s_2)+(a_3-s_3),\\
+ Q_3&=(a_1+a_2+a_3)-(s_1+s_2+s_3).
+\end{align}
+\Proof{每個中間隊長在左邊出現兩次，正負號相反，故全部抵消。這個消去過程適用於任意多個時段。再利用 $Q_0=0$ 即得結論。}{Each intermediate queue length occurs twice on the left with opposite signs, so the terms cancel. This telescoping argument works over any number of periods. Set $Q_0=0$ to obtain the result.}
+\Remark{在只知道總容量時，切勿以 $c$ 直接取代實際完成量 $s_t$。閒置的容量沒有處理過任何人。守恆只是一項必要的核對，還要向現場確認事件的先後。}{Total capacity cannot substitute for realised service $s_t$. Unused capacity processes nobody. Conservation is a necessary check. The event order still needs to be confirmed on site.}

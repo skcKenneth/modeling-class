@@ -1,0 +1,25 @@
+\begin{tikzpicture}[font=\small\sffamily,text=Ink,>=stealth]
+\foreach \h in {0,2,4,6}{
+  \draw[Rule] (0,\h*.46)--(7.2,\h*.46);
+  \node[left] at (0,\h*.46){\h};
+}
+\draw[Ink,->] (0,0)--(0,3.2);
+\draw[Ink,->] (0,0)--(7.38,0);
+\node[rotate=90] at (-.96,1.42){殘差 / Residual};
+\foreach \i/\ya in {1/0,2/0,3/6}{
+  \pgfmathsetmacro{\xc}{2.12*\i-.58}
+  \draw[Tone,very thick] (\xc-.24,0)--(\xc-.24,\ya*.46);
+  \fill[Ink] (\xc-.24,\ya*.46) circle(2.8pt);
+  \draw[Accent,very thick,dashed] (\xc+.24,0)--(\xc+.24,1.38);
+  \filldraw[draw=Ink,fill=Paper,thick] (\xc+.24,1.38) ++(-.092,-.092) rectangle ++(.184,.184);
+  \node[below] at (\xc,-.09){\i};
+}
+\node[below] at (3.65,-.48){訂單 / Order};
+\fill[Ink] (8.1,2.62) circle(2.8pt);
+\node[right] at (8.38,2.62){甲 / A \quad $(0,0,6)$};
+\filldraw[draw=Ink,fill=Paper,thick] (8.01,1.77) rectangle (8.19,1.95);
+\node[right] at (8.38,1.86){乙 / B \quad $(3,3,3)$};
+\draw[Rule] (7.95,1.27)--(11.75,1.27);
+\node[right] at (7.92,.86){單位 / Unit \quad 元 / dollars};
+\node[right] at (7.92,.18){$e_i=y_i-\hat y_i$};
+\end{tikzpicture}

@@ -1,0 +1,17 @@
+\Pair{採購人員可改變一次的訂量 $Q$，卻不能任意改變全年需求。目標是比較長期每年的訂貨費與保管費。先用連續尺度找出兩者的平衡，再把供應商及倉庫限制加回去。}{A buyer chooses batch size $Q$ with annual demand fixed. Compare the long-run annual costs of ordering and holding stock. First balance them on a continuous scale, then account for supplier and warehouse constraints.}
+\Defn{若對每一個可行的 $Q$，都有 $C(Q_*)\le C(Q)$，就稱 $Q_*$ 為全域最小點。若只在某個鄰近範圍內成立，則稱為局部最小點。$Q_*$ 是訂量，$C(Q_*)$ 才是最低代價。}{A point $Q_*$ is a global minimiser when $C(Q_*)\le C(Q)$ for every feasible $Q$. A local minimiser requires the inequality only in some neighbourhood. The order size is $Q_*$ and the minimum cost is $C(Q_*)$.}
+\begin{equation}
+ C(Q)=\frac{KD}{Q}+\frac{HQ}{2},\quad 0<L\le Q\le U .
+\end{equation}
+\Pair{設 $K$ 為每次訂單費用，$D$ 為年需求，$H$ 為每單位每年保管費，三者皆正。$L,U$ 分別為訂量下限與上限。暫不計缺貨、批量折扣或存貨變質。}{Let $K$ denote cost per order, $D$ annual demand and $H$ holding cost per unit per year, all positive. The bounds are $L,U$. We temporarily exclude stockouts, quantity discounts and spoilage.}
+% DEVELOPMENT
+\Prop{正半軸上的唯一最低點是 $q=\sqrt{2KD/H}$。若有區間限制，最佳訂量為 $Q_*=\min\{U,\max\{L,q\}\}$。}{The unique minimiser over the positive half-line is $q=\sqrt{2KD/H}$. The optimal bounded order is $Q_*=\min\{U,\max\{L,q\}\}$.}
+\Cue{不用微積分的全域證明}{A global proof by algebra}
+\Pair{從 $q^2=2KD/H$ 得 $KD=Hq^2/2$。把這個關係代入兩次費用的差，再通分，會出現一個完全平方。}{From $q^2=2KD/H$ we obtain $KD=Hq^2/2$. Substitute this relation into the cost difference and use a common denominator to expose a perfect square.}
+\begin{align}
+ C(Q)-C(q)&=\frac H2\left(\frac{q^2}{Q}+Q-2q\right)
+ =\frac{H(Q-q)^2}{2Q}\ge0,\\
+ C(v)-C(u)&=\frac H2(v-u)\left(1-\frac{q^2}{uv}\right),\qquad 0<u<v.
+\end{align}
+\Pair{第一式只在 $Q=q$ 取等號。第二式表明若 $u<v\le q$，則 $uv<q^2$，費用下降。若 $q\le u<v$，費用上升。若 $q$ 在可行區間外，整段都朝同一方向變化，故取靠近 $q$ 的端點。}{Equality in the first line occurs only at $Q=q$. For $u<v\le q$ we have $uv<q^2$ and cost decreases. For $q\le u<v$ cost increases. When $q$ lies outside the interval, monotonicity selects the endpoint closer to $q$. \hfill\(\square\)}
+\Remark{若貨物只可整袋購買，可比較分處 $q$ 兩側的相鄰可行規格。平方差還要除以 $Q$，故只看距離、直接四捨五入未必選對。固定折扣若在某點生效，亦須另查價格跳動。}{For discrete bag sizes compare the feasible neighbours on either side of $q$ when available. The squared distance is divided by $Q$, so rounding by distance alone can fail. A discount threshold also requires separate treatment of the price jump.}

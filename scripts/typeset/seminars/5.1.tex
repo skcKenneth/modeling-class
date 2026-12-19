@@ -1,0 +1,35 @@
+\Cue{例一　容量指定了哪一條邊？}{Recovering a length from a capacity}
+\Pair{立方盒內邊長為 $s$ 厘米。沿底面每邊可排 $s$ 個一厘米小方塊，每層有 $s^2$ 個，共有 $s$ 層。這幅圖先用整數邊長理解乘法。容積公式 $s^3$ 對非整數邊長同樣適用。}{Let the inside edge be $s$ centimetres. Fit $s$ unit cubes along each side of the base. Each layer holds $s^2$ cubes and there are $s$ layers. Whole numbers make the multiplication visible. The volume formula $s^3$ also applies to fractional lengths.}
+\Pair{把盒壁厚度、黏合及裁切損耗暫列為零。容量增至八倍，三個方向一起增長，故每個方向乘同一個正數 $k$。每張面只沿兩個方向增長。盒子有六面，這個數在計算比值時約去。}{Set wall thickness, glue allowances and cutting waste to zero. To reach eight times the capacity, scale all three directions by the same positive factor $k$. Each face grows in two directions. The count of six faces cancels in the area ratio.}
+\begin{equation}
+ \frac{(ks)^3}{s^3}=8\ \Longrightarrow\ k=2,\qquad
+ \frac{6(ks)^2}{6s^2}=4,\qquad
+ \frac{600\,\mathrm{cm}^2}{150\,\mathrm{cm}^2}=4.
+\end{equation}
+\Pair{單價乘面積後，平方厘米約去，剩下金額。若每盒另收 1 元運費，兩盒的總價分別為 $3+1$ 和 $12+1$ 元，費用比變為 $13/4$。面積比沒有改變，固定收費卻使總費用不再與面積成正比。}{Multiplying price per unit area by area cancels square centimetres and leaves money. With a delivery fee of one per box, the totals become $3+1$ and $12+1$. Their ratio is $13/4$. The area ratio survives but the fixed charge breaks proportionality between total cost and area.}
+\Cue{例二　同一艘艇為何有兩個速度預測？}{Two predictions for one hull}
+\Pair{新舊船長比為 $k=8/2=4$。第一個問題問甚麼速度能保持重力波的比例。把兩個無量綱數設成相等，先約去相同的 $\sqrt g$，再把長度放進同一個根號。}{The length ratio is $k=8/2=4$. First ask which speed preserves the gravity-wave ratio. Equate the dimensionless quantities, cancel the common $\sqrt g$ and combine the two lengths under one square root.}
+\begin{equation}
+ \frac{v_2}{\sqrt{g\ell_2}}=\frac{v_1}{\sqrt{g\ell_1}}
+ \quad\Longrightarrow\quad \frac{v_2}{v_1}=\sqrt{\frac{\ell_2}{\ell_1}}=2.
+\end{equation}
+\Pair{第二個問題問划手可維持甚麼速度。設速度比為 $u$。阻力比是 $k^2u^2$。每秒前進的距離再乘 $u$，故每秒克服阻力所需的功率比是 $k^2u^3$。假設每名划手功率相同，划手數隨體積增加。}{The second question asks what speed the crew can sustain. Write $u$ for the speed ratio. The drag ratio is $k^2u^2$. Distance travelled each second contributes another factor $u$, so power required scales by $k^2u^3$. Assume identical power per rower with crew size proportional to volume.}
+\begin{equation}
+ k^2u^3=k^3\quad\Longrightarrow\quad u^3=k,\qquad
+ v_2=1.5\sqrt[3]{4}\ \mathrm{m/s}\approx2.38\ \mathrm{m/s}.
+\end{equation}
+\Pair{比較 $3$ 和 $2.38$ 米每秒前，先在報告標出哪個是試驗目標、哪個是供力假設下的估計。船形相似只約束幾何。座位數、划手功率及阻力隨速度怎樣改變，仍要另行核查。}{Label 3 metres per second as a test target and 2.38 as an estimate under power assumptions. Similar hulls constrain geometry. Check the number of seats, power per rower and the relation between drag and speed separately.}
+% LAB
+\Cue{追蹤一行程式中的兩個指數}{Following both powers through the loop}
+\Pair{\texttt{range(5, 11)} 從 5 起，每輪加一，在 11 前停止。\texttt{**} 表示乘方，\texttt{*} 表示乘法。計算面積時先將邊長平方，再乘 6。若寫成 \texttt{(6 * side) ** 2}，六也被平方了。}{The loop starts at 5, advances by one and stops before 11. Python uses \texttt{**} for powers and \texttt{*} for multiplication. Square the edge before multiplying by six. Writing \texttt{(6 * side) ** 2} would also square the six.}
+\begin{equation}
+ \begin{array}{c|rrrrrr}
+ \texttt{side}\ (\mathrm{cm})&5&6&7&8&9&10\\ \hline
+ \texttt{volume}\ (\mathrm{cm}^3)&125&216&343&512&729&1000\\
+ \texttt{area}\ (\mathrm{cm}^2)&150&216&294&384&486&600\\
+ \texttt{cost}&3.00&4.32&5.88&7.68&9.72&12.00
+ \end{array}
+\end{equation}
+\Pair{首輪印出 \texttt{xy 125 150} 和 \texttt{side 5 cost 3.0}。第二輪兩個座標都顯示 216，單位卻不同。若邊長改用米，這兩個數會分別乘 $10^{-6}$ 及 $10^{-4}$，原先的數字巧合便消失。}{The first pass prints \texttt{xy 125 150} and \texttt{side 5 cost 3.0}. Both coordinates read 216 on the next pass but carry different units. Switching to metres multiplies the values by $10^{-6}$ and $10^{-4}$ respectively. Their numerical coincidence disappears.}
+\Pair{先改 \texttt{price}，保留每輪兩行輸出作比較。再恢復單價，把第一個輸出中的 \texttt{volume} 換成 \texttt{side ** 2}。核對每個縱座標除以新橫座標是否相同。在新圖標明兩軸都以平方厘米計。}{Change \texttt{price} and compare both output lines for each pass. Restore the price and replace \texttt{volume} in the first print call with \texttt{side ** 2}. Check whether the vertical coordinate divided by the new horizontal coordinate stays constant. Label both axes in square centimetres.}
+\Pair{六個點只代表六種邊長。即使它們在新座標上共線，也要用 $A=6s^2$ 解釋整條線。若加入紙張損耗，先重畫裁切圖，才決定公式是否仍可沿用。}{Six points represent six sizes. Even if they line up on the new axes, use $A=6s^2$ to justify the entire line. If cutting waste matters, draw the cutting layout before deciding whether the formula still applies.}

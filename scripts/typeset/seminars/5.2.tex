@@ -1,0 +1,31 @@
+\Cue{例一　洞口附近的值和洞口本身}{Near the gap and at the gap}
+\Pair{先把輸入 $x$ 看成從 2 出發走了一步，寫成 $x=2+h$。分式的分母便是步長 $h$，分子是平方值的改變。因此算例中的分式就是由 2 走到 $x$ 的割線斜率。}{Think of $x$ as the result of taking a step from 2. Write $x=2+h$. The denominator is the step $h$ and the numerator is the change in the square. The fraction gives the slope of the secant from 2 to $x$.}
+\begin{align}
+ q(x)&=\frac{x^2-4}{x-2}=\frac{(x-2)(x+2)}{x-2}=x+2
+ && (x\ne 2),\\
+ q(2+h)&=4+h,\qquad |q(2+h)-4|=|h| && (h\ne0).
+\end{align}
+\Pair{第一行用平方差分解，只能約去非零因子。若取 $x=2$，原分式仍會除以零。在圖上畫直線 $y=x+2$ 時，要把 $(2,4)$ 畫成空心點。另行指定 $q(2)=4$ 才可把它填實。}{Factor the difference of squares in the first line. Only a nonzero factor may be cancelled. At $x=2$ the original fraction still divides by zero. Draw an open circle at $(2,4)$ on the line $y=x+2$. Fill it only after separately defining $q(2)=4$.}
+\Pair{第二行把「接近」變成可檢查的要求。若想斜率與 4 相差少於 0.001，只需讓步長的大小小於 0.001 且不為零。無論由左還是由右都成立。這個推論可應付任意更嚴格的正容差，兩個數值算例則只檢查了兩步。}{The second line makes closeness testable. To keep the slope within 0.001 of four, use a nonzero step of magnitude below 0.001. This works from either side and for any tighter positive tolerance. The numerical examples alone check only two steps.}
+\Cue{例二　把局部斜率換成面積}{Turning a local slope into an area}
+\Pair{半徑 $r$ 增至 $r+h$。兩個面積相減時，原有的 $\pi r^2$ 抵消。下式第一行是面積改變，第二行才是每改變一厘米半徑的平均面積變化率。}{Change the radius from $r$ to $r+h$. Subtracting the two areas cancels the original $\pi r^2$. The first line gives an area change. The second gives the average change in area per centimetre of radius.}
+\begin{align}
+ \Delta A&=\pi(r+h)^2-\pi r^2=2\pi rh+\pi h^2,\\
+ \frac{\Delta A}{h}&=2\pi r+\pi h\ \longrightarrow\ 2\pi r
+ \qquad(h\to0,\ h\ne0).
+\end{align}
+\Pair{在 $r=5$，斜率是 $10\pi$ 平方厘米每厘米。要預測增加 0.2 厘米的影響，還要乘步長，得到 $2\pi$ 平方厘米。若題目問新面積，須再加原來的 $25\pi$。精確值則是 $5.2^2\pi=27.04\pi$。}{At $r=5$, the slope is $10\pi$ square centimetres per centimetre. Multiply by the step 0.2 to predict a gain of $2\pi$ square centimetres. For the new area add the initial $25\pi$. Its exact value is $5.2^2\pi=27.04\pi$.}
+\Pair{取負步長也可檢查方向。當 $h=-0.2$，實際改變為 $-1.96\pi$，切線估計為 $-2\pi$。相減後仍有正的 $0.04\pi$。切線在這兩側都低估新面積，但在縮小半徑時會高估損失的面積。}{A negative step checks direction. With $h=-0.2$ the actual change is $-1.96\pi$ and the tangent predicts $-2\pi$. The difference remains positive at $0.04\pi$. The tangent understates the new area on both sides, so it overstates the loss when shrinking the radius.}
+% LAB
+\Cue{分清程式輸出的兩種量}{Reading the two numerical outputs}
+\Pair{\texttt{from math import pi} 取出圓周率的數值近似。\texttt{for h in} 逐一讀取清單中六個步長。第一個輸出以 \texttt{xy} 標出步長和面積誤差。第二個輸出以 \texttt{slope} 標出平均變率，顯示到五個小數位。}{The import supplies a numerical approximation to $\pi$. The loop reads six steps from the list. The line starting with \texttt{xy} gives step and area error. The line containing \texttt{slope} reports the average rate of change rounded to five decimal places.}
+\begin{equation}
+ \begin{array}{c|rrrrrr}
+ h&-0.2&-0.1&-0.05&0.05&0.1&0.2\\ \hline
+ (\Delta A-2\pi rh)/\pi&0.04&0.01&0.0025&0.0025&0.01&0.04\\
+ \Delta A/h&30.78761&31.10177&31.25885&31.57301&31.73009&32.04425
+ \end{array}
+\end{equation}
+\Pair{表中誤差先除以 $\pi$ 以便手算。首輪的圖點縱座標要乘回 $\pi$，即 $0.04\pi\approx0.12566$。正負同幅的兩步應該有相同的誤差。末幾位若略有不同，先檢查電腦的近似運算。}{The table divides errors by $\pi$ for hand calculation. Multiply back for the first plotted height, $0.04\pi\approx0.12566$. Steps of equal magnitude in opposite directions should give the same error. Slight differences in the last digits warrant a rounding check.}
+\Pair{測試極小步長時另印出 \texttt{pi * h**2}。這是代數化簡後的同一誤差。直接算法先將兩個接近的平方相減，再減去切線項，容易失去有效數字。可先比較 $h=0.1$ 和 $h=10^{-8}$。}{For tiny steps also print \texttt{pi * h**2}, the same error after algebraic simplification. The direct calculation subtracts two nearby squares and then removes the tangent term. Significant digits can be lost. Compare $h=0.1$ with $h=10^{-8}$.}
+\Pair{換半徑時保留相同步長清單，以便逐列核對。每次先查 $r+h\ge0$。零步長可代入面積公式，卻不可放入這個還會計算斜率的迴圈。}{Keep the same steps when changing the radius for a matched comparison. Check $r+h\ge0$ first. Zero is valid in the area formula but must stay out of this loop because it also divides by the step.}

@@ -1,0 +1,10 @@
+\begin{tikzpicture}[x=9mm,y=4.5mm,font=\small\sffamily,text=Ink]
+\draw[->,Tone] (0,0)--(10,0);
+\foreach \x/\v/\i in {2/1/1,5/2/2,8/6/3}{
+\fill[Tone] (\x-.5,0) rectangle ++(1,\v);
+\node at (\x,\v+.55){\v};\node at (\x,-.8){\i};}
+\draw[dashed,very thick,Accent] (0,3)--(9.5,3);
+\node[anchor=west] at (9.5,3){$c=3$};
+\node[anchor=west] at (0,6.8){到達人數 / Arrivals};
+\node at (5,-1.7){分鐘 / Minute};
+\end{tikzpicture}

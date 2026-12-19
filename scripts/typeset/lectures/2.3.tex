@@ -1,0 +1,19 @@
+\Pair{本講研究一個隨時間更新的狀態。從一個時段的轉移規則出發，證明迴圈在每次重複後都保留相同的守恆關係。}{We study a state that changes in time. Starting from a one-period transition, we prove a balance that remains true after every iteration of a loop.}
+\Defn{若已知某時刻的資料和下一次輸入，就能算出下一時刻所需的資料，這些被保留的量稱為狀態。只追蹤隊長時，狀態可取非負整數 $q$。}{A state retains the information needed to compute the next state from the next input. When only queue size matters, a nonnegative integer $q$ is sufficient.}
+\begin{equation}
+F(q,a,c)=\max(0,q+a-c),\qquad q_t=F(q_{t-1},a_t,c_t).
+\end{equation}
+\Pair{這裏 $a_t$ 和 $c_t$ 是第 $t$ 期的到達人數和服務容量。程式執行一次函式，數學模型便前進一個時段。}{Here $a_t$ and $c_t$ denote arrivals and capacity in period $t$. Calling the update function once advances the mathematical model by one period.}
+% DEVELOPMENT
+\Prop{若初始隊長非負，各期到達人數與容量均非負，則每次更新後的隊長仍非負。累計服務量與尚在等候的人數合計，必等於初始隊長加累計到達人數。}{With nonnegative starting count, arrivals and capacities, each update leaves a nonnegative queue. Cumulative service plus those still waiting equals the initial queue plus all arrivals.}
+\begin{equation}
+ s_t=\min(q_{t-1}+a_t,c_t),\qquad q_t+\sum_{i=1}^{t}s_i=q_0+\sum_{i=1}^{t}a_i .
+\end{equation}
+\Pair{求和號 $\sum_{i=1}^{t}$ 表示由第 1 期加至第 $t$ 期。推理時先假定第 $t-1$ 期的關係成立，再以一行代換檢驗下一步。}{The symbol $\sum_{i=1}^{t}$ adds terms from period one through period $t$. Suppose the balance holds at period $t-1$ and substitute the update for the next step.}
+\begin{align}
+ q_t+\sum_{i=1}^{t}s_i
+ &=q_{t-1}+a_t-s_t+s_t+\sum_{i=1}^{t-1}s_i\\
+ &=q_0+\sum_{i=1}^{t}a_i .
+\end{align}
+\Proof{開始時兩邊都是 $q_0$。上式把上一步的等式帶到下一步，且最大值至少為零。這個每次都保留的關係叫做迴圈不變量。}{Both sides equal $q_0$ before the first step. The calculation propagates the equality, and the maximum is nonnegative. A relation preserved in this way is a loop invariant.}
+\Remark{個別輪候時間不能由隊長唯一還原。要回答此問題，還須記錄每人的入隊時刻及服務次序。}{Individual waiting times cannot be recovered from queue length alone. Arrival times and service order must also be recorded.}

@@ -1,0 +1,16 @@
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small\sffamily,text=Ink]
+\filldraw[fill=Accent!32,draw=Accent,thick](0,0) circle (1.44);
+\filldraw[fill=Paper,draw=Tone,thick](0,0) circle (1.05);
+\fill[Ink](0,0) circle (1.5pt);
+\draw[->,thick,Tone](0,0)--(-1.05,0) node[midway,above]{$r$};
+\draw[|-|,thick,Accent](1.05,0)--(1.44,0) node[midway,above]{$h$};
+\node at (0,-1.85){面積增量 / Added area};
+\draw[->,Slate](3.2,-1.25)--(9.85,-1.25) node[right]{$r$};
+\draw[->,Slate](3.2,-1.25)--(3.2,1.6) node[left]{$A$};
+\draw[very thick,Tone,domain=0:6,samples=60] plot ({3.2+\x},{-1.25+.075*\x*\x});
+\draw[thick,Accent](6.2,-.575)--(8.2,.625);
+\draw[dashed,Slate](6.2,-.575)--(8.2,-.575) node[midway,below]{$h$}--(8.2,.625) node[midway,right]{$\Delta A$};
+\fill[Accent](6.2,-.575) circle(2pt) (8.2,.625) circle(2pt);
+\node[anchor=west] at (3.45,1.15){$A=\pi r^2$};
+\node at (6.55,-1.85){割線斜率 / Secant slope $\Delta A/h$};
+\end{tikzpicture}

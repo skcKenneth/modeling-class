@@ -1,0 +1,19 @@
+\Pair{本講區分行動、情境與量度準則。以有限服務系統為例，我們先證明完成量的上界，再考察不同的比較準則能否得出相反的排名。}{We distinguish actions, scenarios and criteria. For a service system with finite capacity we derive a bound on completions and ask when two criteria reverse the ranking of the same alternatives.}
+\Defn{在給定情境 $s$ 下，以 $A(s)$ 表示所有可採取的行動。用 $f(a,s)$ 表示選擇行動 $a$ 後的結果，以 $g$ 表示對結果的評價。}{For a fixed scenario $s$, let $A(s)$ be the set of available actions. The map $f(a,s)$ gives the outcome of choosing $a$, and $g$ assigns a score to that outcome.}
+\begin{equation}
+a\in A(s)\quad\longmapsto\quad y=f(a,s)\quad\longmapsto\quad g(y).
+\end{equation}
+\Pair{例如窗口數目是行動，顧客人數是情境，領餐時間表是結果。主管可比較總完成量，同學則可能關心最遲領餐時間。}{For example, the action is a staffing choice, the scenario specifies demand, and the outcome records service times. A manager might compare throughput while students care about the last completion time.}
+% DEVELOPMENT
+\Prop{初始有 $N$ 人，服務能力為每個完整時段 $c$ 人，且沒有新到達或中途放棄者。若有待服務的人就盡量服務，經 $t$ 個時段後，累計完成量 $S_t$ 及隊長 $Q_t$ 為}{Initially $N$ people wait, with capacity $c$ per whole period. There are no arrivals or departures except by service. If no available service is wasted while people wait, cumulative completions $S_t$ and the queue $Q_t$ satisfy}
+\begin{equation}
+S_t=\min\{N,ct\},\qquad Q_t=N-S_t=\max\{N-ct,0\}.
+\end{equation}
+\Cue{證明}{Proof}
+\Pair{當 $t=0$ 時尚未服務。若時段末已有 $S_t$ 人完成，下一時段最多再完成 $c$ 人，同時不能超過剩餘的 $N-S_t$ 人。因服務能力會盡量用盡，下式取等號。}{Initially nobody has been served. Given $S_t$ completions, the next period can serve at most $c$ people and at most $N-S_t$ remain. Full use of available service gives equality in the update below.}
+\begin{align}
+S_{t+1}&=S_t+\min\{c,N-S_t\}=\min\{S_t+c,N\}\\
+&=\min\{\min\{N,ct\}+c,N\}=\min\{N,c(t+1)\}.
+\end{align}
+\Pair{最後一步可刪去候選值 $N+c$，因為已有更小或相等的上限 $N$。這個推導稱為數學歸納法。起點成立，且上一時段成立便能推出下一時段成立，因此所有非負整數時段都成立。}{In the last line the candidate $N+c$ can be dropped since the minimum already includes $N$. This is induction. The claim holds at the start and assuming it at one step establishes it at the next. Hence it holds for every nonnegative integer time. \hfill\(\square\)}
+\Remark{在相同服務能力下，重排隊伍可能改變個人次序而保持 $S_t$ 不變。若每行有獨立窗口而不能互相分擔，則總容量相同也可能有人等待而窗口閒置。}{Reordering may change individual positions without changing $S_t$. If each line has a dedicated counter and cannot share spare capacity, one counter may idle while another line waits.}

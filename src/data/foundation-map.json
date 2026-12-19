@@ -1,0 +1,345 @@
+{
+"chapters":[
+{"id":1,"title":["讀題、假設與決策","Framing a decision"],"stage":1,"units":[{"id":"1.1","title":["辨認誰要做甚麼決定","Who decides, and what can change?"]},{"id":"1.2","title":["圈出目標、限制及未知量","Objectives, constraints and unknowns"]},{"id":"1.3","title":["用反例修正假設","Revising assumptions with counterexamples"]}]},
+{"id":2,"title":["數量、圖像與 Python","Quantities and code"],"stage":1,"units":[{"id":"2.1","title":["單位、尺度和量級估算","Units, scales and order of magnitude"]},{"id":"2.2","title":["由小表到變數及條件判斷","From a table to variables and conditions"]},{"id":"2.3","title":["迴圈、函式與逐步核對","Loops, functions and hand checks"]}]},
+{"id":3,"title":["數據、基準與短論證","Data and evidence"],"stage":1,"units":[{"id":"3.1","title":["追查來源、單位及缺值","Sources, units and missing data"]},{"id":"3.2","title":["建立基準與公平比較","Baselines and fair comparisons"]},{"id":"3.3","title":["檢查誤差並用圖支持建議","Checking errors and making a visual argument"]}]},
+{"id":4,"title":["差分與矩陣模型","Discrete change"],"stage":2,"units":[{"id":"4.1","title":["由收支建立遞推","From balances to recurrences"]},{"id":"4.2","title":["平衡點與長期行為","Equilibrium and long-run behaviour"]},{"id":"4.3","title":["聯立差分與轉移矩陣","Coupled updates and transition matrices"]},{"id":"4.4","title":["線性方程組與反推","Solving linear systems and working backwards"]}]},
+{"id":5,"title":["尺度與連續最優化","Scaling and optimisation"],"stage":2,"units":[{"id":"5.1","title":["比例、相似與量綱","Proportion, similarity and dimensions"]},{"id":"5.2","title":["極限、導數與局部變化","Limits, derivatives and local change"]},{"id":"5.3","title":["單變量最值及邊界","Extrema and boundary points"]},{"id":"5.4","title":["偏導與多個決策量","Partial derivatives and several decisions"]},{"id":"5.5","title":["連續限制與數值搜尋","Continuous constraints and numerical search"]}]},
+{"id":6,"title":["擬合、插值與預測","Fitting and prediction"],"stage":2,"units":[{"id":"6.1","title":["散點圖與候選關係","Scatterplots and candidate relationships"]},{"id":"6.2","title":["誤差準則與最小二乘","Error measures and least squares"]},{"id":"6.3","title":["插值、平滑與外推風險","Interpolation, smoothing and extrapolation"]},{"id":"6.4","title":["留出資料與殘差診斷","Holdout tests and residuals"]}]},
+{"id":7,"title":["概率與模擬","Probability and simulation"],"stage":2,"units":[{"id":"7.1","title":["概率、條件概率與期望","Probability, conditioning and expectation"]},{"id":"7.2","title":["抽樣、隨機數與重複試驗","Sampling and repeated random trials"]},{"id":"7.3","title":["可靠度與離散風險","Reliability and discrete risks"]},{"id":"7.4","title":["排隊、庫存與事件模擬","Queues, inventory and event simulation"]},{"id":"7.5","title":["累積量、面積及數值積分","Accumulation, area and numerical integration"]}]},
+{"id":8,"title":["統計推斷與評價","Statistical modelling"],"stage":2,"units":[{"id":"8.1","title":["抽樣偏差與不確定性","Sampling bias and uncertainty"]},{"id":"8.2","title":["迴歸、誤差與解釋","Regression, errors and interpretation"]},{"id":"8.3","title":["分類、誤判與評估","Classification and misclassification"]},{"id":"8.4","title":["標準化及綜合指標","Standardisation and composite indicators"]}]},
+{"id":9,"title":["規劃、整數與網絡","Programming and networks"],"stage":2,"units":[{"id":"9.1","title":["決策量和線性限制","Decision variables and linear constraints"]},{"id":"9.2","title":["圖解、代數與基本可行解","Graphical methods and basic feasible solutions"]},{"id":"9.3","title":["整數、指派和排程","Integers, assignments and scheduling"]},{"id":"9.4","title":["圖、路徑與網絡流","Graphs, paths and network flows"]},{"id":"9.5","title":["資源變化及敏感度","Resources and sensitivity"]}]},
+{"id":10,"title":["連續動態與微分方程","Continuous dynamics"],"stage":2,"units":[{"id":"10.1","title":["由差分到變化率","From differences to rates of change"]},{"id":"10.2","title":["平衡點、方向場與定性圖像","Equilibria, direction fields and qualitative graphs"]},{"id":"10.3","title":["分離變量和一階線性方程","Separation of variables and linear equations"]},{"id":"10.4","title":["歐拉法與步長核對","Euler’s method and step size"]},{"id":"10.5","title":["耦合系統及相圖","Coupled systems and phase portraits"]}]},
+{"id":11,"title":["風險、決策與博弈","Decisions and games"],"stage":2,"units":[{"id":"11.1","title":["期望準則與風險偏好","Expected outcomes and risk preferences"]},{"id":"11.2","title":["決策樹和資訊更新","Decision trees and updating information"]},{"id":"11.3","title":["公平分配與投票","Fair allocation and voting"]},{"id":"11.4","title":["得益矩陣、純策略與混合策略","Payoffs, pure strategies and mixtures"]},{"id":"11.5","title":["非零和互動及制度設計","Non-zero-sum games and incentives"]}]},
+{"id":12,"title":["個人專題設計","Independent investigation"],"stage":3,"units":[{"id":"12.1","title":["拆解新題與檢索文獻","Defining a question and finding sources"]},{"id":"12.2","title":["整理真實資料和建立基準","Preparing real data and a baseline"]},{"id":"12.3","title":["選兩個可比較的模型","Choosing two comparable models"]}]},
+{"id":13,"title":["完整個人論文","Individual paper"],"stage":3,"units":[{"id":"13.1","title":["求解、驗證與敏感度","Solutions, validation and sensitivity"]},{"id":"13.2","title":["圖表、摘要與完整論證","Figures, abstracts and the complete argument"]},{"id":"13.3","title":["同伴重跑、修訂及答辯","Peer reproduction, revisions and defence"]}]},
+{"id":14,"title":["團隊建模與交接","Team modelling"],"stage":4,"units":[{"id":"14.1","title":["歷屆題拆解與選題","Reading past contests and choosing a problem"]},{"id":"14.2","title":["短題輪換職責，再按專長分工","Rotating responsibilities and assigning roles"]},{"id":"14.3","title":["雨水儲存團隊演練與交接","Rainwater storage and team handover"]}]},
+{"id":15,"title":["模擬賽與分流","Mock contest and pathways"],"stage":4,"units":[{"id":"15.1","title":["陌生開放題與競賽分工","An unfamiliar brief and a team plan"]},{"id":"15.2","title":["團隊論文、重跑及提交檢查","The team paper and final checks"]},{"id":"15.3","title":["答辯、賽後修訂及方向選擇","Defence, reflection and next steps"]}]}
+],
+"refs":[
+{"book":"G","section":"1.1","unit":"4.1","extension":false,"title":["差分更新","Change by steps"]},
+{"book":"G","section":"1.2","unit":"4.1","extension":false,"title":["近似增量","Approximate changes"]},
+{"book":"G","section":"1.3","unit":"4.2","extension":false,"title":["長期解","Long-run solutions"]},
+{"book":"G","section":"1.4","unit":"4.3","extension":false,"title":["耦合差分","Coupled recurrences"]},
+{"book":"G","section":"2.1","unit":"1.2","extension":false,"title":["建模流程","Model development"]},
+{"book":"G","section":"2.2","unit":"5.1","extension":false,"title":["比例","Proportional reasoning"]},
+{"book":"G","section":"2.3","unit":"5.1","extension":false,"title":["幾何相似","Geometric scale"]},
+{"book":"G","section":"2.4","unit":"5.1","extension":true,"title":["油耗估算","Fuel economy"]},
+{"book":"G","section":"2.5","unit":"5.1","extension":true,"title":["體型尺度","Body scaling"]},
+{"book":"G","section":"3.1","unit":"6.1","extension":false,"title":["由圖擬合","Visual fit"]},
+{"book":"G","section":"3.2","unit":"6.2","extension":false,"title":["誤差準則","Measures of fit"]},
+{"book":"G","section":"3.3","unit":"6.2","extension":false,"title":["最小二乘","Least squares"]},
+{"book":"G","section":"3.4","unit":"6.4","extension":false,"title":["模型選擇","Model comparison"]},
+{"book":"G","section":"4.1","unit":"6.3","extension":false,"title":["收穫數據","Harvest records"]},
+{"book":"G","section":"4.2","unit":"6.3","extension":true,"title":["高次插值","Higher degrees"]},
+{"book":"G","section":"4.3","unit":"6.3","extension":false,"title":["局部平滑","Local smoothing"]},
+{"book":"G","section":"4.4","unit":"6.3","extension":true,"title":["三次樣條","Cubic splines"]},
+{"book":"G","section":"5.1","unit":"7.5","extension":false,"title":["面積估計","Area estimates"]},
+{"book":"G","section":"5.2","unit":"7.2","extension":false,"title":["隨機數","Random numbers"]},
+{"book":"G","section":"5.3","unit":"7.2","extension":false,"title":["概率模擬","Random trials"]},
+{"book":"G","section":"5.4","unit":"7.4","extension":false,"title":["汽油庫存","Fuel stocks"]},
+{"book":"G","section":"5.5","unit":"7.4","extension":false,"title":["輪候","Waiting lines"]},
+{"book":"G","section":"6.1","unit":"7.1","extension":false,"title":["離散概率","Discrete probability"]},
+{"book":"G","section":"6.2","unit":"7.3","extension":false,"title":["可靠度","Reliability"]},
+{"book":"G","section":"6.3","unit":"8.2","extension":false,"title":["線性迴歸","Linear regression"]},
+{"book":"G","section":"7.1","unit":"9.1","extension":false,"title":["最優化概覽","Objectives"]},
+{"book":"G","section":"7.2","unit":"9.2","extension":false,"title":["幾何解","Geometry of constraints"]},
+{"book":"G","section":"7.3","unit":"9.2","extension":false,"title":["代數解","Algebraic approach"]},
+{"book":"G","section":"7.4","unit":"9.2","extension":true,"title":["單純形法","Simplex"]},
+{"book":"G","section":"7.5","unit":"9.5","extension":false,"title":["敏感度","Sensitivity"]},
+{"book":"G","section":"7.6","unit":"5.5","extension":false,"title":["數值搜尋","Numerical search"]},
+{"book":"G","section":"8.1","unit":"9.4","extension":false,"title":["圖的表示","Graph representations"]},
+{"book":"G","section":"8.2","unit":"9.4","extension":false,"title":["描述圖","Graph properties"]},
+{"book":"G","section":"8.3","unit":"9.4","extension":false,"title":["網絡模型","Modelling networks"]},
+{"book":"G","section":"8.4","unit":"9.4","extension":false,"title":["圖上求解","Graph algorithms"]},
+{"book":"G","section":"8.5","unit":"9.4","extension":true,"title":["規劃與網絡","Networks and optimisation"]},
+{"book":"G","section":"9.1","unit":"7.1","extension":false,"title":["期望","Expectation"]},
+{"book":"G","section":"9.2","unit":"11.2","extension":false,"title":["決策樹","Decision trees"]},
+{"book":"G","section":"9.3","unit":"11.2","extension":false,"title":["條件決策","Conditional choices"]},
+{"book":"G","section":"9.4","unit":"11.1","extension":false,"title":["選擇準則","Decision criteria"]},
+{"book":"G","section":"10.1","unit":"11.4","extension":false,"title":["對抗","Opposing objectives"]},
+{"book":"G","section":"10.2","unit":"11.4","extension":true,"title":["博弈與規劃","Games as optimisation"]},
+{"book":"G","section":"10.3","unit":"11.1","extension":false,"title":["自然狀態","Choices under uncertainty"]},
+{"book":"G","section":"10.4","unit":"11.4","extension":true,"title":["純策略","Pure strategies"]},
+{"book":"G","section":"10.5","unit":"11.4","extension":true,"title":["二乘二博弈","Two-by-two games"]},
+{"book":"G","section":"10.6","unit":"11.5","extension":false,"title":["部分衝突","Partial conflict"]},
+{"book":"G","section":"10.7","unit":"11.4","extension":false,"title":["策略應用","Strategy in context"]},
+{"book":"G","section":"11.1","unit":"10.1","extension":false,"title":["人口增長","Population"]},
+{"book":"G","section":"11.2","unit":"10.3","extension":true,"title":["劑量模型","Dose models"]},
+{"book":"G","section":"11.3","unit":"10.1","extension":false,"title":["再看制動","Braking revisited"]},
+{"book":"G","section":"11.4","unit":"10.2","extension":false,"title":["方向場","Direction fields"]},
+{"book":"G","section":"11.5","unit":"10.4","extension":false,"title":["數值近似","Approximation"]},
+{"book":"G","section":"11.6","unit":"10.3","extension":false,"title":["分離變量","Separation"]},
+{"book":"G","section":"11.7","unit":"10.3","extension":false,"title":["線性方程","Linear equations"]},
+{"book":"G","section":"12.1","unit":"10.5","extension":false,"title":["相圖","Phase portraits"]},
+{"book":"G","section":"12.2","unit":"10.5","extension":true,"title":["競爭","Competition"]},
+{"book":"G","section":"12.3","unit":"10.5","extension":false,"title":["捕食關係","Predator and prey"]},
+{"book":"G","section":"12.4","unit":"10.5","extension":true,"title":["兩方動態","Two-sided dynamics"]},
+{"book":"G","section":"12.5","unit":"10.5","extension":false,"title":["聯立歐拉法","Coupled Euler steps"]},
+{"book":"G","section":"13.1","unit":"5.3","extension":false,"title":["存貨成本","Ordering costs"]},
+{"book":"G","section":"13.2","unit":"5.4","extension":false,"title":["多變量最值","Several variables"]},
+{"book":"G","section":"13.3","unit":"5.5","extension":false,"title":["受限最值","Constrained extrema"]},
+{"book":"G","section":"13.4","unit":"12.3","extension":true,"title":["漁業管理","Fisheries"]},
+{"book":"G","section":"14.1","unit":"2.1","extension":false,"title":["量綱乘積","Dimensions"]},
+{"book":"G","section":"14.2","unit":"5.1","extension":false,"title":["無量綱組","Dimensionless groups"]},
+{"book":"G","section":"14.3","unit":"10.5","extension":true,"title":["阻尼擺","Damped pendulum"]},
+{"book":"G","section":"14.4","unit":"5.1","extension":true,"title":["尺度案例","Scaling cases"]},
+{"book":"G","section":"14.5","unit":"5.1","extension":false,"title":["相似準則","Similitude"]},
+{"book":"G","section":"15.1","unit":"10.2","extension":true,"title":["競爭曲線","Competition curves"]},
+{"book":"G","section":"15.2","unit":"10.2","extension":true,"title":["分段建模","Staged growth"]},
+{"book":"G","section":"15.3","unit":"10.2","extension":false,"title":["不可再生資源","Resource depletion"]},
+{"book":"G","section":"15.4","unit":"11.1","extension":true,"title":["稅收影響","Tax effects"]},
+{"book":"G","section":"15.5","unit":"11.1","extension":true,"title":["汽油短缺","Fuel scarcity"]},
+{"book":"J","section":"1.1","unit":"1.1","extension":false,"title":["從現實到模型","From reality to a model"]},
+{"book":"J","section":"1.2","unit":"1.1","extension":false,"title":["建模用途","Purpose of modelling"]},
+{"book":"J","section":"1.3","unit":"1.3","extension":false,"title":["餃子幾何","Dumpling geometry"]},
+{"book":"J","section":"1.4","unit":"1.2","extension":false,"title":["路障間距","Barrier spacing"]},
+{"book":"J","section":"1.5","unit":"1.3","extension":false,"title":["椅子穩定","Chair stability"]},
+{"book":"J","section":"1.6","unit":"1.2","extension":false,"title":["建模方法","Modelling methods"]},
+{"book":"J","section":"1.7","unit":"1.3","extension":false,"title":["模型分類","Types of models"]},
+{"book":"J","section":"1.8","unit":"14.1","extension":false,"title":["學習與參賽","Learning and contests"]},
+{"book":"J","section":"2.1","unit":"2.1","extension":true,"title":["雙層玻璃","Double glazing"]},
+{"book":"J","section":"2.2","unit":"5.1","extension":false,"title":["划艇成績","Rowing performance"]},
+{"book":"J","section":"2.3","unit":"4.4","extension":true,"title":["實物交換","Barter"]},
+{"book":"J","section":"2.4","unit":"6.1","extension":false,"title":["制動與通行","Braking and traffic"]},
+{"book":"J","section":"2.5","unit":"8.1","extension":false,"title":["出租車數量","Fleet size"]},
+{"book":"J","section":"2.6","unit":"8.4","extension":false,"title":["舉重排名","Weightlifting"]},
+{"book":"J","section":"2.7","unit":"3.2","extension":false,"title":["消費物價指數","Consumer prices"]},
+{"book":"J","section":"2.8","unit":"10.2","extension":true,"title":["競爭模型","Rivalry"]},
+{"book":"J","section":"2.9","unit":"5.1","extension":true,"title":["帆船","Sailing"]},
+{"book":"J","section":"2.10","unit":"4.1","extension":false,"title":["洗衣用水","Water use"]},
+{"book":"J","section":"3.1","unit":"5.3","extension":false,"title":["存貨","Inventory"]},
+{"book":"J","section":"3.2","unit":"5.3","extension":false,"title":["救火","Fire response"]},
+{"book":"J","section":"3.3","unit":"5.3","extension":true,"title":["杯子傾斜","Tilted glass"]},
+{"book":"J","section":"3.4","unit":"5.3","extension":true,"title":["鉛球","Shot put"]},
+{"book":"J","section":"3.5","unit":"5.3","extension":true,"title":["選購","Purchasing"]},
+{"book":"J","section":"3.6","unit":"5.4","extension":true,"title":["分支幾何","Branching"]},
+{"book":"J","section":"3.7","unit":"5.5","extension":true,"title":["冰山運輸","Iceberg transport"]},
+{"book":"J","section":"3.8","unit":"5.3","extension":true,"title":["影院視角","Viewing angle"]},
+{"book":"J","section":"3.9","unit":"5.5","extension":false,"title":["罐形設計","Can design"]},
+{"book":"J","section":"4.1","unit":"9.1","extension":false,"title":["乳製品","Dairy production"]},
+{"book":"J","section":"4.2","unit":"9.2","extension":false,"title":["貨運與供水","Freight and water"]},
+{"book":"J","section":"4.3","unit":"9.3","extension":true,"title":["生產和採購","Production and supply"]},
+{"book":"J","section":"4.4","unit":"9.3","extension":false,"title":["接力選拔","Relay teams"]},
+{"book":"J","section":"4.5","unit":"9.3","extension":false,"title":["生產檢修","Maintenance"]},
+{"book":"J","section":"4.6","unit":"9.3","extension":true,"title":["下料","Cutting stock"]},
+{"book":"J","section":"4.7","unit":"5.4","extension":true,"title":["投入與薪酬","Spending and pay"]},
+{"book":"J","section":"4.8","unit":"11.1","extension":false,"title":["風險收益","Risk and return"]},
+{"book":"J","section":"5.1","unit":"10.1","extension":false,"title":["人口","Population"]},
+{"book":"J","section":"5.2","unit":"10.3","extension":true,"title":["濃度衰減","Concentration"]},
+{"book":"J","section":"5.3","unit":"12.3","extension":false,"title":["持續收穫","Sustainable harvest"]},
+{"book":"J","section":"5.4","unit":"10.5","extension":true,"title":["經濟增長","Economic growth"]},
+{"book":"J","section":"5.5","unit":"10.1","extension":true,"title":["過濾","Filtration"]},
+{"book":"J","section":"5.6","unit":"10.1","extension":true,"title":["上升運動","Vertical motion"]},
+{"book":"J","section":"5.7","unit":"10.5","extension":false,"title":["捕食與被捕食","Predator and prey"]},
+{"book":"J","section":"5.8","unit":"10.2","extension":true,"title":["賽跑","Running"]},
+{"book":"J","section":"5.9","unit":"10.1","extension":true,"title":["引力","Gravitation"]},
+{"book":"J","section":"5.10","unit":"10.5","extension":true,"title":["傳播模型","Spread models"]},
+{"book":"J","section":"6.1","unit":"4.1","extension":false,"title":["貸款","Loan balances"]},
+{"book":"J","section":"6.2","unit":"4.1","extension":true,"title":["生活習慣","Habits"]},
+{"book":"J","section":"6.3","unit":"4.2","extension":false,"title":["價格波動","Price fluctuations"]},
+{"book":"J","section":"6.4","unit":"4.3","extension":false,"title":["繁殖與收穫","Reproduction"]},
+{"book":"J","section":"6.5","unit":"4.2","extension":true,"title":["信息傳播","Information diffusion"]},
+{"book":"J","section":"6.6","unit":"5.1","extension":true,"title":["量綱估算","Dimensional estimates"]},
+{"book":"J","section":"6.7","unit":"4.4","extension":true,"title":["影像重建","Image reconstruction"]},
+{"book":"J","section":"6.8","unit":"4.3","extension":false,"title":["等級結構","Class structure"]},
+{"book":"J","section":"6.9","unit":"4.3","extension":true,"title":["年齡結構","Age structure"]},
+{"book":"J","section":"7.1","unit":"8.4","extension":false,"title":["購車","Car choices"]},
+{"book":"J","section":"7.2","unit":"4.3","extension":false,"title":["晉升","Promotion"]},
+{"book":"J","section":"7.3","unit":"11.2","extension":false,"title":["廠房決策","Facility planning"]},
+{"book":"J","section":"7.4","unit":"9.4","extension":false,"title":["循環賽","Round-robin ranking"]},
+{"book":"J","section":"7.5","unit":"11.3","extension":false,"title":["席位分配","Apportionment"]},
+{"book":"J","section":"7.6","unit":"11.3","extension":true,"title":["公平選擇","Fair choice"]},
+{"book":"J","section":"7.7","unit":"8.4","extension":true,"title":["價格指數","Price indices"]},
+{"book":"J","section":"7.8","unit":"9.4","extension":false,"title":["訂購與運輸","Orders and shipping"]},
+{"book":"J","section":"8.1","unit":"7.3","extension":false,"title":["傳送效率","Transmission"]},
+{"book":"J","section":"8.2","unit":"7.1","extension":false,"title":["報童","Newsvendor"]},
+{"book":"J","section":"8.3","unit":"7.2","extension":false,"title":["超額售票","Overbooking"]},
+{"book":"J","section":"8.4","unit":"8.1","extension":false,"title":["敏感問卷","Survey bias"]},
+{"book":"J","section":"8.5","unit":"7.2","extension":true,"title":["材料損耗","Material waste"]},
+{"book":"J","section":"8.6","unit":"7.1","extension":true,"title":["機會遊戲","Games of chance"]},
+{"book":"J","section":"8.7","unit":"7.4","extension":false,"title":["鋼琴庫存","Piano stocks"]},
+{"book":"J","section":"8.8","unit":"7.1","extension":true,"title":["遺傳概率","Inheritance"]},
+{"book":"J","section":"8.9","unit":"7.4","extension":true,"title":["機床維護","Equipment upkeep"]},
+{"book":"J","section":"9.1","unit":"8.1","extension":false,"title":["調查資料","Survey data"]},
+{"book":"J","section":"9.2","unit":"8.2","extension":false,"title":["薪酬","Pay data"]},
+{"book":"J","section":"9.3","unit":"8.2","extension":true,"title":["反應曲線","Response curves"]},
+{"book":"J","section":"9.4","unit":"8.2","extension":true,"title":["宏觀指標","Economic indicators"]},
+{"book":"J","section":"9.5","unit":"8.3","extension":true,"title":["年齡與風險","Age and risk"]},
+{"book":"J","section":"9.6","unit":"8.3","extension":false,"title":["分類判別","Classification"]},
+{"book":"J","section":"9.7","unit":"8.4","extension":true,"title":["綜合評價","Composite scores"]},
+{"book":"J","section":"9.8","unit":"8.2","extension":true,"title":["縱向資料","Longitudinal data"]},
+{"book":"J","section":"10.1","unit":"11.4","extension":false,"title":["十二碼","Penalty kicks"]},
+{"book":"J","section":"10.2","unit":"11.5","extension":false,"title":["早高峰","Rush hour"]},
+{"book":"J","section":"10.3","unit":"11.5","extension":true,"title":["定價","Pricing"]},
+{"book":"J","section":"10.4","unit":"11.5","extension":false,"title":["公平感","Fairness"]},
+{"book":"J","section":"10.5","unit":"11.5","extension":true,"title":["效益分配","Sharing benefits"]},
+{"book":"J","section":"10.6","unit":"11.3","extension":true,"title":["加權投票","Weighted votes"]}
+],
+"old":{
+  "core-01": [
+    "1.1",
+    "1.2",
+    "1.3"
+  ],
+  "core-02": [
+    "2.1"
+  ],
+  "core-03": [
+    "2.2",
+    "2.3"
+  ],
+  "core-04": [
+    "3.1",
+    "12.1"
+  ],
+  "core-05": [
+    "3.2",
+    "12.2"
+  ],
+  "core-06": [
+    "3.3",
+    "9.5",
+    "13.1"
+  ],
+  "core-07": [
+    "3.3",
+    "13.2"
+  ],
+  "core-08": [
+    "14.3"
+  ],
+  "lecture-01": [
+    "4.1",
+    "4.2",
+    "4.3"
+  ],
+  "lecture-02": [
+    "1.2",
+    "5.1"
+  ],
+  "lecture-03": [
+    "6.1",
+    "6.2",
+    "6.3",
+    "6.4"
+  ],
+  "lecture-04": [
+    "6.3"
+  ],
+  "lecture-05": [
+    "7.2",
+    "7.4"
+  ],
+  "lecture-06": [
+    "9.1",
+    "9.2"
+  ],
+  "lecture-07": [
+    "11.1",
+    "11.2"
+  ],
+  "lecture-08": [
+    "11.4",
+    "11.5"
+  ],
+  "lecture-09": [
+    "10.1",
+    "10.2",
+    "10.3",
+    "10.4",
+    "10.5"
+  ],
+  "lecture-10": [
+    "5.3",
+    "5.4",
+    "5.5"
+  ],
+  "lecture-11": [
+    "5.1"
+  ],
+  "lecture-12": [
+    "10.2"
+  ],
+  "supplementary-01": [
+    "1.2",
+    "2.1"
+  ],
+  "supplementary-02": [
+    "2.1",
+    "5.1"
+  ],
+  "supplementary-03": [
+    "6.1",
+    "10.2"
+  ],
+  "supplementary-04": [
+    "5.2"
+  ],
+  "supplementary-05": [
+    "5.2",
+    "10.1"
+  ],
+  "supplementary-06": [
+    "5.3"
+  ],
+  "supplementary-07": [
+    "7.5",
+    "10.3"
+  ],
+  "supplementary-08": [
+    "7.1"
+  ],
+  "supplementary-09": [
+    "4.3",
+    "4.4",
+    "8.4"
+  ],
+  "supplementary-10": [
+    "5.4",
+    "5.5"
+  ],
+  "writing-01": [
+    "3.3",
+    "13.2"
+  ],
+  "writing-02": [
+    "13.2",
+    "15.2"
+  ],
+  "writing-03": [
+    "1.3",
+    "13.1"
+  ],
+  "writing-04": [
+    "3.3",
+    "13.2"
+  ],
+  "writing-05": [
+    "13.2",
+    "15.2"
+  ],
+  "mixing-tank": [
+    "10.1",
+    "10.4"
+  ],
+  "population-inference": [
+    "6.4",
+    "12.2"
+  ],
+  "resource-allocation": [
+    "9.1",
+    "9.5"
+  ],
+  "sir-dynamics": [
+    "10.5"
+  ],
+  "diffusion": [
+    "10.4"
+  ],
+  "agent-simulation": [
+    "7.4",
+    "12.3"
+  ]
+}
+}

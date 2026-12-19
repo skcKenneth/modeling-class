@@ -1,0 +1,103 @@
+---
+import Shell from '../../../components/Shell.astro'
+import Pair from '../../../components/Pair.astro'
+import {url,link,lessons} from '../../../lib/course.mjs'
+import {byUnit,available,refs,legacyItems,chapters,taskNames,tasks,keyFor,unitPath,handouts} from '../../../lib/foundation.mjs'
+import '../../../styles/foundation.css'
+export function getStaticPaths(){return available.map(u=>({params:{id:u.id}}))}
+const id=Astro.params.id,l=byUnit[id],pos=available.findIndex(u=>u.id===id)
+const unit=available[pos],ch=chapters[unit.chapter-1],all=tasks(l),n=l.concepts.length
+const links=legacyItems(id),readings=refs.filter(r=>r.unit===id)
+const lessonKey=keyFor(id)
+const docs=handouts(id)
+const routes=Object.fromEntries([...lessons.map(x=>[x.id,link(x.id)]), ...available.map(x=>[keyFor(x.id),unitPath(x.id)])])
+const slide=(label,pair)=>({label,pair})
+const slides=[
+ slide('引入 · Ask',l.lead),slide('探索 · Explore',l.explore),
+ ...l.theory.map(p=>slide('理論 · Explain',p)),...l.proof.map(p=>slide('簡單證明 · Justify',p)),
+ ...(l.extension||[]).map(p=>slide('延伸 · Extension',p)),
+ ...l.concepts.flatMap((c,i)=>[slide('例題 '+(i+1)+' · '+c.name.join(' / '),c.example),slide('即時練習 · Try it　'+all[i].id,c.now.prompt)]),
+ slide('檢查 · Check',l.check),...all.slice(n,n*2+1).map(t=>slide(taskNames[t.type].join(' · ')+'　'+t.id,t.prompt))
+]
+const labels=['模型與假設 · Model & assumptions','初稿或預測 · First draft or prediction','同儕回饋與證據 · Peer feedback & evidence','修訂稿與限制 · Revision & limitations']
+---
+<Shell title={id+'　'+l.title.join(' · ')} chapter={ch.id-1}>
+<div class="lesson foundation" data-id={lessonKey} data-flavor="foundation">
+<div class="crumb"><a href={url('core/#unit-'+id)}>← {ch.title.join(' · ')}</a><a id="return" hidden></a><span>STAGE {unit.stage}　/　{id}</span></div>
+<div class="heading compact"><h1>{l.title[0]}<small lang="en">{l.title[1]}</small></h1></div>
+{docs.length>0&&<nav class="lesson-docs" aria-label="下載課堂教材 Download class materials">
+ {docs.map(doc=><a href={doc.href} download={doc.file}>
+ <span>{doc.label[0]} <small lang="en">{doc.label[1]}</small></span>
+ <span>{doc.ext}{doc.pages?' · '+doc.pages+' pp.':''} ↓</span></a>)}
+</nav>}
+<nav class="tabs" aria-label="學習模式 Study mode">{[['read','電子教科書','Read'],['present','課堂投影','Present'],['lab','實驗室','Lab']].map(([mode,z,e],i)=><button data-mode={mode} aria-pressed={i===0?'true':'false'}>{z}<small lang="en">{e}</small></button>)}</nav>
+<section id="read" class="panel">
+<Pair pair={l.lead}/>
+<div class="study-nav"><a href="#example">例題與練習 · Examples ↓</a><a href="#independent">獨立練習 · Practice ↓</a><button data-switch="lab">Python ↗</button></div>
+<section class="inquiry"><h2>先試一試 <small>Explore first</small></h2><Pair pair={l.explore}/></section>
+<h2>建立模型 <small>Explain the model</small></h2>
+{l.theory.map((p,i)=><div class="step"><b>0{i+1}</b><Pair pair={p}/></div>)}
+<div class="reason"><h3>為何成立？<small>Justify each step</small></h3>{l.proof.map(p=><Pair pair={p}/>)}</div>
+{l.extension?.length>0&&<details class="extra"><summary>延伸閱讀 · Explore further</summary>{l.extension.map(p=><Pair pair={p}/>)}</details>}
+<h2 id="example">例題與練習 <small>Examples and practice</small></h2>
+{l.concepts.map((c,i)=><section class="concept-block">
+ <div class="example"><h3>{i+1}　{c.name[0]}<small lang="en">{c.name[1]}</small></h3><Pair pair={c.example}/></div>
+ <div data-slot={all[i].id}></div>
+</section>)}
+<h2 id="independent">獨立練習 <small>Independent work</small></h2>
+<p>隔一段時間再做延後變式。嘗試先寫做法，然後才開提示。綜合題可跨堂完成。<small lang="en">Come back to the variations after a break. Record your approach before opening a hint. The unit challenge can span several sessions.</small></p>
+<output id="progress" aria-live="polite"></output>
+{all.slice(n,n*2+1).map(t=><div data-slot={t.id}></div>)}
+<details class="extra"><summary>補底與挑戰 · Extra practice ({2*n})</summary>
+ {all.slice(n*2+1).map(t=><div data-slot={t.id}></div>)}
+</details>
+<div class="checks"><h3>自我檢查 · Self-check</h3><Pair pair={l.check}/></div>
+{(readings.length>0||links.length>0)&&<div class="cross-reading"><h3>延伸閱讀 <small>Further reading</small></h3>
+{readings.map(r=><a href={url('core/books/?ref='+r.book+r.section)}>{r.book} §{r.section}　{r.title.join(' · ')}　{r.extension?'延伸 · Extension':'必修 · Core'} ↗</a>)}
+{links.map(x=><div><a href={x.href}>{x.name} ↗</a>{x.en&&<a href={x.en}>English workshop ↗</a>}</div>)}</div>}
+</section>
+<section id="present" class="panel" hidden>
+<div class="control"><button id="earlier">← 上一步 · Back</button><output id="number" aria-live="polite"></output><button id="later">下一步 · Next →</button><button id="full">全螢幕 · Fullscreen</button></div>
+<div class="slides">{slides.map((s,i)=><article hidden={i!==0}><small>{id}　/　{s.label}</small><Pair pair={s.pair}/></article>)}</div>
+</section>
+<section id="lab" class="panel" hidden>
+<h2>實驗與紀錄 <small>Experiment and record</small></h2>
+<Pair pair={l.lab}/>
+<label class="pick-task">選擇練習 · Choose a task　<select id="task-selector">
+ <option value="">例題 · Worked examples</option>
+ {all.map(t=><option value={t.id}>{t.id} · {taskNames[t.type].join(' / ')}</option>)}
+</select></label>
+<div id="lab-example">{l.concepts.map(c=><details><summary>{c.name.join(' · ')}</summary><Pair pair={c.example}/></details>)}</div>
+<div id="lab-task"></div>
+<p>下方程式示範例題。先預測再執行，修改後按「執行」重跑。各題保存自己的程式及作答。<small lang="en">The initial code illustrates the lesson. Predict the result, then run it. Edit and rerun to test an idea. Each task has its own code and notes.</small></p>
+<label class="code">Python<textarea id="code" spellcheck="false" rows={Math.min(20,l.code.split('\n').length+2)}>{l.code}</textarea></label>
+<div class="control"><button class="btn" id="run">執行 · Run ▷</button><button id="stop" disabled>停止 · Stop</button><button id="reset">重設例子 · Reset code</button><button data-down="py">Python ↓</button><button data-down="ipynb">我的草稿 · My notebook ↓</button></div>
+<pre id="result" aria-live="polite">未執行 · Not run</pre>
+<div id="chart" hidden></div>
+<h3>單元紀錄 · Unit journal</h3>
+<div class="twoup">{labels.map((label,i)=><label>{label}<textarea class="note" data-note={i} rows="4"></textarea></label>)}</div>
+</section>
+<div id="draft-bank" hidden>
+{all.map(t=><section class="exercise-card" data-task={t.id} data-type={t.type}>
+ <div class="task-heading"><b>{taskNames[t.type].join(' · ')}</b><span class="small-id">{t.id}</span></div>
+ <Pair pair={t.prompt}/>
+ <label>先寫低你的判斷 · Record your first attempt<textarea rows="3" data-attempt="initial"></textarea></label>
+ <details class="task-hint"><summary>提示 · Hint</summary><Pair pair={t.hint}/></details>
+ <details class="revision"><summary>修訂與核對 · Revise and check</summary>
+ <label>哪一步需要改？如何檢查？ · What changed and how did you check?<textarea rows="3" data-attempt="revision"></textarea></label></details>
+ <div class="task-foot"><label><input type="checkbox" data-attempt="complete"/> 我已核對 · Checked</label>
+ <button class="task-lab" data-switch="lab" data-target={t.id}>到實驗室 · Try in lab ↗</button></div>
+</section>)}
+</div>
+<section id="backups">
+<p>草稿儲存在這個瀏覽器。轉換裝置前匯出整個單元，只匯入自己信任的備份。<small lang="en">Drafts stay in this browser. Export the unit before switching devices. Only import trusted backups.</small></p>
+<div class="control"><button data-down="md">報告 · Report ↓</button><button data-down="json">單元備份 · JSON ↓</button><label class="upload">重開 · Import ↑<input type="file" id="upload" accept=".json"/></label><output id="save" aria-live="polite"></output></div>
+</section>
+<nav class="adjacent">{pos>0?<a href={unitPath(available[pos-1].id)}>← {available[pos-1].id}　{available[pos-1].title[0]}<small>{available[pos-1].title[1]}</small></a>:<a href={url('core/')}>← 課程目錄 · Course</a>}
+{available[pos+1]?<a href={unitPath(available[pos+1].id)}>{available[pos+1].id}　{available[pos+1].title[0]} →<small>{available[pos+1].title[1]}</small></a>:<a href={url('core/')}>課程目錄 · Course →</a>}</nav>
+<script id="routes" type="application/json" set:html={JSON.stringify(routes)}/>
+</div>
+</Shell>
+<script>
+import '../../../lib/student.js'
+</script>

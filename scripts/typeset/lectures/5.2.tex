@@ -1,0 +1,17 @@
+\Pair{半徑由 $r$ 變成 $r+h$，$h$ 可以帶負號。測量者想知道每一厘米半徑誤差會引起多大面積誤差。有限差值可由兩次計算直接取得。要描述某一半徑的即時敏感度，還需要極限。}{A radius changes from $r$ to $r+h$, where $h$ can be negative. How much area error is induced per centimetre of radius error? Two evaluations give a finite change. A limit describes the local sensitivity at a single radius.}
+\Defn{寫作 $\lim_{x\to a} f(x)=L$，意思是無論要求輸出距離 $L$ 多近，只要輸入足夠接近 $a$ 而不等於 $a$，所有這些輸出都達到要求。距離用絕對值表示。}{The statement $\lim_{x\to a} f(x)=L$ means that every requested closeness to $L$ can be met for all inputs sufficiently close to $a$ but distinct from it. Absolute values measure these distances.}
+\begin{equation}
+ \text{For every }\varepsilon>0\ \text{there exists }\delta>0:\qquad
+ 0<|x-a|<\delta\ \Longrightarrow\ |f(x)-L|<\varepsilon.
+\end{equation}
+\Pair{先由讀者指定容許誤差 $\varepsilon$，再由證明者選取輸入半徑 $\delta$，使函數定義域中整個穿孔區間都符合要求。$0<|x-a|$ 刻意排除那一點，故可討論沒有點值的極限。}{The reader specifies the tolerance $\varepsilon$ first. The proof then chooses an input radius $\delta$ that works throughout the punctured interval in the domain. The condition $0<|x-a|$ deliberately excludes the point, so a limit may exist without a value there.}
+% DEVELOPMENT
+\Prop{設 $A(r)=\pi r^2$ 且 $r>0$。面積對半徑的導數等於該圓的周長。若以切線預測新面積，實際面積與預測值之差恰為 $\pi h^2$。}{Let $A(r)=\pi r^2$ with $r>0$. The derivative of area with respect to radius equals the circumference. The exact area exceeds its tangent prediction by $\pi h^2$ for a nonzero admissible increment.}
+\Cue{證明}{Proof}
+\Pair{先展開兩次面積的差。當 $h\ne0$ 才可約去一個 $h$。此時所得斜率與預期極限相差的絕對值正好是 $\pi|h|$。}{Expand the difference in areas. Cancel one factor of $h$ only when $h\ne0$. The resulting slope differs from the proposed limit in absolute value by precisely $\pi|h|$.}
+\begin{align}
+ A(r+h)-A(r)&=\pi(r^2+2rh+h^2-r^2)=2\pi rh+\pi h^2,\\
+ \left|\frac{A(r+h)-A(r)}{h}-2\pi r\right|&=\pi|h|.
+\end{align}
+\Pair{任給 $\varepsilon>0$，取 $\delta=\min(r/2,\varepsilon/\pi)$。若 $0<|h|<\delta$，新半徑仍為正，且斜率誤差小於 $\varepsilon$。故 $A'(r)=2\pi r$。在第一式扣除線性變化 $2\pi rh$，餘下 $\pi h^2$。}{For any $\varepsilon>0$, choose $\delta=\min(r/2,\varepsilon/\pi)$. If $0<|h|<\delta$, the new radius stays positive and slope error is below $\varepsilon$. Thus $A'(r)=2\pi r$. Subtract the linear change $2\pi rh$ from the first equation to obtain $\pi h^2$. \hfill\(\square\)}
+\Remark{斜率誤差與面積預測誤差是不同的量。前者隨步長按一次方縮小，後者按二次方縮小。用電腦相減兩個很接近的數會損失有效數字，故實測時要比較多個步長。}{Slope error and area prediction error have different units. The former scales linearly with step size and the latter quadratically. Subtracting nearly equal numbers can lose significant digits in machine arithmetic, so compare several step sizes.}

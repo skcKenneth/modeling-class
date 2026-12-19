@@ -1,0 +1,20 @@
+\Pair{兩缸的起點不同，但每天按同一規則操作。本講分開兩個問題。甚麼讀數能原封不動地重現？由其他讀數出發，能否逐步接近它？}{Two tanks start at different levels but follow the same daily rule. Which value reproduces itself exactly? Will readings starting elsewhere approach it? We address these questions separately.}
+\Defn{若更新規則 $f(x)=ax+b$ 滿足 $f(L)=L$，稱 $L$ 為不動點或平衡值。第 $n$ 期偏差定為 $e_n=x_n-L$，有正負號，而距離是絕對值 $|e_n|$。}{A fixed point or equilibrium of the update $f(x)=ax+b$ is a value $L$ with $f(L)=L$. The deviation $e_n=x_n-L$ carries a sign. Distance is its absolute value $|e_n|$.}
+\begin{equation}
+ L=aL+b\quad\Longleftrightarrow\quad (1-a)L=b,\qquad
+ L=\frac{b}{1-a}\quad (a\ne1).
+\end{equation}
+\Pair{若 $a=1$，則 $b=0$ 時每個初值都不動，否則沒有平衡。以下先取 $a\ne1$，並在實數範圍研究偏差。實際情境還要檢查每一步是否可行。}{When $a=1$ every initial value is fixed if $b=0$, and no fixed point exists otherwise. We now take $a\ne1$ and analyse real deviations. An application must also check feasibility at each step.}
+% DEVELOPMENT
+\Prop{對 $a\ne1$，所有實初值均趨向唯一平衡的充要條件是 $|a|<1$。對同一更新規則的兩個起點 $x_0,y_0$，兩者的距離每期都乘以 $|a|$。}{For $a\ne1$, every real initial value converges to the unique equilibrium exactly when $|a|<1$. The distance between any two trajectories following the same rule is multiplied by $|a|$ each period.}
+\begin{align}
+ e_{n+1}&=(ax_n+b)-(aL+b)=a(x_n-L)=ae_n,\\
+ |x_{n+1}-y_{n+1}|&=|ax_n+b-ay_n-b|=|a|\,|x_n-y_n|.
+\end{align}
+\Proof{連乘 $n$ 次得到 $|e_n|=|a|^n|e_0|$。當 $0<|a|<1$，下文的上界說明此量可小於任何指定正數。$a=0$ 則一步到達。反之，若 $|a|\ge1$，取 $x_0=L+1$，則每一期距離至少為一，故不可能對所有起點收斂。}{Iteration gives $|e_n|=|a|^n|e_0|$. For $0<|a|<1$ the bound below makes this smaller than any positive tolerance. For $a=0$ one step suffices. Conversely, if $|a|\ge1$, take $x_0=L+1$. The distance remains at least one, disproving convergence from every starting point.}
+\Cue{把收斂轉成可檢驗的要求}{Turning convergence into a test}
+\Pair{指定容差 $\varepsilon>0$。若 $|a|=0.8$、初始距離為 30 升，希望偏差不超過一升，直接比較相鄰兩期。因每期距離縮小，跨過門檻後便會一直留在容許範圍。}{Choose a tolerance $\varepsilon>0$. With $|a|=0.8$ and initial distance 30 litres, compare consecutive periods to find when the error is at most one litre. Since distance decreases, the reading stays within tolerance once it enters.}
+\begin{equation}
+ 30(0.8)^{15}\approx1.056>1,\qquad 30(0.8)^{16}\approx0.844<1 .
+\end{equation}
+\Remark{負係數令偏差交替換號，適合描述某些價格調整。若直接用它作水量保留比例，會違反物理定義。當 $a=-1$ 且起點不在平衡，數列在兩值之間往返。}{A negative multiplier reverses the sign of the deviation, which may fit a price adjustment. It violates the meaning of a retained fraction in a tank. With $a=-1$ and a non-equilibrium start, the sequence alternates between two values.}

@@ -1,0 +1,43 @@
+\Cue{例一　把容量約束轉成一張尺寸表}{Turning a volume constraint into dimensions}
+\Pair{先畫一個圓柱，再把側面沿高剪開。展開的長方形有一邊沿圓周走一圈，所以長度是 $2\pi r$。兩端各有一個面積為 $\pi r^2$ 的圓。厚度和接縫先忽略，所有表面的單位材料費相同。}{Sketch the cylinder and slit its side along the height. One side of the rectangle wraps once around the rim and has length $2\pi r$. Each end contributes a disc of area $\pi r^2$. Ignore thickness and seams and assume equal cost per unit area.}
+\Pair{容量固定為 $54\pi$ 立方厘米。半徑只能在 2 至 5 厘米內選擇，故可除以正數 $\pi r^2$。將所得高度同時代入面積及原來的容量式。第一個代入減少未知數，第二個代入核對有沒有遺失限制。}{Capacity is fixed at $54\pi$ cubic centimetres. Radii range from two to five centimetres, so division by $\pi r^2$ is safe. Substitute the height in both area and volume. The first substitution removes an unknown. The second checks that the constraint survives.}
+\begin{align}
+ h&=\frac{54\pi}{\pi r^2}=\frac{54}{r^2},&
+ \pi r^2h&=\pi r^2\frac{54}{r^2}=54\pi,\\
+ S(r)&=2\pi r^2+\frac{108\pi}{r},&
+ S'(r)&=\frac{4\pi}{r^2}(r^3-27).
+\end{align}
+\Pair{導數前面的 $4\pi/r^2$ 是正數，所以只看 $r^3-27$ 的正負。半徑由 2 增至 3 時面積下降，由 3 增至 5 時上升。表中將面積除以 $\pi$，免得過早使用近似值。}{The factor $4\pi/r^2$ is positive, so inspect the sign of $r^3-27$. Area falls from radius two to three and rises from three to five. Divide areas by $\pi$ in the table to defer rounding.}
+\begin{equation}
+ \begin{array}{c|r|r|r|r}
+ r\ (\mathrm{cm})&h\ (\mathrm{cm})&2r^2&108/r&S/\pi\ (\mathrm{cm}^2)\\ \hline
+ 2&13.5&8&54&62\\
+ 3&6&18&36&54\\
+ 5&2.16&50&21.6&71.6
+ \end{array}
+\end{equation}
+\Pair{順著表格往下讀，圓蓋變大，側面卻縮小。若兩端每平方厘米都要付雙倍價錢，便應把第三欄乘二再與第四欄相加。新目標是相對成本，須重新找候選，原先的三行未必足夠。}{Read down the table. The ends grow while the side shrinks. If both ends cost twice as much per square centimetre, double the third column before adding the fourth. The new objective measures relative cost. Find fresh candidates because these three rows may no longer suffice.}
+\Cue{例二　牆長限制在哪裏開始生效？}{Where does the wall limit take effect?}
+\Pair{固定深度 $x>0$ 時，闊度增加一米便多出 $x$ 平方米。故在牆只有 8 米時，先取容許的最大闊度。兩項上限相等時有 $20-2x=8$，即 $x=6$。分界兩側要分開處理。}{At fixed depth $x>0$, an extra metre of width adds $x$ square metres. For an eight-metre wall choose the greatest allowed width. The two bounds meet at $20-2x=8$, giving $x=6$. Treat the two sides separately.}
+\begin{equation}
+ A(x)=
+ \begin{cases}
+ 8x,&0\le x\le6,\\
+ 50-2(x-5)^2,&6<x\le10.
+ \end{cases}
+\end{equation}
+\Pair{第一段每加深一米多 8 平方米。第二段已越過拋物線頂點，繼續加深只會離 5 更遠，面積下降。兩段在分界接上，故最高點在 6，正好 $2\times6+8=20$ 米，面積 48 平方米。}{The first branch gains eight square metres per extra metre of depth. The second lies beyond the parabola's peak. Greater depth increases the distance from five and decreases area. The branches meet at six, using $2\times6+8=20$ metres for 48 square metres.}
+% LAB
+\Cue{追蹤兩張清單及所有並列點}{Tracing paired lists and retaining ties}
+\Pair{\texttt{while} 每輪開始前都檢查深度是否小於 10。先把目前深度加到 \texttt{depths}，再以 \texttt{x += step} 更新深度。步距為零會令迴圈無法前進，所以程式在開始前檢查正負。}{Before each pass, \texttt{while} checks whether depth is below ten. Add the current value to \texttt{depths}, then advance it with \texttt{x += step}. A zero step would prevent progress, so the program checks the sign before starting.}
+\Pair{初始牆長 20 米。步距 2 米時，迴圈依次存下 0、2、4、6、8，另在迴圈外補上 10。第二個迴圈對每個深度計算闊度和面積，按相同次序存入 \texttt{areas}。}{The initial wall spans 20 metres. At step two the loop stores 0, 2, 4, 6 and 8. The endpoint ten is appended outside the loop. The second loop computes width and area for each depth and stores areas in the same order.}
+\begin{equation}
+ \begin{array}{c|rrrrrr}
+ i&0&1&2&3&4&5\\ \hline
+ \texttt{depths[i]}\ (\mathrm{m})&0&2&4&6&8&10\\
+ y\ (\mathrm{m})&20&16&12&8&4&0\\
+ \texttt{areas[i]}\ (\mathrm{m}^2)&0&32&48&48&32&0
+ \end{array}
+\end{equation}
+\Pair{\texttt{max} 找到面積 48。最後一輪掃描按索引找出所有與最高值相差少於 \texttt{1e-9} 的項目，即相差小於 $10^{-9}$ 平方米。索引 2 和 3 分別印出 \texttt{depth 4} 及 \texttt{depth 6}。}{The maximum area is 48. The final scan selects every index within \texttt{1e-9} of that value, a difference below $10^{-9}$ square metres. Indices 2 and 3 give \texttt{depth 4} and \texttt{depth 6} respectively.}
+\Pair{數值容差只能協助比較近似數。連續最高點在 5，與兩個格點各差一米，故損失正好 $2\times1^2=2$ 平方米。先固定牆長再縮步距，記錄差額。另一次只改牆長，檢查原設計還能否放下。}{Tolerance helps compare numerical approximations. The continuous peak at five is one metre from both grid winners, explaining a loss of $2\times1^2=2$ square metres. Keep wall length fixed while refining the grid and record the gap. In a separate run change only the wall and test whether the original design still fits.}

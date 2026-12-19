@@ -1,0 +1,26 @@
+\Cue{寫清楚時鐘在哪一刻跳動}{Locating the clock tick}
+\Pair{先把隊長定義為每分鐘結束時的人數。設期初有 $q$ 人，期間新到 $a$ 人，容量為 $c$ 人。若新來的人可以趕上服務，計算需要一次截斷。若服務先結束，新來的人全數留在下一期，故截斷只作用於原有隊伍。}{Define queue length at the end of each minute. Let $q$ people wait initially, $a$ arrive and $c$ be capacity. If arrivals qualify immediately, apply one truncation to the full queue. If service ends first, all arrivals wait until the next period, so truncation applies only to the old queue.}
+\begin{align}
+ Q_{\mathrm{arrival\ first}}&=\max(0,q+a-c)=\max(0,2+4-3)=3,\\
+ Q_{\mathrm{service\ first}}&=\max(0,q-c)+a=\max(0,2-3)+4=4 .
+\end{align}
+\Pair{兩式的差來自本來空出的一個位置能否即時使用。當 $q\ge c$，原隊伍已用盡容量，兩個時序得相同結果。若只測試繁忙時段，就很難發現兩個程式的事件次序不同。}{The difference is whether the spare place can be used immediately. If $q\ge c$, the old queue takes all capacity and both orders agree. Testing only busy periods can hide a difference in event order between two programs.}
+\Cue{總量相同，結果為何不同？}{Why equal totals can give different outcomes}
+\Pair{為免把「能服務」當成「已服務」，多記一欄閒置容量。第 $t$ 分鐘以 $u_t$ 表示實際服務量，則閒置容量是 $c-u_t$。由空隊開始，將守恆式改寫如下。}{Record unused capacity to distinguish potential service from completed service. If $u_t$ people are served in minute $t$, unused capacity is $c-u_t$. Starting from an empty queue, rearrange conservation as follows.}
+\begin{equation}
+ Q_3=(a_1+a_2+a_3)-3c+\big[(c-u_1)+(c-u_2)+(c-u_3)\big].
+\end{equation}
+\Pair{到達量 $[1,2,6]$ 令前三項的閒置容量依次為 2、1、0。由於總需求等於總容量，隊末三人恰好對應浪費的三個名額。若改為 $[3,3,3]$，每分鐘的閒置量都為零。}{The arrivals $[1,2,6]$ leave 2, 1 and 0 unused slots. Because total demand equals total capacity, the three people still waiting correspond exactly to the three expired slots. With $[3,3,3]$ no slot expires unused.}
+\Cue{分開檢查函式與迴圈}{Testing the function separately from the loop}
+\Pair{單獨計算 \texttt{step(2, 4, 3)}，可檢查一步規則。再把回傳的 3 交給 \texttt{step(3, 0, 3)}，可檢查傳遞。若兩次單獨測試正確，但連續運算錯誤，先找出哪一輪的期初值與上一輪的期末值不符。}{Evaluating \texttt{step(2, 4, 3)} tests a single update. Passing the returned 3 to \texttt{step(3, 0, 3)} tests continuity. If individual tests succeed but a run fails, locate the first opening value that disagrees with the preceding closing value.}
+% LAB
+\Cue{把迴圈展開成三次函式呼叫}{Expanding the loop into three calls}
+\Pair{\texttt{def} 命名一條規則，直至呼叫才會執行。\texttt{return} 把結果交回呼叫位置。清單用方括號按時間排序。每次進入 \texttt{for} 的縮排部分，名稱 \texttt{a} 都代表下一筆到達人數。}{The keyword \texttt{def} names a rule that runs when called. The keyword \texttt{return} sends the result back to the call site. Square brackets contain arrivals in time order. Each time the indented \texttt{for} body runs, \texttt{a} takes the next arrival count.}
+\begin{center}\begin{tabular}{rllr}\toprule
+分鐘 / Minute & 呼叫 / Call & 算式 / Evaluation & 新值 / New $q$\\\midrule
+1&\texttt{step(0, 1, 3)}&$\max(0,-2)$&0\\
+2&\texttt{step(0, 2, 3)}&$\max(0,-1)$&0\\
+3&\texttt{step(0, 6, 3)}&$\max(0,3)$&3\\\bottomrule
+\end{tabular}\end{center}
+\Pair{在 \texttt{q = step(q, a, c)}，右邊先使用舊值，左邊才保存新值。縮排內的 \texttt{print} 每輪印一次，故有三個點。最後一行退回左邊，只印一次 \texttt{final 3}，它應與最後一點的縱座標相同。}{In \texttt{q = step(q, a, c)} the right side reads the old value before the left side stores the new one. The indented \texttt{print} runs once per iteration, giving three points. The last line returns to the left margin and prints \texttt{final 3} just once. It should match the last plotted height.}
+\Pair{留意表中三次呼叫的首個參數剛好都是零。這組數據無法檢出每輪把隊長清零的錯誤。修改次序，使早期出現積壓，再看下一輪有沒有接收非零的隊長。}{All three first arguments happen to be zero. These data cannot reveal a reset to zero inside the loop. Reorder the inputs so a backlog occurs early and check whether the next call receives a nonzero queue.}

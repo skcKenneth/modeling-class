@@ -1,0 +1,38 @@
+\Cue{例一　沿著同一行讀成本表}{Reading one row of the cost table}
+\Pair{把手指停在 $y=1$ 這行，成本式變成 $f(x,1)=x^2+x+2$。從 $x=1$ 走到 2，成本由 4 增至 8。移到 $y=3$，同樣一步把成本由 22 增到 28。兩次橫向移動都是一格，增加額卻相差 2。}{Follow the row $y=1$. Cost becomes $f(x,1)=x^2+x+2$. Moving from $x=1$ to 2 raises cost from 4 to 8. In the row $y=3$ the same step raises it from 22 to 28. Both moves span one column, yet the increases differ by two.}
+\begin{equation}
+ f(2,y)-f(1,y)=(4-1)+(2y-y)+(2y^2-2y^2)=3+y .
+\end{equation}
+\Pair{固定 $y$ 的意思是同一步的起終點使用相同的 $y$。交叉項 $xy$ 仍隨 $x$ 改變。若要量度在 $(2,1)$ 附近走一小步的變化率，便分別鎖定其中一個設定，沿另一個方向計算差商。}{Holding $y$ fixed means using the same $y$ at both ends of one move. The product $xy$ still changes with $x$. To measure rates near $(2,1)$, lock one setting at a time and form a difference quotient in the other direction.}
+\begin{align}
+ \frac{f(2+h,1)-8}{h}&=\frac{5h+h^2}{h}=5+h\longrightarrow5,\\
+ \frac{f(2,1+k)-8}{k}&=\frac{6k+2k^2}{k}=6+2k\longrightarrow6 .
+\end{align}
+\Pair{兩行分別要求 $h$ 和 $k$ 非零才可約分。把極限按先甲後乙排列成 $(5,6)$。若同時增加甲 0.1 和減少乙 0.1，先按兩個斜率估算，然後把忽略的二次項逐一補回。}{Each cancellation needs a nonzero step in its own direction. List the limits in A then B order to get $(5,6)$. Raise A by 0.1 and lower B by 0.1. First use both slopes, then restore the omitted quadratic terms one by one.}
+\begin{align}
+ 5h+6k&=0.5-0.6=-0.1,\\
+ h^2+hk+2k^2&=0.01-0.01+0.02=0.02,\\
+ f(2.1,0.9)&=4.41+1.89+1.62=7.92=8-0.1+0.02.
+\end{align}
+\Pair{若把兩次單獨移動的精確變化都在起點 $(2,1)$ 算好再相加，便會漏掉 $hk$。分兩步精確計算也可以，條件是第二步從第一步的新位置出發。}{Computing both separate exact changes at the starting point $(2,1)$ and adding them loses $hk$. An exact two-step calculation also works if the second step starts where the first ends.}
+\Cue{例二　邊界的最低點可以有斜率}{A boundary minimum can have a slope}
+\Pair{設 $g=(x-3)^2+2(y-1)^2$。在正方形內，$x$ 最大是 2，與 3 的距離最少為 1。第二項最低可達零。兩條件在同一點成立，才可以把兩個下界相加當作實際最低值。}{Let $g=(x-3)^2+2(y-1)^2$. In the square the largest $x$ is 2, at least one unit from 3. The second term can reach zero. The sum of these bounds is attainable because both conditions hold at the same point.}
+\Pair{在 $(2,1)$ 的梯度是 $(-2,0)$。若能向右移動，成本會降低，但向右已越界。對所有容許移動都有 $h\le0$，故下式各項非負。只在 $h=k=0$ 時差額為零，這也核對了唯一性。}{At $(2,1)$ the gradient is $(-2,0)$. Moving right would reduce cost but leaves the square. Every allowed move has $h\le0$, so all terms below are nonnegative. Equality requires $h=k=0$, verifying uniqueness too.}
+\begin{equation}
+ g(2+h,1+k)-g(2,1)=-2h+h^2+2k^2 .
+\end{equation}
+% LAB
+\Cue{分開追蹤成本改變和近似誤差}{Tracking change and approximation error}
+\Pair{\texttt{x, y = 2, 1} 按位置同時設定兩個起始值。迴圈令 \texttt{i} 從 0 走到 10，每輪以 \texttt{k = -i / 100} 產生乙的改變。始終使用相同起點，各輪是獨立試驗。}{The assignment \texttt{x, y = 2, 1} sets the starting values by position. The loop runs \texttt{i} from 0 through 10 and computes \texttt{k = -i / 100} each time. Every trial starts at the same point.}
+\begin{equation}
+ \begin{array}{c|rrrrr}
+ i&0&1&5&8&10\\ \hline
+ k&0&-0.01&-0.05&-0.08&-0.10\\
+ \texttt{estimate}&0.50&0.44&0.20&0.02&-0.10\\
+ \texttt{exact}&0.51&0.4492&0.21&0.0348&-0.08\\
+ \texttt{error}&0.01&0.0092&0.01&0.0148&0.02
+ \end{array}
+\end{equation}
+\Pair{首輪只調甲，\texttt{xy} 的第二個數值約為 0.51。第二輪另把乙調低 0.01，估計值少了 $6\times0.01$。表中最後一行是實際改變減估計。即使成本下降，這一行仍可為正。}{Only A changes in the first trial and the second number after \texttt{xy} is about 0.51. Trial two also lowers B by 0.01, reducing the estimate by $6\times0.01$. The last row subtracts the estimate from the actual change. It can be positive even as cost falls.}
+\Pair{表中只節錄五輪。到完整輸出找出 \texttt{exact} 跨過零的一對相鄰試點，保留兩點作為範圍。若希望縮窄範圍，可將除數改為 1000，並改用 \texttt{range(101)}，確保仍走到 $-0.1$。}{The table samples five trials. In the full output locate consecutive trials where \texttt{exact} crosses zero and retain both as a bracket. To narrow it, use a divisor of 1000 and \texttt{range(101)} so the scan still reaches $-0.1$.}
+\Pair{若想測試誤差是否按平方縮小，要讓 $h,k$ 同時減半。只改甲的設定時，$2k^2$ 仍然保留，不能期待每一輪的誤差都變成四分之一。}{To test whether the error shrinks quadratically, halve both $h$ and $k$. Changing A alone leaves $2k^2$ unchanged, so a fourfold reduction in every trial is unwarranted.}

@@ -1,0 +1,25 @@
+\usepackage{fontspec,xeCJK,amsmath,amssymb,tikz,adjustbox}
+\setmainfont{TeX Gyre Pagella}
+\setsansfont{TeX Gyre Heros}
+\setmonofont{TeX Gyre Cursor}
+\IfFontExistsTF{Microsoft JhengHei}{\def\Han{Microsoft JhengHei}}{%
+ \IfFontExistsTF{Noto Sans CJK TC}{\def\Han{Noto Sans CJK TC}}{%
+  \IfFontExistsTF{Noto Sans TC}{\def\Han{Noto Sans TC}}{\def\Han{FandolHei-Regular}}}}
+\setCJKmainfont{\Han}[AutoFakeBold=1.4]
+\setCJKsansfont{\Han}[AutoFakeBold=1.4]
+\setCJKmonofont{\Han}
+\definecolor{Tone}{HTML}{@@MAIN@@}
+\definecolor{Accent}{HTML}{@@SECOND@@}
+\definecolor{Paper}{HTML}{@@LIGHT@@}
+\definecolor{Coal}{HTML}{24343D}
+\colorlet{Ink}{Tone!66!black}
+\colorlet{Slate}{Coal!85!white}
+\colorlet{Rule}{Tone!40!white}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+\newcommand{\ID}{@@UNIT@@}
+\newcommand{\UnitName}{@@ZH@@}
+\newcommand{\UnitEnglish}{@@EN@@}
+\newcommand{\LabLink}{\href{@@URL@@\#lab}{\textsf{網上實驗室 \, / \, Online lab}}}
+\newcommand{\Stage}{@@STAGE@@}
+\urlstyle{same}

@@ -1,0 +1,6 @@
+\begin{tikzpicture}[font=\sffamily,text=Ink]
+\foreach \x/\t/\v in {0/1/0 s,3/2/1 min,6/3/?,9/4/120 s}{
+\node at (\x,1.25){W1 / \t};
+\node[draw=Tone,fill=Paper!55,minimum width=25mm,minimum height=14mm,font=\Large] at (\x,0){\v};}
+\node at (4.5,-1.3){事件紀錄 / Recorded events};
+\end{tikzpicture}

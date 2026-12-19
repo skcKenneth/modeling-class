@@ -1,0 +1,674 @@
+[
+  {
+    "id": "4.1",
+    "title": [
+      "由收支建立遞推",
+      "From balances to recurrences"
+    ],
+    "lead": [
+      "儲水缸今晨有 40 L，夜間漏去 10%，翌晨補入 5 L。如果改成今晚先補水，明早量度時會相差多少？",
+      "A tank contains 40 L this morning. It loses 10% overnight and receives 5 L next morning. How much would the reading change if we refilled tonight instead?"
+    ],
+    "explore": [
+      "畫三欄，依次填「起點、第一次操作後、第二次操作後」。兩組分別按兩種次序更新兩天，圈出首次分歧。再把補水量改成零，檢查分歧是否仍在。",
+      "Make columns for the start, after action one and after action two. In two groups, use different orders over two days. Circle the first difference. Check again with zero refill."
+    ],
+    "theory": [
+      [
+        "從同一時刻讀數。第 n 天的水量為 $W_n$，起點為 $W_0$。寫 $\\Delta W_n=W_{n+1}-W_n$ 表示一天的淨變化。它等於流入減流出，單位是升。遞推規則加上初值，就能逐步算出整列水量。",
+        "Read at a consistent time. Day n has volume $W_n$, starting from $W_0$. Write $\\Delta W_n=W_{n+1}-W_n$ for the net change over a day. It equals inflow minus outflow in litres. A recurrence and a starting value generate a sequence."
+      ],
+      [
+        "漏水比例為 r，每天補 b 升。先漏後補，$W_{n+1}=W_n-rW_n+b=(1-r)W_n+b$。先補後漏則為 $(1-r)(W_n+b)$。若缸有容量上限，補水當刻便須處理溢出。",
+        "With loss fraction r and refill b litres, loss before refill gives $W_{n+1}=W_n-rW_n+b=(1-r)W_n+b$. Refill before loss gives $(1-r)(W_n+b)$. For a finite tank, account for overflow at the moment of refill."
+      ],
+      [
+        "不知道規則時，把每個期初值與其後的增量配對。若各次減少量近似相同，可試固定減量。若減少量除以期初值近似固定，可試比例衰減。期初為零時不可作此除法。保留另一段資料檢查預測。",
+        "If the rule is unknown, pair each opening amount with its next increment. Similar absolute losses suggest constant loss. Similar ratios of loss to positive starting volume suggest proportional loss. Never divide by a zero starting value. Reserve a new interval for checking forecasts."
+      ],
+      [
+        "同樣的次序出現在分期付款。以模擬點數為單位，欠款 $B_n$ 先增加利息 $iB_n$，再付最多 P 點。更新為 $B_{n+1}=\\max(0,(1+i)B_n-P)$。最後一期的實付金額不能超過當期本息。",
+        "The same timing matters in instalments. For a simulated balance of $B_n$ points, add interest $iB_n$ and then pay at most P. The new balance is $B_{n+1}=\\max(0,(1+i)B_n-P)$. The last payment cannot exceed the amount then owed."
+      ],
+      [
+        "延伸到日常習慣的記錄，可把每週增加量估作 $a-bx_n$，其中 $x_n$ 是當週練習時數。以留出的星期檢查差分規則，並留意考試週等條件會改變。",
+        "As an extension, model the weekly change in practice time by $a-bx_n$, where $x_n$ is hours of practice this week. Check the rule on held-out weeks and watch for changing conditions such as exams."
+      ]
+    ],
+    "proof": [
+      [
+        "若不溢出且 $0\\le r\\le1$，兩種次序的下一次讀數相減，得到 $(1-r)W_n+b-(1-r)(W_n+b)=rb$。差額剛好是新補的水在夜間可能漏掉的部分。",
+        "Without overflow and with $0\\le r\\le1$, subtract the two next readings. The difference $(1-r)W_n+b-(1-r)(W_n+b)=rb$ is the part of the new refill that could leak overnight."
+      ],
+      [
+        "沖洗時容器固定留下 $h>0$ 升水，加入 $v\\ge0$ 升清水混勻，再排至 h 升。若原有污漬量為 $m_n$，每升含 $m_n/(h+v)$，故留下 $m_{n+1}=m_nh/(h+v)$。每次用相同 v，連乘 n 次得 $m_n=m_0(h/(h+v))^n$。",
+        "A rinse leaves $h>0$ litres in the tub. Add $v\\ge0$ litres of clean water, mix and drain to h litres again. From an initial residue mass $m_n$, each litre carries $m_n/(h+v)$, leaving $m_{n+1}=m_nh/(h+v)$. With the same v every time, repeated multiplication gives $m_n=m_0(h/(h+v))^n$."
+      ]
+    ],
+    "concepts": [
+      {
+        "name": [
+          "更新次序",
+          "Order of updates"
+        ],
+        "example": [
+          "從 40 L 開始，先漏後補得 36 + 5 = 41 L，次日得 41.9 L。先補後漏得 45 × 0.9 = 40.5 L，次日得 40.95 L。首日相差 0.5 L，正好是 5 L 的 10%。",
+          "From 40 L, loss first gives 36 + 5 = 41 L and then 41.9 L. Refilling first gives 45 × 0.9 = 40.5 L and then 40.95 L. The first gap of 0.5 L equals 10% of 5 L."
+        ],
+        "now": {
+          "prompt": [
+            "起初 24 L，每晚漏 25%，每日補 8 L。無上限。按兩種次序各計兩天，指出哪一步導致首日差額。",
+            "Start with 24 L, losing 25% nightly and adding 8 L daily without a cap. Compute two days in each order and explain the first gap."
+          ],
+          "hint": [
+            "把每天補的水用另一種顏色標記。",
+            "Mark new water in a second colour."
+          ]
+        },
+        "later": {
+          "prompt": [
+            "模擬帳戶欠 100 點。每期先收 10% 利息再還最多 60 點，沒有其他費用。首兩期實付多少？還欠多少？",
+            "A simulated account owes 100 points. Interest of 10% precedes a payment of at most 60 points each period. With no fees, find both payments and closing balances."
+          ],
+          "hint": [
+            "分開寫應付本息和實際付款。",
+            "Separate the amount due from the payment."
+          ]
+        },
+        "repair": {
+          "prompt": [
+            "有 30 L，只漏 20% 而不補。下一次讀數和淨變化各是多少？",
+            "Start with 30 L. Lose 20% without a refill. Give the next reading and net change."
+          ],
+          "hint": [
+            "淨變化有正負號。",
+            "Net changes have signs."
+          ]
+        },
+        "stretch": {
+          "prompt": [
+            "初值 19 L、容量 20 L、補 5 L、漏 20%。各按兩種次序算一步及溢出量。為何差額可能有別於 rb？",
+            "Start at 19 L in a 20 L tank, add 5 L and lose 20%. Compute one step and overflow in each order. Why can the gap differ from rb?"
+          ],
+          "hint": [
+            "容量限制在入水時生效。",
+            "Apply the cap when adding water."
+          ]
+        }
+      },
+      {
+        "name": [
+          "從讀數估計規則",
+          "Infer a rule from readings"
+        ],
+        "example": [
+          "沒有流入，讀數依次為 80、60、45 L。減少量由 20 變 15 L，兩次都是期初的四分之一。按固定首日減量預測下一次為 25 L，按比例預測為 33.75 L。要用新讀數作判斷。",
+          "With no inflow, readings of 80, 60 and 45 L imply losses of 20 and 15 L, both one quarter of the opening value. Reusing the first absolute loss predicts 25 L next. Reusing the fraction predicts 33.75 L. Seek a new reading to decide."
+        ],
+        "now": {
+          "prompt": [
+            "無流入，前三次讀數 100、80、64 L。用首段分別估計固定減量和固定比例。用第二次讀數預測第三次，計算觀察減預測的殘差。",
+            "With no inflow, readings are 100, 80 and 64 L. Estimate a fixed loss and a fixed fraction from the first interval. Use the second reading to predict the third and compute observed minus predicted."
+          ],
+          "hint": [
+            "最後一項只用作檢查。",
+            "Reserve the last reading for testing."
+          ]
+        },
+        "later": {
+          "prompt": [
+            "一部裝置每小時的剩餘電量由 60 降至 54，再到 48 單位。只按首小時擬合兩種衰減，哪種較能預測 48？",
+            "A device has 60, 54 and 48 energy units at hourly checks. Fit both loss rules on the first hour only. Which better predicts 48?"
+          ],
+          "hint": [
+            "比較兩個絕對誤差。",
+            "Compare absolute errors."
+          ]
+        },
+        "repair": {
+          "prompt": [
+            "讀數由 12 降至 9。求增量及損失比例。",
+            "A reading drops from 12 to 9. Find the increment and the fraction lost."
+          ],
+          "hint": [
+            "比例以起點為分母。",
+            "Use the starting value below the fraction bar."
+          ]
+        },
+        "stretch": {
+          "prompt": [
+            "每次沖洗後留下 2 L。原有 90 g 可溶污漬，混合均勻。比較 8 L 一次沖洗與 4 L 兩次，並證明若分兩次共用 8 L，平分留下最少污漬。",
+            "A tub retains 2 L after each rinse, initially with 90 g of soluble residue. Compare one 8 L rinse with two 4 L rinses under perfect mixing. Prove that splitting 8 L equally minimises residue over two rinses."
+          ],
+          "hint": [
+            "設首輪用 x 升，把兩個分母乘起來。",
+            "Let the first rinse use x litres. Multiply the denominators."
+          ]
+        }
+      }
+    ],
+    "capstone": {
+      "prompt": [
+        "校園儲水試驗中，三次獨立的過夜讀數（入夜、清晨補水前，單位 L）為 (40,32)、(20,16)、(30,24)。用第一組建立固定及比例損失模型，另兩組驗證。現從 30 L 開始，連續三夜先漏後補，每晨固定補 4、6 或 8 L，無上限。選最省水且三次補後均不少於 28 L 的方案。若比例損失增至 25% 呢？交預測表和建議。模擬數據。",
+        "Three separate overnight tests give evening and pre-refill morning volumes (40,32), (20,16), (30,24) L. Fit constant and fractional losses on the first test. Validate on the other two. Start at 30 L and lose water before each morning refill for three nights. Add the same 4, 6 or 8 L daily without a cap. Minimise refill while keeping all three post-refill readings at least 28 L. Test a 25% loss rate too. Submit forecasts and advice. Simulated data."
+      ],
+      "hint": [
+        "先用同一批測試比較誤差，再比較供水方案。",
+        "Compare errors on identical tests before comparing refill plans."
+      ]
+    },
+    "code": "def update(w, b, r):\n    return (1 - r) * w + b\n\nw = 40\nfor day in range(8):\n    print(\"xy\", day, round(w, 4))\n    w = update(w, 5, 0.1)",
+    "lab": [
+      "圖的橫軸是天數，縱軸是升。range(8) 依次供應 0 至 7，先印初值，再更新。手算首兩步後執行。把初值改為 60，延長到 40 天。兩次讀數朝哪個數靠近？",
+      "The horizontal axis is days, the vertical axis litres. range(8) gives 0 to 7. Print the start before updating. Calculate two steps by hand, then run. Try a start of 60 and extend to 40 days. What value do the readings approach?"
+    ],
+    "check": [
+      "我能指定量度時刻、說明增量符號，並用未參與估計的讀數比較兩條規則。",
+      "I can state the observation time, explain the sign of an increment and test two rules on readings held out from estimation."
+    ]
+  },
+  {
+    "id": "4.2",
+    "title": [
+      "平衡點與長期行為",
+      "Equilibrium and long-run behaviour"
+    ],
+    "lead": [
+      "兩個水缸每天都先漏 20%，再補 8 L。一個起初有 10 L，另一個有 70 L。為何一個上升、一個下降，最後卻愈來愈接近？",
+      "Two tanks each lose 20% and then gain 8 L every day. One starts at 10 L and the other at 70 L. Why does one rise and the other fall while they move closer together?"
+    ],
+    "explore": [
+      "兩人各接手一缸。先算兩天，再估第十天。逐日比較兩缸相差多少。換成「昨天比目標高多少，今天就比目標低一半」的價格規則，畫出另一條折線。",
+      "Take one tank per person. Compute two days, then predict day ten. Track the gap between tanks. Now sketch a price rule under which a surplus above target becomes a shortfall of half its size next day."
+    ],
+    "theory": [
+      [
+        "若 $x_{n+1}=ax_n+b$，平衡值 L 是代入後仍得到自身的起點。解 $L=aL+b$，當 $a\\ne1$ 時有 $L=b/(1-a)$。還要檢查 L 有沒有落在容許範圍，例如水量不可為負。",
+        "For $x_{n+1}=ax_n+b$, an equilibrium L is a starting value that reproduces itself. Solve $L=aL+b$ to get $L=b/(1-a)$ when $a\\ne1$. Check whether L is admissible. A volume, for instance, cannot be negative."
+      ],
+      [
+        "以 $e_n=x_n-L$ 表示偏離目標的量。若 $|a|<1$，每步把距離縮小。a 為負時，非零偏差會交替轉向。若 $|a|>1$，只要初值偏離平衡，距離便放大，直至模型的適用界限。",
+        "Measure the deviation by $e_n=x_n-L$. For $|a|<1$, each step shrinks the distance. A negative a makes nonzero deviations alternate in sign. For $|a|>1$, any nonzero deviation grows until the model reaches its limits."
+      ],
+      [
+        "邊界要另看。若 $a=-1$，除平衡外，狀態在兩個值間重複。若 $a=1$，每步加 b。此時 b 為零則任何初值都是平衡，否則沒有平衡。",
+        "Treat boundary cases separately. When $a=-1$, every start except the equilibrium repeats a two-value cycle. When $a=1$, add b each step. If b is zero every start is fixed, otherwise there is no equilibrium."
+      ],
+      [
+        "商品價格有時受上一期影響。若下一期供應量為 $10+p_n$，需求為 $40-2p_{n+1}$，供需相等給出 $p_{n+1}=15-0.5p_n$。上期價高令今期供應多，當期要降價才能全部售出。供需函數只在數量非負時使用。",
+        "Prices may reflect a production lag. If next supply is $10+p_n$ and demand is $40-2p_{n+1}$, equality gives $p_{n+1}=15-0.5p_n$. A high previous price induces more supply, requiring a lower price to sell it all. Use the relations only with nonnegative quantities."
+      ],
+      [
+        "延伸到消息傳播。若每輪讓尚未知悉者中的四分之一收到消息，未收到的人數期望每輪乘 0.75。已知悉者接近全體。若重複接觸同一群人，則要檢查「每輪四分之一」是否合理。",
+        "For an extension to information spread, suppose each round reaches one quarter of those still unaware in expectation. The expected unaware count is multiplied by 0.75. Awareness approaches the whole group. Repeated contact with the same people may undermine this assumption."
+      ]
+    ],
+    "proof": [
+      [
+        "將平衡式從更新式相減，得到 $x_{n+1}-L=a(x_n-L)$。所以 $e_1=ae_0$，$e_2=a^2e_0$。若第 n 步為 $a^ne_0$，再乘 a 就是第 n+1 步。這證明 $x_n=L+a^n(x_0-L)$。",
+        "Subtract the equilibrium equation from the update to get $x_{n+1}-L=a(x_n-L)$. Thus $e_1=ae_0$ and $e_2=a^2e_0$. If step n is $a^ne_0$, multiplying by a yields the next step. This proves $x_n=L+a^n(x_0-L)$."
+      ],
+      [
+        "若 $0<|a|<1$，寫 $1/|a|=1+d$，則 d 為正。展開 $(1+d)^n$ 時保留首兩項，便有 $|a|^n\\le1/(1+nd)$。右方可小至任意指定的正容差。若 a 為零，只要一步便到達 L。",
+        "If $0<|a|<1$, write $1/|a|=1+d$ with positive d. Keeping the first two terms in the expansion of $(1+d)^n$ gives $|a|^n\\le1/(1+nd)$. This bound can be made smaller than any positive tolerance. If a is zero, one step reaches L."
+      ]
+    ],
+    "concepts": [
+      {
+        "name": [
+          "求平衡及預測",
+          "Find and use an equilibrium"
+        ],
+        "example": [
+          "水缸平衡時每天漏去的 20% 恰是 8 L，故 L = 40 L。從 10 開始得 16、20.8。從 70 開始得 64、59.2。到第十天，兩缸分別為 $40\\mp30(0.8)^{10}$，約 36.78 及 43.22 L。",
+          "At balance, a 20% loss is exactly 8 L, so L = 40 L. Starting at 10 gives 16 and 20.8. Starting at 70 gives 64 and 59.2. Day ten values are $40\\mp30(0.8)^{10}$, about 36.78 and 43.22 L."
+        ],
+        "now": {
+          "prompt": [
+            "令 $x_{n+1}=0.75x_n+6$。從 8 和 40 出發，各算兩步，求平衡值和第 n 步公式。",
+            "Let $x_{n+1}=0.75x_n+6$. From 8 and 40 compute two steps each. Find the equilibrium and the formula at step n."
+          ],
+          "hint": [
+            "把平衡值從每個起點扣除。",
+            "Subtract the equilibrium from each start."
+          ]
+        },
+        "later": {
+          "prompt": [
+            "校內有 160 人，開始時有 32 人收到通知。假設每輪新增仍未知悉人數的一半。求第三輪後的知悉人數及長期預測。",
+            "Of 160 students, 32 have seen a notice. Each round reaches half of those still unaware. Find the number aware after three rounds and the long-run prediction."
+          ],
+          "hint": [
+            "先追蹤還未收到的人數。",
+            "Track those still unaware."
+          ]
+        },
+        "repair": {
+          "prompt": [
+            "檢查 20 和 30 哪個是 $x_{n+1}=0.5x_n+10$ 的平衡。",
+            "Test whether 20 or 30 is fixed by $x_{n+1}=0.5x_n+10$."
+          ],
+          "hint": [
+            "把候選數當作初值。",
+            "Use each candidate as the start."
+          ]
+        },
+        "stretch": {
+          "prompt": [
+            "若 $x_{n+1}=0.5x_n+9$，從 50 起步，最早第幾步與平衡相差嚴格小於 1？比較從 10 起步。",
+            "With $x_{n+1}=0.5x_n+9$, when is the distance from equilibrium first strictly below one, starting at 50? Compare with a start at 10."
+          ],
+          "hint": [
+            "等於 1 時仍未達標。",
+            "A distance of exactly one fails."
+          ]
+        }
+      },
+      {
+        "name": [
+          "判斷振盪",
+          "Diagnose oscillations"
+        ],
+        "example": [
+          "上面的市場平衡價是 10。由 18 元開始得 6、12、9。偏差為 8、−4、2、−1，方向交替且大小每次減半。若只看偶數期，容易看漏振盪。",
+          "The market above balances at 10. A start at 18 gives 6, 12 and 9. Deviations 8, −4, 2 and −1 alternate and halve in magnitude. Sampling only even periods can hide the oscillation."
+        ],
+        "now": {
+          "prompt": [
+            "兩條更新規則為 $x_{n+1}=20-x_n$ 及 $x_{n+1}=22-1.2x_n$。由 12 開始，各算兩步，判斷能否回到共同平衡附近並停留得愈來愈近。",
+            "Starting at 12, compute two steps under $x_{n+1}=20-x_n$ and $x_{n+1}=22-1.2x_n$. Do the paths get arbitrarily close to their common equilibrium and stay close?"
+          ],
+          "hint": [
+            "比較每步距離的倍數。",
+            "Compare the factor multiplying distance."
+          ]
+        },
+        "later": {
+          "prompt": [
+            "手動調節燈光，讀數按 $x_{n+1}=x_n+g(50-x_n)$ 更新。從 40 開始，比較 g 取 0.6 與 1.4 的首兩步和長期方向。",
+            "A lamp reading follows $x_{n+1}=x_n+g(50-x_n)$. Compare the first two steps and long-run directions from 40 with g equal to 0.6 or 1.4."
+          ],
+          "hint": [
+            "把 50 從等式兩邊減去。",
+            "Subtract 50 on both sides."
+          ]
+        },
+        "repair": {
+          "prompt": [
+            "偏差由 −6 變成 3。若每步都乘同一常數，下一步偏差是多少？",
+            "A deviation changes from −6 to 3. Assuming a fixed multiplier, find the next deviation."
+          ],
+          "hint": [
+            "保留負號。",
+            "Keep the sign."
+          ]
+        },
+        "stretch": {
+          "prompt": [
+            "對調節規則 $x_{n+1}=x_n+g(L-x_n)$，找出所有使每個初始值都收斂到 L 的實數 g，並核對端點。",
+            "For $x_{n+1}=x_n+g(L-x_n)$, find all real g giving convergence to L from every starting value. Check the endpoints."
+          ],
+          "hint": [
+            "考慮一個非零初始偏差。",
+            "Consider a nonzero initial deviation."
+          ]
+        }
+      }
+    ],
+    "capstone": {
+      "prompt": [
+        "校園攤位試行報價。模擬供應 $6+3p_n$，下一期需求 $56-2p_{n+1}$。由 $p_0=12$ 開始，方案 A 每期選剛好售清的價格，方案 B 取舊價與本期售清價的平均。算四期價格，列出每期供應減需求。要求第 4 期與平衡相差最多 0.1 元，並盡量減少四期供需差的絕對值總和。比較 $p_0=9$ 的結果，說明採用 B 的代價。模型容許小數數量及未滿足需求，不結轉。",
+        "A stall simulates supply $6+3p_n$ and next demand $56-2p_{n+1}$. Start at $p_0=12$. A quotes the clearing price each period. B averages the old and clearing prices. List four prices and supply minus demand. Require a price within 0.1 of equilibrium in period four and minimise the sum of absolute gaps. Repeat from 9 and explain the cost of B. Allow fractional quantities and unmet demand. Nothing carries over."
+      ],
+      "hint": [
+        "用實際報價計算需求，保留未四捨五入的價格。",
+        "Use the actual quote to compute demand. Retain full precision."
+      ]
+    },
+    "code": "def quote(price):\n    return 15 - 0.5 * price\n\nprice = 18\nfor n in range(11):\n    print(\"xy\", n, price)\n    print(\"gap\", price - 10)\n    price = quote(price)",
+    "lab": [
+      "橫軸為期數、縱軸為價格。手算兩步，執行後把起點換成 2 或 10。將折線上的兩個相鄰點與輸出的偏差配對。",
+      "The axes show period and price. Compute two steps, run and try starting at 2 or 10. Match two neighbouring points to their printed deviations."
+    ],
+    "check": [
+      "我能分辨存在平衡與會否接近平衡，能用兩個初值和偏差比檢查長期預測。",
+      "I can separate existence of a fixed point from convergence and test the forecast with two starts and deviation ratios."
+    ]
+  },
+  {
+    "id": "4.3",
+    "title": [
+      "聯立差分與轉移矩陣",
+      "Coupled updates and transition matrices"
+    ],
+    "lead": [
+      "共享單車每天在甲、乙站之間移動。甲站的車有 80% 翌日仍在甲，乙站的車有 60% 留在乙。若甲有 30 輛、乙有 60 輛，明天誰較多？",
+      "Shared bikes move between A and B. Of those at A, 80% stay at A the next day. Of those at B, 60% stay at B. Starting with 30 at A and 60 at B, which station has more tomorrow?"
+    ],
+    "explore": [
+      "畫兩個站和四支箭頭，原地停留也畫一個圈。先按今日所在站分車，填好四個流量才相加。換一位同學先改甲站數再算乙站，看看哪種算法能保留 90 輛。",
+      "Draw two stations and four arrows, including loops for staying. Split today’s bikes by origin. Fill all four flows before adding. Have a partner overwrite A before calculating B. Which method retains 90 bikes?"
+    ],
+    "theory": [
+      [
+        "以一欄兩個數 $x_n=(A_n,B_n)^T$ 代表兩站同一時刻的期望車數。上標 T 把橫寫的數排成直欄。期望可以是小數，意思是同一安排重複多次的平均。實際調車數仍取整數。",
+        "Store expected bike counts at a common time as a column $x_n=(A_n,B_n)^T$. The superscript T turns the horizontal list into a column. A fractional expectation represents an average over repetitions. Actual transfers still use whole bikes."
+      ],
+      [
+        "矩陣是一張有次序的數表。直欄依次代表出發站，橫行代表到達站。$M=\\begin{pmatrix}0.8&0.4\\\\0.2&0.6\\end{pmatrix}$ 把每站的去向寫在同一欄。假設每一天的比例都相同。",
+        "A matrix is an ordered array. Use one column per origin and one row per destination. In $M=\\begin{pmatrix}0.8&0.4\\\\0.2&0.6\\end{pmatrix}$ each column lists the destinations from one station. Assume the same proportions each day."
+      ],
+      [
+        "相乘 $x_{n+1}=Mx_n$ 表示每一橫行的數字乘以舊狀態中相應的數，再相加。甲得 $0.8A_n+0.4B_n$，乙得 $0.2A_n+0.6B_n$。連續做兩次得到 $M(Mx_n)=M^2x_n$，中途不可把新值混入舊值。",
+        "In $x_{n+1}=Mx_n$, multiply the entries of each row by the corresponding old counts and add. A receives $0.8A_n+0.4B_n$ and B receives $0.2A_n+0.6B_n$. Two steps give $M(Mx_n)=M^2x_n$. Keep old and new counts separate."
+      ],
+      [
+        "等級結構要處理進出。例如初級成員 70% 留級、20% 晉升、10% 離開，高級成員 90% 留下。若每期末招入 5 名初級成員，下一期為 $(0.7J+5,0.2J+0.9S)^T$。少去的人數與外來補充量要分開記。",
+        "A class structure may have entries and exits. Suppose 70% of juniors remain, 20% advance and 10% leave. Retain 90% of seniors. With five new juniors at each period end the next state is $(0.7J+5,0.2J+0.9S)^T$. Record departures and recruitment separately."
+      ],
+      [
+        "延伸至年齡結構，第一行可表示各組在一期間產生的新成員，下一行表示有多少幼年個體進入成年組。若有收穫，要指明在繁殖之前或之後扣除。此時一欄可同時計入存活者和新成員，欄和可以超過 1。",
+        "In an age model, the first row can count new members produced by each group. The next row counts young individuals entering adulthood. Specify whether harvesting precedes or follows reproduction. A column can count survivors and new members together, so its sum can exceed one."
+      ]
+    ],
+    "proof": [
+      [
+        "設從甲轉去乙的比例為 p，從乙轉去甲的比例為 q。兩站下一期合計 $(1-p)A+qB+pA+(1-q)B=A+B$。每一欄加起來都是 1，正是每輛車有一個去向的代數寫法。",
+        "Let p be the fraction moving A to B and q the fraction moving B to A. Adding the next counts gives $(1-p)A+qB+pA+(1-q)B=A+B$. Each column sums to one because every bike has a destination."
+      ],
+      [
+        "若總數為 N，代入 $B_n=N-A_n$ 得 $A_{n+1}=qN+(1-p-q)A_n$。當 $p+q>0$，平衡為 $A^*=qN/(p+q)$。非零平衡向量方向和大小都不變，是特徵值 1 的特徵向量。只有 $|1-p-q|<1$ 才保證每種同總數的初始分佈都趨向此平衡（$N>0$）。",
+        "For total N, substitute $B_n=N-A_n$ to get $A_{n+1}=qN+(1-p-q)A_n$. When $p+q>0$, equilibrium has $A^*=qN/(p+q)$. A nonzero fixed vector is an eigenvector with eigenvalue one. For $N>0$, convergence from every split of this total requires $|1-p-q|<1$."
+      ]
+    ],
+    "concepts": [
+      {
+        "name": [
+          "守恆與同時更新",
+          "Conservation and simultaneous updates"
+        ],
+        "example": [
+          "甲收到 24 + 24 = 48 輛，乙收到 6 + 36 = 42 輛。第二天甲有 38.4 + 16.8 = 55.2，乙有 34.8。平衡時 0.2A = 0.4B 且 A+B = 90，故平衡是 (60,30)。",
+          "A gets 24 + 24 = 48 bikes. B gets 6 + 36 = 42. Day two gives A 38.4 + 16.8 = 55.2 and B 34.8. At balance 0.2A = 0.4B and A+B = 90, giving (60,30)."
+        ],
+        "now": {
+          "prompt": [
+            "沿用甲留 80%、乙留 60% 的規則，從 (70,20) 算兩天，核對總量，再判斷哪一站從平衡以上開始。",
+            "Keep 80% at A and 60% at B. Starting at (70,20), compute two days, check totals and identify the station that starts above equilibrium."
+          ],
+          "hint": [
+            "把原地保留和外站轉入分兩欄寫。",
+            "Separate retained and incoming bikes."
+          ]
+        },
+        "later": {
+          "prompt": [
+            "兩間自修室有 60 人及 40 人。每輪首室有四分之一人轉到另一室，次室有一半轉回。求下一輪和長期平均分佈，並指出是否振盪。",
+            "Two study rooms hold 60 and 40 people. One quarter of room one moves to room two per round, and half of room two moves back. Find the next and long-run expected counts. Do they oscillate?"
+          ],
+          "hint": [
+            "先畫方向，再用總人數消去一個未知量。",
+            "Draw the directions and use the total to eliminate one unknown."
+          ]
+        },
+        "repair": {
+          "prompt": [
+            "只有甲、乙兩站，無流失。一位同學把從甲站出發的兩個去向寫成 0.65 和 0.25。若甲保留率 0.65 正確，應改甚麼？",
+            "Only A and B exist and no bikes leave. Someone writes the two fractions from A as 0.65 and 0.25. If 0.65 correctly gives retention, what must change?"
+          ],
+          "hint": [
+            "先檢查直欄和。",
+            "Check the column sum."
+          ]
+        },
+        "stretch": {
+          "prompt": [
+            "若每輪兩站所有車互換，由 (10,30) 起步。是否存在平衡分佈？是否收斂？說明守恆為何不足以保證收斂。",
+            "If all bikes swap stations each round, start at (10,30). Does a fixed split exist? Does the sequence converge? Explain why conservation is insufficient."
+          ],
+          "hint": [
+            "列出一個週期並找偏差倍數。",
+            "Write one cycle and identify the deviation factor."
+          ]
+        }
+      },
+      {
+        "name": [
+          "開放系統與分組",
+          "Open systems and classes"
+        ],
+        "example": [
+          "若有 40 位初級及 20 位高級成員，依上述晉升規則，下一期初級有 28 + 5 = 33，高級有 8 + 18 = 26。合計 59，亦等於原有 60 減 6 名離開者再加 5 名新成員。",
+          "With 40 juniors and 20 seniors, the promotion rule above gives 28 + 5 = 33 juniors and 8 + 18 = 26 seniors next period. Their total of 59 also equals 60 minus six departures plus five recruits."
+        ],
+        "now": {
+          "prompt": [
+            "沿用晉升規則。起初初級 30、高級 20。若想下一期總數仍為 50，期末要招入多少初級新成員？兩組各有多少人？",
+            "Use the promotion rule with 30 juniors and 20 seniors. How many juniors must join at period end to retain a total of 50? Give the new class sizes."
+          ],
+          "hint": [
+            "晉升會否令總人數減少？",
+            "Does promotion reduce the total?"
+          ]
+        },
+        "later": {
+          "prompt": [
+            "果園有幼樹 20、成年樹 40。每年每株舊成年樹平均新增 0.5 株幼樹，幼樹 60% 長成，舊成年樹 90% 存留，其餘退出。求下一年兩組期望量和總數變化。",
+            "An orchard has 20 young and 40 mature trees. Each old mature tree generates 0.5 new young trees on average each year. Of the young 60% mature, and 90% of the old mature trees stay. Others exit. Give next year’s expected counts and total change."
+          ],
+          "hint": [
+            "新幼樹只從期初成年組計算。",
+            "Use the opening mature group to compute new young trees."
+          ]
+        },
+        "repair": {
+          "prompt": [
+            "原有 50 人，晉升 6 人，離開 4 人，新招 3 人。求期末總數。",
+            "The group starts with 50. Six advance, four leave and three join. Give the closing total."
+          ],
+          "hint": [
+            "同一人在兩組間移動，只計一次。",
+            "Count a member moving between groups only once."
+          ]
+        },
+        "stretch": {
+          "prompt": [
+            "沿用果園設定，另採伐舊成年樹 10 株。比較「先採伐再繁殖」和「先繁殖再採伐」。兩種均在採伐後才計算剩餘舊樹的 90% 存留。下一年總數相差多少？",
+            "Use the orchard setting and remove ten old mature trees. Compare harvesting before and after reproduction. In both cases apply 90% retention to the old trees left after harvest. How far apart are next year’s totals?"
+          ],
+          "hint": [
+            "分開計算出生量及存留量。",
+            "Separate new growth from retention."
+          ]
+        }
+      }
+    ],
+    "capstone": {
+      "prompt": [
+        "甲、乙站初有 90、10 輛單車。現在可把 0、10 或 20 輛由甲送到乙。此後每天甲的車有 20% 去乙，乙的車有 30% 去甲，其餘留在原站。要求第 1、2 天末乙站期望數均至少 32，調車愈少愈好。比較用平衡分佈代替兩天預測與逐日轉移。若乙轉甲改為 20% 呢？以表格給出決策及風險。數據為模擬。",
+        "A and B start with 90 and 10 bikes. Transfer 0, 10 or 20 from A to B now. Each day 20% at A move to B and 30% at B move to A. Others stay. Minimise transfers while the expected count at B is at least 32 at the end of each of days one and two. Compare using equilibrium for both days with daily transitions. Test a B-to-A rate of 20%. Tabulate the decision and risks. Data are simulated."
+      ],
+      "hint": [
+        "調車改變初始分佈，先檢查它是否改變總數。",
+        "Check whether the initial transfer changes the total."
+      ]
+    },
+    "code": "def move(a, b):\n    return 0.8*a + 0.4*b, 0.2*a + 0.6*b\n\na, b = 30, 60\nfor day in range(11):\n    print(\"xy\", day, round(a, 4))\n    print(\"B\", round(b, 4), \"sum\", round(a + b, 4))\n    a, b = move(a, b)",
+    "lab": [
+      "橫軸是天數，縱軸是甲站期望車數。函式同時回傳兩個結果，逗號左右分別存入 a、b。先核對前兩天，再把初值換成 (90,0) 和 (0,90)，比較長期結果。只在輸出時四捨五入。",
+      "Plot expected A counts against day. The function returns two values together, assigned to a and b. Check the first two days and then try (90,0) and (0,90). Compare long-run results. Round only at output."
+    ],
+    "check": [
+      "我能從箭頭寫出矩陣，分清新舊狀態，指出哪些組別守恆，並解釋短期需要與平衡預測的分別。",
+      "I can turn arrows into a matrix, separate old and new states, check conservation and distinguish short-term needs from equilibrium."
+    ]
+  },
+  {
+    "id": "4.4",
+    "title": [
+      "線性方程組與反推",
+      "Solving linear systems and working backwards"
+    ],
+    "lead": [
+      "義賣結束後只留下兩個總數，有 30 件商品共售 114 元。每件售 3 元或 5 元。能否還原每款件數？如果兩款都售 4 元，收據又能告訴你甚麼？",
+      "A sale leaves two totals, 30 items and revenue of 114. Items cost either 3 or 5 each. Can you reconstruct the counts? If both prices were 4, what could the receipt reveal?"
+    ],
+    "explore": [
+      "用 30 枚棋子模擬。先當全部售 3 元，每次把一件改成 5 元，記下總件數和收入怎樣變。換用兩個相同售價，再嘗試從收入猜測分配。",
+      "Use 30 counters. Begin with all at 3. Switch one at a time to 5 and record changes in count and revenue. With equal prices, try to infer the split from revenue again."
+    ],
+    "theory": [
+      [
+        "令 x、y 分別代表兩款件數。每件貢獻一件貨品，但對收入的貢獻不同，所以 $x+y=30$ 及 $3x+5y=114$。兩個未知量都是非負整數。從件數算收入是正向，從收入找件數是反推。",
+        "Let x and y count the two items. Each contributes one to the count, but their revenues differ, so $x+y=30$ and $3x+5y=114$. Both counts must be nonnegative integers. Computing revenue from counts goes forward. Inferring counts goes backwards."
+      ],
+      [
+        "把係數排成矩陣 $A=\\begin{pmatrix}1&1\\\\3&5\\end{pmatrix}$。兩個觀察值組成 $b=(30,114)^T$。方程組 $A(x,y)^T=b$ 的第一行以件為單位，第二行以元為單位。每個候選解都要代回兩行。",
+        "Arrange coefficients as $A=\\begin{pmatrix}1&1\\\\3&5\\end{pmatrix}$. The observations form $b=(30,114)^T$. In $A(x,y)^T=b$ the first row counts items and the second measures revenue. Substitute any proposed solution back into both rows."
+      ],
+      [
+        "若兩行資料重複，第二行可能沒有提供新限制。若兩行互相矛盾，先查單位、四捨五入及資料來源。若量度有誤差，保留與觀察範圍相符的所有解，檢查它們是否支持同一決定。",
+        "A duplicate row may add no restriction. If rows disagree, inspect units, rounding and sources. With measurement error, retain all solutions consistent with the observation ranges and check whether they support the same decision."
+      ],
+      [
+        "延伸到物品交換。若兩支筆可換三本簿，兩者的單位價值 u、v 滿足 $2u=3v$。把所有價值同乘一個正數，交換關係不變。要得到具體數值，可指定一本簿的價值為一個單位。",
+        "In a barter example, two pens trade for three notebooks. Unit values u and v obey $2u=3v$. Multiplying all values by the same positive factor preserves the trade. Assigning one unit of value to a notebook fixes the scale."
+      ],
+      [
+        "另一個延伸是用路徑總和重建圖像。假設光線經過兩個格子，路徑長度分別為 a、b，量到的是 $ax+by$。若兩次都沿同一方向、同一條路徑重複量度，較難分辨兩格。改變路徑可提供新限制。",
+        "Another application reconstructs an image from path sums. Suppose a ray crosses two cells along lengths a and b. The reading is modelled by $ax+by$. Repeated readings along the same path have trouble separating the cells. A different path may add a constraint."
+      ]
+    ],
+    "proof": [
+      [
+        "已知 $x+y=N$、$ax+by=T$，第二行減去第一行的 a 倍，得到 $(b-a)y=T-aN$。將減去的行加回便復原，故沒有改變解集。若 $a\\ne b$，便得唯一實數解 $y=(T-aN)/(b-a)$ 和 $x=N-y$。",
+        "Given $x+y=N$ and $ax+by=T$, subtract a times the first row from the second to obtain $(b-a)y=T-aN$. Adding back the removed row reverses the operation, preserving the solution set. If $a\\ne b$, the unique real solution is $y=(T-aN)/(b-a)$ and $x=N-y$."
+      ],
+      [
+        "當 a = b，若 T = aN，所有符合總量的分配都通過，否則無解。當 a 和 b 很接近且 N 準確，T 改變 $\\delta$ 會令 y 改變 $\\delta/(b-a)$。即使代回方程吻合，小量度誤差仍可造成大偏差。",
+        "If a = b and T = aN, every split of the total passes. Otherwise for a = b there is no solution. When a and b nearly agree and N is exact, a change $\\delta$ in T changes y by $\\delta/(b-a)$. Even an exact fit can be very sensitive to measurement error."
+      ]
+    ],
+    "concepts": [
+      {
+        "name": [
+          "消元與可行性",
+          "Elimination and feasibility"
+        ],
+        "example": [
+          "義賣全部按 3 元計共 90 元，實收多 24 元。每換一件多 2 元，所以 y = 24/2 = 12，x = 18。核對 18+12 = 30，54+60 = 114。若收入是 115 元，推算 y = 12.5，便沒有符合整數件數的解。",
+          "Pricing every item at 3 gives 90, leaving 24 to explain. Each switch adds 2, so y = 24/2 = 12 and x = 18. Check 18+12 = 30 and 54+60 = 114. Revenue 115 would give y = 12.5, incompatible with whole items."
+        ],
+        "now": {
+          "prompt": [
+            "售出 26 張票，票價為 4 元和 7 元，收入 146 元。求兩款件數並代回核對。若收據少記 1 元，整數條件如何揭穿問題？",
+            "Sell 26 tickets at 4 or 7 for a total of 146. Find the counts and verify them. If the receipt underreports by one, how does integrality expose it?"
+          ],
+          "hint": [
+            "先算全買低價票的金額。",
+            "Price every ticket at the lower fare."
+          ]
+        },
+        "later": {
+          "prompt": [
+            "兩款盒子每箱分別裝 6 件和 9 件。共 17 箱，合計 126 件。貨單沒有寫每款箱數，請還原並用另一條計算核對。",
+            "Boxes hold six or nine pieces. The shipment has 17 boxes and 126 pieces. Reconstruct the counts and check them with another calculation."
+          ],
+          "hint": [
+            "可分別由全是小箱和全是大箱開始。",
+            "Try starting with all small or all large."
+          ]
+        },
+        "repair": {
+          "prompt": [
+            "若 $x+y=8$ 且 $2x+3y=19$，消去 x 後剩下甚麼？求 x 和 y。",
+            "If $x+y=8$ and $2x+3y=19$, what remains after eliminating x? Find both counts."
+          ],
+          "hint": [
+            "找第一行應乘的數。",
+            "Choose a multiplier for row one."
+          ]
+        },
+        "stretch": {
+          "prompt": [
+            "市集可以用 2 支筆換 3 本簿、4 本簿換 1 個筆袋。若只知道以上關係，價值是否唯一？若一個筆袋值 12 點，求每支筆和每本簿的點數。",
+            "At a market two pens trade for three notebooks, and four notebooks for a case. Are unit values unique from these relations? If a case is worth 12 points, find the other unit values."
+          ],
+          "hint": [
+            "試把可行的價值全部加倍。",
+            "Try doubling all feasible values."
+          ]
+        }
+      },
+      {
+        "name": [
+          "穩定性與新量度",
+          "Stability and new measurements"
+        ],
+        "example": [
+          "兩格亮度和為 10。若 $x+1.02y=10.08$，由相減得 y = 4，x = 6。若第二個讀數改為 10.10，則 y = 5。換用 $x+2y$ 作量度，讀數誤差 0.02 只引起 y 改變 0.02。",
+          "Two intensities sum to 10. With $x+1.02y=10.08$, subtraction gives y = 4 and x = 6. Changing the reading to 10.10 gives y = 5. Using $x+2y$ instead, an error of 0.02 changes y by just 0.02."
+        ],
+        "now": {
+          "prompt": [
+            "已知 $x+y=20$，$x+1.05y$ 的讀數為 20.5，絕對誤差最多 0.1。求兩個非負實數的可能範圍，並說明 x、y 能否同時取各自最大值。",
+            "Given $x+y=20$, the reading for $x+1.05y$ is 20.5 with absolute error at most 0.1. Find the possible ranges of both nonnegative real values. Can both reach their maxima together?"
+          ],
+          "hint": [
+            "對量度區間的兩端分別消元。",
+            "Eliminate at each endpoint."
+          ]
+        },
+        "later": {
+          "prompt": [
+            "兩堆貨物共 40 箱。秤 A 的模型為 $3x+3.2y$，秤 B 為 $3x+5y$，誤差上限同為 0.4 kg。忽略整數限制，各自最多令 y 偏差多少箱？會選哪個量度？",
+            "Two stacks total 40 boxes. Scale A measures $3x+3.2y$ and scale B measures $3x+5y$, both with at most 0.4 kg error. Ignoring integrality, bound the error in y for each. Which reading would you use?"
+          ],
+          "hint": [
+            "比較兩款箱的係數差。",
+            "Compare coefficient gaps."
+          ]
+        },
+        "repair": {
+          "prompt": [
+            "非負整數滿足 $x+y=6$。另知 $2x+2y=12$ 是否有助確定 x？若右方是 13 呢？",
+            "Nonnegative integers satisfy $x+y=6$. Does $2x+2y=12$ determine x? What if the right side is 13?"
+          ],
+          "hint": [
+            "把第一行乘二。",
+            "Double row one."
+          ]
+        },
+        "stretch": {
+          "prompt": [
+            "圖像有兩格，亮度為非負實數 x、y。已知 $x+y=8$，可選量度 $2x+2y$ 或 $2x+3y$。哪一個能額外分辨兩格？若該讀數為 19，誤差上限為 0.2，能否確認 y 小於 3.1？",
+            "An image has nonnegative intensities x and y with $x+y=8$. Choose a measurement of $2x+2y$ or $2x+3y$. Which separates the cells? If it reads 19 with error at most 0.2, can you confirm y is below 3.1?"
+          ],
+          "hint": [
+            "找出不同亮度分配能否給出相同讀數。",
+            "Test whether different splits give identical readings."
+          ]
+        }
+      }
+    ],
+    "capstone": {
+      "prompt": [
+        "倉庫共有 50 箱，兩種箱數 x、y 是非負整數。模擬讀數 A 對應 $2x+2.1y$，顯示 103 kg，讀數 B 對應 $x+2y$，顯示 79 kg。兩讀數各自的絕對誤差最多 1 kg。要保證 y 至少 28 箱。先把 A 當準確值反推並用 B 驗證，再依次以 A 的誤差範圍及兩個範圍求所有可行配對。若只有 B 的誤差上限增至 3 kg，應怎樣向倉庫報告？",
+        "A warehouse has 50 boxes in nonnegative integer counts x and y. Simulated reading A for $2x+2.1y$ is 103 kg and B for $x+2y$ is 79 kg. Each absolute error is at most 1 kg. Can the warehouse guarantee at least 28 boxes of type y? First treat A as exact and check against B. Then find all pairs allowed by A’s interval alone and by both intervals. Repeat with only B’s bound widened to 3 kg. Advise the warehouse."
+      ],
+      "hint": [
+        "列出每個 y 對應的 x 和兩個殘差，保留同時通過的配對。",
+        "List x and both residuals for each y. Keep pairs passing both checks."
+      ]
+    },
+    "code": "N = 30\na, b = 3, 5\nfor T in [114, 115]:\n    feasible = []\n    for y in range(N + 1):\n        x = N - y\n        if a*x + b*y == T:\n            feasible.append((x, y))\n    print(\"total\", T, \"pairs\", feasible)",
+    "lab": [
+      "空清單記為 []。range(N + 1) 由 0 試到 N，append 把通過核對的一對數加到清單。先預測兩次輸出，再把 a 和 b 同改成 4，將收入清單改為 [120, 121]。哪次會列出最多配對？",
+      "An empty list is []. The loop range(N + 1) tries 0 through N. The append method records a passing pair. Predict both outputs, then set a and b to 4 and try revenues [120, 121]. Which case lists the most pairs?"
+    ],
+    "check": [
+      "我能逐步消元、檢查可行解的單位和範圍，亦能找出量度誤差如何改變決策。",
+      "I can eliminate step by step, verify units and feasibility, and show how measurement error changes a decision."
+    ]
+  }
+]

@@ -1,0 +1,89 @@
+{
+  "3.1": {
+    "predict": [
+      "W1 的四筆計時還缺一筆。若漏記者可能等了 0 至 180 秒，預測哪個秒數會令四人的平均剛好等於已記錄者的平均。",
+      "W1 still lacks one of four readings. Suppose the missing wait lies between 0 and 180 seconds. Predict the value that makes the full mean equal the recorded mean."
+    ],
+    "baseline": [
+      "原程式印出 `seconds 180 records 3` 和 `mean 60.0`。已記錄的零照計一人。現在保留 W1 的第三行為未知，另用一張假設清單逐項試算。",
+      "The original output is `seconds 180 records 3` and `mean 60.0`. The recorded zero counts as one person. Leave row three of W1 unknown and try candidate values in a separate list."
+    ],
+    "control": "# 模擬計時卡與假設界限，單位為秒 / Simulated card and assumed bounds in seconds\nraw_waits = [0, 60, None, 120]\nlower_s = 0\nupper_s = 180\nassert len(raw_waits) == 4 and raw_waits.count(None) == 1\nassert all(x is None or 0 <= x <= 600 for x in raw_waits)\nassert 0 <= lower_s < upper_s <= 600",
+    "change": [
+      "假設找到另一張紀錄，顯示漏記者至少等了 90 秒。先猜兩條線會否相交，再把 `lower_s` 設為 90，保留原始輸入。",
+      "Suppose a separate log shows a wait of at least 90 seconds. Predict whether the curves will cross, then set `lower_s` to 90 and leave the original data unchanged."
+    ],
+    "compute": "# 每個候選都另計全組平均 / Compute a fresh full mean for every candidate\nrecorded = [v for v in raw_waits if v is not None]\nobserved_mean = sum(recorded) / len(recorded)\ncandidates = [lower_s + (upper_s - lower_s)*i/12 for i in range(13)]\nfull_means = []\nfor trial in candidates:\n    group = [trial if v is None else v for v in raw_waits]\n    result = sum(group) / len(group)\n    full_means.append(result)\n    # 用平均差核對 / Independently check the change in mean\n    assert abs((result - observed_mean) - (trial - observed_mean)/4) < 1e-9\nassert raw_waits.count(None) == 1\nprint(\"已知平均 / Recorded mean (s)\", observed_mean)\nprint(\"全組兩端 / Full mean bounds (s)\", full_means[0], full_means[-1])",
+    "plot": "ax.plot(candidates, full_means, **series(0), label=\"Full group\")\nax.plot(candidates, [observed_mean]*len(candidates), **series(1), label=\"Recorded only\")\nax.set(xlabel=\"Assumed missing wait (s)\", ylabel=\"Mean wait (s)\")\nax.legend(ncol=2, loc=\"upper center\", bbox_to_anchor=(0.5, 1.18))",
+    "interpret": [
+      "水平線為已知平均 60 秒。斜線由 45 升至 90 秒，在假設漏記 60 秒時與水平線相交。橫軸每增加 4 秒，全組平均增 1 秒。這個範圍依賴上、下界，沒有提供每個情境的機會。",
+      "The horizontal line is the recorded mean of 60 s. The rising line runs from 45 to 90 s and crosses it at a missing wait of 60 s. Every four seconds added horizontally raises the full mean by one second. The bounds give no probabilities for the scenarios."
+    ],
+    "pitfall": [
+      "`if v is not None` 會保留零。`trial` 只在新清單 `group` 取代空白。若第一輪就把數字寫回 `raw_waits`，後面各輪可能一直沿用首個假設。",
+      "The condition `if v is not None` keeps zero. The candidate `trial` replaces the blank only in `group`. Writing a value back into `raw_waits` on the first pass could force every later trial to reuse the first assumption."
+    ],
+    "challenge": [
+      "恢復原來的界限，把最後一筆由 120 改成 150 秒，註明這是情境測試。兩條線分別上移多少秒？用兩個分母解釋。",
+      "Restore the bounds, change the final reading from 120 to 150 seconds and label this as a scenario test. How far does each line move up? Explain using the two denominators."
+    ]
+  },
+  "3.2": {
+    "predict": [
+      "三分鐘依次到達 5、1、4 人。現行每分鐘可服務 3 人。把第二分鐘的一個名額移到第一分鐘，預測隊長峰值和最後餘量分別怎樣改變。",
+      "Arrivals are 5, 1 and 4 people over three minutes. Current capacity is three per minute. Move one place from minute two to minute one. Predict the peak and final queue lengths."
+    ],
+    "baseline": [
+      "原程式中，書本與文具的原開支合計 100 元，調價後 `cost 104.0`、`growth (%) 4.0`。原來固定購買數量來比較價格。這次轉到同課的排班例，固定總服務名額來比較時機。",
+      "The original basket starts at 100 and prints `cost 104.0` and `growth (%) 4.0` after repricing. It fixes quantities to compare prices. The staffing example from the same lesson fixes total capacity to compare timing."
+    ],
+    "control": "# 先到達，再服務。轉移第二分鐘的名額 / Arrivals first. Move places from minute two.\narrivals = [5, 1, 4]\nshift_slots = 1\nassert len(arrivals) == 3 and sum(arrivals) == 10\nassert all(isinstance(a, int) and a >= 0 for a in arrivals)\nassert isinstance(shift_slots, int) and 0 <= shift_slots <= 3",
+    "change": [
+      "把 `shift_slots` 由 1 改成 3。先寫下每分鐘的新容量，估計第一分鐘有沒有未用名額，然後核對最後餘量。",
+      "Change `shift_slots` from 1 to 3. Write the new capacity for each minute, predict unused capacity in minute one and check the final backlog."
+    ],
+    "compute": "# 兩種排班重播相同到達序列 / Replay identical arrivals for both schedules\nstandard = [3, 3, 3]\nrevised = [3 + shift_slots, 3 - shift_slots, 3]\nassert sum(standard) == sum(revised) == 9\ndef replay(slots):\n    queue = [0]\n    served = 0\n    for a, capacity in zip(arrivals, slots):\n        available = queue[-1] + a\n        served += min(available, capacity)\n        queue.append(max(0, available - capacity))\n    # 到達人數等於已服務加餘下 / Conserve people\n    assert sum(arrivals) == served + queue[-1]\n    return queue\n\noriginal_path = replay(standard)\nnew_path = replay(revised)\nfor name, path in [(\"原來 / Original\", original_path), (\"調動 / Revised\", new_path)]:\n    print(name, \"峰值 / Peak\", max(path), \"餘下 / Left\", path[-1])",
+    "plot": "minutes = [0, 1, 2, 3]\nax.plot(minutes, original_path, **series(0), label=\"Original schedule\")\nax.plot(minutes, new_path, **series(1), label=\"Revised schedule\")\nax.set(xlabel=\"Minute\", ylabel=\"People waiting\", xticks=minutes,\n       yticks=range(max(original_path + new_path) + 1), ylim=(-0.2, max(original_path + new_path) + 0.5))\nax.legend(ncol=2, loc=\"upper center\", bbox_to_anchor=(0.5, 1.18))",
+    "interpret": [
+      "第 0 分鐘是起點。預設調動令分鐘末的最高隊長由 2 人降至 1 人，第三分鐘末仍有 1 人。每條線只顯示分鐘末的人數，不能直接當作個別學生的等候時間。",
+      "Minute zero marks the start. The default change lowers the peak end-of-minute queue from two people to one. Both queues finish with one waiting. These snapshots cannot directly measure any individual waiting time."
+    ],
+    "pitfall": [
+      "`queue[-1]` 是最近一次的餘量。名額若未用便失效，故每分鐘先比較當時有多少人和多少名額。只看三分鐘總量會忽略閒置。",
+      "The entry `queue[-1]` holds the latest backlog. Unused places expire, so compare people present with capacity each minute. Totals alone hide idle capacity."
+    ],
+    "challenge": [
+      "將到達改成 1、5、4，還原 `shift_slots = 1`。用三行手算表解釋同一次調動為甚麼可能令人排得更久。",
+      "Change arrivals to 1, 5 and 4 and restore `shift_slots = 1`. Use three rows of hand calculations to explain why the same transfer might increase waiting."
+    ]
+  },
+  "3.3": {
+    "predict": [
+      "四天借書量為 8、12、9、11 本。逐個試每日固定預測 7 至 13 本。猜一猜有多少個預測值能同時取得最小 MAE。",
+      "Loan counts over four days are 8, 12, 9 and 11. Try constant forecasts from 7 to 13 books. Predict how many forecasts share the lowest MAE."
+    ],
+    "baseline": [
+      "原程式預測 10 本時逐日印出 −2、2、−1、1，最後是 `MAE 1.5`。現在每個固定預測都使用相同四日，同時算平均殘差和平均絕對誤差。",
+      "At ten books the original program prints −2, 2, −1 and 1 by day, followed by `MAE 1.5`. Compare the signed mean and MAE for different constants using the same four days."
+    ],
+    "control": "# 模擬借閱量及候選上限，單位為本 / Simulated loans and highest candidate in books\nloans = [8, 12, 9, 11]\nlast_candidate = 13\nassert len(loans) == 4 and all(isinstance(v, int) and 0 <= v <= 30 for v in loans)\nassert isinstance(last_candidate, int) and 10 <= last_candidate <= 20",
+    "change": [
+      "把第二日由 12 改成 16 本，其他日子保持不變。預測平均殘差為零的位置和最低 MAE 的位置會不會一起移動。",
+      "Change day two from 12 to 16 books, keeping other days fixed. Predict whether the zero signed mean and the MAE minimum move together."
+    ],
+    "compute": "# 每個預測重新計算整組殘差 / Rebuild residuals for every forecast\nforecasts = list(range(7, last_candidate + 1))\nsigned_means, mean_distances = [], []\nfor p in forecasts:\n    residuals = [y - p for y in loans]\n    signed = sum(residuals) / len(loans)\n    mae = sum(abs(e) for e in residuals) / len(loans)\n    # 核對平均差與距離界 / Check the mean difference and distance bound\n    assert signed == sum(loans)/len(loans) - p\n    assert abs(signed) <= mae\n    signed_means.append(signed)\n    mean_distances.append(mae)\nminimum = min(mean_distances)\ntied = [p for p, score in zip(forecasts, mean_distances) if score == minimum]\nprint(\"並列預測 / Best candidates\", tied)\nprint(\"最低 MAE / Minimum MAE\", minimum)",
+    "plot": "ax.axhline(0, color=\"0.5\", linewidth=1)\nax.plot(forecasts, signed_means, **series(0), label=\"Mean residual\")\nax.plot(forecasts, mean_distances, **series(1), label=\"Mean absolute error\")\nax.set(xlabel=\"Daily forecast (books)\", ylabel=\"Error (books)\", xticks=forecasts)\nax.legend(ncol=2, loc=\"upper center\", bbox_to_anchor=(0.5, 1.18))",
+    "interpret": [
+      "預設在 10 本時平均殘差為零，9、10、11 本卻都取得最低 MAE 1.5 本。平坦的一段表示平均距離相同。四天資料用來選模型，若要評估下週預測，應另留未使用的日子。",
+      "The default signed mean is zero at ten books. Forecasts of nine, ten and eleven each attain the lowest MAE of 1.5 books. The flat part shows equal mean distances. These days support selection. Reserve fresh days to test future performance."
+    ],
+    "pitfall": [
+      "每輪要先對各個殘差取絕對值才求平均。`min` 只回傳最低分數，再用 `zip` 配對預測和分數，才可找齊所有並列點。",
+      "Take each absolute value before averaging. `min` returns the lowest score. Use `zip` to pair forecasts with scores and recover all ties."
+    ],
+    "challenge": [
+      "恢復原四日，把 `last_candidate` 降至 10，再調回 13。哪些預測在第一輪漏掉？寫一句圖說，交代實際比較過的預測範圍。",
+      "Restore the four initial days. Lower `last_candidate` to 10 and then raise it to 13. Which forecasts did the first scan miss? Write a caption naming the actual range tested."
+    ]
+  }
+}

@@ -1,0 +1,26 @@
+\Pair{我們研究每天只量度一次的儲水系統。把兩次讀數之間發生的操作寫成函數，便能區分讀數時間、補水時間及漏水時間，並分析一次補水在數天後仍有多少留在缸內。}{We study a tank observed once per day. Representing each operation by a function distinguishes measurement, refill and leakage times and lets us follow one refill over many days.}
+\Defn{以 $W_n$ 表示第 $n$ 次操作周期結束時的水量，單位為升。$W_0$ 是起始讀數。固定流失比例為 $r\in[0,1]$，每日補入 $b\ge0$ 升。記保留比例 $a=1-r$。假定容量足夠，沒有其他流入或流出。}{Let $W_n$ be the volume in litres at the end of cycle $n$, with initial reading $W_0$. A constant fraction $r\in[0,1]$ leaks and $b\ge0$ litres are added daily. Write $a=1-r$ for the retained fraction. Assume sufficient capacity and no other flows.}
+\begin{equation}
+ D(w)=aw,\quad I(w)=w+b,\qquad I(D(w))=aw+b,\quad D(I(w))=aw+ab .
+\end{equation}
+\Pair{複合函數從內向外讀。$I(D(w))$ 先流失後補水。若反過來，新增的 $b$ 升也經歷流失。兩條規則即使使用相同數字，也代表兩個實驗。}{Read a composition from the inside out. In $I(D(w))$ leakage precedes refill. Reversing the order also exposes the new $b$ litres to loss. The same numbers can describe two different experiments.}
+% DEVELOPMENT
+\Prop{在先漏後補的規則下，第 $n$ 天的水包括初始水量剩下的部分，以及歷次補水各自剩下的部分。對 $n\ge1$，有}{Under leakage followed by refill, the volume on day $n$ contains the surviving initial water and the surviving portions of successive refills. For $n\ge1$ we have}
+\begin{equation}
+ W_n=a^n W_0 + b(1+a+\cdots+a^{n-1}).
+\end{equation}
+\Cue{證明}{Proof}
+\Pair{直接代入兩次可見，昨天補入的水只乘一次 $a$，今天補入的還沒有乘過 $a$。若公式對第 $n$ 天成立，把全式乘 $a$ 再加 $b$，每一項都多經歷一次漏水，並多一項新水。}{Two substitutions show that yesterday's refill is multiplied by $a$ once and today's refill has no loss yet. If the formula holds on day $n$, multiply it by $a$ and add $b$. Every previous contribution experiences one more leakage and a new contribution appears.}
+\begin{align}
+ W_1&=aW_0+b,\qquad W_2=a^2W_0+ab+b,\\
+ W_{n+1}&=a^{n+1}W_0+b(a+a^2+\cdots+a^n)+b .
+\end{align}
+\Pair{首日公式成立，且下一日仍有同一形式，故對所有正整數 $n$ 成立。常數項代表當天新增的水，即使 $a=0$ 仍有 $b$ 升。}{The first day satisfies the formula and the update preserves it. Induction proves the claim for every positive integer $n$. The constant term represents today's refill, leaving $b$ litres even for $a=0$. \hfill\(\square\)}
+\Pair{將括號記為 $H_n$。將它減去 $aH_n$ 時，中間各次方都抵銷。若 $r>0$，可除以 $1-a=r$。若 $r=0$，每天只增不減，必須分開計算。}{Call the sum in parentheses $H_n$. Subtracting $aH_n$ cancels every interior power. Division by $1-a=r$ is valid when $r>0$. With $r=0$ there is no loss, so count the additions separately.}
+\begin{equation}
+ W_n=\begin{cases}
+ a^n W_0+b(1-a^n)/r & r>0,\\
+ W_0+nb&r=0.
+ \end{cases}
+\end{equation}
+\Remark{若容量為 $K$，先補水時可能溢出，故應把 $I(w)$ 改成 $\min(K,w+b)$。一旦發生截斷，上述等比求和便不能直接描述隨後的讀數。}{For capacity $K$, replace $I(w)$ by $\min(K,w+b)$ to account for overflow. After truncation the geometric sum no longer directly describes the subsequent readings.}

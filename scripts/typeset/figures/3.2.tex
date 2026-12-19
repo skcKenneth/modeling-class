@@ -1,0 +1,8 @@
+\begin{tikzpicture}[x=1cm,y=.36cm,font=\small\sffamily,text=Ink]
+\draw[->,Rule] (-.8,0)--(10.8,0);
+\foreach \x/\v/\t in {0/20/{去年同月 / Year ago},6/24/{上月 / Last month},10/22/{本月 / Now}}{
+\draw[thick,Tone](\x,0)--(\x,\v-18);
+\fill[Accent](\x,\v-18) circle(2mm);
+\node at (\x,\v-16.45){\v};
+\node at (\x,-1.35){\t};}
+\end{tikzpicture}

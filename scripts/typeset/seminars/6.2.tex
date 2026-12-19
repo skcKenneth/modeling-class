@@ -1,0 +1,34 @@
+\Cue{例一再探　單位和損失如何改變選擇？}{Audit the cost of a miss}
+\Pair{將兩位報價員的三筆誤差排成兩行，先不取平均。若每錯一元就付相同代價，甲合共錯 6 元，乙錯 9 元。若誤差加倍會引起四倍代價，則應按平方計。}{Write the three errors for each clerk in a row before taking any average. With a constant cost per unit of error, A misses by six units altogether and B by nine. If doubling the error quadruples the cost, use squares instead.}
+\begin{align}
+ S_A&=0^2+0^2+6^2=36,& D_A&=\sqrt{36/3}=\sqrt{12},\\
+ S_B&=3^2+3^2+3^2=27,& D_B&=\sqrt{27/3}=3 .
+\end{align}
+\Pair{平方和的單位是元的平方。若要跟以元寫成的誤差限制比較，就須分清限制的是每一筆還是整體。即使甲的均方根誤差低於 4 元，也有一筆超出 4 元。先列必須滿足的條件才排序。}{The squared sum has squared currency units. For a tolerance in currency units, ask whether it concerns every order or the group. A's root mean square error is below four, but one order exceeds four. Apply mandatory constraints before ranking candidates.}
+\Cue{例二再探　從三張收據得到係數}{Build the coefficients from three receipts}
+\Pair{平均路程 $(1+2+3)/3=2$ 公里，平均收費 $(3+7+8)/3=6$ 元。先把兩個平均數寫在表頂。每筆資料各減去自己欄的平均，得到以下四欄計算。}{The mean distance is $(1+2+3)/3=2$ kilometres. The mean fee is $(3+7+8)/3=6$. Write both means above the table. Subtract the appropriate column mean from each entry to obtain the four working columns.}
+\begin{center}
+\begin{tabular}{r r r r r r}
+\toprule
+$x_i$&$y_i$&$u_i=x_i-2$&$w_i=y_i-6$&$u_i^2$&$u_iw_i$\\
+\midrule
+1&3&$-1$&$-3$&1&3\\
+2&7&0&1&0&0\\
+3&8&1&2&1&2\\
+\midrule
+\multicolumn{2}{l}{總和 / Sum}&0&0&2&5\\
+\bottomrule
+\end{tabular}
+\end{center}
+\Pair{首筆資料的兩個偏差同為負，所以乘積為正。由末兩欄得到斜率 $5/2$，以平均點求截距 $6-2(5/2)=1$。中間一筆的乘積為零，但它有份決定平均收費，不能因此把它刪去。}{Both centred values in the first row are negative, so their product is positive. The final columns give slope $5/2$. Using the mean point gives intercept $6-2(5/2)=1$. The middle row has zero product but contributes to the mean fee. It still matters.}
+\begin{equation}
+ \sum e_i=-0.5+1-0.5=0,\qquad
+ \sum x_i e_i=1(-0.5)+2(1)+3(-0.5)=0 .
+\end{equation}
+\Pair{上節連首末點的線有殘差 $(0,1.5,0)$，平方和是 2.25。把線平行上移 0.5 元，兩端各付出 0.25 的平方誤差，中間卻減少 $2.25-1=1.25$。淨減 0.75，正好得到 1.5。}{The previous endpoint line had residuals $(0,1.5,0)$ and squared sum 2.25. Shifting it up by 0.5 adds a squared error of 0.25 at each end but saves $2.25-1=1.25$ in the middle. The net saving of 0.75 gives 1.5 as expected.}
+% LAB
+\Cue{兩次循環　先估計，再檢驗}{Two passes for estimation and checking}
+\Pair{\texttt{sum(x)/len(x)} 用總和除以筆數。\texttt{zip(x, y)} 依次配對同位置的資料。若兩欄長度不同，配對會在較短的一欄用完時停止。先核實兩欄都恰有三筆，再算平均。}{The expression \texttt{sum(x)/len(x)} divides the total by the count. The function \texttt{zip(x, y)} pairs entries in order and stops when the shorter list ends. Verify that both columns have exactly three entries before computing means.}
+\Pair{小寫程式變數 \texttt{u} 和 \texttt{v} 儲存累計量 $U,V$。符號 \texttt{**2} 表示平方，\texttt{+=} 把新貢獻加到舊值。從 $(0,0)$ 起步，第一輪為 $(1,3)$，第二輪不變，第三輪為 $(2,5)$。}{The lowercase program variables \texttt{u} and \texttt{v} store running totals $U,V$. The operator \texttt{**2} squares a value. The operator \texttt{+=} adds a contribution to the previous total. Starting from $(0,0)$, the pair reaches $(1,3)$, stays there and then reaches $(2,5)$.}
+\Pair{第一輪循環全部結束後才有完整係數。第二次循環依次印出 $-0.5,1,-0.5$ 三個殘差，\texttt{s} 依次變成 0.25、1.25、1.5。若把初始化 \texttt{s = 0} 移進循環，最後就只剩末點的貢獻。}{Only the completed first loop gives the fitted coefficients. The second loop prints residuals $-0.5,1,-0.5$ as \texttt{s} reaches 0.25, 1.25 and 1.5. Initialising \texttt{s = 0} inside this loop would leave only the last point's contribution.}
+\Pair{將最後一筆收費改為 11 時，路程沒變，$U$ 也應不變。再改用三個相同路程，檢查程式能否進入 \texttt{else} 分支。見到 \texttt{same x} 時，記下資料欠缺哪一種變化。}{When the final fee becomes 11, distance stays fixed and so should $U$. Next use three identical distances to test the \texttt{else} branch. If \texttt{same x} appears, record which variation is missing from the data.}

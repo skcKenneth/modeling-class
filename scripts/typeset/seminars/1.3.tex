@@ -1,0 +1,25 @@
+\Cue{反例要反駁哪一句？}{Identifying the claim under test}
+\Pair{以 $d_1,d_2$ 表示兩天的需求。原說法隱含「對所有符合平均數的需求序列，每日存量都足夠」。要推翻這個全稱命題，只需找到一組滿足前提、但結論不成立的數。因此要同時檢查下面兩步。}{Let $d_1,d_2$ denote demand on two days. The claim says that for every sequence with the given mean, daily stock suffices. A single sequence satisfying the premise and violating the conclusion refutes this universal statement. Both checks below are necessary.}
+\begin{align}
+ (d_1+d_2)/2&=(0+10)/2=5,\\
+ \max(d_1,d_2)&=10>5.
+\end{align}
+\Pair{反例沒有證明每天都會缺書。它說明平均數未能提供每日保證。若每早重新備書且不可調撥，固定存量 $b$ 每天足夠等價於 $b\ge\max_i d_i$。這個條件只檢查已知的日子，未來可能出現新高峰。}{The counterexample does not show a shortage every day. It shows the mean cannot guarantee daily availability. With a fresh allocation each morning and no transfers, a fixed stock $b$ suffices exactly when $b\ge\max_i d_i$. This checks the recorded days only. Future peaks can be higher.}
+\Cue{跟着一位顧客走一遍}{Following a customer across periods}
+\Pair{記 $A_t$ 為第 $t$ 分鐘到達人數，$Q_{t-1}$ 是上分鐘留下的人。新來者立即可以接受服務，所以先相加。當可服務人數少於四，未用的名額在該分鐘結束時失效。}{Let $A_t$ denote arrivals in minute $t$ and $Q_{t-1}$ the queue carried over. New arrivals qualify for immediate service, so add them first. If fewer than four people are available, unused slots expire at the end of the minute.}
+\begin{center}\begin{tabular}{crrrr}\toprule
+$t$ & $Q_{t-1}$ & $A_t$ & 服務 / Served & $Q_t$\\\midrule
+1&0&2&2&0\\2&0&7&4&3\\3&3&3&4&2\\\bottomrule
+\end{tabular}\end{center}
+\Pair{若按先到先服務，第二分鐘末的三人佔去第三分鐘的前三個名額，第三分鐘新來的三人中只剩一人可獲服務。逐行檢查「期初加到達等於服務加期末」可定位何時抄錯，整段守恆則核對合計。}{With first-in first-out service, the three left at the end of minute two take the first three slots of minute three. Only one new arrival is served then. Checking opening queue plus arrivals against service plus closing queue in each row locates transcription errors. Conservation over the full run checks the totals.}
+\Pair{把整段寫成 $\max(0,12-12)=0$ 等於假定名額可跨分鐘保存。第一分鐘有兩個名額被浪費，總服務量實際只有十。改模型前應問現場可否轉移未用容量。}{Writing $\max(0,12-12)=0$ for the full run assumes that service slots carry over. Two slots expire in minute one, leaving ten actual completions. Check whether the system can transfer unused capacity before changing the model.}
+% LAB
+\Cue{把文字輸出還原成圖}{Reconstructing the plot from the text}
+\Pair{Python 的 \texttt{max(0, z)} 會在零和 $z$ 中選較大者。先得到 \texttt{first} 為零，再把它放入第二行的算式。若把 \texttt{second} 誤改為 \texttt{first} 代入第三行，會漏掉第二分鐘尚在等候的三人。}{Python's \texttt{max(0, z)} selects the larger of zero and $z$. First compute \texttt{first} as zero, then use it in the second expression. Passing \texttt{first} in place of \texttt{second} in the third expression would drop the three people still waiting after minute two.}
+\begin{equation}
+ \texttt{first}=\max(0,-2)=0,\quad
+ \texttt{second}=\max(0,3)=3,\quad
+ \texttt{third}=\max(0,2)=2.
+\end{equation}
+\Pair{第一個 \texttt{print} 列出三個隊長。其餘各行按網站約定，用 \texttt{xy}、分鐘、隊長輸出一點。普通 Python 只會印出文字，在紙上標出 $(1,0),(2,3),(3,2)$ 便能重畫。兩點間的連線僅方便讀圖，沒有記錄分鐘內的變化。}{The first \texttt{print} gives the three queue lengths. Each remaining line follows the website convention of printing \texttt{xy}, minute and queue length. Standard Python prints plain text. Mark $(1,0),(2,3),(3,2)$ on paper to reconstruct the plot. Connecting segments aid reading and do not record events within a minute.}
+\Pair{另做極端測試，暫時把三個服務上限全部設為零。每一步應只累加到達量。若出現下降，先檢查前一期隊長有沒有傳下去。測試後還原容量再比較。}{For an extreme test, temporarily set all three service limits to zero. Arrivals should accumulate at every step. If the queue falls, inspect the transfer of the previous queue length. Restore the original capacity before comparing runs.}

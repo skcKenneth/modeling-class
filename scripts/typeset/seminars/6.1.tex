@@ -1,0 +1,31 @@
+\Cue{例一再探　手畫的直線如何重現？}{Reproduce a graphical fit}
+\Pair{把收據按路程排列。畫在紙上的一條粗線，可能容得下幾個不同的斜率。為了讓同伴重現，先說明選了首末兩點。高度增加 5 元，路程增加 2 公里，故每多一公里增收 2.5 元。}{Order the receipts by distance. A thick pencil stroke may admit several slopes. To make a reproducible choice, specify the two endpoints. The rise is five currency units and the run is two kilometres, giving an increase of 2.5 per kilometre.}
+\begin{align}
+ b&=\frac{8-3}{3-1}=2.5,& a&=3-2.5(1)=0.5,\\
+ \hat y(2)&=0.5+2.5(2)=5.5,& e(2)&=7-5.5=1.5 .
+\end{align}
+\Pair{改用第三點求截距，亦得 $8-2.5(3)=0.5$。再把路程單位換成米。橫向距離變成 2000，斜率便是每米 $0.0025$ 元，截距仍是 0.5 元。若直接套用原斜率，單位檢查會先揭示問題。}{Using the third point for the intercept also gives $8-2.5(3)=0.5$. Now measure distance in metres. The run becomes 2000 and the rate becomes $0.0025$ per metre. The intercept stays at 0.5. Tracking units reveals the mistake of reusing the original slope.}
+\Pair{改畫通過原點及第一點的直線，便得到 $\hat y=3x$。中間一點的誤差較小，末點卻離線更遠。這時要先問合約是否規定零路程零收費，以及會按哪個準則評分。第一點以上的資料無法單獨決定合約。}{Joining the origin and the first point gives $\hat y=3x$. This reduces the middle error but increases the last one. Ask whether the contract requires zero cost at zero distance and how the forecasts will be scored. Observations starting at one kilometre cannot decide the contract.}
+\Cue{例二再探　把彎曲轉成斜率}{Turn curvature into a slope}
+\Pair{小車例中，每個速度都大於零，所以能把總距離除以速度。在新圖上，縱軸是秒。先寫出三點，再由最遠的兩點估斜率，避免把縱軸差當作斜率。}{Every speed in the cart example is positive, so division by speed is defined. The new vertical axis measures seconds. Write the three points and use the two furthest apart to estimate the slope. The vertical change alone would miss the horizontal scale.}
+\begin{equation}
+ (v,d/v)=(1,2.5),(2,3),(3,3.5),\qquad
+ c_2=\frac{3.5-2.5}{3-1}=0.5,\qquad c_1=2.5-0.5=2 .
+\end{equation}
+\Pair{乘回 v，反應階段在 $v=2$ 時貢獻 $2(2)=4$ 米，減速階段貢獻 $0.5(2^2)=2$ 米。兩者合共 6 米。若新圖有 0.1 秒的垂直誤差，在速度 3 時就對應 0.3 米，故要回原單位比較。}{Multiply back by v. At $v=2$, the response phase contributes $2(2)=4$ metres and slowing contributes $0.5(2^2)=2$ metres, totalling six. A vertical miss of 0.1 seconds on the transformed plot means 0.3 metres at speed three. Return to the original units to compare errors.}
+% LAB
+\Cue{循環追蹤　由收據重建散點}{Trace each receipt to its plotted point}
+\Pair{方括號括起整個清單，一對圓括號保存一張收據的兩個值。每輪 \texttt{for x, y in trips} 取一對資料，把第一個數給 \texttt{x}，第二個給 \texttt{y}。交換兩個名字，會令路程和收費互換。}{Square brackets enclose a list. Each pair of parentheses groups two fields of a receipt. On every pass \texttt{for x, y in trips} assigns the first value to \texttt{x} and the second to \texttt{y}. Reversing the names interchanges distance and cost.}
+\begin{center}
+\begin{tabular}{l l l}
+\toprule
+座標 / Point & 計算 / Calculation & 輸出 / Output\\
+\midrule
+\texttt{xy 1 3} & $0.5+2.5(1)=3$ & \texttt{fit 3.0 e 0.0}\\
+\texttt{xy 2 7} & $0.5+2.5(2)=5.5$ & \texttt{fit 5.5 e 1.5}\\
+\texttt{xy 3 8} & $0.5+2.5(3)=8$ & \texttt{fit 8.0 e 0.0}\\
+\bottomrule
+\end{tabular}
+\end{center}
+\Pair{第一個 \texttt{print} 保留觀察點。第二個顯示預測和帶符號的殘差。每行用「預測加殘差」還原實收費用。若把 \texttt{y} 誤換成 \texttt{prediction} 來畫圖，三點會完美共線，掩蓋第二張收據的偏差。}{The first \texttt{print} preserves the observations. The second reports the forecast and signed residual. Recover each fee by adding these two outputs. Plotting \texttt{prediction} in place of \texttt{y} would produce a perfectly straight series and conceal the second miss.}
+\Pair{只把參數改為 \texttt{a, b = 0, 3}。三個座標應保持原樣。再把路程 2 公里、收費 6 元的新單附在清單末尾。兩張同路程的單都應保留。試寫出值得補記的一個欄位，例如貨物重量。}{Change only the parameters to \texttt{a, b = 0, 3}. All three plotted coordinates should stay fixed. Then append a new two-kilometre order costing six. Keep both receipts for that distance. Suggest an additional field worth collecting, such as package mass.}

@@ -1,0 +1,31 @@
+\Cue{例一再探　用對稱性核對水量}{Check the tank forecasts by symmetry}
+\Pair{水量每天下降兩成再增加 8 升。把一次更新寫成「原量加淨變化」，便可先判斷方向。水量為 10 升，淨增 $8-2=6$ 升。水量為 70 升，淨增 $8-14=-6$ 升。兩個方向相反，絕對值相同。}{The tank loses one fifth before gaining eight litres. Write an update as the original volume plus a net change to predict its direction. Starting at 10 litres gives a gain of $8-2=6$. Starting at 70 gives $8-14=-6$. The changes have the same magnitude and opposite signs.}
+\Pair{把 40 升當作尺上的原點。低水缸的起點是 $-30$，高水缸是 $+30$。每步只要將這個有正負號的數乘以 $0.8$。最後才加回 40，否則會誤把負偏差當作負水量。}{Use 40 litres as the origin of a new scale. The lower tank begins at $-30$ and the higher at $+30$. Multiply each signed reading by $0.8$ at every step. Add 40 back at the end to recover a volume. A negative deviation simply means a tank is below balance.}
+\begin{equation}
+ \begin{array}{c|rrrr}
+ n&0&1&2&10\\ \hline
+ W_n^{(1)}&10&16&20.8&\approx36.78\\
+ W_n^{(2)}&70&64&59.2&\approx43.22\\
+ W_n^{(1)}+W_n^{(2)}&80&80&80&80
+ \end{array}
+\end{equation}
+\Pair{最後一行有獨立的解釋。若兩缸合計 80 升，一天合計漏去 16 升，也補入 16 升。若初值總和改了，這個核對就要重寫。相同的更新規則本身並不保證總量不變。}{The last row has an independent explanation. A combined volume of 80 litres loses 16 and receives 16 daily. A different initial total would require a different check. Giving both tanks the same rule alone does not ensure conservation.}
+\Cue{例二再探　市場數量如何決定價格？}{Follow quantities to the next price}
+\Pair{先把價格 18 寫在上一期。現在供應 $10+18=28$ 件，要求需求也等於 28，從 $40-2p_1=28$ 解出 $p_1=6$。下一批只供應 $10+6=16$ 件，故 $p_2=12$。下標提醒我們哪一個價格在決定產量。}{Put 18 in the previous period. Supply now equals $10+18=28$. Matching demand gives $40-2p_1=28$ and $p_1=6$. The next supply falls to $10+6=16$, giving $p_2=12$. The subscripts tell us which price governs production.}
+\Pair{若兩式都用當期價格，一次就會得到 10。這一步把生產的時間差消去了。另可隔一期觀察，價格依次為 18、12、10.5，看來一直下降。把 6 和 9 放回時間線，才會看見價格穿越平衡點。}{Using a single current price on both sides gives 10 immediately, removing the production lag. Another pitfall is sampling alternate periods. The prices 18, 12 and 10.5 suggest a steady decline. Restore 6 and 9 on the timeline to see the crossings.}
+% LAB
+\Cue{循環追蹤　將兩行輸出配成一對}{Match the two lines from each iteration}
+\Pair{\texttt{quote} 接收舊價格，星號代表乘法。每輪有兩個 \texttt{print}，它們在更新前讀取同一個 \texttt{price}。第一行畫出價格，第二行列出相對於 10 的偏差。縮排表示這兩行和更新式都屬於循環。}{The function \texttt{quote} receives the old price. An asterisk means multiplication. Both \texttt{print} calls read the same \texttt{price} before the update. One plots the price, the other reports its deviation from 10. Indentation places both lines and the update inside the loop.}
+\begin{center}
+\begin{tabular}{r l l l}
+\toprule
+期 / Period & 價格 / Price & 偏差 / Deviation & 下期 / Next\\
+\midrule
+0 & \texttt{xy 0 18}   & \texttt{gap 8}    & $15-0.5(18)=6$\\
+1 & \texttt{xy 1 6.0}  & \texttt{gap -4.0} & $15-0.5(6)=12$\\
+2 & \texttt{xy 2 12.0} & \texttt{gap 2.0}  & $15-0.5(12)=9$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\Pair{\texttt{range(11)} 顯示第 0 至第 10 期。先將下期偏差除以本期偏差，得到 $-4/8$ 和 $2/(-4)$。兩個比值都等於 $-0.5$。直接用價格相除，會把平衡價 10 也帶進計算，無法讀出這個固定倍數。}{The loop \texttt{range(11)} displays periods 0 to 10. Divide each next deviation by the previous one. Both $-4/8$ and $2/(-4)$ equal $-0.5$. Ratios of prices include the equilibrium offset of 10 and conceal this constant factor.}
+\Pair{只改 \texttt{price = 18} 的初值。用 2 測試另一邊的走勢，用 10 檢查平衡點。若偏差為零，就直接核對下期是否仍為零，避免除以零。最後以每期供應和需求回查，遇到負價格或負數量便停止解讀。}{Change only the initial assignment \texttt{price = 18}. Use 2 to test the other side of equilibrium and 10 to test equilibrium itself. For zero deviation, check directly whether the next deviation stays zero to avoid division by zero. Recheck supply and demand each period and stop interpreting negative prices or quantities.}

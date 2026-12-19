@@ -1,0 +1,49 @@
+---
+import Shell from '../../../components/Shell.astro'
+import {url} from '../../../lib/course.mjs'
+import {units,anchor,refs,sources,byUnit} from '../../../lib/foundation.mjs'
+import '../../../styles/foundation.css'
+const extra=[['A','歷屆競賽','Past contests','14.1'],['B','升降機模擬','Elevator simulation','7.4'],['C','修訂單純形法','Revised simplex','9.2'],['D','積分複習','Integration review','10.3']]
+---
+<Shell title="按書找課 · Book index">
+<div class="crumb"><a href={url('core/')}>← 共同基礎 · Foundations</a><span>G + J　/　158</span></div>
+<h1>按書找課<small lang="en">Find a unit by textbook</small></h1>
+<p>兩本第五版課本按主題合併。每節列出主要去向，未上線的單元會連到課程目錄。<small lang="en">Look up each numbered section by its main topic. Units in preparation link to the course outline.</small></p>
+<div class="filters lookup">
+<label class="search">⌕ <input id="ref-filter" type="search" placeholder="G 2.1、姜 1.3、排隊、queues" aria-label="查找課本章節 Search references" /></label>
+<select id="book" aria-label="課本 Book"><option value="">兩書 · Both books</option><option value="G">G · Giordano</option><option value="J">J · 姜 Jiang</option></select>
+<select id="strand" aria-label="層次 Level"><option value="">全部 · All</option><option value="core">必修 · Core</option><option value="ext">延伸 · Extension</option></select>
+<output id="ref-count" aria-live="polite">{refs.length} 節 · sections</output></div>
+{Object.entries(sources).map(([k,title])=><section class="ref-block">
+<h2>{k==='G'?'A First Course in Mathematical Modeling':'數學模型 · Mathematical Models'}<small>{title}</small></h2>
+{refs.filter(r=>r.book===k).map(r=>{
+ const u=units.find(x=>x.id===r.unit)
+ const search=[k+r.section,(k==='J'?'姜':'Giordano')+r.section,...r.title,...u.title,'→'+r.unit].join(' ')
+ return <a class="ref-row" href={anchor(u.id)} data-book={k} data-level={r.extension?'ext':'core'} data-key={search}>
+ <b>{k} {r.section}</b><span>{r.title[0]}<small lang="en">{r.title[1]}</small></span>
+ <small>{r.extension?'延伸 · Extension':'必修 · Core'}</small>
+ <span>{r.unit}　{u.title[0]}<small lang="en">{u.title[1]}</small></span>
+ <span>{byUnit[u.id]?'→':'目錄 · Outline'}</span>
+ </a>
+})}
+</section>)}
+<section class="aside"><h2>G　附錄 <small>Appendices</small></h2>
+{extra.map(([n,z,e,id])=><p><a href={anchor(id)}>{n}　{z} · {e}　→　{id}</a></p>)}</section>
+<script is:inline>
+const field=document.querySelector('#ref-filter'),book=document.querySelector('#book'),strand=document.querySelector('#strand')
+function filterRefs(){
+ const q=field.value.toLowerCase().replaceAll(/\s/g,'')
+ let n=0
+ for(const el of document.querySelectorAll('[data-key]')){
+  const {key,level,book:b}=el.dataset
+  el.hidden=!!((book.value&&b!==book.value)||(strand.value&&strand.value!==level)||!key.toLowerCase().replaceAll(/\s/g,'').includes(q))
+  if(!el.hidden)n++
+ }
+ for(const s of document.querySelectorAll('.ref-block'))s.hidden=!s.querySelector('[data-key]:not([hidden])')
+ document.querySelector('#ref-count').textContent=n+' 節 · sections'
+}
+field.oninput=book.onchange=strand.onchange=filterRefs
+field.value=new URLSearchParams(location.search).get('ref')||''
+filterRefs()
+</script>
+</Shell>

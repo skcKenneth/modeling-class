@@ -1,0 +1,8 @@
+\begin{tikzpicture}[font=\small\sffamily,text=Ink]
+\node[draw=Tone,thick,fill=Paper,align=center,minimum width=28mm,minimum height=13mm] (a) at (0,0){甲站 / A\\30};
+\node[draw=Ink,thick,align=center,minimum width=28mm,minimum height=13mm] (b) at (9,0){乙站 / B\\60};
+\draw[->,very thick,Tone] (a) to[bend left=22] node[midway,above]{20\%} (b);
+\draw[->,very thick,Accent] (b) to[bend left=22] node[midway,below]{40\%} (a);
+\node[below] at (0,-.9){留站 / Stay 80\%};
+\node[below] at (9,-.9){留站 / Stay 60\%};
+\end{tikzpicture}

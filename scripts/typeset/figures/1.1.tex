@@ -1,0 +1,10 @@
+\begin{tikzpicture}[x=8mm,y=7mm,font=\small\sffamily,text=Ink]
+\node[anchor=east] at (0,2){一行 / One line};
+\node[anchor=east] at (0,0){兩行 / Two lines};
+\foreach \x in {1,...,12}{\fill[Tone] (\x*.8,2) circle (2mm);}
+\foreach \y in {-.38,.38}{\foreach \x in {1,...,6}{\fill[Accent] (\x*.8,\y) circle (2mm);}}
+\draw[thick,->,Tone] (10.2,2)--(11.3,2);
+\draw[thick,->,Accent] (5.5,.38)--(7,0)--(11.3,0);
+\draw[thick,Accent] (5.5,-.38)--(7,0);
+\foreach \y in {0,2}{\node[draw=Tone,rounded corners=1mm,inner sep=4pt] at (12.7,\y){1 / min};}
+\end{tikzpicture}

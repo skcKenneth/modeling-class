@@ -1,0 +1,14 @@
+\Pair{本講研究採購的整數可行集。班會須買齊至少 15 張卡紙及 12 張貼紙，預算為 60 元。甲包售 12 元，乙包售 10 元。兩款都只可整包購買，無數量折扣。達標的訂單中，哪一張最便宜？}{The class needs at least 15 cards and 12 stickers within a budget of 60. Packs A and B cost 12 and 10 respectively. Packs are indivisible and there are no volume discounts. Which order in the integer feasible set has the lowest cost?}
+\Defn{設 $x,y$ 為兩種包裝的數量。記 $\mathbb Z_{\ge0}$ 為零與所有正整數的集合。滿足全部限制的有序數對所成的集合，稱為可行集 $F$。}{Let $x,y$ count two packages. The symbol $\mathbb Z_{\ge0}$ denotes zero and the positive integers. The feasible set $F$ consists of all ordered pairs satisfying every constraint.}
+\begin{equation}
+ F=\{(x,y)\in\mathbb Z_{\ge0}^2:5x+2y\ge15,\ 2x+5y\ge12,\ 12x+10y\le60\}.
+\end{equation}
+\Pair{採購目標為在 $F$ 中選出費用最小的點。數學記號 $\min$ 指最低費用，而達到該費用的點才是要向採購人員報告的包數。}{We seek the least expensive point in $F$. The minimum is a cost. The point attaining it gives the actual quantities to order.}
+% DEVELOPMENT
+\Prop{任何可行方案至少需要五包，而且總費用至少為 54 元。}{Every feasible purchase uses at least five packs and costs at least 54.}
+\Pair{令 $n=x+y$。把兩個供應限制相加得 $7n\ge27$，故 $n\ge4$。固定 $n$，以 $y=n-x$ 消去一個未知量，得到}{Write $n=x+y$. Adding the two supply inequalities gives $7n\ge27$, hence $n\ge4$. For a fixed $n$, eliminate $y$ by writing $y=n-x$ to obtain}
+\begin{equation}
+ \frac{15-2n}{3}\le x\le\frac{5n-12}{3},\qquad C=10n+2x .
+\end{equation}
+\Proof{若 $n=4$，區間為 $[7/3,8/3]$，其中沒有整數。若 $n=5$，最小整數 $x$ 是 2，得 $C=54$。當 $n\ge6$，$C\ge60$。方案 $(2,3)$ 同時供應 16 張卡紙和 19 張貼紙，達到下界。}{At $n=4$, the interval $[7/3,8/3]$ contains no integer. For $n=5$ the smallest integer $x$ is two, giving $C=54$. If $n\ge6$, then $C\ge60$. The order $(2,3)$ supplies 16 cards and 19 stickers and attains the bound.}
+\Remark{允許拆包會改變問題。例如 $(2.5,1.5)$ 滿足兩個供應限制且只需 45 元。這是放寬整數限制後的可行點，不能直接作為整包訂單。}{Allowing fractional packs changes the problem. For instance $(2.5,1.5)$ meets both requirements for 45. This point is feasible in the continuous relaxation but cannot be ordered as whole packs.}
