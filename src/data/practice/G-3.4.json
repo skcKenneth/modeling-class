@@ -1,0 +1,296 @@
+[
+  {
+    "id": "G5-3.4-P-01",
+    "parent": null,
+    "unit": "6.4",
+    "type": "practice",
+    "prompt": [
+      "道具展重用 G5-3.1-P-03 的模擬木件數據（直徑 cm，質量 g）(2,5)、(3,10)、(4,15)、(5,22)、(6,32)、(8,50)。模型為 $m=ax^b$。比較雙對數圖上首末點連線和全部點的最小二乘線。用 Python 列出兩法逐點的克數殘差、最大絕對殘差和殘差平方和。再給出同類模型可達的最小最大絕對殘差在對數尺度的上下界。哪個尺度的平均表現有保證？若逐件只容許差 0.9 g，能否採用其中一法？",
+      "Revisit the simulated wooden props of G5-3.1-P-03. The pairs (diameter in cm, mass in g) are (2,5), (3,10), (4,15), (5,22), (6,32), (8,50). For $m=ax^b$, compare the endpoint line and the all-point least-squares line on log-log axes. Use Python to list both sets of residuals in grams, their maximum absolute values and their sums of squared residuals. Bound the smallest possible maximum absolute log error in this family from below and above. On which scale is mean squared performance guaranteed? Would either method meet a 0.9 g tolerance on every item?"
+    ],
+    "hint": [
+      "用量值的自然對數擬合，轉回克後再逐點相減。兩張殘差圖請用不同的縱軸。",
+      "Fit natural logs of the numerical values. Convert to grams before subtracting. Give each residual plot its own vertical scale."
+    ]
+  },
+  {
+    "id": "G5-3.4-P-02",
+    "parent": null,
+    "unit": "6.4",
+    "type": "practice",
+    "prompt": [
+      "G5-3.1-P-04-a 的模擬展覽資料（速率比 r，人數 P）是 (2,12)、(3,25)、(4,30)、(4,44)、(5,47)、(6,70)、(8,96)。比較 $P=ar^b$ 在雙對數圖上連接首末兩點和全部七點的最小二乘估計。用 Python 列出兩法每場的人數殘差、最大絕對殘差及平方和。給出最小最大絕對對數誤差的上下界，再利用重複的速率比為原人數尺度另證一個下界。",
+      "For G5-3.1-P-04-a, simulated pairs (speed ratio r, attendance P) are (2,12), (3,25), (4,30), (4,44), (5,47), (6,70), (8,96). Compare the endpoint and seven-point least-squares estimates of $P=ar^b$ on log-log axes. Use Python to list each method’s attendance residuals, maximum absolute error and sum of squared residuals. Bound the smallest possible maximum absolute log error on both sides. Use the repeated ratio to prove a separate lower bound in people."
+    ],
+    "hint": [
+      "同一橫坐標兩筆觀測各有一票。問一個預測與兩個人數可同時相差多遠。",
+      "Give each observation its own weight even if inputs repeat. How close can one prediction get to two different counts?"
+    ]
+  },
+  {
+    "id": "G5-3.4-P-03",
+    "parent": null,
+    "unit": "6.4",
+    "type": "practice",
+    "prompt": [
+      "仍用 G5-3.1-P-04-b 的七場模擬資料（速率比 r，人數 P）(2,12)、(3,25)、(4,30)、(4,44)、(5,47)、(6,70)、(8,96)。這次模型限定為 $P=a\\ln r$。圖解線在變換坐標上通過原點與最大 r 的點。另估計最小二乘係數。用 Python 比較兩法的人數殘差、最大絕對殘差、平方和，並給出此族可達的最小最大絕對殘差的上下界。若可在兩種關係中選擇，與第 2 題比較。",
+      "Use the seven simulated pairs (speed ratio r, attendance P) of G5-3.1-P-04-b again, (2,12), (3,25), (4,30), (4,44), (5,47), (6,70), (8,96). Restrict the rule to $P=a\\ln r$. In transformed coordinates draw a line from the origin to the point at the largest r. Also fit by least squares. Compare count residuals, worst absolute error and sum of squared residuals in Python. Bound the smallest possible worst absolute error in this family. Compare with Problem 2 if both families are available."
+    ],
+    "hint": [
+      "哪一個量取了對數？算 a 時先確認直線可否平移。",
+      "Which quantity is logged? Check whether a vertical shift is allowed before computing a."
+    ]
+  },
+  {
+    "id": "G5-3.4-P-04",
+    "parent": null,
+    "unit": "6.4",
+    "type": "practice",
+    "prompt": [
+      "相展只追問 G5-3.1-P-05-a 的直線 $P=ct$。模擬累計報名（週次 t，人數 P）為 (1,6)、(2,13)、(3,25)、(4,48)、(5,55)、(6,61)。只用首四週作校準。圖解線通過原點和第 4 週。另用首四週最小二乘。用 Python 列兩套逐週殘差、最大絕對殘差與平方和，給出首四週最小最大絕對殘差的上下界。鎖定兩線後預測第 5、6 週，才揭曉末兩週紀錄比較，總名額為 64。指出能否用首四週的界保證日後的人數誤差。",
+      "Revisit only the photo exhibition line $P=ct$ in G5-3.1-P-05-a. Simulated cumulative counts (week t, people P) are (1,6), (2,13), (3,25), (4,48), (5,55), (6,61). Use only the first four weeks for calibration. Draw a line through the origin and week 4. Fit another by least squares using those four weeks. Use Python to report each residual, maximum absolute error and sum of squared residuals for both, and bound the best possible worst error on the four weeks. Freeze both lines. Predict weeks 5 and 6, then reveal those observations for comparison. There are 64 places. Does the training bound guarantee future count errors?"
+    ],
+    "hint": [
+      "先把四筆校準與兩筆檢查分開。請保留未截頂預測以檢查容量。",
+      "Separate the four calibration rows and two checks. Keep uncapped forecasts for a capacity check."
+    ]
+  },
+  {
+    "id": "G5-3.4-P-05",
+    "parent": null,
+    "unit": "6.4",
+    "type": "practice",
+    "prompt": [
+      "G5-3.1-P-02 模擬拉力 x（N）依次是 1、2、3、4、5、6，伸長 y（mm）是 0、4、8、12、16、20。比較過原點和末點的圖解線與最小二乘正比線 $y=cx$。用 Python 列逐點殘差、最大絕對殘差及殘差平方和。為最小可達的最大絕對誤差求上下界，判斷是否存在一條符合逐點 0.5 mm 容差的正比線。試給更準確的界，或找一條能處理鬆弛的曲線。",
+      "In G5-3.1-P-02 the simulated forces x in N are 1, 2, 3, 4, 5, 6 and extensions y in mm are 0, 4, 8, 12, 16, 20. Compare the graphical line from the origin to the last point with the least-squares proportional line $y=cx$. List every residual, maximum absolute error and sum of squared residuals in Python. Bound the least possible maximum absolute error. Could any proportional line meet a tolerance of 0.5 mm at every reading? Tighten your bound or propose a curve that allows slack."
+    ],
+    "hint": [
+      "不要在零伸長處取對數。試把首尾兩個誤差要求都寫成 c 的區間。",
+      "Avoid logging a zero extension. Write both endpoint requirements as intervals for c."
+    ]
+  },
+  {
+    "id": "G5-3.4-P-06",
+    "parent": null,
+    "unit": "6.4",
+    "type": "practice",
+    "prompt": [
+      "G5-3.1-P-06 的校刊儲存量指數 Q 在第 0、5、10、15、20、25、30 月的模擬值為 1.00、1.41、2.00、2.83、4.00、5.66、8.00。比較 $Q=ae^{bx}$ 在半對數圖上連接首末點與以全部點最小二乘的結果。用 Python 列兩套原尺度殘差、最大絕對殘差和平方和。給出最小最大絕對對數殘差的上下界。用未取整值判斷各指標偏好，另查兩式是否都能四捨五入至原有兩位小數。",
+      "The simulated school magazine storage index Q in G5-3.1-P-06 is 1.00, 1.41, 2.00, 2.83, 4.00, 5.66, 8.00 at months 0, 5, 10, 15, 20, 25, 30. For $Q=ae^{bx}$ compare the endpoint line with an all-point least-squares fit on semilog axes. List both sets of original-scale residuals, maximum absolute errors and sums of squared residuals in Python. Bound the least possible worst absolute log error. Compare metrics before rounding, then check whether both predictions match all two-decimal displays."
+    ],
+    "hint": [
+      "只有縱坐標取對數。若指數是相對起點定義，請留意自由截距對第 0 月的影響。",
+      "Log only the vertical coordinate. Watch what a free intercept does at month zero for an index relative to its starting value."
+    ]
+  },
+  {
+    "id": "G5-3.4-P-07",
+    "parent": null,
+    "unit": "6.4",
+    "type": "open",
+    "prompt": [
+      "校園展覽需要預估實心展品的質量。八件同材質展品的模擬記錄（長 L cm，寬 B cm，質量 m g）依次為 (8,4,13)、(9,5,22)、(10,5,24)、(10,5,26)、(11,6,41)、(12,5,29)、(12,7,58)、(14,7,69)。比較只量長度和加量寬度兩種方案。每個模型的係數分開估計。用 Python 附上全表及按長度分組的驗證程式和誤差圖，再提出量度建議。",
+      "Estimate the mass of solid school exhibits. Simulated records (length L in cm, width B in cm, mass m in g) for eight objects made of the same material are (8,4,13), (9,5,22), (10,5,24), (10,5,26), (11,6,41), (12,5,29), (12,7,58), (14,7,69). Compare measuring only length with measuring width too. Fit a separate coefficient per model. Supply Python code for full fits and validation grouped by length, an error plot and a measurement recommendation."
+    ],
+    "hint": [
+      "先圈出長度相同的物件。計算時保留各自的質量。",
+      "Circle all objects of the same length. Retain each mass as an individual observation."
+    ]
+  },
+  {
+    "id": "G5-3.4-P-07-a",
+    "parent": "G5-3.4-P-07",
+    "unit": "6.4",
+    "type": "practice",
+    "prompt": [
+      "假設三個方向的尺寸都隨長度成正比。用最小二乘法估計 $m=kL^3$ 的 k，給出單位及每件質量的預測與殘差。",
+      "Assume all three dimensions scale with length. Fit $m=kL^3$ by least squares. Give the unit of k, every mass prediction and every residual."
+    ],
+    "hint": [
+      "把立方量視為一個新的輸入。",
+      "Treat the cube as one new input."
+    ]
+  },
+  {
+    "id": "G5-3.4-P-07-b",
+    "parent": "G5-3.4-P-07",
+    "unit": "6.4",
+    "type": "practice",
+    "prompt": [
+      "若截面形狀固定而截面積隨寬度平方改變，改擬合 $m=kLB^2$。推導最小二乘係數並列出預測與殘差。",
+      "For a fixed cross-sectional shape with area proportional to the square of width, fit $m=kLB^2$. Derive the least-squares coefficient. List predictions and residuals."
+    ],
+    "hint": [
+      "量度表中每一行先求一次乘積，才把乘積帶進斜率公式。",
+      "Form the product separately for each row before using the slope formula."
+    ]
+  },
+  {
+    "id": "G5-3.4-P-07-c",
+    "parent": "G5-3.4-P-07",
+    "unit": "6.4",
+    "type": "open",
+    "prompt": [
+      "比較全表殘差平方和、最大絕對殘差和按長度分組的預測。每次剔除一種長度的所有記錄，在其餘資料重擬並預測剔除的展品。把八個留出誤差合併計算均方根及最大絕對值。若兩輪檢查的每件誤差都要在 ±3 g 內，哪個方案可試行？用多量 B 的代價及一種讀數偏差測試支持建議。",
+      "Compare full-data squared error sums, worst absolute errors and predictions grouped by length. Omit all observations of one length at a time, refit on the rest and predict the omitted exhibits. Pool the eight omitted errors for their root mean square and maximum absolute values. If each error in both checks must be within ±3 g, which approach qualifies for a trial? Support your recommendation with the cost of measuring B and a test of measurement bias."
+    ],
+    "hint": [
+      "按展品而非按組別平均平方誤差。每組都重新估計 k。",
+      "Average squared errors per object, giving one contribution to each observation. Estimate k afresh in each fold."
+    ]
+  },
+  {
+    "id": "G5-3.4-P-08",
+    "parent": null,
+    "unit": "6.4",
+    "type": "open",
+    "prompt": [
+      "再看同材質展品的模擬（長 L cm，寬 B cm，質量 m g）(8,4,13)、(9,5,22)、(10,5,24)、(10,5,26)、(11,6,41)、(12,5,29)、(12,7,58)、(14,7,69)。另用最小二乘法擬合 $m=kB^3$ 和 $m=kBL^2$，解釋每種形狀假設。將兩者與 $kL^3$、$kLB^2$ 比較。按全表殘差平方和、最大絕對殘差及每次留出一整種長度後合併八個預測的均方根誤差排序。若準則意見不同，請向展覽團隊交代採用的決策規則。交 Python 程式及結果表。",
+      "Reconsider simulated exhibits (length L in cm, width B in cm, mass m in g), (8,4,13), (9,5,22), (10,5,24), (10,5,26), (11,6,41), (12,5,29), (12,7,58), (14,7,69). Also fit $m=kB^3$ and $m=kBL^2$ by least squares and explain the implied shapes. Compare with $kL^3$ and $kLB^2$. Rank by full squared error sum, maximum absolute error and pooled RMSE over eight predictions after holding out each entire length in turn. When criteria disagree, explain the decision rule to the exhibition team. Provide Python and a results table."
+    ],
+    "hint": [
+      "各項的次方和相同。考慮截面沿哪個方向，以及另外兩個方向怎樣一起縮放。",
+      "All degrees sum to three. Which dimension defines the axis, and which other two scale together?"
+    ]
+  },
+  {
+    "id": "G5-3.4-J-01",
+    "parent": null,
+    "unit": "6.4",
+    "type": "comprehensive",
+    "prompt": [
+      "光斑照射時間 x 為 1、2、4、8、16 秒，感光紙變色面積 y 的模擬值為 2、5、12、26、60 平方毫米。工程組想把照射時間加至 32 秒，面積上限為 145 平方毫米。為下列兩種模型編寫 Python 估計器，在原尺度列逐點殘差與平方和。將最後讀數各改為 59 和 61 重估。判斷是否足以批准直接使用 32 秒。附程式、原數表、預測圖、參數核對、雙語短論文和一次較穩妥的追加測試。",
+      "At exposure times x of 1, 2, 4, 8 and 16 seconds, simulated marked areas y are 2, 5, 12, 26 and 60 square millimetres. A team proposes 32 seconds with a 145 square millimetre area limit. Implement Python estimators for both families below. List each original-scale residual and sum of squared residuals. Refit with the last area changed to 59 and 61 in turn. Is there enough evidence to approve 32 seconds directly? Include code, data, a prediction plot, parameter checks, a bilingual short paper and a more cautious extra test."
+    ],
+    "hint": [
+      "把實測區間與加倍時間後的區間分開。先寫明要在哪個尺度估計。",
+      "Separate observed and doubled exposure ranges. State the fitting scale upfront."
+    ]
+  },
+  {
+    "id": "G5-3.4-J-01-a",
+    "parent": "G5-3.4-J-01",
+    "unit": "6.4",
+    "type": "practice",
+    "prompt": [
+      "對 $y=ax^2+bx+c$ 推導三個係數的正規方程。寫函數求解和檢查殘差，並給出一組令係數無法唯一決定的輸入。",
+      "Derive the normal equations for $y=ax^2+bx+c$. Write a solver and check residuals. Give an input set for which the coefficients are not uniquely determined."
+    ],
+    "hint": [
+      "比較原殘差與另加一個二次式後的平方和，檢查三個交叉項。",
+      "Compare squared loss after adding an arbitrary quadratic. Check the three cross terms."
+    ]
+  },
+  {
+    "id": "G5-3.4-J-01-b",
+    "parent": "G5-3.4-J-01",
+    "unit": "6.4",
+    "type": "practice",
+    "prompt": [
+      "對 $y=ax^n$ 先寫給定 n 時的原尺度最小二乘函數，試 n 為 1。再讓 n 為實數，對本表估計 a 與 n，交代搜尋範圍及如何檢查最優性。另擬合雙對數直線作比較。",
+      "For $y=ax^n$ first write a raw-scale least-squares function for a supplied n and test n equal to 1. Then take n as real and estimate both a and n on this table. State the search scope and optimality checks. Compare with a log-log line."
+    ],
+    "hint": [
+      "先把固定 n 時的最佳 a 代回。用 $z=2^n$ 會把本題輸入的各次方化為一列整數次冪。",
+      "Substitute the best a for a fixed n. Using $z=2^n$ turns this table’s input powers into integer powers of z."
+    ]
+  },
+  {
+    "id": "G5-3.4-J-02",
+    "parent": null,
+    "unit": "6.4",
+    "type": "comprehensive",
+    "prompt": [
+      "轉盤級別 x 是 1、2、3、4、5，模擬位移 y 為 3、7、10、15、17 毫米。寫一個 Python 函數，接收任意有限數據對和可呼叫的預測函數，輸出每個輸入、觀察、預測、殘差、殘差平方和、均方根 D 和最大絕對值 d。比較原尺度最小二乘的過原點直線、含截距直線與手選 $y=3x$。何時可用 D 和 d 為同族的最小最大誤差定界？另做逐一留出預測，固定手選線。若全表與逐一留出每筆都要在 ±1.5 毫米內，按留出均方根選擇。改動容許值再試，交圖、可重跑測試、原數據及雙語短論文。",
+      "A rotary stage has settings x of 1, 2, 3, 4, 5 and simulated displacements y of 3, 7, 10, 15, 17 mm. Write a Python function taking finite data pairs and a callable predictor. Report each input, observation, prediction and residual, the sum of squared residuals, root mean square D and largest absolute error d. Compare raw least-squares lines with and without intercept and a hand choice $y=3x$. When do D and d bound the least worst error in the same family? Leave out each point in turn for prediction, keeping the hand line fixed. Require each full and omitted error to stay within ±1.5 mm, then choose by omitted RMSE. Vary the tolerance. Supply a plot, rerunnable tests, original data and a bilingual short paper."
+    ],
+    "hint": [
+      "報表函數只計算，不假設來歷。每次留出後要重擬哪些係數？用一個極小表試算邊界。",
+      "The report computes scores without assuming how the model was obtained. Which coefficients need refitting after omission? Check the boundary on a tiny table."
+    ]
+  },
+  {
+    "id": "G5-3.4-J-03",
+    "parent": null,
+    "unit": "6.4",
+    "type": "comprehensive",
+    "prompt": [
+      "實驗室感測器輸入 x 為 1 至 6 級，模擬輸出 y 依次為 3、6、12、20、33、48 毫伏。以一套 Python 程式實作以下五種估計器。從直線正規方程出發，寫明變換、定義域、截距限制、反變換及所最小化的量。逐筆列原尺度殘差，逐一留出並重擬，按留出均方根及最壞絕對誤差選擇。若最壞留出誤差須在 2 毫伏內，哪種值得進入下一輪實驗？改變門檻，附可重跑資料、圖、測試和雙語短論文。",
+      "A lab sensor has settings x from 1 through 6 with simulated outputs y of 3, 6, 12, 20, 33, 48 mV. Implement the five estimators below in one Python program. Starting from the normal equations for a line, state each transformation, domain, intercept restriction, inverse map and loss. List raw residuals. Omit one observation at a time and refit. Compare omitted RMSE and largest absolute error. Which model merits a new trial if the largest omitted error must be within 2 mV? Change the threshold and provide runnable data, plots, tests and a bilingual short paper."
+    ],
+    "hint": [
+      "把兩欄暫時記為 u、v，再決定變換後的截距是否自由。每次只用當輪訓練資料估計。",
+      "Call the working columns u and v. Decide whether the transformed intercept is free. Use only that fold’s training rows to estimate parameters."
+    ]
+  },
+  {
+    "id": "G5-3.4-J-03-a",
+    "parent": "G5-3.4-J-03",
+    "unit": "6.4",
+    "type": "practice",
+    "prompt": [
+      "擬合 $y=bx^n$。兩參數均未知，採用雙對數尺度。零讀數會造成甚麼問題？",
+      "Fit $y=bx^n$ with both parameters unknown on log-log axes. What goes wrong with a zero reading?"
+    ],
+    "hint": [
+      "區分斜率與截距的角色。",
+      "Distinguish slope from intercept."
+    ]
+  },
+  {
+    "id": "G5-3.4-J-03-b",
+    "parent": "G5-3.4-J-03",
+    "unit": "6.4",
+    "type": "practice",
+    "prompt": [
+      "以半對數直線估計 $y=be^{ax}$，並解釋每增加一級的乘數。",
+      "Estimate $y=be^{ax}$ with a semilog line and explain the multiplier per additional level."
+    ],
+    "hint": [
+      "考慮相鄰兩級預測的比。",
+      "Consider the ratio of predictions one level apart."
+    ]
+  },
+  {
+    "id": "G5-3.4-J-03-c",
+    "parent": "G5-3.4-J-03",
+    "unit": "6.4",
+    "type": "practice",
+    "prompt": [
+      "用變換後的直線估計 $y=a\\ln x+b$。在第 1 級檢查結果是否有物理意義。",
+      "Estimate $y=a\\ln x+b$ using a transformed line. Check the physical meaning of the prediction at level 1."
+    ],
+    "hint": [
+      "哪一欄保持毫伏單位？",
+      "Which column retains millivolts?"
+    ]
+  },
+  {
+    "id": "G5-3.4-J-03-d",
+    "parent": "G5-3.4-J-03",
+    "unit": "6.4",
+    "type": "practice",
+    "prompt": [
+      "估計 $y=ax^2$。另試允許截距的擬合，指出模型差異。",
+      "Estimate $y=ax^2$. Try a free intercept as well and explain the model change."
+    ],
+    "hint": [
+      "只可以估計一個係數時，哪一個正規方程仍有必要？",
+      "Which normal equation is necessary when only one coefficient can vary?"
+    ]
+  },
+  {
+    "id": "G5-3.4-J-03-e",
+    "parent": "G5-3.4-J-03",
+    "unit": "6.4",
+    "type": "practice",
+    "prompt": [
+      "估計 $y=ax^3$。驗算殘差與立方輸入的乘積和，檢查殘差本身的總和有沒有同樣性質。",
+      "Estimate $y=ax^3$. Check the sum of residuals multiplied by cubed inputs. Does the residual sum itself have the same property?"
+    ],
+    "hint": [
+      "固定截距後，不能把它當作可調參數。",
+      "A fixed intercept cannot be varied."
+    ]
+  }
+]

@@ -1,0 +1,338 @@
+[
+  {
+    "id": "G5-3.3-P-01",
+    "parent": null,
+    "unit": "6.2",
+    "type": "practice",
+    "prompt": [
+      "把校園紀念章的印刷成本 y（元）寫成 $ax+b$，x 是枚數。每份模擬報價權重相同。若只知道 $n,\\sum x,\\sum y,\\sum x^2,\\sum xy$，從 $\\sum x(y-ax-b)=\\sum(y-ax-b)=0$ 消去未知量，推導兩個係數。用平方和說明為何能取到最小值。若三份報價 (4,11) (4,13) (4,15) 的枚數相同，試把所有最優解寫出來。",
+      "Model the cost y in dollars for x souvenir badges as $ax+b$. Give each simulated quote equal weight. Knowing only $n,\\sum x,\\sum y,\\sum x^2,\\sum xy$, eliminate the unknowns from $\\sum x(y-ax-b)=\\sum(y-ax-b)=0$ to derive both coefficients. Explain minimality by expanding the sum of squares. Find every minimiser if the three quotes (4,11) (4,13) (4,15) have the same count."
+    ],
+    "hint": [
+      "對殘差先加上一個形如 $ux+v$ 的改動。哪些交叉項會消失？",
+      "Perturb the residuals by $ux+v$. Which cross terms vanish?"
+    ]
+  },
+  {
+    "id": "G5-3.3-P-02",
+    "parent": null,
+    "unit": "6.2",
+    "type": "open",
+    "prompt": [
+      "沿用三條模擬滑軌的校準位置 y（毫米）及控制刻度 x。每軌分開擬合 $ax+b$。按正規方程算出斜率、截距、每筆殘差、均方根誤差 D 和最大絕對誤差 M。用 D 和 M 夾住同一批點可達的最小最大誤差 C，對照各軌的最窄誤差帶。當容許值落在兩界之間，如何裁決？只用列出的校準點。",
+      "Use the three simulated calibration runs. Position y is in mm and x is the control setting. Fit $ax+b$ separately on each rail. Use the normal equations to find slope, intercept, every residual, root mean square error D and maximum absolute error M. Bound the smallest attainable worst error C for the same points by D and M. Compare with each narrowest error band. How can you decide when the tolerance falls between the bounds? Use only the listed calibration points."
+    ],
+    "hint": [
+      "同一組直線中，最小二乘線控制平方和，最窄誤差帶控制最大值。",
+      "Among the same lines one minimises squared loss and another controls the largest error."
+    ]
+  },
+  {
+    "id": "G5-3.3-P-02-a",
+    "parent": "G5-3.3-P-02",
+    "unit": "6.2",
+    "type": "practice",
+    "prompt": [
+      "A 軌數據 (0,5) (1,8) (3,12) (4,12) (6,19) (7,19)。容許值 1.40 毫米。兩次讀數相同可否合併為一點？",
+      "Rail A has (0,5) (1,8) (3,12) (4,12) (6,19) (7,19). Tolerance is 1.40 mm. Can equal readings be merged?"
+    ],
+    "hint": [
+      "檢查兩筆觀測的橫坐標。",
+      "Check the two horizontal coordinates."
+    ]
+  },
+  {
+    "id": "G5-3.3-P-02-b",
+    "parent": "G5-3.3-P-02",
+    "unit": "6.2",
+    "type": "practice",
+    "prompt": [
+      "B 軌數據 (0,0.24) (10,1.54) (20,2.59) (30,3.73) (45,5.53) (56,6.90) (66,8.17) (75,9.23)。容許值 0.10 毫米。只把最小二乘斜率和截距各取兩位小數，重算最大誤差和判斷。",
+      "Rail B has (0,0.24) (10,1.54) (20,2.59) (30,3.73) (45,5.53) (56,6.90) (66,8.17) (75,9.23). Tolerance is 0.10 mm. Round only the least-squares slope and intercept to two decimal places and reassess the worst error and verdict."
+    ],
+    "hint": [
+      "斜率誤差要先乘刻度才是位置誤差。",
+      "Multiply the slope error by the setting to get a position error."
+    ]
+  },
+  {
+    "id": "G5-3.3-P-02-c",
+    "parent": "G5-3.3-P-02",
+    "unit": "6.2",
+    "type": "practice",
+    "prompt": [
+      "C 軌數據 (1,5.1) (1.5,6.4) (2,7.2) (2.5,7.9) (3,9.4) (3.5,10.4) (4,11.5)。容許值 0.25 毫米。只靠均方根能否斷言所有直線都不合格？",
+      "Rail C has (1,5.1) (1.5,6.4) (2,7.2) (2.5,7.9) (3,9.4) (3.5,10.4) (4,11.5). Tolerance is 0.25 mm. Can the root mean square alone exclude all lines?"
+    ],
+    "hint": [
+      "先寫出排除全部直線所需的不等式方向。",
+      "Write the direction needed for an exclusion."
+    ]
+  },
+  {
+    "id": "G5-3.3-P-03",
+    "parent": null,
+    "unit": "6.2",
+    "type": "practice",
+    "prompt": [
+      "幕布光點的模擬資料為步數 x 和高度 y（厘米） (0,5) (1,8) (2,13) (3,12) (4,12)。由殘差平方和推導 $ax^2+bx+c$ 的三條正規方程，求解並計算 D 和 M。夾住同族最小最大誤差，與 3.2 的最窄誤差帶比較。用哪四個點可以證明帶寬不能再縮小？",
+      "A simulated light spot has step x and height y in cm (0,5) (1,8) (2,13) (3,12) (4,12). Derive the three normal equations for $ax^2+bx+c$ from squared residuals. Solve and compute root mean square D and worst absolute error M. Bound the best worst error in this family and compare with the narrowest band from 3.2. Which four points certify the minimum width?"
+    ],
+    "hint": [
+      "把殘差分別乘 $1,x,x^2$ 再加總。等距點的三階差分會消去任何二次項及低次項。",
+      "Sum residuals times $1,x,x^2$. A third difference on equally spaced points cancels terms up to degree two."
+    ]
+  },
+  {
+    "id": "G5-3.3-P-04",
+    "parent": null,
+    "unit": "6.2",
+    "type": "open",
+    "prompt": [
+      "自助相機最多儲存 32 張相片。開機後時間 t（分鐘）和累計張數 P 的模擬數據為 (1,3) (2,6) (3,13) (4,22) (5,28) (6,30)。以 $\\ln P$ 對 t 作最小二乘回歸，還原 $P=ae^{bt}$。再以原張數平方和擬合增長模型，限 $a>0,b\\ge0$。按兩種尺度比較誤差。第 7 分鐘的預測可否直接用作儲存量？提出一個遵守容量的修正。",
+      "A photo booth stores up to 32 photos. Simulated elapsed minutes t and cumulative photos P are (1,3) (2,6) (3,13) (4,22) (5,28) (6,30). Regress $\\ln P$ on t by least squares and recover $P=ae^{bt}$. Fit a growth curve again using squared errors in counts, with $a>0,b\\ge0$. Compare errors on both scales. Can the minute 7 forecasts be used directly for stored counts? Suggest a capacity-respecting change."
+    ],
+    "hint": [
+      "固定每分鐘倍數 $q=e^b$，先擬合 $P=Aq^{t-1}$ 的 A。試幾個 q 再縮小區間，交代搜尋精度。",
+      "Fix the minute factor $q=e^b$ and fit A in $P=Aq^{t-1}$. Try several q values, narrow the interval and report the precision."
+    ]
+  },
+  {
+    "id": "G5-3.3-P-05",
+    "parent": null,
+    "unit": "6.2",
+    "type": "practice",
+    "prompt": [
+      "再用光點數據 (0,5) (1,8) (2,13) (3,12) (4,12)。從 $ax^2+bx+c$ 分別刪去一次項、二次項、常數項，每次重新列出正規方程並求解。跟完整二次式及完整三次式比較平方和。提出適用於任意指定次方集合的做法，說明何時只有一組係數。能否把完整模型的某係數直接改成零就算完成？",
+      "Use the spot data (0,5) (1,8) (2,13) (3,12) (4,12). Starting from $ax^2+bx+c$, drop the linear, quadratic and constant terms separately. Write and solve the normal equations afresh each time. Compare squared losses with full quadratic and cubic fits. Give a method for any specified set of powers and explain uniqueness. Is setting a fitted coefficient to zero enough?"
+    ],
+    "hint": [
+      "每個保留的未知量對應一個方程。試把殘差與每個保留的次方相乘後相加。",
+      "Each free coefficient needs its own equation. Sum residuals weighted by each retained power."
+    ]
+  },
+  {
+    "id": "G5-3.3-P-06",
+    "parent": null,
+    "unit": "6.2",
+    "type": "open",
+    "prompt": [
+      "兩種校園展架的模擬長度 x（厘米）依次為 20、30、40、50、60、70。A 的質量 y（克）為 14、24、29、38、37、47，B 為 17、28、35、45、46、59。廠方基準分別為 $0.6x+4$ 及 $0.8x+2$ 克，兩組都按同一次序乘上厚度因數 0.9、1.1、1、1.1、0.9、1。替兩組各擬合一條直線，比較直接預測、廠方基準、厚度修正及按厚度還原後擬合再乘回。如何收集新資料，分辨長度、類型和厚度效應？",
+      "Simulated school stands of both types have lengths x of 20, 30, 40, 50, 60, 70 cm. Masses y in g are 14, 24, 29, 38, 37, 47 for A and 17, 28, 35, 45, 46, 59 for B. The supplier gives $0.6x+4$ and $0.8x+2$ g respectively, multiplied in each series by thickness factors 0.9, 1.1, 1, 1.1, 0.9, 1 in that order. Fit a line per type. Compare direct prediction, supplier baselines, thickness adjustment and fitting after dividing by thickness then multiplying back. Design new sampling to distinguish length, type and thickness."
+    ],
+    "hint": [
+      "用同一批 y 比較所有預測，另記擬合時最小化的量。",
+      "Score all predictions against the same y. Track the loss minimised during fitting separately."
+    ]
+  },
+  {
+    "id": "G5-3.3-P-07",
+    "parent": null,
+    "unit": "6.2",
+    "type": "open",
+    "prompt": [
+      "五檔舞台燈的模擬功率讀數為 (1,2) (2,4) (3,8) (4,15) (5,26)。x 是檔位，y 以瓦特表示。以原讀數的平方和比較兩個模型。若控制器須在零檔輸出零，兩式的預測各有甚麼問題？量度哪一個新檔位最能直接檢查這項要求？",
+      "A stage light gives simulated power readings (1,2) (2,4) (3,8) (4,15) (5,26). x is the setting and y is in watts. Compare two models by squared loss on the original scale. If the controller must output zero at setting zero, how does each forecast fare? Which extra setting directly tests that requirement?"
+    ],
+    "hint": [
+      "比較擬合區間與零點位置。",
+      "Locate zero relative to the fitted interval."
+    ]
+  },
+  {
+    "id": "G5-3.3-P-07-a",
+    "parent": "G5-3.3-P-07",
+    "unit": "6.2",
+    "type": "practice",
+    "prompt": [
+      "擬合 $y=b+ax$，核對殘差總和。",
+      "Fit $y=b+ax$ and check the residual sum."
+    ],
+    "hint": [
+      "把每個檔位減去平均檔位。",
+      "Subtract the average setting from each x."
+    ]
+  },
+  {
+    "id": "G5-3.3-P-07-b",
+    "parent": "G5-3.3-P-07",
+    "unit": "6.2",
+    "type": "practice",
+    "prompt": [
+      "擬合 $y=ax^2$。截距固定後，應以哪個加權殘差和驗算？",
+      "Fit $y=ax^2$. Which weighted residual sum checks a fit with a fixed intercept?"
+    ],
+    "hint": [
+      "把 $x^2$ 視作新橫軸。",
+      "Use $x^2$ as a new horizontal coordinate."
+    ]
+  },
+  {
+    "id": "G5-3.3-P-08",
+    "parent": null,
+    "unit": "6.2",
+    "type": "open",
+    "prompt": [
+      "展品彈簧的掛載力 x 每格為 0.01 N，伸長 y 每格為 0.1 mm。模擬格數為 (1,0) (2,3) (4,9) (6,15) (8,21) (10,28) (12,35) (14,42) (16,49) (18,57) (20,66)。按原 y 格數以最小二乘擬合三式。比較平方和、最大絕對誤差、殘差走勢和負伸長風險。用 N 及 mm 寫出三式。若只在已測範圍讀數，如何選式及檢查曲率？",
+      "A display spring uses 0.01 N per force division x and 0.1 mm per extension division y. Simulated division pairs are (1,0) (2,3) (4,9) (6,15) (8,21) (10,28) (12,35) (14,42) (16,49) (18,57) (20,66). Fit all three models by least squares in the original y divisions. Compare squared loss, worst absolute error, residual trends and risk of negative extension. Write the models in N and mm. How would you choose a model for the observed range and check curvature?"
+    ],
+    "hint": [
+      "若實際力為 F 牛頓，先把 F 換回格數，代入後才把預測轉成毫米。",
+      "Convert force F in newtons to divisions before converting the predicted extension back to millimetres."
+    ]
+  },
+  {
+    "id": "G5-3.3-P-08-a",
+    "parent": "G5-3.3-P-08",
+    "unit": "6.2",
+    "type": "practice",
+    "prompt": [
+      "擬合 $y=ax$，列出 x 與殘差乘積的總和。",
+      "Fit $y=ax$ and sum x times residuals."
+    ],
+    "hint": [
+      "直線固定過原點。",
+      "Constrain the line to the origin."
+    ]
+  },
+  {
+    "id": "G5-3.3-P-08-b",
+    "parent": "G5-3.3-P-08",
+    "unit": "6.2",
+    "type": "practice",
+    "prompt": [
+      "擬合 $y=b+ax$，計算在最小載重的預測。",
+      "Fit $y=b+ax$ and predict at the smallest load."
+    ],
+    "hint": [
+      "對照有沒有截距時的低端誤差。",
+      "Compare low-end errors with and without an intercept."
+    ]
+  },
+  {
+    "id": "G5-3.3-P-08-c",
+    "parent": "G5-3.3-P-08",
+    "unit": "6.2",
+    "type": "practice",
+    "prompt": [
+      "擬合 $y=ax^2$，分辨曲率方向正確與數值準確。",
+      "Fit $y=ax^2$. Distinguish the direction of curvature from numerical accuracy."
+    ],
+    "hint": [
+      "在圖上標記所有由正轉負的殘差。",
+      "Mark all positive-to-negative residual changes on the graph."
+    ]
+  },
+  {
+    "id": "G5-3.3-P-09",
+    "parent": null,
+    "unit": "6.2",
+    "type": "open",
+    "prompt": [
+      "紙藝工房按模型樹冠直徑 x（厘米）估算紙漿體積 y（毫升）。模擬資料 (3,4) (4,6) (5,11) (6,14) (7,20) (8,31) (9,37) (10,49) (11,61) (12,76) (13,89) (14,101) (15,124) (16,142)。各式用全部資料最小化原尺度平方和。再每次刪一點重新擬合，按被刪點的預測均方根誤差排序，檢查 $x=0,3,16$ 的體積。最低誤差的模型是否值得用於很小的樹冠？",
+      "A paper studio estimates pulp volume y in mL from model crown diameter x in cm. Simulated data are (3,4) (4,6) (5,11) (6,14) (7,20) (8,31) (9,37) (10,49) (11,61) (12,76) (13,89) (14,101) (15,124) (16,142). Minimise raw squared error on all points for each form. Refit leaving out each point in turn. Rank by root mean square prediction error on omitted rows and check volumes at $x=0,3,16$. Would you use the lowest-error fit for very small crowns?"
+    ],
+    "hint": [
+      "刪去一行後只用餘下十三行估計係數。",
+      "Estimate coefficients from just the remaining thirteen rows in each refit."
+    ]
+  },
+  {
+    "id": "G5-3.3-P-09-a",
+    "parent": "G5-3.3-P-09",
+    "unit": "6.2",
+    "type": "practice",
+    "prompt": [
+      "擬合 $y=ax+b$。哪段非負直徑給負預測？",
+      "Fit $y=ax+b$. Which nonnegative diameters give negative predictions?"
+    ],
+    "hint": [
+      "求直線與橫軸的交點。",
+      "Find the horizontal intercept."
+    ]
+  },
+  {
+    "id": "G5-3.3-P-09-b",
+    "parent": "G5-3.3-P-09",
+    "unit": "6.2",
+    "type": "practice",
+    "prompt": [
+      "擬合 $y=ax^2$，解釋甚麼幾何假設支持此式。",
+      "Fit $y=ax^2$ and explain a geometric assumption that supports it."
+    ],
+    "hint": [
+      "把模型看作固定深度的一疊相似截面。",
+      "Picture similar cross sections with a fixed depth."
+    ]
+  },
+  {
+    "id": "G5-3.3-P-09-c",
+    "parent": "G5-3.3-P-09",
+    "unit": "6.2",
+    "type": "practice",
+    "prompt": [
+      "擬合 $y=ax^3$，解釋若所有尺寸都加倍時的預測比例。",
+      "Fit $y=ax^3$ and interpret the predicted ratio if every length doubles."
+    ],
+    "hint": [
+      "比較相似物件的體積。",
+      "Compare the volumes of similar objects."
+    ]
+  },
+  {
+    "id": "G5-3.3-P-09-d",
+    "parent": "G5-3.3-P-09",
+    "unit": "6.2",
+    "type": "practice",
+    "prompt": [
+      "擬合 $y=ax^3+bx^2+c$，指出正規方程中用哪些次方檢查殘差。",
+      "Fit $y=ax^3+bx^2+c$ and identify the residual moment checks."
+    ],
+    "hint": [
+      "列出模型中真正出現的次方。",
+      "List only powers present in the model."
+    ]
+  },
+  {
+    "id": "G5-3.3-P-10",
+    "parent": null,
+    "unit": "6.2",
+    "type": "practice",
+    "prompt": [
+      "天文館動畫中八條虛構軌道的半徑 x（百萬公里）與周期 y（日）為 (1,2.2) (4,15.5) (9,55) (16,126) (25,252) (36,431) (49,680) (64,1038)。以原周期的最小二乘擬合 $y=ax^{3/2}$。給出 a 的單位和平方和。哪條軌道對估計權重最大？刪去它重估，檢查第一條軌道的相對誤差有否減小，並推導改用公里後的係數。",
+      "Eight fictional planetarium tracks have radius x in millions of km and period y in days (1,2.2) (4,15.5) (9,55) (16,126) (25,252) (36,431) (49,680) (64,1038). Fit $y=ax^{3/2}$ by squared errors in period. Give the units of a and the squared loss. Which track carries most weight in the estimate? Omit it, refit and check whether the first relative error shrinks. Derive the coefficient if radius is in km."
+    ],
+    "hint": [
+      "把係數寫成各點 $y/x^{3/2}$ 的加權平均。",
+      "Express the coefficient as a weighted mean of $y/x^{3/2}$."
+    ]
+  },
+  {
+    "id": "G5-3.3-J-01",
+    "parent": null,
+    "unit": "6.2",
+    "type": "comprehensive",
+    "prompt": [
+      "互動展區要為三種燈帶設計調光規則。輸入 x 由 1 到 8，模擬亮度 y 以格計。甲為 5、9、17、28、41、58、76、99，乙為 8、22、31、36、40、44、47、50，丙為 4、6、9、13、20、31、45、69。先按散點圖預測，再對每條燈帶比較直線、完整二次式、$a+b\\ln x$ 和 $\\ln y=c+dx$ 還原的指數式。計算原座標及兩種對數座標的皮爾遜相關。每次刪一點重估，以原亮度留一均方根誤差選模，同分依題列次序。若刪點預測的最大絕對誤差超過 2 格，先複測。檢查端點影響，交雙語短論文、圖、資料及程式。",
+      "An exhibit needs dimming rules for three light strips. For inputs x from 1 to 8 the simulated brightness readings in divisions are A 5,9,17,28,41,58,76,99, B 8,22,31,36,40,44,47,50 and C 4,6,9,13,20,31,45,69. Predict from scatterplots. For each strip compare a line, full quadratic, $a+b\\ln x$ and the exponential obtained from $\\ln y=c+dx$. Compute Pearson correlations on the raw axes and the two log coordinate pairs. Refit omitting each point and select by leave-one-out root mean square error in original divisions with ties in listed order. Retest if the worst absolute omitted error exceeds 2 divisions. Check endpoint influence. Submit a bilingual short paper, plots, data and code."
+    ],
+    "hint": [
+      "先決定哪一個軸變換。每次評分前把預測還原，再另列只看內部六點的結果。",
+      "Choose the axis to transform. Invert predictions before scoring and also report the six interior checks."
+    ]
+  },
+  {
+    "id": "G5-3.3-J-02",
+    "parent": null,
+    "unit": "6.2",
+    "type": "comprehensive",
+    "prompt": [
+      "選定 2.3 專題四的蠟模個案。直徑 d（厘米）與可用蠟量 y（每格 10 立方厘米）的模擬資料為 (2,1) (3,3) (4,6) (5,13) (6,21) (7,35)。先重算舊方案，只用首四點各擬合 $kd^2$ 及 $kd^3$，對末兩點比較平均絕對誤差。再把六點都用作校準，分別以最小二乘和最小最大絕對誤差求 k。用均方根和最壞偏差夾住各族最小帶寬的一半，證明兩個精確最優值。若六點各自最多可差 5 立方厘米，有哪些方案合格？檢查容許值變化並提出下次量度方案。交雙語短論文、圖、資料及程式。",
+      "Select the wax case from 2.3 project 4. Simulated diameter d in cm and usable wax y in units of 10 cubic cm are (2,1) (3,3) (4,6) (5,13) (6,21) (7,35). Recover the old rule using only the first four points to fit $kd^2$ and $kd^3$ separately and compare mean absolute error on the last two. Then use all six for calibration and fit k by least squares and by minimising the worst absolute error for each power. Bound the best half-width in each family by root mean square and worst error, and prove both exact optima. Which rules pass if each of the six errors may be at most 5 cubic cm? Vary the tolerance and propose a new measurement plan. Submit a bilingual short paper, plots, data and code."
+    ],
+    "hint": [
+      "令 $z=d^p$。若殘差絕對值不可超過 E，每點會給 k 一個區間。研究區間何時有公共點。",
+      "Write $z=d^p$. Each point restricts k to an interval at tolerance E. Determine when all intervals intersect."
+    ]
+  }
+]

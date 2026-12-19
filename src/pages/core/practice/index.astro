@@ -19,7 +19,8 @@ const mapped=units.filter(u=>groups.some(t=>t.unit===u.id))
 <output id="total" aria-live="polite"></output>
 </div>
 <div class="list">{groups.map(t=><a class="item" href={practicePath(t)} style={palette(Number(t.unit.split('.')[0])-1)}
-data-unit={t.unit} data-type={t.type} data-terms={[t,...t.parts].flatMap(s=>[s.id,...s.prompt]).concat(t.notebook?['Jupyter Notebook',...t.labTitle]:[]).join(' ')}>
+data-unit={t.unit} data-type={t.type} data-ids={[t,...t.parts].map(s=>s.id.toLowerCase()).join(' ')}
+data-terms={[t,...t.parts].flatMap(s=>[s.id,...s.prompt]).concat(t.notebook?['Jupyter Notebook',...t.labTitle]:[]).join(' ')}>
 <div class="meta"><b>{t.id}</b><span>{kinds[t.type]}</span><span>{t.unit}　/　{t.parts.length} 分題 · parts</span>{t.notebook&&<span>附實驗檔 · Jupyter</span>}</div>
 <div><span set:html={fmt(t.prompt[0].split('。')[0]+'。')}/><small lang="en" set:html={fmt(t.prompt[1].split(/\. /)[0].replace(/\.$/,'')+'.')}/></div>
 <strong>→</strong></a>)}</div>
@@ -42,9 +43,12 @@ kind.value=params.get('kind')||''
 function filter(){
  let count=0
  const needle=q.value.toLowerCase().trim()
+ // A problem can cite a different chapter in its prompt. ID searches use the assigned numbers.
+ const byId=/^(g5|j)-[a-z0-9.-]*$/.test(needle)
  for(const el of document.querySelectorAll('.item')){
   const d=el.dataset
-  el.hidden=!!((unit.value&&unit.value!==d.unit)||(kind.value&&kind.value!==d.type)||!d.terms.toLowerCase().includes(needle))
+  const text=byId?d.ids:d.terms.toLowerCase()
+  el.hidden=!!((unit.value&&unit.value!==d.unit)||(kind.value&&kind.value!==d.type)||!text.includes(needle))
   if(!el.hidden)count++
  }
  document.getElementById('total').textContent=count+' 組 · problems'

@@ -1,0 +1,254 @@
+[
+  {
+    "id": "G5-4.1-P-01",
+    "parent": null,
+    "unit": "6.1",
+    "type": "practice",
+    "prompt": [
+      "校園展覽要按預約人數 P 估算名牌平均發放率 V（張／分鐘）。15 場模擬記錄按 (P,V) 列出。(20,6) (24,7) (32,8) (48,7) (60,9) (80,9) (96,11) (128,10) (150,12) (200,14) (240,13) (320,16) (480,15) (600,18) (800,19) 試畫 $V=CP^a$ 的趨勢，完成六步後判斷在觀測範圍內是否合理。全組以所列單位的數值取自然對數，殘差用觀測減預測。",
+      "A school exhibition estimates mean badge issue rate V in badges per minute from bookings P. The 15 simulated events are listed as (P,V). (20,6) (24,7) (32,8) (48,7) (60,9) (80,9) (96,11) (128,10) (150,12) (200,14) (240,13) (320,16) (480,15) (600,18) (800,19) Sketch a trend $V=CP^a$. After the six steps, decide whether it is plausible within the observed range. Use natural logs of numerical values in the stated units. Subtract each prediction from its observation to get the residual."
+    ],
+    "hint": [
+      "先問 P 變成兩倍時模型怎樣改變，再想像哪一種刻度可以把倍數變成差距。",
+      "First ask how the model changes if P doubles. Which scale would turn a ratio into a difference?"
+    ]
+  },
+  {
+    "id": "G5-4.1-P-01-a",
+    "parent": "G5-4.1-P-01",
+    "unit": "6.1",
+    "type": "practice",
+    "prompt": [
+      "給每場編號，製表列出 P、V、$u=\\ln P$、$w=\\ln V$。展示四位小數，計算保留完整精度。哪類輸入不可直接取對數？",
+      "Number the events. Tabulate P, V, $u=\\ln P$ and $w=\\ln V$. Display four decimals but keep full precision in calculations. Which inputs cannot be logged directly?"
+    ],
+    "hint": [
+      "在 Python 用 math.log。把首行反算，查看有沒有把欄次或底數混淆。",
+      "Use math.log in Python. Undo the first row to catch a swapped column or a base mismatch."
+    ]
+  },
+  {
+    "id": "G5-4.1-P-01-b",
+    "parent": "G5-4.1-P-01",
+    "unit": "6.1",
+    "type": "practice",
+    "prompt": [
+      "在等距刻度上畫 u 對應的 w，標軸並圈出相鄰兩場中 P 較大而 V 較小的一對。圖形支持整體上升嗎？",
+      "Plot w vertically against u on evenly spaced axes. Label the axes. Circle two neighbouring events where larger P goes with smaller V. Is there an overall rise?"
+    ],
+    "hint": [
+      "若已用程式取對數，座標軸就用普通線性刻度。",
+      "Use linear axes for values already transformed in code."
+    ]
+  },
+  {
+    "id": "G5-4.1-P-01-c",
+    "parent": "G5-4.1-P-01",
+    "unit": "6.1",
+    "type": "practice",
+    "prompt": [
+      "先憑眼畫一條穿過點群中間的直線，記錄所取的兩個讀圖位置。再把最左和最右兩個資料點相連作共同基準。哪些點明顯在基準線上下？",
+      "Sketch a line through the centre of the cloud by eye and record two points read from your line. Then join the leftmost and rightmost data points as a shared benchmark. Which points sit clearly above or below it?"
+    ],
+    "hint": [
+      "手描線不用穿過任何一個資料點。比較兩條線時保留同一組軸。",
+      "A visual fit need not pass through any data point. Keep the axes fixed when comparing lines."
+    ]
+  },
+  {
+    "id": "G5-4.1-P-01-d",
+    "parent": "G5-4.1-P-01",
+    "unit": "6.1",
+    "type": "practice",
+    "prompt": [
+      "由讀圖位置估算手描線的斜率 a 和截距 b，再用完整精度計算基準線的兩個係數。為何不能把圖的最左端縱值當成截距？",
+      "Estimate slope a and intercept b from the sketch. Compute both coefficients for the benchmark at full precision. Why is the left edge of this plot unsuitable for reading the intercept?"
+    ],
+    "hint": [
+      "比較兩點的縱差和橫差，代回其中一點求剩下的常數。",
+      "Compare the vertical and horizontal changes. Substitute one point to get the remaining constant."
+    ]
+  },
+  {
+    "id": "G5-4.1-P-01-e",
+    "parent": "G5-4.1-P-01",
+    "unit": "6.1",
+    "type": "practice",
+    "prompt": [
+      "把兩條線都寫成 $w=au+b$，說明 u 增加 $\\ln 2$ 時 w 改變多少。用兩個端點檢查基準式。",
+      "Write each line as $w=au+b$. How much does w change if u increases by $\\ln 2$? Check the benchmark at both ends."
+    ],
+    "hint": [
+      "分別寫下起點和終點的預測，再相減。",
+      "Write the starting and ending predictions and subtract."
+    ]
+  },
+  {
+    "id": "G5-4.1-P-01-f",
+    "parent": "G5-4.1-P-01",
+    "unit": "6.1",
+    "type": "practice",
+    "prompt": [
+      "把兩條線還原成 V 對 P 的冪式。比較 P 由 80 增至 160 時的發牌率比值。指出一項會妨礙因果解釋的展覽安排。",
+      "Convert both lines to power models of V against P. Compare their predicted rate ratios as P rises from 80 to 160. Identify one event arrangement that could confound a causal interpretation."
+    ],
+    "hint": [
+      "先寫 $e^w$。分清截距和它的指數值。",
+      "Start with $e^w$. Distinguish the intercept from its exponential."
+    ]
+  },
+  {
+    "id": "G5-4.1-P-02",
+    "parent": null,
+    "unit": "6.1",
+    "type": "practice",
+    "prompt": [
+      "15 場模擬展覽的 (預約人數 P,每分鐘發牌張數 V) 為 (20,6) (24,7) (32,8) (48,7) (60,9) (80,9) (96,11) (128,10) (150,12) (200,14) (240,13) (320,16) (480,15) (600,18) (800,19)。在雙對數圖連接首尾兩點得到冪式。把該曲線疊在原尺度散點上，再估算 100 人場次的發牌率。指出一個低估與一個高估例子，解釋曲線有沒有逐點插值。",
+      "The 15 simulated exhibitions give (bookings P,badges per minute V) as (20,6) (24,7) (32,8) (48,7) (60,9) (80,9) (96,11) (128,10) (150,12) (200,14) (240,13) (320,16) (480,15) (600,18) (800,19). Join the endpoints on a log–log plot to obtain a power law. Overlay the curve on the original scatterplot and estimate the rate for 100 bookings. Find one underprediction and one overprediction. Does this curve interpolate every observation?"
+    ],
+    "hint": [
+      "在最小與最大 P 之間取密集橫座標，再逐一代入。留意縱軸單位。",
+      "Generate a fine horizontal grid between the smallest and largest P and evaluate the curve at each point. Check the vertical units."
+    ]
+  },
+  {
+    "id": "G5-4.1-P-03",
+    "parent": null,
+    "unit": "6.2",
+    "type": "practice",
+    "prompt": [
+      "模擬 (預約人數 P,每分鐘發牌張數 V) 為 (20,6) (24,7) (32,8) (48,7) (60,9) (80,9) (96,11) (128,10) (150,12) (200,14) (240,13) (320,16) (480,15) (600,18) (800,19)。令冪曲線穿過首尾兩點。用 Python 列出 15 場的觀測、預測、殘差及絕對誤差，找出絕對誤差最大的一場。手算覆核一個內部點。",
+      "Simulated (bookings P,badges per minute V) are (20,6) (24,7) (32,8) (48,7) (60,9) (80,9) (96,11) (128,10) (150,12) (200,14) (240,13) (320,16) (480,15) (600,18) (800,19). Fit a power curve through both endpoints. Use Python to list the 15 observations, predictions, residuals and absolute errors. Find the event with the largest absolute error. Check one interior point by hand."
+    ],
+    "hint": [
+      "列印時才四捨五入。先用兩端驗證參數及欄序。",
+      "Round only for display. Use the endpoints to check coefficients and column order."
+    ]
+  },
+  {
+    "id": "G5-4.1-P-04",
+    "parent": null,
+    "unit": "6.2",
+    "type": "practice",
+    "prompt": [
+      "以下是 15 場模擬展覽的 (預約人數 P,每分鐘發牌張數 V)。(20,6) (24,7) (32,8) (48,7) (60,9) (80,9) (96,11) (128,10) (150,12) (200,14) (240,13) (320,16) (480,15) (600,18) (800,19) 用穿過首尾兩點的冪曲線預測，求平均絕對誤差。若訓練表要求平均絕對誤差至多 1 張／分鐘，而且每場絕對誤差至多 1.5 張／分鐘，能否採用？若先平均有號殘差再取絕對值，有何風險？",
+      "Here are 15 simulated exhibitions as (bookings P,badges per minute V). (20,6) (24,7) (32,8) (48,7) (60,9) (80,9) (96,11) (128,10) (150,12) (200,14) (240,13) (320,16) (480,15) (600,18) (800,19) Predict with the power curve through the endpoints. Compute mean absolute error. Adoption on this training table requires mean absolute error at most 1 badge/min and every absolute error at most 1.5 badges/min. Is it eligible? What could go wrong if signed errors are averaged before taking absolute values?"
+    ],
+    "hint": [
+      "分別檢查兩道門檻。畫出殘差在零線兩邊的分布。",
+      "Test the two limits separately. Plot the residuals on both sides of zero."
+    ]
+  },
+  {
+    "id": "G5-4.1-P-05",
+    "parent": null,
+    "unit": "6.2",
+    "type": "open",
+    "prompt": [
+      "15 場模擬展覽按 (預約人數 P,每分鐘發牌張數 V) 記錄。(20,6) (24,7) (32,8) (48,7) (60,9) (80,9) (96,11) (128,10) (150,12) (200,14) (240,13) (320,16) (480,15) (600,18) (800,19) 先畫 V 對 $\\ln P$ 的散點並手描直線，再用首尾兩點確定 $V=m\\ln P+b$。與同樣穿過端點的冪式比較。列預測表、原尺度圖、平均與最大絕對誤差，按平均絕對誤差選一式。若改用最大誤差，結論如何？說明尚需哪種證據才能用於新場次。",
+      "Simulated (bookings P,badges per minute V) for 15 events are (20,6) (24,7) (32,8) (48,7) (60,9) (80,9) (96,11) (128,10) (150,12) (200,14) (240,13) (320,16) (480,15) (600,18) (800,19). Plot V against $\\ln P$ and draw a line by eye. Use both endpoints to fix $V=m\\ln P+b$. Compare with a power model through those endpoints. Tabulate predictions and draw both curves in the original units. Report mean and maximum absolute errors. Choose by mean absolute error. Would minimising the maximum error change the decision? What evidence would support use at new events?"
+    ],
+    "hint": [
+      "在兩種直線化方法中分別標出哪個變量取過對數。兩種誤差都要用每分鐘張數計。",
+      "Mark each logged variable in the two straight-line representations. Score both in badges per minute."
+    ]
+  },
+  {
+    "id": "G5-4.1-P-06",
+    "parent": null,
+    "unit": "6.3",
+    "type": "open",
+    "prompt": [
+      "膠輪清潔機在不同累計運轉時數 t 的測試中，每分鐘撿起紙屑數 y 的模擬記錄是 (0,92) (1,86) (2,71) (3,64) (4,68) (5,52) (6,39) (7,34) (8,35) (9,26) (10,20)。比較直接擬合直線與對 $\\ln y$ 擬合直線得到的指數模型，兩者均用最小二乘。畫圖，求原尺度的平均與最大絕對誤差。以最壞情況為先，選出較合適的範圍內趨勢，再估計 6.5 及 14 小時的表現。與相鄰資料的線性插值比較，說明可信程度。",
+      "A cleaning roller is tested at different cumulative running times t in hours. Simulated pairs of t and the number y of scraps collected per minute are (0,92) (1,86) (2,71) (3,64) (4,68) (5,52) (6,39) (7,34) (8,35) (9,26) (10,20). Compare a least-squares line with an exponential obtained by least squares on $\\ln y$. Plot both. Compute mean and maximum absolute errors in original units. Prioritise the worst case when choosing a trend over the observed range. Estimate performance at 6.5 and 14 hours. Compare with linear interpolation between neighbours and discuss credibility."
+    ],
+    "hint": [
+      "全表趨勢和兩點插值可以給不同答案。問哪一個時刻有左右兩個實測鄰點。",
+      "A global trend and a two-point interpolant can disagree. Which time has observations on both sides?"
+    ]
+  },
+  {
+    "id": "G5-4.1-P-07",
+    "parent": null,
+    "unit": "6.2",
+    "type": "open",
+    "prompt": [
+      "圓盤上的光電計數器做了 20 次獨立模擬測試，(x,y) 分別是每分鐘轉數和一分鐘閃光次數。(20,42) (23,49) (26,59) (27,57) (29,64) (31,70) (32,76) (33,74) (34,81) (35,79) (36,87) (37,89) (38,94) (39,97) (41,100) (43,108) (45,111) (47,120) (50,121) (47,120) 比較帶截距直線和過原點比例模型，都最小化閃光次數的平方誤差和。畫圖，列殘差，計算平均絕對誤差和均方根誤差。先每次測試一票，再按每個轉速求平均並讓每種轉速一票。哪項預測改變？說明範圍內及停轉時的取捨。",
+      "An optical counter on a disc has 20 independent simulated trials. Each pair (x,y) gives revolutions per minute and flashes counted in one minute. (20,42) (23,49) (26,59) (27,57) (29,64) (31,70) (32,76) (33,74) (34,81) (35,79) (36,87) (37,89) (38,94) (39,97) (41,100) (43,108) (45,111) (47,120) (50,121) (47,120) Compare an affine line and a proportional model through zero by least squares on flash counts. Plot, tabulate residuals and compute mean absolute and root mean square errors. First weight trials equally. Then average within each speed and give each speed equal weight. Which predictions change? Discuss use within the range and when the disc stops."
+    ],
+    "hint": [
+      "逐個轉速數一數測試次數。可先逐行算 $x^2$ 和 $xy$。停轉時沒有閃光是額外物理假設。",
+      "Count trials by speed. You can start with $x^2$ and $xy$ for every row. No flashes at rest is an extra physical assumption."
+    ]
+  },
+  {
+    "id": "G5-4.1-P-08",
+    "parent": null,
+    "unit": "6.1",
+    "type": "open",
+    "prompt": [
+      "科學展一張無標籤模擬表給出九組正數 (X,Y)。(1,2.1) (4,16.2) (9,52.5) (16,131) (25,246) (36,436) (49,682) (64,1035) (81,1440) 先用雙對數最小二乘求冪式，猜測接近哪一個簡單分數指數。然後才看背景。X 是正方體一面的面積（平方厘米），Y 是質量（克）。若各塊材質相同，推導指數，用原尺度最小二乘估計密度。按平均與最大絕對誤差比較兩式。預測 X 為 100 時的質量並標明風險。",
+      "An unlabelled simulated science fair table gives nine positive pairs (X,Y). (1,2.1) (4,16.2) (9,52.5) (16,131) (25,246) (36,436) (49,682) (64,1035) (81,1440) First fit a power model by least squares in log–log coordinates and guess a nearby simple fractional exponent. Then read the context. X is one face area of a cube in square centimetres and Y is mass in grams. Derive the exponent for a common material and estimate density by least squares in original units. Compare the models by mean and maximum absolute errors. Predict mass at X equal to 100 and state the risk."
+    ],
+    "hint": [
+      "固定指數後，可把 X 的相應次方看成一個新的自變量。試用每個觀測值倒推出密度。",
+      "Once the exponent is fixed, use the corresponding power of X as a new input. Infer density separately from each observation as a check."
+    ]
+  },
+  {
+    "id": "G5-4.1-P-09",
+    "parent": null,
+    "unit": "6.3",
+    "type": "open",
+    "prompt": [
+      "陶藝班模擬 20 個盆的 (盆口直徑 X,質量讀數 Y)。X 用厘米，Y 以 10 克為一格。(16,57) (12,26) (12,22) (21,111) (9,12) (14,40) (10,17) (18,75) (11,18) (8,7) (15,42) (9,10) (11,20) (9,11) (19,83) (16,50) (8,9) (18,68) (10,13) (19,97) 比較自由指數冪式和固定平方關係。前者用雙對數最小二乘，後者在讀數尺度過原點最小二乘。畫圖，列出讀數對直徑的兩條式，按平均絕對誤差選模。估計直徑 13 厘米時的克數，與兩側相鄰直徑的平均讀數線性插值作對照。為何同一直徑未必有相同質量？",
+      "A ceramics club simulates 20 pots as (rim diameter X,mass reading Y). X is in centimetres and one unit of Y is 10 grams. (16,57) (12,26) (12,22) (21,111) (9,12) (14,40) (10,17) (18,75) (11,18) (8,7) (15,42) (9,10) (11,20) (9,11) (19,83) (16,50) (8,9) (18,68) (10,13) (19,97) Compare a free power fitted by log–log least squares with a fixed square law fitted through zero by least squares on readings. Plot and express both readings as functions of diameter. Select by mean absolute error. Predict grams at diameter 13 cm and compare to linear interpolation of the neighbouring diameter means. Why might equal rim diameters give different masses?"
+    ],
+    "hint": [
+      "先為同一直徑保留所有盆，再按用途決定是否平均。最終預測要換回克。",
+      "Keep all pots at each diameter before deciding when to average. Convert the final estimates to grams."
+    ]
+  },
+  {
+    "id": "G5-4.1-P-10",
+    "parent": null,
+    "unit": "6.3",
+    "type": "open",
+    "prompt": [
+      "六枚同系列模型船的模擬 (船長厘米,質量克) 為 (8,26) (8.5,28) (9.75,48) (10,49) (11.5,69) (12,90)。用雙對數最小二乘估計自由指數冪式，也按等比例、等平均密度的假設推導固定指數，在原尺度最小二乘求係數。比較兩式的全表平均絕對誤差。逐次留出一艘，再以其餘五艘估計被留出的質量，按六次平均絕對誤差推薦一式。預測長 10.5 厘米的船，列出刪點後的預測範圍。",
+      "Six model boats in a series give simulated (length in cm,mass in g) pairs (8,26) (8.5,28) (9.75,48) (10,49) (11.5,69) (12,90). Fit a free exponent by log–log least squares. Derive a fixed exponent assuming geometric similarity and equal mean density, fitting its coefficient by least squares in original units. Compare full-table mean absolute errors. Omit each boat once, predict its mass from the other five and recommend a model by mean absolute error across the six omissions. Predict for 10.5 cm and report how predictions vary across the deletions."
+    ],
+    "hint": [
+      "分清每次刪點的兩個預測位置。其一是被刪去的長度，另一個始終固定。",
+      "Distinguish the two prediction targets per deletion. One is the omitted length and the other stays fixed."
+    ]
+  },
+  {
+    "id": "G5-4.1-P-11",
+    "parent": null,
+    "unit": "6.3",
+    "type": "open",
+    "prompt": [
+      "校園書庫最多容納 300 千本。以下模擬資料是 (開館後年數 t,藏書量 y)，y 用千本。前十筆 (0,6) (2,10) (4,17) (6,30) (8,52) (10,79) (12,114) (14,157) (16,193) (18,231)。先用最小二乘分別把 $y$、$\\ln y$、$\\ln[y/(300-y)]$ 對 t 擬合直線，反解為原尺度並畫圖。保存對第 19 及 20 年的預測，才核對 (19,247) (20,260)。按兩筆平均絕對誤差和容量限制評價。再清楚標為重擬，用全表擬合三式，比較誤差並推算第 25 年。單一直線或指數式是否合適？",
+      "A school archive holds at most 300 thousand books. Simulated pairs are (years t since opening,stock y in thousands). First ten rows (0,6) (2,10) (4,17) (6,30) (8,52) (10,79) (12,114) (14,157) (16,193) (18,231). Fit least-squares lines against t separately for $y$, $\\ln y$ and $\\ln[y/(300-y)]$. Invert to the original scale and plot. Save predictions for years 19 and 20 before checking (19,247) (20,260). Assess by two-case mean absolute error and capacity. Then label a separate refit on all rows, compare errors and project to year 25. Is a single line or exponential appropriate?"
+    ],
+    "hint": [
+      "設 z 是第三個式子的預測值。先同乘分母，把所有含 y 的項移到同一邊。注意時間間距的改變。",
+      "Call the third fitted value z. After exponentiating, clear the denominator and bring all terms containing y together. Notice the change in time spacing."
+    ]
+  },
+  {
+    "id": "G5-4.1-J-01",
+    "parent": null,
+    "unit": "6.4",
+    "type": "comprehensive",
+    "prompt": [
+      "校園展覽要在 40 分鐘內為 720 人各發一張名牌。假設所有人已到齊，整段服務連續，速率近似不變。訓練表是 15 場模擬展覽的 (預約人數 P,每分鐘平均發牌張數 V)。(20,6) (24,7) (32,8) (48,7) (60,9) (80,9) (96,11) (128,10) (150,12) (200,14) (240,13) (320,16) (480,15) (600,18) (800,19) 用最小二乘分別擬合 $\\ln V$ 對 $\\ln P$ 和 V 對 $\\ln P$ 的直線。先記錄兩式對 72、180、720 人的原尺度預測，才核對獨立三場 (72,10) (180,13) (720,17)。不得重擬後才報檢驗誤差。按檢驗平均絕對誤差選模型，另查每場絕對誤差是否至多 1 張／分鐘。給出能否如期完成的決定、速率改變的影響、逐一刪除訓練場次的敏感度及一個可再檢驗的安排。交圖、資料、Python、雙語短論文和供班會討論的摘要。",
+      "An exhibition must issue one badge to each of 720 visitors in 40 minutes. Assume everyone has arrived, service is continuous and the rate stays approximately constant. The training table gives (bookings P,mean badges per minute V) for 15 simulated events. (20,6) (24,7) (32,8) (48,7) (60,9) (80,9) (96,11) (128,10) (150,12) (200,14) (240,13) (320,16) (480,15) (600,18) (800,19) Use least squares to fit separate lines for $\\ln V$ against $\\ln P$ and V against $\\ln P$. Save both original-scale predictions for 72, 180 and 720 visitors before checking three independent events (72,10) (180,13) (720,17). Score before any refitting. Choose by test mean absolute error and separately check whether every absolute error is at most 1 badge per minute. Decide whether the deadline is credible, assess rate variation, test sensitivity to deleting one training event at a time and propose a testable operational change. Submit plots, data, Python, a bilingual short paper and a brief summary for class discussion."
+    ],
+    "hint": [
+      "把發放速率和所需分鐘分開。列兩個表頭，分別記錄模型預測時刻及揭曉後的差距。",
+      "Separate issue rate from elapsed minutes. Set up one table for the frozen predictions and one for discrepancies after the reveal."
+    ]
+  }
+]

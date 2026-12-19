@@ -2324,7 +2324,483 @@ my_test = ""''')
        '### 來源 · Source')
 
 
+def fit_report(md, code, uid, section, zh, en):
+    md('deliver', zh, en, '### 交給同學核對 · Share for checking')
+    code('report','''my_predictions = []
+my_evidence_with_units = ""
+my_decision = ""
+what_could_change_it = ""''')
+    md('source',
+       '對照 Giordano、Fox、Horton 第五版第 '+section+' 節及課程題號 '+uid+'。這裏使用自編模擬資料。保留第一個預測，重啟核心後從頭執行，讓同學按結果重做一次。',
+       'See Giordano, Fox and Horton, fifth edition, Section '+section+' and course exercise '+uid+'. These are original simulations. Keep your first prediction. Restart, run all cells and let a partner reproduce your decision.',
+       '### 來源與覆查 · Source and replay')
+
+
+def springfit(md, code):
+    md('intro',
+       '玩具車每行一段，輪上刻度就增加。若起點讀數多了兩格，你會改變每段的距離，還是改變起點？先在紙上畫兩條候選直線，再校準一條展覽彈簧。',
+       'A toy car has a wheel counter. If it starts two marks too high, should we change the distance per segment or the starting value? Draw two candidate lines before calibrating a display spring.')
+    md('hook','每段恰好三格。行一段後讀到五格。若強制直線穿過原點，它會在第四段高估還是低估？',
+       'Each segment adds exactly three marks. The display reads five after one segment. Would a line forced through zero read high or low at segment four?',
+       '## 1　先猜方向 · Predict a direction')
+    code('prediction','my_direction = ""')
+    md('explore','先保留 offset 為 2，再改成 0 和 −1。列表按次序儲存數值。zip 讓程式逐對讀出段數和讀數。每組相鄰讀數之差應該是多少？',
+       'Start with offset at 2, then try 0 and −1. Lists store values in order. The zip function pairs each segment count with its reading. What should consecutive differences be?',
+       '## 2　移動零點 · Shift the zero')
+    code('inputs','''offset = 2
+steps = [1, 2, 3, 4]
+readings = [3*x + offset for x in steps]
+pairs = list(zip(steps, readings))
+for x, y in pairs:
+    print(x, y, y-3*x)''')
+    md('theory',
+       r'過原點時只能選斜率。把每個殘差平方再相加，得 $S(a)=\sum(y-ax)^2$。展開成關於 a 的二次式。記 $A=\sum x^2$、$B=\sum xy$，配方後最低點在 $a=B/A$，條件是 $A>0$。Python 用 **2 表示平方。',
+       r'With the origin fixed, only the slope can change. The sum of squared residuals is $S(a)=\sum(y-ax)^2$. Expand in a. Set $A=\sum x^2$ and $B=\sum xy$. Completing the square gives the minimum at $a=B/A$ when $A>0$. Python writes a square with **2.',
+       '## 3　找斜率 · Fit the slope')
+    code('origin','''A = sum(x**2 for x in steps)
+B = sum(x*y for x,y in pairs)
+a = B/A
+print(A, B, a)''')
+    md('proof',
+       r'容許截距 b。固定斜率時，$y-ax$ 的平均最能減少平方和，因為偏離平均值 h 會多出 $nh^2$。因此 $b=\bar y-a\bar x$。代回去，便可把每個 x、y 都減去自己的平均，再套用上一格。若所有 x 相同，哪個分母會是零？',
+       r'Allow an intercept b. For a given slope, the mean of $y-ax$ minimises the sum of squares since moving h away adds $nh^2$. Thus $b=\bar y-a\bar x$. Substitute and apply the previous fit after subtracting the respective means. Which denominator vanishes if all inputs coincide?',
+       '## 4　把中心移到原點 · Move the centre to zero')
+    code('free','''xm = sum(steps)/len(steps)
+ym = sum(readings)/len(readings)
+slope = sum((x-xm)*(y-ym) for x,y in pairs)/sum((x-xm)**2 for x in steps)
+start = ym - slope*xm
+print(slope, start)''')
+    md('example','殘差用讀數減預測。先看哪一個模型的平方和較小，再問兩條線能否同時描述正確的每段增量。即使沒有零點誤差，也要保留兩次計算作對照。',
+       'Subtract the prediction from the reading. Compare squared losses, then ask whether both lines recover the true increment per segment. Keep both fits as a control even when the offset vanishes.',
+       '## 5　用殘差找問題 · Inspect residuals')
+    code('summary','''forced = [y-a*x for x,y in pairs]
+free = [y-(slope*x+start) for x,y in pairs]
+for errors in [forced,free]:
+    print(sum(e**2 for e in errors), errors[-1])''')
+    code('plot-work','''fig, (left, right) = plt.subplots(1, 2, figsize=(9,3.7),dpi=128,layout="constrained")
+grid = [0]+steps
+left.plot(grid,[a*x for x in grid],color=ink,lw=2.4,label="Through zero")
+left.plot(grid,[slope*x+start for x in grid],color=accent,ls="--",lw=2.3,label="Free start")
+left.scatter(steps,readings,facecolor="white",edgecolor="black",zorder=3)
+left.set(xlabel="Segments",ylabel="Reading (marks)",xticks=grid)
+left.legend(frameon=False)
+right.axhline(0,color="0.7",lw=1)
+right.plot(steps,forced,"o-",color=ink,label="Through zero")
+right.plot(steps,free,"s--",color=accent,label="Free start")
+right.set(xlabel="Segments",ylabel="Residual (marks)",xticks=steps,ylim=(-2,2))
+fig.suptitle(f"Zero shift = {offset} marks")
+plt.show()
+plt.close(fig)''')
+    md('exercise',r'彈簧測力每格 x 為 0.01 N，伸長每格 y 為 0.1 mm。獨立擬合 $y=ax$、$y=b+ax$ 和 $y=ax^2$。第三式可選甚麼新橫軸？先用原來的伸長格數評分，再把每式換成 N 和 mm。',
+       r'Each spring force division x is 0.01 N. Each extension division y is 0.1 mm. Fit $y=ax$, $y=b+ax$ and $y=ax^2$ independently. What new input could you use for the third model? Score in extension divisions before converting all equations to N and mm.',
+       '## 6　展品彈簧 · Calibrate a spring')
+    code('trial-work','''spring = [(1,0),(2,3),(4,9),(6,15),(8,21),(10,28),
+          (12,35),(14,42),(16,49),(18,57),(20,66)]
+def compare_spring(rows):
+    pass''')
+    fit_report(md,code,'G5-3.3-P-08','3.3',
+       '逐題列出過原點擬合的 x 乘殘差總和、含截距式在最低載重的預測，以及純平方模型的曲率。交殘差、平方和、最壞誤差圖表，說明負伸長的風險。',
+       'Report the sum of x times residuals for the origin fit, the affine prediction at minimum load and the curvature of the square model. Show residuals, squared losses and worst errors. Explain the risk of negative extension.')
+
+
+def camerafit(md, code):
+    md('intro','校刊的閱讀計數器每小時大約翻倍。一個同學想少估錯幾次閱讀，另一個關心估錯多少倍。他們用同一批數據，會選同一條曲線嗎？',
+       'A school magazine roughly doubles its views each hour. One editor cares about missed views, another about error factors. Will they fit the same curve to the same counts?')
+    md('hook','讀數 2 被估作 4，讀數 20 被估作 22。比一比差距，再比一比倍數。先預測哪個讀數在對數尺度上會受較重懲罰。',
+       'Suppose 2 views are predicted as 4 and 20 as 22. Compare both gaps and both ratios. Which prediction would a log scale penalise more?',
+       '## 1　錯兩次閱讀 · Two views off')
+    code('prediction','my_guess = ""')
+    md('explore','把時間起點定為零。示範先固定每小時翻倍，只有起始值 a 可選。最後一筆依次試 14、16 和 22。斜線做除法。把每個讀數除以當時的倍數，它希望的起始值是多少？',
+       'Start time at zero. Fix hourly doubling in the demo and vary only the initial value a. Try final counts of 14, 16 and 22. The slash means division. Divide each count by its growth factor to see the implied starting value.',
+       '## 2　倒推起點 · Work backwards')
+    code('inputs','''last = 14
+hours = [0, 1, 2, 3]
+views = [2, 4, 8, last]
+factors = [2**t for t in hours]
+starts = [v/f for v,f in zip(views,factors)]
+print(*starts)''')
+    md('theory',r'原尺度最小化 $\sum(v-af)^2$。展開配方，得到 $a=\sum fv/\sum f^2$。把每項寫成 $f^2(v/f-a)^2$ 就知道較大的倍數 f 為何會有較大影響。',
+       r'On the original scale minimise $\sum(v-af)^2$. Completing the square gives $a=\sum fv/\sum f^2$. Rewrite each term as $f^2(v/f-a)^2$ to see why large factors have more influence.',
+       '## 3　哪一筆最有影響力？ · Which reading has leverage?')
+    code('ordinary','''raw = sum(f*v for f,v in zip(factors,views))/sum(f*f for f in factors)
+print(raw)''')
+    md('proof',r'只對正數取自然對數。由 $\ln v-\ln(af)=\ln(v/f)-\ln a$，令 $\ln a$ 等於所有 $\ln(v/f)$ 的平均便可令平方和最小。因為偏離平均 h 時交叉項相消，總損失增加 $nh^2$。用 exp 把答案換回閱讀次數。',
+       r'Take natural logs of positive values only. Since $\ln v-\ln(af)=\ln(v/f)-\ln a$, choose the mean of $\ln(v/f)$ for $\ln a$. Moving h from the mean cancels the cross term and adds $nh^2$ to loss. The exp function converts back to counts.',
+       '## 4　對數裡的平均 · The mean in log space')
+    code('logs','''from math import log, exp
+log_fit = exp(sum(log(s) for s in starts)/len(starts))
+print(log_fit)''')
+    md('example','把同一個起點分別放進兩個評分函數。每幅圖只比較同一縱軸內的高度。若兩個最低點重合，回到原表查原因。',
+       'Evaluate the same starting value under both scoring rules. Compare heights within one panel at a time. If the minima agree, go back to the readings to explain why.',
+       '## 5　兩張成績表 · Two score sheets')
+    code('score','''def count_error(a):
+    return sum((v-a*f)**2 for f,v in zip(factors,views))
+def log_error(a):
+    return sum(log(v/(a*f))**2 for f,v in zip(factors,views))
+for a in [raw,log_fit]:
+    print(count_error(a), log_error(a), a*16)''')
+    code('plot-work','''fig, axes = plt.subplots(1,2,figsize=(8.8,3.65),dpi=130,layout="constrained")
+grid = [1.4+i*0.01 for i in range(161)]
+for ax, fn, a, colour, label in [(axes[0],count_error,raw,ink,"Squared count loss"),
+                                 (axes[1],log_error,log_fit,accent,"Squared log loss")]:
+    ax.plot(grid,[fn(x) for x in grid],color=colour,lw=2.5)
+    ax.scatter([a],[fn(a)],s=50,c="#243951",zorder=3)
+    ax.axvline(a,color=colour,ls=":")
+    ax.set(xlabel="Initial views", ylabel=label)
+    ax.grid(axis="y",alpha=0.2)
+fig.suptitle(f"Last count = {last} views")
+plt.show()
+plt.close(fig)''')
+    md('exercise',r'自助相機最多儲存 32 張相片。表中是分鐘和累計相片數。這次讓增長率也可變。對 $P=ae^{bt}$ 分別在對數和原尺度擬合，限制 $a>0,b\ge0$。先為候選 b 算出最佳 a，再比較不同 b。若用網格搜尋，要報告步長和邊界檢查。',
+       r'A camera stores at most 32 photographs. The table gives minutes and cumulative counts. Now vary the growth rate too. Fit $P=ae^{bt}$ on both scales with $a>0,b\ge0$. Find the best a at each candidate b and compare across b. If using a grid, state its spacing and check its edges.',
+       '## 6　相機會滿嗎？ · Will the camera fill up?')
+    code('trial-work','''camera = [(1,3),(2,6),(3,13),(4,22),(5,28),(6,30)]
+def estimate_camera(rows):
+    pass''')
+    fit_report(md,code,'G5-3.3-P-04','3.3',
+        '列出兩種尺度的擬合和誤差。保留第七分鐘的原始預測，檢查容量並另列修正。說明固定倍數示範和這次未知增長率的差別。',
+        'Report both fits and both losses. Save the unmodified minute-seven predictions, check capacity and propose a separate correction. Explain how an unknown growth rate changes the fixed-factor demonstration.')
+
+
+def solidfit(md, code):
+    md('intro','展板貼紙按面積收費。有人只記長度，另一人會多量寬度。先用六張小標籤檢驗自己的量度習慣，再決定立體展品要量幾個方向。',
+       'A printer charges by label area. One student records only length while a partner measures width too. Test the two routines on six labels, then decide what to measure for a solid exhibit.')
+    md('hook','同一種長度有兩張不同闊度的標籤。若想知道模型遇上全新長度會怎樣，應抽起一張還是兩張？',
+       'Each length occurs with two widths. To test a completely new length, would you remove one label or both?',
+       '## 1　誰能看見考題？ · What can the fit see?')
+    code('prediction','my_split = ""')
+    md('explore','每行按長、寬（厘米）、價格（角）排列。held 依次試 4、2 和 6。程式中 == 比較兩個數是否相同，!= 表示不同。先指出餘下哪兩種長度可以用來決定價格率。',
+       'Each row gives length and width in cm, then price in tenths of a dollar. Try held at 4, 2 and 6. The symbols == and != test equality and inequality. Name the two remaining lengths available for estimating a rate.',
+       '## 2　抽起整組 · Hold out a group')
+    code('inputs','''held = 4
+labels = [(2,1,4),(2,2,9),(4,2,15),(4,3,25),(6,2,23),(6,4,48)]
+train = [r for r in labels if r[0]!=held]
+test = [r for r in labels if r[0]==held]
+print(len(train), len(test))
+print([r[0] for r in train])''')
+    md('theory',r'若闊度與長度成正比，面積可寫成長度平方的倍數。改用實測闊度，面積直接是長乘寬。把兩個面積代理量分別記為 z，每次以 $c=kz$ 預測價格 c。函數可以像數字一樣傳給另一個函數。',
+       r'If width is proportional to length, area is proportional to length squared. With measured width we can use length times width. Call either area proxy z and predict cost c by $c=kz$. We can pass a function to another function just as we pass a number.',
+       '## 3　比較面積代理量 · Compare area proxies')
+    code('models','''def length_only(length,width):
+    return length**2
+
+def both(length,width):
+    return length*width
+
+def fit(rows, proxy):
+    top = sum(proxy(l,w)*c for l,w,c in rows)
+    bottom = sum(proxy(l,w)**2 for l,w,c in rows)
+    return top/bottom
+
+for proxy in [length_only,both]:
+    print(fit(train,proxy))''')
+    md('proof',r'由 $k=\sum zc/\sum z^2$ 可得 $\sum z(c-kz)=0$。把 k 改成 k+h，展開平方和時交叉項消失，只增加 $h^2\sum z^2$。這個結論用到哪些列？先檢查沒有測試列混入。',
+       r'With $k=\sum zc/\sum z^2$ we have $\sum z(c-kz)=0$. Replace k by k+h. The cross term vanishes on expansion and the sum of squares increases by $h^2\sum z^2$. Which rows enter this argument? Check that no test row entered the fit.',
+       '## 4　重擬才算數 · Prove it on the training rows')
+    code('check','''assert all(l!=held for l,w,c in train)
+for proxy in [length_only,both]:
+    k = fit(train,proxy)
+    balance = sum(proxy(l,w)*(c-k*proxy(l,w)) for l,w,c in train)
+    assert abs(balance)<1e-8''')
+    md('example','每行先印觀察價，再印兩個預測。比較同長不同寬的兩張標籤。把 held 換成最短或最長，思考何時會變成外推。',
+       'Each line shows the observed cost and two predictions. Compare both widths at the same length. Change held to the shortest or longest length and identify when this becomes extrapolation.',
+       '## 5　估算整組 · Price the omitted group')
+    code('predictions','''pred = []
+for l,w,c in test:
+    row = [fit(train,f)*f(l,w) for f in [length_only,both]]
+    pred.append(row)
+    print(c, *row)''')
+    code('plot-work','''fig, ax = plt.subplots(figsize=(7.8,3.65),dpi=134,layout="constrained")
+for j,(label,colour) in enumerate([("Length only",ink),("Both dimensions",accent)]):
+    ax.bar([i+0.32*j-0.16 for i in range(2)],[r[j] for r in pred],0.3,
+           color=colour,hatch=("//" if j else ""),label=label)
+ax.scatter([0,1],[c for l,w,c in test],color="black",s=55,marker="D",label="Observed")
+ax.set(xticks=[0,1],xticklabels=[f"Width {w} cm" for l,w,c in test],
+       ylabel="Cost (tenths of a dollar)",title=f"New length = {held} cm")
+ax.set_ylim(0,max([max(row) for row in pred]+[r[2] for r in test])*1.38)
+ax.legend(frameon=False,ncol=3,loc="upper center")
+plt.show()
+plt.close(fig)''')
+    md('exercise',r'以下是實心展品的長 L、寬 B（厘米）和質量 m（克）。分別擬合 $m=kL^3$ 和 $m=kLB^2$。寫出 k 的單位。先用全表，再輪流抽起一個長度的所有展品，重新估計係數。合併八件展品的留出誤差。哪兩個長度需要特別小心？',
+       r'The solid exhibits have length L and width B in cm with mass m in grams. Fit $m=kL^3$ and $m=kLB^2$ separately. State the units of k. Fit the full table first. Then omit every object at one length, refit and repeat for all lengths. Pool the eight held-out errors. Which two lengths need special care?',
+       '## 6　由貼紙到展品 · From labels to solids')
+    code('trial-work','''objects = [(8,4,13),(9,5,22),(10,5,24),(10,5,26),
+           (11,6,41),(12,5,29),(12,7,58),(14,7,69)]
+def evaluate_objects(rows):
+    pass''')
+    fit_report(md,code,'G5-3.4-P-07','3.4',
+       '交兩個係數推導、逐件預測、殘差圖、全表平方和、兩輪最大絕對誤差及留出均方根。兩輪每件容許 ±3 克。改動一次讀數，解釋多量闊度的成本和效益。',
+       'Submit both derivations, item predictions, residual plots, full squared loss, both worst errors and pooled holdout RMSE. Require ±3 g per item in both checks. Change one reading and discuss the cost and benefit of measuring width.')
+
+
+def reportfit(md, code):
+    md('intro','兩個小巴收費方案，一個按站數收費，另一個另計起步價。先把兩條公式交給同一位「核數員」，再為轉盤校準實驗寫一份可重用的 Python 報表。',
+       'Two shuttle fares use either a per-stop rate or a starting charge plus a rate. Evaluate both with one checker before writing a reusable Python report for a dial calibration.')
+    md('hook','四程車中只有一程相差兩元。若只報四程的平均有號誤差，乘客能否知道自己最多被多收了多少？',
+       'Suppose one of four trips differs by two dollars. Can the mean signed error tell passengers how much extra they might have paid?',
+       '## 1　最壞的一程 · The worst trip')
+    code('prediction','my_concern = ""')
+    md('explore','函數名稱像標籤。傳入 rate 時，程式收到一條規則。寫 rate(3) 時，程式會代入三站並交回金額。把最後一程收費由 9 改為 8 和 12。',
+       'A function name acts like a label. Passing rate hands over a rule. Calling rate(3) supplies a distance of three stops and returns a price. Change the last fare from 9 to 8 and 12.',
+       '## 2　公式也可以傳入 · Pass a rule')
+    code('inputs','''tail = 9
+trips = [(1,3),(2,5),(3,7),(4,tail)]
+def rate(x):
+    return 2*x
+
+def flag(x):
+    return 1 + 2*x
+
+print(rate(3), flag(3))
+print(callable(rate), callable(rate(3)))''')
+    md('theory',r'用已收金額減公式預測，正數代表收多。設四個誤差為 e，均方根 $D=\sqrt{\sum e^2/4}$ 和最大絕對值 $d=\max |e|$ 都以元為單位。abs 取絕對值。先把資料和公式分開，兩條規則共用同一套運算。',
+       r'Subtract each quoted prediction from the amount collected. A positive error means an extra charge. For four errors e, the root mean square $D=\sqrt{\sum e^2/4}$ and maximum absolute error $d=\max |e|$ both use dollars. The abs function gives magnitude. Separate the inputs and prediction rule so each rule uses identical arithmetic.',
+       '## 3　同一把尺 · Common diagnostics')
+    code('diagnose','''from math import sqrt
+def fare_check(rule):
+    errors = [price-rule(x) for x,price in trips]
+    D = sqrt(sum(e*e for e in errors)/4)
+    d = max(abs(e) for e in errors)
+    return errors, D, d
+
+for model in [rate,flag]:
+    e,D,d = fare_check(model)
+    print(*e)
+    print(D,d)''')
+    md('proof',r'每個 $e^2\le d^2$，四個平均後仍然成立，再取平方根便有 $D\le d$。反過來至少一項有 $d^2$，所以四程車必有 $d\le2D$。若所有誤差都等於零，兩邊還成立嗎？',
+       r'Each $e^2\le d^2$. Averaging preserves this bound. Taking square roots gives $D\le d$. At least one term equals $d^2$, so for four trips $d\le2D$. What happens when every error vanishes?',
+       '## 4　平均和極端 · Average and extreme')
+    code('bounds','''for rule in [rate,flag]:
+    e,D,d = fare_check(rule)
+    assert D<=d<=2*D''')
+    md('example','以一元為包含邊界的容許值。找出每條公式超出容許值的旅程編號，再把最後一個金額改大。兩條公式都不通過時，仍可比較哪一程需要查證。',
+       'Allow one dollar including equality. Find trips outside the band for each formula and then raise the final fare. Even if both formulas fail, we can still identify trips to investigate.',
+       '## 5　邊界也計入 · Include the boundary')
+    code('flags','''for rule in [rate,flag]:
+    e,D,d = fare_check(rule)
+    print([i+1 for i in range(4) if abs(e[i])>1])''')
+    code('plot-work','''fig,ax = plt.subplots(figsize=(7.7,3.7),dpi=132,layout="constrained")
+ax.axhspan(-1,1,color=accent,alpha=0.14,label="Within tolerance")
+ax.axhline(0,color="0.6",lw=1)
+for j,(rule,colour,label) in enumerate([(rate,ink,"Per stop"),(flag,accent,"With start")]):
+    errors,D,d = fare_check(rule)
+    ax.scatter([i+0.12*j-0.06 for i in range(1,5)],errors,
+               s=70,color=colour,marker="s" if j else "o",label=label)
+ax.set(xticks=[1,2,3,4],xlabel="Stops",ylabel="Fare residual ($)",ylim=(-1.6,5.5))
+ax.legend(ncol=3,frameon=False,loc="upper left")
+ax.set_title(f"Last fare = {tail} dollars")
+plt.show()
+plt.close(fig)''')
+    md('exercise',r'轉盤級別和位移（毫米）見下表。自行編寫能接收任意非空有限數據對及可呼叫模型的函數。列出輸入、觀察、預測、殘差、平方和、D、d。比較過原點及含截距的最小二乘直線，另加入固定的 $y=3x$。',
+       r'The table gives dial level and displacement in mm. Write a function accepting any nonempty finite set of pairs and a callable model. Return inputs, readings, predictions, residuals, squared loss, D and d. Compare least-squares lines with and without an intercept and the fixed rule $y=3x$.',
+       '## 6　轉盤校準 · Calibrate the dial')
+    code('trial-work','''dial_readings = [(1,3),(2,7),(3,10),(4,15),(5,17)]
+def model_report(rows, predict):
+    pass''')
+    fit_report(md,code,'G5-3.4-J-02','3.4',
+       '列明何時可用擬合的 D 和 d 夾住同族最小最大誤差。逐一留出並重擬兩條線，固定手選線。全表及留出各筆都須通過 ±1.5 毫米，按留出均方根選模，再改容許值。交程式、資料、測試、圖及雙語短論文。',
+       'State when fitted D and d bound the best worst error in the same family. Omit one point at a time and refit the two lines while leaving the hand rule fixed. Require ±1.5 mm for each training and held-out reading. Select by held-out RMSE, vary tolerance and submit code, data, tests, plots and a bilingual short paper.')
+
+
+def flashfit(md, code):
+    md('intro','一台傳送帶有三個速度設定。最常用的高速做了較多次測試。若只是把同一筆測量複製，和真的再做一次實驗有甚麼分別？',
+       'A conveyor has three speeds. Its most popular high speed is tested more often. How does copying a reading differ from running another experiment?')
+    md('hook','速度 1、2、3 分別送出 2、4、9 件貨物。若把第三列重複八次，能否把原點和三個位置連成同一直線？斜率會否改變？',
+       'At speeds 1, 2 and 3 the conveyor delivers 2, 4 and 9 items. Could repeating the third row eight times put the origin and all three points on one straight line? Would the slope change?',
+       '## 1　預測重測的影響 · Predict the effect of repeats')
+    code('prediction','my_prediction = ""')
+    md('explore','先把相同的第三列列出三次，再試一次和八次。這是刻意複製，用來追蹤權重。列表乘以整數會重複列表內的項目。檢查總行數和不同速度的數量。',
+       'List the third row three times, then try one and eight. These deliberate copies let us trace the weights. Multiplying a list by an integer repeats its entries. Compare the total number of rows with the number of distinct speeds.',
+       '## 2　逐列計票 · Count rows')
+    code('inputs','''copies = 3
+runs = [(1,2),(2,4)] + [(3,9)]*copies
+levels = sorted(set(x for x,y in runs))
+print(len(runs), len(levels))
+print(runs)''')
+    md('theory',r'逐次等權時，每次測量各投一票。逐速度等權時，先計每個速度的平均，再各投一票。用過原點的平方和擬合 $y=ax$，把各自的表代入 $a=\sum xy/\sum x^2$。兩個斜率的單位都是每單位速度增加的件數。',
+       r'Give each run equal weight, or average within each speed and give each speed equal weight. For a through-origin least-squares fit $y=ax$, use $a=\sum xy/\sum x^2$ on each table. Both slopes measure extra items per speed unit.',
+       '## 3　兩種公平 · Two definitions of equal weight')
+    code('groups','''means = []
+for level in levels:
+    group = [y for x,y in runs if x==level]
+    means.append((level,sum(group)/len(group)))
+
+def slope(rows):
+    return sum(x*y for x,y in rows)/sum(x*x for x,y in rows)
+
+by_run = slope(runs)
+by_speed = slope(means)
+print(by_run,by_speed)''')
+    md('proof',r'一個速度做了 n 次，預測同為 p。每個誤差拆成 $y-\bar y$ 和 $\bar y-p$。第一部分加起來為零，所以 $\sum(y-p)^2=\sum(y-\bar y)^2+n(\bar y-p)^2$。要從平均表重現逐次擬合，應該乘回哪一個數？',
+       r'For n runs at a common speed with prediction p, split each error into $y-\bar y$ and $\bar y-p$. The first terms sum to zero. Hence $\sum(y-p)^2=\sum(y-\bar y)^2+n(\bar y-p)^2$. Which multiplier on a group mean reproduces the run-level fit?',
+       '## 4　重建平方和 · Rebuild squared loss')
+    code('balance','''for a in [by_run,by_speed]:
+    loss = sum((y-a*x)**2 for x,y in runs)
+    from_means = (2-a)**2 + (4-2*a)**2 + copies*(9-3*a)**2
+    print(loss,from_means)
+    assert abs(loss-from_means)<1e-8''')
+    md('example','先遮住圖，猜哪一條線會靠近第三個點。若兩條線重合，找出原因。若真的要預測明天的平均出貨量，還需要知道各速度的使用比例。',
+       'Predict which line gets closer to the third point before viewing the plot. If the lines coincide, explain why. To predict average output tomorrow, we also need to know how frequently each speed will be used.',
+       '## 5　哪條線會移動？ · Which line moves?')
+    code('plot-work','''fig, ax = plt.subplots(figsize=(7.4,3.8),dpi=134,layout="constrained")
+grid = [0,1,2,3]
+ax.plot(grid,[by_run*x for x in grid],lw=2.6,color=ink,label="Equal runs")
+ax.plot(grid,[by_speed*x for x in grid],lw=2.3,ls="--",color=accent,label="Equal speeds")
+ax.scatter(levels,[2,4,9],s=[50,50,50*copies],facecolor="white",edgecolor="#21354b",zorder=3)
+ax.set(xlabel="Speed setting",ylabel="Items",xticks=grid,title=f"Rows at speed 3 = {copies}")
+ax.legend(frameon=False)
+plt.show()
+plt.close(fig)''')
+    md('exercise','改看圓盤測試，資料是每分鐘轉數和一分鐘閃光數。這次最後一筆是獨立重測。分別逐次等權和逐轉速等權，對每份表擬合含截距直線及過原點比例式。',
+       'Switch to disk trials with rpm and flashes counted in one minute. The last reading here is an independent repeat. Fit a line with an intercept and a through-origin model under equal-run and equal-speed weighting.',
+       '## 6　光電計數器 · Flash counter')
+    code('trial-work','''disk = [(20,42),(23,49),(26,59),(27,57),(29,64),(31,70),(32,76),
+        (33,74),(34,81),(35,79),(36,87),(37,89),(38,94),(39,97),
+        (41,100),(43,108),(45,111),(47,120),(50,121),(47,120)]
+def compare_runs(rows):
+    pass''')
+    fit_report(md,code,'G5-4.1-P-07','4.1',
+       '交四組預測、殘差圖、平均絕對誤差及均方根誤差。說明誤差按哪一張表計算。指出重測如何改變預測，分別討論操作範圍和停轉時的選擇。',
+       'Submit all four prediction series, residual plots, mean absolute errors and root mean square errors. Identify each scoring table, explain the effect of the repeat and discuss operation in range and at rest separately.')
+
+
+def scrollfit(md, code):
+    md('intro','校園遊行每次經過地面標記便記下累計時間。把三個讀數連成一條光滑曲線，看起來很自然。它會否說隊伍先到終點，然後才經過前一個位置？',
+       'A school parade records elapsed time at ground markers. A smooth curve through three readings looks natural. Could it claim the parade reached the finish before passing an earlier position?')
+    md('hook','起點是 0 秒，終點是 10 秒，中間位置在第 8 秒才到。估計走到四分之三路程時已過了多少秒。物理上有哪些數值不合理？',
+       'The parade starts at zero and finishes in ten seconds but reaches halfway only at eight seconds. Estimate the time at three quarters of the route. What values would be physically impossible?',
+       '## 1　能否倒退？ · Can time run backwards?')
+    code('prediction','my_time_range = ""')
+    md('explore','位置刻度為 0、1、2。若勻速，中點在 5 秒。delay 表示相差多少秒。先用 3，再試 0 和 −2。沿著每一段各畫直線，第二段走了一半就是全程四分之三。',
+       'Position marks are 0, 1 and 2. Constant speed gives five seconds at the middle. The delay is the departure in seconds. Try 3, 0 and −2. Join neighbouring marks with lines. Halfway through the second segment is three quarters of the full route.',
+       '## 2　先畫折線 · Start with segments')
+    code('inputs','''delay = 3
+middle = 5 + delay
+def local(x):
+    if x<=1:
+        return middle*x
+    return middle+(10-middle)*(x-1)
+
+print(local(0),local(1),local(1.5),local(2))''')
+    md('theory',r'先畫勻速直線 $5x$，再加一個只改中間讀數的項。$x(2-x)$ 在兩端為零，在中點為一。乘上 delay，剛好補足缺少的秒數。這樣便有一條至多二次的插值曲線。',
+       r'Start with the constant-speed line $5x$ and adjust only the middle observation. The product $x(2-x)$ is zero at both ends and one in the middle. Multiplying by delay adds exactly the missing seconds. The resulting interpolant has degree at most two.',
+       '## 3　只改中點 · Correct a single node')
+    code('quadratic','''def smooth(x):
+    return 5*x + delay*x*(2-x)
+
+for mark in [0,1,2]:
+    print(mark,smooth(mark),local(mark))
+    assert smooth(mark)==local(mark)''')
+    md('proof',r'兩條至多二次的曲線若都通過這三點，相減後在 0、1、2 都為零。非零多項式每有一個不同的根就要有一個不同的一次因子，所以差式必為零。唯一性成立，單調性仍要檢查。把 1.9 和 2 代進去試試。',
+       r'If two polynomials of degree at most two agree at all three points, their difference vanishes at 0, 1 and 2. Each distinct root of a nonzero polynomial requires a distinct linear factor. The difference must vanish identically. This proves uniqueness. Monotonicity needs its own test. Try 1.9 and 2.',
+       '## 4　唯一還夠嗎？ · Is uniqueness enough?')
+    code('near','''print(smooth(1.9),smooth(2),smooth(1.9)>smooth(2))''')
+    md('example','看終點附近的放大圖。程式逐格尋找時間減少的位置。找到一次倒退便足以推翻「一直增加」。若沒有找到，還需要甚麼才能證明整段單調？',
+       'Inspect the enlarged plot near the end. The code looks for a decrease on a grid. One reversal refutes an always-increasing claim. If none appears, what further argument would establish monotonicity throughout?',
+       '## 5　把終點放大 · Zoom in near the finish')
+    code('grid','''grid = [j/100 for j in range(201)]
+backward = [x for x,y in zip(grid,grid[1:]) if smooth(y)<smooth(x)]
+print(len(backward))''')
+    code('plot-work','''fig,axes = plt.subplots(1,2,figsize=(9.2,3.65),dpi=127,layout="constrained")
+for ax,points in zip(axes,[grid,grid[170:]]):
+    ax.plot(points,[local(x) for x in points],"--",color=accent,lw=2.2,label="Segments")
+    ax.plot(points,[smooth(x) for x in points],color=ink,lw=2.4,label="Quadratic")
+    ax.axhline(10,color="#243951",ls=":",lw=1.2)
+    ax.set(xlabel="Position mark", ylabel="Elapsed time (s)")
+axes[0].scatter([0,1,2],[0,middle,10],s=42,color="#243951",zorder=3)
+axes[0].legend(frameon=False)
+axes[1].set_title("Last 15% of the route")
+plt.show()
+plt.close(fig)''')
+    md('exercise',r'偶戲捲軸給出（計數 c，累計秒數）。設 $x=c/10$，寫出八條方程求至多七次的多項式。想像每個節點 i 都有一個開關，自己的位置等於一，其餘七處都為零。怎樣用七個因子構造這個開關？',
+       r'The scroll gives counter c and elapsed seconds. Write eight equations for a polynomial of degree at most seven in $x=c/10$. Imagine a switch for each node i that is one at itself and zero at all seven other nodes. How could seven factors make such a switch?',
+       '## 6　偶戲捲軸 · Puppet-show scroll')
+    code('trial-work','''scroll = [(10,12),(20,26),(30,42),(40,60),(50,84),(60,102),(70,126),(80,152)]
+probes = [45,75,78.75,80,90]
+def interpolate_scroll(rows, count):
+    pass''')
+    fit_report(md,code,'G5-4.2-P-01','4.2',
+       '交係數或乘積式、八點回代、兩條曲線和指定讀數的結果。比較時間的先後次序，另標記外推。若折線未定義，寫出原因。',
+       'Submit coefficients or products, all eight substitutions, both curves and the requested probe values. Compare time order and label extrapolation separately. Explain any undefined local estimate.')
+
+
+def boardfit(md, code):
+    md('intro','老師想在印刷前估計方形名牌的用紙質量。兩個方法都能貼近眼前資料。先把一張已量過的名牌藏起來，請同學在不知道重量的情況下估一次。',
+       'A teacher wants to estimate paper mass before printing square badges. Two methods look close to the available readings. Hide one weighed badge and ask a partner to estimate it without seeing the mass.')
+    md('hook','同一種紙剪成邊長 2 和 4 厘米的正方形。大正方形的質量是小的幾倍？若量過一批，哪個量測可用來檢驗這個想法？',
+       'Cut two squares of side 2 and 4 cm from the same stock. How many times as heavy is the larger one? Which measurements would help test that thought?',
+       '## 1　面積與質量 · Area and mass')
+    code('prediction','my_factor = ""')
+    md('explore','模擬紙片質量用毫克。第三片可能黏上標籤。把 bump 設為 2，再試 0 及 −3，由輸入格向下重跑。先抽起邊長 3 的紙片。索引由零開始，rows[:i] 取 i 之前所有列。',
+       'The simulated masses are in milligrams. The third badge might have a sticker. Set bump to 2, then 0 and −3, rerunning from the input cell. Omit side 3 first. Indexing starts at zero. The slice rows[:i] takes everything before i.',
+       '## 2　取走一張 · Hide one badge')
+    code('inputs','''bump = 2
+rows = [(1,2),(2,8),(3,18+bump),(4,32),(5,50)]
+i = 2
+remaining = rows[:i]+rows[i+1:]
+print(remaining)''')
+    md('theory',r'折線用目標左右的質量按距離加權。面積法先讓每件保留紙片各給一個每平方厘米的毫克數，再取簡單平均。這個示範重視每個比值。把每張紙的面積乘平均密度就得到質量預測。',
+       r'Local interpolation weights the neighbouring masses by distance. For the area rule each retained badge gives a mass in mg per square centimetre. Take the ordinary mean of those ratios. This demonstration weights ratios equally. Multiply a target area by the mean density to predict mass.',
+       '## 3　兩種估法 · Two estimates')
+    code('estimate','''def predict_without(i):
+    x,y = rows[i]
+    keep = rows[:i]+rows[i+1:]
+    density = sum(m/(s*s) for s,m in keep)/len(keep)
+    a,ma = rows[i-1]
+    b,mb = rows[i+1]
+    line = ma+(mb-ma)*(x-a)/(b-a)
+    return line,density*x*x
+
+print(*predict_without(2))''')
+    md('proof',r'即使所有紙片每平方厘米質量都等於 k，折線仍可能有系統地偏重。中點兩側的邊長為 $x-1$ 和 $x+1$。展開 $k[(x-1)^2+(x+1)^2]/2$，可見它比 $kx^2$ 多 k。那一格的讀數碰巧多出 k，哪條曲線會看起來較好？',
+       r'Even if mass per square centimetre is always k, segments can overpredict. The two neighbours have sides $x-1$ and $x+1$. Expand $k[(x-1)^2+(x+1)^2]/2$. It exceeds $kx^2$ by k. If the middle reading is high by exactly k, which method would appear better?',
+       '## 4　偏差從哪裏來？ · Explain a bias')
+    code('identity','''for x in [2,3,4]:
+    assert ((x-1)**2+(x+1)**2)/2 == x*x+1''')
+    md('example','每輪只抽走一張，下一輪先把上一張放回。端點少一個鄰居，暫不抽起。每行列出邊長及兩個留出殘差。改變一個中間讀數時，它除了影響自己的分數，還會影響哪些預測？',
+       'Remove just one badge per round, replacing it before the next. Skip ends because a neighbour is missing. Each line gives side and two held-out residuals. If one middle reading changes, which other predictions move?',
+       '## 5　輪流留出 · Rotate the omission')
+    code('scores','''local_errors = []
+area_errors = []
+for i in [1,2,3]:
+    x,y = rows[i]
+    line,area = predict_without(i)
+    local_errors.append(y-line)
+    area_errors.append(y-area)
+    print(x,y-line,y-area)''')
+    code('plot-work','''fig,ax = plt.subplots(figsize=(7.9,3.7),dpi=131,layout="constrained")
+for j,(errors,label,colour) in enumerate([(local_errors,"Segments",ink),(area_errors,"Mean density",accent)]):
+    ax.bar([x-0.17+0.34*j for x in [2,3,4]],errors,0.32,
+           label=label,color=colour,hatch="//" if j else "")
+ax.axhline(0,c="#273843",lw=1)
+ax.set(xticks=[2,3,4],xlabel="Omitted side (cm)",ylabel="Residual (mg)",ylim=(-6,4))
+ax.legend(frameon=False,ncol=2)
+ax.set_title(f"Change at side 3 = {bump} mg")
+plt.show()
+plt.close(fig)''')
+    md('exercise',r'改用同厚同料的圓形展示板，單位改為直徑厘米及質量克。用十四點比較全局十三次插值、局部連線及 $m=kd^2$。這次面積係數按質量平方誤差和最小來選。逐一抽走十二個內點重擬。先比最大絕對誤差，同分再比均方根。選定後重擬全表，先保存對 12、19、29 厘米的三組預測。',
+       r'Switch to circular signs of fixed thickness and material, with diameter in cm and mass in grams. Use fourteen points to compare global degree-thirteen interpolation, segments and $m=kd^2$. This time choose k by minimising squared mass errors. Refit as each of the twelve interior points is omitted. Rank by worst error, then RMSE for ties. Freeze your choice, refit on all data and save forecasts from each model at 12, 19 and 29 cm.',
+       '## 6　包裝前估重 · Estimate before packing')
+    code('trial-work','''boards = [(10,41),(11,48),(13,67),(14,79),(16,104),(17,114),(18,130),
+          (20,159),(21,177),(23,212),(24,229),(25,251),(27,291),(30,361)]
+later_diameters = [12,19,29]
+def compare_sign_models(rows, targets):
+    pass''')
+    md('observed-rows','檢驗板的（直徑厘米，實測克數）是 (12,58)、(19,145)、(29,335)。',
+       'Check signs (diameter in cm, measured grams) are (12,58), (19,145) and (29,335).')
+    fit_report(md,code,'G5-4.2-P-04','4.2',
+       '交散點與曲線、逐輪計算、鎖定的預測、末輪檢驗表及雙語短論文。逐件容差是 3 克。說明哪些尺寸可以試用，哪些結論仍需更多量測。',
+       'Submit the scatter and curves, fold calculations, frozen predictions, final checks and a bilingual short paper. The tolerance is 3 g per sign. Discuss the sizes suitable for a trial and the claims needing more observations.')
+
+
 LABS = {
+    "G5-4.1-P-07": ("6.2", "重測一次，直線應該移動嗎？", "Should a repeat move the line?", flashfit),
+    "G5-4.2-P-01": ("6.3", "每個時刻都準，指針會倒退嗎？", "Can a curve reverse between correct readings?", scrollfit),
+    "G5-4.2-P-04": ("6.3", "過了全部校準點，還要測甚麼？", "What remains to test after a perfect fit?", boardfit),
+    "G5-3.3-P-08": ("6.2", "直線一定要穿過原點嗎？", "Must the line pass through zero?", springfit),
+    "G5-3.3-P-04": ("6.2", "把讀數取對數，哪個誤差會縮小？", "Which errors shrink on a log scale?", camerafit),
+    "G5-3.4-P-07": ("6.4", "同一尺寸測兩件，怎樣公平考模型？", "How do we test a model on a new size?", solidfit),
+    "G5-3.4-J-02": ("6.4", "一份報表能否檢查不同公式？", "Can one report test different formulas?", reportfit),
     "J-10.T-Q03": ("11.5", "人多了，會有人出手嗎？", "Will a larger group get the job done?", volunteer),
     "J-10.T-Q08": ("11.3", "席位愈多，投票權力就愈大？", "Do more seats always mean more power?", pivotal),
     "J-10.T-Q04": ("11.5", "兩檔都想多賣，客人要多行幾遠？", "Who walks farther when stalls compete?", stalls),

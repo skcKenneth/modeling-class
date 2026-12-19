@@ -248,6 +248,9 @@ if(process.env.FULL){
   got.forEach(u=>covered.add(u))
  }
  await go('core/practice/')
+ await page.fill('#find','g5-3.1-p-05-a')
+ assert.deepEqual(await page.locator('.item:visible .meta b').allTextContents(),['G5-3.1-P-05'])
+ await page.fill('#find','')
  const paths=await page.locator('.item:visible').evaluateAll(links=>links.map(a=>a.href))
  const section13=paths.map(p=>new URL(p).pathname.split('/').at(-2)).filter(id=>id.startsWith('G5-1.3-'))
  assert.equal(section13[0],'G5-1.3-P-01')
@@ -262,7 +265,15 @@ if(process.env.FULL){
  await page.fill('#find','')
  assert(paths.filter(u=>/\/practice\/(?:G5-\d+\.|J-)/.test(u)).every(u=>covered.has(u)))
  console.log('Section filters verified',sections.length,'groups of textbook links for',paths.length,'problems')
- const heldCounts={'G5-2.1-P-12':1,'G5-2.1-P-17':3,'G5-2.3-P-07':2,'G5-2.3-P-09':4,'G5-2.4-P-02':3,'G5-2.5-J-01':2,'G5-3.1-P-05':2,'G5-3.2-P-02':3,'J-10.T-Q01':4}
+ const heldPairs={
+   'G5-3.4-P-04':['(5,55)','(6,61)'],
+   'G5-4.1-P-11':['(19,247)','(20,260)'],
+   'G5-4.1-J-01':['(72,10)','(180,13)','(720,17)'],
+   'G5-4.2-P-04':['(12,58)','(19,145)','(29,335)']
+ }
+ const heldCounts={'G5-2.1-P-12':1,'G5-2.1-P-17':3,'G5-2.3-P-07':2,'G5-2.3-P-09':4,'G5-2.4-P-02':3,'G5-2.5-J-01':2,'G5-3.1-P-05':2,'G5-3.2-P-02':3,'J-10.T-Q01':4,
+   ...Object.fromEntries(Object.entries(heldPairs).map(([key,pairs])=>[key,pairs.length]))}
+ const remaining=new Set(Object.keys(heldCounts))
  for(const href of paths){
   await page.goto(href)
   const key=new URL(href).pathname.split('/').at(-2)
@@ -291,6 +302,15 @@ if(process.env.FULL){
    assert.equal(actual.split('　').length,heldCounts[key])
    const visible=await page.locator('#bank').innerText()
    assert(!visible.includes(actual))
+    remaining.delete(key)
+    if(heldPairs[key]){
+      assert.deepEqual(actual.split('　'),heldPairs[key])
+      for(const pair of heldPairs[key]){
+        assert(!visible.includes(pair))
+        const question=pair.slice(0,pair.indexOf(',')+1)+'?)'
+        assert.equal(visible.split(question).length-1,2,key+' '+question)
+      }
+    }
    if(key==='J-10.T-Q01'){
      assert.equal(actual,'WC　WS　NS　WC')
      assert.equal(visible.split('□□').length-1,8)
@@ -322,7 +342,7 @@ if(process.env.FULL){
      }
    }
    await page.locator('[data-field="first"]').first().fill('Frozen prediction')
-   await held.locator('summary').click()
+    await held.locator('summary').press('Enter')
    assert((await page.locator('#bank').innerText()).includes(actual))
    assert.equal(await page.locator('.help span:visible').count(),0)
    await page.reload()
@@ -348,6 +368,7 @@ if(process.env.FULL){
    if(href.includes(group))await snap('practice-'+width)
   }
  }
+ assert.equal(remaining.size,0,'Missing forecast checks '+[...remaining].join(', '))
  console.log('Bank, local revisions, hint tracking, backup and mismatched-file protection OK')
  await go('core/unit/1.2/#revisit')
  const candidate=page.locator('[data-recall]:visible')

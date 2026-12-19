@@ -1,0 +1,58 @@
+[
+  {
+    "id": "G5-4.2-P-01",
+    "parent": null,
+    "unit": "6.3",
+    "type": "open",
+    "prompt": [
+      "校園偶戲的捲軸計數器每過一格就增加 1。以下模擬資料是（讀數 c，累計秒數）(10,12) (20,26) (30,42) (40,60) (50,84) (60,102) (70,126) (80,152)。令 $x=c/10$，列出八條決定七次以內插值多項式的方程。用 Python 求係數或等價的乘積式，畫出曲線和折線。比較 c 為 45、75、78.75、80 的時間。讀數容許小數。演出不能倒轉，兩種方法各通過哪些檢查？另試 c 為 90，清楚分開區間內與區間外的證據。",
+      "A school puppet show uses a scroll counter. The simulated pairs give (count c, elapsed seconds) (10,12) (20,26) (30,42) (40,60) (50,84) (60,102) (70,126) (80,152). Set $x=c/10$. Write eight equations for the interpolant of degree at most seven. Use Python to obtain coefficients or an equivalent product form and plot it against the line segments between readings. Compare times at 45, 75, 78.75 and 80. Fractional counts are allowed. The show cannot run backwards. Which checks does each method pass? Also try 90 and separate evidence inside and outside the data interval."
+    ],
+    "hint": [
+      "在第 i 個節點希望自己的權重是 1，其他節點的權重是 0。先為一個節點把其他七個零點寫進乘積。用相鄰兩次預測的先後次序檢查時間。",
+      "Give node i weight one at itself and zero at each other node. Build the seven zeros into a product first. Check the order of two predicted times."
+    ]
+  },
+  {
+    "id": "G5-4.2-P-02",
+    "parent": null,
+    "unit": "6.3",
+    "type": "open",
+    "prompt": [
+      "沿用校園展覽的模擬資料（預約人數，每分鐘平均派發名牌數）(20,6) (24,7) (32,8) (48,7) (60,9) (80,9) (96,11) (128,10) (150,12) (200,14) (240,13) (320,16) (480,15) (600,18) (800,19)。全局用一條至多十四次的多項式逐點穿過。另用兩個相鄰觀測做直線內插。畫圖，以 70、180、350、700 人作檢查，另標記 900 人。把 60 人時的派發速率單獨提高 0.1，重算 180 與 700 人的預測。如何區分電腦捨入與模型本身的敏感度？可否據此安排人手？",
+      "Reuse the simulated exhibition series (bookings, mean badges per minute) (20,6) (24,7) (32,8) (48,7) (60,9) (80,9) (96,11) (128,10) (150,12) (200,14) (240,13) (320,16) (480,15) (600,18) (800,19). Fit a single interpolating polynomial of degree at most fourteen and also interpolate linearly between adjacent readings. Plot both. Check 70, 180, 350 and 700 bookings and mark 900 separately. Increase only the rate at 60 by 0.1 and recompute the forecasts at 180 and 700. How do you distinguish rounding in the computer from sensitivity of the model itself? Would you use the results for staffing?"
+    ],
+    "hint": [
+      "以分數重算一個可疑點。另看某一筆讀數的權重在兩個位置是否相近。折線在最後一個節點後並未定義。",
+      "Recompute a suspect value using fractions. Compare the same reading’s weight at two target positions. The segmented line ends at the final node."
+    ]
+  },
+  {
+    "id": "G5-4.2-P-03",
+    "parent": null,
+    "unit": "6.3",
+    "type": "open",
+    "prompt": [
+      "從模擬計數器保留每個轉速一筆（每分鐘轉數，一分鐘內閃光次數）(20,42) (23,49) (26,59) (27,57) (29,64) (31,70) (32,76) (33,74) (34,81) (35,79) (36,87) (37,89) (38,94) (39,97) (41,100) (43,108) (45,111) (47,120) (50,121)。另有一次 (47,120) 的相同重測。先解釋為何只有十九個不同節點，若重測改為 (47,121) 又如何？用散點圖和至多十八次的全局插值估計轉速 21、30、40、49 時的閃光數，再以分段直線比較。只把 34 轉的閃光數增加一次，30 轉的預測如何變動？設計一個額外量測檢驗模型。",
+      "Keep one simulated flash reading per speed (rpm, flashes counted in one minute) (20,42) (23,49) (26,59) (27,57) (29,64) (31,70) (32,76) (33,74) (34,81) (35,79) (36,87) (37,89) (38,94) (39,97) (41,100) (43,108) (45,111) (47,120) (50,121). There is one more identical reading (47,120). Explain why there are nineteen distinct nodes. What if the repeat were (47,121)? Plot the scatter and a global interpolant of degree at most eighteen. Estimate flashes at speeds 21, 30, 40 and 49 and compare with local line segments. Increase only the flash count at 34 by one. How does the prediction at 30 change? Design an extra measurement to check the model."
+    ],
+    "hint": [
+      "同一橫座標只能給一個函數值。先畫散點再用不同縱軸範圍查看曲線。對照預測值的符號和物理量。",
+      "A function has only one value at each input. Plot the observations first, then vary the vertical scale to see the curve. Check the sign against the measured quantity."
+    ]
+  },
+  {
+    "id": "G5-4.2-P-04",
+    "parent": null,
+    "unit": "6.3",
+    "type": "comprehensive",
+    "prompt": [
+      "同厚同料的圓形展示板有十四筆模擬校準資料（直徑 d 厘米，質量 m 克）(10,41) (11,48) (13,67) (14,79) (16,104) (17,114) (18,130) (20,159) (21,177) (23,212) (24,229) (25,251) (27,291) (30,361)。工場要求每次估算與實測相差不超過 3 克。畫散點和全局十三次插值曲線。比較該曲線、相鄰節點直線和過原點的面積模型 $m=kd^2$（最小化質量的平方誤差和）。逐一留出十二個內部直徑，每次只用其餘十三個點重建三個模型，依最大絕對誤差選擇，若相同再看均方根誤差。固定選擇後用全部十四點重建，記錄三個模型的預測，再揭開獨立檢驗 (12,58) (19,145) (29,335)。交可重跑程式、圖表、雙語短論文及可採用的直徑範圍，說明能否保證每塊板合格。",
+      "For circular signs of equal material and thickness, the fourteen simulated calibration pairs give (diameter d in cm, mass m in g) (10,41) (11,48) (13,67) (14,79) (16,104) (17,114) (18,130) (20,159) (21,177) (23,212) (24,229) (25,251) (27,291) (30,361). The workshop allows at most 3 g of error per estimate. Plot the scatter and the global degree-thirteen interpolant. Compare that curve, adjacent line segments and the area model $m=kd^2$ fitted through zero by minimising squared mass error. Hold out each of the twelve interior diameters in turn and refit all three methods to the other thirteen points. Select by worst absolute error, breaking ties by root mean square error. Freeze the choice, refit with all fourteen points, record all forecasts, then uncover the independent checks (12,58) (19,145) (29,335). Submit reproducible code, figures and a bilingual short paper with a usable diameter range. Can every sign be guaranteed to pass?"
+    ],
+    "hint": [
+      "直徑變兩倍時，半徑也變兩倍。先寫面積與直徑的關係。每輪留下的點必須左右都有鄰點。選模表和最後檢驗表分開。",
+      "Doubling diameter doubles radius. Express area in terms of diameter. Each omitted point needs neighbours on both sides. Keep selection scores and final checks in separate tables."
+    ]
+  }
+]
