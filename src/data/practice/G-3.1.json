@@ -1,0 +1,184 @@
+[
+  {
+    "id": "G5-3.1-P-01",
+    "parent": null,
+    "unit": "6.1",
+    "type": "open",
+    "prompt": [
+      "校園動畫有五格追蹤點。時間 t（格）為 1、2、3、4、5，紙星離地高度（cm）為 5、8、9、8、5。有人說「畫一條穿過五點的曲線，就能知道第 0、3.5、6 格的真實高度」。先畫圖，再建兩個都通過五點的模型，比較三次預測。若第 6 格可能已落地，要怎樣修改模型和設計一次補拍？用 Python 畫出觀測範圍及外推部分。",
+      "A school animation tracks a paper star. At times t of 1, 2, 3, 4 and 5 frames the heights above ground are 5, 8, 9, 8 and 5 cm. A student says that any curve through these points reveals the actual heights at 0, 3.5 and 6 frames. Sketch two models through all five points, then compare the three predictions. If the star may have landed by frame 6, how would you adjust the model and plan one extra shot? Plot the observed range and extrapolation in Python."
+    ],
+    "hint": [
+      "先利用對稱性。想找第二條曲線，可加上一項在五個已知時刻都等於零的多項式。分清哪兩個時刻在資料範圍外。",
+      "Start with symmetry. For a second curve, add a polynomial that vanishes at each known time. Identify the two times outside the data range."
+    ]
+  },
+  {
+    "id": "G5-3.1-P-02",
+    "parent": null,
+    "unit": "6.1",
+    "type": "practice",
+    "prompt": [
+      "測試彈性展示帶。施力 x（N）為 1、2、3、4、5、6 時，量得伸長 y（mm）為 0、4、8、12、16、20，各讀數容許相差 0.5 mm，施力值視為準確。畫出散點與誤差棒。把直尺固定在原點，經最大施力點畫線估計 $y=cx$ 的 c。再判斷是否有任何 c 能讓六個預測都在容許範圍內。若存在鬆弛段，另畫一個不會預測負伸長的分段模型，設計一個能區分兩式的讀數。附圖和程式。",
+      "A display band is tested at forces x of 1, 2, 3, 4, 5 and 6 N. Recorded extensions y are 0, 4, 8, 12, 16 and 20 mm with tolerance 0.5 mm each. Treat forces as exact. Draw a scatterplot with error bars. Pivot a ruler about the origin through the highest-force point to estimate c in $y=cx$. Can any c keep all six predictions within tolerance? Sketch a second model with slack that never predicts negative extension. Design a reading that distinguishes them. Supply the figure and code."
+    ],
+    "hint": [
+      "把各個容許高度區間分別除以正的 x。各區間有共同的斜率嗎？",
+      "Divide each permitted height interval by its positive x. Do the resulting intervals share a slope?"
+    ]
+  },
+  {
+    "id": "G5-3.1-P-03",
+    "parent": null,
+    "unit": "6.1",
+    "type": "practice",
+    "prompt": [
+      "一批不同尺寸的木製道具，底面直徑 x（cm）與質量 y（g）的模擬記錄為 (2,5)、(3,10)、(4,15)、(5,22)、(6,32)、(8,50)。先畫原圖，再檢查 $y=ax^b$。在雙對數圖上連接首末兩點估計 a 和 b。把預測轉回克，列出全部殘差（觀察值減預測值）。若原尺度每點容差 0.9 g，哪些點需要重查？把直徑改用 mm 會改變哪個參數？用 Python 重現兩幅圖。",
+      "Simulated base diameters x in cm and masses y in g of wooden props are (2,5), (3,10), (4,15), (5,22), (6,32) and (8,50). Plot the raw data and test $y=ax^b$. Join the first and last points on a log–log plot to estimate a and b. Convert predictions back to grams and list every residual (observed minus predicted). Which points need a recheck with a tolerance of 0.9 g per reading? What changes if the diameter is in mm? Reproduce both plots in Python."
+    ],
+    "hint": [
+      "取自然對數後，斜率和縱截距分別代表甚麼？換單位只會在橫軸的對數值加上常數。",
+      "After taking natural logs, what do the slope and intercept mean? The unit conversion adds a constant to log diameter."
+    ]
+  },
+  {
+    "id": "G5-3.1-P-04",
+    "parent": null,
+    "unit": "6.1",
+    "type": "open",
+    "prompt": [
+      "展覽記錄七個場次的平均行走速率比 $r=V/V_0$（相對同一參考速率）和同場人數 P，合成數據為 (2,12)、(3,25)、(4,30)、(4,44)、(5,47)、(6,70)、(8,96)。可以只憑速率預報人數嗎？畫散點，完成兩個子題，再用原人數尺度的平均絕對誤差與最大絕對誤差比較。試證任何只用 r 的單值預測在這批數據上的最大絕對誤差都有正下界。說明可加記的一個變量和驗證方法。附程式。",
+      "Seven exhibition sessions have simulated mean walking speed ratios $r=V/V_0$ against a common reference and attendance counts P of (2,12), (3,25), (4,30), (4,44), (5,47), (6,70) and (8,96). Can speed alone predict attendance? Plot the points, complete both parts and compare mean and maximum absolute errors on the attendance scale. Prove a positive lower bound for the maximum absolute error of any single-valued predictor using only r on these data. Suggest an extra variable and a validation plan. Supply code."
+    ],
+    "hint": [
+      "同一速率比有兩個人數。先想像用一個數代表兩者，這兩個誤差的絕對值之和最少是多少？",
+      "Two counts share one speed ratio. If one number represents both, how small can the sum of their absolute errors be?"
+    ]
+  },
+  {
+    "id": "G5-3.1-P-04-a",
+    "parent": "G5-3.1-P-04",
+    "unit": "6.1",
+    "type": "practice",
+    "prompt": [
+      "檢驗 $P=ar^b$。在變換圖上用最小與最大 r 兩點畫直線，估計參數並列出原尺度預測。",
+      "Test $P=ar^b$. Draw a line on the transformed plot using the smallest and largest r and report the parameters and predictions on the original scale."
+    ],
+    "hint": [
+      "兩個座標都取對數。回到人數後才計算誤差。",
+      "Take logs on both axes. Return to counts before computing errors."
+    ]
+  },
+  {
+    "id": "G5-3.1-P-04-b",
+    "parent": "G5-3.1-P-04",
+    "unit": "6.1",
+    "type": "practice",
+    "prompt": [
+      "檢驗 $P=a\\ln r$。畫橫軸為 $\\ln r$ 的圖，按模型要求用原點和最大 r 的點畫線，估計 a。若改用另一參考速率，能否只改 a 而保持同一條預測曲線？",
+      "Test $P=a\\ln r$. Plot P against $\\ln r$. Respect the model by joining the origin and the point with largest r. Estimate a. If the reference speed changes, can changing only a preserve the same prediction curve?"
+    ],
+    "hint": [
+      "把參考速率乘一個正常數，先寫出新的對數座標，再檢查截距。",
+      "Multiply the reference speed by a positive constant and find the new log coordinate. Check the intercept."
+    ]
+  },
+  {
+    "id": "G5-3.1-P-05",
+    "parent": null,
+    "unit": "6.1",
+    "type": "comprehensive",
+    "prompt": [
+      "相片展共有 64 個名額。六週末的累計報名模擬紀錄（週次 t，人數 P）為 (1,6)、(2,13)、(3,25)、(4,48)、(5,55)、(6,61)。以首四週作圖，在查看末兩週前寫下各模型的兩次預測。用兩個子題指定的畫線方法比較首四週與末兩週的平均絕對誤差。另提出一個尊重名額限制的版本並以同一準則評價。用原尺度圖、殘差、程式及短論文向籌委會解釋能否據此決定加開場次。",
+      "A photo exhibition has 64 places. Simulated cumulative sign-ups P at the end of week t are (1,6), (2,13), (3,25), (4,48), (5,55) and (6,61). Plot only the first four weeks and record both forecasts from each model before viewing the last two. Use the specified graphical estimates to compare mean absolute errors on weeks 1–4 and 5–6. Propose a capacity-respecting version and evaluate it the same way. Use an original-scale plot, residuals, code and a short paper to advise whether this evidence warrants an extra session."
+    ],
+    "hint": [
+      "先分開用作估計和檢驗的列。預測可以保留小數，按實際人數減預測人數計殘差。名額已滿後還能從報名數看見多少需求？",
+      "Separate calibration and test rows first. Keep fractional predictions and subtract them from observed counts for residuals. Once full, how much demand can still be observed?"
+    ]
+  },
+  {
+    "id": "G5-3.1-P-05-a",
+    "parent": "G5-3.1-P-05",
+    "unit": "6.1",
+    "type": "practice",
+    "prompt": [
+      "檢驗 $P=ct$。用原點和第 4 週觀測畫直線。估計 c，寫出單位和所有預測，檢查首四週的殘差符號。",
+      "Test $P=ct$. Draw a line from the origin through week 4. Estimate c with units, report every prediction and inspect the residual signs in the first four weeks."
+    ],
+    "hint": [
+      "原點是模型限制。檢查通過一個觀測點能否保證其餘點也貼線。",
+      "The origin is a model constraint. Does hitting one observation guarantee a close fit elsewhere?"
+    ]
+  },
+  {
+    "id": "G5-3.1-P-05-b",
+    "parent": "G5-3.1-P-05",
+    "unit": "6.1",
+    "type": "practice",
+    "prompt": [
+      "檢驗 $P=ae^{bt}$。用第 1 和第 4 週在適當變換圖上連線。估計 a、b，求每週倍數，指出預測首次超過容量的整數週次。",
+      "Test $P=ae^{bt}$. Join weeks 1 and 4 on the appropriate transformed plot. Estimate a and b, find the weekly factor and identify the first integer week with a forecast above capacity."
+    ],
+    "hint": [
+      "每週都乘相同倍數時，哪一個量每週都增加相同數值？",
+      "With a constant multiplier each week, which quantity increases by a constant amount each week?"
+    ]
+  },
+  {
+    "id": "G5-3.1-P-06",
+    "parent": null,
+    "unit": "6.1",
+    "type": "practice",
+    "prompt": [
+      "把校刊檔案佔用量除以開始時的佔用量，得無量綱指數 Q。合成資料（開始後月數 x，Q）為 (0,1.00)、(5,1.41)、(10,2.00)、(15,2.83)、(20,4.00)、(25,5.66)、(30,8.00)。先畫原圖，然後檢驗 $Q=ae^{bx}$。用變換圖首末點估計兩個常數，求倍增時間。所有預測四捨五入至兩位小數後是否吻合？若改以第 10 月為時間零點而 Q 定義不變，參數如何改變？用程式作圖驗算。",
+      "Divide school magazine storage by its initial size to get the dimensionless index Q. Simulated pairs of months since launch x and Q are (0,1.00), (5,1.41), (10,2.00), (15,2.83), (20,4.00), (25,5.66) and (30,8.00). Plot the raw data and test $Q=ae^{bx}$. Estimate both constants from the transformed endpoints. Find the doubling time. Do predictions agree when rounded to two decimals? If month 10 becomes time zero but Q keeps its definition, how do the parameters change? Plot and check in code."
+    ],
+    "hint": [
+      "時間 x 可以為零，需取對數的是哪一軸？將原 x 改寫成新時間加 10。",
+      "Time x includes zero. Which axis needs the log? Express old x as new time plus 10."
+    ]
+  },
+  {
+    "id": "G5-3.1-P-07",
+    "parent": null,
+    "unit": "6.1",
+    "type": "open",
+    "prompt": [
+      "天文社製作模擬行星展品。八個軌道的半長軸 r（模型長度單位）和週期 T（模型天）為 (1,10)、(2,28.4)、(3,52)、(4,79)、(6,146)、(8,227)、(12,415)、(16,640)。完成兩個子題後，另畫一條通過首末點的普通直線，按原尺度最大絕對誤差比較。若另一個中央天體的所有週期都乘 2，哪些參數或不變量需要更新？解釋由點圖到定律還缺哪些證據。提交程式、三幅圖和說明。",
+      "An astronomy club builds a simulated planetary display. Eight pairs of orbital semimajor axis r in model length units and period T in model days are (1,10), (2,28.4), (3,52), (4,79), (6,146), (8,227), (12,415) and (16,640). Complete both parts and also draw an ordinary straight line through the endpoints. Compare maximum absolute errors on the original scale. Which parameters or invariants change if switching central bodies doubles every period? What further evidence would turn a graphical pattern into a physical law? Submit code, three plots and an explanation."
+    ],
+    "hint": [
+      "用同一組端點、同一批內點及同一週期單位比較兩條曲線。檢查冪次與倍乘常數的作用。",
+      "Use the same endpoints, interior observations and period units for both curves. Distinguish the exponent from the multiplier."
+    ]
+  },
+  {
+    "id": "G5-3.1-P-07-a",
+    "parent": "G5-3.1-P-07",
+    "unit": "6.1",
+    "type": "practice",
+    "prompt": [
+      "畫 T 對 r 的原尺度散點圖。按相鄰讀數計算割線斜率。若普通直線足夠，這些斜率應有何特徵？",
+      "Plot T against r on the original scale. Calculate consecutive secant slopes. What pattern would support an ordinary line?"
+    ],
+    "hint": [
+      "相鄰的 r 不一定等距，應計算每單位 r 的週期改變。",
+      "Successive r values need not be equally spaced. Calculate the period change per unit r."
+    ]
+  },
+  {
+    "id": "G5-3.1-P-07-b",
+    "parent": "G5-3.1-P-07",
+    "unit": "6.1",
+    "type": "practice",
+    "prompt": [
+      "假設 $T=Cr^a$。用 $\\ln T$ 對 $\\ln r$ 的點圖連接首末點估計 C 和 a。回到原尺度檢查擬合，再選整數冪組合，畫出一個各軌道近似相同的量。寫出與開普勒第三定律相對應的關係。",
+      "Assume $T=Cr^a$. Join the endpoints of a plot of $\\ln T$ against $\\ln r$ to estimate C and a. Check the original-scale fit. Choose integer powers to plot a quantity approximately constant across the orbits. State the relation corresponding to Kepler’s third law."
+    ],
+    "hint": [
+      "若冪次是分數，先把等式兩邊提升至同一次方，再把 r 移到左邊。",
+      "For a fractional exponent, raise both sides to a common power before moving r to the left."
+    ]
+  }
+]

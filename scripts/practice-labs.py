@@ -14,6 +14,7 @@ OUT = ROOT / 'public' / 'foundation' / 'practice'
 PALETTES = {
     '4': ('孔雀霧金 × 勃艮第灰', ['peacock_gold', 'burgundy_gray'], ['#AD9152', '#526879']),
     '5': ('海鹽珊瑚', ['salt_coral'], ['#5878A6', '#C2848A']),
+    '6': ('桑葚煙粉', ['mulberry_smoke'], ['#794B68', '#687B87']),
     '7': ('霧藍青瓷', ['mist_porcelain'], ['#4F6D8A', '#6B9B8F']),
     '8': ('靛紫冰橙 × 勃艮第灰', ['indigo_orange', 'burgundy_gray'], ['#C0895D', '#713E50']),
     '11': ('霧藍青瓷 × 紫煙薄荷', ['mist_porcelain', 'violet_mint'], ['#6B9B8F', '#8F80AE'])
@@ -1284,7 +1285,473 @@ my_boundary_check = ""''')
        '### 來源 · Source')
 
 
+def signup(md, code):
+    md('intro',
+       '一條幾乎穿過所有點的線，會不會令你預留太多位置？先從打印機的試印紀錄學習按時間試驗預測，再替相展籌委會寫建議。你會用到乘方、平方根和一個新工具，叫自然對數。',
+       'Could a line that passes close to every point make you reserve too many places? Test forecasts in time order using a printer run before advising the exhibition team. We will use powers, square roots and a new tool called the natural logarithm.')
+    md('hook',
+       '一部逐漸加速的打印機在第 1、2、3 分鐘末合共送出 3、7、12 張。有人預計總張數跟時間成正比，另一人預計每分鐘都乘同一個倍數。第 4 分鐘你較相信哪個模型？在看結果之前記下理由。',
+       'A printer warming up has delivered a total of 3, 7 and 12 sheets by minutes 1, 2 and 3. One proposal makes the total proportional to time. Another applies a constant multiplier each minute. Which do you trust for minute 4? Record a reason before seeing the outcome.',
+       '## 1　引入 · One more minute')
+    code('inputs','''prediction = ""
+minutes = [1, 2, 3]
+sheets = [3, 7, 12]
+reading = 18  # 第四分鐘的模擬檢驗值 · Simulated test reading at minute four''')
+    md('explore',
+       '要是每分鐘增加同一數量，相鄰讀數的差應相等。若總量按固定倍數增加，比值應相等。先口算兩組，再執行。zip 把原序列與從第二個數開始的序列配對，最後單獨剩下的一個數會略去。',
+       'Equal additions give equal differences. Constant multipliers give equal ratios. Calculate both by hand and run the check. The zip function pairs the series with its tail starting at the second item. It stops when the shorter sequence ends.',
+       '## 2　探索 · Differences or ratios?')
+    code('steps','''for earlier, later in zip(sheets, sheets[1:]):
+    print(later - earlier, later / earlier)''')
+    md('theory',
+       r'以首三點畫兩條候選曲線。正比例 $L(t)=ct$ 要通過原點，這裏用最後一個已知點定斜率。指數 $E(t)=Aq^{t-1}$ 從第 1 分鐘的 A 張開始，q 是每分鐘倍數。由第 1 至 3 分鐘只有兩個間隔，因此 $q^2=12/3$。Python 的雙星號表示乘方。',
+       r'Use the first three points. Proportional $L(t)=ct$ must pass through zero. Here the last training point fixes its slope. Exponential $E(t)=Aq^{t-1}$ starts with A sheets at minute 1 and multiplies by q each minute. There are two intervals from minute 1 to 3, so $q^2=12/3$. Python uses two asterisks for powers.',
+       '## 3　理論 · Count the gaps')
+    code('fit','''from math import sqrt, log
+rate = sheets[-1] / minutes[-1]
+multiplier = sqrt(sheets[-1] / sheets[0])
+def forecasts(t):
+    return rate*t, sheets[0]*multiplier**(t-1)
+print(rate, multiplier)
+print(*forecasts(4))''')
+    md('proof',
+       r'自然對數 $\ln u$ 是把數 e 提升至甚麼次方才得到正數 u。因為 $e^xe^y=e^{x+y}$，乘法取對數後變加法。所以 $\ln E(t)=\ln A+(t-1)\ln q$ 是一條直線。這條線的斜率是 $\ln q$。先算出斜率才用指數函數還原 q。零張無法直接取對數。',
+       r'The natural log $\ln u$ is the power of e giving positive u. Since $e^xe^y=e^{x+y}$, logs turn multiplication into addition. Then $\ln E(t)=\ln A+(t-1)\ln q$ is a line with slope $\ln q$. Exponentiating the slope recovers q. A count of zero has no real logarithm.',
+       '## 4　簡證 · Why a log plot straightens growth')
+    code('recover','''from math import exp, isclose
+slope = (log(sheets[-1]) - log(sheets[0])) / 2
+print(slope, exp(slope))
+assert isclose(exp(slope), multiplier)''')
+    md('example',
+       r'回到張數比較。若觀察為 y，預測為 $\hat y$，殘差是 $y-\hat y$。平均絕對誤差把各殘差的絕對值相加再除以點數。每行依次列出模型編號、首三分鐘的平均絕對誤差、末次的有號殘差及其絕對值。只改 reading 為 20 或 24，重跑。先預測哪個讀數會令兩個模型的絕對檢驗誤差相等。這時兩者的殘差符號相同嗎？',
+       r'Compare in sheets. The residual is observation minus prediction, $y-\hat y$. Mean absolute error averages the absolute values. Each line gives a model index, training MAE, the signed test residual and its absolute value. Change only reading to 20 or 24 and rerun. First predict which reading makes the absolute test errors equal. Do the residuals then have the same sign?',
+       '## 5　例題 · Score a future reading')
+    code('compare','''for model in [0, 1]:  # 0 正比例，1 指數 · 0 proportional, 1 exponential
+    gaps = [y-forecasts(t)[model] for t, y in zip(minutes, sheets)]
+    mae = sum(abs(v) for v in gaps) / len(gaps)
+    residual = reading - forecasts(4)[model]
+    print(model, mae, residual, abs(residual))''')
+    code('plot-work','''fig, ax = plt.subplots(figsize=(8, 3.8), dpi=132, layout="constrained")
+grid = [1 + i/40 for i in range(121)]
+ax.plot(grid, [forecasts(t)[0] for t in grid], "-", color=ink, lw=2, label="Proportional")
+ax.plot(grid, [forecasts(t)[1] for t in grid], "--", color=accent, lw=2, label="Exponential")
+ax.scatter(minutes, sheets, color="#263444", s=35, zorder=4, label="Fit data")
+ax.scatter([4], [reading], marker="D", facecolors="white", edgecolors=ink,
+           linewidths=2, s=65, zorder=5, label="Later reading")
+ax.axvline(3.5, lw=1, color=accent, ls=":")
+ax.set(xticks=[1,2,3,4], xlabel="Time (min)", ylabel="Total sheets", ylim=(0, max(27, reading+3)))
+ax.legend(ncol=2, frameon=False, loc="upper left")
+ax.grid(axis="y", alpha=0.2)
+plt.show()
+plt.close(fig)''')
+    md('legend',
+       '橫軸是分鐘，縱軸是累計張數。實線為正比例，虛線為指數。圓點參與建模，直點線右方的空心菱形只用作檢驗。改動菱形高度時，兩條曲線有移動嗎？如果有，檢查有否提早讀取檢驗值。',
+       'Read minutes across and cumulative sheets up. The solid curve is proportional and the dashed curve exponential. Circles belong to the fitting period. The open diamond to the right of the divider is for testing. Do the curves move as the diamond changes? If so, check for accidental use of the test outcome.')
+    md('practice',
+       r'相展共有 64 個名額。先用首四個週末的累計報名數，按原點和第 4 週畫 $P=ct$，再按第 1 和第 4 週在半對數圖連線估計 $P=ae^{bt}$。寫出 c 的單位、a、b 和每週倍數。分別求兩個未設上限的模型首次預測超過容量的整數週次。另定一個尊重名額的版本。在展開資料前保存各模型對第 5、6 週的預測。',
+       r'A photo exhibition has 64 places. Use the first four weekend totals. Draw $P=ct$ through the origin and week 4. Estimate $P=ae^{bt}$ by joining weeks 1 and 4 on semilog axes. Give c with units, a, b, the weekly multiplier and the first integer week above capacity for each increasing rule. Also specify a version respecting capacity. Save all forecasts for weeks 5 and 6 before revealing their counts.',
+       '## 6　練習 · Will an exhibition need another session?')
+    code('trial-work','''registration = [(1,6), (2,13), (3,25), (4,48)]
+test_weeks = [5,6]
+places = 64
+my_forecasts = []
+def plan_event(training, future, limit):
+    # 從活動資料重新估計參數 · Estimate fresh parameters from event data
+    pass''')
+    md('observed-rows','第 5、6 週的累計報名數分別為 55、61 人。',
+       'At weeks 5 and 6 the cumulative registration counts were 55 and 61 respectively.')
+    md('submit',
+       '用首四週和末兩週分別評分，檢查首四週殘差的符號。交原圖、殘差圖和程式，寫一篇短論文向籌委會交代選擇。說明名額、成功登記及潛在需求之間的分別，提出下一項要量度的資料。',
+       'Score the first four and last two weeks separately. Check the early residual signs. Submit an original-scale plot, residual plot, code and a short paper for the organisers. Distinguish places, confirmed registrations and latent demand. Identify a useful next measurement.',
+       '### 提交 · Submission')
+    code('report','''my_errors = []
+my_decision = ""
+my_next_measurement = ""''')
+    md('source','改編自 Giordano 等第五版第 3.1 節第 5 題，印頁 114。打印機和相展均為模擬。',
+       'Adapted from Giordano et al., fifth edition, section 3.1, problem 5, printed page 114. Both printer and exhibition records are simulated.',
+       '### 來源 · Source')
+
+
+def orbit(md, code):
+    md('intro',
+       '教室牆上有一列大小不同的正方形，球場邊有一排模擬行星。怎樣從圖中分辨「每多一單位」和「每放大一倍」？先探索面積，再獨立分析軌道週期。',
+       'Squares of different sizes line a classroom wall, and a model solar system sits beside the court. How can a plot distinguish one more unit from a doubling? Explore areas, then analyse orbital periods independently.')
+    md('hook',
+       '正方形邊長從 1 cm 變到 2 cm，面積增加多少？由 2 變到 4 呢？寫下面積的差及倍數。觀察員只改動邊長為 3 cm 的一次讀數，試將 middle 依次設成 9、8、11。',
+       'A square grows from side 1 cm to 2 cm, then from 2 to 4. Predict both differences and ratios of areas. Change just the reading at side 3 cm by setting middle to 9, 8 and 11.',
+       '## 1　引入 · Adding or scaling?')
+    code('inputs','''prediction = ""
+middle = 9
+side = [1, 2, 3, 4]
+area = [1, 4, middle, 16]
+assert min(side) > 0 and min(area) > 0''')
+    md('explore',
+       r'兩點割線的斜率為 $(y_2-y_1)/(x_2-x_1)$。先在原圖計算相鄰割線，再在兩個軸都取自然對數的座標重算。log 是自然對數函數。每行顯示左端邊長、原圖斜率和變換後斜率。哪些列受到 middle 影響？',
+       r'A secant slope is $(y_2-y_1)/(x_2-x_1)$. Compute successive slopes on raw axes and again after taking natural logs of both coordinates. The log function gives natural logs. Each row shows left side length, raw slope and transformed slope. Which rows depend on middle?',
+       '## 2　探索 · Compare consecutive slopes')
+    code('slopes','''from math import log, exp
+def secant(x0, y0, x1, y1):
+    return (y1-y0) / (x1-x0)
+for i in range(len(side)-1):
+    x, u = side[i], side[i+1]
+    y, v = area[i], area[i+1]
+    print(x, secant(x,y,u,v), secant(log(x),log(y),log(u),log(v)))''')
+    md('theory',
+       r'把 $y=Cx^a$ 的 x、y 都用指定單位的正數表示，並假定 $C>0$。根據乘積及乘方的對數規則，$\ln y=\ln C+a\ln x$。橫軸為 $\ln x$、縱軸為 $\ln y$ 時，直線的斜率等於 a，截距等於 $\ln C$。exp 可將截距還原成 C。為何不能把 x 等於零的點直接放上這張圖？',
+       r'Use positive numerical values in fixed units in $y=Cx^a$, with $C>0$. Product and power rules give $\ln y=\ln C+a\ln x$. With $\ln x$ across and $\ln y$ up, the slope is a and the intercept is $\ln C$. The exp function recovers C from the intercept. Why can a point with x equal to zero not be entered directly?',
+       '## 3　理論 · Read a power law as a line')
+    code('endpoints','''a = secant(log(side[0]), log(area[0]), log(side[-1]), log(area[-1]))
+constant = exp(log(area[0]) - a*log(side[0]))
+print(a, constant)
+fitted = [constant*x**a for x in side]
+print([y-f for y, f in zip(area, fitted)])''')
+    md('proof',
+       r'對任意 $k>0$，把 x 換成 kx，得到 $C(kx)^a/(Cx^a)=k^a$。相同比例放大 x，y 的倍數與起點無關。反過來只試一組倍數就足夠嗎？還原 middle 後，試想另一條曲線也通過首末點的可能性。',
+       r'For $k>0$ replacing x by kx gives $C(kx)^a/(Cx^a)=k^a$. The response multiplier for a given scaling of x is independent of the start. Is one observed doubling enough to verify a power law? Restore middle and think of a different curve through the endpoints.',
+       '## 4　簡證 · A scaling prediction')
+    code('plot-work','''grid = [1+i/50 for i in range(151)]
+fig, (raw, logs) = plt.subplots(1, 2, figsize=(8.4, 3.8), dpi=132, layout="constrained")
+raw.plot(grid, [constant*x**a for x in grid], color=ink, lw=2)
+raw.scatter(side, area, color=accent, edgecolor="white", s=65, zorder=3)
+raw.set(xlabel="Side (cm)", ylabel="Area (sq cm)", xticks=side)
+logs.plot([log(x) for x in grid], [log(constant)+a*log(x) for x in grid],
+          color=ink, ls="--", lw=2)
+logs.scatter([log(x) for x in side], [log(y) for y in area],
+             marker="s", color=accent, edgecolor="white", s=55, zorder=3)
+logs.set(xlabel="ln(side in cm)", ylabel="ln(area in sq cm)")
+for ax in (raw, logs):
+    ax.grid(alpha=0.2)
+plt.show()
+plt.close(fig)''')
+    md('legend',
+       '左圖的橫、縱軸分別為邊長和面積，右圖兩軸都取了對數。圓點與方點代表相同的觀測，實線和虛線是同一估計在兩套座標下的樣子。找出你改動的點，兩圖垂直距離的單位相同嗎？',
+       'The left panel shows side and area. Both axes on the right take logs. Circles and squares show the same observations, while solid and dashed lines show the same estimate in different coordinates. Locate the edited point. Do vertical gaps have the same units?')
+    md('example',
+       r'面積定律預測 $y/x^2$ 應為定值。逐點除一次，同時檢查原面積誤差。把邊長改用 mm 而保留面積單位，係數會改變。用冪律預測同一件物品的面積，前後必須相同。',
+       r'The area law predicts a constant $y/x^2$. Check that ratio at each point along with the original area errors. Change side lengths to mm but keep area units fixed. The coefficient changes. Predictions for the very same objects must agree.',
+       '## 5　例題 · Test an invariant and change units')
+    code('check','''from math import isclose
+coefficient_mm = constant / 10**a
+for x, y, estimate in zip(side, area, fitted):
+    print(x, y/x**2, y-estimate)
+    assert isclose(coefficient_mm * (10*x)**a, estimate)''')
+    md('practice',
+       r'天文社用八個模擬軌道做展品。下表每列是半長軸 r（模型長度單位）與週期 T（模型天）。先畫原圖，列出相鄰割線斜率，再連首末點作普通直線。獨立在雙對數圖試 $T=Cr^a$，估計 C、a。回到原單位比較兩式的最大絕對誤差。',
+       r'An astronomy club has eight simulated orbits. Each row gives semimajor axis r in model length units and period T in model days. Start with a raw plot and successive secant slopes. Draw an ordinary chord between the endpoints. Independently test $T=Cr^a$ on log–log axes and estimate C and a. Compare the maximum absolute errors on the original scale.',
+       '## 6　練習 · Infer an orbital relationship')
+    code('trial-work','''orbits = [(1,10), (2,28.4), (3,52), (4,79),
+          (6,146), (8,227), (12,415), (16,640)]
+def analyse_orbits(observations):
+    # 從軌道資料重新估計 · Refit from the orbital data
+    pass''')
+    md('submit',
+       '把分數冪改寫成整數冪比值並畫第三張圖，與開普勒第三定律比較。若更換中央天體令週期全部乘 2，哪些數值或比值需要更新？交三幅圖、程式、推導及一項進一步驗證。分清模擬圖形和物理證據。',
+       'Rearrange the fractional power into a ratio of integer powers for a third plot. Compare with Kepler’s third law. If changing the central body doubles all periods, which numbers or ratios must change? Submit three plots, code, derivation and a further test. Distinguish a simulated pattern from physical evidence.',
+       '### 提交 · Submission')
+    code('report','''my_exponent = None
+my_max_errors = []
+my_ratio = []
+my_physical_check = ""''')
+    md('source','改編自 Giordano 等第五版第 3.1 節第 7 題，印頁 114–115。行星展品的數據全為模擬。',
+       'Adapted from Giordano et al., fifth edition, section 3.1, problem 7, printed pages 114–115. The orbital display uses simulated data.',
+       '### 來源 · Source')
+
+
+def means(md, code):
+    md('intro',
+       '有人把同一設定下的多次量度先平均，再交給你一張很短的表。能否從這張表重建原來的直線？先研究一個感應器的讀數，再處理紙車實驗。',
+       'Someone averages repeated measurements at each setting and hands you a short table. Can that table recover the original fitted line? Investigate a sensor before tackling a paper cart experiment.')
+    md('hook',
+       '把感應器放在標記 1、2、4，讀數單位為格。中間一組一直讀到 9，若它量度多幾次，你認為哪一條線會移動？先寫理由。把 repeats 從 2 改成 4 或 8。這是用來研究權重的模擬。',
+       'Place a sensor at marks 1, 2 and 4 and read its scale in divisions. The middle setting always reads 9. Which fitted line might move when that setting has more readings? Give a reason. Change repeats from 2 to 4 or 8. These are simulated weights.',
+       '## 1　引入 · How many votes does a mean get?')
+    code('inputs','''prediction = ""
+repeats = 2
+assert repeats in (2, 4, 8)
+groups = [(1,[2,4]), (2,[9]*repeats), (4,[10,12])]''')
+    md('explore',
+       '每個設定保留三項資料，分別為位置、平均讀數及次數。程式中的 [9]*repeats 會重複建立含 9 的一串數。把表中每組的平均乘次數再相加，與原表總和核對。',
+       'Keep position, mean and count for each setting. In Python [9]*repeats creates a list of repeated nines. Multiply each mean by its count, sum the products and compare with the original total.',
+       '## 2　探索 · What does a short table keep?')
+    code('compress','''short = []
+raw = []
+for x, values in groups:
+    short.append((x, sum(values)/len(values), len(values)))
+    for y in values:
+        raw.append((x,y,1))
+print(short)
+print(sum(y*w for x,y,w in short), sum(y for x,y,w in raw))''')
+    md('theory',
+       r'選直線 $\hat y=a+bx$ 讓加權殘差平方和 $\sum w(y-a-bx)^2$ 最小。先算加權平均 $\bar x=\sum wx/\sum w$，對 y 也照做。固定 b 時，把每個 $y-bx$ 跟常數 a 比較。平方和在平均處最小，故 $a=\bar y-b\bar x$。代回後對 b 配方，得到下面的斜率。至少兩個不同位置要有正權重。',
+       r'Choose $\hat y=a+bx$ to minimise $\sum w(y-a-bx)^2$. Compute the weighted mean $\bar x=\sum wx/\sum w$ and likewise for y. At fixed b, compare each $y-bx$ with the constant a. Squared deviations are minimised at their mean, so $a=\bar y-b\bar x$. Substitute and complete the square in b to obtain the slope below. At least two different positions need positive weight.',
+       '## 3　理論 · A line with weights')
+    code('fit','''def fit(rows):
+    assert all(w > 0 for x,y,w in rows)
+    total = sum(w for x,y,w in rows)
+    mx = sum(w*x for x,y,w in rows) / total
+    my = sum(w*y for x,y,w in rows) / total
+    spread = sum(w*(x-mx)**2 for x,y,w in rows)
+    assert spread > 0
+    b = sum(w*(x-mx)*(y-my) for x,y,w in rows) / spread
+    return my-b*mx, b''')
+    md('proof',
+       r'先從一對讀數 2、4 入手。對任意猜測 h，展開可得 $(2-h)^2+(4-h)^2=2(3-h)^2+2$。右方最後的 2 記錄組內散布。它會影響選哪個 h 嗎？試三個 h，把左方與右方第一項的差印出來。獨立題要把此步推廣到任意組。',
+       r'Begin with readings 2 and 4. For any prediction h, expansion gives $(2-h)^2+(4-h)^2=2(3-h)^2+2$. The final 2 captures variation within the group. Does it affect the choice of h? Try three predictions and print the difference between the left side and the first term on the right. You will generalise this step independently.',
+       '## 4　簡證 · A constant difference')
+    code('pair','''for h in [1,3,5]:
+    print(h, (2-h)**2 + (4-h)**2 - 2*(3-h)**2)''')
+    md('example',
+       '依次用原讀數、每組一票和每次讀數一票擬合。每行顯示截距、斜率和該表內的加權平方和。最後一欄還能直接跨表比較嗎？檢查直線時可用 isclose 容許小量浮點誤差。',
+       'Fit the full table, one vote per setting and one vote per reading. Each line reports intercept, slope and the weighted sum of squares on that table. Can the last column be compared directly across tables? Use isclose to allow tiny floating-point differences in coefficients.',
+       '## 5　例題 · Rebuild the line')
+    code('compare','''from math import isclose
+equal = [(x,y,1) for x,y,w in short]
+lines = []
+for data in [raw, equal, short]:
+    a, b = fit(data)
+    lines.append((a,b))
+    print(a, b, sum(w*(y-a-b*x)**2 for x,y,w in data))
+print(all(isclose(u,v) for u,v in zip(lines[0], lines[2])))''')
+    code('plot-work','''fig, (ax, counts) = plt.subplots(1, 2, figsize=(8.4, 3.9), dpi=132, layout="constrained")
+ax.scatter([x for x,y,w in raw], [y for x,y,w in raw], edgecolor=ink,
+           facecolor="white", s=50, zorder=4)
+for (a,b),style,col,name in [(lines[0], "-", ink, "All readings"),
+                             (lines[1], "--", accent, "Equal means")]:
+    ax.plot([1,4], [a+b, a+4*b], ls=style, lw=2, color=col, label=name)
+ax.set(xticks=[1,2,4], xlabel="Setting", ylabel="Reading (divisions)", ylim=(0,17))
+ax.legend(frameon=False, loc="upper left")
+counts.bar([x for x,y,w in short], [w for x,y,w in short], width=0.6, color=accent)
+counts.set(xticks=[1,2,4], xlabel="Setting", ylabel="Readings per group", yticks=[0,2,4,6,8], ylim=(0,9))
+plt.show()
+plt.close(fig)''')
+    md('legend',
+       '兩幅橫軸都是設定位置。左圖空心圓是原讀數，實線用全部讀數，虛線用等權平均。右圖是每個位置的次數。相同的圓會重疊，重合的線也可能像一條線。改動 repeats 並對照截距和斜率。',
+       'Both horizontal axes show settings. Open circles are observations. The solid line uses all readings and the dashed line gives equal weight to means. Bars show counts at each setting. Identical readings overlap and coincident lines can appear as one. Change repeats and compare the printed coefficients.')
+    md('practice',
+       r'紙車試驗有至少兩個斜度設定 t，第 i 組有 $n_i$ 個滑行距離 y（cm）。用含截距最小二乘直線。先證明各組等量時把每組換成平均不改直線。若次數不同，是否一定改變？以下先比較三組原數據，再只替最後一組加兩次量度。',
+       r'A paper cart has at least two slope settings t, with $n_i$ travel distances y in cm in group i. Fit a least squares line with intercept. Prove that equal group sizes allow replacement by group means without changing the line. Must unequal counts change it? Compare the original data, then add two readings only at the last setting.',
+       '## 6　練習 · Does averaging change a cart experiment?')
+    code('trial-work','''cart = [(0,[3,5]), (1,[5,7]), (2,[11,13])]
+extra = [10,14]
+def compare_cart(data, more):
+    # 另建一份新資料保留原表 · Build a second version and preserve the first
+    pass''')
+    md('submit',
+       '兩個版本都要以全部讀數、等權平均和按次數加權平均分別擬合。列出每種平方和按哪一張表計算。交推導、數值核對、程式和一個次數不同的反例或特例，說明要額外保存甚麼才能重建完整平方和。',
+       'Fit all readings, equally weighted means and count-weighted means to both versions. Identify the table used in each sum of squares. Submit a derivation, numerical check, code and an unequal-size counterexample or special case. State what else to save to recover the full sum of squares.',
+       '### 提交 · Submission')
+    code('report','''my_coefficients = []
+my_sums = []
+my_general_claim = ""
+my_special_case = ""''')
+    md('source','改編自姜啟源、謝金星、葉俊《數學模型》第五版第 9.8 節復習題 1，印頁 363。感應器和紙車均為模擬。',
+       'Adapted from Jiang, Xie and Ye, Mathematical Models, fifth edition, section 9.8, review problem 1, printed page 363. Both experiments are simulated.',
+       '### 來源 · Source')
+
+
+def slopes(md, code):
+    md('intro',
+       '兩條線越走越開，能否說兩個裝置的變化速率有差異？先量度兩款升降架，再從斜率差、散布和有效資料量判斷。最後獨立分析模型車的位置。',
+       'When two lines drift apart, is there evidence of different rates? Study two lift designs using the slope difference, scatter and amount of information. Then analyse model cars independently.')
+    md('hook',
+       '同一個時間拍攝兩款升降架。每次換一部新樣機，位置單位為 cm，時間單位為秒。模擬器內第二款的斜率可改成 1、2、4。先猜哪次最容易看出兩款速度有別。固定誤差用來示範計算。',
+       'Photograph two lift designs at the same set of times using a fresh prototype each time. Positions are in cm and time in seconds. Try 1, 2 and 4 for the second simulated slope. Which difference will be easiest to see? The deviations are fixed to illustrate the arithmetic.',
+       '## 1　引入 · Compare rates, not starting heights')
+    code('inputs','''prediction = ""
+second_rate = 2
+times = [0,1,2,3]
+first = [6+4*t+e for t,e in zip(times,[1,-1,-1,1])]
+second = [8+second_rate*t+e for t,e in zip(times,[-1,1,1,-1])]
+print(first, second)''')
+    md('explore',
+       r'先對每組分開畫最小平方直線。平均時間記作 $\bar t$，時間散布 $S_{tt}=\sum(t_i-\bar t)^2$。函數依次回傳截距 a、斜率 b、殘差平方和 SSE 及時間散布。程式中的 n 是讀數總數。若所有時間相同，斜率是否仍有定義？',
+       r'Fit each least squares line separately. Write $\bar t$ for mean time and $S_{tt}=\sum(t_i-\bar t)^2$ for time spread. The function returns intercept a, slope b, residual sum of squares SSE and time spread. Here n counts readings. Would the slope exist if all times were identical?',
+       '## 2　探索 · Fit each design')
+    code('fit','''def line(t, y):
+    n = len(t)
+    assert len(y) == n and n >= 3
+    mt, my = sum(t)/n, sum(y)/n
+    spread = sum((s-mt)**2 for s in t)
+    assert spread > 0
+    b = sum((s-mt)*(v-my) for s,v in zip(t,y)) / spread
+    a = my-b*mt
+    sse = sum((v-a-b*s)**2 for s,v in zip(t,y))
+    return a,b,sse,spread
+fit_a = line(times, first)
+fit_b = line(times, second)
+print(*fit_a)
+print(*fit_b)''')
+    md('theory',
+       r'要做推斷，假設每組平均位置與時間線性，時間已指定，量度誤差互相獨立、服從均值零且方差相同的常態分布。每組用兩個參數，合併的剩餘自由度為 $n_A+n_B-4$。把兩組 SSE 相加再除以自由度，估計共同誤差方差 $s^2$。這個教學數列由人手設定，不能以它驗證常態假設。',
+       r'For inference assume a linear mean position in each group at fixed times with independent, zero-mean normal errors of equal variance. Each fit uses two parameters. The remaining degrees of freedom are $n_A+n_B-4$. Divide the combined SSE by these degrees of freedom to estimate common error variance $s^2$. The illustrative deviations were chosen by hand and cannot validate normality.',
+       '## 3　理論 · Pool uncertainty')
+    md('proof',
+       r'由於時間偏差的和為零，斜率可以寫成 $b=\sum w_i y_i$，其中 $w_i=(t_i-\bar t)/S_{tt}$。權重平方和是 $1/S_{tt}$。獨立誤差相加時，方差按權重的平方相加，即使第二組權重帶負號亦然。代入估計方差後，斜率差的標準誤為 $SE=\sqrt{s^2(1/S_A+1/S_B)}$，其中兩個 S 是各組的時間散布。',
+       r'Time deviations sum to zero, so $b=\sum w_i y_i$ with weights $w_i=(t_i-\bar t)/S_{tt}$. Their squares sum to $1/S_{tt}$. Independent errors contribute variance in proportion to squared weights, even when the second group is subtracted. Substitution gives the estimated standard error of the slope difference, $SE=\sqrt{s^2(1/S_A+1/S_B)}$, with separate time spreads S.',
+       '## 4　簡證 · Why the uncertainties add')
+    code('weights','''mt = sum(times)/len(times)
+weights = [(t-mt)/fit_a[3] for t in times]
+print(sum(weights), sum(w*w for w in weights), 1/fit_a[3])''')
+    md('example',
+       r'令 $D=b_A-b_B$。在兩組真實斜率相同的假設下，以上條件給出 t 統計量 $D/SE$。示例用 4 個自由度，雙側 5% 臨界值約 2.776。區間 $D\pm 2.776\,SE$ 包含零時，資料未能在這個水平排除零差異。這仍容許一系列非零差異。',
+       r'Set $D=b_A-b_B$. Under equal population slopes and the stated assumptions, $D/SE$ follows a t distribution. For 4 degrees of freedom the two-sided 5% critical value is about 2.776. If $D\pm 2.776\,SE$ contains zero, the data fail to rule out zero difference at this level. A range of nonzero differences can also remain plausible.',
+       '## 5　例題 · From a gap to an interval')
+    code('interval','''from math import sqrt
+df = len(first) + len(second) - 4
+assert df == 4
+pooled = (fit_a[2]+fit_b[2])/df
+se = sqrt(pooled*(1/fit_a[3] + 1/fit_b[3]))
+gap = fit_a[1] - fit_b[1]
+radius = 2.776 * se
+print(df, pooled, se)
+print(gap, gap/se, gap-radius, gap+radius)''')
+    code('plot-work','''fig, (left, right) = plt.subplots(1, 2, figsize=(8.4, 3.8), dpi=132, layout="constrained")
+for name, data, fit, col, mark, style in [
+    ("Lift A", first, fit_a, ink, "o", "-"),
+    ("Lift B", second, fit_b, accent, "s", "--")]:
+    left.scatter(times, data, marker=mark, color=col, label=name)
+    left.plot(times, [fit[0]+fit[1]*t for t in times], color=col, ls=style, lw=2)
+left.set(xlabel="Time (s)", ylabel="Height (cm)", xticks=times)
+left.legend(frameon=False, loc="upper left")
+right.axvline(0, ls=":", color=accent, lw=2)
+right.errorbar(gap, 0, xerr=radius, fmt="o", color=ink, capsize=7, lw=2)
+right.set(yticks=[], xlim=(-3.5, 6.5), xlabel="Slope A minus B (cm/s)", title="95% interval")
+right.grid(axis="x", alpha=0.2)
+plt.show()
+plt.close(fig)''')
+    md('legend',
+       '左圖是高度對時間，圓點實線為甲，方點虛線為乙。右圖的橫軸是每秒高度增量之差。點為估計，橫線為區間，垂直點線為零。兩條斜率看來不同時，右面的區間是否必定避開零？',
+       'The left panel shows height against time, with circles and a solid line for A and squares and a dashed line for B. On the right, the point estimates the rate difference and the horizontal interval shows uncertainty. The dotted vertical line marks zero. Must visually different slopes give an interval excluding zero?')
+    md('interaction',
+       r'用組別指標 I 把兩條線寫成 $y=a+bt+cI+d\,tI+\epsilon$。若甲用 0、乙用 1，代入便得到甲的斜率 b 和乙的斜率 $b+d$。所以 d 的方向跟上面 D 相反。若改用乙作基準，哪些係數會變？',
+       r'Use a group indicator I to write $y=a+bt+cI+d\,tI+\epsilon$. Assigning 0 to A and 1 to B gives slopes b and $b+d$. Hence d has the opposite sign to D above. Which coefficients change if B becomes the reference group?',
+       '### 交互作用 · Interaction')
+    md('practice',
+       '兩組模型車每組在 0 至 5 秒的各整秒分別用兩輛新車量度離標線的距離（cm）。每車只量一次。假設組內平均距離隨時間線性，各誤差獨立、均值零、常態且同方差。先分開擬合，解釋斜率、截距及交點。再以組別及組別與時間的乘積比較斜率。',
+       'At each integer time from 0 to 5 seconds, each group measures the distances in cm from a reference line for two fresh model cars. Measure each car once. Assume linear mean distance in each group with independent zero-mean normal errors of common variance. Fit separate lines. Interpret the intercepts, slopes and intersection. Then compare slopes using group and group-by-time terms.',
+       '## 6　練習 · Two model car designs')
+    code('trial-work','''car_times = [0,0,1,1,2,2,3,3,4,4,5,5]
+cars_a = [10,12,15,17,20,22,25,27,30,32,35,37]
+cars_b = [12,14,15,17,18,20,21,23,24,26,27,29]
+def compare_cars(t, group_a, group_b):
+    # 重新計算自由度及臨界值 · Recompute degrees of freedom and use the matching critical value
+    pass''')
+    md('submit',
+       '採用雙側 5% 檢驗。20 個自由度的臨界值為 2.086。交代斜率差方向、95% 信賴區間及與交互作用係數的關係。解釋為何統計判斷不能單獨支持因果結論。若同一輛車被重複量度，哪一個假設要先重查？',
+       'Use a two-sided 5% test with critical value 2.086 for 20 degrees of freedom. State your contrast direction, 95% confidence interval and the connection to the interaction coefficient. Explain why the statistical test alone cannot establish causation. Which assumption should you revisit first if the same cars are measured repeatedly?',
+       '### 提交 · Submission')
+    code('report','''my_lines = []
+my_intersection = None
+my_interval = []
+my_conclusion = ""''')
+    md('source','改編自姜啟源、謝金星、葉俊《數學模型》第五版第 9 章訓練題 2，印頁 363–364。全部為教學模擬。',
+       'Adapted from Jiang, Xie and Ye, Mathematical Models, fifth edition, chapter 9, training problem 2, printed pages 363–364. All readings are simulated.',
+       '### 來源 · Source')
+
+
+def threshold(md, code):
+    md('intro',
+       '多處理一件作品，時間忽然增加，是因為每件都更費時，還是要換一台設備？先認識兩段直線，再替印刷社比較三個成本模型。此實驗沿用第 6 章的最小平方直線。',
+       'One more item suddenly makes a job take longer. Does each additional item take longer, or did the equipment change? Explore two lines before comparing three cost models for a print club. This lab builds on the least squares line in chapter 6.')
+    md('hook',
+       '工作坊處理最多三件作品時用第一台機，超過三件換第二台。每批送入 1 至 6 件，記錄整批時間。jump 控制換機後直線在門檻的高度差，依次試 3、0、−2。先估多放一件的時間差會否等於 jump。',
+       'The workshop uses its first machine for up to three items and a second machine above three. Record batch times for one to six items. The parameter jump controls the height difference between the lines at the boundary. Try 3, 0 and −2. Predict whether adding one item changes time by exactly jump.',
+       '## 1　引入 · One more item')
+    code('inputs','''prediction = ""
+jump = 3
+limit = 3
+jobs = [1,2,3,4,5,6]
+def seconds(x):
+    u = x - limit
+    right = int(x > limit)
+    return 8 + 2*u + jump*right + u*right
+timing = [(x, seconds(x)) for x in jobs]
+print(timing)''')
+    md('explore',
+       'int 把判斷結果轉成零或一。分別代入 3、4，印出件數、相對門檻的件數、指示量和秒數。哪台機負責剛好三件？如果把大於改成大於或等於，哪一行會改分組？',
+       'The int function turns a condition into zero or one. At 3 and 4 print size, offset from the boundary, indicator and seconds. Which machine handles exactly three items? Which row switches group if the inequality includes equality?',
+       '## 2　探索 · The boundary belongs to one side')
+    code('sides','''for x in [limit, limit+1]:
+    print(x, x-limit, int(x>limit), seconds(x))
+print(seconds(4)-seconds(3))''')
+    md('theory',
+       r'設 $u=x-h$，門檻為 h。當 $x>h$ 時 I 為 1，其餘為 0。方程 $a+bu+cI+duI$ 在左邊是 $a+bu$，在右邊是 $(a+c)+(b+d)u$。把右邊直線延長至 $u=0$ 就得到 $a+c$。c 表示這個外推值和左邊端點的差。取 $c=0$ 時兩線相接，再取 $d=0$ 就只剩一條線。',
+       r'Set $u=x-h$ for a boundary h. Let I equal 1 for $x>h$ and 0 otherwise. The equation $a+bu+cI+duI$ becomes $a+bu$ on the left and $(a+c)+(b+d)u$ on the right. Extending the right line to $u=0$ gives $a+c$. The difference from the left endpoint is c. Setting $c=0$ joins the lines. Also setting $d=0$ leaves a single line.',
+       '## 3　理論 · One indicator, three candidates')
+    code('plot-work','''fig, ax = plt.subplots(figsize=(8.1, 3.8), dpi=132, layout="constrained")
+ax.plot([1,3], [4,8], "-", color=ink, lw=2, label="First machine")
+ax.plot([3,6], [8+jump,17+jump], "--", color=accent, lw=2, label="Second line")
+ax.scatter([3], [8+jump], s=125, facecolors="white", edgecolors=accent,
+           linewidths=2, zorder=3, label="Right limit")
+ax.scatter(jobs, [v for x,v in timing], s=35, color=ink, zorder=4, label="Observed")
+ax.axvline(limit, color=accent, alpha=0.6, ls=":")
+ax.set(xticks=jobs, xlabel="Items per batch", ylabel="Time (s)", ylim=(0,23))
+ax.legend(loc="upper left", frameon=False, ncol=2)
+ax.grid(axis="y", alpha=0.2)
+plt.show()
+plt.close(fig)''')
+    md('legend',
+       '橫軸是件數，縱軸是秒數。實線代表第一台機。虛線把第二台機的趨勢延伸到門檻，空心圈標出外推到門檻的值。小實點是模擬讀數。當 jump 為零，兩個記號位於同一高度，斜率仍可以不同。',
+       'Read batch size across and seconds up. The solid line represents the first machine. The dashed line extends the second trend back to the boundary. Its open circle is an extrapolation. Small filled points are simulated observations. With zero jump both symbols share a height even when the slopes differ.')
+    md('proof',
+       r'比較 h 和 $h+1$，下一件帶來的差為 $(a+c+b+d)-a=c+b+d$，包含門檻差和右邊的一步。以兩台機的例子代入檢查。若只能生產整數件，為甚麼圖中的空心圈不能當成實測？',
+       r'Comparing h with $h+1$ gives $(a+c+b+d)-a=c+b+d$, combining the jump and one step on the right. Check the workshop example. With integer batch sizes only, why is the open circle not an observation?',
+       '## 4　簡證 · A jump and a one-step change')
+    code('check','''assert seconds(4)-seconds(3) == jump+3
+print(jump, seconds(4)-seconds(3))''')
+    md('example',
+       '先用單一直線示範逐點留一。每回拿走一列，餘下各列重擬合，再預測被拿走的讀數。若先用全表求參數再逐點計算殘差，拿走的資料已經影響了直線。下方 rows[:i] 和 rows[i+1:] 分別取出該列之前和之後的資料。',
+       'Demonstrate leave-one-out prediction with one line. Remove one row, refit on all remaining rows and predict the missing reading. Fitting once on the full table lets each test row affect the model. The two slices rows[:i] and rows[i+1:] select the rows before and after the omitted one.',
+       '## 5　例題 · Refit each time')
+    code('line','''def one_line(rows, target):
+    mx = sum(x for x,y in rows)/len(rows)
+    my = sum(y for x,y in rows)/len(rows)
+    den = sum((x-mx)**2 for x,y in rows)
+    assert den > 0
+    slope = sum((x-mx)*(y-my) for x,y in rows)/den
+    return my + slope*(target-mx)''')
+    code('leave','''def leave_one_out(rows, model):
+    errors = []
+    for i,(x,y) in enumerate(rows):
+        rest = rows[:i] + rows[i+1:]
+        guess = model(rest,x)
+        errors.append(y-guess)
+        print(x, guess, y-guess)
+    return sum(abs(e) for e in errors)/len(errors)
+score = leave_one_out(timing, one_line)
+print(score)''')
+    md('bridge',
+       r'要強制兩邊相接，可以先固定共同高度 a。每邊斜率為 $\sum u(y-a)/\sum u^2$，分母需為正。把兩個斜率代回，用全部殘差之和等於零求 a。這來自把整條折線一起向上或向下移，觀察何時平方和最小。每次拿走一點後都要重求 a。',
+       r'To force continuity, first fix a shared height a. Each side has slope $\sum u(y-a)/\sum u^2$ if the denominator is positive. Substitute both slopes and solve for a by setting the sum of all residuals to zero. This follows by moving the entire joined line vertically and minimising the sum of squares. Recompute a on every deletion.',
+       '### 延伸工具 · A continuous join')
+    md('practice',
+       r'印刷社每批印 x 張貼紙，超過 100 張便換機。每列是張數和每張成本（元）。作散點圖，比較單一直線、容許跳躍的兩段直線和強制相接的兩段直線。用 $x-100$ 及指示量寫方程。解釋兩邊斜率、截距和門檻跳幅。',
+       r'A print club switches machines for batches above 100 stickers. Each pair gives quantity and cost per sticker in currency units. Plot the data and fit a single line, two lines allowing a jump and two lines forced to meet. Use $x-100$ and an indicator in the equations. Interpret slopes, intercepts and jump.',
+       '## 6　練習 · Price a batch near the switch')
+    code('trial-work','''stickers = [(60,5.8), (70,5.5), (80,5.5), (90,5.1), (100,5.0),
+            (110,3.9), (120,3.7), (130,3.3), (140,2.8), (150,2.7)]
+def fit_stickers(rows, target, joined):
+    # 用這次傳入的 rows 擬合 · Fit only the supplied rows
+    pass''')
+    md('submit',
+       '每個模型都交全表殘差平方和、逐點留一的平均絕對誤差及程式。分別解釋印 100 和 101 張時怎樣推算單價與總成本。指出門檻附近有甚麼資料空缺和一項推斷限制。',
+       'Submit the full-data residual sum of squares, leave-one-out mean absolute error and code for each model. Explain unit and total cost estimates at 100 and 101 stickers. Identify a data gap near the boundary and one limit on inference.',
+       '### 提交 · Submission')
+    code('report','''my_three_rules = []
+my_scorecard = []
+my_prices = []
+my_limit = ""''')
+    md('source','改編自姜啟源、謝金星、葉俊《數學模型》第五版第 9 章訓練題 9，印頁 366。所有工時及成本均為教學模擬。',
+       'Adapted from Jiang, Xie and Ye, Mathematical Models, fifth edition, chapter 9, training problem 9, printed page 366. All times and costs are simulated.',
+       '### 來源 · Source')
+
+
 LABS = {
+    "J-09.T-Q09": ("8.2", "多印一張，跨過了哪條線？", "What changes at the machine switch?", threshold),
+    "J-09.T-Q02": ("8.2", "兩條斜率相差幾多才算有證據？", "How much evidence is there for different slopes?", slopes),
+    "J-09.08-Q01": ("8.2", "只留平均數，能找回原來的直線嗎？", "Can means recover the original line?", means),
+    "G5-3.1-P-07": ("6.1", "換一對座標，曲線就直了嗎？", "When do two log axes straighten a curve?", orbit),
+    "G5-3.1-P-05": ("6.1", "首四週貼線，第五週呢？", "A close fit for four weeks. What about week five?", signup),
     "J-08.T-Q10": ("7.4", "最後一站保證成功，足夠嗎？", "Is success at the last station enough?", relay),
     "J-08.T-Q06": ("7.1", "還沒有決定，要再轉幾次？", "How many more spins until a decision?", spinner),
     "J-08.01-Q01": ("7.3", "還有空位，為何要退件？", "Why return a letter when space remains?", pooling),

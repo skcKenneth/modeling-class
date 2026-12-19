@@ -1,0 +1,240 @@
+[
+  {
+    "id": "J-09.T-Q07",
+    "parent": null,
+    "unit": "8.2",
+    "type": "comprehensive",
+    "prompt": [
+      "一個虛構地區有 30 組教學年資相同的成人導師，每組三人。每行按 (年資 t，資格級別 L，三位旗標 STP，甲月薪，乙月薪，丙月薪) 記錄，單位為年和元。L 為 0 至 6 的整數。STP 按字串逐位讀，1 分別指示示範校、已受訓、曾中斷教學至少兩年。每組三人前五個條件相同。甲為已婚女性，乙為單身女性，丙為男性且未記錄婚姻。用旗標 (M,U) 依次編為 (0,0)、(0,1)、(1,1)。全部資料為教學合成。首 24 組用來建模，末 6 組留到最後一次比較。提交含程式和驗證的薪酬分析短文。(7,3,100,8187,8063,8645) (9,2,001,7330,7311,7505) (10,1,110,8197,8366,8803) (5,0,000,5986,6016,6235) (3,5,010,8751,8466,8204) (19,1,010,9182,9598,9377) (23,0,010,8349,8517,8748) (24,0,110,8219,8770,9639) (2,4,011,7050,7132,6974) (24,6,111,12513,12942,13080) (6,2,100,7411,7386,7535) (1,4,101,6403,6440,6556) (17,6,001,10895,10990,12078) (3,4,010,8104,8038,7975) (14,0,000,7475,7864,8139) (13,6,100,11905,11410,12371) (9,1,101,7006,7098,7668) (19,2,000,9087,8869,9334) (10,0,010,7741,7975,7655) (8,1,101,6880,7158,7178) (22,5,111,11487,11745,13070) (8,6,011,10567,10881,10846) (15,3,100,9428,10241,10224) (15,1,001,7871,7817,8333) (21,4,010,11084,11709,12273) (15,2,111,9467,9745,10194) (24,4,010,10832,11050,11566) (8,2,011,7796,7868,8179) (7,5,011,9487,9498,9291) (4,1,100,6398,6457,6377)",
+      "A fictional district has 30 matched trios of adult tutors. Rows give (years t, qualification level L from 0 to 6, three-character code STP, pay A, pay B, pay C). Monthly pay is in currency units. Read STP as a string of indicators for a demonstration school, training, and an interruption of at least two years. All three share these five conditions. A is a married woman, B a single woman, C a man whose marital status is unrecorded. Code the groups by (M,U) as (0,0), (0,1) and (1,1), respectively. All records are synthetic. Train on trios 1–24 and reserve 25–30 for one final comparison. Submit a short report on pay with code and validation. (7,3,100,8187,8063,8645) (9,2,001,7330,7311,7505) (10,1,110,8197,8366,8803) (5,0,000,5986,6016,6235) (3,5,010,8751,8466,8204) (19,1,010,9182,9598,9377) (23,0,010,8349,8517,8748) (24,0,110,8219,8770,9639) (2,4,011,7050,7132,6974) (24,6,111,12513,12942,13080) (6,2,100,7411,7386,7535) (1,4,101,6403,6440,6556) (17,6,001,10895,10990,12078) (3,4,010,8104,8038,7975) (14,0,000,7475,7864,8139) (13,6,100,11905,11410,12371) (9,1,101,7006,7098,7668) (19,2,000,9087,8869,9334) (10,0,010,7741,7975,7655) (8,1,101,6880,7158,7178) (22,5,111,11487,11745,13070) (8,6,011,10567,10881,10846) (15,3,100,9428,10241,10224) (15,1,001,7871,7817,8333) (21,4,010,11084,11709,12273) (15,2,111,9467,9745,10194) (24,4,010,10832,11050,11566) (8,2,011,7796,7868,8179) (7,5,011,9487,9498,9291) (4,1,100,6398,6457,6377)"
+    ],
+    "hint": [
+      "把每行展開為三份紀錄。資格級別先當等距分數使用，再說明這項假設的代價。",
+      "Expand each row into three records. Start by treating qualification levels as equally spaced scores and discuss this assumption."
+    ]
+  },
+  {
+    "id": "J-09.T-Q07-P01",
+    "parent": "J-09.T-Q07",
+    "unit": "8.2",
+    "type": "practice",
+    "prompt": [
+      "令 $u=t-12$。以月薪的自然對數為應變量。保留截距、M、U，從 $u,L,S,T,P$ 選任意子集做最小平方迴歸。用 $72\\ln(\\mathrm{SSE}/72)+p\\ln72$ 選最低分，p 包括截距。列出係數和同條件下三組幾何平均月薪比，討論可識別及無法識別的組別差異。",
+      "Set $u=t-12$. Regress natural log pay by least squares. Keep the intercept, M and U, and consider every subset of $u,L,S,T,P$. Minimise $72\\ln(\\mathrm{SSE}/72)+p\\ln72$, counting the intercept in p. Give the coefficients and fitted geometric mean pay ratios between the groups under matched conditions. Discuss identifiable and unidentifiable contrasts."
+    ],
+    "hint": [
+      "三組分別代入同一條式。留意每個指示量比較哪兩組。",
+      "Substitute each code into the same equation. Identify the comparison behind each indicator."
+    ]
+  },
+  {
+    "id": "J-09.T-Q07-P02",
+    "parent": "J-09.T-Q07",
+    "unit": "8.2",
+    "type": "practice",
+    "prompt": [
+      "在選出的主效應模型上加入 $u$（若尚未選取）、$u^2$ 和 $Mu$。用保留組的對數平均絕對誤差與均方根誤差比較兩式。組別比率會隨年資改變嗎？評估可否由結果判定待遇公平。",
+      "Extend the selected model with $u$ if absent, $u^2$ and $Mu$. Compare both models by mean absolute error and root mean squared error on log pay in the reserved trios. Do group ratios vary with tenure? Can these results settle whether treatment is fair?"
+    ],
+    "hint": [
+      "從未見過的整組紀錄計算誤差。在兩個不同年資下重複一次同組比較。",
+      "Compute errors on whole unseen trios. Repeat one matched comparison at two tenure levels."
+    ]
+  },
+  {
+    "id": "J-09.T-Q08",
+    "parent": null,
+    "unit": "8.2",
+    "type": "open",
+    "prompt": [
+      "校內電子印章活動在第 $t=0,\\ldots,12$ 週的累計參與人數依次為 12、24、43、76、123、177、247、304、356、395、432、448、467（合成）。只用第 0 至 9 週建模，預留第 10 至 12 週。比較 $y=L/(1+a e^{-kt})$ 與 $y=L\\exp(-b e^{-kt})$，參數都為正。說明 L 的意義。",
+      "Cumulative participation in a school digital stamp activity in weeks $t=0,\\ldots,12$ is 12, 24, 43, 76, 123, 177, 247, 304, 356, 395, 432, 448 and 467 (synthetic). Fit only weeks 0–9 and reserve weeks 10–12. Compare $y=L/(1+a e^{-kt})$ with $y=L\\exp(-b e^{-kt})$, with positive parameters. Interpret L."
+    ],
+    "hint": [
+      "先在紙上畫出累計量和每週增加量。留意預測上限與已知人數的關係。",
+      "Plot totals and weekly increases first. Compare the predicted ceiling with known counts."
+    ]
+  },
+  {
+    "id": "J-09.T-Q08-P01",
+    "parent": "J-09.T-Q08",
+    "unit": "8.2",
+    "type": "practice",
+    "prompt": [
+      "第一式中 L 未知時，能否直接對應變量作一次固定變換變成直線迴歸？改定 L=500，寫變換、定義域，估計 a 及 k。",
+      "When L in the first curve is unknown, can the usual response transformation give an ordinary straight-line fit in one pass? Fix L=500, give the transformation and domain, and estimate a and k."
+    ],
+    "hint": [
+      "先把含指數的量單獨放在等式一邊。",
+      "Isolate the exponential expression first."
+    ]
+  },
+  {
+    "id": "J-09.T-Q08-P02",
+    "parent": "J-09.T-Q08",
+    "unit": "8.2",
+    "type": "practice",
+    "prompt": [
+      "以剛才所得的三個數為初值，放開 L，最小化原人數尺度的殘差平方和。交代迭代方法並以另一初值檢查。",
+      "Start with the three values above, free L and minimise squared residuals on the original count scale. Describe the iteration and check another starting point."
+    ],
+    "hint": [
+      "分清變換後的直線距離和原人數誤差。",
+      "Distinguish errors in the transformed line from headcount errors."
+    ]
+  },
+  {
+    "id": "J-09.T-Q08-P03",
+    "parent": "J-09.T-Q08",
+    "unit": "8.2",
+    "type": "practice",
+    "prompt": [
+      "第二式取 $(L,b,k)=(500,4,0.3)$ 為初值，同樣在原尺度擬合。列三種方法的訓練殘差平方和與預留三週的平均絕對誤差，解釋會否採用推算上限。",
+      "For the second curve start at $(L,b,k)=(500,4,0.3)$ and fit on the original scale. Report training sums of squared residuals and three-week test mean absolute errors for all three methods. Would you rely on the estimated ceilings?"
+    ],
+    "hint": [
+      "不要把後三週併回去重新估計後才算預測誤差。",
+      "Keep the final three weeks out of the fit used for scoring."
+    ]
+  },
+  {
+    "id": "J-09.T-Q09",
+    "parent": null,
+    "unit": "8.2",
+    "type": "open",
+    "prompt": [
+      "印刷社每批印 x 張貼紙，超過 100 張換機。合成的 (張數 x, 每張成本 y，元) 為 (60,5.8)、(70,5.5)、(80,5.5)、(90,5.1)、(100,5.0)、(110,3.9)、(120,3.7)、(130,3.3)、(140,2.8)、(150,2.7)。畫散點圖，以最小平方擬合單一直線和容許跳躍的兩段直線。以指示量 $I=1$（當 $x>100$，否則為零）及 $x-100$ 寫成一式，解釋兩邊斜率和界線處的跳幅。另刪去純 I 項，試擬合界線兩邊相接的模型。三式都要比較殘差平方和及逐點留一預測的平均絕對誤差，說明 100、101 張怎樣計價，指出一個推斷限制。",
+      "A print club switches machines for batches above 100 stickers. Synthetic (quantity x, unit cost y in currency units) pairs are (60,5.8), (70,5.5), (80,5.5), (90,5.1), (100,5.0), (110,3.9), (120,3.7), (130,3.3), (140,2.8), (150,2.7). Plot the points. Fit one line and a two-line model allowing a jump by least squares. Write the latter as one equation with $I=1$ for $x>100$ and zero otherwise, and $x-100$. Interpret both slopes and the jump. Drop the standalone I term to fit a continuous join as well. Compare residual sums of squares and leave-one-out mean absolute prediction errors for all three models. Explain pricing for 100 and 101 stickers and one inferential limitation."
+    ],
+    "hint": [
+      "先在門檻左右分別代入指示量。每次留一都要重擬合。",
+      "Substitute the indicator on each side. Refit after each deletion."
+    ]
+  },
+  {
+    "id": "J-09.T-Q10",
+    "parent": null,
+    "unit": "8.3",
+    "type": "practice",
+    "prompt": [
+      "校園書展派發折扣券，折扣 x 依次為 4%、8%、12%、16%、20%，程式輸入為 4、8、12、16、20。五組各有 120 人，使用券的人數分別為 9、20、29、55、79。這是合成資料。先假設各人獨立，同組成功概率相同。",
+      "A school book fair distributes discount vouchers at 4%, 8%, 12%, 16% and 20%. Enter x as 4, 8, 12, 16 and 20. There are 120 people per group and 9, 20, 29, 55 and 79 redemptions respectively. These are synthetic data. Assume independent people with a common success probability within each group."
+    ],
+    "hint": [
+      "逐組寫明成功次數及人數，別把使用率當成次數。",
+      "Record successes and trials for each group. Separate proportions from counts."
+    ]
+  },
+  {
+    "id": "J-09.T-Q10-P01",
+    "parent": "J-09.T-Q10",
+    "unit": "8.3",
+    "type": "practice",
+    "prompt": [
+      "把樣本使用率 r 化成 $\\ln(r/(1-r))$，對 x 做等權最小平方直線擬合。反變換預測各組使用率。",
+      "Transform each observed redemption rate r to $\\ln(r/(1-r))$. Fit an unweighted least-squares line against x and invert it to predict the rates."
+    ],
+    "hint": [
+      "先分清機會比與概率。",
+      "Distinguish odds from probability first."
+    ]
+  },
+  {
+    "id": "J-09.T-Q10-P02",
+    "parent": "J-09.T-Q10",
+    "unit": "8.3",
+    "type": "practice",
+    "prompt": [
+      "另用分組二項最大似然擬合線性 logit。列出兩式的係數、同一尺度的負對數似然（略去組合常數）及預測 25% 使用率所需的折扣。解釋兩法差別。",
+      "Fit a linear logit by grouped binomial maximum likelihood. Give both coefficient pairs, negative log likelihoods on the same scale excluding combinatorial constants, and discounts predicting 25% redemption. Explain why the fits differ."
+    ],
+    "hint": [
+      "把目標使用率也化為 logit，核對是否在已試折扣之間。",
+      "Transform the target rate too. Check it lies within the tested discount range after inversion."
+    ]
+  },
+  {
+    "id": "J-09.T-Q11",
+    "parent": null,
+    "unit": "8.3",
+    "type": "open",
+    "prompt": [
+      "工作坊掃描器以五個亮度設定 x 讀取印卡。各設定做三批獨立測試，下列為成功讀取數／總數（合成）。3 有 0/8、1/10、2/12。4 有 3/9、4/11、5/10。5 有 7/10、9/12、8/11。6 有 7/10、6/9、5/8。7 有 10/10、8/8、11/12。暫假設卡片獨立，成功率只視設定而定。用 $x-5$ 擬合分組二項線性 logit，估計成功與失敗等可能的設定。亮度每加一級，機會比和概率分別怎樣變？比較常數、線性及二次 logit 的預測。每輪在每個設定留出同一批號，三輪以每張卡平均對數損失評分。說明合併的條件和風險。",
+      "A workshop scanner reads cards at five brightness settings x. Three independent batches at each setting give synthetic successes/trials. At 3 the results are 0/8, 1/10, 2/12. At 4 they are 3/9, 4/11, 5/10. At 5 they are 7/10, 9/12, 8/11. At 6 they are 7/10, 6/9, 5/8. At 7 they are 10/10, 8/8, 11/12. Assume independent cards with success probability determined by the setting alone. Fit a grouped binomial linear logit using $x-5$ and estimate the setting giving equal chances of success and failure. How do odds and probability change for a one-level increase? Compare constant, linear and quadratic logits. In each of three rounds hold out the same batch number across settings. Score by mean log loss per card and discuss pooling assumptions and risks."
+    ],
+    "hint": [
+      "先合計成功數及總數。留出某一批時，該批在五個設定的資料都要排除。",
+      "Add successes and trials separately. Exclude the held batch number at all five settings before pooling."
+    ]
+  },
+  {
+    "id": "J-09.T-Q12",
+    "parent": null,
+    "unit": "8.4",
+    "type": "comprehensive",
+    "prompt": [
+      "54 支虛構隊伍有 100、200、400、800、1500、5000、10000 米及馬拉松共八項用時，均以秒計，越短越好。用 Python 的 random.Random(912) 建立一個 r，按隊號 1 至 54，每隊順序取 11 次 2*r.random()-1，記為 c、s、d 及八個 e。設 B=(12,25,55,127,270,960,1950,9000)，w=(0,0,0.1,0.45,0.6,0.9,1,1)。第 j 項為 $B_j[1+0.04c+0.06((1-w_j)s+w_jd)+0.025e_j]$，用 round(數值,3)。核對首隊為 (12.622,26.394,57.39,126.217,275.956,952.882,1948.322,8823.015)。僅用生成的用時分析。交雙模型短文、程式和名次表。",
+      "Fifty-four fictional teams have times in seconds for 100, 200, 400, 800, 1500, 5000, 10000 metres and the marathon. Lower is better. Create one r using Python random.Random(912). For teams 1–54 in order take 11 successive values of 2*r.random()-1 per team as c, s, d and eight e values. Use B=(12,25,55,127,270,960,1950,9000) and w=(0,0,0.1,0.45,0.6,0.9,1,1). Event j is $B_j[1+0.04c+0.06((1-w_j)s+w_jd)+0.025e_j]$ rounded by round(value,3). Check the first row (12.622,26.394,57.39,126.217,275.956,952.882,1948.322,8823.015). Analyse only the generated times. Submit a short two-model paper, code and rankings."
+    ],
+    "hint": [
+      "只在開頭設定一次種子。先檢查資料表是否有 54 行和 8 列。",
+      "Seed once at the start. Verify that there are 54 rows and 8 columns."
+    ]
+  },
+  {
+    "id": "J-09.T-Q12-P01",
+    "parent": "J-09.T-Q12",
+    "unit": "8.4",
+    "type": "practice",
+    "prompt": [
+      "各欄減樣本平均再除以樣本標準差（分母 53）。以相關矩陣求前兩個主成分的係數及個別與累積方差百分比。兩向量首項取正，解釋分數方向。",
+      "Centre each column and divide by its sample standard deviation with variance divisor 53. From the correlation matrix find the first two principal directions, individual and cumulative variance shares. Make the first entry in each vector positive and interpret score directions."
+    ],
+    "hint": [
+      "檢查單位長度、互相垂直及所有特徵值之和。",
+      "Check unit lengths, orthogonality and the sum of all eigenvalues."
+    ]
+  },
+  {
+    "id": "J-09.T-Q12-P02",
+    "parent": "J-09.T-Q12",
+    "unit": "8.4",
+    "type": "practice",
+    "prompt": [
+      "按第一主成分將各隊排序。與等權平均標準分比較，並逐一刪除一項賽事重估，檢查冠軍及最大名次變動。",
+      "Rank teams by the first component. Compare with the equal-weight mean of standardised times. Drop each event in turn and refit, tracking the winner and largest rank shift."
+    ],
+    "hint": [
+      "以同一方向對齊每次重算的向量。",
+      "Align the signs of each refitted direction."
+    ]
+  },
+  {
+    "id": "J-09.T-Q12-P03",
+    "parent": "J-09.T-Q12",
+    "unit": "8.4",
+    "type": "practice",
+    "prompt": [
+      "再用主軸因子法擬合兩個公共因子。以各欄對其餘欄的多重決定係數作初值，用不作 Kaiser 正規化的正交 Varimax 旋轉。解釋負荷、獨特方差並檢查非對角相關殘差。",
+      "Fit two common factors by principal axis factoring. Start with each variable’s squared multiple correlation against the rest and use orthogonal Varimax without Kaiser normalisation. Interpret loadings and uniquenesses and check off-diagonal correlation residuals."
+    ],
+    "hint": [
+      "共同度取每行兩個負荷的平方和。獨特方差須非負。",
+      "A communality is the sum of squared loadings in its row. Uniquenesses must be nonnegative."
+    ]
+  },
+  {
+    "id": "J-09.T-Q12-P04",
+    "parent": "J-09.T-Q12",
+    "unit": "8.4",
+    "type": "practice",
+    "prompt": [
+      "以擬合相關矩陣計算迴歸法因子分數。兩因子的負荷總和均取正。分別列出短程和耐力項目最有優勢的三隊，比較綜合排名並說明侷限。",
+      "Use regression factor scores based on the fitted correlation matrix. Make each loading column sum positive. Give the three strongest teams for sprint and endurance separately. Compare their overall ranks and explain limitations."
+    ],
+    "hint": [
+      "先由負荷判斷因子的意義，再決定排序方向。",
+      "Interpret each factor from its loadings before choosing a ranking direction."
+    ]
+  }
+]

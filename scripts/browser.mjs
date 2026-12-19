@@ -262,7 +262,7 @@ if(process.env.FULL){
  await page.fill('#find','')
  assert(paths.filter(u=>/\/practice\/(?:G5-\d+\.|J-)/.test(u)).every(u=>covered.has(u)))
  console.log('Section filters verified',sections.length,'groups of textbook links for',paths.length,'problems')
- const heldCounts={'G5-2.1-P-12':1,'G5-2.1-P-17':3,'G5-2.3-P-07':2,'G5-2.3-P-09':4,'G5-2.4-P-02':3,'G5-2.5-J-01':2}
+ const heldCounts={'G5-2.1-P-12':1,'G5-2.1-P-17':3,'G5-2.3-P-07':2,'G5-2.3-P-09':4,'G5-2.4-P-02':3,'G5-2.5-J-01':2,'G5-3.1-P-05':2}
  for(const href of paths){
   await page.goto(href)
   const key=new URL(href).pathname.split('/').at(-2)
@@ -291,6 +291,12 @@ if(process.env.FULL){
    assert.equal((actual.match(/\(/g)||[]).length,heldCounts[key])
    const visible=await page.locator('#bank').innerText()
    assert(!visible.includes(actual))
+   if(key==='G5-3.1-P-05'){
+     assert.equal(actual,'(5,55)　(6,61)')
+     for(const mark of ['(5,?)','(6,?)'])assert.equal(visible.split(mark).length-1,2)
+     assert(!visible.includes('55')&&!visible.includes('61'))
+     assert((await held.textContent()).includes('Subtract the prediction from the observation'))
+   }
    if(key==='G5-2.5-J-01'){
      const rows=actual.match(/\([^)]+\)/g)
      assert.equal(rows.length,2)

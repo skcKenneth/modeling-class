@@ -1,0 +1,282 @@
+[
+  {
+    "id": "J-09.01-Q01",
+    "parent": null,
+    "unit": "8.2",
+    "type": "practice",
+    "prompt": [
+      "印刷室模擬 32 趟試機，依字典序列出 (a,b,c,d,f)，前四項各取 −1、1，最後一項 f 取 0、1 且變得最快。依次代表速度、壓力、風量、紙厚和加裝導軌。每分鐘合格張數為 57、77、63、49、69、55、75、61、65、51、75、61、77、63、87、73、75、73、81、79、87、85、93、91、83、81、93、91、95、93、105、103。原逐步模型保留這五項和截距。以最小二乘重擬，找出內部標準化殘差絕對值超過 3 的列。只作一輪排除試算，比較係數、殘差方差及 $R^2$，說明是否應刪除紀錄。",
+      "In 32 simulated print trials list (a,b,c,d,f) in lexicographic order. Each of the first four takes −1,1 and f takes 0,1, changing fastest. They encode speed, pressure, airflow, thickness and an optional guide rail. Accepted sheets per minute are 57,77,63,49,69,55,75,61,65,51,75,61,77,63,87,73,75,73,81,79,87,85,93,91,83,81,93,91,95,93,105,103. A stepwise model retained these five terms and an intercept. Refit by least squares. Flag absolute internally standardised residuals above 3. Compare coefficients, residual variance and $R^2$ after one round of trial exclusions. Should the records be deleted?"
+    ],
+    "hint": [
+      "若殘差為 e，殘差標準差為 s，投影矩陣對角值為 h，用 $e/(s\\sqrt{1-h})$。先看設計各欄是否平衡。",
+      "For residual e, residual standard deviation s and projection diagonal h, use $e/(s\\sqrt{1-h})$. Check balance in each design column first."
+    ]
+  },
+  {
+    "id": "J-09.01-Q02",
+    "parent": null,
+    "unit": "8.2",
+    "type": "practice",
+    "prompt": [
+      "重用 J-09.01-Q01 的 32 列印刷模擬。從五個主項和截距開始，原候選另有 $g=bcd$ 作批次對比，再試加入 $af$。兩次均逐步選模，每步增或減一項，保留截距，含 $af$ 必須保留 a、f。用 $BIC=n\\ln(SSE/n)+p\\ln n$，p 為含截距的係數數目。每步選最低且嚴格改善者。比較模型，逐項解釋係數。另用上題同一批保留列重做兩次，檢查選擇是否穩定。",
+      "Reuse the 32 simulated print rows in J-09.01-Q01. Start from the five main terms and intercept. The original pool also contains a batch contrast $g=bcd$. Then allow $af$ as well. In both searches add or drop one term per step, retain the intercept and require a and f whenever $af$ is present. Use $BIC=n\\ln(SSE/n)+p\\ln n$ with p counting all coefficients. Take the lowest strictly improving neighbour. Compare models and interpret each coefficient. Repeat both searches on the rows retained in the previous exercise and check stability."
+    ],
+    "hint": [
+      "先把 f 固定為 0，再固定為 1，分別讀出速度斜率。只在相同列間比較 BIC。",
+      "Read the speed slope with f fixed first at 0 and then at 1. Compare BIC only across identical rows."
+    ]
+  },
+  {
+    "id": "J-09.02-Q01",
+    "parent": null,
+    "unit": "8.2",
+    "type": "practice",
+    "prompt": [
+      "科展佈置用時按是否加裝看台 m=0、1，每種再按場地 A、B、C，最後按規模 x=−1、0、1 變動。依序模擬分鐘數為 40、43、52、47、56、59、45、48、57、39、48、51、64、67、76、52、61、64。令 u、v 分指 A、B。從含截距及 x、m、u、v 的模型開始，候選另有 $mu,mv,x^2$。每步增減一項，保留截距及交互或平方項所需主項。每步選 $n\\ln(SSE/n)+p\\ln n$ 最低且有改善的模型，p 含截距。比較結果與事先指定保留兩個交互項、四個主項和截距的參照模型。",
+      "Simulated setup times in minutes are ordered by stand option m=0,1, then venue A,B,C and finally size x=−1,0,1. They are 40,43,52,47,56,59,45,48,57,39,48,51,64,67,76,52,61,64. Let u and v indicate A and B. Start with an intercept and x,m,u,v. Also consider $mu,mv,x^2$. Add or drop one term at a time. Keep the intercept and all main terms required by interactions or squares. Choose the lowest strictly improving $n\\ln(SSE/n)+p\\ln n$ each time, counting the intercept in p. Compare with a prespecified fit using both interactions, all four main terms and the intercept."
+    ],
+    "hint": [
+      "以 C 為基準，逐組比較設置看台的額外時間。",
+      "Take C as the reference and compare the extra time for a stand by venue."
+    ]
+  },
+  {
+    "id": "J-09.02-Q02",
+    "parent": null,
+    "unit": "8.2",
+    "type": "comprehensive",
+    "prompt": [
+      "兩台印卡機各有 18 次模擬試驗。速度 x 與壓力 z 的編碼均為 −1、0、1。依 (x,z) 字典序，每種設定各試兩次。每分鐘合格張數 A 為 32、34、27、29、28、30、35、39、30、34、31、35、40、42、35、37、36、38，B 為 25、23、26、22、31、29、24、22、25、21、30、28、23、21、24、20、29、27。能否共用校準規則？按四步完成一篇附圖、資料和程式的比較報告。計算常規區間時暫設獨立同方差常態誤差，另討論其可信程度。",
+      "Two card printers each have 18 simulated runs. Speed x and pressure z each take codes −1,0,1. In lexicographic order of (x,z), run twice per setting. Accepted cards per minute for A are 32,34,27,29,28,30,35,39,30,34,31,35,40,42,35,37,36,38. For B they are 25,23,26,22,31,29,24,22,25,21,30,28,23,21,24,20,29,27. Can they share a calibration rule? Use the four tasks to write a comparison report with plots, data and code. Assume independent normal errors of equal variance for conventional intervals and discuss their plausibility."
+    ],
+    "hint": [
+      "把同一設定的兩台機及重複試驗放在同一驗證組。保留每次讀數。",
+      "Keep both printers and all repeats at one setting in the same validation group. Preserve each reading."
+    ]
+  },
+  {
+    "id": "J-09.02-Q02-P01",
+    "parent": "J-09.02-Q02",
+    "unit": "8.2",
+    "type": "practice",
+    "prompt": [
+      "為 A、B 各自擬合含截距的 x、z 線性迴歸，列係數、逐項 95% 信賴區間、$R^2$、整體 F 統計量及殘差方差。",
+      "Fit separate regressions on x and z with intercepts for A and B. Report coefficients, individual 95% confidence intervals, $R^2$, overall F statistic and residual variance."
+    ],
+    "hint": [
+      "殘差自由度為 15。雙側區間的 t 乘數可取 2.13145。",
+      "Use 15 residual degrees of freedom and a two-sided t multiplier of 2.13145."
+    ]
+  },
+  {
+    "id": "J-09.02-Q02-P02",
+    "parent": "J-09.02-Q02",
+    "unit": "8.2",
+    "type": "practice",
+    "prompt": [
+      "令 d 在 B 時取 1，在 A 時取 0。用截距、x、z、d 合併擬合。列上題所有統計量，再分別代入 d=0、1 比較兩類的斜率和截距。",
+      "Set d to 1 for B and 0 for A. Fit one model with an intercept, x, z and d. Report the same statistics. Substitute d=0,1 and compare both slopes and intercepts with the separate fits."
+    ],
+    "hint": [
+      "這次用 36 列，t 乘數可取 2.03693。",
+      "Use 36 rows here and a t multiplier of 2.03693."
+    ]
+  },
+  {
+    "id": "J-09.02-Q02-P03",
+    "parent": "J-09.02-Q02",
+    "unit": "8.2",
+    "type": "practice",
+    "prompt": [
+      "分機型畫合併模型的殘差對 x 及 z 的散點圖。哪一種結構在混合兩機時容易被掩蓋？同座標若有多點，要讓人看出次數。",
+      "For each printer plot combined-model residuals against x and z. What pattern is easy to miss when pooling the machines? Make repeated points visible."
+    ],
+    "hint": [
+      "看每個編碼的殘差平均及兩端方向。",
+      "Compare mean residuals by code and the directions at the endpoints."
+    ]
+  },
+  {
+    "id": "J-09.02-Q02-P04",
+    "parent": "J-09.02-Q02",
+    "unit": "8.2",
+    "type": "practice",
+    "prompt": [
+      "依次增加 $dx,dz$ 這一對交互項及 $z^2$。比較訓練平方誤差和逐一留出九種設定所得的整體均方根誤差。建議用哪個模型？",
+      "Add the pair $dx,dz$, then $z^2$. Compare training squared errors and pooled root mean squared errors when holding out each of the nine settings in turn. Which model would you choose?"
+    ],
+    "hint": [
+      "每次重擬只能看另外八種設定，最後把所有留出條件的平方誤差合起來再取均方根。",
+      "Refit using only the other eight settings. Pool all held-out squared errors before taking the root mean square."
+    ]
+  },
+  {
+    "id": "J-09.03-Q01",
+    "parent": null,
+    "unit": "6.4",
+    "type": "open",
+    "prompt": [
+      "舞台投影在 t=1 至 10 秒的模擬亮度讀數為 42、62、74、75、73、68、65、58、51、47 點。用最小二乘比較 $At/(h+t)$、$A(1-e^{-bt})$ 和 $A(e^{-ct}-e^{-bt})$。為方便重現，h 由 0.1 到 8 每 0.1 一格，b 由 0.025 到 2 每 0.025 一格，c 由 0 到小於 b 每 0.025 一格。各式 A 自由取非負實數。列最佳參數、畫殘差圖、說明哪個形狀可信。改用兩倍格距檢查敏感度。",
+      "A projector gives simulated brightness scores 42,62,74,75,73,68,65,58,51,47 at seconds t=1 to 10. Fit $At/(h+t)$, $A(1-e^{-bt})$ and $A(e^{-ct}-e^{-bt})$ by least squares. For reproducibility let h run from 0.1 to 8 in steps of 0.1, b from 0.025 to 2 in steps of 0.025, and c from 0 to below b in steps of 0.025. Each A can be any nonnegative real number. Give best parameters and residual plots and discuss plausible shapes. Repeat with double the spacing as a sensitivity check."
+    ],
+    "hint": [
+      "定下各速率後，只剩一個乘數，先求這個乘數的最小二乘解。加倍格距時各正值由新步長起算。",
+      "Once the rates are fixed, only one multiplier remains. Find its least squares fit. For doubled spacings start positive values at the new step."
+    ]
+  },
+  {
+    "id": "J-09.04-Q01",
+    "parent": null,
+    "unit": "8.2",
+    "type": "comprehensive",
+    "prompt": [
+      "科普館想依地區客流預測單館人次。連續 20 季的合成地區人次 x（百人次）是 120、126、129、123、135、139、144、142、148、152、158、155、162、165、172、169、175、181、186、183。單館人次 y 是 252、262、266、254、276、282、294、289、303、314、329、323、343、351、369、362、376、389、398、391。保留時間順序，按三步比較兩個模型，另以前 16 季估計，逐季預測末四季。每季只可使用當季已知 x 及過往觀測。提交附圖、表和程式的報告。",
+      "A science centre uses area traffic to estimate its visits. Simulated area totals x in hundreds of visits over 20 consecutive quarters are 120,126,129,123,135,139,144,142,148,152,158,155,162,165,172,169,175,181,186,183. Centre visits y are 252,262,266,254,276,282,294,289,303,314,329,323,343,351,369,362,376,389,398,391. Keep time order and compare two models in three steps. Also estimate on quarters 1–16 and predict each of the last four quarters using only current known x and past observations. Submit a report with plots, tables and code."
+    ],
+    "hint": [
+      "全期分析和最後四季的預測評估分開。評估期保留前 16 季所估的係數。",
+      "Separate the full-series diagnosis from the four-quarter evaluation. Freeze the first 16 quarters' coefficients during evaluation."
+    ]
+  },
+  {
+    "id": "J-09.04-Q01-P01",
+    "parent": "J-09.04-Q01",
+    "unit": "8.2",
+    "type": "practice",
+    "prompt": [
+      "畫 x 對 y 的散點圖，橫軸用 x，按時間區分前後兩半。判斷直線能否作為起點，提出一項單靠這張圖看不到的問題。",
+      "Plot y against x with x horizontal, distinguishing the first and second halves in time. Is a line a plausible starting point? Give one issue the plot alone cannot settle."
+    ],
+    "hint": [
+      "同一批點若打亂先後，擬合的直線會否改變？",
+      "Would reordering the same points change the fitted line?"
+    ]
+  },
+  {
+    "id": "J-09.04-Q01-P02",
+    "parent": "J-09.04-Q01",
+    "unit": "8.2",
+    "type": "practice",
+    "prompt": [
+      "用全 20 季擬合 $y=a+bx$，計算 Durbin–Watson 統計量。用課堂給定的單側正相關檢查界值 1.20 及 1.40 判讀，說明中間地帶的意思。",
+      "Fit $y=a+bx$ on all 20 quarters and compute the Durbin–Watson statistic. Use the supplied classroom bounds 1.20 and 1.40 for a one-sided check for positive autocorrelation. Explain the region between them."
+    ],
+    "hint": [
+      "用相鄰殘差差的平方和除以全體殘差平方和。小值表示相鄰兩季殘差往往相似。",
+      "Divide the sum of squared successive residual differences by total squared residuals. Small values suggest similar errors in adjacent quarters."
+    ]
+  },
+  {
+    "id": "J-09.04-Q01-P03",
+    "parent": "J-09.04-Q01",
+    "unit": "8.2",
+    "type": "practice",
+    "prompt": [
+      "以原殘差 $e_t$ 對 $e_{t-1}$ 作過原點迴歸求 r。用 $y_t-r y_{t-1}$ 對 $x_t-r x_{t-1}$ 擬合含截距直線，還原到原單位。另算新殘差的 D-W 值並解釋限制。對兩個模型做母題的留出測試，比較平均絕對誤差。",
+      "Regress original residuals $e_t$ on $e_{t-1}$ through the origin to obtain r. Fit a line with intercept to $y_t-r y_{t-1}$ against $x_t-r x_{t-1}$ and return to original units. Compute D-W on the new residuals and explain limitations. Run the parent holdout test for both models and compare mean absolute errors."
+    ],
+    "hint": [
+      "變換後少一行。用前 16 季測試時，r 也要重估。",
+      "Transformation loses a row. Re-estimate r on the 16 training quarters too."
+    ]
+  },
+  {
+    "id": "J-09.05-Q01",
+    "parent": null,
+    "unit": "8.2",
+    "type": "open",
+    "prompt": [
+      "不同展板在使用若干天後接受一次褪色檢查。模擬日齡 0、4、5、9、10、14、15、19、20、24、25、29、30、34、35、39 各查 10 塊，褪色塊數依次為 0、1、1、1、1、3、2、5、4、5、6、7、7、8、8、9。按 0 至 4 天起每五天一組，用組中點擬合分組二項 logit 和 probit 直線。列係數、標準誤和偏差，估計褪色概率達一半的日齡，討論能否選定一個模型。",
+      "Separate display panels undergo one fading check after different times in use. At simulated ages 0,4,5,9,10,14,15,19,20,24,25,29,30,34,35,39 days, ten panels each yield 0,1,1,1,1,3,2,5,4,5,6,7,7,8,8,9 faded. Group into five-day bands starting at 0–4. Using midpoints fit grouped binomial logit and probit lines. Report coefficients, standard errors and deviance. Estimate the age giving half probability and discuss model choice."
+    ],
+    "hint": [
+      "兩個連結都把一半概率對應到零。分組後，要用各組檢查總數。",
+      "Both links map one half to zero. Keep the number tested in each band."
+    ]
+  },
+  {
+    "id": "J-09.06-Q01",
+    "parent": null,
+    "unit": "8.3",
+    "type": "practice",
+    "prompt": [
+      "兩種展卡印有兩個定位點，位置以毫米計。A 的合成座標為 (2,4)、(2,6)、(3,5)、(3,7)、(4,6)、(4,8)，B 為 (5,7)、(5,9)、(6,6)、(6,8)、(7,7)、(7,9)、(8,6)、(8,8)、(6,10)。各類分別用樣本協方差，依較小的馬氏距離平方，把 (4,7)、(5,8)、(5,6) 分類。列兩組距離平方，解釋邊界形狀。",
+      "Two exhibit card types have two registration offsets in mm. Synthetic pairs for A are (2,4),(2,6),(3,5),(3,7),(4,6),(4,8). B has (5,7),(5,9),(6,6),(6,8),(7,7),(7,9),(8,6),(8,8),(6,10). Use separate sample covariances and classify (4,7),(5,8),(5,6) by smaller squared Mahalanobis distance. Give both squared distances for each and describe the boundary."
+    ],
+    "hint": [
+      "先對每類各自減去樣本平均，以各類的樣本數減一作分母。",
+      "Centre each class on its own sample mean. Divide each scatter by its own sample count minus one."
+    ]
+  },
+  {
+    "id": "J-09.06-Q02",
+    "parent": null,
+    "unit": "8.3",
+    "type": "practice",
+    "prompt": [
+      "沿用 J-09.06-Q01 的展卡。現經實物標記確認三張卡依次為 A、B、B。把它們加入相應訓練組，更新兩個中心及合併組內協方差。用較小馬氏距離判斷新卡 (5,7)，寫出線性判別式及選 A 的不等式。",
+      "Use the cards in J-09.06-Q01. Physical labels now confirm the three cases as A,B,B. Add them to their training groups and update the two centres and pooled within-class covariance. Classify a new card (5,7) by smaller Mahalanobis distance. Give a linear discriminant and the inequality selecting A."
+    ],
+    "hint": [
+      "兩類採用相同逆矩陣時，展開距離平方差。",
+      "Expand the difference of squared distances with one common inverse matrix."
+    ]
+  },
+  {
+    "id": "J-09.07-Q01",
+    "parent": null,
+    "unit": "8.4",
+    "type": "practice",
+    "prompt": [
+      "展覽紙盒的寬和長以毫米計，假設樣本協方差矩陣 $S=\\begin{pmatrix}4&9\\\\9&100\\end{pmatrix}$。求標準化後的相關矩陣 R，列出 S、R 的特徵值與單位特徵向量、兩個主成分的表達式及第一成分所佔比例，解釋差異。",
+      "Widths and lengths of exhibit boxes in mm have assumed sample covariance $S=\\begin{pmatrix}4&9\\\\9&100\\end{pmatrix}$. Derive the correlation matrix R. For S and R give eigenvalues, unit eigenvectors, both component expressions and the first share of total variance. Explain the difference."
+    ],
+    "hint": [
+      "先中心化。標準化時還要除以標準差，成分的係數要和變量的尺度配合。",
+      "Centre first. Standardising also divides by standard deviation. Match loadings to the variable scale."
+    ]
+  },
+  {
+    "id": "J-09.07-Q02",
+    "parent": null,
+    "unit": "8.4",
+    "type": "practice",
+    "prompt": [
+      "六項已標準化的展櫃量度依次為三處高度及三處深度。假設相關矩陣的對角為 1，高度間相關 0.81，深度間相關 0.64，跨組相關 0.18。寫出首兩個主成分，求各自及累積方差比例，檢查其餘方向並解釋兩個成分。",
+      "Six standardised display measurements are three heights then three depths. The assumed correlation matrix has unit diagonal, within-height correlations 0.81, within-depth correlations 0.64 and cross-correlations 0.18. Give the leading two components, individual and cumulative shares, check the remaining directions and interpret both components."
+    ],
+    "hint": [
+      "試在每組內放相同權重，再看每組內權重和為零的方向。",
+      "Try equal weights inside each group, then directions with zero sum in one group."
+    ]
+  },
+  {
+    "id": "J-09.07-Q03",
+    "parent": null,
+    "unit": "8.4",
+    "type": "practice",
+    "prompt": [
+      "仍用 J-09.07-Q02 的展櫃相關矩陣。建立一個有兩個互不相關、方差各為 1 的共同因子模型。各項另含互不相關且與共同因子不相關的獨有誤差。寫六項表達式、獨有方差和解釋。以重建整個矩陣及旋轉因子檢查唯一性。",
+      "Use the display correlation matrix in J-09.07-Q02 again. Construct two uncorrelated common factors, each with variance 1. Include mutually uncorrelated unique errors uncorrelated with both factors. Give all six expressions, unique variances and interpretations. Reconstruct the entire matrix and explore uniqueness by rotating factors."
+    ],
+    "hint": [
+      "先讓三處高度只載於第一個因子，用跨組相關決定深度在該因子的負荷。",
+      "First load all heights only on factor one. Use the cross-correlations to find how depths load on it."
+    ]
+  },
+  {
+    "id": "J-09.08-Q01",
+    "parent": null,
+    "unit": "8.2",
+    "type": "practice",
+    "prompt": [
+      "紙車試驗有至少兩個不同斜度設定 t，每個設定 i 量得 n_i 次滑行距離 y（厘米）。用含截距最小二乘直線擬合。證明各組等量時，用組平均取代全部讀數不改直線。若次數不同，是否必然改變？用 t=0、1、2 分別量得 (3,5)、(5,7)、(11,13) 試算，再只於最後一組加 (10,14)，比較全部讀數、等權組平均和以次數加權的組平均。說明何時可保留直線及能否直接保留殘差平方和。",
+      "A paper cart trial uses at least two distinct slope settings t. At setting i there are n_i travel distances y (cm). Fit least squares lines with intercepts. Prove that replacing all readings by group means preserves the line for equal group sizes. Must it change for unequal sizes? At t=0,1,2 use (3,5), (5,7), (11,13), then add (10,14) only to the last group. Compare all readings, equally weighted means and means weighted by count. Explain when the line is preserved and whether the residual sum of squares carries over directly."
+    ],
+    "hint": [
+      "在每一組內先加減該組平均，把平方展開。留意哪一項和擬合直線無關。",
+      "Add and subtract each group mean inside its group, then expand the square. Which term is independent of the line?"
+    ]
+  }
+]

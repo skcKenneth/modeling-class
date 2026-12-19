@@ -32,7 +32,7 @@ const lesson=byUnit[t.unit]
 {p.holdout&&<details class="observations">
  <summary>記下預測後，揭開實際值 · Reveal observations after predicting</summary>
  <p>{p.holdout.join('　')}</p>
- <Pair pair={['逐列用預測值減去實際值。保留原來的預測，在修訂欄解釋誤差。','Subtract each observation from the corresponding prediction. Keep your original forecasts and explain the errors in your revision.']}/>
+ <Pair pair={p.checkObservation}/>
 </details>}
 <details class="help"><summary>提示 · Hint <span hidden>已查看 · Viewed</span></summary><Pair pair={p.hint}/></details>
 <details class="revision"><summary>修訂 · Revision</summary>

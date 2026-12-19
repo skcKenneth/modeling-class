@@ -23,24 +23,29 @@ for(const t of tasks){
 export function descendants(t){return (parts.get(t.id)||[]).flatMap(child=>[child,...descendants(child)])}
 // Hide only the measured outcomes during prediction. Keep all inputs visible.
 // The measurements are student data, independent of hints and teacher solutions.
-// [calibration rows, test rows]. Both languages must carry the same ordered triples.
+// [calibration rows, test rows, columns]. The outcome is the final column.
 const reservedRows={
  'G5-2.1-P-12':[3,1], 'G5-2.1-P-17':[4,3],
  'G5-2.3-P-07':[3,2], 'G5-2.3-P-09':[3,4],
- 'G5-2.4-P-02':[1,3], 'G5-2.5-J-01':[2,2]
+ 'G5-2.4-P-02':[1,3], 'G5-2.5-J-01':[2,2],
+ 'G5-3.1-P-05':[4,2,2]
 }
 function splitObservations(t){
  if(!reservedRows[t.id])return t
- const [train,n]=reservedRows[t.id]
- const triples=/\((\d+(?:\.\d+)?),(\d+(?:\.\d+)?),(\d+(?:\.\d+)?)\)/g
- const all=t.prompt.map(s=>Array.from(s.matchAll(triples),m=>m[0]))
+ const [train,n,columns=3]=reservedRows[t.id]
+ const value=String.raw`\d+(?:\.\d+)?`
+ const row=new RegExp('\\('+Array(columns).fill(value).join(',')+'\\)','g')
+ const all=t.prompt.map(s=>s.match(row)||[])
  if(all[0].length!==n+train||all[0].join()!==all[1].join())throw Error('Check observation pairs '+t.id)
  const holdout=all[0].slice(-n)
  const prompt=t.prompt.map(s=>{
    let index=0
-   return s.replace(triples,(full,x,y)=>++index>all[0].length-n?'('+x+','+y+',?)':full)
+   return s.replace(row,full=>++index>train?full.slice(0,full.lastIndexOf(',')+1)+'?)':full)
  })
- return {...t,prompt,holdout}
+ const checkObservation=t.unit.startsWith('6.')
+   ? ['逐列以實際值減預測值求殘差。保留原來的預測，在修訂欄解釋偏差。','Subtract the prediction from the observation in each row. Keep the original forecasts and explain the residuals in your revision.']
+   : ['逐列用預測值減去實際值。保留原來的預測，在修訂欄解釋誤差。','Subtract each observation from the corresponding prediction. Keep your original forecasts and explain the errors in your revision.']
+ return {...t,prompt,holdout,checkObservation}
 }
 // Keep exercises before projects in each section, independent of authoring batches.
 const order=new Intl.Collator('en',{numeric:true})
