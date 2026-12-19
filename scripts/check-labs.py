@@ -12,14 +12,25 @@ from nbclient import NotebookClient
 
 root = Path(__file__).resolve().parents[1]
 labs = root / 'public' / 'foundation'
+practice = labs / 'practice'
+parents = {t['id']:t['unit'] for p in (root/'src/data/practice').glob('*.json')
+           for t in json.loads(p.read_bytes()) if not t['parent']}
+colors = json.loads((root/'src/data/colors.json').read_bytes())
 
 async def check(uid):
-    path = labs / uid / ('guided-' + uid + '.ipynb')
-    info = json.loads((path.parent / 'notebook.json').read_bytes())
+    extra = uid in parents
+    path = practice / (uid + '.ipynb') if extra else labs / uid / ('guided-' + uid + '.ipynb')
     raw = path.read_bytes()
-    assert hashlib.sha256(raw).hexdigest() == info['sha256'], uid
+    if not extra:
+        info = json.loads((path.parent / 'notebook.json').read_bytes())
+        assert hashlib.sha256(raw).hexdigest() == info['sha256'], uid
     doc = nbformat.reads(raw.decode('utf8'), as_version=4)
     nbformat.validate(doc)
+    if extra:
+        meta = doc.metadata.modeling
+        assert meta.exercise == uid and meta.unit == parents[uid], uid
+        chapter = int(meta.unit.split('.')[0])
+        assert meta.swatches == colors[chapter-1][2].split(), uid
     code = [c for c in doc.cells if c.cell_type == 'code']
     assert code and all(not c.outputs and c.execution_count is None for c in code), uid
     with tempfile.TemporaryDirectory(prefix='lab-') as tmp:
@@ -30,6 +41,7 @@ async def check(uid):
     assert not any(o.output_type == 'error' for c in code for o in c.outputs), uid
     images = [o for c in code for o in c.outputs if 'image/png' in o.get('data', {})]
     assert images, uid
+    assert raw == path.read_bytes(), uid
     print(uid, len(code), 'code cells,', len(images), 'plots', flush=True)
     return len(code)
 
@@ -37,6 +49,9 @@ if __name__=='__main__':
     os.environ.setdefault('PYDEVD_DISABLE_FILE_VALIDATION','1')
     units = ['start'] + [l['id'] for p in sorted((root/'src/data/foundation').glob('??.json'))
                          for l in json.loads(p.read_bytes())]
+    for path in sorted(practice.glob('*.ipynb')):
+        assert path.stem in parents and parents[path.stem] in units, path
+        units.append(path.stem)
     if sys.argv[1:]:
         assert set(sys.argv[1:]) <= set(units)
         units = sys.argv[1:]

@@ -21,6 +21,9 @@
 .unit-link.pending{color:var(--sub)}
 .lesson-docs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-block:1px solid var(--line);margin:.4rem 0 1.7rem}
 .lesson-docs small{display:block}
+#lab .practice-lab{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.75rem 1.25rem;margin:1rem 0;padding:.8rem 1rem;border-left:4px solid var(--tone);background:var(--paper)}
+#lab .practice-lab a{font-weight:600;overflow-wrap:anywhere}
+#lab .practice-lab small{display:block;font-weight:400}
 @media(min-width:881px) and (max-width:1150px){.lesson-docs{grid-template-columns:repeat(2,1fr)}.lesson-docs a:nth-child(odd){border-left:0}.lesson-docs a:nth-child(n+3){border-top:1px solid var(--line)}}
 .lesson-docs a{display:flex;align-items:center;justify-content:space-between;gap:.75rem;padding:.7rem 1rem;font-weight:600}
 .lesson-docs a+a{border-left:1px solid var(--line)}

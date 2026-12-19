@@ -2,7 +2,7 @@
 // Uses the existing Playwright Chromium install, or set CHROMIUM_PATH.
 import {chromium} from 'playwright-core'
 import {createServer} from 'node:http'
-import {readFile, stat} from 'node:fs/promises'
+import {readFile, readdir, stat} from 'node:fs/promises'
 import {resolve, sep, extname} from 'node:path'
 import assert from 'node:assert/strict'
 import {fileURLToPath} from 'node:url'
@@ -169,12 +169,25 @@ if(process.env.FULL){
  const release=await (await page.request.get(origin+'release.json')).json()
  const units=release.lessons.filter(x=>x.id.startsWith('foundation-'))
  assert(units.length>0)
+ const labs=new Map()
+ for(const name of await readdir(root+'public/foundation/practice')){
+  if(!name.endsWith('.ipynb'))continue
+  const nb=JSON.parse(await readFile(root+'public/foundation/practice/'+name,'utf8'))
+  const {exercise,unit}=nb.metadata.modeling
+  assert.equal(name,exercise+'.ipynb')
+  assert(units.some(u=>u.id==='foundation-'+unit),unit)
+  labs.set(exercise,unit)
+ }
  for(const u of units){
   const id=u.id.slice('foundation-'.length)
   assert(u.path.startsWith(base))
   await go(u.path.slice(base.length))
   const docs=page.locator('.lesson-docs [download]')
   assert.equal(await docs.count(),4,id)
+  const extra=await page.locator('#lab .practice-lab').evaluateAll(cards=>cards.map(c=>
+    [...c.querySelectorAll('a')].map(a=>a.href)))
+  assert.deepEqual(extra.sort(),[...labs].filter(([,unit])=>unit===id).map(([key])=>
+    [origin+'core/practice/'+key+'/',origin+'foundation/practice/'+key+'.ipynb']).sort(),id)
   const files=await docs.evaluateAll(links=>links.map(a=>[a.download,a.href]))
   assert(files.some(([name])=>name==='guided-'+id+'.ipynb'),id)
   for(const [filename,url] of files)assert.equal(url,origin+'foundation/'+id+'/'+filename)
@@ -239,22 +252,28 @@ if(process.env.FULL){
  const section13=paths.map(p=>new URL(p).pathname.split('/').at(-2)).filter(id=>id.startsWith('G5-1.3-'))
  assert.equal(section13[0],'G5-1.3-P-01')
  assert.equal(section13.at(-1),'G5-1.3-J-05')
- for(const term of ['住屋佔一半','Jupyter Notebook']){
+ for(const [term,id] of [['住屋佔一半','J-02.07-Q02'],['模擬放映廳','J-03.08-Q01']]){
    await page.fill('#find',term)
-   assert.equal(await page.locator('.item:visible[href*="J-02.07-Q02"]').count(),1)
+   assert.equal(await page.locator('.item:visible[href*="'+id+'"]').count(),1)
  }
+ await page.fill('#find','Jupyter Notebook')
+ const hits=await page.locator('.item:visible').evaluateAll(links=>links.map(a=>new URL(a.href).pathname.split('/').at(-2)))
+ assert.deepEqual(hits.sort(),[...labs.keys()].sort())
  await page.fill('#find','')
  assert(paths.filter(u=>/\/practice\/(?:G5-\d+\.|J-)/.test(u)).every(u=>covered.has(u)))
  console.log('Section filters verified',sections.length,'groups of textbook links for',paths.length,'problems')
  for(const href of paths){
   await page.goto(href)
-  if(href.endsWith('/J-02.07-Q02/')){
+  const key=new URL(href).pathname.split('/').at(-2)
+  if(labs.has(key)){
    const btn=page.locator('[data-practice-notebook][download]')
    const target=await btn.evaluate(el=>el.href)
-   assert(target.endsWith('/foundation/practice/J-02.07-Q02.ipynb'))
+   assert.equal(target,origin+'foundation/practice/'+key+'.ipynb')
    const data=await page.request.get(target)
    assert(data.ok())
    const doc=await data.json()
+   assert.equal(doc.metadata.modeling.exercise,key)
+   assert.equal(doc.metadata.modeling.unit,labs.get(key))
    const code=doc.cells.filter(c=>c.cell_type==='code')
    assert(code.length>0&&code.every(c=>!c.outputs.length&&c.execution_count===null))
    console.log('Practice notebook download verified',doc.cells.length,'cells')

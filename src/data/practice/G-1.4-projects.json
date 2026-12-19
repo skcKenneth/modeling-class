@@ -1,0 +1,44 @@
+[
+  {
+    "id": "G5-1.4-J-01",
+    "parent": null,
+    "unit": "4.2",
+    "type": "comprehensive",
+    "prompt": [
+      "校慶電子看板每輪調節一次亮度。令 $x_t$ 為第 $t$ 輪亮度除以目標亮度，容許 $0\\le x_t\\le2$。兩款模擬控制器用 $x_{t+1}=F(x_t)$，甲採用 $F(x)=x(2-x)$，乙採用 $F(x)=2/(1+x)$。先由 $x_0=1/4$ 起，在相同比例的座標軸上為兩款各畫更新曲線、對角線及最少四輪蛛網圖，預測會否交替越過目標。再由 $1/4$ 及 $7/4$ 各算至第 6 輪，找首次進入並一直留在 $[0.95,1.05]$ 的輪次。求所有可行平衡點，用偏差證明圖中判斷及長期行為。校方先比較兩個起點中較慢的入帶時間，再另試起點 2。若亦須保證這個極端起點最終達標，會否改選？說明一次實機測試應記錄甚麼。",
+      "A school festival display adjusts its brightness once per round. Let $x_t$ be brightness divided by target brightness at round $t$, with $0\\le x_t\\le2$. Two simulated controllers use $x_{t+1}=F(x_t)$. A uses $F(x)=x(2-x)$ and B uses $F(x)=2/(1+x)$. From $x_0=1/4$, draw each update curve, the diagonal and at least four cobweb steps on equally scaled axes. Predict whether the readings alternate across the target. Then run each controller from both $1/4$ and $7/4$ through round 6. Find the first round in which it enters $[0.95,1.05]$ and stays there. Find every feasible equilibrium and use deviations to prove the graphical predictions and long-run behaviour. Rank controllers by the slower entry time over the two starts. Try starting at 2 separately. Would requiring eventual success at that extreme change the choice? State what to record in a hardware test."
+    ],
+    "hint": [
+      "直上或直落至曲線讀出下一個值，再橫移到對角線，讓這個值成為下一輪的輸入。可先把 $F(x)-1$ 改寫成含 $x-1$ 的式子，分開查看符號和大小。",
+      "Move vertically to the curve to read the next value, then horizontally to the diagonal to use it as the next input. Write $F(x)-1$ in terms of $x-1$ and inspect the sign and magnitude separately."
+    ]
+  },
+  {
+    "id": "G5-1.4-J-02",
+    "parent": null,
+    "unit": "4.3",
+    "type": "comprehensive",
+    "prompt": [
+      "閱讀卡據 May 等（1979，Science，DOI 10.1126/science.205.4403.267，PubMed 摘要）改述。傳統漁獲受壓，人們轉向新資源。作者以簡化食物網研究在不同營養層捕撈會如何影響相互依賴的物種，並以南大洋及北海討論管理的生態與經濟取捨。用自己的話向學生會寫三句摘要，交代問題、方法與管理含意，另列一項須查全文才可判斷的主張。以下是獨立合成校本例子。校刊的編輯及排版組第 0 週各有 16、2 小時義工承諾。每週兩組各有一半原有時數續留校刊，其中編輯組原有總時數的比例 $q$ 轉往排版，排版續留者全留原組。兩組另各獲 6、4 小時新承諾。建立同步遞推，對比不轉組 $q=0$ 與轉組 $q=1/4$。用第 1 週排版合成核對值 8 小時比較絕對誤差，勿把核對值代回。檢查總時數、畫至第 5 週的排版時數圖、求長期水平，判斷由第 3 週起能否一直同時保證編輯至少 8 小時及排版至少 10 小時。另試 $q=1/8$。交代類比界限及還要收集的證據。",
+      "Reading card paraphrased from the PubMed abstract of May et al. (1979, Science, DOI 10.1126/science.205.4403.267). Pressure on established fisheries has drawn attention to new resources. The authors use simple food webs to examine how harvesting at different feeding levels affects interdependent species. They discuss ecological and economic management choices in the Southern Ocean and North Sea. Write a three-sentence brief in your own words for the student council covering the problem, method and implication. Give one claim that requires checking the full text. A separate synthetic school case follows. The editing and layout teams of the school magazine start week 0 with 16 and 2 pledged volunteer hours. Each week half of each team's existing hours renew for the magazine. A fraction $q$ of all existing editing hours transfers to layout within that renewed half. All renewed layout hours stay in layout. Editing and layout also gain 6 and 4 new hours respectively. Build simultaneous updates for no transfers ($q=0$) and transfers ($q=1/4$). Compare absolute errors against a synthetic week 1 layout check of 8 hours without feeding it back. Check totals, plot layout hours through week 5 and derive limiting hours. Can both teams always meet their respective minima of 8 and 10 hours from week 3 onward? Also test $q=1/8$. Explain the limits of the analogy and what evidence to collect next."
+    ],
+    "hint": [
+      "在草稿上分開「摘要支持」和「校本推算」。先畫兩組之間的時數流向，把同一筆轉移在來源扣去、在目的地加回，然後看兩式的和可以核對甚麼。",
+      "Separate claims supported by the abstract from school calculations. Draw the hour flows, subtract each transfer at its origin and add it at its destination. What can the sum of the two updates check?"
+    ]
+  },
+  {
+    "id": "G5-1.4-J-03",
+    "parent": null,
+    "unit": "4.2",
+    "type": "comprehensive",
+    "prompt": [
+      "三間分校試行電子借書證。各校合成登記率（第 0、1、2 週，百分比）為東 (20,26,33)、中 (40,48,56)、西 (60,66,70)。以 $x$ 表示本週比例、$y$ 表示下週比例，每週流失已登記者的 $r=0.10$。甲假設週初尚未登記的人當中固定比例 $p$ 加入，乙假設該比例為 $kx$。寫出兩式，只用三校第 0 至 1 週的轉變為每款各估一個共用參數。令 $d=y-(1-r)x$、$z$ 為乘在參數前的因子，配方說明為何應選 $\\sum zd/\\sum z^2$ 使 $\\sum(d-az)^2$ 最小，$a$ 代表待估參數。檢查比例範圍，求平衡點，解釋從零及正比例起步的長期差異。由各校實際第 1 週預測第 2 週，畫圖對照、列實際減預測的殘差及三校平均絕對誤差（百分點）。用誤差較小者判斷中校第 2 週能否達到 53%。若只在預測該週時把 $r$ 提至 0.20 而不重估，決定會變嗎？指出一項可區分兩種機制的新觀測。",
+      "Three campuses pilot digital library cards. Synthetic registration rates in percent for weeks 0, 1 and 2 are East (20,26,33), Central (40,48,56) and West (60,66,70). Let $x$ and $y$ be this week's and next week's proportions. Each week a fraction $r=0.10$ of current registrants leave. In A, a fixed fraction $p$ of those unregistered at the start join. In B this fraction is $kx$. Write both updates. Use only the three week 0 to 1 transitions to fit one shared parameter per model. Put $d=y-(1-r)x$ and let $z$ be the factor multiplying the unknown parameter $a$. Complete the square to explain why $\\sum zd/\\sum z^2$ minimises $\\sum(d-az)^2$. Check the range of the proportions, find equilibria and explain long-run differences between zero and positive starts. Predict week 2 from observed week 1 at each campus. Plot comparisons, list observed minus predicted residuals and compute mean absolute error in percentage points across campuses. Use the lower-error rule to assess Central's 53% target in week 2. Does the decision change if $r$ rises to 0.20 just for that forecast without refitting? Propose an observation to distinguish the mechanisms."
+    ],
+    "hint": [
+      "先把百分數轉回比例。把已登記且留下的人與本週新加入的人分開。擬合時三校共用同一個 $a$，到檢查預測時才打開第 2 週的數字。",
+      "Convert percentages to proportions. Separate returning registrants from new joiners. Fit the same $a$ across the three campuses. Open the week 2 figures only when checking predictions."
+    ]
+  }
+]

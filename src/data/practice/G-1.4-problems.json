@@ -1,0 +1,422 @@
+[
+  {
+    "id": "G5-1.4-P-01",
+    "parent": null,
+    "unit": "4.3",
+    "type": "practice",
+    "prompt": [
+      "兩間圖書館 A、B 共用 600 本流動圖書。每週由 A 送往 B 的比例為 $p$，由 B 送往 A 的為 $q$，其餘原地保留。以週初存量同步計算，可用小數表示預期本數。寫兩條更新式並檢查總量。基準用 $(p,q)=(0.30,0.20)$。",
+      "Libraries A and B share 600 circulating books. Each week a fraction $p$ moves from A to B and a fraction $q$ from B to A. The rest stay. Use the two opening stocks simultaneously and allow fractional expected counts. Write both updates and check the total. Start with $(p,q)=(0.30,0.20)$."
+    ],
+    "hint": [
+      "先列 A 留下的舊書及 B 送來的書。交換角色再列一次。",
+      "Sum books staying at A and arriving from B. Then exchange roles."
+    ]
+  },
+  {
+    "id": "G5-1.4-P-01-a",
+    "parent": "G5-1.4-P-01",
+    "unit": "4.3",
+    "type": "practice",
+    "prompt": [
+      "由 $(480,120)$ 開始，比較基準與 $(0.40,0.10)$、$(0.45,0.30)$。逐組列 A 第 1、4 週與長期存量。哪組只改變靠近平衡的快慢？",
+      "Start at $(480,120)$. Compare the baseline with $(0.40,0.10)$ and $(0.45,0.30)$. Give the stock at A in weeks 1 and 4 and in the long run. Which change affects only the approach speed?"
+    ],
+    "hint": [
+      "用總數消去 B，再追蹤 A 與固定值的差。",
+      "Eliminate B with the total. Track A relative to its fixed value."
+    ]
+  },
+  {
+    "id": "G5-1.4-P-01-b",
+    "parent": "G5-1.4-P-01",
+    "unit": "4.3",
+    "type": "practice",
+    "prompt": [
+      "恢復基準，從 $(600,0),(480,120),(120,480),(0,600)$ 各跑 8 週。列 A 第 4、8 週存量。若第 8 週各結果最多相差 3 本便視為差異小，是否達標？換成 900 本同一批移動比例後，長期本數會否相同？",
+      "Restore the baseline and run eight weeks from each of $(600,0),(480,120),(120,480),(0,600)$. List A at weeks 4 and 8. Call the difference small if all week-eight results are within three books of one another. Is it small? Would a total of 900 with the same movement rates give the same limiting counts?"
+    ],
+    "hint": [
+      "把兩個極端起點之差單獨更新，分清本數和份額。",
+      "Update the gap between the extreme starts. Separate counts from shares."
+    ]
+  },
+  {
+    "id": "G5-1.4-P-02",
+    "parent": null,
+    "unit": "4.3",
+    "type": "practice",
+    "prompt": [
+      "雙層投影試驗有亮度 $x,y$，以點計。兩層各自會增亮，疊影會削弱兩者。同步更新為 $x_{n+1}=x_n(1+g-0.01y_n)$、$y_{n+1}=y_n(1.20-0.01x_n)$。基準 $g=0.20$。求所有非負平衡。以下各次最多跑 60 格，記錄第 10 格及首次算出負數的格號，出現負數即停，勿截為零。",
+      "Two projection layers have brightness scores $x,y$ in points. Each brightens on its own and overlap weakens both. Update together by $x_{n+1}=x_n(1+g-0.01y_n)$ and $y_{n+1}=y_n(1.20-0.01x_n)$. Use $g=0.20$ as baseline. Find all nonnegative equilibria. Run up to 60 frames per trial, recording frame 10 and the first negative result. Stop at that frame without clipping."
+    ],
+    "hint": [
+      "兩個變化量都要是零。逐項分出亮度本身為零和括號內抵銷的情形。",
+      "Both changes must vanish. Consider zero brightness separately from cancellation in each factor."
+    ]
+  },
+  {
+    "id": "G5-1.4-P-02-a",
+    "parent": "G5-1.4-P-02",
+    "unit": "4.3",
+    "type": "practice",
+    "prompt": [
+      "每個起點 $(21,19),(19,21),(2,2)$ 都試 $g=0.19,0.20,0.21$。列上述紀錄並比較哪一層較亮。指出最能顯出係數敏感性的起點。",
+      "For each start $(21,19),(19,21),(2,2)$ try $g=0.19,0.20,0.21$. Tabulate the requested readings and compare which layer is brighter. Identify a start revealing coefficient sensitivity especially clearly."
+    ],
+    "hint": [
+      "一次只換一個設定。若程式先改了 $x$ 才計 $y$，對稱性會否保留？",
+      "Change just one setting. Would updating $x$ before computing $y$ preserve symmetry?"
+    ]
+  },
+  {
+    "id": "G5-1.4-P-02-b",
+    "parent": "G5-1.4-P-02",
+    "unit": "4.3",
+    "type": "practice",
+    "prompt": [
+      "固定基準，將前三個起點與 $(20,20)$ 比較。推導 $x_n-y_n$ 的規律。當起點是 $(2,2)$ 時，證明兩個亮度的長期走勢。其他結果在哪一步開始不能當作真實亮度？",
+      "At baseline compare the three starts with $(20,20)$. Derive a law for $x_n-y_n$. Prove the long-term trend from $(2,2)$. At what step do other traces cease to represent physical brightness?"
+    ],
+    "hint": [
+      "相減時找共同乘積。兩數相等時，改看下一步與平衡的距離。",
+      "Look for a common product when subtracting. For equal readings inspect the next distance to equilibrium."
+    ]
+  },
+  {
+    "id": "G5-1.4-P-03",
+    "parent": null,
+    "unit": "4.3",
+    "type": "practice",
+    "prompt": [
+      "動畫把青色和橙色濾鏡疊在一起。兩層起始強度 $A=20,B=24$ 點。每格 A 損失原有 B 的 10%，B 損失原有 A 的 20%。同步更新，負結果設為零。任一層變零便停止當段，不取整。",
+      "An animation overlays teal and orange filters starting at $A=20,B=24$ points. In each frame A loses 10% of the old B and B loses 20% of the old A. Update simultaneously, replacing negative results by zero. End a segment when either layer reaches zero and do not round between frames."
+    ],
+    "hint": [
+      "畫一格輸入，從同一對數字引出兩條計算線。",
+      "Draw one pair of inputs with two outgoing calculations."
+    ]
+  },
+  {
+    "id": "G5-1.4-P-03-a",
+    "parent": "G5-1.4-P-03",
+    "unit": "4.3",
+    "type": "practice",
+    "prompt": [
+      "寫出含起點和停止條件的聯立遞推。手算兩格，示範若第二條錯用新 A，首格結果會如何改變。",
+      "Write the coupled recurrence with its start and stopping rule. Compute two frames by hand. Show how using the updated A in the second equation would change frame one."
+    ],
+    "hint": [
+      "用較大值函式表示負數歸零，先保留原讀數。",
+      "Save the original readings. Use a maximum to enforce the zero floor."
+    ]
+  },
+  {
+    "id": "G5-1.4-P-03-b",
+    "parent": "G5-1.4-P-03",
+    "unit": "4.3",
+    "type": "practice",
+    "prompt": [
+      "兩層一次全放。逐格計算至停止，報最後兩格、停止格號及可見的顏色。",
+      "Apply both layers in full. Iterate to the stop. Give the final two frames, stopping frame and visible colour."
+    ],
+    "hint": [
+      "只有一層歸零也要停止，首格由 1 開始編號。",
+      "Stop even if just one layer reaches zero. Count the first update as frame one."
+    ]
+  },
+  {
+    "id": "G5-1.4-P-03-c",
+    "parent": "G5-1.4-P-03",
+    "unit": "4.3",
+    "type": "practice",
+    "prompt": [
+      "另做三段。首段只用 A 的 9 點，暫留 11 點，B 依序分成 4、10、10 點。每段結束保留兩層餘量，下一段才加入新份額。第 2 段開始時把 A 暫留部分全部加入。列每段起點、終點和耗時，與一次全放比較。",
+      "Now use three segments. Start with nine A points and hold eleven back. Add B in successive portions of 4, 10 and 10. Carry both remainders into the next segment and add its fresh portions then. Release all reserved A at the start of segment two. List starts, ends and durations. Compare with the single run."
+    ],
+    "hint": [
+      "把每段結束、加入份額及再次啟動分開記錄。",
+      "Record the end, added portion and restart separately."
+    ]
+  },
+  {
+    "id": "G5-1.4-P-04",
+    "parent": null,
+    "unit": "4.3",
+    "type": "practice",
+    "prompt": [
+      "在自動排版遊戲，$x$ 為待編排工作點，$y$ 為自動排版能力點。系統同步更新 $x_{n+1}=x_n(1.20-0.01y_n)$、$y_{n+1}=y_n(0.80+0.01x_n)$。允許小數。求全部非負平衡，包括邊界。能否持續同時保持正值？",
+      "In a layout game $x$ measures pending work and $y$ measures automatic layout capacity, both in points. Update simultaneously by $x_{n+1}=x_n(1.20-0.01y_n)$ and $y_{n+1}=y_n(0.80+0.01x_n)$. Fractions are allowed. Find all nonnegative equilibria including boundary cases. Can both states stay positive indefinitely?"
+    ],
+    "hint": [
+      "將兩個增量分解因式。存在正平衡，是否已足以斷言附近都會回來？",
+      "Factor the two changes. Does existence of a positive equilibrium establish return from nearby starts?"
+    ]
+  },
+  {
+    "id": "G5-1.4-P-04-a",
+    "parent": "G5-1.4-P-04",
+    "unit": "4.3",
+    "type": "practice",
+    "prompt": [
+      "逐一解釋 1.20、0.80、兩個帶符號的 0.01。若另一遊戲的兩個交互項都為負，而且兩個獨立倍數都大於 1，兩種機制有何分別？",
+      "Interpret 1.20, 0.80 and both signed 0.01 coefficients. Compare with another game where both cross terms are negative and both isolated multipliers exceed one."
+    ],
+    "hint": [
+      "先把其中一個狀態設為零，再加入交互項。",
+      "Start with one state absent and then restore the interactions."
+    ]
+  },
+  {
+    "id": "G5-1.4-P-04-b",
+    "parent": "G5-1.4-P-04",
+    "unit": "4.3",
+    "type": "practice",
+    "prompt": [
+      "從 A $(24,16)$、B $(32,16)$、C $(24,10)$、D $(2,1)$ 開始。各跑最多 300 輪，列第 1、10 輪，畫兩狀態隨時間的變化。記首次負值輪次並停止，沒有負值亦記錄。據此評論長期推論。",
+      "Start at A $(24,16)$, B $(32,16)$, C $(24,10)$ and D $(2,1)$. Run at most 300 rounds each. List rounds 1 and 10 and plot both states against time. Record the first negative round and stop, recording if none occurs. Discuss long-term inference."
+    ],
+    "hint": [
+      "兩個新值都要用同一輪舊值。圖上分清最後有效點與超出範圍的下一步。",
+      "Both updates read the same old pair. Distinguish the last valid point from the next invalid one."
+    ]
+  },
+  {
+    "id": "G5-1.4-P-04-c",
+    "parent": "G5-1.4-P-04",
+    "unit": "4.3",
+    "type": "practice",
+    "prompt": [
+      "沿用 A 至 D，將 1.20 分別換成 1.18 和 1.22，其他不變。另用原係數比較 $(19,20),(20,20),(21,20)$。在 300 輪內用首次負值時間評估係數和起點影響。",
+      "Keep A to D but replace 1.20 with 1.18 and then 1.22, changing nothing else. With original coefficients compare $(19,20),(20,20),(21,20)$. Assess sensitivity to coefficients and starts by the first negative time within 300 rounds."
+    ],
+    "hint": [
+      "對照表每列固定起點，每欄固定一組係數。",
+      "Hold the start fixed by row and the coefficients fixed by column."
+    ]
+  },
+  {
+    "id": "G5-1.4-P-05",
+    "parent": null,
+    "unit": "4.3",
+    "type": "comprehensive",
+    "prompt": [
+      "校園模擬機場接駁站有三條線。每週舊乘客先選線，比例 $r=0.5$ 留原線，其餘按 $w=(0.5,0.3,0.2)$ 重新分配，容許再選原線。乘客以預期人次表示。建立三條更新式。封閉時先試 $(0.01,0,0)$ 和 $(0,0,0.01)$，判斷原點是否穩定及會否吸引。再從 $(150,90,60),(180,60,60),(60,60,180),(0,0,300)$ 比較第 4 週與長期。分別只改 $r$ 至 0.7，或只改 $w$ 至 $(0.4,0.4,0.2)$。用基準和第二個 300 人起點，另外測試每週選線後加入 15 或 30 人到 C 線，以及加入 30 人到 A 線。另建總量固定的方案，每週選線後每線退出 10%，再補 30 人到 C 線。校方模擬紀錄為第 1 週 $(148.5,67.5,84)$，第 2 週 $(134.325,70.875,94.8)$。用第 1 週選模型，第 2 週檢查。交一篇含圖表的短文，給出長期分配、對本地接駁站的有條件建議和還需收集的資料。",
+      "A simulated campus airport shuttle has three routes. Each week a fraction $r=0.5$ of existing riders stays on its route. Redistribute the rest by $w=(0.5,0.3,0.2)$, allowing a return to the same route. Use expected counts. Derive three updates. In a closed system start at $(0.01,0,0)$ and $(0,0,0.01)$ to test stability and attraction of the origin. Then compare week four and the long run from $(150,90,60),(180,60,60),(60,60,180),(0,0,300)$. Separately change only $r$ to 0.7 or only $w$ to $(0.4,0.4,0.2)$. With the baseline and the second 300-rider start, try adding 15 or 30 riders to C each week after switching, then 30 to A instead. Also model a fixed total with 10% leaving each route after switching and 30 joining C. Simulated local records are $(148.5,67.5,84)$ at week one and $(134.325,70.875,94.8)$ at week two. Select a model on week one and check it on week two. Submit a short illustrated paper on long-run allocation, conditional advice for a local shuttle and data still needed."
+    ],
+    "hint": [
+      "分開記錄舊客轉線、退出和加入。總人次與各線份額可有不同走勢。先寫好比較誤差的方法，才揭開第二週紀錄。",
+      "Log route changes, exits and entries separately. Totals and shares can behave differently. Choose an error measure before inspecting week two."
+    ]
+  },
+  {
+    "id": "G5-1.4-P-06",
+    "parent": null,
+    "unit": "4.3",
+    "type": "practice",
+    "prompt": [
+      "校園模擬文具市集以週計。$p$ 為每盒售價（元），$q$ 為供應量（盒），容許預期數有小數。新價 $p_{n+1}=p_n-0.2(q_n-80)$，新量 $q_{n+1}=q_n+0.2(p_n-20)$。求同步更新的平衡。",
+      "A simulated school market records weekly price $p$ in currency units per box and quantity $q$ in boxes. Expected quantities can be fractional. Prices update by $p_{n+1}=p_n-0.2(q_n-80)$ and quantities by $q_{n+1}=q_n+0.2(p_n-20)$. Find equilibrium under simultaneous updates."
+    ],
+    "hint": [
+      "要求價和量的改變都為零。",
+      "Require zero changes in both coordinates."
+    ]
+  },
+  {
+    "id": "G5-1.4-P-06-a",
+    "parent": "G5-1.4-P-06",
+    "unit": "4.3",
+    "type": "practice",
+    "prompt": [
+      "說明 20、80 以及兩個帶符號的 0.2 的意義和單位。假如供應過剩而售價偏低，下週兩項各往哪個方向走？",
+      "Explain the meanings and units of 20, 80 and the two signed 0.2 coefficients. If supply exceeds its reference and price falls below its reference, which way does each move next week?"
+    ],
+    "hint": [
+      "將每個改變量的單位除以觸發它的偏差單位。",
+      "Divide the units of each change by those of its triggering deviation."
+    ]
+  },
+  {
+    "id": "G5-1.4-P-06-b",
+    "parent": "G5-1.4-P-06",
+    "unit": "4.3",
+    "type": "practice",
+    "prompt": [
+      "用 $(20,80),(30,80),(20,90),(20,70)$ 為起點，列頭兩週。畫偏差相圖，以兩軸各自一個單位作標準。試 60 週，遇負值即記錄並停止。令 $u=p-20,v=q-80$，比較更新前後 $u^2+v^2$，判斷穩定性及長期解讀限制。",
+      "Start at $(20,80),(30,80),(20,90),(20,70)$ and list two weeks. Plot a phase diagram of deviations scaled by one unit on each axis. Try 60 weeks, recording and stopping at the first negative reading. With $u=p-20,v=q-80$, compare $u^2+v^2$ before and after an update. Classify stability and explain limits to long-term interpretation."
+    ],
+    "hint": [
+      "先把兩式都移到以平衡為中心的座標，展開兩個平方。",
+      "Centre each coordinate at equilibrium and expand both squares."
+    ]
+  },
+  {
+    "id": "G5-1.4-P-07",
+    "parent": null,
+    "unit": "4.3",
+    "type": "open",
+    "prompt": [
+      "延續排版遊戲，將更新寫成 $x_{n+1}=x_n+a x_n-bx_ny_n$、$y_{n+1}=y_n-cy_n+dx_ny_n$。$x,y$ 分別是待排工作點和排版能力點，係數皆正，$c<1$，每輪同步。比較每輪清理兩類點數的兩種時序。",
+      "Generalise the layout game to $x_{n+1}=x_n+a x_n-bx_ny_n$ and $y_{n+1}=y_n-cy_n+dx_ny_n$. Pending work $x$ and capacity $y$ are in points. Coefficients are positive with $c<1$. Update simultaneously. Compare two timings for a cleanup of both states each round."
+    ],
+    "hint": [
+      "先建立沒有清理的基準。每項都標明用輪初還是輪末的量。",
+      "Start with a no-cleanup baseline. Label each term by its timing."
+    ]
+  },
+  {
+    "id": "G5-1.4-P-07-a",
+    "parent": "G5-1.4-P-07",
+    "unit": "4.3",
+    "type": "practice",
+    "prompt": [
+      "逐一解釋 $a,b,c,d$ 的意義和單位。兩個交互項的大小是否一定相同？",
+      "Explain the role and units of $a,b,c,d$. Must the interaction terms have equal magnitude?"
+    ],
+    "hint": [
+      "將兩條式分別除以各自的正起始點數，找出每點的變化。",
+      "Divide each equation by its own positive opening level to inspect change per point."
+    ]
+  },
+  {
+    "id": "G5-1.4-P-07-b",
+    "parent": "G5-1.4-P-07",
+    "unit": "4.3",
+    "type": "practice",
+    "prompt": [
+      "沒有清理時，分別令其中一類從零開始。寫另一類第 $n$ 輪的通項，指出隱含的容量或補充假設。",
+      "Without cleanup, start either state at zero. Find the other state after $n$ rounds and identify implicit capacity or replenishment assumptions."
+    ],
+    "hint": [
+      "先證其中一類為零時，下一輪仍為零。",
+      "Show first that a zero coordinate remains zero."
+    ]
+  },
+  {
+    "id": "G5-1.4-P-07-c",
+    "parent": "G5-1.4-P-07",
+    "unit": "4.3",
+    "type": "open",
+    "prompt": [
+      "先用 $(a,b,c,d)=(0.20,0.010,0.20,0.010)$。另選兩個接近的 $b$，交代選擇理由。從 $(24,16),(20,20),(16,24)$ 計至第 300 輪或首次負值。比較第 10 輪與有效期，說明對起點及係數的敏感性。",
+      "Begin with $(a,b,c,d)=(0.20,0.010,0.20,0.010)$. Choose and justify two nearby $b$ values. Start from $(24,16),(20,20),(16,24)$ and run to round 300 or first negative value. Compare round ten and duration of validity. Discuss sensitivity to the start and to the coefficient."
+    ],
+    "hint": [
+      "讓兩次變動方向相反且幅度相同，保留其餘條件。",
+      "Try equal changes in opposite directions. Hold other inputs fixed."
+    ]
+  },
+  {
+    "id": "G5-1.4-P-07-d",
+    "parent": "G5-1.4-P-07",
+    "unit": "4.3",
+    "type": "open",
+    "prompt": [
+      "復原指定係數及 $(24,16)$。甲每輪從正常更新結果中扣去輪初各類點數的 10%，乙扣去更新後各類點數的 10%。建立兩模型，求正平衡。與不清理對照第 1、10、20 輪，判斷持續清理是否保證待排工作較少。",
+      "Restore the given coefficients and $(24,16)$. Model A subtracts 10% of each opening state from the normal update. Model B deducts 10% of each updated state. Form both models, find positive equilibria and compare rounds 1, 10 and 20 with no cleanup. Does regular cleanup guarantee less pending work?"
+    ],
+    "hint": [
+      "先追蹤排版能力的變化，再比較待排量。平衡是兩個改變量同時為零。",
+      "Track capacity changes as well as remaining work. Both changes must vanish at equilibrium."
+    ]
+  },
+  {
+    "id": "G5-1.4-P-08",
+    "parent": null,
+    "unit": "4.3",
+    "type": "practice",
+    "prompt": [
+      "三線接駁每週先讓一半舊客留原線，另一半以 $(0.5,0.3,0.2)$ 分配到 A、B、C，可再選原線。起點 $(180,60,60)$。其後每週轉線完畢才加入 30 人，無退出。分別試新客全去 A、全去 C、按 $(15,9,6)$ 人分配。求第 1、12 週人次和第 12 週份額。證明長期份額如何變化，並判斷人次差距會否消失。",
+      "Each week half of existing shuttle riders remain on their route and the other half choose A, B or C in proportions $(0.5,0.3,0.2)$, including possible returns. Start at $(180,60,60)$. Add 30 after switching each week with no exits. Send all newcomers to A, all to C or split them as $(15,9,6)$. Find counts at weeks 1 and 12 and shares at week 12. Prove the long-run share behaviour and determine whether differences in counts vanish."
+    ],
+    "hint": [
+      "每線人次減去當週總人次乘重分配比例。檢查這個差額的更新，再除以總數。",
+      "Subtract each route’s redistribution share times the current total from its count. Update this difference before dividing by the total."
+    ]
+  },
+  {
+    "id": "G5-1.4-P-09",
+    "parent": null,
+    "unit": "4.4",
+    "type": "practice",
+    "prompt": [
+      "數碼畫板有待上色 $U$、上色中 $V$、已封存 $W$ 三種面積，合計固定 $N>0$ 點。每格將 $aUV$ 從待上色轉入上色中，並將 $qV$ 從上色中轉入已封存。都按舊值計，$a>0,0<q\\le1$。寫三條式，證明守恆，找出全部非負平衡。什麼條件可防止當格轉出過多？再檢查若放寬為 $q=0$ 時平衡集合有何改變。",
+      "A digital canvas has unpainted, active and archived areas $U,V,W$ with fixed total $N>0$ points. Each frame transfers $aUV$ from unpainted to active and $qV$ from active to archived, using old readings with $a>0,0<q\\le1$. Write three updates, prove conservation and find all nonnegative equilibria. What prevents overdrawing a state? How does the equilibrium set change if $q=0$ is allowed?"
+    ],
+    "hint": [
+      "先查只會增加的狀態。若某個起始量為零，避免除以它。",
+      "Check the state that can only increase. Avoid dividing by an opening value that might be zero."
+    ]
+  },
+  {
+    "id": "G5-1.4-P-10",
+    "parent": null,
+    "unit": "4.3",
+    "type": "practice",
+    "prompt": [
+      "畫板每格把 $aUV$ 點由待上色 $U$ 移到上色中 $V$，同時把 $qV$ 點由上色中移到封存 $W$。按格初值計，可用小數。基準 $(U,V,W)=(112,8,0)$，$a=1/128$，$q=1/2$。每項單獨更改，從基準重設。各算到第 20 格，列第 1、2、20 格，找第 0 至 20 格 $V$ 首次達到最大值的時刻及數值。逐步檢查非負和總量，失效即停。基準畫三幅單獨時序圖及一幅疊圖，再畫各方案的 $V$ 比較圖。",
+      "In each frame transfer $aUV$ points from unpainted $U$ to active $V$ and $qV$ points from active to archived $W$. Use opening readings simultaneously and allow fractions. Baseline $(U,V,W)=(112,8,0)$, $a=1/128$, $q=1/2$. Reset to baseline before each separate change. Run through frame 20. Report frames 1, 2 and 20 and the earliest peak of $V$ on frames 0 to 20, including its size. Check nonnegativity and totals each step and stop on failure. For the baseline make three separate time plots and one overlay. Then compare all active paths on one plot."
+    ],
+    "hint": [
+      "先分開寫本格流入與流出。第 0 格也要列入找峰值的清單。",
+      "Write the two flows separately. Include frame zero when looking for a peak."
+    ]
+  },
+  {
+    "id": "G5-1.4-P-10-a",
+    "parent": "G5-1.4-P-10",
+    "unit": "4.3",
+    "type": "practice",
+    "prompt": [
+      "保留起點和封存比例。第 1 格上色中的總面積為 14 點，反求 $a$ 後完成比較。",
+      "Keep the start and archiving fraction. Total active area at frame one is 14. Infer $a$ and run the comparison."
+    ],
+    "hint": [
+      "先算原有上色區還留多少，再推算新加入量。",
+      "Compute the surviving opening area before finding the newly active area."
+    ]
+  },
+  {
+    "id": "G5-1.4-P-10-b",
+    "parent": "G5-1.4-P-10",
+    "unit": "4.3",
+    "type": "practice",
+    "prompt": [
+      "每格把全部原有上色中面積封存，其他照基準，完成比較。為何仍可能有新一格的上色區？",
+      "Archive all previously active area each frame. Keep other baseline inputs and run the comparison. Why can active area remain in the new frame?"
+    ],
+    "hint": [
+      "新轉入的面積在哪一格才可封存？",
+      "When does newly active area first become eligible for archiving?"
+    ]
+  },
+  {
+    "id": "G5-1.4-P-10-c",
+    "parent": "G5-1.4-P-10",
+    "unit": "4.3",
+    "type": "practice",
+    "prompt": [
+      "每格只封存原有上色中面積的四分之一。完成比較，並解釋為何這個比例不代表每一點都固定停留四格。",
+      "Archive just one quarter of the opening active area each frame. Compare results and explain why this does not mean each point stays for exactly four frames."
+    ],
+    "hint": [
+      "單獨追蹤最初一批面積，暫時不理會新轉入的部分。",
+      "Track the original cohort separately from new entries."
+    ]
+  },
+  {
+    "id": "G5-1.4-P-10-d",
+    "parent": "G5-1.4-P-10",
+    "unit": "4.3",
+    "type": "practice",
+    "prompt": [
+      "新畫板共 320 點，開場 8 點上色中，其餘待上色。封存比例照基準。第 1 格有 12 點新轉入上色中，反求 $a$ 再比較。這次提供的 12 點與 a 項的 14 點在定義上有何不同？",
+      "The new canvas totals 320 points. Initially eight are active and the rest unpainted. Keep the baseline archiving fraction. Twelve points newly enter the active state in frame one. Infer $a$ and compare. How does this 12 differ in meaning from the 14 in part a?"
+    ],
+    "hint": [
+      "在圖上把新轉入量標在箭嘴，期末存量標在方框。",
+      "Put new flow on an arrow and the ending stock in a box."
+    ]
+  }
+]

@@ -1,0 +1,212 @@
+[
+  {
+    "id": "J-03.01-Q01",
+    "parent": null,
+    "unit": "5.3",
+    "type": "practice",
+    "prompt": [
+      "活動室每天消耗 8 升顏料，補貨即到，每次設定費 72 點，每升每天存放費 2 點。第一種制度不准缺貨。第二種容許延交未滿足的需求，每升每天罰 6 點，下一批到時全部補回。長期以長度 $T>0$ 天的同一週期運作，用量可連續。若每升固定另付 3 點，兩制的最佳週期和每批用量如何改變？求各自的最高現貨量與最低每日費用。",
+      "An activity room uses eight litres of paint per day. Instant replenishment costs 72 credits per order and holding costs two credits per litre per day. Policy one forbids shortages. Policy two allows backorders at six credits per litre per day, all cleared at the next delivery. Repeat an identical cycle of $T>0$ days with continuous volumes. How does adding a fixed purchase price of three credits per litre affect each optimal cycle and lot size? Find peak stock and minimum daily cost for both policies."
+    ],
+    "hint": [
+      "先畫兩個三角形，一個表示現貨，另一個表示欠交。以最高現貨 $I$ 分割一批的數量。",
+      "Draw triangles for stock and backlog. Split each lot using its peak on-hand amount $I$."
+    ]
+  },
+  {
+    "id": "J-03.01-Q02",
+    "parent": null,
+    "unit": "5.3",
+    "type": "practice",
+    "prompt": [
+      "工坊每開機一次用 80 點，每天生產 $k$ 米飾帶並同時供應每天 10 米的需求。每週期先開機一段時間再停機，期初及期末存量皆為零，不准欠交。每米每天保管費 2 點。畫出 $k=20$ 時的存量圖，求最佳週期、開機時長、產量及平均日費。再解釋 $k$ 很大及 $k$ 從上方趨近 10 時的極限。",
+      "A workshop spends 80 credits per start. While running it makes $k$ metres of ribbon daily, while demand is ten metres per day throughout. In each cycle it runs first and then stops, with zero stock at both ends and no backlog. Holding costs two credits per metre per day. Plot stock for $k=20$ and optimize cycle length, run time, output and mean daily cost. Explain the limits for very large $k$ and as $k$ approaches ten from above."
+    ],
+    "hint": [
+      "開機時淨增速率須扣除同時供應的需求。三角形面積除以週期就是平均存量。",
+      "Subtract ongoing demand during production. Divide the triangular area by cycle length for mean stock."
+    ]
+  },
+  {
+    "id": "J-03.02-Q01",
+    "parent": null,
+    "unit": "5.3",
+    "type": "open",
+    "prompt": [
+      "校慶動畫伺服器待處理量的增長速率起初是 $b$ 格每分鐘。時間及格數以連續量近似，允許不足一分鐘。分配 $x$ 個處理器後，增長速率線性遞減，每分鐘下降 $\\lambda x-1$ 格每分鐘，剛降至零便停止計時。只考慮 $x=1,\\ldots,16$ 且能降至零的配置。成本為這段期間新增格數的兩倍，加處理器總分鐘數，再加每個處理器 4 點設定費。比較 $\\lambda=4$ 與 $\\lambda=4/(1+b/6)$，試 $b=6,12$。各需多少處理器？解釋第二式的假設，再提出可檢查它的觀測。",
+      "An animation server's backlog initially grows at $b$ frames per minute. Model time and frame counts as continuous, allowing fractions of a minute. Assign $x$ processors. The growth rate drops linearly each minute by $\\lambda x-1$ frames per minute. Stop the clock when growth first reaches zero. Consider $x=1,\\ldots,16$ that can reach zero. Cost equals twice the additional frames plus total processor-minutes and four setup credits per processor. Compare $\\lambda=4$ with $\\lambda=4/(1+b/6)$ for $b=6,12$. How many processors should each model use? Explain the second assumption and propose a measurement to test it."
+    ],
+    "hint": [
+      "畫出速率對時間的三角形。定義停止條件時，分清增長停止與待處理量清零。",
+      "Sketch rate against time as a triangle. Separate stopping growth from clearing the backlog."
+    ]
+  },
+  {
+    "id": "J-03.03-Q01",
+    "parent": null,
+    "unit": "5.3",
+    "type": "practice",
+    "prompt": [
+      "展覽容器由曲線繞直軸旋轉而成，高 $H$。空殼質量 $M>0$，重心高度 $0<c<H$。加入密度 1 的液體至高度 $x$，高度 $z$ 的橫截面積 $A(z)$ 連續且為正。用薄片的質量與高度乘積推導整體重心 $S(x)$。證明最低點恰好在 $S(x)=x$，說明為何只有一個。試 $H=4,M=4,c=17/6,A(z)=1+z$。",
+      "A display vessel is a solid of revolution of height $H$ with empty shell mass $M>0$ and centre height $0<c<H$. Fill it to $x$ with liquid of unit density. The interior cross section $A(z)$ at height $z$ is continuous and positive. Use mass times height of thin slices to derive the combined centre height $S(x)$. Prove that its unique minimum satisfies $S(x)=x$. Test $H=4,M=4,c=17/6,A(z)=1+z$."
+    ],
+    "hint": [
+      "厚度 $\\Delta z$ 的薄片質量約為 $A(z)\\Delta z$。積分表示把愈切愈薄的片加起來。先比較新增薄片與原重心的高低。",
+      "A slice of thickness $\\Delta z$ has mass about $A(z)\\Delta z$. Integration sums increasingly thin slices. Compare an incoming slice with the current centre."
+    ]
+  },
+  {
+    "id": "J-03.04-Q01",
+    "parent": null,
+    "unit": "5.3",
+    "type": "practice",
+    "prompt": [
+      "動畫角色的拋物線跳躍在平地可達的最遠距離是 $R=18$ 格。由高 $h\\ge0$ 格的平台起跳，重新選擇角度後可達 $D=\\sqrt{R^2+2Rh}$。證明 $R+h$ 是上界，求它多算多少。試 $h=0.9,9$ 並說明何時可把距離增加量視為平台高度。",
+      "An animated character can jump up to $R=18$ tiles on level ground. Reoptimizing the angle from a platform of height $h\\ge0$ gives $D=\\sqrt{R^2+2Rh}$. Prove that $R+h$ is an upper bound and find its excess. Test $h=0.9,9$. When can extra range be approximated by platform height?"
+    ],
+    "hint": [
+      "把 $R+h-D$ 乘以它的共軛式。比較誤差與 $h$ 的大小。",
+      "Multiply $R+h-D$ by its conjugate. Compare the error with $h$."
+    ]
+  },
+  {
+    "id": "J-03.04-Q02",
+    "parent": null,
+    "unit": "5.3",
+    "type": "practice",
+    "prompt": [
+      "動畫跳躍的角度 $\\theta$ 已鎖定，$0<\\theta<90°$。取 $R=18$、$h=0.9$ 格。平地距離為 $R\\sin(2\\theta)$，從平台起跳的距離為 $R\\cos\\theta(\\sin\\theta+\\sqrt{\\sin^2\\theta+2h/R})$。推導增加量的一階近似，畫圖比較 5°、30°、45° 和 60°，再以落地切線解釋近似在哪裏失準。",
+      "An animated jump now has a locked angle $0<\\theta<90°$. Use $R=18$ and height $h=0.9$ tiles. The level range is $R\\sin(2\\theta)$ and the platform range is $R\\cos\\theta(\\sin\\theta+\\sqrt{\\sin^2\\theta+2h/R})$. Derive a first-order gain, plot comparisons at 5°, 30°, 45° and 60°, and explain the failure mode using the landing tangent."
+    ],
+    "hint": [
+      "先有理化兩距離之差。平地落地時，切線向下的角度等於起跳角。",
+      "Rationalize the difference first. The level-ground landing tangent descends at the launch angle."
+    ]
+  },
+  {
+    "id": "J-03.05-Q01",
+    "parent": null,
+    "unit": "5.3",
+    "type": "practice",
+    "prompt": [
+      "校刊的文字時數 $x$ 和美術時數 $y$ 均為正數，成效模型是 $U=Ax^\\alpha y^\\beta$，$A>0$ 且 $0<\\alpha,\\beta<1$。固定成效 $u>0$，把 $y$ 寫成 $x$ 的函數。驗證斜率等於 $-U_x/U_y$，且切線斜率隨 $x$ 增大而上升。以 $\\alpha=1/3,\\beta=1/2$ 解釋如何調換時數。",
+      "Positive editing hours $x$ and art hours $y$ give a magazine score $U=Ax^\\alpha y^\\beta$ with $A>0$ and $0<\\alpha,\\beta<1$. For fixed $u>0$ express $y$ in terms of $x$. Verify that the slope equals $-U_x/U_y$ and increases with $x$. Interpret substitution when $\\alpha=1/3,\\beta=1/2$."
+    ],
+    "hint": [
+      "偏導只改一個量，另一個量先固定。可使用冪函數法則 $(x^p)'=p x^{p-1}$。",
+      "A partial derivative changes one variable while holding the other fixed. Use the power rule $(x^p)'=p x^{p-1}$."
+    ]
+  },
+  {
+    "id": "J-03.05-Q02",
+    "parent": null,
+    "unit": "5.3",
+    "type": "open",
+    "prompt": [
+      "校刊有 120 點資源。文字時數 $x$ 每小時由 6 點降至 3 點，美術時數 $y$ 仍每小時 4 點。時數可取任何非負實數。若團隊評分為 $\\sqrt{xy}$ 或 $\\sqrt{x}+\\sqrt{y}$，各自的最佳配置如何改變？畫出兩條資源線及各模型選點，判斷美術時數會否一定增加。",
+      "A magazine has 120 resource credits. Editing hours $x$ fall in cost from six to three credits each. Art hours $y$ still cost four. Hours may be any nonnegative real numbers. Compare the optimum before and after the change for $\\sqrt{xy}$ and for $\\sqrt{x}+\\sqrt{y}$. Plot both resource lines and the choices. Must art hours increase?"
+    ],
+    "hint": [
+      "第一式可先求乘積的最大值。第二式可令 $a=\\sqrt{px},b=\\sqrt{qy}$，再以平方非負找上界。",
+      "Maximize the product for the first score. For the second, put $a=\\sqrt{px},b=\\sqrt{qy}$ and use a nonnegative square to bound the result."
+    ]
+  },
+  {
+    "id": "J-03.05-Q03",
+    "parent": null,
+    "unit": "5.3",
+    "type": "open",
+    "prompt": [
+      "校刊資源由 120 增至 180 點，文字及美術每小時仍分別用 6 和 4 點。時數 $x,y$ 可為任意非負實數。分別以 $\\sqrt{xy}$ 和 $\\sqrt{x}+\\sqrt{y}$ 比較最佳時數能否按比例增加。若每期最多只有 12 小時可做文字，結論如何改變？",
+      "A magazine's allowance rises from 120 to 180 credits. Editing and art still cost six and four per hour. Hours $x,y$ may be any nonnegative real numbers. For $\\sqrt{xy}$ and $\\sqrt{x}+\\sqrt{y}$, test whether both hours grow proportionally at the optimum. What changes if editing is capped at twelve hours per issue?"
+    ],
+    "hint": [
+      "先把舊選點兩個座標乘以資源倍率。若違反上限，檢查可行區的邊界。",
+      "Scale both old coordinates by the budget ratio. If the cap is violated, inspect the feasible boundary."
+    ]
+  },
+  {
+    "id": "J-03.06-Q01",
+    "parent": null,
+    "unit": "5.4",
+    "type": "open",
+    "prompt": [
+      "在無量綱的水景模型中，一條管由 $(0,0)$ 到 $(x,0)$ 後分到 $(12,3)$ 和 $(12,-3)$，$0\\le x\\le12$。流量依次為 2、1、1，兩支管同半徑。流量 $q$ 和半徑 $r>0$ 的每單位長度成本是 $q^2/r^4+r^2+br$。比較 $b=0,2$ 的最低成本設計。求主、支管半徑、分叉位置和支管與水平線夾角，解釋混合成本對簡單冪次律的影響。",
+      "In a dimensionless fountain model one pipe runs from $(0,0)$ to $(x,0)$ and splits toward $(12,3)$ and $(12,-3)$ with $0\\le x\\le12$. Flows are 2, 1 and 1. Both branches share a radius. Unit length costs $q^2/r^4+r^2+br$ for flow $q$ and radius $r>0$. Compare minimum-cost designs at $b=0,2$. Find the radii, junction and branch angle to the horizontal. How does mixing cost terms affect a simple power law?"
+    ],
+    "hint": [
+      "先定分叉點，再分別最小化每單位長度成本。若方程難解，找出異號區間反覆平分。",
+      "Fix the junction and first minimize each cost per unit length. If a root is hard to express, bisect an interval where the sign changes."
+    ]
+  },
+  {
+    "id": "J-03.07-Q01",
+    "parent": null,
+    "unit": "5.5",
+    "type": "comprehensive",
+    "prompt": [
+      "模擬一段 9600 km 的運冰航程，測試起始體積 $V_0$ 為 100、500、1000 萬立方米，航速 $u$ 為 3、4、5 km/h。初始長寬高為 $2a,a,a$。每段最多一天，末段按實際時間計。以段末累計航程 $d$ 決定每面每日退縮米數，$d\\le4000$ 時為 $0.000065d(1+0.4u)$，其後為 $0.2(1+0.4u)$。比較六面同速與頂面減半兩案。以段初體積 $V$ 算每公里燃料費 $0.3(u+6)(\\log_{10}V-1)$，每日租費依起始體積依次為 6.2、8、8。體積低於十萬立方米或任一邊消失便停算。抵達後每立方米冰得 0.85 立方米水。按每立方米水的成本選方案，與 0.10 基準比較，再用半日和四分之一日步長覆算。提交含假設、表圖、程式、界限及建議的短論文。費用沿用姜書第 3.7 節的歷史英鎊尺度，未計保護費。",
+      "Model a 9600 km ice voyage with initial volumes $V_0$ of 1, 5 and 10 million cubic metres at $u=3,4,5$ km/h. Initial dimensions are $2a,a,a$. Use steps of at most a day, prorating the last. For cumulative distance $d$ at step end, daily retreat in metres per face is $0.000065d(1+0.4u)$ up to 4000 km and $0.2(1+0.4u)$ thereafter. Compare equal retreat on six faces with half retreat on top. Fuel per kilometre is $0.3(u+6)(\\log_{10}V-1)$ using volume $V$ at step start. Daily rents for the three sizes are 6.2, 8 and 8 respectively. Stop if volume falls below 100000 cubic metres or a dimension vanishes. Each cubic metre arriving yields 0.85 cubic metres of water. Minimize cost per cubic metre of water, compare with 0.10 and repeat at half-day and quarter-day steps. Submit a short paper with assumptions, figure, table, code, limits and recommendation. Costs use the historical pound scale of Jiang section 3.7. Top protection is unpriced."
+    ],
+    "hint": [
+      "長和寬都有兩個相對的面退縮。先寫清每一步的小時、公里和日數，再檢查燃料費使用哪個時刻的體積。",
+      "Length and width each lose ice at two opposite faces. Track hours, kilometres and days in one step before choosing the volume for fuel cost."
+    ]
+  },
+  {
+    "id": "J-03.08-Q01",
+    "parent": null,
+    "unit": "5.3",
+    "type": "practice",
+    "prompt": [
+      "模擬放映廳有 16 排。銀幕高 2.5 m，下緣離地 $b=2.0,2.1,\\ldots,3.0$ m。首排離幕 6 m，排距 0.8 m，地台坡角 $\\theta$ 取 10° 至 20° 的整數。以第一排為 $i=0$，眼睛離幕 $D_i=6+0.8i$，高度 $E_i=1.1+0.8i\\tan\\theta$。望上、下緣的有向角分別是 $\\beta_i,\\gamma_i$，視角為兩者之差。由每排眼睛連到下緣的直線須嚴格高於前排頭頂，頭頂比眼睛高 0.10 m。要求所有排的 $\\beta_i$ 不超過 30°，再試 30.5°。分別找使視角平均值除以樣本標準差最大的方案，列出可行數、最小淨空及失敗例。",
+      "A model theatre has 16 rows and a 2.5 m screen with lower edge $b=2.0,2.1,\\ldots,3.0$ m. The first row is 6 m away. Row pitch is 0.8 m and slope $\\theta$ takes integer degrees from 10° to 20°. Starting at $i=0$, eye distance is $D_i=6+0.8i$ and height $E_i=1.1+0.8i\\tan\\theta$. Signed angles to the upper and lower edges are $\\beta_i,\\gamma_i$. Viewing angle is their difference. Each sightline to the bottom must pass strictly above the preceding head, 0.10 m above eye level. Limit every $\\beta_i$ to 30°, then 30.5°. For each limit maximize mean viewing angle divided by sample standard deviation. Report feasible counts, least clearance and a failed case."
+    ],
+    "hint": [
+      "以水平線為零，向下量得負角。視線向前移一個排距後的高度變化可以用相似三角形計算。",
+      "Use negative angles below horizontal. Similar triangles give the change in sightline height one row forward."
+    ]
+  },
+  {
+    "id": "J-03.08-Q02",
+    "parent": null,
+    "unit": "5.3",
+    "type": "practice",
+    "prompt": [
+      "另一放映廳有 16 排，首排編號為 0。坡角 15°，眼睛高度為 $1.1+0.8i\\tan15°$ m，離幕 $d+0.8i$ m。銀幕下緣 $b$ 由 2 至 3 m，首排距離 $d$ 由 5 至 7 m，兩者步長均為 0.1 m。幕高 2.5 m。視角為望上緣與下緣的有向角之差。第 3 排起（$i\\ge 2$）望上緣的仰角最多 30°。每條望下緣的視線須高於前排眼睛上方 0.10 m 的頭頂。解釋增加 $d$ 對仰角和視角的影響。按全體視角平均值除以樣本標準差選出最佳組合，說明該準則的局限。",
+      "In a second 16-row hall, index the front row by zero. Slope is 15°, eye height is $1.1+0.8i\\tan15°$ m and screen distance is $d+0.8i$ m. Vary screen bottom $b$ from 2 to 3 m and front distance $d$ from 5 to 7 m, both in 0.1 m steps. Screen height is 2.5 m. Viewing angle is the difference of signed angles to the two edges. From the third row onward ($i\\ge 2$), top elevation may reach at most 30°. Each lower sightline must clear the preceding head, 0.10 m above eye height. Discuss the effects of increasing $d$ on top elevation and viewing angle. Maximize the mean viewing angle across all rows divided by sample standard deviation and state a limitation."
+    ],
+    "hint": [
+      "比較固定排數及幕高時的兩條射線。可用 $\\arctan(a/D)$ 對 $D$ 的導數 $-a/(D^2+a^2)$。",
+      "Compare two rays for a fixed row and screen setting. The derivative of $\\arctan(a/D)$ with respect to $D$ is $-a/(D^2+a^2)$."
+    ]
+  },
+  {
+    "id": "J-03.09-Q01",
+    "parent": null,
+    "unit": "5.5",
+    "type": "practice",
+    "prompt": [
+      "模型罐容量固定為 $128\\pi$ 立方厘米。純圓柱的接縫包括上下兩圓及一條垂直線。另設計上方加一段高 1.2 cm 圓台的罐，接縫包括底圓、圓柱與圓台交界、頂圓、圓柱縱縫及一條圓台母線。求純圓柱的連續最優尺寸。再讓組合罐的底半徑 $R$ 由 2 到 6 cm 每 0.1 cm 選一個，頂半徑 $a$ 可選 1.8、2.0、2.2 cm，須 $a<R$。找最短接縫並說明比較範圍。",
+      "A model can holds $128\\pi$ cubic centimetres. Its cylindrical version has seams around both ends and one vertical seam. A second design adds a frustum 1.2 cm high. Count the base circle, cylinder-to-frustum joint, lid circle, vertical seam and one slant seam. Optimize the plain cylinder continuously. For the composite can choose base radius $R$ from 2 to 6 cm in 0.1 cm steps and lid radius $a$ from 1.8, 2.0, 2.2 cm with $a<R$. Find the shortest seam and state the scope of the comparison."
+    ],
+    "hint": [
+      "圓台高 $t$ 時體積為 $\\pi t(R^2+Ra+a^2)/3$。先用容量反推圓柱段高度。",
+      "A frustum of height $t$ has volume $\\pi t(R^2+Ra+a^2)/3$. Recover the cylindrical height from capacity first."
+    ]
+  },
+  {
+    "id": "J-03.09-Q02",
+    "parent": null,
+    "unit": "5.5",
+    "type": "open",
+    "prompt": [
+      "用姜書第 91 頁表 1 的平均測量做基準。總高 120.6 mm，柱高 110.5，柱直徑 66.1，頂直徑 60.1，肩高 10.1，側壁厚 0.103，頂厚 0.306，底厚 0.300，容量 364.8 立方厘米。以外部尺寸估容量並解釋偏差。再設計同容量的薄殼罐，底半徑 $R=28.0,28.1,\\ldots,36.0$ mm，總高 105 至 140 mm，頂半徑至少 28 mm。比較純圓柱和上接高 10.1 mm、頂半徑 $R-3$ 的圓台兩種形狀。肩厚按側壁，另試全部厚度均為 0.103 mm。按各面面積乘厚度之和選模，寫出可供同學重複的量度方案。",
+      "Use the means in Jiang Table 1 on page 91. In mm, total height is 120.6, cylindrical height 110.5, body diameter 66.1, lid diameter 60.1, shoulder height 10.1, wall thickness 0.103, lid 0.306 and base 0.300. Capacity is 364.8 cubic centimetres. Estimate volume from the outer dimensions and explain the discrepancy. Design thin shells of the stated capacity with base radius $R=28.0,28.1,\\ldots,36.0$ mm, total height 105 to 140 mm and lid radius at least 28 mm. Compare a cylinder with a cylinder topped by a 10.1 mm frustum of lid radius $R-3$. Use wall thickness on the shoulder, then try 0.103 mm everywhere. Minimize area times thickness summed over faces. Give a repeatable measurement plan."
+    ],
+    "hint": [
+      "將容量換成立方毫米。圓台側面積是 $\\pi(R+a)\\sqrt{(R-a)^2+t^2}$。分清量得的外輪廓和理想化內部容積。",
+      "Convert capacity to cubic millimetres. Frustum lateral area is $\\pi(R+a)\\sqrt{(R-a)^2+t^2}$. Distinguish an external profile from idealized internal capacity."
+    ]
+  }
+]

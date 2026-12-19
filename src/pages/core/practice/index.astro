@@ -19,7 +19,7 @@ const mapped=units.filter(u=>groups.some(t=>t.unit===u.id))
 <output id="total" aria-live="polite"></output>
 </div>
 <div class="list">{groups.map(t=><a class="item" href={practicePath(t)} style={palette(Number(t.unit.split('.')[0])-1)}
-data-unit={t.unit} data-type={t.type} data-terms={[t,...t.parts].flatMap(s=>[s.id,...s.prompt]).concat(t.notebook?['Jupyter Notebook']:[]).join(' ')}>
+data-unit={t.unit} data-type={t.type} data-terms={[t,...t.parts].flatMap(s=>[s.id,...s.prompt]).concat(t.notebook?['Jupyter Notebook',...t.labTitle]:[]).join(' ')}>
 <div class="meta"><b>{t.id}</b><span>{kinds[t.type]}</span><span>{t.unit}　/　{t.parts.length} 分題 · parts</span>{t.notebook&&<span>附實驗檔 · Jupyter</span>}</div>
 <div><span set:html={fmt(t.prompt[0].split('。')[0]+'。')}/><small lang="en" set:html={fmt(t.prompt[1].split(/\. /)[0].replace(/\.$/,'')+'.')}/></div>
 <strong>→</strong></a>)}</div>

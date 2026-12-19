@@ -1,0 +1,296 @@
+[
+  {
+    "id": "J-03.T-Q01",
+    "parent": null,
+    "unit": "5.3",
+    "type": "open",
+    "prompt": [
+      "美術社的模擬遊戲今天有 60 款貼圖。等 $t$ 天才一次推出，每天多完成 $b$ 款，每款價值由 18 點起每天減 $d$ 點，每天另耗 12 點。只考慮第 0 至 21 天的整數日，假設全部採用。先以 $b=6,d=0.5$ 最大化淨得點，再對 $b=5,6,7$ 及 $d=0.4,0.5,0.6$ 的九種組合求最佳日，保留並列。若須事前定日並要令最壞淨得點最高，會否改期？說明兩種準則的取捨。",
+      "In an art club simulation 60 stickers are ready today. Waiting $t$ days before a single release adds $b$ designs per day. Value per design starts at 18 points and falls by $d$ per day. Waiting costs another 12 points daily. Choose a whole day from 0 to 21 assuming full uptake. Maximise net points for $b=6,d=0.5$, then find every best day including ties for the nine pairs $b=5,6,7$ and $d=0.4,0.5,0.6$. If the day must be fixed in advance to maximise the worst net score, does it change? Explain the trade-off."
+    ],
+    "hint": [
+      "把數量乘每款價值再扣等候成本。可配平方找頂點，再試相鄰整數和端點。最壞情境要在同一個決定下比較。",
+      "Multiply quantity by value per design, then subtract waiting cost. Complete the square and check neighbouring integers and endpoints. Compare scenarios at the same chosen day."
+    ]
+  },
+  {
+    "id": "J-03.T-Q02",
+    "parent": null,
+    "unit": "9.2",
+    "type": "practice",
+    "prompt": [
+      "校慶展覽有甲、乙、丙三站。九節排練全部用完，每節只給一站，三站得分獨立。每列按分得 0 至 9 節依次列出預計分數。甲為 (28,46,60,70,78,84,88,91,93,94)，乙為 (35,43,49,54,58,61,63,65,66,67)，丙為 (51,71,85,92,96,98,99,99,99,99)。兩種要求下都要列出所有最佳分配、各站分數及總分，並解釋為何沒有遺漏。",
+      "The fair has stations A, B and C. Use all nine rehearsal slots, one station per slot. Station scores are independent. Scores for 0 through 9 slots are A (28,46,60,70,78,84,88,91,93,94), B (35,43,49,54,58,61,63,65,66,67), C (51,71,85,92,96,98,99,99,99,99). Under both requirements list all optimal allocations, station scores and totals. Explain why the search is complete."
+    ],
+    "hint": [
+      "把每站連續兩個分數相減。另可先選前兩站節數，再由總數反推第三站。",
+      "Take adjacent score differences in each row. Alternatively choose the first two allocations and recover the third from the total."
+    ]
+  },
+  {
+    "id": "J-03.T-Q02-P01",
+    "parent": "J-03.T-Q02",
+    "unit": "9.2",
+    "type": "practice",
+    "prompt": [
+      "不設各站最低分。可否只按新增一節的得分由高至低安排？用這份數表解釋，並求所有最佳分配。",
+      "There is no station minimum. Can you assign slots by descending marginal score for this table? Justify the method and find all best allocations."
+    ],
+    "hint": [
+      "後一節的增量必須連同之前各節才可取得。留意最後一節有否同分選項。",
+      "Later gains require earlier slots at that station. Check ties at the final choice."
+    ]
+  },
+  {
+    "id": "J-03.T-Q02-P02",
+    "parent": "J-03.T-Q02",
+    "unit": "9.2",
+    "type": "practice",
+    "prompt": [
+      "各站都須至少 60 分，其他條件不變。求所有最佳分配及其總分相對無門檻方案的代價。",
+      "Each station must score at least 60. With all else unchanged, find all optimal allocations and the cost of this requirement in total score."
+    ],
+    "hint": [
+      "各站先達最低分，再分餘下時段。用原來的逐站分數重查。",
+      "Meet the three minima first, then allocate the remaining slots. Recheck with the original score rows."
+    ]
+  },
+  {
+    "id": "J-03.T-Q03",
+    "parent": null,
+    "unit": "5.3",
+    "type": "comprehensive",
+    "prompt": [
+      "模擬展車沿正 $x$ 方向勻速行 600 米，速度 $0.8\\le v\\le4$ 米每秒。車是高 $h=1.2$、橫寬 $w=0.6$、前後長 $l=0.3$ 米的長方體，底面不接水。均勻雨滴速率 $U=5$ 米每秒，與雨線垂直的靜止面每小時收 15 毫米水深。忽略反彈、遮擋與流失。比較均勻沾水和相對速度兩模型。四個指定情境為直落、迎面偏 30 度、背後偏 30 度及第 4 問的側雨。若出發前必須選一個速度，使最壞收水量最少，如何選？提交雙語短論文、速度圖及可重跑資料，另測背後偏 5 度及 60 度。",
+      "A simulated exhibit cart moves 600 m along positive $x$ at constant $0.8\\le v\\le4$ m/s. The box is $h=1.2$ m high, $w=0.6$ m across and $l=0.3$ m front to back. Its base stays dry. Uniform drops travel at $U=5$ m/s. A stationary surface perpendicular to the stream receives 15 mm of water depth per hour. Ignore splash, shielding and runoff. Compare uniform wetting with a relative-speed model. The four planning cases are vertical, 30 degrees from ahead, 30 degrees from behind and the crosswind in part 4. Which single speed minimises worst-case collection if chosen before departure? Submit a bilingual short paper, speed graph and reproducible data. Also test 5 and 60 degrees from behind."
+    ],
+    "hint": [
+      "一立方米為 1000 公升。先把每小時水深轉成米每秒，再按垂直於各面的相對速度調整。每對相反面只會有一面迎雨。",
+      "One cubic metre is 1000 litres. Convert depth per hour to metres per second, then scale by the relative speed normal to each face. Only one face of an opposing pair receives incoming drops."
+    ]
+  },
+  {
+    "id": "J-03.T-Q03-P01",
+    "parent": "J-03.T-Q03",
+    "unit": "5.3",
+    "type": "practice",
+    "prompt": [
+      "粗略模型假設頂面及四壁每平方米都收到題給水深。以最大速度計算時間和總公升數。說明這個模型會忽略哪個方向效應。",
+      "A rough model applies the stated depth to every square metre of roof and all four walls. At maximum speed find the duration and total litres. What directional effect is missing?"
+    ],
+    "hint": [
+      "把頂、前後、左右三組面積分開寫，時間用小時。",
+      "Separate the roof, front and back, and sides. Express time in hours."
+    ]
+  },
+  {
+    "id": "J-03.T-Q03-P02",
+    "parent": "J-03.T-Q03",
+    "unit": "5.3",
+    "type": "practice",
+    "prompt": [
+      "雨線在行進方向的鉛直平面內，與向下鉛直線夾角為 $\\theta$。建立頂面與迎面收水量之和，判斷最佳速度，計算直落及迎面偏 30 度時的最少公升數。",
+      "Rain travels in the vertical plane of motion at angle $\\theta$ from downward vertical. Model the roof and front contributions, find the best speed and evaluate minimum litres for vertical rain and a 30-degree headwind."
+    ],
+    "hint": [
+      "迎面時水平分量與車速方向相反。把體積寫成常數項加上一個除以速度的項。",
+      "The horizontal component opposes the cart. Express volume as a constant plus a term divided by speed."
+    ]
+  },
+  {
+    "id": "J-03.T-Q03-P03",
+    "parent": "J-03.T-Q03",
+    "unit": "5.3",
+    "type": "practice",
+    "prompt": [
+      "雨與車同向，偏離向下鉛直 $\\alpha$。畫出背後偏 5、30、60 度時總公升數對速度的曲線，找各自最小值。指出何時應配合雨滴的水平速度，何時要選速度邊界，並處理恰好打和的情況。",
+      "With rain moving in the same direction at angle $\\alpha$ from downward vertical, plot litres against speed for 5, 30 and 60 degrees. Find each minimum. Explain when to match the horizontal drop speed, when a boundary wins and what happens in a tie."
+    ],
+    "hint": [
+      "車比雨快與比雨慢時，接水面會交換。比較水平速度兩側的兩條式。",
+      "The exposed wall changes when the cart overtakes the rain. Compare expressions on the two sides of the horizontal speed."
+    ]
+  },
+  {
+    "id": "J-03.T-Q03-P04",
+    "parent": "J-03.T-Q03",
+    "unit": "5.3",
+    "type": "practice",
+    "prompt": [
+      "用雨滴沿車前、向右、向下的速度分量 $(u_x,u_y,u_z)$ 表示通式。試 $(2,3,\\sqrt{12})$ 米每秒，說明加入側壁後如何選速，再完成母題的四情境比較。",
+      "Express a general formula using drop velocity components $(u_x,u_y,u_z)$ along forward, right and downward directions. Test $(2,3,\\sqrt{12})$ m/s, explain the speed choice after adding side exposure and complete the four-case comparison."
+    ],
+    "hint": [
+      "分清前壁與側壁的面積。先驗證三個分量合成的速率。",
+      "Distinguish the front and side areas. Check the magnitude of the velocity vector first."
+    ]
+  },
+  {
+    "id": "J-03.T-Q04",
+    "parent": null,
+    "unit": "5.3",
+    "type": "open",
+    "prompt": [
+      "校慶兩個展區爭取固定的 100 點觀眾價值。乙用 9 點宣傳，甲可用 $0\\le x\\le30$ 點。甲佔宣傳的比例 $t=x/(x+9)$。兩區都以同一規則把宣傳比例換成觀眾份額。比較 $f_1(t)=t$ 與 $f_2(t)=3t^2-2t^3$。甲淨得點為觀眾價值減宣傳支出。要分別找連續及整點的最佳支出，並指出可用甚麼觀察分辨兩模型。",
+      "Two fair exhibits compete for 100 points of audience value. B spends 9 points on promotion. A can spend $0\\le x\\le30$, giving promotion share $t=x/(x+9)$. Both booths use the same rule converting promotional share to audience share. Compare $f_1(t)=t$ with $f_2(t)=3t^2-2t^3$. A's net points equal audience value minus promotional cost. Find both continuous and whole-point optima. What observation could distinguish the rules?"
+    ],
+    "hint": [
+      "把觀眾份額與點數分開。比較模型時固定同一個乙方支出和同一個市場總值。",
+      "Keep fractions separate from points. Hold B’s expenditure and the total audience value fixed when comparing models."
+    ]
+  },
+  {
+    "id": "J-03.T-Q04-P01",
+    "parent": "J-03.T-Q04",
+    "unit": "5.3",
+    "type": "practice",
+    "prompt": [
+      "推導同一份額規則須滿足的互補條件，代入兩函數驗證非負、遞增及互補。在同一座標畫出兩曲線和中心點，解釋在宣傳比例四分之一時的差異。",
+      "Derive the complement condition on a common share rule. Check nonnegativity, monotonicity and complementarity for both functions. Draw both curves and their common centre on the same axes. Interpret their difference at one quarter of promotion."
+    ],
+    "hint": [
+      "另一方的比例是 $1-t$。可比較對稱位置的函數值。",
+      "The other share input is $1-t$. Compare values at reflected positions."
+    ]
+  },
+  {
+    "id": "J-03.T-Q04-P02",
+    "parent": "J-03.T-Q04",
+    "unit": "5.3",
+    "type": "practice",
+    "prompt": [
+      "固定乙方支出，寫出兩個淨得點函數。以收益曲線和斜率為一的直線作圖求解，另用斜率或差分驗算。檢查全部內部候選點和兩端，再核對整點支出。",
+      "With B fixed, write both net functions. Solve graphically with the revenue curves and lines of slope one. Check by slopes or differences. Examine every interior candidate and both boundaries, then verify whole-point spending."
+    ],
+    "hint": [
+      "把斜率一的直線向上移，找仍碰到收益曲線的最高位置。相切的點未必是最高位置。",
+      "Slide a line of slope one upwards until its last contact with revenue. A tangent need not give that highest position."
+    ]
+  },
+  {
+    "id": "J-03.T-Q05",
+    "parent": null,
+    "unit": "5.3",
+    "type": "practice",
+    "prompt": [
+      "一個模擬機械偶勻速前進，總質量 $M=2$ 千克，一支擺臂質量 $m=0.4$ 千克、長 $L=0.5$ 米。取 $g=10$ 米每平方秒、速度 $v=0.4$ 米每秒。每秒 $n$ 步，$1.5\\le n\\le6$，步長 $s=v/n$。每步抬起整體一次，另啟動一支擺臂一次，落下不回收能量。比較抬起功率加擺動功率在兩種質量分布下的最小值。這是玩具的理想化模型。",
+      "A simulated walking puppet travels steadily with total mass $M=2$ kg. One swinging link has mass $m=0.4$ kg and length $L=0.5$ m. Set $g=10$ m/s² and speed $v=0.4$ m/s. Cadence $n$ is between 1.5 and 6 steps per second, with step length $s=v/n$. Each step raises the system once and starts one swinging link once, without energy recovery. Compare minimum total lifting and swinging power for two mass distributions in this ideal toy model."
+    ],
+    "hint": [
+      "功率是每步所需能量乘每秒步數。兩案使用同一速度和步頻範圍。",
+      "Power equals energy per step times steps per second. Keep the speed and feasible cadence range fixed."
+    ]
+  },
+  {
+    "id": "J-03.T-Q05-P01",
+    "parent": "J-03.T-Q05",
+    "unit": "5.3",
+    "type": "practice",
+    "prompt": [
+      "支撐臂由斜轉直，斜時水平投影為 $s/2$。由直角三角形求抬升高度 $\\delta$，以有理化解釋短步時為何可近似用 $s^2/(8L)$。用最長一步檢查相對誤差，以精確值為分母。",
+      "A supporting link rotates from inclined to upright. Its initial horizontal projection is $s/2$. Find the lift $\\delta$ by a right triangle. Rationalise the difference to explain the short-step approximation $s^2/(8L)$. Check relative error at the longest step using exact lift as denominator."
+    ],
+    "hint": [
+      "把兩個長度的差乘除以它們的和。步長最大時，步頻取哪端？",
+      "Multiply and divide the length difference by the corresponding sum. Which endpoint gives the longest step?"
+    ]
+  },
+  {
+    "id": "J-03.T-Q05-P02",
+    "parent": "J-03.T-Q05",
+    "unit": "5.3",
+    "type": "practice",
+    "prompt": [
+      "均勻細臂繞一端轉動，轉動慣量 $I=mL^2/3$，角速度 $\\omega=v/L$。每步須提供動能 $I\\omega^2/2$。求每秒擺動功率，先以 $s,v$ 表示，再改用 $n,v$。",
+      "A uniform link rotates about one end with moment of inertia $I=mL^2/3$ and angular speed $\\omega=v/L$. Each step needs kinetic energy $I\\omega^2/2$. Express swinging power first in $s,v$ and then in $n,v$."
+    ],
+    "hint": [
+      "先消去臂長，再乘啟動次數。",
+      "Cancel the length before counting starts per second."
+    ]
+  },
+  {
+    "id": "J-03.T-Q05-P03",
+    "parent": "J-03.T-Q05",
+    "unit": "5.3",
+    "type": "practice",
+    "prompt": [
+      "沿用第 1 問近似，每步抬升能量 $Mg\\delta$。求均勻擺臂下的總功率，推導不受步頻上限限制的最佳值，再求可用範圍內的最佳步頻及瓦數。解釋限制的作用。",
+      "With the approximation from part 1 and lifting energy $Mg\\delta$ per step, derive total power for the uniform link. Find its unrestricted optimum and the best feasible cadence and watts. Interpret the constraint."
+    ],
+    "hint": [
+      "把式子化成 $An+B/n$。利用兩個平方根之差的平方或比較相鄰試值。",
+      "Put the expression in the form $An+B/n$. Use a squared difference or compare nearby trials."
+    ]
+  },
+  {
+    "id": "J-03.T-Q05-P04",
+    "parent": "J-03.T-Q05",
+    "unit": "5.3",
+    "type": "practice",
+    "prompt": [
+      "若同一質量集中在末端，每步擺動能量改為 $mv^2/2$。重算無限制和受限的最佳步頻、功率及步長。兩案用精確抬升高度覆核各自所選步頻的功率，討論怎樣分辨模型。",
+      "Concentrating the same mass at the tip changes swing energy per step to $mv^2/2$. Recalculate free and constrained optima, power and step length. Recheck power at both models’ chosen cadences using exact lift. How could one distinguish the models?"
+    ],
+    "hint": [
+      "只改擺動能量。精確高度覆核時先固定所選步頻。",
+      "Change only the swing energy. Hold the chosen cadence fixed when checking the exact lift."
+    ]
+  },
+  {
+    "id": "J-03.T-Q06",
+    "parent": null,
+    "unit": "5.3",
+    "type": "comprehensive",
+    "prompt": [
+      "校園模擬展館的滑車要由 A 到同高且相隔 60 米的 B。比較水平直接驅動，與先升至 C 再滑降至 B。上坡與水平夾角為 $\\beta$，$0<\\beta\\le70^\\circ$，下坡角 $\\alpha$ 滿足 $\\tan\\alpha=1/4$。沿各段等速，有效向下力 $W=12$ 牛頓。滑降不開動馬達，重力沿斜坡的分量剛好克服滑降阻力 $R$。啟動馬達行駛的阻力無論平路或上坡皆為 $kR$。忽略轉角損耗，先不設頂高，再設 C 高出 A 最多 12 米。若選折線另耗 40 焦耳切換，會否改變建議？交雙語短論文、角度圖、數表與可重跑程式。",
+      "A simulated exhibit trolley must travel from A to B, 60 m apart at the same height. Compare powered level travel with climbing to C then gliding down to B. The climb makes angle $0<\\beta\\le70^\\circ$ to the horizontal. The descent angle satisfies $\\tan\\alpha=1/4$. Speed is constant along each segment. Effective downward force is $W=12$ N. On descent the motor is off and the downslope component exactly balances glide resistance $R$. Resistance during powered level or uphill travel is $kR$. Ignore turning losses. Optimise first without a ceiling and then with C at most 12 m above A. Would an additional 40 J switching cost for the broken route change the choice? Submit a bilingual short paper, angle plot, tables and rerunnable code."
+    ],
+    "hint": [
+      "先比較做功而非只比較距離。兩個路段的垂直高度相同。平路是獨立選項，不付折線切換費。",
+      "Compare work as well as distance. The two inclined segments share a vertical height. Treat level travel separately without a switching fee."
+    ]
+  },
+  {
+    "id": "J-03.T-Q06-P01",
+    "parent": "J-03.T-Q06",
+    "unit": "5.3",
+    "type": "practice",
+    "prompt": [
+      "列出滑降阻力、等速上坡所需驅動力及水平驅動力。解釋為何滑降有阻力卻沒有馬達做功。",
+      "Find the glide resistance and the drive forces required uphill and on the level. Explain why descent has resistance but requires no motor work."
+    ],
+    "hint": [
+      "重力沿坡的分量在上坡時妨礙前進。",
+      "The weight component along the uphill slope opposes motion."
+    ]
+  },
+  {
+    "id": "J-03.T-Q06-P02",
+    "parent": "J-03.T-Q06",
+    "unit": "5.3",
+    "type": "practice",
+    "prompt": [
+      "以 $H$ 記 C 高出 A 的高度。由三角形求 $AC/AB$ 和 $H$，再證明未計切換費的折線與直線馬達能耗比為 $(k\\sin\\alpha+\\sin\\beta)/(k\\sin(\\alpha+\\beta))$。",
+      "Write $H$ for the rise to C. Use triangle geometry to obtain $AC/AB$ and $H$. Prove that before switching costs, motor work on the broken route divided by that on the level is $(k\\sin\\alpha+\\sin\\beta)/(k\\sin(\\alpha+\\beta))$."
+    ],
+    "hint": [
+      "把兩段水平投影相加。馬達力沿路段方向，做功為力乘該段長度。",
+      "Sum the two horizontal projections. The drive acts along the path, so its work is force times segment length."
+    ]
+  },
+  {
+    "id": "J-03.T-Q06-P03",
+    "parent": "J-03.T-Q06",
+    "unit": "5.3",
+    "type": "practice",
+    "prompt": [
+      "依次取 $k=1.25,2,4$，固定 $\\alpha$，求兩種高度限制下的最佳上坡角、折線能耗及相對平路節省量。比較額外切換費 40 焦耳前後的決策。以解析或區間論證核對數值搜尋。",
+      "For $k=1.25,2,4$ in turn, keep $\\alpha$ fixed. Find the best climb angle, broken-route work and saving versus level travel with and without the ceiling. Compare decisions before and after the extra 40 J fee. Support the numerical search with an analytic or interval argument."
+    ],
+    "hint": [
+      "令 $\\gamma=\\alpha+\\beta$。嘗試把比值改寫成常數加上 $(k-\\cos\\gamma)/\\sin\\gamma$ 的正倍數，再比較可行角度。",
+      "Set $\\gamma=\\alpha+\\beta$. Try rewriting the ratio as a constant plus a positive multiple of $(k-\\cos\\gamma)/\\sin\\gamma$, then check feasible angles."
+    ]
+  }
+]

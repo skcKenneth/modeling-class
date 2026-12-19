@@ -28,7 +28,17 @@ export const groups=tasks.filter(t=>!t.parent)
  .sort((a,b)=>order.compare(bookKey(a),bookKey(b)))
  .map(t=>{
    const file='foundation/practice/'+t.id+'.ipynb'
-   return {...t,parts:descendants(t),notebook:existsSync('public/'+file)?url(file):null}
+   const entry={...t,parts:descendants(t),notebook:null}
+   if(!existsSync('public/'+file))return entry
+   const doc=JSON.parse(readFileSync('public/'+file,'utf8'))
+   const meta=doc.metadata.modeling
+   const code=doc.cells.filter(c=>c.cell_type==='code')
+   const src=doc.cells[0].source
+   const title=(Array.isArray(src)?src.join(''):src).match(/^# (.+)\r?\n### (.+)$/m)
+   if(meta?.unit!==t.unit||meta.exercise!==t.id||!title||!code.length||
+      code.some(c=>c.execution_count!==null||c.outputs?.length!==0))
+     throw Error('Check notebook title, unit, exercise and outputs for '+t.id)
+   return {...entry,notebook:url(file),labTitle:title.slice(1)}
  })
 if(groups.reduce((n,t)=>n+1+t.parts.length,0)!==tasks.length)throw Error('Detached practice components')
 export const practicePath=t=>url('core/practice/'+t.id+'/')

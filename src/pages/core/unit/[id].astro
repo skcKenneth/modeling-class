@@ -2,12 +2,13 @@
 import Shell from '../../../components/Shell.astro'
 import Pair from '../../../components/Pair.astro'
 import Revisit from '../../../components/Revisit.astro'
-import {groups,practiceUnit} from '../../../lib/practice.mjs'
+import {groups,practicePath,practiceUnit} from '../../../lib/practice.mjs'
 import {url,link,lessons} from '../../../lib/course.mjs'
 import {byUnit,available,refs,legacyItems,chapters,taskNames,tasks,keyFor,unitPath,handouts} from '../../../lib/foundation.mjs'
 import '../../../styles/foundation.css'
 export function getStaticPaths(){return available.map(u=>({params:{id:u.id}}))}
 const id=Astro.params.id,l=byUnit[id],pos=available.findIndex(u=>u.id===id)
+const extraLabs=groups.filter(t=>t.unit===id&&t.notebook)
 const unit=available[pos],ch=chapters[unit.chapter-1],all=tasks(l),n=l.concepts.length
 const links=legacyItems(id),readings=refs.filter(r=>r.unit===id)
 const lessonKey=keyFor(id)
@@ -67,6 +68,10 @@ const labels=['模型與假設 · Model & assumptions','初稿或預測 · First
 <section id="lab" class="panel" hidden>
 <h2>實驗與紀錄 <small>Experiment and record</small></h2>
 <Pair pair={l.lab}/>
+{extraLabs.map(t=><aside class="practice-lab">
+ <a href={practicePath(t)}>{t.labTitle[0]}<small lang="en">{t.labTitle[1]}</small></a>
+ <a download={t.id+'.ipynb'} href={t.notebook}>Jupyter Notebook ↓<small>{t.id}</small></a>
+</aside>)}
 <label class="pick-task">選擇練習 · Choose a task　<select id="task-selector">
  <option value="">例題 · Worked examples</option>
  {all.map(t=><option value={t.id}>{t.id} · {taskNames[t.type].join(' / ')}</option>)}
