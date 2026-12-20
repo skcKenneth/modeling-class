@@ -6,8 +6,8 @@
       "Reading past contests and choosing a problem"
     ],
     "lead": [
-      "Giordano 附錄 A 的 2012 年賽題，一題要求估計葉片質量並研究形態，另一題要安排河道旅次並減少相遇。若只拿到一張營地表和幾張無比例尺的樹照，你會選哪題？本章新增資料均屬模擬。",
-      "Two 2012 contest problems in Giordano’s Appendix A concern estimating leaf mass and shape, and scheduling river trips with fewer encounters. Which would you choose with a campsite table and a few unscaled tree photos? All new chapter data are synthetic."
+      "學校戶外考察有兩項任務。生態組想估計葉片質量和形態，活動組想安排河道旅次，減少隊伍相遇。你只有一張營地表和幾張沒有比例尺的樹照。先選哪項任務？哪一筆新資料會令你改選？本課採用模擬資料。",
+      "A field trip team needs estimates of leaf mass and shape and a river schedule with fewer encounters. You have a campsite table and several tree photos without a scale. Which task would you take? What new evidence could change your choice? The data here are simulated."
     ],
     "explore": [
       "各人先寫一張選題卡，列出決策者、可改變量、不可違反的限制、可用資料和第一個能查錯的小例。交換卡片後，另一人只讀卡片，試說出甚麼新證據會令你改選。",
@@ -145,8 +145,8 @@
     ],
     "capstone": {
       "prompt": [
-        "改編 2012 河道露營賽題。第 1 至 6 日每日最多開一團，首日已定划艇 P。P 依次宿 A、B、C 三晚，快艇 M 宿 B、C 兩晚，均從出發當晚起算，翌日離開末營。每營每晚限一團。各團活動日包括出發至離開日。比較只求最多旅次與接觸對日上限 5 的方案，同旅次先取接觸較少者。列可增加團數、具體日程、驗證圖及給管理者的備忘。上限收緊至 4 再決策。",
-        "Adapt the 2012 river camping contest. Launch at most one group per day on days 1–6, with a paddle trip P fixed on day 1. P camps at A, B, C for three nights in order. Motor trip M camps at B, C for two. Camping begins on launch night and exit is the day after the last night. Each site holds one group per night. Count active days inclusively from launch to exit. Compare maximum trips alone with a cap of 5 contact pair-days. Break count ties by fewer contacts. Give additional trips, schedules, a checking plot and a manager memo. Reassess at cap 4."
+        "為學校設計河道露營日程。第 1 至 6 日每日最多開一團，首日已定划艇 P。P 依次宿 A、B、C 三晚，快艇 M 宿 B、C 兩晚，均從出發當晚起算，翌日離開末營。每營每晚限一團。各團活動日包括出發至離開日。比較只求最多旅次與接觸對日上限 5 的方案，同旅次先取接觸較少者。列可增加團數、具體日程、驗證圖及給管理者的備忘。上限收緊至 4 再決策。",
+        "Plan a river camp for the school. Launch at most one group per day on days 1–6, with a paddle trip P fixed on day 1. P camps at A, B, C for three nights in order. Motor trip M camps at B, C for two. Camping begins on launch night and exit is the day after the last night. Each site holds one group per night. Count active days inclusively from launch to exit. Compare maximum trips alone with a cap of 5 contact pair-days. Break count ties by fewer contacts. Give additional trips, schedules, a checking plot and a manager memo. Reassess at cap 4."
       ],
       "hint": [
         "出發日限制只管開團。最後一團的營夜及離開日也要列入。",

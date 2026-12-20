@@ -1,7 +1,7 @@
 ---
 import Shell from '../../../components/Shell.astro'
 import {url,palette,fmt} from '../../../lib/course.mjs'
-import {groups,kinds,practicePath} from '../../../lib/practice.mjs'
+import {groups,chaptersOnly,chapterParts,kinds,practicePath} from '../../../lib/practice.mjs'
 import {units} from '../../../lib/foundation.mjs'
 import '../../../styles/foundation.css'
 const mapped=units.filter(u=>groups.some(t=>t.unit===u.id))
@@ -9,7 +9,13 @@ const mapped=units.filter(u=>groups.some(t=>t.unit===u.id))
 <Shell title="課本改編題 · Textbook practice">
 <div class="crumb"><a href={url('core/')}>← 共同基礎 · Foundations</a><a href={url('core/books/')}>按書找課 · Book index ↗</a></div>
 <h1>課本改編題<small lang="en">Textbook practice</small></h1>
-<p>先揀一組，記下初稿，再按需要揭開提示。每組沿用一個原書題號，分題和修訂都算在同一組內。題庫逐節補充。<small lang="en">Choose a problem and make a first attempt before opening hints. Each group corresponds to one textbook problem, including its parts and revisions. More sections are in preparation.</small></p>
+<p>正文共 {chaptersOnly.length} 組改編題，另列 {chapterParts} 個分題。先寫下假設，再按需要揭開提示。分題和修訂都保留在同一組內。<small lang="en">The main chapters contain {chaptersOnly.length} problems with {chapterParts} listed parts. Write down your assumptions before opening hints. Parts and revisions stay with the same problem.</small></p>
+<label class="scope">題庫範圍 · Collection
+<select id="collection">
+ <option value="main">課本正文 · Main chapters ({chaptersOnly.length})</option>
+ <option value="archive">選讀附錄 · Optional archive ({groups.length-chaptersOnly.length})</option>
+ <option value="all">全部 · All ({groups.length})</option>
+</select></label>
 <div class="filters">
 <label class="search">⌕ <input type="search" id="find" placeholder="題號、主題 · ID or topic" aria-label="搜尋題庫 Search problems"/></label>
 <select id="unit" aria-label="課次 Lesson"><option value="">所有課次 · All lessons</option>
@@ -18,15 +24,19 @@ const mapped=units.filter(u=>groups.some(t=>t.unit===u.id))
 {Object.entries(kinds).filter(([k])=>groups.some(t=>t.type===k)).map(([k,v])=><option value={k}>{v}</option>)}</select>
 <output id="total" aria-live="polite"></output>
 </div>
-<div class="list">{groups.map(t=><a class="item" href={practicePath(t)} style={palette(Number(t.unit.split('.')[0])-1)}
+<div class="list">{groups.map(t=><a class="item" hidden={t.appendix} data-collection={t.appendix?'archive':'main'} href={practicePath(t)} style={palette(Number(t.unit.split('.')[0])-1)}
 data-unit={t.unit} data-type={t.type} data-ids={[t,...t.parts].map(s=>s.id.toLowerCase()).join(' ')}
 data-terms={[t,...t.parts].flatMap(s=>[s.id,...s.prompt]).concat(t.notebook?['Jupyter Notebook',...t.labTitle]:[]).join(' ')}>
 <div class="meta"><b>{t.id}</b><span>{kinds[t.type]}</span><span>{t.unit}　/　{t.parts.length} 分題 · parts</span>{t.notebook&&<span>附實驗檔 · Jupyter</span>}</div>
 <div><span set:html={fmt(t.prompt[0].split('。')[0]+'。')}/><small lang="en" set:html={fmt(t.prompt[1].split(/\. /)[0].replace(/\.$/,'')+'.')}/></div>
 <strong>→</strong></a>)}</div>
-<p id="empty" hidden>未找到題組，試下清除篩選。<small lang="en">No match. Try clearing the filters.</small></p>
+<p id="empty" hidden>此範圍沒有符合的題組。<small lang="en">No matching problems in this collection.</small></p>
+<button id="reset-filters">清除篩選，返回正文 · Reset to main chapters</button>
 </Shell>
 <style>
+.scope{display:flex;gap:.5rem 1rem;flex-wrap:wrap;align-items:center}
+.scope select{max-width:100%;background:white;font:inherit;color:inherit;padding:.45rem;border:1px solid var(--line)}
+.item[hidden]{display:none}
 .item{display:grid;grid-template-columns:14rem 1fr 2rem;gap:1rem;padding:1.4rem 0;border-top:1px solid var(--line);color:var(--ink)}
 .meta{display:grid;align-content:start;gap:.2rem;font-size:.91rem}
 .item strong{align-self:center}
@@ -37,27 +47,53 @@ data-terms={[t,...t.parts].flatMap(s=>[s.id,...s.prompt]).concat(t.notebook?['Ju
 <script is:inline>
 const q=document.getElementById('find'), unit=document.getElementById('unit'), kind=document.getElementById('kind')
 const params=new URLSearchParams(location.search)
+const scope=document.getElementById('collection')
 q.value=params.get('q')||''
 unit.value=params.get('unit')||''
 kind.value=params.get('kind')||''
+const rows=[...document.querySelectorAll('.item')]
+const preset=params.get('collection')
+scope.value=['main','archive','all'].includes(preset)?preset:
+ (/^g5-[a-z]/i.test(q.value.trim())||unit.value&&!rows.some(el=>el.dataset.unit===unit.value&&el.dataset.collection==='main')?'archive':'main')
 function filter(){
  let count=0
  const needle=q.value.toLowerCase().trim()
  // A problem can cite a different chapter in its prompt. ID searches use the assigned numbers.
  const byId=/^(g5|j)-[a-z0-9.-]*$/.test(needle)
- for(const el of document.querySelectorAll('.item')){
+ for(const el of rows){
   const d=el.dataset
-  const text=byId?d.ids:d.terms.toLowerCase()
-  el.hidden=!!((unit.value&&unit.value!==d.unit)||(kind.value&&kind.value!==d.type)||!text.includes(needle))
+  const matches=byId?d.ids.split(' ').some(id=>id.startsWith(needle)):d.terms.toLowerCase().includes(needle)
+  el.hidden=!!((scope.value!=='all'&&scope.value!==d.collection)||(unit.value&&unit.value!==d.unit)||(kind.value&&kind.value!==d.type)||!matches)
   if(!el.hidden)count++
  }
  document.getElementById('total').textContent=count+' 組 · problems'
  document.getElementById('empty').hidden=count>0
 }
-for(const field of [q,unit,kind])field.addEventListener('input',()=>{
- const query=new URLSearchParams({q:q.value,unit:unit.value,kind:kind.value})
+function sync(){
+ const query=new URLSearchParams({q:q.value,unit:unit.value,kind:kind.value,collection:scope.value})
  history.replaceState(null,'','?'+query)
  filter()
+}
+const offers=(id,value)=>rows.some(el=>el.dataset.unit===id&&(value==='all'||el.dataset.collection===value))
+scope.addEventListener('input',()=>{
+ if(unit.value&&!offers(unit.value,scope.value))unit.value=''
+ sync()
 })
+unit.addEventListener('input',()=>{
+ if(unit.value&&!offers(unit.value,scope.value))scope.value=offers(unit.value,'main')?'main':'archive'
+ sync()
+})
+kind.addEventListener('input',sync)
+q.addEventListener('input',()=>{
+ if(/^g5-[a-z]/i.test(q.value.trim())&&scope.value==='main')scope.value='archive'
+ if(/^(g5-\d|j-)/i.test(q.value.trim())&&scope.value==='archive')scope.value='main'
+ sync()
+})
+document.getElementById('reset-filters').onclick=()=>{
+ q.value=unit.value=kind.value=''
+ scope.value='main'
+ sync()
+ q.focus()
+}
 filter()
 </script>

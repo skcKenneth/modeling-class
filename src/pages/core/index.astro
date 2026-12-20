@@ -4,8 +4,9 @@ import List from '../../components/List.astro'
 import CoreDirectory from '../../components/CoreDirectory.astro'
 import {collections,url,opt} from '../../lib/course.mjs'
 import {available} from '../../lib/foundation.mjs'
-import {groups} from '../../lib/practice.mjs'
+import {groups,chaptersOnly} from '../../lib/practice.mjs'
 const notebookCount=1+available.length+groups.filter(t=>t.notebook).length
+const mainCount=1+available.length+chaptersOnly.filter(t=>t.notebook).length
 ---
 <Shell title="共同課程 · Core">
 <div class="heading" id="archive">
@@ -15,8 +16,11 @@ const notebookCount=1+available.length+groups.filter(t=>t.notebook).length
 <small lang="en">Continue with the original eight lessons and your saved drafts, or learn Python from scratch with bilingual notes, slides and labs.</small></p>
 <div class="actions">
  <a class="btn" href="#foundations">新版 {available.length} 課 · New course ↓</a>
- <a id="download-notebooks" download="modeling-notebooks.zip" href={url('foundation/modeling-notebooks.zip')}>下載 {notebookCount} 份實驗 · Jupyter ZIP ↓</a>
+ <a id="download-main" download="foundation-notebooks.zip" href={url('foundation/foundation-notebooks.zip')}>正文課程 {mainCount} 份實驗 · {mainCount} course notebooks ↓</a>
 </div>
+<details class="extra"><summary>另存含選讀附錄的舊版 · Optional archive with appendices</summary>
+ <a id="download-notebooks" download="modeling-notebooks.zip" href={url('foundation/modeling-notebooks.zip')}>下載 {notebookCount} 份實驗 · Jupyter ZIP ↓</a>
+</details>
 </div>
 <List items={collections.core}/>
 <CoreDirectory/>

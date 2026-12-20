@@ -4,7 +4,7 @@ import {readFileSync} from 'node:fs'
 const hash=bytes=>createHash('sha256').update(bytes).digest('hex')
 import {refs,old,units,chapters,available,content,tasks,keyFor,byUnit,unitPath,legacyItems} from '../src/lib/foundation.mjs'
 import {byId,colors,base} from '../src/lib/course.mjs'
-import {groups,practicePath,practiceBook,relatedGroups,trainingChapters} from '../src/lib/practice.mjs'
+import {groups,chaptersOnly,chapterParts,practicePath,practiceBook,relatedGroups,trainingChapters} from '../src/lib/practice.mjs'
 
 const sizes={G:[4,5,4,4,5,3,6,5,4,7,7,5,4,5,5],J:[8,10,9,8,10,9,8,9,8,6]}
 const distinct=(xs,label)=>assert.equal(new Set(xs).size,xs.length,'Duplicate '+label)
@@ -123,6 +123,14 @@ export async function checkFoundation({get,pair,py,record}){
  distinct([...bankIds,...taskIds],'student exercise ID')
  totals.textbookProblems=groups.length
  totals.textbookParts=bankIds.length-groups.length
+ totals.chapterProblems=chaptersOnly.length
+ totals.chapterParts=chapterParts
+ totals.chapterNotebooks=1+totals.units+chaptersOnly.filter(t=>t.notebook).length
+ assert.deepEqual([totals.chapterProblems,totals.chapterParts,totals.chapterNotebooks],[970,651,253])
+ assert.equal(indexed.size,chaptersOnly.length)
+ assert(archiveCount(bank,'main')===totals.chapterProblems&&archiveCount(bank,'archive')===groups.length-totals.chapterProblems)
+ function archiveCount(html,scope){return html.split('data-collection="'+scope+'"').length-1}
+ assert.equal(hash(get('core/arrivals.html')),hash(readFileSync('public/core/arrivals.html')))
  console.log('Foundation checks',totals)
  return {...totals,planned:ids.length,sourceSections:refs.length,legacyLinks:Object.keys(old).length}
 }

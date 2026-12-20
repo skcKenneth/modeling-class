@@ -32,3 +32,8 @@ with ZipFile(archive) as z:
 page = (root / 'dist' / 'core' / 'index.html').read_text(encoding='utf-8')
 assert 'foundation/modeling-notebooks.zip' in page and f'下載 {len(labs)} 份實驗' in page
 print(len(labs), 'clean notebooks and guide links checked', sha256(archive.read_bytes()).hexdigest())
+import runpy
+runpy.run_path(str(root/'scripts/chapter-notebooks.py'))
+chapters = assets/'foundation-notebooks.zip'
+assert chapters.read_bytes() == (root/'dist/foundation'/chapters.name).read_bytes()
+assert 'foundation/foundation-notebooks.zip' in page

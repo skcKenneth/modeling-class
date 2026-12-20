@@ -3,6 +3,8 @@ import asyncio
 import hashlib
 import json
 import os
+import platform
+from importlib.metadata import version
 from pathlib import Path
 import sys
 import tempfile
@@ -42,10 +44,16 @@ async def check(uid):
     images = [o for c in code for o in c.outputs if 'image/png' in o.get('data', {})]
     assert images, uid
     assert raw == path.read_bytes(), uid
+    print('Notebook SHA256', uid, hashlib.sha256(raw).hexdigest(), flush=True)
     print(uid, len(code), 'code cells,', len(images), 'plots', flush=True)
     return len(code)
 
 if __name__=='__main__':
+    if not __debug__:
+        raise RuntimeError('Validation requires assertions')
+    packages = ['nbclient', 'nbformat', 'ipykernel', 'matplotlib', 'numpy']
+    print('Runner', json.dumps(dict(python=platform.python_version(), system=platform.system(),
+          libraries={pkg:version(pkg) for pkg in packages}), sort_keys=True), flush=True)
     os.environ.setdefault('PYDEVD_DISABLE_FILE_VALIDATION','1')
     units = ['start'] + [l['id'] for p in sorted((root/'src/data/foundation').glob('??.json'))
                          for l in json.loads(p.read_bytes())]

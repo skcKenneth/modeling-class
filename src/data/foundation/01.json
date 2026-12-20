@@ -337,6 +337,22 @@
       [
         "把每分鐘到達人數加到舊隊伍，服務現場人數與容量兩者中較少的一個。沒用的服務機會不能存到下一分鐘。這是一個離散模型。若改研究水位，可能要表示連續的變化。選擇跟問題和量度精度有關。",
         "Add arrivals to the current queue. Serve the smaller of available people and capacity. Idle service cannot be banked. This model is discrete. A water level may instead call for continuous change. The question and measurement resolution guide the choice."
+      ],
+      [
+        "先問模型要做甚麼。圖書館想知道三分鐘後還有多少人在等，這是預測。若要在不增加總工時下選擇何時加開服務枱，便是優化。兩個問題都屬於服務系統，都可以用排隊模型。",
+        "Ask what the model is for. Predict how many readers will still be waiting after three minutes, or optimise when to open a second desk with fixed staff hours. Both questions concern a service system and can use a queueing model."
+      ],
+      [
+        "只比較總人數與總容量，是靜態分析。逐分鐘把未服務的人帶入下一分鐘，便是離散時間的動態模型。到達表已給定時，按規則計算的結果唯一，屬確定性模型。若每人隨機選擇到達時段，隊長便是隨機量。",
+        "Comparing total demand with total capacity is static. Carrying the queue into the next minute gives a discrete-time dynamic model. A fixed arrival schedule gives a deterministic result under our rules. When each reader picks an arrival time at random, the queue length is a random variable."
+      ],
+      [
+        "設服務前有 $n$ 人，該分鐘服務量是 $\\min(n,4)$。從兩人增至四人，服務量加倍。從四人增至八人，服務量不變。容量上限令關係分段線性，不能用一條直線涵蓋全程。",
+        "With $n$ people present, the desk serves $\\min(n,4)$ that minute. Doubling the queue from two to four doubles service. Doubling it again to eight leaves service unchanged. The capacity limit gives a piecewise linear relationship that a single line cannot describe."
+      ],
+      [
+        "再問你知道多少運作機制。知道規則和容量，可直接推算。知道規則但要用紀錄估計容量，是部分已知。只用過往輸入和輸出預測，內部過程可以當成黑箱。試指出哪些新觀測能分辨這三種做法。",
+        "How much of the mechanism is known? With a known rule and capacity, calculate directly. Estimating capacity from logs leaves a partly known mechanism. Predicting from past inputs and outputs alone treats the process as a black box. Which new observations would distinguish these approaches?"
       ]
     ],
     "proof": [

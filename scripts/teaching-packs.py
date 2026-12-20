@@ -118,7 +118,17 @@ def notes(l):
             raise ValueError(f'Missing worked analysis or program trace for {detail}')
     content=[]
     add=content.append
-    def head(z,e):add(cmd('Topic',escape(z),escape(e)))
+    # Reserve the first bilingual block with the heading when its opening
+    # statement or derivation is too tall for the standard heading allowance.
+    keep_with_first = {
+        'Mathematical development': {'12.3', '15.1'},
+        'Worked examples': {'8.3', '10.2', '10.3', '14.3'},
+        'Analysis and verification': {'7.3'},
+    }
+    def head(z,e):
+        if l['id'] in keep_with_first.get(e, ()):
+            add('\\Needspace{68mm}\n')
+        add(cmd('Topic',escape(z),escape(e)))
     head('問題與假設','Problem formulation')
     add(pair(l['lead']))
     add(r'\begin{center}\resizebox{.69\textwidth}{!}{'+figure(l)+r'}\end{center}'+'\n')

@@ -82,8 +82,8 @@ const umap={
 <div class="crumb"><a href={url('core/practice/')}>← 課本改編題 · Textbook practice</a>
 <a href={practiceUnit(t.unit)}>{t.unit}　同課練習 · Related problems</a></div>
 <div class="eyebrow">{t.id.startsWith('G')?'GIORDANO':'姜 · JIANG'}　/　{kinds[t.type]}
-{t.id.startsWith('G5-A-MCM-')&&<span>　/　附錄 A　{t.id.split('-')[3]} · Contest project</span>}
-{t.id.startsWith('G5-B.1-')?'　/　附錄 B.1 延伸 · Appendix B.1 extension':''}
+{t.id.startsWith('G5-A-MCM-')&&<span>　/　選讀附錄 A　{t.id.split('-')[3]} · Optional contest archive</span>}
+{t.id.startsWith('G5-B.1-')?'　/　選讀附錄 B.1 · Optional Appendix B.1':''}
 {(/^G5-(?:[89]|10|11|12|13|14|15)\./.test(t.id))&&(/^G5-(?:8\.5|10\.[245]|11\.2|12\.[24]|13\.4|14\.[34]|15\.[1245])-/.test(t.id)?'　/　延伸 · Extension':'　/　必修 · Core')}</div>
 <h1>{t.id}<small><a href={unitPath(t.unit)}>{t.unit}　{lesson.title.join(' · ')} ↗</a></small></h1>
 {demo&&<p><a data-sketch href={url('core/sketch.html')+'?lab='+demo} target="_blank" rel="noopener">{t.notebook?'先畫再驗 · Sketch and test':'試一個相關例子 · Try a related example'}　{demo} ↗</a></p>}
@@ -104,6 +104,7 @@ const umap={
 只改一項輸入。記錄哪些數字改變了，哪些比值保持不變。回到本題，再列出適用的假設。<br/>
 <span lang="en">Change one input. Record which numbers change and which ratios stay fixed. Return to this problem and list the assumptions you can use.</span></p>}
 {t.id==='G5-14.4-P-06'&&<p><a href={url('core/practice/G5-14.2-P-05/')} target="_blank" rel="noopener">查閱前題的設定 · Review the earlier setup ↗</a></p>}
+{t.id==='G5-15.4-P-04'&&<p><a href={url('core/practice/G5-15.4-P-01/')} target="_blank" rel="noopener">重溫原來的市場模型 · Revisit the original market model ↗</a></p>}
 {optima&&<p><a data-optima href={url('core/optima.html')+'?scene='+optima} target="_blank" rel="noopener">換一組數據先試 · Try a separate example ↗</a><br/>
 先預測最優點會往哪裏移動，拖圖檢查。回到本題，哪些假設和限制需要重寫？<br/>
 <span lang="en">Predict how the optimum moves, then drag to check. Which assumptions and constraints must you rewrite for this task?</span></p>}

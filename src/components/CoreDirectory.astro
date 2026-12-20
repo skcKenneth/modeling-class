@@ -1,7 +1,7 @@
 ---
 import {palette,url} from '../lib/course.mjs'
 import {available,chapters,stages,byUnit,unitPath,refs,legacyItems} from '../lib/foundation.mjs'
-import {groups} from '../lib/practice.mjs'
+import {chaptersOnly,chapterParts} from '../lib/practice.mjs'
 import '../styles/foundation.css'
 ---
 <section class="foundation" id="foundations">
@@ -10,7 +10,7 @@ import '../styles/foundation.css'
  <h2>建模共同基礎<small lang="en">Foundations of mathematical modeling</small></h2>
  <p>從校園裡的一個決定出發，學會選模型、寫程式及核對假設，最後合寫一篇競賽論文。無需微積分或程式基礎。
  <small lang="en">Start with a decision at school. Choose a model, write code, check assumptions and work towards a team paper. No calculus or coding experience needed.</small></p>
- <p>課本題庫持續增補，現有 {groups.length} 組改編題。<small lang="en">The practice bank has {groups.length} adapted problems so far. More sections are in progress.</small></p>
+ <p>兩本書正文共 {refs.length} 節，題庫收錄 {chaptersOnly.length} 組改編題及 {chapterParts} 個分題。按課次選練習，或用原書節號查找。<small lang="en">Explore {refs.length} textbook sections, {chaptersOnly.length} adapted problems and {chapterParts} parts from the main chapters. Choose a lesson or look up a section.</small></p>
  <div class="actions">{available[0]&&<a href={unitPath(available[0].id)} class="btn">從頭開始 · Start →</a>}
  <a href={url('foundation/start/guided-start.ipynb')} download="guided-start.ipynb">第一次用 Jupyter · First notebook ↓</a>
  <a href={url('core/books/')}>按原書找課 · Book index ↗</a>

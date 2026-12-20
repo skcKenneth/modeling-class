@@ -10,6 +10,7 @@ import '../../../styles/foundation.css'
 export function getStaticPaths(){return available.map(u=>({params:{id:u.id}}))}
 const id=Astro.params.id,l=byUnit[id],pos=available.findIndex(u=>u.id===id)
 const extraLabs=groups.filter(t=>t.unit===id&&t.notebook)
+const mainPractice=groups.some(t=>t.unit===id&&!t.appendix)
 const unit=available[pos],ch=chapters[unit.chapter-1],all=tasks(l),n=l.concepts.length
 const links=legacyItems(id),readings=refs.filter(r=>r.unit===id)
 const lessonKey=keyFor(id)
@@ -31,6 +32,10 @@ const labels=['模型與假設 · Model & assumptions','初稿或預測 · First
  {docs.map(doc=><a href={doc.href} download={doc.file}>
  <span>{doc.label[0]} <small lang="en">{doc.label[1]}</small></span>
  <span>{doc.ext}{doc.pages?' · '+doc.pages+' pp.':''} ↓</span></a>)}
+</nav>}
+{id==='1.3'&&<nav class="room-entry" data-arrivals-links aria-label="借書隊伍 · Library queue">
+ <a href={url('core/arrivals.html')} target="_blank" rel="noopener">拖動十二位讀者，檢驗三分鐘的預測 · Test the three-minute forecast ↗</a>
+ <a href={url('core/arrivals.html')} download="Arrivals.html">借書實驗離線版 · Save the simulation ↓</a>
 </nav>}
 {['14.1','15.1'].includes(id)&&<nav class="room-entry" data-choice-links aria-label="幾時改選 · Decision boundaries">
  <a href={url('core/choice.html')+'?unit='+id} target="_blank" rel="noopener">{id==='14.1'?'調整評分準則，選擇題目 · Weigh the selection criteria ↗':'拖動三角形，找出決策分界 · Explore the turnout triangle ↗'}</a>
@@ -95,11 +100,12 @@ const labels=['模型與假設 · Model & assumptions','初稿或預測 · First
 <nav class="tabs" aria-label="學習模式 Study mode">{[['read','電子教科書','Read'],['present','課堂投影','Present'],['lab','實驗室','Lab']].map(([mode,z,e],i)=><button data-mode={mode} aria-pressed={i===0?'true':'false'}>{z}<small lang="en">{e}</small></button>)}</nav>
 <section id="read" class="panel">
 <Pair pair={l.lead}/>
-{groups.some(t=>t.unit===id)&&<a class="practice-link" href={practiceUnit(id)}>同課改編題 · Related textbook practice →</a>}
+{mainPractice&&<a class="practice-link" href={practiceUnit(id)}>同課改編題 · Related textbook practice →</a>}
 <div class="study-nav"><a href="#example">例題與練習 · Examples ↓</a><a href="#independent">獨立練習 · Practice ↓</a><button data-switch="lab">Python ↗</button></div>
 <section class="inquiry"><h2>先試一試 <small>Explore first</small></h2><Pair pair={l.explore}/></section>
 <h2>建立模型 <small>Explain the model</small></h2>
 {l.theory.map((p,i)=><div class="step"><b>0{i+1}</b><Pair pair={p}/></div>)}
+{id==='1.3'&&<p><a href={url('core/arrivals.html')} target="_blank" rel="noopener">固定十二人的到達時間，再改成隨機到達。哪一項分類改變了？<small lang="en">Switch from fixed to random arrivals. Which classification changes? ↗</small></a></p>}
 <div class="reason"><h3>為何成立？<small>Justify each step</small></h3>{l.proof.map(p=><Pair pair={p}/>)}</div>
 {l.extension?.length>0&&<details class="extra"><summary>延伸閱讀 · Explore further</summary>{l.extension.map(p=><Pair pair={p}/>)}</details>}
 <h2 id="example">例題與練習 <small>Examples and practice</small></h2>
@@ -116,6 +122,8 @@ const labels=['模型與假設 · Model & assumptions','初稿或預測 · First
  {all.slice(n*2+1).map(t=><div data-slot={t.id}></div>)}
 </details>
 <div class="checks"><h3>自我檢查 · Self-check</h3><Pair pair={l.check}/></div>
+{id==='14.1'&&<details class="extra"><summary>情境來源 · Scenario background</summary>
+<p>葉片與露營的選題情境取材自 Giordano 等第五版附錄 A 收錄的 2012 年題材。練習使用自編資料，可直接按本課條件完成。<small lang="en">The leaf and camping themes draw on 2012 topics listed in Appendix A of Giordano et al., fifth edition. This self-contained activity uses original simulated data.</small></p></details>}
 {(readings.length>0||links.length>0)&&<div class="cross-reading"><h3>延伸閱讀 <small>Further reading</small></h3>
 {readings.map(r=><a href={url('core/books/?ref='+r.book+r.section)}>{r.book} §{r.section}　{r.title.join(' · ')}　{r.extension?'延伸 · Extension':'必修 · Core'} ↗</a>)}
 {links.map(x=><div><a href={x.href}>{x.name} ↗</a>{x.en&&<a href={x.en}>English workshop ↗</a>}</div>)}</div>}
@@ -139,7 +147,7 @@ const labels=['模型與假設 · Model & assumptions','初稿或預測 · First
   {id==='11.4'&&<p><a href={url('core/bounds.html')} target="_blank" rel="noopener">試改分數，核對兩方概率 · Test new payoffs on both graphs ↗</a></p>}
   {['7.1','11.1','11.2'].includes(id)&&<button data-decision>互動示範　條件概率、場地與預報 · Explore probabilities, venues and forecasts</button>}
 {extraLabs.map(t=><aside class="practice-lab">
- <a href={practicePath(t)}>{t.labTitle[0]}<small lang="en">{t.labTitle[1]}</small></a>
+ <a href={practicePath(t)}>{t.appendix&&'選讀附錄 · '}{t.labTitle[0]}<small lang="en">{t.appendix&&'Optional archive · '}{t.labTitle[1]}</small></a>
  <a download={t.id+'.ipynb'} href={t.notebook}>Jupyter Notebook ↓<small>{t.id}</small></a>
 </aside>)}
 <label class="pick-task">選擇練習 · Choose a task　<select id="task-selector">

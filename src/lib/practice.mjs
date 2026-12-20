@@ -102,7 +102,7 @@ export const groups=tasks.filter(t=>!t.parent)
  .sort((a,b)=>order.compare(bookKey(a),bookKey(b)))
  .map(t=>{
    const file='foundation/practice/'+t.id+'.ipynb'
-   const entry={...splitObservations(t),parts:descendants(t),notebook:null}
+   const entry={...splitObservations(t),parts:descendants(t),notebook:null,appendix:/^G5-[A-Z]/.test(t.id)}
    if(!existsSync('public/'+file))return entry
    const doc=JSON.parse(readFileSync('public/'+file,'utf8'))
    const meta=doc.metadata.modeling
@@ -116,6 +116,8 @@ export const groups=tasks.filter(t=>!t.parent)
  })
 if(groups.reduce((n,t)=>n+1+t.parts.length,0)!==tasks.length)throw Error('Detached practice components')
 export const practicePath=t=>url('core/practice/'+t.id+'/')
+export const chaptersOnly=groups.filter(t=>!t.appendix)
+export const chapterParts=chaptersOnly.reduce((n,t)=>n+t.parts.length,0)
 export const practiceUnit=id=>url('core/practice/?unit='+encodeURIComponent(id))
 export function practicePrefix(book,section){
  const key=section.split('.').map(s=>/^\d+$/.test(s)?s.padStart(2,'0'):s).join('.')
