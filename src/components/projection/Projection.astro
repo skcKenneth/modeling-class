@@ -4,8 +4,10 @@ import {fmt} from '../../lib/course.mjs'
 import diagrams from './index.mjs'
 import './projection.css'
 import './network.css'
+import './decisions.css'
 const {id,l,all,taskNames}=Astro.props
 const demo=diagrams[id]
+const choice=['7.1','11.1','11.2'].includes(id)
 const menu=[['引入','Ask'],['探索','Explore'],['理論','Theory'],['證明','Proof'],['例題','Example'],['練習','Practice']]
 const deck=[]
 // Reveal sentence pairs only when punctuation gives a complete, matched
@@ -45,12 +47,14 @@ all.slice(l.concepts.length,2*l.concepts.length+1).forEach(t=>question(t,5))
     <option value={i}>{String(i+1).padStart(2,'0')}　{heading.join(' · ')}</option>)}</select>
    <div class="chalk-tools">
     {id==='9.4'&&<button data-network>試運貨 · Route</button>}
+    {choice&&<button data-decision>{id==='7.1'?'揀日子 · Days':id==='11.1'?'揀場地 · Venue':'決策樹 · Tree'}</button>}
     <button id="pen" aria-pressed="false" title="圈畫 · Draw (P)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 16 13-13 4 4L8 20l-5 1Z M14 6l4 4"/></svg>畫筆 <span>Pen</span></button>
     <button id="undo" disabled>復原 <span>Undo</span></button>
     <button id="full"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3H3v6M15 3h6v6M3 15v6h6M15 21h6v-6"/></svg><span>全螢幕 · Fullscreen</span></button>
    </div>
  </div>
  {id==='9.4'&&<dialog id="dispatch" aria-labelledby="dispatch-title"></dialog>}
+ {choice&&<dialog id="decisions" aria-labelledby="decision-title"></dialog>}
  <nav class="arc" aria-label="課堂環節 · Lesson stages">
   {menu.map(([a,b],i)=><button data-take={deck.findIndex(s=>s.stage===i)}><span>{a}</span> <small lang="en">{b}</small></button>)}
  </nav>

@@ -15,7 +15,7 @@ const lesson=byUnit[t.unit]
 <div class="crumb"><a href={url('core/practice/')}>← 課本改編題 · Textbook practice</a>
 <a href={practiceUnit(t.unit)}>{t.unit}　同課練習 · Related problems</a></div>
 <div class="eyebrow">{t.id.startsWith('G')?'GIORDANO':'姜 · JIANG'}　/　{kinds[t.type]}
-{t.id.startsWith('G5-8.')&&(t.id.startsWith('G5-8.5-')?'　/　延伸 · Extension':'　/　必修 · Core')}</div>
+{(t.id.startsWith('G5-8.')||t.id.startsWith('G5-9.'))&&(t.id.startsWith('G5-8.5-')?'　/　延伸 · Extension':'　/　必修 · Core')}</div>
 <h1>{t.id}<small><a href={unitPath(t.unit)}>{t.unit}　{lesson.title.join(' · ')} ↗</a></small></h1>
 <nav class="actions" aria-label="分題 Parts">{t.parts.map(p=><a href={'#'+p.id}>{p.id.slice(t.id.length+1)} ↓</a>)}</nav>
 {t.notebook&&<aside class="practice-lab">

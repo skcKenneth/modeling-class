@@ -1,0 +1,114 @@
+[
+  {
+    "id": "G5-9.2-P-01",
+    "parent": null,
+    "unit": "11.2",
+    "type": "practice",
+    "prompt": [
+      "重訪第 9.1 節第 6 題的模擬拍照攤位。先選戶外 O 或室內 I，乾天概率 0.70，雨天 0.30。乾天和雨天的淨點數，O 依次為 42、−6，I 依次為 14、36。完整畫樹，從末端倒推最佳事前選擇。再畫一棵能預先得知天氣才選址的樹。若準確預報收固定點數，最多值得付多少？",
+      "Revisit the simulated photo booth in Section 9.1, Problem 6. Choose outdoor O or indoor I in advance. Dry and wet probabilities are 0.70 and 0.30. On dry and wet days respectively, O nets 42 and −6 points, I nets 14 and 36. Draw the complete tree and work backwards to the best advance choice. Draw a second tree where exact weather is revealed before booking. What is the most a perfect forecast is worth as a fixed fee?"
+    ],
+    "hint": [
+      "在能選擇的點比較兩個行動，在只有天氣分支的點算加權平均。哪一棵樹可以因天氣而選不同地點？",
+      "Compare actions wherever a choice is available. At weather branches take the weighted mean. Which tree allows different sites for different weather?"
+    ]
+  },
+  {
+    "id": "G5-9.2-P-02",
+    "parent": null,
+    "unit": "11.2",
+    "type": "practice",
+    "prompt": [
+      "沿用第 9.1 節第 9 題的模擬資助。科技社每學期必須而且只能遞交一份申請。大型舞台 A 獲批概率 0.35，獲批淨得 84 點，落選淨失 16 點。小型音響套裝 B 獲批概率 0.60，獲批淨得 32 點，落選淨失 3 點。成本已計。畫完整決策樹，按期望選擇。若固定條件下每期在申請前擲公平硬幣選 A 或 B，以第二棵樹比較兩種做法。",
+      "Use the simulated grants in Section 9.1, Problem 9. Each term the tech club must submit exactly one application. Large stage A has approval probability 0.35 with 84 net points if approved and a loss of 16 otherwise. Small sound kit B has probability 0.60 with 32 net points if approved and a loss of 3 otherwise. All costs are included. Draw and solve a decision tree by expectation. Under fixed conditions, draw another tree for a fair coin choosing A or B before applying each term. Compare the policies."
+    ],
+    "hint": [
+      "選好 A 之後有哪些結果？選好 B 呢？用硬幣時，每條完整路徑的概率要經過幾次抽選？",
+      "What outcomes follow A? What follows B? With the coin rule, how many random draws contribute to a complete path probability?"
+    ]
+  },
+  {
+    "id": "G5-9.2-P-03",
+    "parent": null,
+    "unit": "11.2",
+    "type": "practice",
+    "prompt": [
+      "模擬暑期工作坊可由學生會自辦，或事前把場地租給外隊。報名踴躍、一般、冷淡的概率依次為 0.30、0.50、0.20。自辦淨得分依次為 70、22、−18，出租則任何情形都得 24 點。畫完整決策樹，依期望選擇。自辦時總分低於出租的概率是多少？",
+      "For a simulated summer workshop, the student union can run the event or lease its space to another team in advance. Strong, normal and weak sign-ups have probabilities 0.30, 0.50 and 0.20. Net points for running are 70, 22 and −18 respectively. Leasing gives 24 in every state. Draw the complete decision tree and choose by expectation. How likely is running to score below leasing?"
+    ],
+    "hint": [
+      "在兩個方案下寫出同樣的三種狀態，逐欄比較後才合計概率。",
+      "List the same three states under both options. Compare each column before adding probabilities."
+    ]
+  },
+  {
+    "id": "G5-9.2-P-04",
+    "parent": null,
+    "unit": "11.2",
+    "type": "open",
+    "prompt": [
+      "再看暑期工作坊。自辦在踴躍、一般、冷淡三種情形的淨得分是 70、22、−18，概率依次為 0.30、0.50、0.20。出租保證 24 點。列出可能令人放棄較高期望的實際因素。分別以任何情形都不可虧損的硬限制，以及最小化最大後悔值來決策。後悔值指同一情形下最佳得分減實得分。為沒有儲備的社團提出建議，說明甚麼改變會令你改選。",
+      "Consider the summer workshop again. Running nets 70, 22 and −18 for strong, normal and weak interest with probabilities 0.30, 0.50 and 0.20. Leasing guarantees 24. Give practical reasons to decline the higher expectation. Decide under a hard rule of no loss in any state, then by minimising maximum regret. Regret is the best score in the realised state minus your score. Advise a club with no reserves and state what change could reverse your advice."
+    ],
+    "hint": [
+      "先檢查最低得分，再逐狀態找當天可以做到的最高得分。哪種限制要先於比較期望處理？",
+      "Check the lowest score, then find the best achievable score in each state. Which constraint must be applied before comparing means?"
+    ]
+  },
+  {
+    "id": "G5-9.2-P-05",
+    "parent": null,
+    "unit": "11.2",
+    "type": "practice",
+    "prompt": [
+      "校園藝術節場刊有三種印量。模擬需求高 H 的概率是 0.40，低 L 是 0.60。大量 A 在 H、L 下分別淨得 36、−8 點，中量 B 分別 22、6 點，少量 C 分別 9、12 點。需求揭曉前決定。畫樹求最大期望方案。若把高需求概率改為 p，在哪一段範圍中量 B 仍是最優之一？",
+      "Choose a print run for a school arts festival booklet before demand is known. Simulated high demand H has probability 0.40 and low demand L has 0.60. For H and L respectively, large A nets 36 and −8 points, medium B nets 22 and 6, and small C nets 9 and 12. Draw the tree and maximise expectation. If the high-demand probability becomes p, on what interval is medium B still among the best?"
+    ],
+    "hint": [
+      "把三個行動並排，每個行動都接相同的需求分支。要確認 B 最優，須同時比較哪兩對？",
+      "Place three actions side by side, each with the same demand branches. Which two comparisons must both hold for B to be optimal?"
+    ]
+  },
+  {
+    "id": "G5-9.2-P-06",
+    "parent": null,
+    "unit": "11.2",
+    "type": "practice",
+    "prompt": [
+      "科展每天可預備 0、1、2 或 3 盒當日點心。模擬需求為 0、1、2、3 盒的概率依次為 0.15、0.35、0.25、0.25。每盒成本 4 點，售價 7 點，剩貨當天以 2 點回收。沒有隔日存貨或缺貨罰款。畫樹或給出等價的完整分支表，求每日最高期望淨得分和最佳備貨量。另用多備一盒的得失驗算。",
+      "Each day a science fair stall may stock 0, 1, 2 or 3 snack boxes. Simulated demand for 0, 1, 2 and 3 boxes has probabilities 0.15, 0.35, 0.25 and 0.25. Each box costs 4 points, sells for 7 and returns 2 if left over that day. Nothing carries over. There is no shortage penalty. Draw a tree or equivalent complete branch table. Find the highest expected daily net score and best stock. Check by considering one extra box."
+    ],
+    "hint": [
+      "列出實售和剩貨盒數。多預備的第 k 盒要在甚麼情形才賣得出？",
+      "Count sales and leftovers. In which states can the extra kth box sell?"
+    ]
+  },
+  {
+    "id": "G5-9.2-P-07",
+    "parent": null,
+    "unit": "11.2",
+    "type": "practice",
+    "prompt": [
+      "模擬校園創意賽可放棄得零，或先付 2 點報名。入圍概率是 0.65，落選無其他收支。只有入圍後才選展品。A 付製作費 18 點，按 0.40、0.35、0.25 的概率分別獲得 84、48、8 點毛回報。B 付 10 點，按 0.35、0.45、0.20 的概率分別獲得 61、40、17 點毛回報。由末端倒推，決定是否報名及入圍後怎樣選。入圍概率降到多少才會與放棄平手？",
+      "In a simulated school design challenge, skip for zero or pay 2 points to enter. Qualification has probability 0.65. Rejection brings no further cash flow. Choose an exhibit only after qualifying. A costs 18 to build and returns 84, 48 or 8 gross points with probabilities 0.40, 0.35, 0.25. B costs 10 and returns 61, 40 or 17 with probabilities 0.35, 0.45, 0.20. Work backwards to decide whether to enter and what to build if qualified. At what lower qualification probability does entry tie with skipping?"
+    ],
+    "hint": [
+      "逐步寫下在哪一刻交哪一筆費用。若未能入圍，還有哪些費用要扣？",
+      "Write each fee at its payment time. Which fee remains payable after rejection?"
+    ]
+  },
+  {
+    "id": "G5-9.2-P-08",
+    "parent": null,
+    "unit": "11.2",
+    "type": "open",
+    "prompt": [
+      "社團考慮加開一場活動。需求強則開辦淨得 54 點，弱則淨失 36 點，不辦得零。可立即決定，或先花 5 點問卷費，見結果後才選辦或不辦，無論如何都付費。問卷只提供資訊。模擬簡報稱強需求先驗概率為 0.60，問卷好評、差評各半，兩者之下強需求概率依次為 0.80、0.20。這些數能同時成立嗎？分別保留兩個條件概率而重算先驗，及保留原先驗和好評後的 0.80 而重算差評後的概率。兩次都保持好評、差評各半。各畫一棵完整決策樹，找最佳政策、問卷的最高可接受費用，並說明該向誰查證哪些資料。",
+      "A club may add an event. Running nets 54 points on strong demand and loses 36 on weak demand. Skipping gives zero. Decide now or pay 5 for a survey and then choose whether to run. The fee applies even if you later skip. The survey provides information only. A simulated brief gives a prior strong-demand probability of 0.60. Favourable and unfavourable signals are equally likely, with strong-demand probabilities 0.80 and 0.20 respectively. Can these figures hold together? First retain both conditional probabilities and recalculate the prior. Then retain the original prior and 0.80 after favourable feedback and recalculate the probability after unfavourable feedback. Keep equally likely signals throughout. For each repair draw a complete tree, find an optimal policy and the most worth paying for the survey. Say which data to check and with whom."
+    ],
+    "hint": [
+      "畫一個兩行兩列的聯合頻數表。哪兩個格子加起來等於所有強需求個案？在哪個時間點仍有權取消？",
+      "Sketch a two-by-two table of joint counts. Which cells sum to all strong-demand cases? At what point can the club still cancel?"
+    ]
+  }
+]

@@ -1,0 +1,142 @@
+[
+  {
+    "id": "G5-9.1-P-01",
+    "parent": null,
+    "unit": "7.1",
+    "type": "practice",
+    "prompt": [
+      "校園接駁車在五個模擬上課日的等候時間依次為 6、9、8、6、11 分鐘。從這五天等機會抽一天，求平均等候時間。若有人只把不同的時間各記一次，結果會怎樣？",
+      "On five simulated school days, waits for a shuttle are 6, 9, 8, 6 and 11 minutes. Choose a day uniformly from the five. Find the mean wait. How would it change if someone counted each distinct time only once?"
+    ],
+    "hint": [
+      "把每天的時間寫在一張卡上。相同時間佔了幾張卡？",
+      "Write one time per day on separate cards. How many cards show each repeated time?"
+    ]
+  },
+  {
+    "id": "G5-9.1-P-02",
+    "parent": null,
+    "unit": "7.1",
+    "type": "practice",
+    "prompt": [
+      "十名同學等候借用工具。模擬點算顯示，等了 4、5、7、10 分鐘的人數依次是 2、4、3、1。等機會抽一人，求平均等候時間。比較把四個時間各算一次的結果，解釋差異。",
+      "Ten students wait to borrow tools. In a simulated tally, waits of 4, 5, 7 and 10 minutes occur for 2, 4, 3 and 1 students respectively. Choose a student uniformly. Find the mean wait. Compare with counting each of the four times once and explain the difference."
+    ],
+    "hint": [
+      "先按人數把每列展開，再想想不用逐人寫出也可怎樣計算。",
+      "Expand each group into individual records. How could you count the same minutes without writing every name?"
+    ]
+  },
+  {
+    "id": "G5-9.1-P-03",
+    "parent": null,
+    "unit": "7.1",
+    "type": "open",
+    "prompt": [
+      "校園有 120 人可使用取票機。每人每天取票 0、1、2、3 次的模擬概率依次是 0.10、0.45、0.35、0.10。求每人及全校每天的期望取票次數，解釋小數的意思。每部機每天最多處理 80 次，其中首節最多 20 次。若首節佔預期總需求的 40%，先按全日平均規劃，再加入首節限制。比較所需部數，說明能否保證無人輪候，提出要再收集的資料。",
+      "A school has 120 potential ticket kiosk users. Simulated probabilities of 0, 1, 2 and 3 daily requests per person are 0.10, 0.45, 0.35 and 0.10. Find expected daily requests per person and for the school, and interpret a fractional value. A kiosk handles at most 80 requests a day, including up to 20 in the first period. Suppose that period accounts for 40% of expected daily demand. Size the fleet first for daily mean demand and then with the first-period constraint. Compare the counts. Can you guarantee no waiting? Suggest further data."
+    ],
+    "hint": [
+      "想像 100 個人日。分開計算兩段所需容量，留意首節是否已包含在全日。",
+      "Imagine 100 person-days. Calculate the two capacity requirements separately and check whether the day already includes the first period."
+    ]
+  },
+  {
+    "id": "G5-9.1-P-04",
+    "parent": null,
+    "unit": "7.1",
+    "type": "practice",
+    "prompt": [
+      "一個模擬科展攤位有 3/8 機會達到目標。達標時淨得 34 點，否則淨失 10 點。求每次的期望淨得分。放棄攤位得 0 點。若只比較期望會怎樣選？一次活動會剛好得到這個期望值嗎？",
+      "A simulated science fair booth meets its target with probability 3/8. It earns 34 net points on success and loses 10 otherwise. Find its expected net points per event. Skipping the booth gives 0 points. What would you choose on expectation alone? Could one event yield exactly that expected value?"
+    ],
+    "hint": [
+      "用八張等機會的卡表示兩種結果，在損失卡上保留負號。",
+      "Use eight equally likely cards for the two outcomes. Keep a minus sign on the loss cards."
+    ]
+  },
+  {
+    "id": "G5-9.1-P-05",
+    "parent": null,
+    "unit": "7.1",
+    "type": "practice",
+    "prompt": [
+      "模擬器材庫每次借出一件器材都收 5 點維修費。若損壞，庫房另付 80 點。甲類完好歸還的概率為 0.97，乙類為 0.91。分別求甲、乙兩類每筆借用為庫房帶來的期望淨得分。若隨機一筆借用有 60% 屬甲、40% 屬乙，求混合後每筆的期望，並用整體損壞概率覆核。",
+      "A simulated equipment store collects 5 maintenance credits per loan. If an item is damaged the store pays 80 credits. The probability of an intact return is 0.97 for class A and 0.91 for B. Find the store’s expected net credits per loan separately for each class. For a random loan with 60% chance of A and 40% of B, find the mixed expectation. Check it using the overall damage probability."
+    ],
+    "hint": [
+      "分清楚器材類別和歸還狀態。兩種狀態都收費，哪一種才要支出？",
+      "Separate item class and return condition. Both outcomes bring a fee. Which triggers a payment?"
+    ]
+  },
+  {
+    "id": "G5-9.1-P-06",
+    "parent": null,
+    "unit": "7.1",
+    "type": "practice",
+    "prompt": [
+      "校慶只能預先選一個拍照攤位。雨天概率為 0.30，乾天為 0.70。戶外 O 的淨點數在乾天和雨天分別為 42、−6，室內 I 分別為 14、36。這些是模擬值。在未知天氣時畫決策樹，列分支概率、淨點數及期望，按期望最大選址。",
+      "A school fair must book exactly one photo booth before the weather is known. The probability of a wet day is 0.30 and of a dry day 0.70. On dry and wet days respectively, outdoor O nets 42 and −6 points, indoor I nets 14 and 36. The values are simulated. Draw a decision tree with branch probabilities, net points and expectations. Choose a site by maximum expectation."
+    ],
+    "hint": [
+      "先畫可控制的選擇，再畫不能控制的天氣。兩個地點的天氣概率有沒有不同？",
+      "Draw the choice you control before the weather you cannot control. Are the weather probabilities different at the two sites?"
+    ]
+  },
+  {
+    "id": "G5-9.1-P-07",
+    "parent": null,
+    "unit": "7.1",
+    "type": "practice",
+    "prompt": [
+      "沿用拍照攤位。在乾天和雨天，戶外 O 分別淨得 42、−6 點，室內 I 分別淨得 14、36 點。將雨天概率改成 p，範圍 0 至 1。求兩地期望相同的臨界值，列出各自較佳及平手的範圍。若只知道 p 介乎 0.35 與 0.45，期望準則能否給一個始終較佳的地點？",
+      "Keep the photo booth with dry and wet returns of 42 and −6 points for outdoor O, 14 and 36 for indoor I. Let the wet probability p range from 0 to 1. Find the break-even point and state where each site wins or ties. If p is known only to lie between 0.35 and 0.45, can the expectation rule give a consistently better site?"
+    ],
+    "hint": [
+      "把兩個期望相減，檢查 p 為 0 及 1 時的符號。",
+      "Subtract the two expectations and check the signs at p equal to 0 and 1."
+    ]
+  },
+  {
+    "id": "G5-9.1-P-08",
+    "parent": null,
+    "unit": "7.1",
+    "type": "practice",
+    "prompt": [
+      "擲一枚紅色及一枚藍色的公平六面骰，結果獨立，各面為 1 至 6。若總和是 6 或 9，就淨得 5 點，否則淨失 2 點。列出有利的有序對，求得分概率及每局期望。若只改贏時所得，要多少點才公平？",
+      "Roll independent fair red and blue dice, each numbered 1 through 6. A sum of 6 or 9 earns 5 net points. Any other sum loses 2. List the winning ordered pairs. Find the win probability and expected points per round. If only the winning reward changes, what makes the game fair?"
+    ],
+    "hint": [
+      "把紅骰放在行、藍骰放在列。先看格子是否等可能，再看總和是否等可能。",
+      "Use red for rows and blue for columns. Check whether cells and sums are equally likely."
+    ]
+  },
+  {
+    "id": "G5-9.1-P-09",
+    "parent": null,
+    "unit": "7.1",
+    "type": "practice",
+    "prompt": [
+      "科技社每學期必須而且只能遞交一份資助申請。大型舞台 A 獲批的模擬概率是 0.35，獲批淨得 84 點，落選淨失 16 點。小型音響套裝 B 獲批概率為 0.60，獲批淨得 32 點，落選淨失 3 點。所有成本已計。各學期條件固定。比較兩項及事前隨機抽選的長期期望，求每學期最佳策略並比較落選風險。",
+      "Each term the tech club must submit exactly one grant application. Large stage A has simulated approval probability 0.35, with 84 net points if approved and a loss of 16 otherwise. Small sound kit B has approval probability 0.60, with 32 net points if approved and a loss of 3 otherwise. All costs are included and conditions stay fixed across terms. Compare both options and an advance random choice in long-run expected points per term. Give the best strategy and compare rejection risks."
+    ],
+    "hint": [
+      "先分開兩份申請的結果，再令 r 表示事前選 A 的比例。留意選擇比例和獲批概率的不同。",
+      "Separate the outcomes of the applications. Let r be the advance share assigned to A. Distinguish that share from approval probabilities."
+    ]
+  },
+  {
+    "id": "G5-9.1-P-10",
+    "parent": null,
+    "unit": "7.1",
+    "type": "practice",
+    "prompt": [
+      "科技社仍每學期只可申請一項資助。大型舞台 A 獲批淨得 84 點，落選淨失 16 點。小型音響套裝 B 獲批淨得 32 點，落選淨失 3 點。令獲批概率分別為 p、q。求所有令期望相同的可行概率組合，標出哪邊選 A，哪邊選 B，並用 q 為 0.60 的情形覆核。平手時怎樣看混合策略？",
+      "The tech club still chooses one grant application per term. Large stage A nets 84 points if approved and loses 16 otherwise. Small sound kit B nets 32 if approved and loses 3 otherwise. Let p and q denote approval probabilities respectively. Find every feasible pair with equal expectations. Mark the side favouring A and the side favouring B, and check the case q equal to 0.60. How do mixtures perform on a tie?"
+    ],
+    "hint": [
+      "將 p 和 q 分開畫在兩軸上。它們是否代表同一個實驗下的互補結果？",
+      "Plot p and q on separate axes. Are they complementary outcomes of the same experiment?"
+    ]
+  }
+]

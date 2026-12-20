@@ -59,6 +59,7 @@ const labels=['模型與假設 · Model & assumptions','初稿或預測 · First
 <h2>實驗與紀錄 <small>Experiment and record</small></h2>
 <Pair pair={l.lab}/>
   {id==='9.4'&&<button data-network>試運貨　最短路徑與最大流 · Try shortest paths and maximum flow</button>}
+  {['7.1','11.1','11.2'].includes(id)&&<button data-decision>互動示範　條件概率、場地與預報 · Explore probabilities, venues and forecasts</button>}
 {extraLabs.map(t=><aside class="practice-lab">
  <a href={practicePath(t)}>{t.labTitle[0]}<small lang="en">{t.labTitle[1]}</small></a>
  <a download={t.id+'.ipynb'} href={t.notebook}>Jupyter Notebook ↓<small>{t.id}</small></a>

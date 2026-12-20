@@ -223,6 +223,26 @@ if(process.env.FULL){
     if(m==='lab')assert(await page.isVisible('#run'),id)
     if(m==='present'){
      assert(await page.isVisible('#number'),id)
+     if(['7.1','11.1','11.2'].includes(id)){
+      const choices=page.locator('#decisions')
+      await page.waitForFunction(()=>typeof document.querySelector('#present [data-decision]')?.onclick==='function')
+      await page.locator('#present [data-decision]').click()
+      assert(await choices.isVisible())
+      assert(await choices.evaluate(d=>d.scrollWidth<=d.clientWidth+1))
+      if(id==='7.1'){
+       await choices.locator('[data-filter="1"]').click()
+       assert.match(await choices.locator('.choice-question').innerText(),/Among rainy days/)
+       assert.match(await choices.locator('.choice-result').innerText(),/6 \/ 8 = 75%/)
+      }else if(id==='11.1'){
+       await choices.locator('[data-cap]').check()
+       assert.match(await choices.locator('.choice-result').innerText(),/exceeds the cap/)
+      }else{
+       for(let k=0;k<4;k++)await choices.locator('[data-next]').click()
+       assert.match(await choices.locator('.choice-result').innerText(),/13\.2/)
+      }
+      await choices.locator('[data-reset]').click()
+      await choices.locator('[data-exit]').click()
+     }
      if(id==='9.4'){
       await page.waitForFunction(()=>typeof document.querySelector('#present [data-network]')?.onclick==='function')
       await page.locator('#present [data-network]').click()

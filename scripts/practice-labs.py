@@ -50,7 +50,7 @@ def build(uid, unit, heading, title, write_lesson):
     doc.metadata.modeling = dict(kind='tutorial', exercise=uid, unit=unit, palettes=palettes, swatches=swatches)
 
     def md(key, zh, en, section=None):
-        if key == 'exercise' and uid.startswith(('G5-7.', 'G5-8.')):
+        if key == 'exercise' and uid.startswith(('G5-7.', 'G5-8.', 'G5-9.')):
             zh += ' 下方的 def 用來定義函數。pass 只是留空，請換成自己的步驟，保留行首縮排。寫完後另開一格呼叫函數驗算。'
             en += ' Below, def defines a function. Replace each pass placeholder with your steps, keeping the indentation. Call the function in a new cell to test it.'
         assert re.search('[一-鿿]', zh) and re.search('[a-zA-Z]', en)
@@ -79,7 +79,7 @@ def build(uid, unit, heading, title, write_lesson):
 
     write_lesson(md, code)
     # Keep the independent task usable after extracting the notebook by itself.
-    if uid.startswith(('G5-5.', 'G5-6.', 'G5-7.', 'G5-8.')):
+    if uid.startswith(('G5-5.', 'G5-6.', 'G5-7.', 'G5-8.', 'G5-9.')):
         section = uid.split('-')[1]
         bank = ROOT / 'src/data/practice' / f'G-{section}.json'
         rows = json.loads(bank.read_text(encoding='utf-8'))
@@ -4870,7 +4870,321 @@ plt.close(fig)''')
                "For each orientation give a linear programme, node checks and matching flow and cut values.")
 
 
+def queueweights(md, code):
+    md("intro", "圖書館試行自助借書。三人等 1 分鐘，一人等 4 分鐘，另有幾人等 7 分鐘。閉館後從當天借書的人當中等機會抽一人。",
+       "A library is testing self-service checkout. Three people wait one minute, one waits four minutes and a few wait seven minutes. Select one borrower uniformly from the day’s list.")
+    md("hook", "如果每種等候時間只寫一次，抽到長時間等候者的機會會否改變？",
+       "If each distinct time is recorded only once, does the chance of selecting a long wait change?",
+       "## 1　先揀抽樣單位 · Choose the sampling unit")
+    code('prediction','''my_guess = ""''')
+    md("explore", "slow 是等七分鐘的人數。以 2、1、5 分別試一次。zip 讓每個時間和對應的人數成對出現。",
+       "Set slow, the number waiting seven minutes, to 2, 1 and 5. The zip function pairs each wait with its count.",
+       "## 2　把點算表展開 · Expand a frequency table")
+    code('inputs','''slow = 2
+if slow not in (2,1,5):
+    raise ValueError("請用 2、1 或 5。Use 2, 1 or 5.")
+times = [1,4,7]
+counts = [3,1,slow]
+records = []
+for minute, count in zip(times,counts):
+    records.extend([minute]*count)
+print(records)''')
+    md("theory", "一人一票時，時間 t 的權重是該組人數除以總人數。先用整數加出總等候分鐘，再除以人數，可減少中途四捨五入。",
+       "With one vote per person, the weight of time t is its count divided by the total. Add person-minutes as integers before dividing to avoid early rounding.",
+       "## 3　由總時間到平均 · From total time to mean")
+    code('model','''minutes = sum(t*n for t,n in zip(times,counts))
+size = sum(counts)
+weighted = minutes/size
+unweighted = sum(times)/len(times)
+print(minutes,size)
+print(weighted,unweighted)''')
+    md("proof", "每個時間在完整名單中出現 n 次，逐人相加就是把該時間乘以 n。兩種算法的分母也都是人數。",
+       "Each wait occurs n times in the expanded list, contributing n times that wait. Both methods divide by the number of borrowers.",
+       "## 4　以完整名單核對 · Check with individual records")
+    code('check','''assert len(records)==size and sum(records)==minutes
+assert sum(records)/len(records)==weighted
+print(sum(records),len(records))''')
+    md("example", "柱高表示抽中該時間的機會。虛線是把三種時間當作等可能的分布。比較左右兩柱，預測正確平均數比 4 大還是小。",
+       "Bars show the probability of each wait. The dashed line treats the three waits as equally likely. Compare the outer bars to predict whether the true mean is above or below 4.",
+       "## 5　由圖估方向 · Predict the direction from the chart")
+    code('plot-work','''fig,ax = plt.subplots(figsize=(7.4,3.7),dpi=125,layout="constrained")
+ax.bar(times,[n/size for n in counts],width=1.7,color=ink,label="Sample people")
+ax.axhline(1/3,color=accent,ls="--",lw=2,label="Sample times")
+ax.set(xlabel="Waiting time (min)",ylabel="Probability",xticks=times,ylim=(0,.7))
+ax.legend(frameon=False,bbox_to_anchor=(1,1))
+plt.show()
+plt.close(fig)''')
+    md("exercise", "回到工具借用處。先檢查點算表人數，再比較按人和按不同時間抽樣。重複一個時間會令哪個估計改變？",
+       "Return to the tool counter. Check the counts before comparing sampling people with sampling distinct times. Which estimate responds to another copy of a wait?",
+       "## 6　獨立處理四組資料 · Four groups on your own")
+    code('trial-work','''def compare_waits(times, counts):
+    pass''')
+    fit_report(md, code, "G5-9.1-P-02", "9.1", "提交兩個有單位的平均數、逐人核對及抽樣單位的解釋。",
+               "Submit both means with units, a borrower-level check and an explanation of the sampling unit.")
+
+
+def copyload(md, code):
+    md("intro", "四十位同學每天借用影印機 0、1、2 次的機會分別為 25%、50%、25%。每部機每天能處理 25 次，其中早會前最多 10 次。所有數值是模擬設定。",
+       "Each of 40 students uses a copier 0, 1 or 2 times per day with probabilities 25%, 50% and 25%. One machine handles 25 jobs a day, of which at most 10 are before assembly. Inputs are simulated.")
+    md("hook", "只看全日需求安排機器，會遺漏哪一個時段的限制？",
+       "Which constraint might a plan based on daily use miss?",
+       "## 1　一日兩個時段 · Two time windows")
+    code('prediction','''my_guess = ""''')
+    md("explore", "share 是早會前的預期份額，以百分數記。只改這個份額，保持全日預期總量不變。",
+       "Use share for the expected percentage before assembly. Vary it while keeping the expected daily load fixed.",
+       "## 2　由每人到全校 · From one student to the school")
+    code('inputs','''share = 50
+if share not in (50,20,80):
+    raise ValueError("試 50、20 或 80。Try 50, 20 or 80.")
+per_person = 0*.25+1*.5+2*.25
+daily = 40*per_person
+early = daily*share/100
+print(per_person,daily,early)''')
+    md("theory", "容量是一個上限。把預期次數除以每部容量再向上取整，得出各時段需要的最少整數部數。同一批機器在兩個限制下都要夠用。",
+       "Capacity is an upper bound. Divide expected jobs by per-machine capacity and round up for each constraint. The same machines must meet both limits.",
+       "## 3　從負荷推算部數 · Convert loads to machine counts")
+    code('model','''from math import ceil
+all_day = ceil(daily/25)
+before = ceil(early/10)
+machines = max(all_day,before)
+print(all_day,before,machines)''')
+    md("proof", "用少一部測試。如果兩個上限仍然都滿足，就未找到最小值。這個模型只按期望規劃，不能保證任何一天都沒有排隊。",
+       "Test one fewer machine. If both constraints still hold, the proposed number is not minimal. Planning for expected demand cannot guarantee a queue-free day.",
+       "## 4　少一部會怎樣？ · Test one fewer")
+    code('check','''def enough(n):
+    return 25*n>=daily and 10*n>=early
+assert enough(machines) and not enough(machines-1)
+print([n for n in range(6) if enough(n)])''')
+    md("example", "圖中每條柱以部為單位，虛線是共同採用的整數部數。哪個限制會隨 share 改變？",
+       "Bars measure required capacity in machine units. The dashed line is the integer fleet. Which constraint changes with share?",
+       "## 5　比較同一單位 · Compare in common units")
+    code('plot-work','''fig,ax = plt.subplots(figsize=(7.4,3.7),dpi=125,layout="constrained")
+ax.bar(["Whole day","Early"],[daily/25,early/10],color=[ink,accent])
+ax.axhline(machines,ls="--",color="0.22",label="Fleet")
+ax.set(ylabel="Machine equivalents",ylim=(0,4.5))
+ax.legend(frameon=False,bbox_to_anchor=(1,1))
+plt.show()
+plt.close(fig)''')
+    md("exercise", "為取票機設計兩層容量檢查。另造一個日均次數相同、實際高峰不同的到達模式。說明何時需要額外數據。",
+       "Build both capacity checks for ticket machines. Design another arrival pattern with the same daily mean but a different peak. Explain when more data are needed.",
+       "## 6　轉到取票機 · Apply to ticket machines")
+    code('trial-work','''def size_fleet(probabilities, daily_limit, early_limit, students, share):
+    pass''')
+    fit_report(md, code, "G5-9.1-P-03", "9.1", "提交期望、兩項容量比較、整數部數和高峰風險說明。",
+               "Report expected loads, two capacity comparisons, an integer fleet and peak-load risk.")
+
+
+def twospins(md, code):
+    md("intro", "兩個獨立公平轉盤各有 1、2、3 三格。總和等於指定目標得 4 點，其餘情況失 1 點。",
+       "Two independent fair spinners each show 1, 2 or 3. A specified total earns 4 points. Any other total loses one.")
+    md("hook", "總和 2 和 4 都只佔一個數字。它們出現的機會一樣嗎？",
+       "Both 2 and 4 are single totals. Are they equally likely?",
+       "## 1　同一總和有多少來路？ · Count paths to a total")
+    code('prediction','''my_guess = ""''')
+    md("explore", "用兩層 for 語句逐對列出結果。交換兩個不同數字，會得到另一個有序結果。",
+       "Use nested loops for ordered outcomes. Swapping two distinct numbers gives another outcome.",
+       "## 2　保留轉盤次序 · Keep the order")
+    code('inputs','''target = 4
+if target not in (4,3,2):
+    raise ValueError("試 4、3 或 2。Try 4, 3 or 2.")
+outcomes = [(a,b) for a in (1,2,3) for b in (1,2,3)]
+wins = [pair for pair in outcomes if sum(pair)==target]
+print(wins)''')
+    md("theory", "九個等可能的有序對中有 w 個達標，平均得分為 $[4w-(9-w)]/9$。若目標是公平，贏一局要補回多少局的損失？",
+       "Among nine equally likely pairs, w win. The mean is $[4w-(9-w)]/9$. For fairness, how many losses must each win cover?",
+       "## 3　由頻數到期望 · From counts to expectation")
+    code('model','''from fractions import Fraction
+w = len(wins)
+p = Fraction(w,9)
+score = 4*p-(1-p)
+fair = (1-p)/p
+print(p,score,fair)''')
+    md("proof", "把每個有序對的得分換成公平獎金或負一，總和應剛好是零。分數運算可避免用小數猜是否平手。",
+       "Substitute the fair prize or minus one for each pair. The total must be zero. Fractions avoid rounding at a tie.",
+       "## 4　逐格核對公平 · Check each outcome")
+    code('check','''net = [fair if a+b==target else -1 for a,b in outcomes]
+assert sum(net)==0
+print(sum(net))''')
+    md("example", "每個格子的數字是總和。方格表示達標，圓點表示未達標。觀察不同斜線包含的格數。",
+       "Each cell shows its total. Square markers hit the target and circles miss. Compare the lengths of the diagonals.",
+       "## 5　數斜線上的格子 · Count along a diagonal")
+    code('plot-work','''fig,ax = plt.subplots(figsize=(7.4,3.7),dpi=125,layout="constrained")
+for a,b in outcomes:
+    hit = a+b==target
+    ax.scatter(a,b,marker="s" if hit else "o",s=850,color=ink if hit else accent)
+    ax.text(a,b,str(a+b),ha="center",va="center",color="white",weight="bold")
+ax.set(xlabel="First spinner",ylabel="Second spinner",xticks=[1,2,3],yticks=[1,2,3],xlim=(.55,3.45),ylim=(.55,3.45))
+ax.set_aspect("auto")
+ax.set_title(f"Target {target}    |    {w} of 9 ordered pairs",loc="left")
+plt.show()
+plt.close(fig)''')
+    md("exercise", "改回紅藍骰，保留顏色次序。兩個不同目標的達標集合會否重疊？改變獎金後另用逐局得分驗算。",
+       "Return to the red and blue dice. Keep colour order. Can the two distinct target totals overlap? Recheck the revised prize outcome by outcome.",
+       "## 6　由三格到六面 · From three sectors to six faces")
+    code('trial-work','''def game_score(targets, prize, loss):
+    pass''')
+    fit_report(md, code, "G5-9.1-P-08", "9.1", "交有序對、概率、原期望與公平獎金的算式。",
+               "Submit ordered pairs, probability, original expectation and the fair-prize calculation.")
+
+
+def fairvenue(md, code):
+    md("intro", "重做課堂義賣示範。露天在晴天賺 100 元，雨天蝕 50 元。室內必賺 40 元。先假設能承擔虧損，決定在看見天氣之前作出。",
+       "Revisit the classroom fair. Outside earns 100 dollars if dry and loses 50 in rain. Indoors always earns 40 dollars. Assume losses are affordable and book before seeing the weather.")
+    md("hook", "如果有一個永遠準確的天氣預報，哪些日子會改變原來的場地決定？",
+       "If a perfectly accurate forecast were available, on which days would you switch venues?",
+       "## 1　先訂場或先看天氣 · Book first or observe first")
+    code('prediction','''my_guess = ""''')
+    md("explore", "把 100 天當作模擬參照。wet 是雨天日數，代入 30、40、70。先在網頁「場地」頁預測哪個場地會勝出。",
+       "Use 100 simulated days. Set wet to 30, 40 or 70 rainy days. First predict the choice on the Venue tab.",
+       "## 2　把概率換成日數 · Convert probabilities to counts")
+    code('inputs','''wet = 30
+if wet not in (30,40,70):
+    raise ValueError("試 30、40 或 70。Try 30, 40 or 70.")
+dry = 100-wet
+outside = (dry*100-wet*50)/100
+inside = 40
+print(outside,inside)''')
+    md("theory", "先訂場就比較兩個平均收益。預先知道天氣，就每種天氣各自選較佳的場地，再取平均。兩者之差是完美資訊的價值。",
+       "If booking first, compare averages. With advance knowledge choose a venue in each weather state before averaging. The difference is the value of perfect information.",
+       "## 3　沿決策樹倒推 · Work backward through the tree")
+    code('model','''early = max(outside,inside)
+informed = (dry*max(100,40)+wet*max(-50,40))/100
+print(early,informed,informed-early)''')
+    md("proof", "若總是揀露天，每個雨天相對最佳場地少 90 元。若總是揀室內，每個晴天少 60 元。完美資訊可消除的期望後悔，等於兩者中較小的一個。",
+       "Always choosing outside loses 90 dollars relative to the best rainy-day venue. Always choosing indoors gives up 60 dollars on each dry day. Perfect information removes the smaller of these two expected regrets.",
+       "## 4　用後悔值驗算 · Check with regret")
+    code('check','''loss = min(wet*90,dry*60)/100
+assert loss==informed-early
+print(loss)''')
+    md("example", "圓點是先訂場的每日平均，方點是事前知道天氣時的平均。比較圖中的垂直距離與預報費。課堂的「預報」頁提供不完美訊號，價值不應超過這段距離。",
+       "The circle shows booking early. The square shows perfect information. Compare their vertical gap with the forecast fee. The imperfect signal on the Forecast tab cannot be worth more than this gap.",
+       "## 5　估算資訊的上限 · Bound the value of information")
+    code('plot-work','''fig,ax = plt.subplots(figsize=(7.4,3.7),dpi=125,layout="constrained")
+xs = list(range(101))
+ax.plot(xs,[max(100-1.5*x,40) for x in xs],color=ink,label="Book first")
+ax.plot(xs,[100-.6*x for x in xs],ls="--",color=accent,label="Perfect forecast")
+ax.plot([wet,wet],[early,informed],color="0.3")
+ax.scatter(wet,early,color=ink,s=65,zorder=4)
+ax.scatter(wet,informed,color=accent,marker="s",s=65,zorder=4)
+ax.set(xlabel="Rain probability (%)",ylabel="Expected daily gain ($)",ylim=(30,105))
+ax.legend(frameon=False,bbox_to_anchor=(1,1))
+plt.show()
+plt.close(fig)''')
+    md("exercise", "換回拍照攤位。室內收入也可能受天氣影響。分開畫出決策在天氣之前及之後的兩棵樹。",
+       "Return to the photo booth. Indoor earnings may also depend on weather. Draw separate trees for choosing before and after seeing it.",
+       "## 6　改變先後次序 · Change the order")
+    code('trial-work','''def compare_order(payoffs, probabilities):
+    pass''')
+    fit_report(md, code, "G5-9.2-P-01", "9.2", "交兩棵標明先後的樹、每條路的概率與淨收益，另報最高可接受預報費。",
+               "Give both trees with their order, path probabilities, net returns and the highest acceptable forecast fee.")
+
+
+def freshstock(md, code):
+    md("intro", "義賣可預備 0、1 或 2 套貼紙。每天需求是 0、1、2 套的概率依次為 1/5、2/5、2/5。每套成本 4 點，售價 7 點。未售的當日回收，沒有缺貨罰款。",
+       "Prepare zero, one or two sticker packs. Demand probabilities are 1/5, 2/5 and 2/5 respectively. A pack costs 4 and sells for 7 points. Salvage leftovers on the day. There is no shortage penalty.")
+    md("hook", "第二套若賣不出，能回收多少會影響你是否預備它嗎？",
+       "Would the amount recovered on an unsold second pack affect preparing it?",
+       "## 1　先問最後一套 · Focus on the last pack")
+    code('prediction','''my_guess = ""''')
+    md("explore", "用五個等權重的情境代表需求。改 salvage 為 1、2 和 3。sold 是成交量，left 是剩餘量。",
+       "Use five equally weighted demand scenarios. Try 1, 2 and 3 for salvage. The variables sold and left record sales and leftovers.",
+       "## 2　列出情境 · List scenarios")
+    code('inputs','''salvage = 1
+if salvage not in (1,2,3):
+    raise ValueError("試 1、2 或 3。Try 1, 2 or 3.")
+demand = [0,1,1,2,2]
+def gain(q,d):
+    sold = min(q,d)
+    left = q-sold
+    return 7*sold+salvage*left-4*q
+print([gain(2,d) for d in demand])''')
+    md("theory", "先決定備貨量，才看到需求。把每個備貨量的五個分支加起來。五個情境權重相同，選總和最大者等同選平均值最大者。保留所有並列最佳的數量。",
+       "Stock is chosen before observing demand. Sum the five branches per quantity. Their common weight means total and average rank plans identically. Retain all ties.",
+       "## 3　由末端倒推 · Roll up the branches")
+    code('model','''totals = [sum(gain(q,d) for d in demand) for q in range(3)]
+best = [q for q in range(3) if totals[q]==max(totals)]
+print(totals)
+print(best)''')
+    md("proof", "第二套在五個情境中兩次售出、三次回收，五次都要付成本。這筆增量應等於兩個相鄰總收益之差。",
+       "The second pack sells twice and is salvaged three times. Pay its cost in all five scenarios. The increment must match the difference of adjacent totals.",
+       "## 4　逐套計增益 · Check the increment")
+    code('check','''increment = 2*7+3*salvage-5*4
+assert increment == totals[2]-totals[1]
+print(increment)''')
+    md("example", "深色柱表示最佳備貨量。若有兩條同高的最高柱，如何用儲物空間作第二個準則？",
+       "Dark bars show optimal stock. When two bars tie for the highest mean, how could storage space break the tie?",
+       "## 5　比較平均淨收益 · Compare mean net gains")
+    code('plot-work','''fig,ax = plt.subplots(figsize=(7.4,3.7),dpi=125,layout="constrained")
+ax.bar(range(3),[t/5 for t in totals],color=[ink if q in best else accent for q in range(3)])
+ax.set(xlabel="Packs prepared",ylabel="Mean net gain (points)",xticks=[0,1,2],ylim=(0,3.2))
+plt.show()
+plt.close(fig)''')
+    md("exercise", "改為每日點心，為每一種需求和備貨量建立對照表。概率不同時，用原有概率逐格加權。",
+       "Switch to daily snacks. Tabulate every demand and stock combination. Weight each cell by the stated probability when scenarios differ in likelihood.",
+       "## 6　四種需求 · Four demand levels")
+    code('trial-work','''def expected_gain(stock, demand_probabilities, price, cost, salvage):
+    pass''')
+    fit_report(md, code, "G5-9.2-P-06", "9.2", "交完整分支表、所有最佳備貨量及最後一盒的增量檢查。",
+               "Submit the branch table, every optimal quantity and an incremental check on the last box.")
+
+
+def coherence(md, code):
+    md("intro", "社團估計每 100 場活動有 50 場滿座。問卷有正面及負面兩類。正面之中 80% 滿座，負面之中 20% 滿座。問卷只量度意向，不會改變參與。",
+       "A club expects 50 full houses per 100 events. Surveys yield favourable or unfavourable signals. The full-house rates in these groups are 80% and 20%. Asking does not change attendance.")
+    md("hook", "如果七成問卷都正面，還可以維持原來一半滿座的估計嗎？",
+       "If seven out of ten surveys are favourable, can half the events still sell out?",
+       "## 1　先檢查分支 · Audit the branches")
+    code('prediction','''my_guess = ""''')
+    md("explore", "把 signal 改為 30、50、70，代表一百場之中有多少次正面。先把兩個組別的滿座場數逐項算出。",
+       "Set signal to 30, 50 or 70 favourable reports out of 100. Calculate full houses separately within the two groups.",
+       "## 2　在每組之內計算 · Count within groups")
+    code('inputs','''signal = 30
+if signal not in (30,50,70):
+    raise ValueError("試 30、50 或 70。Try 30, 50 or 70.")
+yes_full = signal*80/100
+no_full = (100-signal)*20/100
+assert yes_full.is_integer() and no_full.is_integer()
+yes_full,no_full = int(yes_full),int(no_full)
+print(yes_full,no_full)''')
+    md("theory", "每一場只會落入其中一組。要令無問卷時的滿座率與兩個分支相容，兩組滿座場數相加應等於 50。",
+       "Every event belongs to one group. Consistency with the original rate requires the full-house counts in both groups to add to 50.",
+       "## 3　全概率公式 · Total probability")
+    code('model','''total = yes_full+no_full
+print(total,total-50,total==50)''')
+    md("proof", "若堅持滿座率 50% 且保留正面組的滿座數，負面組要提供餘下的場數。負數或超過該組總數的結果都不可行。",
+       "To keep 50% overall and preserve the favourable group, the other group must supply the remaining full houses. A negative count or a count above the group size is impossible.",
+       "## 4　檢查能否修補 · Check a proposed repair")
+    code('check','''required = 50-yes_full
+possible = 0<=required<=100-signal
+print(required,possible)
+assert total == 20+3*signal//5''')
+    md("example", "兩色柱合起來是推算的滿座場數。虛線是原先估計。兩者不同時，先追查抽樣對象、時段及問卷是否同時有宣傳作用。",
+       "The two colours combine to give the implied number of full houses. The dashed line is the prior estimate. If they disagree, check populations, timing and whether the survey also promoted the event.",
+       "## 5　看出矛盾 · Visualise a discrepancy")
+    code('plot-work','''fig,ax = plt.subplots(figsize=(7.4,3.7),dpi=125,layout="constrained")
+ax.barh(["Implied"],[yes_full],color=ink,label="Favourable and full")
+ax.barh(["Implied"],[no_full],left=[yes_full],color=accent,label="Other and full")
+ax.axvline(50,color="0.2",ls="--",label="Prior")
+ax.set(xlabel="Full houses per 100 events",xlim=(0,100),ylim=(-1,1))
+ax.legend(frameon=False,bbox_to_anchor=(1,1))
+plt.show()
+plt.close(fig)''')
+    md("exercise", "回到社團簡報。先分開說明兩份修正版各自保留了甚麼，再比較問卷前後的最優政策。不要混用兩個版本的分支。",
+       "Return to the club brief. State which quantities each repair preserves before comparing policies with and without the survey. Keep the two versions separate.",
+       "## 6　兩份修正版 · Two coherent revisions")
+    code('trial-work','''def audit_tree(signal, prior, given_good, given_bad):
+    pass''')
+    fit_report(md, code, "G5-9.2-P-08", "9.2", "交兩棵樹、概率核對、購買前後的最佳政策及問卷費上限。",
+               "Submit two trees, probability checks, optimal policies before and after purchase, and fee limits.")
+
+
 LABS = {
+    "G5-9.2-P-01": ("11.2", "雨天概率怎樣改變選擇？", "When does rain change the decision?", fairvenue),
+    "G5-9.2-P-06": ("11.2", "最後一份值得預備嗎？", "Should we prepare one more?", freshstock),
+    "G5-9.2-P-08": ("11.2", "兩種估計能否同時成立？", "Can both forecasts be true?", coherence),
+    "G5-9.1-P-02": ("7.1", "平均等候時間看人數嗎？", "Whose waits count in the average?", queueweights),
+    "G5-9.1-P-03": ("7.1", "平均夠用，早上也夠嗎？", "Can the morning peak exceed capacity?", copyload),
+    "G5-9.1-P-08": ("7.1", "每個總和都一樣常見嗎？", "Are the totals equally likely?", twospins),
     "G5-8.3-P-06": ("9.4", "多一段值得嗎？", "Is another segment worth it?", bendcost),
     "G5-8.3-P-12": ("9.4", "一樣的總數，幾張表？", "Same totals, how many tables?", gridmargins),
     "G5-8.4-P-01": ("9.4", "最近的站一定先到嗎？", "Which stop is settled first?", walktime),
