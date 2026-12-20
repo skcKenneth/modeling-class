@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'; img-src data:">
+<title>幾時要改選？ · When does the choice change?</title><link rel="icon" href="data:,">
+<style>
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{--ink:#264e63;--tone:#527F94;--soft:#D7E5E6;--line:#9DBCC7;--other:#8a3559;--tint:#E2B9C7;--accent:#C289A0;background:#faf9f5;color:#203641;font:clamp(16px,1.26vw,23px)/1.42 system-ui,"Microsoft JhengHei",sans-serif;margin:0;border-top:5px solid var(--tone);font-variant-numeric:tabular-nums}
+body.three{--ink:#4f416b;--tone:#A295BE;--soft:#E8E2F1;--line:#b9afd1;--other:#1a5961;--tint:#84B6BE;--accent:#D09565}
+header,main{width:min(96%,1720px);margin:auto}header,.strip,nav,.row,.actions{display:flex;align-items:center;gap:.44em;flex-wrap:wrap}header{padding:.55em 0}
+h1,h2,p{margin:0}h1{font:700 1.32em/1.26 Georgia,"Microsoft JhengHei",serif;color:var(--ink);margin-right:auto}
+button,textarea,.file{font:inherit;color:var(--ink);background:white;border:1px solid var(--line);padding:.38em .65em;border-radius:.26em}
+button,.file{cursor:pointer;min-height:2.4em;position:relative}
+button:hover:enabled,.file:hover{border-color:var(--other)}
+button:disabled{opacity:.48;cursor:default}
+:focus-visible,.file:focus-within{outline:3px solid #b6600a;outline-offset:3px}
+[aria-pressed=true],#play{background:var(--ink);border-color:var(--ink);color:white}
+nav{gap:.18em}nav button{border:0;border-bottom:.21em solid var(--line);border-radius:0;flex:1;background:transparent;padding:.3em .15em}
+nav [aria-pressed=true]{color:var(--ink);border-color:var(--ink);background:var(--soft)}
+#cue,#proof{margin:.54em 0;padding:.25em .85em;border-left:5px solid var(--tone)}
+.en{display:block;font-size:.94em}#cue .en,#proof .en{margin-top:.15em}
+.board{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:1em}
+figure,.sheet{margin:0;border:1px solid var(--line);background:white;padding:.7em;min-width:0;border-radius:.32em}
+h2{font-size:1.04em;color:var(--ink)}
+svg{width:100%;height:clamp(258px,36vh,475px);display:block;touch-action:none;cursor:crosshair}
+svg text{font:600 17px system-ui,sans-serif;fill:#243746;pointer-events:none}
+svg .region{font:italic 700 28px Georgia,serif}
+figcaption,small,#case{font-size:.88em;line-height:1.48}figcaption{color:var(--ink)}
+#case{margin:.32em 0}
+table{width:100%;border-collapse:collapse;text-align:right;font-size:.92em}
+td,th{padding:.32em;border-bottom:1px solid #d9e1e3}
+th:first-child{text-align:left}th{font-weight:600}th .en{font-size:.87em}
+th:nth-child(2),td:nth-child(2){color:var(--ink)}th:nth-child(3),td:nth-child(3){color:var(--other)}
+#total{background:var(--soft);color:var(--ink);font-weight:700}
+.meter{height:.63em;position:relative;background:#e9edef;margin:.6em 0 .4em}
+.meter:after{content:"";position:absolute;left:50%;height:160%;width:2px;top:-30%;background:#36465a}
+#bar{height:100%;position:absolute;top:0}
+#score{display:flex;align-items:baseline;justify-content:space-between;gap:.28em;flex-wrap:wrap;color:var(--ink);font-size:1.02em}
+#score strong{font-size:1.28em}
+.strip{margin:.45em 0}.strip label{display:flex;align-items:center;gap:.55em;flex:1 1 16em;min-width:0}
+input[type=range]{width:6em;min-width:2.6em;flex:1;accent-color:var(--ink);height:1.65em;cursor:pointer}
+output{color:var(--ink);font-weight:650;min-width:3.2em}
+.actions{margin:.6em 0}.actions button{flex:auto}
+#proof{background:var(--soft);padding-block:.5em}details{border-block-start:1px solid var(--line);margin:.6em 0;padding:.65em 0}
+summary{font-weight:600;cursor:pointer;color:var(--ink)}
+textarea{width:100%;margin:.2em 0 .5em;resize:vertical}
+#saved{margin:.5em 0;font-size:.95em;color:var(--ink)}
+.file input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%}
+#saveArea{margin:.75em 0 2em}#saveArea small{display:block;margin-top:.4em}
+@media(max-width:980px){.board{grid-template-columns:1fr}nav button{flex:1 1 30%}header h1{width:100%}header button{flex:auto}svg{height:clamp(245px,66vw,380px)}}
+@media(max-width:550px){body{font-size:16px}header,main{width:94%}h1{font-size:1.19em}button,.file{font-size:.91em;padding:.34em .38em}figure,.sheet{padding:.55em}th,td{padding:.28em .21em}.board{gap:.6em}th:first-child{width:36%}#cue{padding-left:.6em}.actions{gap:.32em}.actions button{flex:1 1 30%}.strip label{flex-basis:100%}}
+@media print{nav,.actions,button,#saveArea,.file,input{display:none}.board{display:block}figure,.sheet{break-inside:avoid}}
+</style></head><body>
+<header><h1>幾時要改選？ · When does the choice change?</h1>
+<button id="two">14.1　選題 · Briefs</button><button id="three">15.1　情境 · Scenarios</button><button id="full">全屏 · Full</button></header>
+<main>
+<nav aria-label="教學步驟 · Teaching stages"></nav>
+<div id="cue" aria-live="polite"></div>
+<div class="board">
+<figure><h2 id="caption"></h2>
+<svg id="plot" role="img" aria-labelledby="caption key"></svg>
+<figcaption id="key"></figcaption></figure>
+<section class="sheet">
+<h2 id="model"></h2><p id="case"></p>
+<table><thead><tr><th id="criterion" scope="col"></th><th scope="col">A</th><th scope="col">B</th><th scope="col">權重<br>Weight</th></tr></thead>
+<tbody id="data"></tbody><tfoot><tr id="total"><th scope="row">總分 · Score</th><td id="a"></td><td id="b"></td><td>100%</td></tr></tfoot></table>
+<div class="meter" aria-hidden="true"><div id="bar"></div></div><div id="score"><span id="win"></span><strong id="delta"></strong></div>
+</section></div>
+<div class="strip">
+<label><span id="xname"></span><input id="x" type="range" min="0" max="100" step="1"><output id="xv" for="x"></output></label>
+<label id="second"><span id="yname"></span><input id="y" type="range" min="0" max="100" step="1"><output id="yv" for="y"></output></label>
+<label><span id="rest"></span> <output id="zv"></output></label>
+</div>
+<div class="actions">
+<button id="play">播放 · Play</button><button id="example">例題 · Example</button><button id="reset">重設 · Reset</button>
+<button id="pin">固定 · Pin</button><button id="back" disabled>返回 · Return</button><button id="reveal" aria-pressed="false">揭示 · Reveal</button>
+</div>
+<div id="saved" hidden></div>
+<div id="proof" hidden></div>
+<small>拖動圖，或按滑桿方向鍵。所有比重以 1% 為一格。資料為教學模擬。<span lang="en" class="en">Drag the plot or use arrow keys on a slider. Weights move by one percentage point. All scores are illustrative.</span></small>
+<details id="team"><summary>先獨立預測，再分工核對 · Predict alone, then check in teams</summary>
+<label>預測 · Prediction<textarea rows="2" maxlength="2000"></textarea></label>
+<label>建模　說明權重根據 · Modelling — justify the weights<textarea rows="2" maxlength="2000"></textarea></label>
+<label>計算　驗算分界兩側 · Computation — test both sides of the boundary<textarea rows="2" maxlength="2000"></textarea></label>
+<label>寫作　用一句話講清楚何時改選 · Writing — state when the choice changes<textarea rows="2" maxlength="2000"></textarea></label>
+</details>
+<div id="saveArea">
+<div class="row"><button id="csv">比較表 · CSV</button><button id="save">儲存兩頁 · Save both</button>
+<label class="file">還原 · Restore<input type="file" id="file" accept=".json"></label></div>
+<p id="message" role="status"></p><small>每頁分開保存設定及筆記。關閉前請下載。<span lang="en" class="en">Each scene keeps separate settings and notes in this tab. Download before closing.</span></small>
+</div></main>
+<script>
+'use strict'
+const $=id=>document.getElementById(id)
+const prompts=[
+[
+['校內建模日只可選一題。A 有可靠門禁紀錄，B 有學生親手畫的日影圖。你會先選哪一題？','Only one project can enter the school showcase. A has reliable gate counts and B has student drawings of shadows. Which would you choose first?'],
+['把證據比重由 0% 拖到 100%。橫軸是證據比重，縱軸是總分。試在兩線相交前固定讀數，再拖過交點。','Drag evidence from 0% to 100%. Read the weight horizontally and scores vertically. Pin the scores before the lines cross and move beyond the crossing.'],
+['設 x 為證據比重，表達佔 1 − x。每項評分以 100 分為滿分。總分是兩個分數的加權平均，權重反映你重視甚麼。','Let x be the weight of evidence. Clarity has weight 1 − x. Each rating is out of 100. Their weighted mean reflects what you value.'],
+['把兩個總分相減。當 x 從 0 增至 1，分差由 −36 直線增至 24。每增加一個百分點，分差增加幾分？','Subtract the two scores. As x increases from 0 to 1, the difference grows linearly from −36 to 24. How much does it gain per percentage point?'],
+['按例題，令 x = 55%。先手算 A 的 0.55 × 84 + 0.45 × 54，再跟 B 比較。證據比重增加 10 個百分點會改選嗎？','Load the example at x = 55%. Compute 0.55 × 84 + 0.45 × 54 for A, then compare B. Would an extra ten percentage points for evidence change the choice?'],
+['評審只答應把證據比重定在 62% 至 80%。請證明能否保證同一題勝出。若範圍放寬至 50% 至 80% 呢？','The judge promises an evidence weight between 62% and 80%. Can you guarantee a winner? Prove it. What if the range expands to 50%–80%?']
+],[
+['科學節前只可預訂一種場地。A 小組導賞，B 自由參觀。預訂時未知入場人數。能否逐行選最高分再加總？','Before turnout is known, book one venue for the science festival. A offers guided groups, B open visits. Can you combine the best score in each row?'],
+['拖動三角形中的點，愈近一個頂點，該情境所佔比重愈大。按播放，保持中等人流比重不變，把低人流比重逐步轉給高人流。','Drag inside the triangle. Moving toward a corner increases that scenario’s weight. Play transfers weight from low to high turnout while keeping medium turnout fixed.'],
+['低、中、高人流的假設機率為 x、y、1 − x − y。每種場地都用同一組機率計期望分。機率是對未知情況的假設，並非評分準則。','Assume turnout probabilities x, y and 1 − x − y for low, medium and high demand. Evaluate both venues using the same probabilities. These weights describe uncertainty.'],
+['逐行情境相減，A 減 B 的分差是 30、10、−30。用相同比重加總分差，跟先求期望分再相減有何關係？','The scores of A minus B are 30, 10 and −30. Compare weighting these differences with subtracting the two expected scores.'],
+['按例題。三種人流分別佔 30%、30%、40%。固定讀數，將低人流的 5 個百分點轉給高人流。哪個場地較有利？','Load the example with 30%, 30% and 40%. Pin the scores and transfer five percentage points from low to high turnout. Which venue benefits?'],
+['若高人流機率固定為 40%，另外 60% 可任意分配。找出一組令 A 勝和一組令 B 勝的分配，指出需要補充甚麼資料。','Suppose high turnout has a fixed probability of 40%. Split the rest in two ways so A wins once and B wins once. What information would reduce the uncertainty?']
+]]
+const info=[
+ {labels:[['證據','Evidence'],['表達','Clarity']],a:[84,54],b:[60,90],title:'兩題的加權分 · Weighted scores',head:'評審準則 · Criteria',key:'實線 A，虛線 B，圓點為目前比重。 · Solid A, dashed B. Dots show the current weight.',remark:['A　門禁人流模型　　B　日影測量模型','A models gate traffic. B measures shadows.']},
+ {labels:[['低','Low'],['中','Medium'],['高','High']],a:[80,85,60],b:[50,75,90],title:'三種人流 · Turnout mix',head:'各場地得分 · Venue scores',key:'圓點為目前機率組合，空心圈為固定讀數。 · Dot for current beliefs, ring for a pinned mix.',remark:['A　小組導賞　　B　自由參觀','A has guided groups. B has open visits.']}
+]
+const fresh=i=>({x:i?55:30,y:i?20:0,shown:false,stage:0,pin:null,notes:['','','','']})
+let which=0,S,scene,timer=0,move
+const state=[fresh(0),fresh(1)]
+const noteBoxes=Array.from(document.querySelectorAll('textarea'))
+const pad=x=>Math.min(1,Math.max(0,x))
+const signed=n=>(n<0?'−':n>0?'+':'')+Math.abs(n)
+const weights=({x,y})=>which?[x,y,100-x-y]:[x,100-x]
+function calc(w){
+ const dot=arr=>arr.reduce((v,a,j)=>v+w[j]*a,0)
+ const a=dot(scene.a),b=dot(scene.b)
+ return [a/100,b/100,(a-b)/100]
+}
+const pair=(node,[zh,en])=>{
+ const second=document.createElement('span')
+ second.lang='en';second.className='en';second.textContent=en
+ node.replaceChildren(zh,second)
+}
+const fmt=w=>w.map(z=>z+'%').join(' / ')
+const xy=([a,b])=>a+','+b
+const line=(a,b,ink='var(--ink)',d='none',width=2.8)=>'<line x1="'+a[0]+'" y1="'+a[1]+'" x2="'+b[0]+'" y2="'+b[1]+'" stroke="'+ink+'" stroke-width="'+width+'" stroke-dasharray="'+d+'"/>'
+const dot=(p,fill,ink='white',r=6)=>'<circle cx="'+p[0]+'" cy="'+p[1]+'" r="'+r+'" stroke="'+ink+'" stroke-width="2.3" fill="'+fill+'"/>'
+const label=(p,v,anchor='middle',style='')=>'<text class="'+style+'" x="'+p[0]+'" y="'+p[1]+'" text-anchor="'+anchor+'">'+v+'</text>'
+const polygon=(points,colour,opacity=1)=>'<polygon points="'+points.map(xy).join(' ')+'" fill="'+colour+'" fill-opacity="'+opacity+'"/>'
+function draw(w,a,b){
+ const svg=$('plot'),W=svg.clientWidth,H=svg.clientHeight
+ if(W<50||H<90)return
+ const ink='var(--ink)',alt='var(--other)',rule='var(--line)'
+ let pic=''
+ svg.setAttribute('viewBox','0 0 '+W+' '+H)
+ if(!which){
+   const lo=38,hi=W-20,top=19,base=H-34,X=x=>lo+x*(hi-lo)/100,Y=y=>base-(y-50)*(base-top)/43
+   if(S.shown)pic+=polygon([[X(0),top],[X(60),top],[X(60),base],[X(0),base]],'var(--tint)',.32)+polygon([[X(60),top],[X(100),top],[X(100),base],[X(60),base]],'var(--soft)',.65)
+   for(const y of [50,60,70,80,90])pic+=line([lo,Y(y)],[hi,Y(y)],rule,'2 4',1.2)+label([lo-6,Y(y)+6],y,'end')
+   for(const x of (W<360?[0,50,100]:[0,25,50,75,100]))pic+=line([X(x),top],[X(x),base],rule,'2 4',1)+label([X(x),base+23],x+'%',x===100?'end':x===0?'start':'middle')
+   if(S.shown)pic+=line([X(60),top],[X(60),base],ink,'4 4',1.6)
+   pic+=line([lo,Y(54)],[hi,Y(84)])+line([lo,Y(90)],[hi,Y(60)],alt,'9 5')
+   if(S.pin){
+     const [oldA,oldB]=calc(weights(S.pin))
+     pic+=dot([X(S.pin.x),Y(oldA)],'white',ink,8)+dot([X(S.pin.x),Y(oldB)],'white',alt,8)
+   }
+   pic+=line([X(w[0]),top],[X(w[0]),base],ink,'none',1.5)+dot([X(w[0]),Y(a)],ink)+dot([X(w[0]),Y(b)],alt)
+   pic+=label([lo+8,Y(90)+21],'B','start')+label([hi-5,Y(84)-9],'A','end')
+   move=x=>select(Math.round(100*pad((x-lo)/(hi-lo))),0)
+ }else{
+   const l=Math.max(34,W/2-(H-62)*.84),r=W-l,t=34,z=H-35
+   const P=(x,y)=>[l+(r-l)*(1-x/100-y/200),z-(z-t)*y/100]
+   const A=P(100,0),B=P(0,100),C=P(0,0),p=P(S.x,S.y)
+   const D=P(50,0),E=P(0,75)
+   pic+=polygon([A,B,C],'var(--soft)',.8)
+   if(S.shown)pic+=polygon([D,E,C],'var(--tint)',.66)+label(P(57,19),'A','middle','region')+label(P(13,17),'B','middle','region')
+   for(let j=20;j<100;j+=20)pic+=line(P(j,0),P(j,100-j),rule,'2 3',1)+line(P(0,j),P(100-j,j),rule,'2 3',1)+line(P(j,0),P(0,j),rule,'2 3',1)
+   pic+=line(A,B)+line(B,C)+line(A,C)
+   if(S.shown)pic+=line(D,E,alt,'6 4',3)
+   pic+=line(p,P(S.x,0),ink,'3 4',1.7)+line(p,P(0,S.y),ink,'3 4',1.7)+line(p,P(0,S.x+S.y),ink,'3 4',1.7)
+   if(S.pin)pic+=dot(P(S.pin.x,S.pin.y),'white',alt,10)
+   pic+=dot(p,ink,'white',7)+label([l,z+25],'低 Low')+label([W/2,21],W<326?'中 Mid':'中 Medium')+label([r,z+25],'高 High')
+   move=(x,y)=>{
+     const b=Math.round(100*pad((z-y)/(z-t)))
+     select(Math.max(0,Math.min(100-b,Math.round((r-x)*100/(r-l)-b/2))),b)
+   }
+ }
+ svg.innerHTML=pic
+}
+const reduced=matchMedia('(prefers-reduced-motion: reduce)')
+function stop(){
+ cancelAnimationFrame(timer);timer=0
+ $('play').textContent=reduced.matches?'單步 · Step':'播放 · Play'
+}
+function render(){
+ const w=weights(S),[a,b,d]=calc(w)
+ $('x').max=100-S.y;$('x').value=S.x
+ $('y').max=100-S.x;$('y').value=S.y
+ $('xv').textContent=S.x+'%';$('yv').textContent=S.y+'%';$('zv').textContent=w.at(-1)+'%'
+ $('data').innerHTML=scene.labels.map(([zh,en],i)=>'<tr><th scope="row">'+zh+' <span lang="en">'+en+'</span></th><td>'+scene.a[i]+'</td><td>'+scene.b[i]+'</td><td>'+w[i]+'%</td></tr>').join('')
+ $('a').textContent=a;$('b').textContent=b
+ $('delta').textContent='A − B = '+signed(d)
+ $('win').textContent=d===0?'同分 · Tie':d>0?'A 領先 · A leads':'B 領先 · B leads'
+ $('bar').style.cssText='left:'+(50+Math.min(0,d)*1.32)+'%;width:'+Math.abs(d)*1.32+'%;background:'+(d>0?'var(--ink)':'var(--other)')
+ $('back').disabled=$('saved').hidden=!S.pin
+ if(S.pin){
+   const prev=weights(S.pin),[beforeA,beforeB,diff]=calc(prev)
+   $('saved').textContent='已固定 · Pinned  '+fmt(prev)+'　 A = '+beforeA+'　 B = '+beforeB+'　 分差變化 · Change in gap  '+signed(Math.round((d-diff)*100)/100)
+ }
+ $('proof').hidden=!S.shown
+ $('reveal').textContent=S.shown?'隱藏 · Hide':'揭示 · Reveal'
+ $('reveal').setAttribute('aria-pressed',S.shown)
+ pair($('proof'),which?
+  ['分差 = 30x + 10y − 30(1 − x − y) = 60x + 40y − 30。虛線上兩方案同分。分差大於零選 A，小於零選 B。','The gap is 60x + 40y − 30. The dashed line is a tie. Choose A for a positive difference and B for a negative one.']:
+  ['分差 = 24x − 36(1 − x) = 60x − 36。分界為 60%。證據每增加一個百分點，A 相對 B 多得 0.6 分。','The difference is 60x − 36. The scores meet at 60%. Each additional percentage point for evidence gives A another 0.6 points relative to B.'])
+ draw(w,a,b)
+}
+function select(x,y){S.x=x;S.y=y;render()}
+function stage(i){
+ S.stage=i
+ document.querySelectorAll('nav button').forEach((el,n)=>el.setAttribute('aria-pressed',n===i))
+ pair($('cue'),prompts[which][i])
+}
+function activate(index){
+ stop()
+ which=index;S=state[which];scene=info[which]
+ $('two').setAttribute('aria-pressed',!which);$('three').setAttribute('aria-pressed',!!which)
+ document.body.classList.toggle('three',!!which)
+ $('caption').textContent=scene.title;$('key').textContent=scene.key
+ $('model').textContent=scene.head;pair($('case'),scene.remark)
+ $('criterion').textContent=which?'人流 Turnout':'準則 Criterion'
+ $('xname').textContent=scene.labels[0].join(' ')
+ $('second').hidden=!which
+ $('yname').textContent='中 Medium'
+ $('rest').textContent=scene.labels.at(-1).join(' ')
+ $('message').textContent=''
+ noteBoxes.forEach((x,i)=>x.value=S.notes[i])
+ stage(S.stage);render()
+}
+;['引入 · Ask','探索 · Explore','理論 · Theory','簡證 · Proof','例題 · Example','練習 · Practice'].forEach((t,i)=>{
+ const b=document.createElement('button')
+ b.textContent=t;b.onclick=()=>{stop();stage(i)}
+ document.querySelector('nav').append(b)
+})
+noteBoxes.forEach((x,i)=>x.oninput=()=>S.notes[i]=x.value)
+$('two').onclick=()=>activate(0);$('three').onclick=()=>activate(1)
+$('reset').onclick=()=>{state[which]={...fresh(which),notes:S.notes,stage:S.stage};activate(which)}
+$('pin').onclick=()=>{stop();S.pin={x:S.x,y:S.y};render()}
+$('back').onclick=()=>{stop();if(S.pin)select(S.pin.x,S.pin.y)}
+$('example').onclick=()=>{stop();stage(4);select(...(which?[30,30]:[55,0]))}
+$('reveal').onclick=()=>{stop();S.shown=!S.shown;render();if(S.shown)$('proof').scrollIntoView({block:'nearest'})}
+$('x').oninput=e=>{stop();select(+e.target.value,S.y)}
+$('y').oninput=e=>{stop();select(S.x,+e.target.value)}
+const plot=$('plot')
+function drag(e){
+ const r=plot.getBoundingClientRect();stop();move(e.clientX-r.left,e.clientY-r.top)
+}
+plot.onpointerdown=e=>{if(e.isPrimary&&e.button===0){plot.setPointerCapture(e.pointerId);drag(e)}}
+plot.onpointermove=e=>{if(plot.hasPointerCapture(e.pointerId))drag(e)}
+$('play').onclick=()=>{
+ if(timer){stop();return}
+ const end=100-S.y
+ if(!end){$('message').textContent='請先調低中等人流比重。 · Reduce the medium weight first.';return}
+ if(which?S.x===0:S.x===end)select(which?end:0,S.y)
+ const from=S.x,sign=which?-1:1
+ if(reduced.matches){select(from+sign,S.y);return}
+ $('play').textContent='暫停 · Pause'
+ const start=performance.now()
+ function frame(now){
+   const v=Math.max(0,Math.min(end,from+sign*Math.floor(Math.max(0,now-start)/95)))
+   if(S.x!==v)select(v,S.y)
+   if(v===(which?0:end))stop()
+   else timer=requestAnimationFrame(frame)
+ }
+ timer=requestAnimationFrame(frame)
+}
+reduced.addEventListener('change',stop)
+document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()})
+if(!document.fullscreenEnabled)$('full').hidden=true
+$('full').onclick=async()=>{
+ try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}
+ catch{$('message').textContent='無法全屏 · Fullscreen unavailable'}
+}
+document.addEventListener('fullscreenchange',()=>$('full').textContent=document.fullscreenElement?'退出 · Exit':'全屏 · Full')
+const format='choice-lab-v1'
+function download(body,name,mime){
+ stop()
+ const a=document.createElement('a')
+ a.download=name
+ a.href=URL.createObjectURL(new Blob([body],{type:mime+';charset=utf-8'}));a.click()
+ setTimeout(()=>URL.revokeObjectURL(a.href),15000)
+}
+$('save').onclick=()=>download(JSON.stringify({format,which,state},null,2),'choices.json','application/json')
+$('file').onchange=async e=>{
+ stop()
+ const f=e.target.files[0];e.target.value=''
+ if(!f)return
+ try{
+  if(f.size>160000)throw Error()
+  const doc=JSON.parse(await f.text())
+  if(doc.format!==format||![0,1].includes(doc.which)||!Array.isArray(doc.state)||doc.state.length!==2)throw Error()
+  const clean=doc.state.map(({x,y,pin,notes,shown,stage},i)=>{
+   function coords(a,b){
+    if(!Number.isInteger(a)||!Number.isInteger(b)||a<0||b<0||a+b>100||(!i&&b))throw Error()
+    return {x:a,y:b}
+   }
+   if(typeof shown!=='boolean'||!Number.isInteger(stage)||stage<0||stage>5||!Array.isArray(notes)||notes.length!==4||notes.some(v=>typeof v!=='string'||v.length>2000))throw Error()
+   return {...coords(x,y),shown,stage,pin:pin===null?null:coords(pin.x,pin.y),notes}
+  })
+  if(state.some((s,j)=>s.notes.some((v,k)=>v&&v!==clean[j].notes[k]))&&!confirm('取代現有筆記？ · Replace the notes?'))return
+  state.splice(0,2,...clean);activate(doc.which)
+  $('message').textContent='已還原兩頁。 · Both pages restored.'
+ }catch{$('message').textContent='檔案不符，現有筆記已保留。 · Invalid file. Current notes kept.'}
+}
+$('csv').onclick=()=>{
+ const title=which?'low_pct,medium_pct,high_pct':'evidence_pct,clarity_pct'
+ const rows=['state,'+title+',score_A,score_B,gap_A_minus_B']
+ const put=(name,p)=>{const w=weights(p);rows.push([name,...w,...calc(w)].join(','))}
+ if(S.pin)put('pin',S.pin)
+ put('now',S)
+ for(let x=0;x<=100-S.y;x++)put('slice',{x,y:S.y})
+ download(rows.join('\r\n'),which?'turnout.csv':'criteria.csv','text/csv')
+}
+activate(new URLSearchParams(location.search||location.hash.slice(1)).get('unit')==='15.1'?1:0)
+new ResizeObserver(render).observe(plot)
+</script></body></html>

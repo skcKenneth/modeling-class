@@ -32,6 +32,10 @@ const labels=['模型與假設 · Model & assumptions','初稿或預測 · First
  <span>{doc.label[0]} <small lang="en">{doc.label[1]}</small></span>
  <span>{doc.ext}{doc.pages?' · '+doc.pages+' pp.':''} ↓</span></a>)}
 </nav>}
+{['14.1','15.1'].includes(id)&&<nav class="room-entry" data-choice-links aria-label="幾時改選 · Decision boundaries">
+ <a href={url('core/choice.html')+'?unit='+id} target="_blank" rel="noopener">{id==='14.1'?'調整評分準則，選擇題目 · Weigh the selection criteria ↗':'拖動三角形，找出決策分界 · Explore the turnout triangle ↗'}</a>
+ <a href={url('core/choice.html')} download="Choice.html">兩個決策實驗離線版 · Save both experiments ↓</a>
+</nav>}
 {['7.4','12.3'].includes(id)&&<nav class="room-entry" data-queue-links aria-label="事件模擬 · Event simulation">
  <a href={url('core/queue.html')} target="_blank" rel="noopener">{id==='7.4'?'同時到達和離開，誰先？ · Trace simultaneous events ↗':'用預留記錄檢驗輪候模型 · Check a queue against held-out records ↗'}</a>
  <a href={url('core/queue.html')} download="Queue.html">取件處動畫離線版 · Save the pickup simulation ↓</a>

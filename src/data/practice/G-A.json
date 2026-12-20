@@ -1,0 +1,128 @@
+[
+  {
+    "id": "G5-A-MCM-1985-01",
+    "parent": null,
+    "unit": "14.1",
+    "type": "comprehensive",
+    "prompt": [
+      "校園桌遊的玩家要決定每回合送出幾包徽章。兩個試玩記錄器可選其一。灰盒只報代幣總數，彩盒分報素片和彩片。先把必交成果和自行設定列開，選一個能驗證出貨規則的記錄器，用一對同總數的狀態支持選擇。以下全為虛構試玩資料。 由素片、彩片各 $4,2$ 枚開始，玩第 $1$ 至 $60$ 回合。每回合等機會抽 A、B、C、D 其中一張，放回後再洗勻。卡面依次給出「新素片數，最多可上色數」為 $(3,1),(1,2),(2,1),(2,0)$。先盡量收片，總格數 $12$，放不下的即棄。再盡量把素片轉為彩片，彩片最多 $6$ 枚。 出貨前讀數的合成核對例按「回合初狀態，卡，出貨前狀態」記作$(4,2),A,(6,3)$、$(7,3),A,(8,4)$、$(4,5),B,(4,6)$、$(6,6),C,(6,6)$、$(0,0),B,(0,1)$、$(1,4),D,(3,4)$。寫出分組轉移和守恆核對式。另把 $(5,5),B$ 和 $(2,2),C$ 留到編程後手算驗證。 看見上色後的兩種數量才決定出貨，未見下回合卡。機器每回合最多封 $2$ 包，每包必須各取一枚。每包的素片值 $2$ 分，彩片平日值 $5$ 分，回合數為三的倍數時值 $11$ 分。有出貨的回合收取一次 $3$ 分開機費。每回合出貨後，總數少於 $4$ 枚時，每欠一枚扣 $2$ 分。最後每枚餘下的素片、彩片另加 $1,2$ 分。建立總分，找使期望總分最高的按回合與庫存決策表，說明最優性的適用範圍。 比較兩種簡單規則。第一種每次盡量出貨。第二種在平日只送出超過保留量 $b$ 的完整配對，仍受機器上限約束，加分回合則盡量出貨。以原始牌組選 $b\\in\\{0,\\ldots,6\\}$。各法同分時先選較少出貨，保留量同分取較小值。用一個倒數第二回合的例子解釋為何少送一包可能較好。 凍結規則，再按 A 至 D 張數 $(1,3,1,1),(1,1,1,3),(3,1,1,1),(1,1,1,4)$ 分別以放回抽樣測試，並比較已知新牌組時重新最佳化的上限。另將四種卡各排一段，每段長度同為 $1,3,5,15$ 之一，按四段的每種排列重複至全局完結。記錄平均與反例。交雙語決策報告、可重跑 Python、逐回合紀錄與圖。分辨逐局表現和期望，說明改動一項計分權重的影響。",
+      "In a classroom board game, players decide how many badge sleeves to ship each round. A grey logger reports only the total token count. A colour logger reports plain and painted counts separately. List the required outputs and your modelling choices. Select a logger capable of checking dispatches and support your choice with two states having the same total. All play data are fictional. Begin with $4,2$ plain and painted tokens respectively. Play rounds $1$ to $60$. Draw uniformly from A, B, C and D each round, replacing the card and reshuffling. In that order the cards specify (new plain tokens, paint limit) as $(3,1),(1,2),(2,1),(2,0)$. Admit as many as possible into $12$ shared spaces, discarding any overflow. Then paint as many plain tokens as allowed, keeping at most $6$ painted. Synthetic checks give the opening state, card and state before shipment in order. They are $(4,2),A,(6,3)$, $(7,3),A,(8,4)$, $(4,5),B,(4,6)$, $(6,6),C,(6,6)$, $(0,0),B,(0,1)$ and $(1,4),D,(3,4)$. Derive a grouped update and a conservation check. Reserve $(5,5),B$ and $(2,2),C$ for hand checks after coding. Choose after seeing both counts following painting and before seeing the next card. Seal at most $2$ sleeves per round, one of each token per sleeve. The plain token contributes $2$ points. The painted one contributes $5$ normally and $11$ on multiples of three. Deduct a single setup fee of $3$ points on a shipping round. After each shipment decision, for every missing token below a total of $4$ deduct $2$ points. At the end credit remaining plain and painted tokens $1,2$ points each respectively. Formulate the score and find a round-and-stock decision table maximizing expected total points. State where your optimality argument applies. Compare two simple rules. One ships the maximum each round. The other ships only complete pairs above reserve $b$ in ordinary rounds, subject to the machine limit, and ships the maximum in bonus rounds. Choose $b\\in\\{0,\\ldots,6\\}$ on the original deck. Break action ties by shipping less and reserve ties by the smaller reserve. Use a penultimate-round example to explain how shipping one fewer could help. Freeze the rules. Test replacement decks with A through D counts $(1,3,1,1),(1,1,1,3),(3,1,1,1),(1,1,1,4)$ and compare to reoptimizing with the new deck known. Also make one block per card type with a common length chosen from $1,3,5,15$. Repeat each possible order of the four blocks to game end. Record averages and counterexamples. Submit a bilingual decision report, reproducible Python, round logs and plots. Separate single-game performance from expectation and vary one scoring weight."
+    ],
+    "hint": [
+      "先用紙片重現一個滿格回合。最後一回合可以逐個比較合法出貨量。倒退一格時，為每張可能的下一張卡留一欄。想清楚哪個決定是在看見牌前作出。",
+      "Use paper tokens for a full tray. Try every feasible shipment in the final round. One round earlier, lay out a column for each possible next card. Which decisions are made before seeing a card?"
+    ]
+  },
+  {
+    "id": "G5-A-MCM-1985-02",
+    "parent": null,
+    "unit": "15.1",
+    "type": "comprehensive",
+    "prompt": [
+      "校慶前三週可預購整包印刷紙，三週的每包報價為 $(3,6,4)$ 點，供應上限 $(3,4,4)$ 包，收貨即付款，共可花 $40$ 點。開倉已有兩包，帳面每包 $4$ 點，總容量 $12$ 包。新購每包至活動前的保管成本按購買週分別為 $(2,1,0)$ 點，另計入成本。活動三週內不得再買。每週 X、Y、Z 三社各需 $(5,3,2)$ 包，有一包已檢查的回收紙。免費常規到貨在輕微、一般、嚴重中斷時依次為 $(8,7,9),(7,6,7),(6,5,4)$ 包，三條完整路徑的權重為 $(1/4,1/2,1/4)$。每週最多從儲備發放四包，不超過當週缺口。未滿足的需求當週取消，每包損失 $26$ 點。期末每餘一包抵一點。 最小化採購、保管及加權缺貨損失之和減加權餘值。同分先選小儲備量，再按三週訂單字典序選小者。校內付款屬轉帳，社團不能靠多付取得優先。基準 A 把三週總缺口的加權平均向上取整，扣除原有兩包，平均分三週訂購。先盡量補缺，再按 X、Y、Z 依次配給。另建方案 B 枚舉所有合規訂單，以按需比例配給。兩方案只可根據已見到貨發放。先鎖定方案，再以另兩條常規到貨 $(5,8,4),(8,8,8)$ 逐條檢驗。交七項答覆、雙語報告、圖、可重跑程式及給校方的短建議。資料全屬模擬。",
+      "During the three weeks before a school fair, whole packs of paper cost $(3,6,4)$ credits each with weekly purchase limits $(3,4,4)$. Pay on delivery from a total budget of $40$ credits. Two packs already in store have a book value of $4$ each. Capacity is $12$ packs. Additional holding costs per purchased pack are $(2,1,0)$ by order week, outside the cash budget. No buying is allowed during the three fair weeks. Clubs X, Y and Z request $(5,3,2)$ packs each week. One inspected recovered pack is available each week. Free regular deliveries follow mild, typical or severe disruption paths $(8,7,9),(7,6,7),(6,5,4)$ with whole-path weights $(1/4,1/2,1/4)$. Release at most four reserve packs per week up to the current gap. Each unmet pack costs $26$ credits and demand expires weekly. Each leftover pack earns one closing credit. Minimize buying plus holding plus weighted shortage loss less weighted closing credit. Break ties by smaller reserve, then lexicographically smaller orders. Internal charges are transfers and cannot buy priority. Baseline A rounds the weighted mean total gap up, deducts the two opening packs and splits purchases equally over three weeks. Fill gaps as far as possible, then serve X, Y and Z in order. In plan B enumerate all feasible orders and use proportional allocation. Release decisions may use deliveries observed so far only. Freeze the plans before checking two further regular delivery paths $(5,8,4),(8,8,8)$ separately. Submit seven decisions, a bilingual report, figures, rerunnable code and a short note to the school. All figures are simulated."
+    ],
+    "hint": [
+      "先畫出採購期與發放期兩條時間線。每個模型沿用相同到貨，追一週的現金、庫存和需求三本帳。",
+      "Draw separate purchase and issue timelines. Use identical deliveries for both models and trace cash, inventory and demand for one week."
+    ]
+  },
+  {
+    "id": "G5-A-MCM-1985-02-bullet-1",
+    "parent": "G5-A-MCM-1985-02",
+    "unit": "15.1",
+    "type": "practice",
+    "prompt": [
+      "分別求 A、B 的目標儲備量、加權成本和嚴重中斷的缺貨量。把嚴重權重改為 $p$，其餘按 $1:2$ 分配。保持兩份訂單不變，找出選擇逆轉的分界。",
+      "Find each plan’s target reserve, weighted cost and severe shortage. Give the severe path weight $p$ and split the remainder in the ratio $1:2$. Derive the reversal threshold with orders frozen."
+    ],
+    "hint": [
+      "先算每條完整路徑的成本，再按路徑加權。改權重時勿同時改訂單。",
+      "Cost each complete path before weighting. Freeze orders when changing weights."
+    ]
+  },
+  {
+    "id": "G5-A-MCM-1985-02-bullet-2",
+    "parent": "G5-A-MCM-1985-02",
+    "unit": "15.1",
+    "type": "practice",
+    "prompt": [
+      "列出 A、B 各週買量、現金支出、累積庫存和保管成本。若預算收緊至 $36$ 點，重新選擇 B。",
+      "Give weekly purchases, payments, cumulative stock and holding costs under A and B. Reoptimize B with a cash budget of $36$."
+    ],
+    "hint": [
+      "把保管點數和收貨付款分欄。算目標存量時包括已有兩包。",
+      "Separate holding cost from payment on receipt. Count the two opening packs toward the target."
+    ]
+  },
+  {
+    "id": "G5-A-MCM-1985-02-bullet-3",
+    "parent": "G5-A-MCM-1985-02",
+    "unit": "15.1",
+    "type": "practice",
+    "prompt": [
+      "只將第二週報價改成非負的 $x$ 點。保留 B 原訂單時，可負擔的最高報價是多少？容許重選時，第二週在何價起應停止下單？核對 $x=6,6.25,6.5$。",
+      "Replace only the second quote by $x$ nonnegative credits. How high can it go with the original B order still affordable? When reoptimization is allowed, at what price should the week-two order stop? Check $x=6,6.25,6.5$."
+    ],
+    "hint": [
+      "考慮多買一包在嚴重路徑能否避免缺貨，以及在其他路徑留下的餘值。",
+      "Consider whether one more pack prevents a severe shortage and what it earns when left over on other paths."
+    ]
+  },
+  {
+    "id": "G5-A-MCM-1985-02-bullet-4",
+    "parent": "G5-A-MCM-1985-02",
+    "unit": "15.1",
+    "type": "practice",
+    "prompt": [
+      "每週先收常規到貨及回收紙。訂出不依賴未來消息的啟用條件，追查輕微與嚴重情形的第一次發放和一次零發放。另說明庫存用盡時的處理。",
+      "Receive regular and recovered paper first. Specify a trigger using no future information. Trace the first releases on mild and severe paths and one zero release. Explain what happens when inventory is exhausted."
+    ],
+    "hint": [
+      "分開判斷未補的需要和仍可動用的庫存。",
+      "Test remaining need separately from available stock."
+    ]
+  },
+  {
+    "id": "G5-A-MCM-1985-02-bullet-5",
+    "parent": "G5-A-MCM-1985-02",
+    "unit": "15.1",
+    "type": "practice",
+    "prompt": [
+      "列出嚴重情形的兩條庫存軌跡。證明每週盡量補缺能使總發放量最大，並說明這怎樣影響成本。若最後一週的缺貨損失加倍，以 A 原庫存舉例檢查原規則。",
+      "Trace both severe stock paths. Prove that filling each gap as far as possible maximizes total releases and relate this to cost. Double only the last week’s shortage loss and test the original rule with A’s original inventory."
+    ],
+    "hint": [
+      "把總庫存和三個每週可用上限分別當作總發放的上界。",
+      "Bound total release by opening inventory and by the sum of three weekly limits."
+    ]
+  },
+  {
+    "id": "G5-A-MCM-1985-02-bullet-6",
+    "parent": "G5-A-MCM-1985-02",
+    "unit": "15.1",
+    "type": "practice",
+    "prompt": [
+      "校方以開倉兩包的帳面總值加本期採購及保管成本，除以活動前全部儲備包數，作每包儲備的收回成本價，最高 $5$ 點。求 A、B 售價。只對當週發放的儲備收費，於週末按各社實收總包數比例分攤，可記分數。算 B 嚴重路徑第三週各社付款，另算上限降至 $4$ 時，兩方案在嚴重路徑三週已發放儲備的未收回帳面成本。",
+      "Set the internal issue price to total opening book value plus current purchase and holding costs, divided by the reserve before the fair, capped at $5$. Find both prices. Only issued reserve packs are charged. Settle weekly in fractions, splitting that bill by each club’s share of all packs received. Compute each club’s payment in B’s third severe week. With a cap of $4$, calculate both plans’ unrecovered book costs on issued packs over the three severe weeks."
+    ],
+    "hint": [
+      "先算全校當週帳單，再分攤。不向未滿足的要求收費。",
+      "Find one schoolwide bill first, then apportion it. Never charge for unmet demand."
+    ]
+  },
+  {
+    "id": "G5-A-MCM-1985-02-bullet-7",
+    "parent": "G5-A-MCM-1985-02",
+    "unit": "15.1",
+    "type": "practice",
+    "prompt": [
+      "B 將可用總包數按需求比例分配。先取整數下限，餘包依小數部分由大至小分配，同分依 X、Y、Z。以各週各社最低滿足比例檢查公平。先只改 A 的配給法，再比較 B。用兩條留出路徑檢查成本與公平，交代哪種情形令建議改變。",
+      "In B, divide all available packs in proportion to requests. Take floors then give spare packs in descending order of fractional remainder, breaking ties X, Y, Z. Use the smallest weekly club fill ratio as a fairness check. First change only A’s allocation, then compare B. Test cost and fairness on both held-out paths and specify when your advice changes."
+    ],
+    "hint": [
+      "同一可用總量先套兩種分配法，避免把多買紙的效果算進公平規則。",
+      "Apply both splits to the same supply first, isolating the effect of buying more paper."
+    ]
+  }
+]

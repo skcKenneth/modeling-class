@@ -21,7 +21,9 @@ PALETTES = {
     '9': ('薄荷淺海藍', ['mint_sea'], ['#7C9B8F', '#7E98AB']),
     '10': ('月白莓霧', ['moonberry_mist'], ['#9C7188', '#7B9AA3']),
     '11': ('霧藍青瓷 × 紫煙薄荷', ['mist_porcelain', 'violet_mint'], ['#6B9B8F', '#8F80AE']),
-    '12': ('紫煙薄荷', ['violet_mint'], ['#8F80AE', '#729D94'])
+    '12': ('紫煙薄荷', ['violet_mint'], ['#8F80AE', '#729D94']),
+    '14': ('霧海玫瑰', ['mist_rose'], ['#527F94', '#BD859C']),
+    '15': ('靛紫冰橙 × 孔雀霧金', ['indigo_orange', 'peacock_gold'], ['#9B8FB6', '#327985'])
 }
 
 
@@ -2372,6 +2374,13 @@ def fit_report(md, code, uid, section, zh, en):
 my_evidence_with_units = ""
 my_decision = ""
 what_could_change_it = ""''')
+    if section == 'A':
+        year = uid.split('-')[3]
+        md('source',
+           '對照 Giordano、Fox、Horton 第五版附錄 A（'+year+'）及課程題號 '+uid+'。本課使用自編情境及模擬數據。先寫下預測，再重啟核心，由同學覆算決策。',
+           'See Appendix A ('+year+') in Giordano, Fox and Horton, fifth edition, and course task '+uid+'. We use original scenarios with simulated data. Write a prediction, restart the kernel and ask a partner to reproduce the decision.',
+           '### 來源與覆查 · Source and replay')
+        return
     md('source',
        '對照 Giordano、Fox、Horton 第五版第 '+section+' 節及課程題號 '+uid+'。這裏使用自編模擬資料。保留第一個預測，重啟核心後從頭執行，讓同學按結果重做一次。',
        'See Giordano, Fox and Horton, fifth edition, Section '+section+' and course exercise '+uid+'. These are original simulations. Keep your first prediction. Restart, run all cells and let a partner reproduce your decision.',
@@ -11222,6 +11231,140 @@ plt.close(fig)''')
                "Report each run’s seed and data source. Use a repeated value to explain its sampling weight.")
 
 
+def sunwindow(md, code):
+    md("intro", "攝影隊每晚只能拍一張。現在拍得 71 分，等到日落則晴天得 92 分，陰天得 36 分。虛構紀錄中，預報晴、陰各有八晚，每組各有 matched 晚預報正確。按快門前只知道預報。",
+       "A photo team can take one shot per evening. Shooting now scores 71. Waiting for sunset scores 92 if clear and 36 if cloudy. The fictional log has eight clear forecasts and eight cloudy forecasts. In each group matched forecasts are correct. Only the forecast is available at decision time.")
+    md("hook", "兩份紀錄都是八晚晴、八晚陰。單憑這些總數，可以判斷是否值得按預報選拍攝時間嗎？",
+       "Two logs both have eight clear evenings and eight cloudy ones. Can these totals tell us whether to time the shot using the forecast?",
+       "## 1　先預測 · Predict")
+    code("prediction",'''my_prediction = ""''')
+    md("explore", "逐格按 Shift + Enter，把 matched 改為 4、5、7，每次由輸入格向下重跑。中括號包住清單，乘整數可重複項目。先按預報分組，再讀出每組實際放晴的晚數。",
+       "Run cells with Shift + Enter. Try 4, 5 and 7 for matched and rerun below the input each time. Multiplying a list by an integer repeats its entries. Group nights by forecast and read the actual clear count in each group.",
+       "## 2　探索 · Explore")
+    code("inputs",'''matched = 4
+if matched not in (4, 5, 7):
+    raise ValueError("請試以下數值。Try 4, 5, 7.")
+assert type(matched) is int and 0 <= matched <= 8
+now, bright, dim = 71, 92, 36
+clear_call = [bright] * matched + [dim] * (8 - matched)
+cloud_call = [dim] * matched + [bright] * (8 - matched)
+print(matched, clear_call.count(bright), cloud_call.count(bright))''')
+    md("theory", "先固定規則。預報晴才等，預報陰便現在拍。用 sum 加總，再用 len 取得晚數求平均。比較一律現在拍、一律等和依預報拍的平均分。最後一項是依預報相對現在拍的增益。同分選現在拍。",
+       "Fix a rule before scoring. Wait on a clear forecast and shoot now on a cloudy one. Use sum for totals and len for the number of nights. Compare the means for always shooting now, always waiting and following the forecast. The last number is the gain over shooting now. Prefer now on a tie.",
+       "## 3　模型 · Model")
+    code("model",'''def mean(values):
+    return sum(values) / len(values)
+
+sunset = clear_call + cloud_call
+guided = clear_call + [now] * len(cloud_call)
+gain = mean(guided) - now
+choice = "forecast" if gain > 0 else "now"
+print(now, mean(sunset), mean(guided), gain)''')
+    md("proof", "只有預報晴的八晚會改變決策。猜對一晚多得 21 分，猜錯一晚少得 35 分。把兩項合計，再除以全部 16 晚才得平均增益。若事後才挑較高分，可得到一個上界。輸出總增益、事後平均上界和事前建議。",
+       "Only the eight clear forecasts change the action. A correct one gains 21 points and a wrong one loses 35. For the mean gain divide this total by all 16 nights. Picking the higher score after seeing the sky gives an upper bound. Print total gain, mean hindsight bound and the advance recommendation.",
+       "## 4　簡證 · Justify")
+    code("check",'''assert len(sunset) == 16 and sunset.count(bright) == 8
+net = (bright - now)*matched - (now - dim)*(8 - matched)
+assert gain * len(sunset) == net
+bound = mean([max(now, score) for score in sunset])
+assert max(now, mean(guided), mean(sunset)) <= bound
+print(net, bound, choice)''')
+    md("plot", "橫軸是每組八晚中預報準確的晚數。圓點表示各種假設下的平均增益，方框圈出本次試驗。找出增益為零的位置，再問至少多猜對幾晚才值得改用預報。",
+       "The horizontal axis counts correct forecasts per group of eight. Dots show the mean gain at each possible count. The square marks this run. Find the zero gain, then ask how many more correct forecasts per group would justify switching.",
+       "## 5　讀圖 · Read the plot")
+    code("plot-work",'''fig, ax = plt.subplots(figsize=(7.4, 3.7), dpi=125, layout="constrained")
+correct = list(range(9))
+changes = [((bright-now)*k - (now-dim)*(8-k)) / 16 for k in correct]
+ax.axhline(0, color="0.32", ls="--", lw=1.2)
+ax.scatter(correct, changes, color=ink, s=32, label="Forecast gain")
+ax.scatter([matched], [gain], marker="s", s=146, facecolors="none", edgecolors=accent, lw=2, label="This run")
+ax.set_xticks(correct)
+ax.set(xlabel="Correct forecasts per group of eight", ylabel="Mean gain (points per night)", xlim=(-0.4,8.4), ylim=(-20,18))
+ax.legend(frameon=False, ncol=2, loc="upper center", fontsize=9)
+plt.show()
+plt.close(fig)''')
+    md("exercise", "回到徽章機題。列出決策前能讀到的資料和事後才知道的資料。找一對總量相同的狀態，檢查所選記錄器能否分辨兩者。",
+       "Return to the badge press. Separate information available at the decision from information learned afterwards. Find two states with the same total and test whether your chosen logger can tell them apart.",
+       "## 6　獨立練習 · Apply")
+    code("trial-work",'''def choose_shipment(round_number, observed_state):
+    pass''')
+    fit_report(md, code, "G5-A-MCM-1985-01", "A", "說明你選用哪種記錄方式。用一對狀態支持選擇，再比較固定規則在兩種假設下的表現。",
+               "Justify your logging choice with a pair of states. Compare the same decision rule under two assumptions.")
+
+
+def standcart(md, code):
+    md("intro", "兩個樂團同時綵排，每人需要一個譜架。每次開始時甲室有 28 個，乙室有 9 個。先為五次綵排選定同一款車，每次點名後只可從甲往乙走一趟。小車免費載 3 個，大車每次租金 16 點，可載 9 個。走廊每趟另限 passage 個。每缺一個罰 5 點。人數表是模擬資料。",
+       "Two ensembles rehearse simultaneously. Each player needs one music stand. A starts each rehearsal with 28 and B with 9. Choose one trolley type for five rehearsals. Make at most one trip from A to B after each roll call. The free trolley carries 3. A larger one costs 16 points per rehearsal and carries 9. The corridor limits each trip to passage stands. Each shortage costs 5 points. Attendance is synthetic.")
+    md("hook", "一邊尚有空置譜架，另一邊有人缺譜架。租大車能否省下足夠的缺架罰分來抵銷租金？",
+       "One room has spare stands while the other has a shortage. Can the larger trolley save enough penalty points to cover its hire?",
+       "## 1　先預測 · Predict")
+    code("prediction",'''my_prediction = ""''')
+    md("explore", "用 Shift + Enter 執行。把 passage 先後改成 4、7、10，保留相同的點名表。每一對數字依次是甲、乙室人數。min 取兩個上限中較小的一個。先記兩車各自最多可搬多少。",
+       "Run with Shift + Enter. Set passage to 4, 7 and 10 while keeping the attendance list unchanged. Each pair gives attendance in A then B. Use min for the smaller of two limits. Read each trolley’s effective capacity first.",
+       "## 2　探索 · Explore")
+    code("inputs",'''passage = 4
+if passage not in (4, 7, 10):
+    raise ValueError("請試以下數值。Try 4, 7, 10.")
+attendance = [(20,16), (17,20), (24,14), (17,22), (22,16)]
+assert type(passage) is int and passage >= 0
+small = min(3, passage)
+large = min(9, passage)
+print(passage, small, large)''')
+    md("theory", "點名後才決定當次搬多少。先滿足甲室，只把乙室需要的餘架搬過去。for a, b 逐對取出人數，append 記下每次短缺。輸出兩車的五次總缺架數、總成本及建議。同成本選小車。",
+       "Choose the load after each roll call. Cover A first and move only spares needed in B. The loop for a, b unpacks attendance pairs. Use append to record each shortage. Print the two shortage totals, the two total costs and the recommendation. Prefer the small trolley on a tie.",
+       "## 3　模型 · Model")
+    code("model",'''def replay(capacity):
+    missing, idle = [], []
+    for a, b in attendance:
+        assert 0 <= a <= 28 and b >= 9
+        moved = min(28-a, b-9, capacity)
+        missing.append(b-9-moved)
+        idle.append(28-a-moved)
+    return missing, idle
+
+base, rest = replay(small)
+short, spare = replay(large)
+rent = 16 * len(attendance)
+small_cost = 5 * sum(base)
+large_cost = 5 * sum(short) + rent
+choice = "large" if large_cost < small_cost else "small"
+print(sum(base), sum(short), small_cost, large_cost, choice)''')
+    md("proof", "未用譜架是剩餘供應，缺架人數是剩餘需求。兩者之差應等於 37 減當次總人數。再把節省的罰分與五次總租金比較。輸出大車每次的缺架和閒置數，再列節省的罰分與租金。",
+       "Unused stands are spare supply and shortages are unmet demand. Their difference must equal 37 minus total attendance. Compare the penalties saved with five hire fees. Print large-trolley shortages and idle stands by rehearsal, followed by penalties saved and rent.",
+       "## 4　簡證 · Justify")
+    code("check",'''for (a,b), gap, unused in zip(attendance, short, spare):
+    assert min(gap, unused) >= 0
+    assert unused - gap == 37 - (a+b)
+    if gap > 0 and unused > 0:
+        assert 28-a-unused == large
+saved = 5 * (sum(base) - sum(short))
+assert saved - rent == small_cost - large_cost
+print(*short)
+print(*spare)
+print(saved, rent)''')
+    md("plot", "每組柱比較大車方案中，乙室缺架與甲室閒置。看第 4 次，再看第 3 次。哪一次放寬走廊限制可能有幫助？哪一次已沒有餘架可搬？",
+       "Each bar pair shows B’s shortage and A’s idle stands with the larger trolley. Compare rehearsals 4 and 3. When could relaxing the corridor limit help? When has A already run out of spares?",
+       "## 5　讀圖 · Read the plot")
+    code("plot-work",'''fig, ax = plt.subplots(figsize=(7.4, 3.7), dpi=125, layout="constrained")
+days = list(range(1, len(attendance)+1))
+ax.bar([d-0.19 for d in days], short, width=0.36, color=ink, label="Missing in B")
+ax.bar([d+0.19 for d in days], spare, width=0.36, color=accent, label="Idle in A", hatch="//", edgecolor="0.3", linewidth=0.6)
+ax.set_xticks(days)
+ax.set(xlabel="Rehearsal", ylabel="Stands with the large trolley", ylim=(0,12))
+ax.set_axisbelow(True)
+ax.grid(axis="y", alpha=0.18)
+ax.legend(frameon=False, ncol=2, loc="upper center", fontsize=9)
+plt.show()
+plt.close(fig)''')
+    md("exercise", "回到印刷紙專題。請一人核對現金，一人追蹤實物，一人檢查決策時可見的資料。交換角色後，用同一路徑重算，再只改一項假設。",
+       "For the printing paper project assign one teammate to cash, one to physical stock and one to information available at each decision. Swap roles and replay the same path before changing a single assumption.",
+       "## 6　獨立練習 · Apply")
+    code("trial-work",'''def evaluate_paper_plan(plan, arrivals, rules):
+    pass''')
+    fit_report(md, code, "G5-A-MCM-1985-02", "A", "交一張同時列明支出及實物流向的表。列出一項改變建議的假設，若建議不變則交代測試範圍。",
+               "Submit a table tracking both spending and stock movements. Identify an assumption that changes your advice or state the tested range if the advice holds.")
+
+
 def lamprelay(md, code):
     md("intro", "舞台動畫有兩盞模擬燈。左燈基礎亮度 2 格，右燈 4 格。左燈會加上右燈亮度的指定百分比，右燈會加上左燈亮度的四分之一。亮度格數可有小數，規則只用於這個動畫。",
        "In a stage simulation the left lamp starts with 2 brightness units and the right with 4. The left adds a chosen percentage of the right lamp’s brightness. The right adds a quarter of the left lamp’s brightness. Fractional units are allowed. This rule is specific to the animation.")
@@ -11717,6 +11860,8 @@ LABS = {
     "G5-B.1-P-01": ("7.4", "節目解禁前，誰在等？", "Who waits for release?", cliphold),
     "G5-B.1-P-02": ("7.4", "舞台燈何時亮起？", "When does the spotlight come on?", cueclock),
     "G5-B.1-J-01": ("12.3", "雨量訊息趕得及嗎？", "Will the rain reports arrive on time?", raindelay),
+    "G5-A-MCM-1985-01": ("14.1", "拍日落要等下一刻嗎？", "Should we wait for sunset?", sunwindow),
+    "G5-A-MCM-1985-02": ("15.1", "租大車搬譜架值得嗎？", "Does a bigger trolley pay off?", standcart),
     "G5-15.1-P-01": ("10.2", "兩盞燈會互相照亮嗎？", "Can two lamps brighten one another?", lamprelay),
     "G5-15.1-P-04": ("10.2", "列印機要先暖機嗎？", "Does a printer need warm-up time?", pagecheck),
     "G5-15.1-P-05": ("10.2", "花瓣向哪裏移動？", "Which way does a petal move?", petalray),

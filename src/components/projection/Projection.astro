@@ -89,6 +89,7 @@ all.slice(l.concepts.length,2*l.concepts.length+1).forEach(t=>question(t,5))
     <input id="timeline" type="range" min="0" max="3" step=".01" value="0" aria-label="圖解進度 · Diagram position"/>
     <button id="rewind" aria-label="由頭重播 · Replay from start" title="重播 · Replay">↺</button>
     {scaleView&&<a class="draw-model" data-classroom="scale" href={url('core/scale.html')+'?scene='+scaleView} target="_blank" rel="noopener">尺度 · Scale ↗</a>}
+    {['14.1','15.1'].includes(id)&&<a class="draw-model" data-classroom="choice" href={url('core/choice.html')+'?unit='+id} target="_blank" rel="noopener">決策分界 · Compare ↗</a>}
     {['7.4','12.3'].includes(id)&&<a class="draw-model" data-classroom="queue" href={url('core/queue.html')} target="_blank" rel="noopener">事件次序 · Event order ↗</a>}
     {marketView&&<a class="draw-model" data-classroom="market" href={url('core/market.html')+'?scene='+marketView} target="_blank" rel="noopener">平衡與決策 · Market ↗</a>}
     {id==='10.2'&&<a class="draw-model" data-classroom="updates" href={url('core/updates.html')} target="_blank" rel="noopener">更新次序 · Updates ↗</a>}
