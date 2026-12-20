@@ -1,0 +1,81 @@
+---
+import Pair from '../Pair.astro'
+import {fmt} from '../../lib/course.mjs'
+import diagrams from './index.mjs'
+import './projection.css'
+const {id,l,all,taskNames}=Astro.props
+const demo=diagrams[id]
+const menu=[['引入','Ask'],['探索','Explore'],['理論','Theory'],['證明','Proof'],['例題','Example'],['練習','Practice']]
+const deck=[]
+// Reveal sentence pairs only when punctuation gives a complete, matched
+// bilingual sequence. Leave all other paragraphs intact.
+function lines(pair){
+ const a=pair[0].split(/(?<=[。！？])(?=.)/u), b=pair[1].split(/(?<=[.?!])\s+(?=[A-Z])/u)
+ if(a.length<2||a.length!==b.length)return null
+ const expressions=s=>Array.from(s.matchAll(/\$([^$]+)\$/g),r=>r[1]).join(' ')
+ if(a.some((s,i)=>[s,b[i]].some(v=>(v.match(/\$/g)||[]).length%2)||expressions(s)!==expressions(b[i])))return null
+ return [a,b]
+}
+function push(stage, heading, pair, more={}) {
+ deck.push({stage,heading,pair,...more})
+}
+push(0,l.title,l.lead,{scene:0})
+push(1,['先作預測','Make a prediction'],l.explore,{scene:0})
+demo.steps.forEach((s,i)=>push(1,demo.title,s.text,{key:i,scene:i,math:s.math}))
+const equations=p=>[...p.matchAll(/\$([^$]+)\$/g)].map(m=>m[1]).filter(x=>x.length>=3 && x.length<=64 && /[=<>]|\\(le|ge|approx|to)/.test(x))
+function explain(stage,title,pair) {
+ const eq=equations(pair[0]).sort((x,y)=>y.length-x.length)[0]
+ push(stage,title,pair,{math:eq,lines:lines(pair)})
+}
+l.theory.forEach((p,i)=>explain(2,['模型與假設 '+(i+1),'Model & assumptions '+(i+1)],p))
+l.proof.forEach((p,i)=>explain(3,['為何成立？ '+(i+1),'Why does it work? '+(i+1)],p))
+;(l.extension||[]).forEach((p,i)=>explain(3,['延伸 '+(i+1),'Extension '+(i+1)],p))
+const question=(t,stage)=>push(stage,taskNames[t.type],t.prompt,{code:t.id,hint:t.hint})
+l.concepts.forEach((c,i)=>{
+ explain(4,c.name,c.example)
+ question(all[i],4)
+})
+push(5,['回看模型','Check the model'],l.check)
+all.slice(l.concepts.length,2*l.concepts.length+1).forEach(t=>question(t,5))
+---
+<section id="present" class="panel chalk" hidden data-unit={id} aria-label="課堂投影 · Classroom presentation">
+ <div class="deck-tools">
+   <select id="jump" aria-label="選擇投影片 · Select slide">{deck.map(({heading},i)=>
+    <option value={i}>{String(i+1).padStart(2,'0')}　{heading.join(' · ')}</option>)}</select>
+   <div class="chalk-tools">
+    <button id="pen" aria-pressed="false" title="圈畫 · Draw (P)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 16 13-13 4 4L8 20l-5 1Z M14 6l4 4"/></svg>畫筆 <span>Pen</span></button>
+    <button id="undo" disabled>復原 <span>Undo</span></button>
+    <button id="full"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3H3v6M15 3h6v6M3 15v6h6M15 21h6v-6"/></svg><span>全螢幕 · Fullscreen</span></button>
+   </div>
+ </div>
+ <nav class="arc" aria-label="課堂環節 · Lesson stages">
+  {menu.map(([a,b],i)=><button data-take={deck.findIndex(s=>s.stage===i)}><span>{a}</span> <small lang="en">{b}</small></button>)}
+ </nav>
+ <div class="board">
+  <div class="slides">{deck.map((s,i)=>
+   <article hidden={i!==0} data-stage={s.stage} data-scene={s.scene} data-key={s.key} class:list={[{'with-figure':s.scene!=null,'has-equation':s.math,'long-copy':s.pair[0].length>135||s.pair[1].length>340,'long-setup':i<2&&(s.pair[0].length>68||s.pair[1].length>176)}]}>
+    <div class="eyebrow">{id}　 /　{s.code??(s.key!=null?'動態圖解 · Visual model　0'+(s.key+1)+' / 04':menu[s.stage].join(' · '))}</div>
+    <h2>{s.heading[0]}<span lang="en">{s.heading[1]}</span></h2>
+    {s.lines?<div class="pair build">{s.lines.map((parts,k)=><div lang={k?'en':'zh-Hant'}>{parts.map((part,j)=><span data-row={j} set:html={fmt((j&&k?' ':'')+part)}/>)}</div>)}</div>:<Pair pair={s.pair}/>}
+    {s.math&&<div class="equation" set:html={fmt('$'+s.math+'$')}/>}
+    {s.hint?.[0]&&<details class="deck-hint"><summary>提示 · Hint</summary><Pair pair={s.hint}/></details>}
+   </article>)}</div>
+  <figure class="diagram">
+   <svg class="scene" viewBox="0 0 480 310" role="img" aria-label={demo.title.join(' · ')} set:html={demo.draw(0)}></svg>
+   <figcaption>
+    <button id="play" aria-pressed="false">▶ 演示 · Play</button>
+    <input id="timeline" type="range" min="0" max="3" step=".01" value="0" aria-label="圖解進度 · Diagram position"/>
+    <button id="rewind" aria-label="由頭重播 · Replay from start" title="重播 · Replay">↺</button>
+   </figcaption>
+  </figure>
+  <svg class="writing" aria-hidden="true"></svg>
+ </div>
+ <div class="deck-nav">
+  <button id="earlier" disabled>← 上一步 <span>Back</span></button>
+  <div class="deck-count"><output id="number" aria-live="polite">1 / {deck.length}</output><progress value="1" max={deck.length}></progress></div>
+  <button id="recall" hidden>圖解 · Diagram</button>
+  <button id="unfold" hidden>逐句 · Build</button>
+  <button id="mask" aria-pressed="false">遮蓋 · Cover</button>
+  <button id="later">下一步 <span>Next</span> →</button>
+ </div>
+</section>

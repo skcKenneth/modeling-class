@@ -1,0 +1,198 @@
+[
+  {
+    "id": "G5-7.5-P-01",
+    "parent": null,
+    "unit": "9.5",
+    "type": "practice",
+    "prompt": [
+      "舞台組每週製作可分割的甲、乙兩款布邊，長度為 $x,y$ 米。每米分別用 20、30 厘米寬的布條，各需 5、4 小時。每週布料共 690 平方分米，工時共 120 小時。模擬淨收益每米 25、30 點，乙款改為每米 $c$ 點。畫可行域並找出原方案仍最優的完整範圍。指出臨界值的所有同優方案、越界後的安排和最佳收益如何改變。",
+      "The stage team makes divisible trim A and B in lengths $x,y$ metres per week, using strips 20 and 30 cm wide and taking 5 and 4 hours per metre. Weekly limits are 690 square decimetres of cloth and 120 hours. Simulated net returns are 25 and 30 credits per metre. Replace the second return by $c$ credits. Sketch the feasible region. Find the full range keeping the original plan optimal, all ties at thresholds, plans beyond them and the change in best return."
+    ],
+    "hint": [
+      "一米有十分米。先換算每米面積，再比較各角點的收益式。",
+      "One metre equals ten decimetres. Convert area per metre first, then compare corner returns."
+    ]
+  },
+  {
+    "id": "G5-7.5-P-02",
+    "parent": null,
+    "unit": "9.5",
+    "type": "practice",
+    "prompt": [
+      "重看木工室的標準和寬木飾條。每週可分割的長度 $x,y$ 以米計，淨收益 $7x+8y$ 點。木料、切割和修飾限制依次為 $x+2y\\le20$ 米、$2x+y\\le16$ 小時、$x+2y\\le17$ 小時。從原方案出發，分別改動兩個每米收益及三個非負資源上限。列出所有轉折、同優、分段最佳安排及價值，解釋每種資源多一單位值多少。",
+      "Revisit standard and wide trim. Divisible weekly lengths $x,y$ in metres earn $7x+8y$ net credits. Stock, cutting and finishing limits are $x+2y\\le20$ m, $2x+y\\le16$ hours and $x+2y\\le17$ hours. Vary each unit return and each nonnegative capacity separately from the baseline. Find every switch, tie, best plan and value by range. Explain what one extra unit of each resource is worth."
+    ],
+    "hint": [
+      "木料和修飾用量的數值相同，單位不同。先比較哪個上限較緊，再看它會否換位。",
+      "Stock and finishing use the same numerical expression in different units. Compare which cap binds and when this changes."
+    ]
+  },
+  {
+    "id": "G5-7.5-P-03",
+    "parent": null,
+    "unit": "9.5",
+    "type": "practice",
+    "prompt": [
+      "校務組提議只保存一次最佳方案。沿用第 2 題的木工室模型。每週標準及寬木飾條長度為非負實數 x、y 米，最大化利潤 7x + 8y 點。木料、切割和修飾上限分別是 x + 2y ≤ 20 米、2x + y ≤ 16 工時、x + 2y ≤ 17 工時。用這個模型解釋為甚麼線性規劃仍需敏感度分析。示範一個有剩餘的資源和一個會令安排轉變的收益。再把切割改成 9 小時、修飾改成 20 小時，比較分別更改與一起更改的結果。",
+      "A committee proposes saving only the original optimum. Use the workshop from Problem 2. For nonnegative real weekly lengths x and y in metres of standard and wide trim, maximise profit 7x + 8y in credits. Timber, cutting and finishing limits are x + 2y ≤ 20 metres, 2x + y ≤ 16 hours and x + 2y ≤ 17 hours. Explain why sensitivity analysis matters in this linear program. Demonstrate one slack resource and one return that changes the plan. Then set cutting to 9 hours and finishing to 20 hours, separately and jointly. Compare the results."
+    ],
+    "hint": [
+      "先寫出預測，再代回新的限制檢查非負性。",
+      "Write a prediction first and check nonnegativity under the new constraints."
+    ]
+  },
+  {
+    "id": "G5-7.5-J-01",
+    "parent": null,
+    "unit": "9.5",
+    "type": "comprehensive",
+    "prompt": [
+      "美術社模擬每幅海報用甲、乙兩色墨水 $x,y$ 分升。每分升分別提供覆蓋分 2、1 和顯色分 10、20。每幅至少要 0.5 覆蓋分及 6 顯色分，每分升費用為 1.53、4 點。分別研究可散買和每色只能按 0.05 分升整包購買且當幅用完的方案。完成成本研究及採購信。",
+      "The art club simulates two inks $x,y$ in decilitres per poster. Per decilitre they provide 2 and 1 coverage points and 10 and 20 colour points respectively. Each poster requires at least 0.5 coverage and 6 colour points. Costs are 1.53 and 4 credits per decilitre. Study loose ink and sealed 0.05 dL packs of each ink used entirely on that poster. Submit a cost study and purchasing letter."
+    ],
+    "hint": [
+      "先用一種墨水滿足兩個下限，得到一個可行成本供比較。",
+      "Meet both floors using just one ink to obtain a feasible cost for comparison."
+    ]
+  },
+  {
+    "id": "G5-7.5-J-01-a",
+    "parent": "G5-7.5-J-01",
+    "unit": "9.5",
+    "type": "practice",
+    "prompt": [
+      "建立可散買時的最低成本線性規劃，求兩色用量及餘量。用整包模型核對。",
+      "Formulate and solve the least-cost linear program for loose ink. Give both amounts and surpluses. Check against whole packs."
+    ],
+    "hint": [
+      "試找每個顯色分的最低可能成本。",
+      "Look for the lowest possible cost per colour point."
+    ]
+  },
+  {
+    "id": "G5-7.5-J-01-b",
+    "parent": "G5-7.5-J-01",
+    "unit": "9.5",
+    "type": "open",
+    "prompt": [
+      "每次只改一項。對散買模型的兩個正單價和兩個非負最低要求作完整敏感度分析。另比較顯色要求改為 6.1 時兩種採購方式。寫一封給美術社採購員的信，交代何時應換方案及預算影響。",
+      "Vary one input at a time. Analyse both positive unit prices and both nonnegative floors fully for loose ink. Compare both purchase methods if the colour floor becomes 6.1. Write to the art club buyer explaining switches and budget consequences."
+    ],
+    "hint": [
+      "單價改動時比較角點成本。要求改動時重查哪一項決定用量。",
+      "Compare corner costs as prices change. When floors change, reconsider which determines quantity."
+    ]
+  },
+  {
+    "id": "G5-7.5-J-02",
+    "parent": null,
+    "unit": "9.5",
+    "type": "comprehensive",
+    "prompt": [
+      "校園菜園種生菜與玉米，模擬每百份分別用地 5、2.5 平方米，用水 1000、6000 升。每份各要 1 點工資，每份已扣一般成本的淨利分別為 2、3 點。原有土地 30 平方米、水 30000 升、工資預算 750 點，最多售 500、475 份。先按可分割的標準份量求解，再與兩種都只能整百份生產比較。合約和加購先各自回到原案評估，再查合併情境。",
+      "A school garden simulates lettuce and corn. Each hundred portions takes 5 and 2.5 square metres and 1000 and 6000 litres respectively. Wages use 1 credit per portion. Net profits after ordinary costs are 2 and 3 credits per portion. Land is 30 square metres, water 30000 litres, wage capital 750 credits. Sales caps are 500 and 475 portions. Compare divisible standard portions with production restricted to whole hundreds of each. Assess contract and purchase separately from baseline, then jointly."
+    ],
+    "hint": [
+      "把每百份用量換算成一份。淨利已扣一般工資。",
+      "Convert requirements per hundred to one portion. Net profit already includes ordinary wages."
+    ]
+  },
+  {
+    "id": "G5-7.5-J-02-a",
+    "parent": "G5-7.5-J-02",
+    "unit": "9.5",
+    "type": "practice",
+    "prompt": [
+      "求原案最大淨利、兩種產量和每項餘量。",
+      "Find maximum baseline profit, both outputs and every slack."
+    ],
+    "hint": [
+      "比較同時用盡水和工資的交點與銷量上限。",
+      "Check the intersection using all water and wage capital against sales caps."
+    ]
+  },
+  {
+    "id": "G5-7.5-J-02-b",
+    "parent": "G5-7.5-J-02",
+    "unit": "9.5",
+    "type": "practice",
+    "prompt": [
+      "校內食堂要求至少交生菜 300 份、玉米 500 份。可否承諾？若食堂另開銷路，解除原銷量上限又如何？",
+      "The canteen requires at least 300 lettuce and 500 corn portions. Can the team commit? What if the canteen opens a new market and lifts the sales caps?"
+    ],
+    "hint": [
+      "先把最低交貨量代入每種資源。",
+      "Test minimum deliveries against each resource first."
+    ]
+  },
+  {
+    "id": "G5-7.5-J-02-c",
+    "parent": "G5-7.5-J-02",
+    "unit": "9.5",
+    "type": "open",
+    "prompt": [
+      "另付 50 點可一次增加 10000 升水。先假設費用另付，再查若須從 750 點內支付。比較淨利，提出建議，並查加購能否令合約可行。",
+      "An extra 10000 litres costs a fixed 50 credits. First pay separately, then test payment from the 750 credits. Compare net profit, advise the team and check whether purchase enables the contract."
+    ],
+    "hint": [
+      "用加購後重新規劃的利益減一次費用。",
+      "Replan after purchase and deduct the fee once."
+    ]
+  },
+  {
+    "id": "G5-7.5-J-03",
+    "parent": null,
+    "unit": "9.5",
+    "type": "comprehensive",
+    "prompt": [
+      "校園創作室每週製作大、小舞台徽章。模擬每百枚分別用樹脂 100、60 毫升，飾料 5、2.5 克。每枚各需工資 1 點，已扣一般成本的每枚淨利分別為 3、2 點。每週有樹脂 660 毫升、工資預算 750 點、飾料 300 克，成品全部售出。比較按枚生產和整百枚開模。先從原案分別評估合約和加購，再查兩者並行。",
+      "A makerspace makes large and small stage badges each week. Simulated use per hundred is 100 and 60 mL of resin and 5 and 2.5 g of trim respectively. Wages use 1 credit per badge. Net profit after ordinary costs is 3 and 2 credits each. Weekly limits are 660 mL resin, 750 wage credits and 300 g trim. All output sells. Compare individual badges with whole hundreds. Assess contract and purchase separately from baseline, then together."
+    ],
+    "hint": [
+      "先解可分割的線性規劃作上界，然後檢查枚數及模具要求。",
+      "Solve the divisible linear program for an upper bound. Then test badge counts and mould sizes."
+    ]
+  },
+  {
+    "id": "G5-7.5-J-03-a",
+    "parent": "G5-7.5-J-03",
+    "unit": "9.5",
+    "type": "practice",
+    "prompt": [
+      "求原案最高每週淨利、大小徽章數及剩餘資源。",
+      "Find baseline weekly profit, counts of both sizes and spare resources."
+    ],
+    "hint": [
+      "先試樹脂和工資都用完，再查飾料。",
+      "Try using all resin and wage capital, then check trim."
+    ]
+  },
+  {
+    "id": "G5-7.5-J-03-b",
+    "parent": "G5-7.5-J-03",
+    "unit": "9.5",
+    "type": "practice",
+    "prompt": [
+      "主辦方要求每週至少交 500 枚大徽章及 300 枚小徽章。應否接受？列明各資源差額。",
+      "An organiser needs at least 500 large and 300 small badges weekly. Should the team agree? Give each resource balance."
+    ],
+    "hint": [
+      "兩個下限必須同時達到。",
+      "Both floors must hold at once."
+    ]
+  },
+  {
+    "id": "G5-7.5-J-03-c",
+    "parent": "G5-7.5-J-03",
+    "unit": "9.5",
+    "type": "open",
+    "prompt": [
+      "可另付 50 點一次加購 1000 毫升樹脂。應否購買？比較兩種生產制度，再檢查若費用從工資預算內支付及若同時接單，建議會否改變。",
+      "An extra 1000 mL of resin costs a fixed 50 credits. Should the team buy? Compare both production rules. Check whether advice changes if the fee comes from wage capital or if the contract is also accepted."
+    ],
+    "hint": [
+      "找出哪一刻多一毫升樹脂也不能再提高利潤。",
+      "Find when a further millilitre stops improving profit."
+    ]
+  }
+]

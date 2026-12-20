@@ -1,0 +1,184 @@
+[
+  {
+    "id": "G5-7.4-P-01",
+    "parent": null,
+    "unit": "9.2",
+    "type": "practice",
+    "prompt": [
+      "用單純形法排學校木工室的每週生產。標準及寬木飾條的模擬產量 $x,y$ 為非負實數米數。木料 $x+2y\\le20$ 米、切割 $2x+y\\le16$ 小時、修飾 $x+2y\\le17$ 小時。最大化利潤 $7x+8y$ 點。記錄每次入基、出基和比值，解釋終表的三項餘量。",
+      "Plan weekly production by simplex. Simulated standard and wide wooden trim lengths $x,y$ are nonnegative real metres. Stock is limited by $x+2y\\le20$ metres, cutting by $2x+y\\le16$ hours and finishing by $x+2y\\le17$ hours. Maximise profit $7x+8y$ in credits. Record each entering variable, leaving variable and ratio test. Interpret all three final remainders."
+    ],
+    "hint": [
+      "每個上限各加一個鬆弛變數。從零產量出發，哪個變數每增加一單位帶來較大利潤？",
+      "Add one slack variable per ceiling. Starting at zero output, which variable gains more per extra unit?"
+    ]
+  },
+  {
+    "id": "G5-7.4-P-02",
+    "parent": null,
+    "unit": "9.2",
+    "type": "practice",
+    "prompt": [
+      "舞台組模擬翻新素色和花紋展板布，日產量 $x,y$ 是非負實數米數。上色 $2x+3y\\le24$ 工時，修補 $x+y\\le10$ 工時。用單純形法最大化每日利潤 $8x+5y$ 點。寫出換基前後的表，判斷是否值得改做另一款。",
+      "A stage crew simulates refurbishing plain and patterned backdrops in nonnegative real lengths $x,y$ metres daily. Painting uses $2x+3y\\le24$ person-hours and mending $x+y\\le10$. Use simplex to maximise daily profit $8x+5y$ in credits. Show the tableau before and after pivoting. Is it worth switching any output to the other fabric?"
+    ],
+    "hint": [
+      "把兩個部門的餘量分開。入基後再看另一款每米會令利潤改變多少。",
+      "Keep the departments’ slacks separate. After pivoting, check the change in profit per metre of the other fabric."
+    ]
+  },
+  {
+    "id": "G5-7.4-P-03",
+    "parent": null,
+    "unit": "9.2",
+    "type": "practice",
+    "prompt": [
+      "校園農場模擬一季，每畦 10 平方米。以非負實數 $x,y$ 畦種小麥及玉米，准留空。土地 $x+y\\le11$ 畦、勞力 $3x+y\\le21$ 工時、肥料 $x+3y\\le19$ 公斤。用單純形法最大化利潤 $4x+6y$ 點。列出換基路徑、資源餘量及兩種面積。若要種滿全場，請檢查可行性。",
+      "Simulate one season on a school farm with 10 square metres per plot. Wheat and maize occupy nonnegative real plot areas $x,y$. Land may lie idle. Limits are $x+y\\le11$ plots, $3x+y\\le21$ labour hours and $x+3y\\le19$ kg of fertiliser. Maximise $4x+6y$ credits by simplex. Give the pivot path, resource slacks and both planted areas. Check feasibility if the entire farm must be planted."
+    ],
+    "hint": [
+      "把三個上限都留在表中。另把工時及肥料兩行的數值相加，看種植面積受甚麼限制。",
+      "Keep all three ceilings in the tableau. Separately add the numerical labour and fertiliser rows to see what limits planted area."
+    ]
+  },
+  {
+    "id": "G5-7.4-P-04",
+    "parent": null,
+    "unit": "9.2",
+    "type": "practice",
+    "prompt": [
+      "A、B 錄音室模擬預約時數 $x,y$ 為非負實數。規則是 $x+y\\le8$ 和 $2x-y\\le7$。用單純形法最大化總時數 $x+y$。由終表判斷最優安排是否唯一，若可換到同分安排，列出全部範圍。",
+      "Studio bookings $x,y$ in a simulation are nonnegative real hours. Given $x+y\\le8$ and $2x-y\\le7$, maximise $x+y$ by simplex. Determine uniqueness from the final tableau. If a tie is reachable, give the full range."
+    ],
+    "hint": [
+      "目標行有零係數的非基變數時，先查可增加多少才會令某個基變數減至零。",
+      "For a nonbasic variable with zero objective coefficient, see how far it can increase before a basic variable reaches zero."
+    ]
+  },
+  {
+    "id": "G5-7.4-P-05",
+    "parent": null,
+    "unit": "9.2",
+    "type": "practice",
+    "prompt": [
+      "另一份模擬預約要求 $x+y\\ge8$、$2x-y\\ge7$，另設 $x+y\\le12$。兩室時數 $x,y$ 是非負實數。用單純形法求最小總時數 $x+y$ 及所有最優安排。說明怎樣找到可行起點，再移去 12 小時上限重做，分辨區域與目標的界。",
+      "Another booking simulation requires $x+y\\ge8$, $2x-y\\ge7$ and an added cap $x+y\\le12$. Studio hours $x,y$ are nonnegative reals. Use simplex to minimise $x+y$ and find every optimum. Explain how to find a feasible start. Remove the 12-hour cap and repeat, distinguishing bounds on the region and on the objective."
+    ],
+    "hint": [
+      "下限先減去超額量。可加暫用的人工變數，先使其總和最小，再恢復原目標。",
+      "Subtract a surplus for each floor. Temporary artificial variables let you minimise their sum before restoring the objective."
+    ]
+  },
+  {
+    "id": "G5-7.4-P-06",
+    "parent": null,
+    "unit": "9.2",
+    "type": "practice",
+    "prompt": [
+      "校內展牆用樺木和松木飾條，每週模擬長度為非負實數 $x,y$ 米。木料 $x+2y\\le16$ 米、工作台 $3x+y\\le18$ 小時，須交松木 $y\\ge3$ 米。用單純形法求最大利潤 $2x+7y$ 點。交代最低訂量如何進表，核對最終用量。",
+      "A school exhibit uses birch and pine trim with nonnegative real simulated lengths $x,y$ metres per week. Stock satisfies $x+2y\\le16$ metres, bench time $3x+y\\le18$ hours, and pine delivery $y\\ge3$ metres. Maximise $2x+7y$ credits by simplex. Explain how the minimum order enters the tableau and check the final use."
+    ],
+    "hint": [
+      "可以先把松木量拆成承諾量加超額量，記得在目標中保留已承諾的部分。",
+      "Try writing pine as the promised amount plus excess. Keep the promised contribution in the objective."
+    ]
+  },
+  {
+    "id": "G5-7.4-P-07",
+    "parent": null,
+    "unit": "9.2",
+    "type": "practice",
+    "prompt": [
+      "用單純形法分別擬合兩組模擬資料，先列 y 再列 x，依位置配對。甲的飾邊長 y（米）為 4、8、18、26，板寬 x（米）為 1、2、4、7，模型 $y=cx$。乙的顏料 y（克）為 3、12、27、53，正方形邊長 x（分米）為 1、2、3、4，模型 $y=cx^2$。每組各選非負實數 $c,t$，使最大絕對誤差 t 最小。兩階段都要列出初始目標行、每次換基和停止理由。若某階段無需換基，也要解釋原因。另寫係數單位及每筆帶符號誤差。",
+      "Use simplex to fit each simulation separately. Read y first, then x, pairing by position. A has border lengths y in metres of 4, 8, 18, 26 and widths x in metres of 1, 2, 4, 7 with model $y=cx$. B has paint y in grams of 3, 12, 27, 53 and square sides x in decimetres of 1, 2, 3, 4 with model $y=cx^2$. For each choose nonnegative real $c,t$ minimising the largest absolute error t. For each phase record the initial objective row, every pivot and the stopping reason. Explain any phase needing no pivots. Give coefficient units and each signed error."
+    ],
+    "hint": [
+      "用 u 表示已知的寬或面積。每筆要求 $cu-t\\le y$ 及 $cu+t\\ge y$。先找可行基。",
+      "Use u for the known width or area. Each pair requires $cu-t\\le y$ and $cu+t\\ge y$. Find a feasible basis first."
+    ]
+  },
+  {
+    "id": "G5-7.4-P-08",
+    "parent": null,
+    "unit": "9.2",
+    "type": "practice",
+    "prompt": [
+      "模擬錄音節 A、B 室非負實數時數 $x,y$ 須符合 $x+2y\\ge4$、$2x-y\\le10$、$-x+y\\le3$、$x+3y\\le18$。用單純形法分別最大化、最小化得分 $x+2y$。列出全部最優安排及換基記錄。",
+      "Nonnegative real studio hours $x,y$ in a festival simulation satisfy $x+2y\\ge4$, $2x-y\\le10$, $-x+y\\le3$ and $x+3y\\le18$. Use simplex to maximise and minimise the score $x+2y$. Record pivots and every optimal schedule."
+    ],
+    "hint": [
+      "先求一個兩個方向都可用的可行基。檢查下限的超額變數如何出現在目標行。",
+      "Start with one feasible basis for both directions. Inspect the surplus of the lower bound in the objective row."
+    ]
+  },
+  {
+    "id": "G5-7.4-P-09",
+    "parent": null,
+    "unit": "9.2",
+    "type": "practice",
+    "prompt": [
+      "模擬開放日 A、B 兩室使用非負實數 $x,y$ 小時，須 $-x+y\\le4$、$x+y\\le12$、$x+2y\\le18$。用單純形法求得分 $5x+3y$ 的最大與最小值及安排。交代兩個方向何時可停。",
+      "In a simulated open day, nonnegative real studio hours $x,y$ satisfy $-x+y\\le4$, $x+y\\le12$ and $x+2y\\le18$. Find both the maximum and minimum of $5x+3y$ and the schedules by simplex. Explain when to stop in each direction."
+    ],
+    "hint": [
+      "某一行的入基列係數若為負，增加入基量會怎樣影響那一行的基變數？",
+      "When the entering column has a negative entry, how does raising the entering variable affect that row’s basic variable?"
+    ]
+  },
+  {
+    "id": "G5-7.4-P-10",
+    "parent": null,
+    "unit": "9.2",
+    "type": "practice",
+    "prompt": [
+      "A、B 室的非負實數預約時數 $x,y$ 在模擬合約中只須 $x+y\\ge8$、$3x+y\\ge14$。用單純形法查得分 $5x+4y$ 的最大與最小值。若某方向無界，以表中一列和一族可行點證明。",
+      "For nonnegative real studio hours $x,y$, a simulated contract requires only $x+y\\ge8$ and $3x+y\\ge14$. Use simplex to investigate both extrema of $5x+4y$. For any unbounded direction give a tableau column and a family of feasible points."
+    ],
+    "hint": [
+      "若有利的入基列沒有正數可算比值，寫出讓它增加時各基變數的變化。",
+      "If an improving column has no positive entry for the ratio test, express each basic variable as the entering one grows."
+    ]
+  },
+  {
+    "id": "G5-7.4-P-11",
+    "parent": null,
+    "unit": "9.2",
+    "type": "practice",
+    "prompt": [
+      "沿用模擬錄音室的非負實數時數 $x,y$ 和 $x+y\\ge8$、$3x+y\\ge14$。新得分為 $2x-y$。分別用單純形法查最大值和最小值，保留每個方向的主元或停步證據。",
+      "Keep the simulated nonnegative real studio hours $x,y$ and $x+y\\ge8$, $3x+y\\ge14$. The new score is $2x-y$. Use simplex for maximum and minimum separately. Give pivot or stopping evidence for each direction."
+    ],
+    "hint": [
+      "用同一個可行基分開寫得分和負得分，核對換基後能否再進一步。",
+      "From the same feasible basis write separate rows for score and negative score. Check for further progress after pivoting."
+    ]
+  },
+  {
+    "id": "G5-7.4-P-12",
+    "parent": null,
+    "unit": "9.2",
+    "type": "practice",
+    "prompt": [
+      "模擬預約時數 $x,y$ 是非負實數。資源限制為 $0.8x+0.4y\\le8$、$1.5x+1.2y\\le30$。用單純形法求得分 $4x+3y$ 的最大及最小值和相應預約。把餘量換回原單位，查能否省去一行限制。",
+      "Simulated booking hours $x,y$ are nonnegative reals. Resources require $0.8x+0.4y\\le8$ and $1.5x+1.2y\\le30$. Use simplex for the maximum and minimum of $4x+3y$ and corresponding bookings. Express slacks in original units and test whether a row can be omitted."
+    ],
+    "hint": [
+      "可先整行乘正數。把乘數記在行旁，末步便知道怎樣換回原單位。",
+      "Scale a whole row by a positive number if useful. Note the multiplier beside it to recover original units."
+    ]
+  },
+  {
+    "id": "G5-7.4-J-01",
+    "parent": null,
+    "unit": "9.2",
+    "type": "comprehensive",
+    "prompt": [
+      "校園農場要決定怎樣分地。用第 3 題的模擬資料寫基本單純形程式，從零產量處理非負變數、非負右端及上限。每畦 10 平方米，以 $x,y$ 畦種小麥、玉米，土地 $x+y\\le11$ 畦、勞力 $3x+y\\le21$ 小時、肥料 $x+3y\\le19$ 公斤。最大化季內淨收益 $4x+6y$ 點。清楚列出主元規則、停步測試和逐步輸出，以手算覆核。先容許分畦和留空，再比較整畦及強制種滿的情形。若工時增減一小時會怎樣？向農場提交含程式、圖表、測試及限制的建議報告。",
+      "The school farm must allocate land. Write a basic simplex program for Problem 3 using simulated data. Start at zero with nonnegative variables, nonnegative right sides and upper bounds. Each plot spans 10 square metres. Wheat and maize occupy $x,y$ plots. Limits are $x+y\\le11$ plots, $3x+y\\le21$ labour hours and $x+3y\\le19$ kg of fertiliser. Maximise seasonal net credits $4x+6y$. Specify pivot rules, stopping tests and stepwise output. Check the run by hand. First allow split and idle plots. Compare whole plots and mandatory full use. What changes with one more or one fewer labour hour? Submit a recommendation to the farm with code, charts, tests and limitations."
+    ],
+    "hint": [
+      "先用兩個上限的小例逐行檢查程式。固定小麥的整數畦數時，找出玉米畦數的上限再向下取整。",
+      "Check the code line by line on a small case with two ceilings. For fixed whole wheat plots find the upper bound on maize and round down."
+    ]
+  }
+]

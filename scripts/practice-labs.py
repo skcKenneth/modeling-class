@@ -4260,7 +4260,118 @@ def bracket(probe, budget):
                "Report intervals, probes, new readings and final error. Distinguish the one-valley assumption from your tests.")
 
 
+def pivotstep(md, code):
+    md("intro", "印刷組每份甲賺 4 點，用一個印刷時段和兩張紙。乙賺 3 點，用一個時段和一張紙。紙有八張，讓產量表示可分割的平均數。",
+       "A print shop earns 4 credits for A and 3 for B. Each uses a printing slot. A takes two sheets and B takes one. Eight sheets are available. Allow divisible average output.")
+    md("hook", "從零開始只增加甲，會先用盡時段還是紙？如果兩項資源同時用盡，怎樣記錄？",
+       "Starting at zero, increase A alone. Will slots or paper run out first? How would you record a tie?",
+       "## 1　先試一個方向 · Start in one direction")
+    code('prediction','''my_guess = ""''')
+    md("explore", "試 slots 等於 6、4、2。先把兩項剩餘量寫成等式。每個時段對應一份甲，兩張紙才夠一份甲。",
+       "Try 6, 4 and 2 for slots. First express both remaining resources as equations. Each A uses one slot but two sheets.",
+       "## 2　按每份用量換算 · Convert to output units")
+    code('inputs','''slots = 6
+if slots not in (6,4,2):
+    raise ValueError("請用 6、4 或 2。Try 6, 4 or 2.")
+ratios = {"slots":slots/1,"paper":8/2}
+step = min(ratios.values())
+binding = [name for name in ratios if ratios[name] == step]
+print(step,binding)''')
+    md("theory", "令甲入基，即由零開始增加甲的數量。最小比值決定步長。若同分，這裏選紙張餘量離基，另一個餘量仍在基中但取零。",
+       "Let A enter the basis by increasing its output from zero. The smallest ratio sets the step. On a tie we let paper slack leave the basis. The other slack stays basic at zero.",
+       "## 3　由原點到下一個角 · Move to the next corner")
+    code('model','''a,b = step,0
+s = slots-a-b
+p = 8-2*a-b
+leaving = "paper" if p==0 else "slots"
+print(a,b,s,p,4*a+3*b)
+print(leaving)''')
+    md("proof", "紙先用盡時，從 $2a+b+p=8$ 得 $a=4-b/2-p/2$，代入收益得 $16+b-2p$。時段先用盡時改用 $a=K-b-s$，收益是 $4K-b-4s$。K 是時段總數。",
+       "When paper runs out first, $2a+b+p=8$ gives $a=4-b/2-p/2$, yielding profit $16+b-2p$. If slots run out first use $a=K-b-s$ for profit $4K-b-4s$. Here K is total slots.",
+       "## 4　換一次基 · Pivot once")
+    code('check','''rewritten = 16+b-2*p if leaving=="paper" else 4*slots-b-4*s
+assert min(a,b,s,p) >= 0 and rewritten==4*a+3*b
+print(rewritten)''')
+    md("example", "圓點是起點，方點是這一步到達的角。繼續增加乙之前，先檢查兩項餘量。同分時，代入後乙的係數是正數，是否保證真的能前進？",
+       "The circle is the start and the square marks this step. Check both slacks before increasing B. In a tie, does a positive coefficient of B guarantee a positive feasible move?",
+       "## 5　讀一次移動 · Read one move")
+    code('plot-work','''fig,ax = plt.subplots(figsize=(7.4,3.7),dpi=125,layout="constrained")
+ax.plot([0,slots],[slots,0],color=ink,label="Slot cap")
+ax.plot([0,4],[8,0],"--",color=accent,label="Paper cap")
+ax.plot([0,a],[0,b],lw=2.3,color="0.2")
+ax.scatter([0],[0],marker="o",color="0.2",zorder=4,label="Start")
+ax.scatter([a],[b],marker="s",color="0.2",zorder=4,label="After one pivot")
+ax.set(xlabel="Output A",ylabel="Output B",xlim=(-.25,6.5),ylim=(-.65,8.5))
+ax.legend(frameon=False,bbox_to_anchor=(1,1),loc="upper left")
+plt.show()
+plt.close(fig)''')
+    md("exercise", "換成木工室的三項資源。每次換基前後都保留一行數值。先用比值檢查可行步長，再檢查是否需要下一次換基。",
+       "For the workshop with three resources keep a row before and after each pivot. Test the allowable step by ratios before deciding whether to pivot again.",
+       "## 6　三項資源 · Three resources")
+    code('trial-work','''def ratio_test(remaining, column):
+    pass
+def update_rows(tableau, row, column):
+    pass''')
+    fit_report(md, code, "G5-7.4-P-01", "7.4", "交換基紀錄、終表和原式驗算，說明如何處理同分或分母不為正的行。",
+               "Submit a pivot log, final tableau and substitution check. Explain ties and how you treat nonpositive denominators.")
+
+
+def pricebreak(md, code):
+    md("intro", "設計室每小時可完成一張海報或一張卡。每張海報賺 5 點，最多賣 2 張。卡每張賺 3 點，最多賣 4 張。原來有 5 個工時。",
+       "A studio can make one poster or card per hour. A poster earns 5 credits with demand capped at two. A card earns 3 with demand capped at four. Initially five hours are available.")
+    md("hook", "若多買一小時要兩點，你會買幾小時？每多一小時的價值都一樣嗎？",
+       "At two credits per extra hour, how many hours would you buy? Is each additional hour worth the same?",
+       "## 1　先報價 · Name a price")
+    code('prediction','''my_guess = ""''')
+    md("explore", "把 limit 設為 5、6、8，分別計算現有時間和再多一小時的最佳收益。這裏先按整小時計算。",
+       "Try limit at 5, 6 and 8. Find the best return at that budget and with one more hour. Start with whole hours.",
+       "## 2　算兩次 · Solve twice")
+    code('inputs','''limit = 5
+if type(limit) is not int or limit < 0:
+    raise ValueError("請輸入非負整數。Use a nonnegative integer.")
+def value(hours):
+    return max(5*a+3*b for a in range(3) for b in range(5) if a+b<=hours)
+print(value(limit),value(limit+1))''')
+    md("theory", "把時數由零開始逐一增加。相鄰兩格的差就是多買一小時可增加的收益，未扣購買費。",
+       "Increase hours one by one from zero. The difference between neighbours gives extra return before the purchase cost.",
+       "## 3　逐格差分 · First differences")
+    code('model','''hours = list(range(10))
+values = [value(k) for k in hours]
+gains = [values[i+1]-values[i] for i in range(9)]
+print(gains)''')
+    md("proof", "如有一小時用來做卡，海報訂單又未滿，把該小時調去做海報可多賺兩點。先做海報，然後做卡，便能直接寫出分段收益。",
+       "Moving one hour from cards to an unfilled poster order earns two more credits. Fill poster demand first and then card demand to obtain a piecewise rule.",
+       "## 4　為何次序固定？ · Why this order?")
+    code('check','''def rule(h):
+    return 5*min(h,2)+3*min(max(h-2,0),4)
+assert all(rule(h)==value(h) for h in hours)
+print(value(limit+1)-value(limit)-2)''')
+    md("example", "虛線標出訂單轉折，深色線段由所選時數走到下一小時。注意轉折左邊及右邊的斜率。",
+       "Dashed lines mark demand thresholds. The dark segment shows the next hour at the selected budget. Compare slopes on either side of each threshold.",
+       "## 5　讀出邊際價值 · Read marginal value")
+    code('plot-work','''fig,ax = plt.subplots(figsize=(7.4,3.7),dpi=125,layout="constrained")
+ax.plot(hours,values,"o-",color=ink,label="Best return")
+for boundary in [2,6]:
+    ax.axvline(boundary,color=accent,ls="--")
+ax.plot([limit,limit+1],[value(limit),value(limit+1)],"s-",color="0.2",label="Next hour")
+ax.set(xlabel="Available hours",ylabel="Credits before purchase",xticks=hours)
+ax.legend(frameon=False,bbox_to_anchor=(1,1),loc="upper left")
+plt.show()
+plt.close(fig)''')
+    md("exercise", "回到木工室。連續產量可以有分數。每次只改一個參數，寫明其餘參數恢復到哪個值。",
+       "Return to the trim workshop. Continuous outputs may be fractional. Vary only one parameter at a time, recording the baseline for all others.",
+       "## 6　一次改一項 · One change at a time")
+    code('trial-work','''def optimise_at(baseline, parameter, value):
+    pass
+def describe_breakpoints(results):
+    pass''')
+    fit_report(md, code, "G5-7.5-P-02", "7.5", "交各段最優解及價值、轉折兩側的驗算、資源單價及其有效範圍。",
+               "Give optimal plans and values by segment, checks on both sides of each transition and resource prices with their ranges.")
+
+
 LABS = {
+    "G5-7.4-P-01": ("9.2", "先用盡哪一種資源？", "Which resource runs out first?", pivotstep),
+    "G5-7.5-P-02": ("9.5", "多一個工時值多少？", "What is an extra hour worth?", pricebreak),
     "G5-7.1-P-01": ("9.1", "只揀單價最高的款式？", "Should we make only the highest earner?", batchmix),
     "G5-7.1-J-04": ("9.1", "固定面積下，邊長怎樣影響成本？", "How do dimensions affect cost at fixed area?", framecost),
     "G5-7.6-P-03": ("5.5", "哪個讀數最能拉動斜率？", "Which reading pulls hardest on the slope?", absfit),

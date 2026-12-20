@@ -5,16 +5,23 @@ const key='mc:v1:'+id, routes=JSON.parse($('#routes').textContent),from=new URLS
 if(Object.hasOwn(routes,from)){const a=$('#return');a.href=routes[from]+'#example';a.hidden=false;a.textContent='↩ 返回 · Return '+from}
 let timeout,worker,slide=0,mode,valid=true
 const work=journal({code,save,stale})
-const slides=all('article')
+const slides=all('#present article')
+let deck
+if($('#present.chalk'))import('../components/projection/deck.js').then(({classroom})=>{
+ deck=classroom($('#present'),show)
+ deck.update(slide)
+})
 function show(i){
  slide=Math.max(0,Math.min(i,slides.length-1))
  slides.forEach((s,j)=>s.hidden=slide!==j)
  $('#number').textContent=(slide+1)+' / '+slides.length
  $('#earlier').disabled=!slide;$('#later').disabled=slide===slides.length-1
+ deck?.update(slide)
 }
 function choose(m,scroll=true){
  if(!['read','present','lab'].includes(m))m='read'
  mode=m
+ if(m!=='present')deck?.leave()
  work?.display(m)
  all('.panel').forEach(s=>s.hidden=s.id!==m)
  all('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mode===m)))
@@ -22,13 +29,14 @@ function choose(m,scroll=true){
  if(scroll){history.replaceState(null,'','#'+m);$('.tabs').scrollIntoView({block:'start'})}
 }
 all('[data-mode],[data-switch]').forEach(b=>b.onclick=()=>choose(b.dataset.mode||b.dataset.switch))
-$('#earlier').onclick=()=>show(slide-1)
-$('#later').onclick=()=>show(slide+1)
+function advance(direction){if(!deck?.advance(direction))show(slide+direction)}
+$('#earlier').onclick=()=>advance(-1)
+$('#later').onclick=()=>advance(1)
 $('#full').onclick=async()=>{if(document.fullscreenElement)await document.exitFullscreen();else try{await $('#present').requestFullscreen()}catch{$('#present').classList.toggle('big')}}
 document.addEventListener('keydown',e=>{
  if(['INPUT','SELECT','TEXTAREA'].includes(e.target.tagName)||mode!=='present')return
  if(e.key==='Escape')$('#present').classList.remove('big')
- if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();show(slide+(e.key==='ArrowRight'?1:-1))}
+ if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();advance(e.key==='ArrowRight'?1:-1)}
 })
 function snapshot(){return {format:'modeling-class/1',id,code:code.value,notes:notes.map(n=>n.value),checks:checks.map(c=>c.checked),p:param?.value,sides:sides?.value,work:work?.snapshot()}}
 function save(){try{localStorage.setItem(key,JSON.stringify(snapshot()));$('#save').textContent='已儲存 · Saved'}catch{$('#save').textContent='請下載備份 · Download a backup'}}

@@ -1,6 +1,7 @@
 ---
 import Shell from '../../../components/Shell.astro'
 import Pair from '../../../components/Pair.astro'
+import Projection from '../../../components/projection/Projection.astro'
 import Revisit from '../../../components/Revisit.astro'
 import {groups,practicePath,practiceUnit} from '../../../lib/practice.mjs'
 import {url,link,lessons} from '../../../lib/course.mjs'
@@ -14,14 +15,6 @@ const links=legacyItems(id),readings=refs.filter(r=>r.unit===id)
 const lessonKey=keyFor(id)
 const docs=handouts(id)
 const routes=Object.fromEntries([...lessons.map(x=>[x.id,link(x.id)]), ...available.map(x=>[keyFor(x.id),unitPath(x.id)])])
-const slide=(label,pair)=>({label,pair})
-const slides=[
- slide('引入 · Ask',l.lead),slide('探索 · Explore',l.explore),
- ...l.theory.map(p=>slide('理論 · Explain',p)),...l.proof.map(p=>slide('簡單證明 · Justify',p)),
- ...(l.extension||[]).map(p=>slide('延伸 · Extension',p)),
- ...l.concepts.flatMap((c,i)=>[slide('例題 '+(i+1)+' · '+c.name.join(' / '),c.example),slide('即時練習 · Try it　'+all[i].id,c.now.prompt)]),
- slide('檢查 · Check',l.check),...all.slice(n,n*2+1).map(t=>slide(taskNames[t.type].join(' · ')+'　'+t.id,t.prompt))
-]
 const labels=['模型與假設 · Model & assumptions','初稿或預測 · First draft or prediction','同儕回饋與證據 · Peer feedback & evidence','修訂稿與限制 · Revision & limitations']
 ---
 <Shell title={id+'　'+l.title.join(' · ')} chapter={ch.id-1}>
@@ -61,10 +54,7 @@ const labels=['模型與假設 · Model & assumptions','初稿或預測 · First
 {readings.map(r=><a href={url('core/books/?ref='+r.book+r.section)}>{r.book} §{r.section}　{r.title.join(' · ')}　{r.extension?'延伸 · Extension':'必修 · Core'} ↗</a>)}
 {links.map(x=><div><a href={x.href}>{x.name} ↗</a>{x.en&&<a href={x.en}>English workshop ↗</a>}</div>)}</div>}
 </section>
-<section id="present" class="panel" hidden>
-<div class="control"><button id="earlier">← 上一步 · Back</button><output id="number" aria-live="polite"></output><button id="later">下一步 · Next →</button><button id="full">全螢幕 · Fullscreen</button></div>
-<div class="slides">{slides.map((s,i)=><article hidden={i!==0}><small>{id}　/　{s.label}</small><Pair pair={s.pair}/></article>)}</div>
-</section>
+<Projection id={id} l={l} all={all} taskNames={taskNames}/>
 <section id="lab" class="panel" hidden>
 <h2>實驗與紀錄 <small>Experiment and record</small></h2>
 <Pair pair={l.lab}/>

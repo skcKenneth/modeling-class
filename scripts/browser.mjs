@@ -221,7 +221,35 @@ if(process.env.FULL){
     await page.locator('[data-mode='+m+']').evaluate(btn=>btn.click())
     await check()
     if(m==='lab')assert(await page.isVisible('#run'),id)
-    if(m==='present')assert(await page.isVisible('#number'),id)
+    if(m==='present'){
+     assert(await page.isVisible('#number'),id)
+     if(width===1366){
+      await page.waitForFunction(()=>typeof document.querySelector('#play')?.onclick==='function')
+      const result=await page.evaluate(()=>{
+       const deck=document.querySelector('#present')
+       const input=deck.querySelector('#timeline')
+       const frames=new Set()
+       for(let step=0;step<4;step++){
+        input.value=String(step)
+        input.dispatchEvent(new Event('input'))
+        const slide=deck.querySelector('article:not([hidden])')
+        if(Number(slide.dataset.key)!==step||!slide.querySelector('.equation .katex'))throw Error('Missing visual explanation')
+        const svg=deck.querySelector('.scene').innerHTML
+        if(!svg||/NaN|Infinity|undefined/.test(svg))throw Error('Invalid diagram geometry')
+        frames.add(svg)
+       }
+       const stages=deck.querySelectorAll('.arc button')
+       stages[2].click()
+       const start=deck.querySelector('#number').textContent
+       const recall=deck.querySelector('#recall')
+       recall.click()
+       const recalled=deck.querySelector('article:not([hidden])').dataset.key
+       recall.click()
+       return [frames.size,stages.length,recalled,start===deck.querySelector('#number').textContent]
+      })
+      assert.deepEqual(result,[4,6,'0',true],id)
+     }
+    }
     if(m==='read')assert(await docs.first().isVisible(),id)
    }
   }
@@ -231,6 +259,7 @@ if(process.env.FULL){
   }
  }
  console.log('Verified all three modes and lesson links on',units.length,'units at 375, 768 and 1366 px')
+ console.log('Diagram states, bilingual stage controls and return to slide verified on',units.length,'units')
  await go('core/unit/4.1/')
  await page.click('.practice-link')
  await page.waitForURL('**/core/practice/?unit=4.1')
