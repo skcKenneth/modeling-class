@@ -8609,7 +8609,435 @@ plt.close(fig)''')
                "Compare the support terms at large readings. Identify the assumption controlling whether growth can be unbounded.")
 
 
+def slopetest(md, code):
+    md("intro", "轉動指針在兩個坐標上的讀數滿足 x′ = −3y，y′ = x/3，起點是 (6, 0)。有人提出 x = 6 cos t，y = A sin t，時間以秒計。",
+       "A rotating pointer has two coordinate readings governed by x′ = −3y and y′ = x/3. It starts at (6, 0). A proposed path is x = 6 cos t and y = A sin t, with time in seconds.")
+    md("hook", "三條候選曲線都由同一點出發。只看開始時的移動方向，能分辨三者嗎？",
+       "The three candidate paths start together. Can the initial direction of motion alone distinguish them?",
+       "## 1　先預測 · Predict")
+    code('prediction','''my_prediction = ""''')
+    md("explore", "把 amplitude 設為 1、2 或 3。先記下兩個起始讀數，再把 y 在起點的斜率和規則要求的值並排。",
+       "Set amplitude to 1, 2 or 3. Record both initial readings. Compare the starting slope of y with the value required by the rule.",
+       "## 2　探索 · Explore")
+    code('inputs','''amplitude = 1
+if amplitude not in (1, 2, 3):
+    raise ValueError("使用建議數值。Try 1, 2, 3.")
+import math
+def point(t):
+    return 6*math.cos(t), amplitude*math.sin(t)
+print(*point(0))
+print(amplitude, point(0)[0]/3)''')
+    md("theory", "殘差等於候選式的導數減去模型要求的速率。逐項求導，再算 x′ + 3y 和 y′ − x/3。兩項在所有時刻都要等於零。",
+       "A residual is the proposed derivative minus the rate the model requires. Differentiate each component, then compute x′ + 3y and y′ − x/3. Both must vanish for every time.",
+       "## 3　模型 · Model")
+    code('model','''def residual(t):
+    x, y = point(t)
+    dx = -6*math.sin(t)
+    dy = amplitude*math.cos(t)
+    return dx + 3*y, dy - x/3
+for t in [0, math.pi/4]:
+    print(*residual(t))''')
+    md("proof", "t = 0 時，第一項殘差必為零，第二項為 A−2。在 t = π/4 再查兩項。用三角函數的係數解釋為何適合的 A 會令兩項恆為零。 程式另用 sin² t + cos² t = 1 核對殘差平方和，其中第一項先除以 3。",
+       "At t = 0 the first residual vanishes and the second is A−2. Check both again at t = π/4. Use the trigonometric coefficients to justify why the suitable A makes both vanish identically. The check also squares and adds the residuals after scaling the first by 1/3, using sin² t + cos² t = 1.",
+       "## 4　簡證 · Justify")
+    code('check','''assert point(0) == (6, 0)
+h = 0.00001
+slope = (point(h)[1]-point(0)[1])/h
+assert abs(slope - amplitude) < 1e-8
+for t in [0, math.pi/4, math.pi/2]:
+    r, s = residual(t)
+    assert abs((r/3)**2+s*s-(amplitude-2)**2) < 1e-8
+print(slope)''')
+    md("plot", "實線是候選的 y，虛線是模型在起點要求的切線。起始斜率的差異在圖的哪一段最容易看見？",
+       "The solid line is the proposed y. The dashed line is the tangent required at the start. Where is the slope discrepancy easiest to see?",
+       "## 5　讀圖 · Read the plot")
+    code('plot-work','''fig, ax = plt.subplots(figsize=(7.4, 3.7), dpi=125, layout="constrained")
+times = [j/100 for j in range(151)]
+ax.plot(times, [point(t)[1] for t in times], color=ink, label="Candidate y")
+ax.plot([0, 0.75], [0, 1.5], "--", color=accent, label="Required tangent")
+ax.scatter(0, 0, color=ink, zorder=4)
+ax.set(xlabel="Time (s)", ylabel="Vertical reading", ylim=(-0.1,3.2))
+ax.legend(frameon=False, loc="upper left")
+plt.show()
+plt.close(fig)''')
+    md("exercise", "回到新題，先驗算初值和兩個初始斜率。若發現不符，找出可疑係數，修訂後再用任意時刻的代入式核對。",
+       "For the new problem test both initial values and both starting slopes. Trace any mismatch to a coefficient. Check the revision by substitution at an arbitrary time.",
+       "## 6　獨立練習 · Apply")
+    code('trial-work','''def initial_residual(parameters, start):
+    pass''')
+    fit_report(md, code, "G5-12.4-P-01", "12.4", "交代初值、兩個殘差和修正理由。指出一次檢查能排除甚麼，以及為何仍要驗算一般時刻。",
+               "Report the start, both residuals and the reason for the correction. Explain what one test can rule out and why a general check is still needed.")
+
+
+def creditstop(md, code):
+    md("intro", "工作室要處理 8 單位的工作。剩餘工作量 x 每小時以比例速率 1 減少，每完成 4 單位消耗 1 點額度。餘額 y 一到零就停機。",
+       "A studio has 8 units of work. The remaining workload x decreases at proportional rate 1 per hour. Each 4 units completed cost 1 credit. The machine stops when the balance y reaches zero.")
+    md("hook", "兩個餘額都顯示為 0.00，能否判斷它們都已用盡？",
+       "If two balances both display 0.00, have both run out?",
+       "## 1　先預測 · Predict")
+    code('prediction','''my_prediction = ""''')
+    md("explore", "把 budget 設為 1、2 或 3 點。先算完成全部工作共需幾點，再估計應否設定停機時間。",
+       "Set budget to 1, 2 or 3 credits. Find the cost of completing all the work and predict whether to set a stopping time.",
+       "## 2　探索 · Explore")
+    code('inputs','''budget = 1
+if budget not in (1, 2, 3):
+    raise ValueError("使用建議數值。Try 1, 2, 3.")
+import math
+required = 8/4
+print(required, budget-required)''')
+    md("theory", "運作時 x′ = −x，y′ = −x/4，所以 y − x/4 不變。解得 x = 8 exp(−t)，y = budget − 2 + 2 exp(−t)。用 y = 0 求首次停機時間。",
+       "During operation x′ = −x and y′ = −x/4. Thus y − x/4 stays constant. We get x = 8 exp(−t) and y = budget − 2 + 2 exp(−t). Solve y = 0 for the first stop.",
+       "## 3　模型 · Model")
+    code('model','''def state(t):
+    x = 8*math.exp(-t)
+    return x, budget-2+x/4
+stop = None
+if budget < required:
+    stop = -math.log(1-budget/2)
+end = 8 if stop is None else stop
+print(end, *state(end))''')
+    md("proof", "有限時間內 exp(−t) 恆正。當 budget ≥ 2，程式以 None 表示沒有有限停機時間。逐點核對不變量及非負條件，避免用四捨五入判斷何時停機。",
+       "The exponential exp(−t) stays positive at finite times. For budget ≥ 2, None means no finite stop. Check the invariant and nonnegativity along the path. Avoid using rounded balances to decide when to stop.",
+       "## 4　簡證 · Justify")
+    code('check','''times = [end*j/100 for j in range(101)]
+for t in times:
+    x, y = state(t)
+    assert abs(y-x/4-(budget-2)) < 1e-10
+    assert x > 0 and y >= -1e-10
+balance = state(end)[1]
+if stop is not None:
+    assert abs(balance) < 1e-10
+print(balance, round(balance,2))''')
+    md("plot", "圖只畫到停機或第 8 小時。方形代表實際到達零，圓形代表觀察結束。試比較終點的完整讀數和兩位小數的顯示。",
+       "The trace ends at the stop or hour 8. A square marks a zero reached. A circle marks the end of observation. Compare the full final reading with its two-decimal display.",
+       "## 5　讀圖 · Read the plot")
+    code('plot-work','''fig, ax = plt.subplots(figsize=(7.4, 3.7), dpi=125, layout="constrained")
+symbol = "o" if stop is None else "s"
+ax.plot(times, [state(t)[1] for t in times], color=ink, label="Balance")
+ax.axhline(0, ls="--", color="0.5", lw=0.8)
+ax.scatter(end, balance, marker=symbol, color=accent, zorder=4)
+ax.set(xlabel="Time in operation (hours)", ylabel="Credits left", ylim=(-0.15,3.15))
+ax.legend(frameon=False, loc="upper right")
+plt.show()
+plt.close(fig)''')
+    md("exercise", "為新題建立自己的不變量。對每個初值先找可能的邊界位置，再研究沿軌跡所需時間。若不可能到達，說明極限。",
+       "Find an invariant for the new system. For each start locate any candidate boundary point, then analyse the travel time. State the limit for an unreachable boundary.",
+       "## 6　獨立練習 · Apply")
+    code('trial-work','''def first_boundary(start, rates):
+    pass''')
+    fit_report(md, code, "G5-12.4-P-03", "12.4", "交代不變量、終止事件、剩餘工作量和有限時間檢驗。說明計算時如何分辨極小正數和真正的零。",
+               "State the invariant, stopping event, remaining work and finite-time test. Explain how to distinguish a small positive number from a genuine zero.")
+
+
+def echochannels(md, code):
+    md("intro", "兩條音訊通道互相回送信號。設非負訊號強度 x、y 的簡化模型為 x′ = −2x + ky，y′ = kx − 2y，初值為 (3, 1)。時間以秒計，k 是每秒的回送係數。",
+       "Two audio channels feed signals back to each other. A simplified model for nonnegative intensities is x′ = −2x + ky and y′ = kx − 2y. Start at (3, 1). Time is in seconds and k is the feedback rate per second.")
+    md("hook", "兩個讀數愈來愈接近，是否代表它們都會穩定在某個有限值？",
+       "If two readings get closer, must both settle at finite values?",
+       "## 1　先預測 · Predict")
+    code('prediction','''my_prediction = ""''')
+    md("explore", "把 gain 設為 1、2 或 3，代表 k。計算兩個起始速率，先猜測總強度和兩者差距的變化。",
+       "Set gain to 1, 2 or 3 for k. Find both initial rates. Predict how total intensity and the gap will change.",
+       "## 2　探索 · Explore")
+    code('inputs','''gain = 1
+if gain not in (1, 2, 3):
+    raise ValueError("使用建議數值。Try 1, 2, 3.")
+import math
+def rates(x,y):
+    return -2*x + gain*y, gain*x - 2*y
+print(*rates(3,1))''')
+    md("theory", "相加得 S′ = (k−2)S，其中 S = x+y。相減得 D′ = −(k+2)D，其中 D = x−y。先用指數式計算兩者，再用 x = (S+D)/2 和 y = (S−D)/2 還原。",
+       "Addition gives S′ = (k−2)S for S = x+y. Subtraction gives D′ = −(k+2)D for D = x−y. Use exponentials to compute both, then recover x = (S+D)/2 and y = (S−D)/2.",
+       "## 3　模型 · Model")
+    code('model','''def channels(t):
+    total = 4*math.exp((gain-2)*t)
+    gap = 2*math.exp(-(gain+2)*t)
+    return (total+gap)/2, (total-gap)/2
+for t in [0,1,2]:
+    print(*channels(t))''')
+    md("proof", "D 的指數係數對三種設定都為負。逐一查 S 的係數。用 t = 0.5 前後的兩點估算兩個斜率，與原方程比較。",
+       "The coefficient in the exponential for D is negative in every trial. Inspect the coefficient for S in each case. Estimate both slopes around t = 0.5 and compare with the original equations.",
+       "## 4　簡證 · Justify")
+    code('check','''assert channels(0) == (3,1)
+h = 0.00001
+before = channels(0.5-h)
+after = channels(0.5+h)
+expected = rates(*channels(0.5))
+for a,b,r in zip(before,after,expected):
+    slope = (b-a)/(2*h)
+    assert abs(slope-r) < 1e-8
+    print(slope)''')
+    md("plot", "兩條線分別表示總強度和差距。若設備只監察差距，會漏報哪一種情況？",
+       "The curves track total intensity and the gap. Which case would a monitor miss if it measured only the gap?",
+       "## 5　讀圖 · Read the plot")
+    code('plot-work','''fig, ax = plt.subplots(figsize=(7.4, 3.7), dpi=125, layout="constrained")
+time = [j/100 for j in range(201)]
+samples = [channels(t) for t in time]
+ax.plot(time, [x+y for x,y in samples], color=ink, label="Total")
+ax.plot(time, [x-y for x,y in samples], "--", color=accent, label="Gap")
+ax.set(xlabel="Time (s)", ylabel="Intensity units", ylim=(0,None))
+ax.legend(frameon=False, loc="center left", bbox_to_anchor=(1,0.5))
+plt.show()
+plt.close(fig)''')
+    md("exercise", "新題有外加項。先將方程相加和相減，保留每個常數，核對所得方程和起點。判斷可接受的數值範圍。",
+       "The new problem includes external inputs. Add and subtract the equations, retaining every constant. Check the resulting equations and initial values. Decide which readings are admissible.",
+       "## 6　獨立練習 · Apply")
+    code('trial-work','''def combine_rates(start, feedback, inputs):
+    pass''')
+    fit_report(md, code, "G5-12.4-P-05", "12.4", "分開解釋差距和總量，再把兩個結論轉回原來的讀數。指出線性模型可能忽略了甚麼設備限制。",
+               "Explain the gap and the total separately. Translate both conclusions back to the original readings. Identify a hardware limit the linear model might omit.")
+
+
+def pairclock(md, code):
+    md("intro", "兩個電子鐘互相校時。x、y 是各自快了多少秒，起始讀數為 9 和 3。時間 t 以分鐘計，x′ = (y−x)/2，y′ = (x−y)/2，觀察至 t = 2。",
+       "Two digital clocks adjust to each other. Their offsets x and y start at 9 and 3 seconds fast. With time t in minutes, use x′ = (y−x)/2 and y′ = (x−y)/2 until t = 2.")
+    md("hook", "每次都先調整 x，再用新 x 調整 y，兩個鐘的平均偏差是否仍然不變？",
+       "If x changes first and y uses that new x, is the mean offset still preserved?",
+       "## 1　先預測 · Predict")
+    code('prediction','''my_prediction = ""''')
+    md("explore", "把 steps 設為 4、8 或 16 步。粗網格的步長 h = 2/steps。比較第一步中 y 使用舊 x 和新 x 的計算結果。",
+       "Set steps to 4, 8 or 16. The coarse step is h = 2/steps. Compare the first y update using the old x with the one using the new x.",
+       "## 2　探索 · Explore")
+    code('inputs','''steps = 4
+if steps not in (4, 8, 16):
+    raise ValueError("使用建議數值。Try 4, 8, 16.")
+import math
+h = 2/steps
+first_x = 9 - h*(9-3)/2
+print(h, 3+h*(9-3)/2, 3+h*(first_x-3)/2)''')
+    md("theory", "同步 Euler 法先以舊讀數計算轉移量 d = h(x−y)/2，再把 x 減 d 和 y 加 d。步長減半時要走雙倍步數才會到達相同終點。",
+       "For simultaneous Euler updates compute d = h(x−y)/2 from the old readings. Subtract d from x and add d to y. Halving the step requires twice as many steps to reach the same end time.",
+       "## 3　模型 · Model")
+    code('model','''def simulate(n):
+    x, y = 9, 3
+    path = [(x,y)]
+    for j in range(n):
+        d = (2/n)*(x-y)/2
+        x, y = x-d, y+d
+        path.append((x,y))
+    return path
+coarse = simulate(steps)
+fine = simulate(2*steps)
+print(*coarse[-1], *fine[-1])''')
+    md("proof", "相加得 x+y = 12，相減得 (x−y)′ = −(x−y)，所以 x = 6 + 3 exp(−t)。核對總和，並在 t = 2 比較兩個網格的 x 誤差。",
+       "Adding gives x+y = 12. Subtracting gives (x−y)′ = −(x−y), so x = 6 + 3 exp(−t). Check the sum and compare errors in x at t = 2 on both grids.",
+       "## 4　簡證 · Justify")
+    code('check','''target = 6 + 3*math.exp(-2)
+for x,y in coarse+fine:
+    assert abs(x+y-12) < 1e-10
+errors = [abs(path[-1][0]-target) for path in [coarse,fine]]
+assert errors[1] < errors[0]
+print(*errors)''')
+    md("plot", "圓點和叉號代表兩種步長的 x。粗網格第 2 步應配對細網格第幾步？比較同時刻的兩個標記和解析曲線。",
+       "Circles and crosses mark x for two step sizes. Which fine step matches coarse step 2? Compare both markers with the analytic curve at a shared time.",
+       "## 5　讀圖 · Read the plot")
+    code('plot-work','''fig, ax = plt.subplots(figsize=(7.4, 3.7), dpi=125, layout="constrained")
+times = [j/100 for j in range(201)]
+ax.plot(times, [6+3*math.exp(-t) for t in times], color="0.45", label="Exact x")
+for path,m,c,label in [(coarse,"o",ink,"Coarse"),(fine,"x",accent,"Fine")]:
+    grid = [2*j/(len(path)-1) for j in range(len(path))]
+    ax.plot(grid, [x for x,y in path], m, color=c, fillstyle="none", label=label)
+ax.set(xlabel="Elapsed time (minutes)", ylabel="Clock x offset (s)")
+ax.legend(frameon=False)
+plt.show()
+plt.close(fig)''')
+    md("exercise", "新題有不同的方程。先驗候選解的初值和導數，再同步更新兩個分量，製作同一組時刻的誤差表。",
+       "The new problem has different equations. Check the candidate’s initial values and derivatives, then update both components together. Tabulate errors at common times.",
+       "## 6　獨立練習 · Apply")
+    code('trial-work','''def simultaneous_step(t, x, y, h):
+    pass''')
+    fit_report(md, code, "G5-12.5-P-01", "12.5", "列明比較時刻、兩個步長和兩分量的誤差。用第一步算例指出前後更新次序會怎樣改變結果。",
+               "Give the comparison times, both step sizes and both component errors. Use the first step to show how update order can change the result.")
+
+
+def gridflip(md, code):
+    md("intro", "兩個相連水箱同時放水。以分鐘和公升計，x′ = −x + 1.5(y−x)，y′ = −y + 1.5(x−y)，初始水量為 5 和 3。模擬 3 分鐘。",
+       "Two connected tanks drain together. In minutes and litres, use x′ = −x + 1.5(y−x) and y′ = −y + 1.5(x−y). Start at 5 and 3 litres and simulate 3 minutes.")
+    md("hook", "若總水量每一步都在下降，能否保證兩個水箱的數值都合理？",
+       "If total water falls at each step, must both tank readings be reasonable?",
+       "## 1　先預測 · Predict")
+    code('prediction','''my_prediction = ""''')
+    md("explore", "把 steps 設為 12、6 或 4。先算 h = 3/steps，預測水量差乘以 1−4h 後會否反號或放大。",
+       "Set steps to 12, 6 or 4. Find h = 3/steps. Predict whether multiplying the difference by 1−4h will reverse its sign or increase its magnitude.",
+       "## 2　探索 · Explore")
+    code('inputs','''steps = 12
+if steps not in (12, 6, 4):
+    raise ValueError("使用建議數值。Try 12, 6, 4.")
+import math
+h = 3/steps
+print(h, 1-h, 1-4*h)''')
+    md("theory", "用同一對舊讀數計算兩條 Euler 更新式。保留首次負讀數的步號和時間，後面的數值只供分析計算法的誤差。",
+       "Use the same pair of old readings for both Euler updates. Record the first negative step and its time. Use subsequent numbers only to diagnose the method.",
+       "## 3　模型 · Model")
+    code('model','''x, y = 5, 3
+path = [(x,y)]
+first = None
+for j in range(1,steps+1):
+    transfer = 1.5*(y-x)
+    x, y = x+h*(-x+transfer), y+h*(-y-transfer)
+    path.append((x,y))
+    if first is None and min(x,y) < 0:
+        first = j
+print(x,y)
+print(first, None if first is None else first*h)''')
+    md("proof", "原方程相加和相減可得 x+y = 8 exp(−t)，x−y = 2 exp(−4t)。所以總量恆大於差的絕對值。核對 Euler 每一步的總量和差是否分別乘以 1−h 和 1−4h。",
+       "Adding and subtracting the original equations gives x+y = 8 exp(−t) and x−y = 2 exp(−4t). The total always exceeds the absolute gap. Check that Euler multiplies the total by 1−h and the gap by 1−4h at each step.",
+       "## 4　簡證 · Justify")
+    code('check','''for (a,b),(x,y) in zip(path,path[1:]):
+    assert abs(x+y-(1-h)*(a+b)) < 1e-10
+    assert abs(x-y-(1-4*h)*(a-b)) < 1e-10
+print(min(min(pair) for pair in path))''')
+    md("plot", "在相圖上沿圓點由 (5, 3) 出發。哪一個設定最先離開第一象限？為何細網格一開始就落在 x = y 上？",
+       "Follow the phase plot markers from (5, 3). Which setting leaves the first quadrant earliest? Why does the fine grid reach x = y after one step?",
+       "## 5　讀圖 · Read the plot")
+    code('plot-work','''fig, ax = plt.subplots(figsize=(7.4, 3.7), dpi=125, layout="constrained")
+time = [j/100 for j in range(301)]
+a = [4*math.exp(-t) for t in time]
+b = [math.exp(-4*t) for t in time]
+ax.axhline(0, lw=0.8, color="0.6")
+ax.axvline(0, lw=0.8, color="0.6")
+ax.plot(*zip(*path), "o--", color=accent, ms=4, label="Euler")
+ax.plot([u+v for u,v in zip(a,b)], [u-v for u,v in zip(a,b)], color=ink, label="Exact")
+ax.scatter(5,3, color=ink, marker="s", label="Start", zorder=4)
+ax.set(xlabel="Tank x (L)", ylabel="Tank y (L)")
+ax.legend(frameon=False, loc="center left", bbox_to_anchor=(1,0.5))
+plt.show()
+plt.close(fig)''')
+    md("exercise", "為新題分別繪出兩個時間圖和一個相圖。找出粗步長的第一個異常點，縮小步長重算，保留異常記錄。",
+       "For the new task draw both time plots and a phase plot. Identify the first unusual point on the coarse grid. Keep that record and repeat with a smaller step.",
+       "## 6　獨立練習 · Apply")
+    code('trial-work','''def diagnose_steps(start, duration, h):
+    pass''')
+    fit_report(md, code, "G5-12.5-P-05", "12.5", "同時報告首次負讀數的時間與步號，並說明數值誤差怎樣影響對模型的解讀。",
+               "Report both the time and step of the first negative reading. Explain how numerical error affects interpretation of the model.")
+
+
+def orbitdrift(md, code):
+    md("intro", "畫筆從 (1, 0) 出發，速度為 x′ = −y，y′ = x。時間以秒計。比較 Euler 法與 Heun 法畫一整圈後的半徑平方。",
+       "A pen starts at (1, 0) with velocity x′ = −y and y′ = x. Time is in seconds. Compare the squared radii after one turn using Euler and Heun.")
+    md("hook", "畫出來看似一個圓，就代表半徑一直不變嗎？",
+       "If the drawing looks circular, did its radius remain constant?",
+       "## 1　先預測 · Predict")
+    code('prediction','''my_prediction = ""''')
+    md("explore", "把 steps 設為 12、24 或 48。每步長 h = 2π/steps。先核對 (x²+y²)′ = 2x(−y)+2yx = 0。",
+       "Set steps to 12, 24 or 48. The step is h = 2π/steps. First check that (x²+y²)′ = 2x(−y)+2yx = 0.",
+       "## 2　探索 · Explore")
+    code('inputs','''steps = 12
+if steps not in (12, 24, 48):
+    raise ValueError("使用建議數值。Try 12, 24, 48.")
+import math
+h = 2*math.pi/steps
+print(h, 2*math.pi)''')
+    md("theory", "Euler 法沿起點速度走一步。Heun 法以此步為預測位置，再取起點和預測位置的平均速度，從該步的起點重新走這一步。",
+       "Euler takes one step using the starting velocity. Heun treats that endpoint as a prediction. It retakes the step from the same start using the average of the starting and predicted velocities.",
+       "## 3　模型 · Model")
+    code('model','''def drift(use_heun):
+    x, y = 1, 0
+    errors = []
+    for j in range(steps):
+        u, v = x-h*y, y+h*x
+        if use_heun:
+            x, y = x-h*(y+v)/2, y+h*(x+u)/2
+        else:
+            x, y = u, v
+        errors.append(x*x+y*y-1)
+    return errors
+euler = drift(False)
+heun = drift(True)
+print(euler[-1], heun[-1])''')
+    md("proof", "Euler 一步後的坐標是 (x−hy, y+hx)。展開平方和，交叉項互相抵消。Heun 法則把當中的 x 和 y 主項分別乘以 1−h²/2。驗算兩個半徑平方的乘數。",
+       "One Euler step gives (x−hy, y+hx). When we square and sum, the cross terms cancel. In Heun the leading x and y each acquire the factor 1−h²/2. Check both squared-radius multipliers.",
+       "## 4　簡證 · Justify")
+    code('check','''for values, factor in [(euler,1+h*h),(heun,1+h**4/4)]:
+    for j,value in enumerate(values,1):
+        assert abs(1+value-factor**j) < 1e-9
+    print(values[0])''')
+    md("plot", "縱軸用對數刻度表示半徑平方減 1，略去起點的零。比較同一時刻兩種方法的漂移。步長減半後終點怎樣變化？",
+       "The logarithmic scale shows the squared radius minus 1, omitting zero at the start. Compare drift at a common time. How does the endpoint change when the step halves?",
+       "## 5　讀圖 · Read the plot")
+    code('plot-work','''fig, ax = plt.subplots(figsize=(7.4, 3.7), dpi=125, layout="constrained")
+times = [h*j for j in range(1,steps+1)]
+ax.semilogy(times, euler, "o-", color=ink, ms=3, label="Euler")
+ax.semilogy(times, heun, "s--", color=accent, ms=3, label="Heun")
+ax.set(xlabel="Time (s)", ylabel="Squared radius minus 1", ylim=(0.00004,30))
+ax.legend(frameon=False, loc="lower right")
+plt.show()
+plt.close(fig)''')
+    md("exercise", "新題的閉合軌道未必是圓。找出適合該模型的不變量，記錄兩種算法沿途的偏差和最終偏差。",
+       "The new closed path need not be circular. Find an invariant for that model and track the deviation along both numerical paths and at the endpoint.",
+       "## 6　獨立練習 · Apply")
+    code('trial-work','''def invariant_drift(path, invariant):
+    pass''')
+    fit_report(md, code, "G5-12.5-J-01", "12.5", "交代不變量的推導、每種方法的步長和漂移量。另列一項未能僅憑不變量確認的性質。",
+               "Derive the invariant. Give each step size and drift. Describe one property that cannot be checked with the invariant alone.")
+
+
+def batchledger(md, code):
+    md("intro", "打印室有 60 單位工作，分成待分流 A、待加工 B、已完成 C。每小時從 A 直接進 C 的速率為 A/2，從 A 進 B 也是 A/2。從 B 進 C 的速率為 B/2。",
+       "A print room has 60 work units split among routing A, processing B and completed work C. Work moves from A to C at A/2 units per hour, from A to B at A/2 and from B to C at B/2.")
+    md("hook", "若三次試驗的完成量曲線完全重疊，能否斷定加工區需要的容量一樣？",
+       "If three trials have identical completion curves, must they require the same processing capacity?",
+       "## 1　先預測 · Predict")
+    code('prediction','''my_prediction = ""''')
+    md("explore", "把 queued 設為 0、12 或 36，代表起始 B。餘下的工作全在 A。先列三條路線的方向，標出每次轉移從哪一欄扣除。",
+       "Set queued to 0, 12 or 36 for the initial B. All other work starts in A. Trace the three routes and mark which column each transfer debits.",
+       "## 2　探索 · Explore")
+    code('inputs','''queued = 0
+if queued not in (0, 12, 36):
+    raise ValueError("使用建議數值。Try 0, 12, 36.")
+a, b, c = 60-queued, queued, 0
+h = 0.5
+print(a,b,c)''')
+    md("theory", "每半小時用 Euler 法更新一次。先按舊讀數計算三個轉移量。同一個轉移量要在來源扣一次，在目的地加一次。",
+       "Use Euler updates every half hour. Compute all three transfers from the old readings. Debit each transfer once at its source and credit it once at its destination.",
+       "## 3　模型 · Model")
+    code('model','''path = [(a,b,c)]
+for j in range(8):
+    ab = h*a/2
+    ac = h*a/2
+    bc = h*b/2
+    a, b, c = a-ab-ac, b+ab-bc, c+ac+bc
+    path.append((a,b,c))
+peak = max(b for a,b,c in path)
+print(peak, *path[-1])''')
+    md("proof", "三條路線的收支相抵，所以 A+B+C 保持 60。每步 A+B 只減去送往 C 的工作，故更新後剩原來的四分之三。兩項都要核對。",
+       "Each debit has a matching credit, so A+B+C stays at 60. Only transfers to C reduce A+B. Each step leaves three quarters of the previous unfinished work. Check both facts.",
+       "## 4　簡證 · Justify")
+    code('check','''for j,(a,b,c) in enumerate(path):
+    assert min(a,b,c) >= 0
+    assert abs(a+b+c-60) < 1e-10
+    assert abs(a+b-60*0.75**j) < 1e-10
+print(*path[1])''')
+    md("plot", "比較三次的 B 曲線。每次試驗在觀測點上的最大 B 是多少？完成量相同時，這個最大值會否改變？",
+       "Compare the three B curves. What is the largest sampled B in each trial? Can that peak change while completed totals agree?",
+       "## 5　讀圖 · Read the plot")
+    code('plot-work','''fig, ax = plt.subplots(figsize=(7.4, 3.7), dpi=125, layout="constrained")
+times = [h*j for j in range(len(path))]
+A, B, C = zip(*path)
+ax.plot(times, A, "o--", color="0.45", ms=4, label="Routing A")
+ax.plot(times, B, "s-", color=ink, ms=4, label="Processing B")
+ax.plot(times, C, "^:", color=accent, ms=5, label="Completed C")
+ax.set(xlabel="Time (hours)", ylabel="Work units", ylim=(-2,62))
+ax.legend(frameon=False, loc="center left", bbox_to_anchor=(1,0.5))
+plt.show()
+plt.close(fig)''')
+    md("exercise", "新題另有啟動條件。先跟蹤第一步有沒有轉移，再檢查每個狀態非負、總帳守恆和不同起點的峰值。",
+       "The new system has a separate activation rule. Trace whether anything moves at the first step. Check nonnegativity, conservation and peaks under different starts.",
+       "## 6　獨立練習 · Apply")
+    code('trial-work','''def check_transfers(start, path, h):
+    pass''')
+    fit_report(md, code, "G5-12.5-J-03", "12.5", "畫出轉移方向，列出每次試驗的峰值與時刻。區分離散觀測的最大值和連續過程的真正峰值。",
+               "Draw the transfer directions and give the peak and its time for each trial. Distinguish a sampled maximum from a continuous peak.")
+
+
 LABS = {
+    "G5-12.5-P-01": ("10.5", "兩個時鐘，同一個時刻", "Two clocks, one comparison time", pairclock),
+    "G5-12.5-P-05": ("10.5", "負讀數從哪一步出現？", "When does a negative reading appear?", gridflip),
+    "G5-12.5-J-01": ("10.5", "一圈後，半徑還一樣嗎？", "Does the radius survive one turn?", orbitdrift),
+    "G5-12.5-J-03": ("10.5", "完成量相同，過程也相同嗎？", "Same completed total, same process?", batchledger),
+    "G5-12.4-P-01": ("10.5", "同一個起點，哪條曲線符合規則？", "Same start, which curve obeys the rules?", slopetest),
+    "G5-12.4-P-03": ("10.5", "經費幾時用盡？", "When does the credit run out?", creditstop),
+    "G5-12.4-P-05": ("10.5", "兩個頻道，差距縮小就安全嗎？", "Two channels, is a shrinking gap enough?", echochannels),
     "G5-12.3-P-02": ("10.5", "同一個平均值，等於完整一圈嗎？", "Can a short window match a whole cycle?", windowmean),
     "G5-12.3-P-03": ("10.5", "最後一樣，中途也一樣嗎？", "Same finish, same history?", stepchange),
     "G5-12.3-P-05": ("10.5", "互相推動，增長有上限嗎？", "Can mutual support stay bounded?", capresponse),

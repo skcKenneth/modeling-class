@@ -1,0 +1,268 @@
+[
+  {
+    "id": "G5-12.5-P-01",
+    "parent": null,
+    "unit": "10.5",
+    "type": "practice",
+    "prompt": [
+      "雙軌動畫的兩道亮度指數滿足 $x'=x+2y,\\ y'=2x+y$，起點 $(2,2)$。有人提議以 $(e^{3t}+e^{-t},e^{3t}-e^{-t})$ 作比較基準。檢查初值及兩個斜率，必要時修正。用同步 Euler 法以 $h=1/4,1/8$ 各算前三步，細網格續算至第六步。逐點比較解析值，並在相同時刻比較兩網格的最大絕對分量誤差。",
+      "Two animation brightness indices follow $x'=x+2y,\\ y'=2x+y$ from $(2,2)$. A proposed benchmark is $(e^{3t}+e^{-t},e^{3t}-e^{-t})$. Check the start and both slopes, correcting it if needed. Use simultaneous Euler updates with $h=1/4,1/8$ for the first three steps of each, extending the fine grid to six steps. Compare with exact values throughout and compare maximum absolute component errors at matching times."
+    ],
+    "hint": [
+      "先代入零，再看兩指數的和與差各自滿足甚麼方程。",
+      "Substitute zero first. Then find equations for the sum and difference."
+    ]
+  },
+  {
+    "id": "G5-12.5-P-02",
+    "parent": null,
+    "unit": "10.5",
+    "type": "practice",
+    "prompt": [
+      "一個畫面標記的水平和垂直偏差滿足 $x'=-x+2y,\\ y'=-2x-y$，由 $(3,4)$ 起。檢驗 $x=e^{-t}(3\\cos2t+4\\sin2t),\\ y=e^{-t}(4\\cos2t-3\\sin2t)$。以 $h=1/4,1/8$ 同步用 Euler 法各算前三步，細網格續至第六步。逐點與解析值比較，在相同時刻比較最大絕對分量誤差，判斷數值半徑衰減是否過慢。",
+      "Horizontal and vertical screen offsets obey $x'=-x+2y,\\ y'=-2x-y$ from $(3,4)$. Check $x=e^{-t}(3\\cos2t+4\\sin2t),\\ y=e^{-t}(4\\cos2t-3\\sin2t)$. Use simultaneous Euler updates at $h=1/4,1/8$ for three steps each, extending the finer run to six. Compare each point to the exact pair and maximum absolute component errors at matching times. Decide whether the numerical radius decays too slowly."
+    ],
+    "hint": [
+      "把更新後兩個分量平方相加，看看交叉項。",
+      "Square and add the updated components. Inspect the mixed terms."
+    ]
+  },
+  {
+    "id": "G5-12.5-P-03",
+    "parent": null,
+    "unit": "10.5",
+    "type": "practice",
+    "prompt": [
+      "兩層視覺效果的控制量滿足 $x'=x+y,\\ y'=x+y+e^t$，由 $(1,0)$ 起。檢查 $x=1+e^{2t}-e^t,\\ y=e^{2t}-1$。以 $h=1/4,1/8$ 同步用 Euler 法各算前三步，細網格續算至第六步。逐點比較解析值，在相同時刻比較最大絕對分量誤差，並找出把輸入誤用為下一時刻數值的影響。",
+      "Two visual controls satisfy $x'=x+y,\\ y'=x+y+e^t$ from $(1,0)$. Check $x=1+e^{2t}-e^t,\\ y=e^{2t}-1$. Apply simultaneous Euler at $h=1/4,1/8$ for three steps each, continuing the fine grid to six. Compare with exact values at every point and maximum absolute component errors at matching times. Find the effect of using the next time value for the input instead of the current one."
+    ],
+    "hint": [
+      "把每一行的舊時刻寫在兩個舊分量旁邊。",
+      "Record the old time beside both old components in each row."
+    ]
+  },
+  {
+    "id": "G5-12.5-P-04",
+    "parent": null,
+    "unit": "10.5",
+    "type": "practice",
+    "prompt": [
+      "兩個帶符號的混音控制量由 $(1,-1)$ 起，滿足 $x'=2x+e^t,\\ y'=-x+2y+te^t$。檢查候選 $x=2e^{2t}-e^t,\\ y=e^{2t}-(2+3t)e^t$ 的初值及全部斜率，必要時修正。以 $h=1/4,1/8$ 同步用 Euler 法各算前三步，細網格續至第六步。逐點比較修正後解析值，並對齊時刻比較最大絕對分量誤差。",
+      "Two signed mix controls start at $(1,-1)$ and obey $x'=2x+e^t,\\ y'=-x+2y+te^t$. Check the initial values and all slopes of the candidate $x=2e^{2t}-e^t,\\ y=e^{2t}-(2+3t)e^t$, correcting if needed. Apply simultaneous Euler at $h=1/4,1/8$ for three steps each, extending the fine grid to six. Compare each point with the corrected exact solution and compare maximum absolute component errors at matching times."
+    ],
+    "hint": [
+      "檢查導數減方程右端的差是否恆等於零。再試把第二式乘以 $e^{-2t}$。",
+      "Check whether the derivative minus the right side vanishes identically. Try multiplying the second equation by $e^{-2t}$."
+    ]
+  },
+  {
+    "id": "G5-12.5-P-05",
+    "parent": null,
+    "unit": "10.5",
+    "type": "practice",
+    "prompt": [
+      "展館的印刷及裝訂工位共用操作員。把兩者負荷化為非負指數 $x,y$，時間按小時計。用 $x'=x(3-x-y),\\ y'=y(4-x-2y)$ 描述自增長及擠塞，起點 $(1.5,1)$。以 $h=0.1$ 在 $0\\le t\\le7$ 同步用 Euler 法計算，交出三張標明軸、方向及時間的圖和數表。",
+      "Printing and binding desks share staff. Let $x,y$ be nonnegative workload indices with time in hours. Growth and congestion obey $x'=x(3-x-y),\\ y'=y(4-x-2y)$ from $(1.5,1)$. Use simultaneous Euler updates with $h=0.1$ over $0\\le t\\le7$. Submit three labelled plots indicating axes, direction and time, plus a numerical table."
+    ],
+    "hint": [
+      "兩個更新式都要使用本行的舊數值。先計算一步再寫迴圈。",
+      "Use the same old row for both updates. Work one step before writing a loop."
+    ]
+  },
+  {
+    "id": "G5-12.5-P-05-a",
+    "parent": "G5-12.5-P-05",
+    "unit": "10.5",
+    "type": "practice",
+    "prompt": [
+      "畫 $x$ 對 $t$ 的圖，讀出最後的印刷負荷，檢查是否曾下降。",
+      "Plot $x$ against $t$. Read off the final load and check whether it ever decreases."
+    ],
+    "hint": [
+      "比較相鄰兩行及其斜率。",
+      "Compare adjacent rows and slopes."
+    ]
+  },
+  {
+    "id": "G5-12.5-P-05-b",
+    "parent": "G5-12.5-P-05",
+    "unit": "10.5",
+    "type": "practice",
+    "prompt": [
+      "畫 $y$ 對 $t$ 的圖，找出樣本最高點及末值。說明斜率何時改變符號。",
+      "Plot $y$ against $t$. Find the sampled maximum and endpoint. Explain when the slope changes sign."
+    ],
+    "hint": [
+      "比較最高一行及上一行的 $4-x-2y$。",
+      "Compare $4-x-2y$ at the peak row and its predecessor."
+    ]
+  },
+  {
+    "id": "G5-12.5-P-05-c",
+    "parent": "G5-12.5-P-05",
+    "unit": "10.5",
+    "type": "practice",
+    "prompt": [
+      "以 $x$ 為橫軸、$y$ 為縱軸畫相圖，標出起點和正平衡。描述轉向與長期預期。",
+      "Plot the phase path with $x$ horizontal and $y$ vertical. Mark the start and positive equilibrium. Describe the turn and expected long-term motion."
+    ],
+    "hint": [
+      "把同一行的兩個負荷配成一點，按時序連線。",
+      "Pair both loads from a single row and connect in time order."
+    ]
+  },
+  {
+    "id": "G5-12.5-P-06",
+    "parent": null,
+    "unit": "10.5",
+    "type": "practice",
+    "prompt": [
+      "重做上一題的全部三幅圖。仍用 $x'=x(3-x-y),\\ y'=y(4-x-2y)$，起點 $(1.5,1)$，改取 Euler 步長 $h=1$，畫出 $0\\le t\\le7$ 的取樣。每圖都要和 $h=0.1$ 比較，找出第一個不可行狀態，說明差別來自數值方法還是方程。超出可行域後的點只作運算診斷。",
+      "Repeat all three plots for $x'=x(3-x-y),\\ y'=y(4-x-2y)$ from $(1.5,1)$, using Euler step $h=1$ over $0\\le t\\le7$. Compare each with $h=0.1$, locate the first infeasible state and explain whether the discrepancy arises from the numerical method or the equations. Use points beyond the feasible domain for diagnosis only."
+    ],
+    "hint": [
+      "先列逐時數表。若數值相差很大，可用保留正負號的對數顯示，須註明刻度。",
+      "List hourly values first. If magnitudes vary greatly, use and label a sign-preserving logarithmic scale."
+    ]
+  },
+  {
+    "id": "G5-12.5-P-06-a",
+    "parent": "G5-12.5-P-06",
+    "unit": "10.5",
+    "type": "practice",
+    "prompt": [
+      "畫粗網格 $x$ 對 $t$，解釋後段急升的原因。",
+      "Plot coarse $x$ against $t$ and explain the late surge."
+    ],
+    "hint": [
+      "若 $y$ 為負，扣去它會怎樣？",
+      "What happens when subtracting a negative $y$?"
+    ]
+  },
+  {
+    "id": "G5-12.5-P-06-b",
+    "parent": "G5-12.5-P-06",
+    "unit": "10.5",
+    "type": "practice",
+    "prompt": [
+      "畫粗網格 $y$ 對 $t$，說明為何會出現負值。",
+      "Plot coarse $y$ against $t$ and explain any negative reading."
+    ],
+    "hint": [
+      "先算第二步使用的乘數。",
+      "Inspect the multiplier used for the second step."
+    ]
+  },
+  {
+    "id": "G5-12.5-P-06-c",
+    "parent": "G5-12.5-P-06",
+    "unit": "10.5",
+    "type": "practice",
+    "prompt": [
+      "畫粗網格的有向相圖，與細網格的轉向比較，並用線性近似解釋步長的影響。",
+      "Draw the directed coarse phase path, compare its turns to the finer one and explain the step-size effect using a linear approximation."
+    ],
+    "hint": [
+      "若某小偏差的斜率是 $\\lambda$ 倍本身，想想一步後的倍率。",
+      "For a deviation whose slope is $\\lambda$ times its value, find its multiplier after one step."
+    ]
+  },
+  {
+    "id": "G5-12.5-P-07",
+    "parent": null,
+    "unit": "10.5",
+    "type": "practice",
+    "prompt": [
+      "以 $x$ 表示待處理工時指數，$y$ 表示處理能力指數，時間按小時計。外借安排會按對方規模調走資源。設 $x'=x(1-y)-0.2y,\\ y'=y(x-1)-0.2x$，起點 $(0.5,1)$。用同步 Euler 法以 $h=1$ 算出 $0\\le t\\le4$ 的每一行，標明何時開始不能解作實際負荷，並檢查方程在兩條軸的方向。",
+      "Let $x$ index pending hours and $y$ index processing capacity. Measure time in hours. Each desk diverts resources according to the other's size. Take $x'=x(1-y)-0.2y,\\ y'=y(x-1)-0.2x$ from $(0.5,1)$. Use simultaneous Euler steps with $h=1$ throughout $0\\le t\\le4$. Identify when physical interpretation must stop and inspect the directions of the equations on both axes."
+    ],
+    "hint": [
+      "仔細分辨交叉扣減及按自身比例扣減。",
+      "Distinguish cross deductions from deductions proportional to a desk's own size."
+    ]
+  },
+  {
+    "id": "G5-12.5-P-08",
+    "parent": null,
+    "unit": "10.5",
+    "type": "practice",
+    "prompt": [
+      "取消上一題兩個交叉扣減項。仍從 $(0.5,1)$ 出發，以 $h=1$ 在 $0\\le t\\le4$ 同步用 Euler 法求解 $x'=x(1-y),\\ y'=y(x-1)$。逐時比較兩組數值與可行性，並討論能否據此判斷長期趨勢。",
+      "Remove both cross deductions from the preceding case. From $(0.5,1)$ with $h=1$ over $0\\le t\\le4$, use simultaneous Euler to solve $x'=x(1-y),\\ y'=y(x-1)$. Compare hourly values and feasibility and discuss what these runs reveal about long-run behaviour."
+    ],
+    "hint": [
+      "先在同一行計算共同乘積，再分配給兩個分量。",
+      "Compute the shared product on one row first, then use it for both components."
+    ]
+  },
+  {
+    "id": "G5-12.5-J-01",
+    "parent": null,
+    "unit": "10.5",
+    "type": "comprehensive",
+    "prompt": [
+      "模擬排隊需求 $x$ 與服務能力 $y$ 的回饋，設 $x'=x(4-2y),\\ y'=y(2x-3)$，初值 $(1,2)$，時間按小時計。取 $h=0.1$ 在 $0\\le t\\le3$ 分別用 Euler 及改良 Euler 法。後者先用 Euler 預測兩個分量，再平均起點與預測點的斜率，由該步起點更新一次。畫出兩條有方向的相軌，列時間數表，檢查 $H=2x-3\\ln x+2y-4\\ln y$ 是否守恆，並用縮步及另一數值方法比較準確度。撰寫可重跑的報告，說明能否判斷振幅一直增大。",
+      "Model feedback between queue demand $x$ and capacity $y$ by $x'=x(4-2y),\\ y'=y(2x-3)$ from $(1,2)$ in hours. With $h=0.1$ on $0\\le t\\le3$, compare Euler and improved Euler. For the latter predict both entries by Euler, average slopes at the start and predicted end, and update once from the starting state. Plot both directed phase paths, give a time table, test conservation of $H=2x-3\\ln x+2y-4\\ln y$ and compare accuracy through refinement and another numerical method. Write a reproducible report on whether amplitude keeps growing."
+    ],
+    "hint": [
+      "觀察區間的長度未必剛好是週期。試檢查整條軌道上應保持不變的量。",
+      "The observation interval need not equal one period. Test a quantity that should stay fixed along the entire path."
+    ]
+  },
+  {
+    "id": "G5-12.5-J-02",
+    "parent": null,
+    "unit": "10.5",
+    "type": "comprehensive",
+    "prompt": [
+      "沿用第 7 題的交叉抽調模型 $x'=x(1-y)-0.2y,\\ y'=y(x-1)-0.2x$，起點 $(0.5,1)$。在 $0\\le t\\le4$ 以 $h=1$ 分別用 Euler 及改良 Euler 法。後者以兩個舊值共同預測，再按舊點與預測點斜率平均作校正。作兩條有方向的相軌及逐步比較，記錄首次越界的預測及校正值。縮步測試越界時間，另以按本身比例扣減的模型檢查結論。提交有數據支持的判讀報告，所有負數只作診斷。",
+      "Return to Problem 7 with $x'=x(1-y)-0.2y,\\ y'=y(x-1)-0.2x$ from $(0.5,1)$. On $0\\le t\\le4$ with $h=1$, compare Euler and improved Euler. For the latter predict jointly from both old values and correct by averaging the slopes at the old and predicted points. Plot both directed phase paths and compare each step. Record the first infeasible predictor and corrected value. Refine the step to assess crossing time and compare a model with proportional deductions from each desk itself. Submit a data-supported interpretation, retaining negative values for diagnosis only."
+    ],
+    "hint": [
+      "逐一檢查方程在兩軸上的方向，並說明圖中兩點間的連線代表甚麼。",
+      "Check the direction of the equations at each axis and explain what a connecting segment means."
+    ]
+  },
+  {
+    "id": "G5-12.5-J-03",
+    "parent": null,
+    "unit": "10.5",
+    "type": "comprehensive",
+    "prompt": [
+      "展館系統將一批訊息按未讀 $U$、轉送中 $F$、已歸檔 $R$ 記帳。指數表示連續工作量，時間以小時計。若初始轉送量為零，整批保持靜止。若已有轉送，排程器立即啟動並保持開啟，每小時以瞬時速率 $U/2$ 把未讀移入轉送，另以 $\\mu F$ 歸檔。開始時 $R=0$，先取 $\\mu=1$。寫守恆方程，使用解析解及 $h=0.25$ 的 Euler 表檢查 $0\\le t\\le8$，比較峰值、總數及初值的一致性。再以 $\\mu=0.5$ 檢查敏感度，按兩個分題撰寫完整報告。",
+      "An exhibition tracks unread $U$, forwarding $F$ and archived $R$ messages as continuous workload. Time is measured in hours. With no initial forwarding, the batch stays idle. Otherwise a scheduler starts immediately and stays on, moving unread work into forwarding at instantaneous rate $U/2$ and archiving at $\\mu F$. Start with $R=0$ and $\\mu=1$. Write conservative equations. Use an exact solution and Euler tables with $h=0.25$ on $0\\le t\\le8$ to check peaks, totals and initial consistency. Test sensitivity at $\\mu=0.5$ and write a complete report addressing both parts."
+    ],
+    "hint": [
+      "每筆轉出都要有一筆等額轉入。在解方程前先將三欄相加。",
+      "Pair every transfer out with an equal transfer in. Sum the three columns before solving."
+    ]
+  },
+  {
+    "id": "G5-12.5-J-03-a",
+    "parent": "G5-12.5-J-03",
+    "unit": "10.5",
+    "type": "comprehensive",
+    "prompt": [
+      "若起初仍有 160 單位未讀，再加入 $m=1,4,16,40$ 單位轉送工作，逐一求解。這能否稱為同一批總數固定在 160 的訊息？比較完全沒有轉送的情況。",
+      "With 160 unread units add $m=1,4,16,40$ units already forwarding in turn. Solve each case. Can this describe one fixed batch of 160? Compare with no forwarding."
+    ],
+    "hint": [
+      "分清每次模擬內守恆和不同模擬之間總數相同。",
+      "Distinguish conservation within a run from equal totals across runs."
+    ]
+  },
+  {
+    "id": "G5-12.5-J-03-b",
+    "parent": "G5-12.5-J-03",
+    "unit": "10.5",
+    "type": "comprehensive",
+    "prompt": [
+      "改取 $F(0)=m=1,4,16,40$，同時令 $U(0)=160-m$，重新求解並比較。若轉送容量為 50 單位，兩種歸檔率下會否超出容量？說明限制。",
+      "Now set $F(0)=m=1,4,16,40$ and $U(0)=160-m$. Solve again and compare. Would a forwarding capacity of 50 units be exceeded at either archiving rate? State limitations."
+    ],
+    "hint": [
+      "嘗試把轉送量寫成衰減因子的二次式。兩種歸檔率的解未必同形。",
+      "Try a quadratic in the decay factor for forwarding. The two archiving rates need not give the same form."
+    ]
+  }
+]

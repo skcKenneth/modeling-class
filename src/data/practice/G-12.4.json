@@ -1,0 +1,240 @@
+[
+  {
+    "id": "G5-12.4-P-01",
+    "parent": null,
+    "unit": "10.5",
+    "type": "practice",
+    "prompt": [
+      "兩條動畫進度帶的亮度 $x,y$ 以相同單位表示，時間以秒計。先取 $x'=-ay,\\ y'=-bx$，參數及初值均正，任一亮度達零即停。令 $w=\\sqrt{ab}$。驗證候選式 $y=y_0\\cosh(wt)-x_0\\sqrt{a/b}\\sinh(wt)$ 是否滿足 $y''-ab y=0$ 及初值。再核對原聯立方程的起步斜率，必要時修正。用 $a=4,b=1,x_0=6,y_0=5$ 作驗算。",
+      "Two animated bars have brightness $x,y$ in common units and time in seconds. Start with $x'=-ay,\\ y'=-bx$, positive parameters and positive initial values. Stop at the first zero. Put $w=\\sqrt{ab}$. Check whether the candidate $y=y_0\\cosh(wt)-x_0\\sqrt{a/b}\\sinh(wt)$ satisfies $y''-ab y=0$ and the initial value. Check the opening slope against the coupled equations and correct the candidate if needed. Test with $a=4,b=1,x_0=6,y_0=5$."
+    ],
+    "hint": [
+      "用指數定義雙曲函數。二階方程的初始位置和初始斜率要分別核對。",
+      "Use the exponential definitions of the hyperbolic functions. Check initial value and initial slope separately for the second-order equation."
+    ]
+  },
+  {
+    "id": "G5-12.4-P-01-a",
+    "parent": "G5-12.4-P-01",
+    "unit": "10.5",
+    "type": "practice",
+    "prompt": [
+      "現在改用 $x'=-gxy,\\ y'=-hxy$，$g,h$ 及初值均正。證明 $K=gy_0-hx_0$ 沿軌跡等於 $gy-hx$。解出 $y$，代入第一式。",
+      "Switch to $x'=-gxy,\\ y'=-hxy$ with positive $g,h$ and positive initial values. Show that $K=gy_0-hx_0$ equals $gy-hx$ throughout. Solve for $y$ and substitute in the first equation."
+    ],
+    "hint": [
+      "直接對候選不變量求時間導數，可避免除以可能為零的速度。",
+      "Differentiate the proposed invariant in time to avoid dividing by a possibly zero velocity."
+    ]
+  },
+  {
+    "id": "G5-12.4-P-01-b",
+    "parent": "G5-12.4-P-01",
+    "unit": "10.5",
+    "type": "practice",
+    "prompt": [
+      "分離變量並用部分分式積分，分開處理 $K=0$。說明長期亮度，並作圖比較 $g=0.1,h=0.2,y_0=6$ 和 $x_0=2,3,4$。",
+      "Separate variables and integrate using partial fractions. Handle $K=0$ separately. Explain the limits and compare plots for $g=0.1,h=0.2,y_0=6$ with $x_0=2,3,4$."
+    ],
+    "hint": [
+      "把分母兩個因子拆開。當常數為零時，直接對倒數求導。",
+      "Split the denominator into its two factors. When the constant vanishes, differentiate the reciprocal directly."
+    ]
+  },
+  {
+    "id": "G5-12.4-P-02",
+    "parent": null,
+    "unit": "10.5",
+    "type": "practice",
+    "prompt": [
+      "採用 $x'=-0.5y,\\ y'=-0.5x$，任何一項首次為零便停。第一幕由 $(5,13)$ 起。若甲先耗盡，第二幕把甲重設為 $12$，乙承接餘量。證明第二幕是否達至平衡消退。再與一幕由 $(17,13)$ 起比較。逐幕交代不變量、餘量和到達時間，說明有限畫面如何表示極限。",
+      "Use $x'=-0.5y,\\ y'=-0.5x$ and stop at the first zero of either reading. Scene one starts at $(5,13)$. If the first bar empties first, reset it to $12$ for scene two and carry forward the second bar. Determine whether the second scene fades evenly. Compare one scene starting from $(17,13)$. Give the invariant, remainder and duration for each scene, and explain how a finite display represents a limit."
+    ],
+    "hint": [
+      "一幕內分別計算兩個平方的變化。重設時重新計算常數。",
+      "Within a scene compare derivatives of the two squares. Recompute the constant at a reset."
+    ]
+  },
+  {
+    "id": "G5-12.4-P-03",
+    "parent": null,
+    "unit": "10.5",
+    "type": "practice",
+    "prompt": [
+      "設 $x'=-gxy,\\ y'=-bx$，$g,b$ 與起始亮度均正。時間以秒計，任一項到零便停止。分別處理兩項仍正及終止的情況。以 $g=0.5,b=1,y_0=4$ 和 $x_0=3,4,5$ 比較。",
+      "Use $x'=-gxy,\\ y'=-bx$ with positive $g,b$ and positive starting brightness levels. Time is in seconds and the display stops at the first zero. Distinguish interior motion from stopping. Compare $g=0.5,b=1,y_0=4$ with $x_0=3,4,5$."
+    ],
+    "hint": [
+      "先比較兩項的相對速率，再找一個只涉及一項平方的恆等式。",
+      "Compare relative rates first, then seek an identity involving the square of just one reading."
+    ]
+  },
+  {
+    "id": "G5-12.4-P-03-a",
+    "parent": "G5-12.4-P-03",
+    "unit": "10.5",
+    "type": "practice",
+    "prompt": [
+      "說明兩種速率的機制與單位，提出一項可驗證的假設及一種會使規則失效的情況。",
+      "Describe mechanisms and units for the rates, one testable assumption and a possible breakdown."
+    ],
+    "hint": [
+      "固定甲的亮度，只改變乙，分別看兩條曲線的初始斜率。",
+      "Fix the first brightness, vary only the second and compare initial slopes."
+    ]
+  },
+  {
+    "id": "G5-12.4-P-03-b",
+    "parent": "G5-12.4-P-03",
+    "unit": "10.5",
+    "type": "practice",
+    "prompt": [
+      "消去時間求拋物線關係，再直接驗證不變量。求所有符號情況下的時間解及適用區間。",
+      "Eliminate time to find a parabola and verify its invariant directly. Find the time solution and its valid interval for every sign case."
+    ],
+    "hint": [
+      "令 $K=y_0^2-2bx_0/g$。以 $y$ 作唯一未知量後，按 $K$ 的符號決定分離積分。",
+      "Put $K=y_0^2-2bx_0/g$. With $y$ as the only unknown, choose a separation integral according to the sign of $K$."
+    ]
+  },
+  {
+    "id": "G5-12.4-P-03-c",
+    "parent": "G5-12.4-P-03",
+    "unit": "10.5",
+    "type": "practice",
+    "prompt": [
+      "乙長期保持正餘量的充要條件是甚麼？求三個試例的終止時刻或長期極限。",
+      "What is necessary and sufficient for a strictly positive remaining second brightness in the long run? Find each stopping time or limit."
+    ],
+    "hint": [
+      "若兩者都不會有限時刻達零，便考慮時間趨向無限大。",
+      "Take the infinite-time limit when neither reading reaches zero at finite time."
+    ]
+  },
+  {
+    "id": "G5-12.4-P-04",
+    "parent": null,
+    "unit": "10.5",
+    "type": "practice",
+    "prompt": [
+      "兩個排程器每小時發出調暗指令。以相同單位量度兩條訊號 $x,y$。成功一次只扣對方一個單位，以下只研究兩項都充足的短時段。把離散事件平均成連續速率，分辨按對方單一讀數和按兩項乘積計算的兩種規則。",
+      "Two schedulers issue dimming commands every hour. Signals $x,y$ have a common unit. Each successful command removes one unit from the other signal. Consider short intervals with both signals ample. Average discrete events into continuous rates and distinguish dependence on the other signal alone from dependence on both readings."
+    ],
+    "hint": [
+      "逐次相乘時先寫單位，最後才看應放入哪一條導數。",
+      "Track units through each multiplication before assigning the result to a derivative."
+    ]
+  },
+  {
+    "id": "G5-12.4-P-04-a",
+    "parent": "G5-12.4-P-04",
+    "unit": "10.5",
+    "type": "practice",
+    "prompt": [
+      "乙每單位每小時嘗試 $6$ 次，每次成功機率 $0.25$。甲相應為 $4$ 次及 $0.20$。求 $x'=-ay,\\ y'=-bx$ 的係數與單位，列明假設，再算 $(x,y)=(20,10)$ 時的平均速度。",
+      "Each unit of the second signal attempts $6$ commands per hour at success probability $0.25$. The first uses $4$ attempts and $0.20$ respectively. Find coefficients and units in $x'=-ay,\\ y'=-bx$, state assumptions and compute the mean velocities at $(x,y)=(20,10)$."
+    ],
+    "hint": [
+      "發送量乘嘗試率，再乘條件成功機率。",
+      "Multiply sender level by attempt rate and then by the conditional success probability."
+    ]
+  },
+  {
+    "id": "G5-12.4-P-04-b",
+    "parent": "G5-12.4-P-04",
+    "unit": "10.5",
+    "type": "practice",
+    "prompt": [
+      "改為均勻抽取 $100$ 個格之一。對方每單位佔一格，抽中已佔格後才按前題的成功率處理。建構 $x'=-gxy,\\ y'=-hxy$，給出係數、速度、適用限制及驗證方法。",
+      "Now sample one of $100$ cells uniformly. Each unit of the other signal occupies one cell. Apply the preceding success probability only after drawing an occupied cell. Build $x'=-gxy,\\ y'=-hxy$ and give coefficients, velocities, limits and a validation method."
+    ],
+    "hint": [
+      "先求命中已佔格的機率，留意訊號上限。",
+      "First find the chance of an occupied draw. Check the maximum signal level."
+    ]
+  },
+  {
+    "id": "G5-12.4-P-05",
+    "parent": null,
+    "unit": "10.5",
+    "type": "practice",
+    "prompt": [
+      "兩個社團把對方展示的海報數量視作下一輪的參考。每天的連續需求指數為 $x,y$，滿足 $x'=-ax+by+c,\\ y'=mx-ny+p$，六個參數均正，且 $an-bm<0$。先畫出兩條速度為零的直線，標出全部坐標軸截距及箭頭。再取 $a=n=1,b=m=2,c=1,p=2$ 完成圖解。",
+      "Two clubs use each other's poster displays to plan further printing. Continuous demand indices $x,y$ evolve in days by $x'=-ax+by+c,\\ y'=mx-ny+p$ with six positive parameters and $an-bm<0$. Draw both nullclines, label all axis intercepts and indicate motion. Use $a=n=1,b=m=2,c=1,p=2$ for the numerical diagram."
+    ],
+    "hint": [
+      "先整理成縱坐標等於橫坐標的函數。直線即使沒有穿過正半軸，仍可標記負截距。",
+      "Write each vertical coordinate as a function of the horizontal coordinate. Label negative intercepts as well as positive ones."
+    ]
+  },
+  {
+    "id": "G5-12.4-P-05-a",
+    "parent": "G5-12.4-P-05",
+    "unit": "10.5",
+    "type": "practice",
+    "prompt": [
+      "列出所有平衡，分析其位置和穩定性。有沒有週期軌道？",
+      "List all equilibria and determine location and stability. Are there periodic orbits?"
+    ],
+    "hint": [
+      "先解兩條直線，再把原點平移到交點考慮偏差。",
+      "Solve both lines, then move the origin to their intersection and consider deviations."
+    ]
+  },
+  {
+    "id": "G5-12.4-P-05-b",
+    "parent": "G5-12.4-P-05",
+    "unit": "10.5",
+    "type": "practice",
+    "prompt": [
+      "以 $(1,1),(5,1),(1,5),(3,1)$ 為起點，逐一寫初速並畫正向軌跡。說明在某條零變率線上起步是否會留在線上。",
+      "From $(1,1),(5,1),(1,5),(3,1)$ compute the four initial velocities and plot forward paths. Does a start on one nullcline stay there?"
+    ],
+    "hint": [
+      "試相加及相減，便可把兩條聯立式分開。",
+      "Add and subtract the equations to decouple them."
+    ]
+  },
+  {
+    "id": "G5-12.4-P-05-c",
+    "parent": "G5-12.4-P-05",
+    "unit": "10.5",
+    "type": "practice",
+    "prompt": [
+      "根據箭頭預測正初值的長期結果。再用一般係數驗證，尤其處理起初有一個需求下降的情形。",
+      "Predict the long-run outcome for positive starts using arrows. Check it for general coefficients, including a start with one falling demand."
+    ],
+    "hint": [
+      "消去乙得到關於甲的二階式，檢查增長項係數的符號。",
+      "Eliminate the second variable to obtain a second-order equation for the first. Check the sign of the growing coefficient."
+    ]
+  },
+  {
+    "id": "G5-12.4-P-05-d",
+    "parent": "G5-12.4-P-05",
+    "unit": "10.5",
+    "type": "practice",
+    "prompt": [
+      "由甲社角度解釋四個回應率的相對大小。若甲只能調整跟隨對方的強度，怎樣避免上述趨勢？正好達臨界值是否足夠？",
+      "Interpret the relative sizes of the four response rates from the first club's perspective. If it can change only how strongly it follows its partner, how can it avoid this trend? Does the threshold itself suffice?"
+    ],
+    "hint": [
+      "把交叉回應的乘積與兩個自行回落率的乘積比較。",
+      "Compare the product of cross-responses with the product of the two self-damping rates."
+    ]
+  },
+  {
+    "id": "G5-12.4-J-01",
+    "parent": null,
+    "unit": "10.5",
+    "type": "comprehensive",
+    "prompt": [
+      "每週末記錄兩社下週的印刷需求 $x_n,y_n$，以百張為單位，初始 $(4,4)$。模型 A 讓兩社每週參考對方最新紀錄，同步更新為 $x_{n+1}=0.6x_n+k y_n+2,\\ y_{n+1}=0.3x_n+0.5y_n+1$。模型 B 則把兩條式中的對方讀數均固定於初始值 $4$，保留各自的更新。 比較 $k=0.20,0.25,0.30$，另用 $0.70$ 作壓力測試。每週總需求不得超過 $20$，甲的長期需求須至少 $9$。當 $k=0.25$，第 $2,5$ 週保留的合成觀測分別為 $(6.30,4.70),(7.90,6.10)$。比較四個讀數的平均絕對誤差，不得用它們重新估參。 寫一篇雙模型報告，列出矩陣形式，將 A 化為單一二階差分式，分析平衡與穩定。以 $k\\ge0$ 求 A 的完整可行區間，檢驗建議值若偏差 $0.03$ 或 $0.04$ 的結果。以圖和可重跑程式驗證，討論短期觀測的限制。",
+      "Two clubs record weekly printing requests $x_n,y_n$ in hundreds of sheets, starting at $(4,4)$. Model A uses the latest partner record and updates simultaneously by $x_{n+1}=0.6x_n+k y_n+2,\\ y_{n+1}=0.3x_n+0.5y_n+1$. Model B freezes only the partner readings in these equations at their initial value $4$ while each club continues to update its own request. Compare $k=0.20,0.25,0.30$ and use $0.70$ as a stress test. Total requests must never exceed $20$ in any week and the first club's limiting demand must be at least $9$. At $k=0.25$, withheld synthetic readings in weeks $2,5$ are $(6.30,4.70),(7.90,6.10)$ respectively. Compare mean absolute errors over all four values without refitting. Write a two-model report. Give matrix forms, reduce A to one second-order recurrence and study equilibrium and stability. For $k\\ge0$ determine the full feasible interval in A and test deviations of $0.03$ or $0.04$ from your recommendation. Supply plots, reproducible checks and limitations of short observations."
+    ],
+    "hint": [
+      "先追蹤兩個相鄰星期的差。穩定的每週乘數要看絕對值。固定對方讀數會改變長期目標。",
+      "Track successive weekly changes. Stability of a weekly multiplier depends on its magnitude. Freezing partner readings changes long-run targets."
+    ]
+  }
+]

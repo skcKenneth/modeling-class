@@ -37,6 +37,10 @@ const labels=['模型與假設 · Model & assumptions','初稿或預測 · First
  <a href={url('core/phase.html')} target="_blank" rel="noopener">拖動起點，看兩個讀數一起變 · Explore phase portraits ↗</a>
  <a href={url('core/phase.html')} download="Phase-portraits.html">八個實驗離線版 · Save eight experiments ↓</a>
 </nav>}
+{id==='10.5'&&<nav class="room-entry" data-step-links aria-label="步長教室 · Numerical steps">
+ <a href={url('core/steps.html')} target="_blank" rel="noopener">同一刻，三個位置 · Compare Euler, Heun and the exact solution ↗</a>
+ <a href={url('core/steps.html')} download="Numerical-steps.html">步長實驗離線版 · Save the step lab ↓</a>
+</nav>}
 {dynamicView&&<nav class="room-entry" data-dynamics-links aria-label="連續變化 · Dynamics">
  <a href={url('core/dynamics.html')+'#'+dynamicView} target="_blank" rel="noopener">連續變化 · Dynamics ↗</a>
  <a href={url('core/dynamics.html')} download="Dynamics.html">離線示範 · Save offline ↓</a>

@@ -25,9 +25,12 @@ const activity=t.id.startsWith('G5-11.2-')?({'P-07':'lag','P-08':'floor','J-04':
 const portrait={
  'G5-12.1':['saddle','saddle','saddle','still','orbit','orbit','still','axes','spiral'],
  'G5-12.2':['compete','spiral','compete','compete','compete','cycle','saddle'],
+ 'G5-12.4':['saddle','saddle','','saddle','saddle'],
+ 'G5-12.5':['euler','euler','euler','euler','compete','compete','compete','compete'],
  'G5-12.3':['','cycle','cycle','cycle','saddle']
 }[t.id.split('-P-')[0]]?.[Number(t.id.slice(-2))-1] || (['G5-12.1-J-01','G5-12.3-J-02'].includes(t.id)?'cycle':'')
 const umap={
+ 'G5-12.4-J-01':['308','https://comap.org/membership/member-resources/item/the-richardson-arms-race-model-umap','簡介 · Overview'],
  'G5-12.1-J-01':['610','https://www.comap.org/membership/member-resources/item/whales-and-krill-a-mathematical-model-umap','簡介 · Overview'],
  'G5-12.2-J-01':['332 / 333','https://files.eric.ed.gov/fulltext/ED218085.pdf','閱讀 · Reading'],
  'G5-12.2-J-02':['304 / 305','https://files.eric.ed.gov/fulltext/ED218123.pdf#page=20','閱讀 · Reading'],
@@ -54,6 +57,9 @@ const umap={
 {(/^G5-(?:[89]|10|11|12)\./.test(t.id))&&(/^G5-(?:8\.5|10\.[245]|11\.2|12\.[24])-/.test(t.id)?'　/　延伸 · Extension':'　/　必修 · Core')}</div>
 <h1>{t.id}<small><a href={unitPath(t.unit)}>{t.unit}　{lesson.title.join(' · ')} ↗</a></small></h1>
 {demo&&<p><a data-sketch href={url('core/sketch.html')+'?lab='+demo} target="_blank" rel="noopener">{t.notebook?'先畫再驗 · Sketch and test':'試一個相關例子 · Try a related example'}　{demo} ↗</a></p>}
+{t.id.startsWith('G5-12.5-')&&<p><a data-steps href={url('core/steps.html')} target="_blank" rel="noopener">比較歐拉法與 Heun 法 · Compare Euler and Heun ↗</a><br/>
+先在旋轉指針示範中固定終點時間，比較兩種步長。回到本題，你會用甚麼量檢查誤差？<br/>
+<span lang="en">Compare two step sizes at a fixed final time in the pointer demo. Which quantity could you use to check the error in this problem?</span></p>}
 {portrait&&<p><a data-phase href={url('core/phase.html')+'?model='+portrait} target="_blank" rel="noopener">相圖實驗 · Phase plane lab ↗</a><br/>
 改動示範的起點，對照兩條軌跡。回到本題時，哪些判斷要按方程重新檢查？<br/>
 <span lang="en">Change the starting point and compare two paths in the demo. Which conclusions need checking again for the equations here?</span></p>}

@@ -86,6 +86,7 @@ all.slice(l.concepts.length,2*l.concepts.length+1).forEach(t=>question(t,5))
     <input id="timeline" type="range" min="0" max="3" step=".01" value="0" aria-label="圖解進度 · Diagram position"/>
     <button id="rewind" aria-label="由頭重播 · Replay from start" title="重播 · Replay">↺</button>
     {id==='10.5'&&<a class="draw-model" data-classroom="phase" href={url('core/phase.html')} target="_blank" rel="noopener">相圖 · Phase ↗</a>}
+    {id==='10.5'&&<a class="draw-model" data-classroom="steps" href={url('core/steps.html')} target="_blank" rel="noopener">步長 · Steps ↗</a>}
     {id==='10.3'&&<a class="draw-model" data-classroom="sketch" href={url('core/sketch.html')} target="_blank" rel="noopener">預測 · Sketch ↗</a>}
    </figcaption>
   </figure>

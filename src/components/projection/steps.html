@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="zh-Hant"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'">
+<link rel="icon" href="data:,">
+<title>同一刻，三個位置 · Three positions at one time</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#faf9f6;color:#162f42;--wine:#773755;--blue:#155974;--sea:#167260;--rule:#bdcdd2;font:clamp(16px,1.22vw,22px)/1.52 system-ui,"Microsoft JhengHei",sans-serif;border-top:5px solid var(--wine)}
+main,header{width:96%;max-width:1730px;margin:auto}header,.line,nav,.compare{display:flex;align-items:center;gap:.46em;flex-wrap:wrap}
+header,.spread{justify-content:space-between}header{padding:.48em 0 .6em}h1,h2,p{margin:0}h1{color:var(--wine);font-size:1.25em}h2{font-size:1em}
+.en,[lang=en]{font-family:Georgia,serif}.en{display:block;color:#314d5b}
+nav{padding-bottom:.6em;gap:.22em}button,select{border-radius:.32em;background:white;font:inherit;color:var(--blue);padding:.33em .68em;border:1px solid #9cbac4;cursor:pointer;min-height:2.45em}
+nav button{flex:1 0 auto;border-radius:0;border:0;background:none;border-bottom:4px solid #e7dce0}
+button[aria-pressed=true],#play{color:white;background:var(--wine);border-color:var(--wine)}
+button:hover:not(:disabled){box-shadow:0 0 0 2px var(--sea)}:disabled{opacity:.45;cursor:default}:focus-visible{outline:3px solid #bc711a;outline-offset:3px}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:1em}
+.panel{background:white;border:1px solid var(--rule);padding:.7em;border-radius:.45em}
+.formula{font:600 1.14em/1.65 Georgia,serif;text-align:center;padding:.27em .5em;background:#efe4e8;color:var(--wine);margin-bottom:.5em}
+svg{display:block;width:100%;height:clamp(315px,49vh,650px);overflow:visible}
+#orbit{touch-action:pan-y}#error{touch-action:none;height:clamp(154px,22vh,280px);cursor:crosshair}
+svg text{font:15px Georgia,serif;fill:#24475d}
+#cue{padding:.34em .8em;border-left:.25em solid #85a2af;margin:.5em 0 .75em;min-height:5.1em}
+#hbar{margin:.55em 0}input{min-width:4em;flex:1;accent-color:var(--wine);height:2em;cursor:pointer}
+#clock{font-variant-numeric:tabular-nums;font-weight:650;color:var(--wine)}
+table{border-collapse:collapse;text-align:right;width:100%;font-size:.92em;font-variant-numeric:tabular-nums;margin:.3em 0}
+th,td{padding:.35em .22em;border-bottom:1px solid #d4dfe2}th:first-child{text-align:left}th{font-weight:600}
+#zoom{font-size:.88em}#status,.small{font-size:.9em;color:#365462}
+.ink0{color:var(--blue)}.ink1{color:var(--wine)}.ink2{color:var(--sea)}
+.compare{justify-content:space-around;font-size:.91em;font-weight:650}
+#step{background:#f0f4f4;padding:.65em .85em;margin:.7em 0;border-left:4px solid var(--sea)}
+details{margin:.8em 0;border-top:1px solid var(--rule);padding:.65em 0}
+summary{cursor:pointer;color:var(--blue);font-weight:650}
+textarea{display:block;width:100%;font:inherit;padding:.6em;border:1px solid var(--rule);margin:.5em auto}
+code{font-size:.94em;overflow-wrap:anywhere}#working{font-variant-numeric:tabular-nums;overflow-wrap:anywhere}footer{margin-bottom:1.4em}
+@media(max-width:880px){.grid>section:nth-child(2){display:contents}.formula{order:-2;margin:0}#cue{order:-1;margin:0}.grid{grid-template-columns:minmax(0,1fr)}main,header{width:94%}nav button{flex:1 0 29%;font-size:.86em;padding:.2em}.panel{padding:.46em}#cue{min-height:auto}#hbar button{font-size:.88em;padding:.32em .52em}#orbit{height:min(89vw,440px)}h1 span{display:block}table{font-size:.83em}#hbar{gap:.28em}}
+@media(max-width:460px){#scrub{flex:1 0 100%;order:-1}#transport{gap:.3em}#transport button{padding:.25em .42em}.formula{display:flex;justify-content:space-evenly;flex-wrap:wrap;gap:.3em}.formula span{white-space:nowrap}nav{align-items:stretch}#hbar button{flex:1;padding:.3em .22em}button{font-size:.9em}th:first-child{max-width:6em}td{padding:.24em .1em}#hbar .small{flex-basis:100%}.formula{font-size:.98em}}
+@media print{nav,#transport,#full,#export,#reset,#save{display:none}svg{height:18em}details{break-inside:avoid}}
+</style></head><body>
+<header><h1>同一刻，三個位置　<span lang="en">Three positions at one time</span></h1>
+<div class="line"><button id="reset">重設 · Reset</button><button id="full">全屏 · Full</button></div></header>
+<main>
+<nav id="tabs" aria-label="課堂步驟 · Lesson stages"></nav>
+<div class="grid">
+<section>
+<div class="panel">
+<div class="line spread"><h2>旋轉指針 · Rotating pointer</h2><button id="zoom" aria-pressed="false">放大 · Zoom</button></div>
+<svg id="orbit" role="img" aria-label="平面軌跡 · Plane trajectories"></svg>
+<div class="compare"><span class="ink0">○ 解析 · Exact</span><span class="ink1">□ 歐拉 · Euler</span><span class="ink2">△ Heun</span></div>
+</div>
+<div class="line" id="hbar"><span class="small">步長 · Step h</span></div>
+<div class="line" id="transport"><button id="play">播放 · Play</button><button id="home" aria-label="回到起點 · Rewind">↶</button><input id="scrub" type="range" min="0" step="1" aria-label="時間位置 · Time"><button id="back" aria-label="上一步 · Back">−1</button><button id="next" aria-label="下一步 · Next">+1</button><button id="end">終點 · End</button></div>
+<div id="clock"></div><div id="status" role="status"></div>
+</section>
+<section>
+<div class="formula"><span>x′ = y</span>　<span>y′ = −x</span>　<span>(x₀, y₀) = (1, 0)</span></div>
+<div id="cue" aria-live="polite" aria-atomic="true"></div>
+<div class="panel">
+<div class="line spread"><h2>位置誤差 · Position error</h2><span class="small">時間 · t →</span></div>
+<svg id="error" role="img" aria-label="位置誤差隨時間變化 · Error over time"></svg>
+<p class="small">點按或拖動時間圖查看同一刻的三個位置。<span class="en" lang="en">Tap or drag the graph to compare at a common time.</span></p>
+</div>
+<table><thead><tr><th>方法<br>Method</th><th>x</th><th>y</th><th>半徑<br>Radius</th><th>誤差<br>Error</th></tr></thead><tbody id="body"></tbody></table>
+<div class="small">誤差是估計點與解析點的直線距離。<span lang="en" class="en">Error is the straight-line distance to the exact point.</span></div>
+</section></div>
+<section id="step"><div class="line spread"><h2>拆開一步 · Inside one step</h2><button id="show">揭示 · Reveal</button></div><div id="working"></div></section>
+<details><summary>從速度到下一個位置 · From velocity to position</summary>
+<p>把位置記作 z = (x, y)，速度 F(z) = (y, −x)。短時間 h 內，若速度保持不變，位移就是 hF(z)。歐拉法用舊位置的兩個讀數同時更新。先算新的 x 再代入舊的 y 方程，會得到另一個方法。</p>
+<p lang="en" class="en">Write z = (x, y) and F(z) = (y, −x). At a fixed velocity the displacement over h is hF(z). Euler updates both coordinates from the old pair. Using the new x to update y would give a different method.</p>
+<p>Heun 法先用歐拉法預測 p = z + hF(z)，再把起點和預測點的速度平均，得到 z + h[F(z) + F(p)]/2。每一行的起點都是該方法上一步的結果。解析解 (cos t, −sin t) 用弧度計算，兩個導數分別是 −sin t 和 −cos t，符合原方程及初值。</p>
+<p lang="en" class="en">Heun predicts p = z + hF(z), then averages the velocities at z and p to get z + h[F(z) + F(p)]/2. Each method starts from its own previous value. In radians (cos t, −sin t) has derivatives −sin t and −cos t, satisfying both equations and the initial data.</p>
+<p>模型的時間與位置均已標準化。解析曲線以密集取樣繪製。數值點之間的直線只用來連接樣本。</p>
+<p lang="en" class="en">Time and position are dimensionless. The exact curve uses dense samples. Segments between numerical samples are visual guides.</p>
+</details>
+<details open><summary>記錄你的預測 · Record a prediction</summary>
+<label for="note">固定終點 t = 6。步長減半，兩種方法的誤差各變成原來的幾分之幾？<span lang="en" class="en">Hold t = 6 fixed. When h halves, what fraction of the original error remains for each method?</span></label>
+<textarea id="note" maxlength="4800" rows="3"></textarea>
+<div class="line"><button id="export">匯出數據 · CSV</button><button id="save">儲存筆記及讀數 · Save notes</button></div>
+<p class="small">筆記只保留在此分頁，離開前請儲存。<span class="en" lang="en">Notes stay in this tab. Save before leaving.</span></p>
+</details>
+<footer>共同基礎 · Foundations 10.5　／　自編示範 · Original classroom example</footer>
+</main>
+<script>
+const $=id=>document.getElementById(id)
+const steps=[1,.5,.25,.125,.0625],ink=['#155974','#773755','#167260'],names=['解析 Exact','歐拉 Euler','Heun']
+const cues=[
+ ['引入 Ask','一支長度為 1 的指針等速轉動。若電腦畫出向外的螺線，你會先檢查哪一項？','A pointer of length 1 rotates at constant speed. If a computer draws an outward spiral, what would you check first?'],
+ ['探索 Explore','按「終點」，先試 h = 1，再減半。比較兩個方形終點。為方便比較，同一步長內坐標範圍固定。換步長時留意刻度。','Go to the end. Try h = 1, then halve it. Compare the square markers. Each run keeps a fixed scale. Check the tick labels after changing h.'],
+ ['理論 Theory','歐拉法沿起點的速度直走一步。Heun 法試走一步，再取兩端速度的平均值。回到起點，按下方「揭示」。','Euler takes a straight step along the initial velocity. Heun takes a trial step and averages the two velocities. Rewind and reveal a calculation below.'],
+ ['簡證 Proof','展開 (x + hy)² + (y − hx)²，交叉項相消，結果是 (1 + h²)(x² + y²)。每一步都放大半徑。Heun 法每步把半徑的平方乘以 (1 − h²/2)² + h² = 1 + h⁴/4。','Expand (x + hy)² + (y − hx)². The cross terms cancel, leaving (1 + h²)(x² + y²). The radius grows every step. Heun multiplies squared radius by (1 − h²/2)² + h² = 1 + h⁴/4.'],
+ ['例題 Example','取 h = 0.5，從起點走一步。歐拉法得到 (1, −0.5)。速度由 (0, −1) 試變成 (−0.5, −1)，Heun 法得到 (0.875, −0.5)。','At h = 0.5 Euler reaches (1, −0.5) in one step. Velocity changes from (0, −1) to a predicted (−0.5, −1), giving Heun’s (0.875, −0.5).'],
+ ['練習 Practice','選一個共同時刻。先預測，再試三種步長。哪一次半徑接近 1，指針方向卻已有偏差？用兩個讀數支持判斷。','Pick one common time. Predict, then test three step sizes. When is the radius close to 1 but the direction already off? Give two readings as evidence.']
+]
+let h=.5,j=2,zoom=false,stage=0,rows=[],reveal=false,raf=0,Xtime
+const reduced=matchMedia('(prefers-reduced-motion: reduce)')
+const fmt=(v,n=4)=>String(+v.toFixed(n)).replace('-','−')
+const pair=v=>'('+v.map(q=>fmt(q)).join(', ')+')'
+const rot=([x,y])=>[y,-x]
+const predict=([x,y])=>[x+h*y,y-h*x]
+const heun=([x,y])=>[(1-h*h/2)*x+h*y,(1-h*h/2)*y-h*x]
+const exact=t=>[Math.cos(t),-Math.sin(t)]
+const dist=([x,y],[a,b])=>Math.hypot(x-a,y-b)
+function build(){
+ rows=[]
+ let a=[1,0],b=[1,0]
+ for(let n=0;n<=6/h;n++){
+  const t=n*h,c=exact(t)
+  rows.push({t,points:[c,a,b],errors:[0,dist(a,c),dist(b,c)]})
+  a=predict(a);b=heun(b)
+ }
+ $('scrub').max=rows.length-1
+ Array.from($('hbar').querySelectorAll('button')).forEach((b,i)=>b.setAttribute('aria-pressed',steps[i]===h))
+}
+const line=(a,b,c,d,color='#cddade',dash='none')=>'<path d="M'+a+' '+b+'L'+c+' '+d+'" fill="none" stroke="'+color+'" stroke-dasharray="'+dash+'"/>'
+const text=(x,y,label,anchor='middle')=>'<text x="'+x+'" y="'+y+'" text-anchor="'+anchor+'">'+label+'</text>'
+const dot=(x,y,i,r)=>'<g transform="translate('+x+' '+y+')" stroke-width="2.2" stroke="'+ink[i]+'" fill="white">'+(i===0?'<circle r="'+r+'"/>':i===1?'<rect x="'+(-r)+'" y="'+(-r)+'" width="'+(2*r)+'" height="'+(2*r)+'"/>':'<path d="M0 -'+r+' L'+r+' '+r+' H-'+r+' Z"/>')+'</g>'
+const poly=(points,i,dash='none',w=2.7)=>'<polyline points="'+points.map(a=>a.map(v=>v.toFixed(3)).join(',')).join(' ')+'" fill="none" stroke="'+ink[i]+'" stroke-width="'+w+'" stroke-dasharray="'+dash+'" stroke-linejoin="round" stroke-linecap="round"/>'
+function plot(){
+ const svg=$('orbit'),w=svg.clientWidth,H=svg.clientHeight
+ const side=Math.min(w-80,H-62),l=(w-side)/2+6,top=(H-side)/2-3,r=l+side,b=top+side
+ const M=zoom?1.2:h===1?8.4:h===.5?4:h===.25?2.4:1.6
+ const x=q=>l+side*(q/M+1)/2,y=q=>top+side*(1-q/M)/2
+ svg.setAttribute('viewBox','0 0 '+w+' '+H)
+ let grid='',paths='',marks=''
+ for(let i=-2;i<=2;i++){
+  const v=i*M/2,c=i?'#dce5e8':'#819ba8'
+  grid+=line(x(v),top,x(v),b,c)+line(l,y(v),r,y(v),c)
+  grid+=text(x(v),b+22,fmt(v),i===-2?'start':'middle')+text(l-5,y(v)+5,fmt(v),'end')
+ }
+ grid+=text(r+14,y(0)+5,'x')+text(x(0),top-6,'y')
+ const coord=([a,b])=>[x(a),y(b)]
+ grid+='<circle cx="'+x(0)+'" cy="'+y(0)+'" r="'+side/(2*M)+'" fill="none" stroke="#678898" stroke-dasharray="3 4"/>'
+ const current=rows[j]
+ for(let i=0;i<3;i++){
+  const p=coord(current.points[i])
+  if(i===0){
+   const L=Math.max(1,Math.ceil(current.t*70))
+   paths+=poly(Array.from({length:L+1},(_,n)=>coord(exact(current.t*n/L))),0)
+   paths+=line(x(0),y(0),...p,ink[0])
+  }else{
+   const pts=rows.slice(0,j+1).map(v=>coord(v.points[i]))
+   paths+=poly(pts,i,i===2?'6 3':'none')
+   for(let n=0;n<pts.length;n+=Math.max(1,Math.floor(.25/h)))paths+=dot(...pts[n],i,2.1)
+   paths+=line(...coord(current.points[0]),...p,ink[i],'2 3')
+  }
+  marks+=dot(...p,i,[8,5.2,3.2][i])
+ }
+ svg.innerHTML='<defs><clipPath id="frame"><rect x="'+(l-8)+'" y="'+(top-8)+'" width="'+(side+16)+'" height="'+(side+16)+'"/></clipPath></defs>'+grid+'<g clip-path="url(#frame)">'+paths+marks+'</g>'
+ const off=zoom&&rows.slice(0,j+1).some(s=>s.points.some(p=>p.some(a=>Math.abs(a)>M)))
+ $('status').textContent=off?'部分軌跡超出放大範圍。 · Some paths extend outside the zoom.':''
+ const chart=$('error'),W=chart.clientWidth,K=chart.clientHeight
+ const peak=Math.max(...rows.map(row=>Math.max(...row.errors)))
+ const ceil=Math.ceil(peak*10)/10
+ const tx=t=>48+t*(W-64)/6,ty=z=>K-25-z/ceil*(K-42)
+ Xtime=v=>6*(v-48)/(W-64)
+ let chartText=''
+ for(let n=0;n<=6;n+=W<340?2:1)chartText+=line(tx(n),17,tx(n),K-25)+text(tx(n),K-6,n)
+ for(let n=0;n<=2;n++){
+   const a=n*ceil/2
+   chartText+=line(48,ty(a),W-16,ty(a))+text(43,ty(a)+4,fmt(a),'end')
+ }
+ for(const i of [1,2])chartText+=poly(rows.map(s=>[tx(s.t),ty(s.errors[i])]),i,i===2?'5 4':'none',2.3)
+ chartText+=line(tx(current.t),12,tx(current.t),K-25,ink[0],'4 3')
+ for(const i of [1,2])chartText+=dot(tx(current.t),ty(current.errors[i]),i,4.7)
+ chart.setAttribute('viewBox','0 0 '+W+' '+K)
+ chart.innerHTML=chartText
+}
+function inside(){
+ const end=j||1,prev=rows[end-1],next=rows[end]
+ const a=prev.points[1],b=prev.points[2],p=predict(b)
+ $('show').setAttribute('aria-expanded',reveal)
+ $('show').textContent=reveal?'收起 · Hide':'揭示 · Reveal'
+ $('working').innerHTML='<b>t = '+prev.t+' → '+next.t+'</b>　h = '+h+'<br>Euler　'+pair(a)+' + '+h+' × '+pair(rot(a))+' = '+(reveal?pair(next.points[1]):'?')+
+ '<br>Heun　p = '+pair(b)+' + '+h+' × '+pair(rot(b))+' = '+(reveal?pair(p):'?')+
+ (reveal?'<br>Heun　'+pair(b)+' + '+h+' × ['+pair(rot(b))+' + '+pair(rot(p))+'] / 2 ≈ '+pair(next.points[2])+
+ '<br><span class="small">位置顯示至小數後四位。計算保留完整精度。 · Values shown to four decimal places. Computations use unrounded inputs.</span>':'')
+}
+function update(){
+ const s=rows[j]
+ $('body').innerHTML=names.map((name,i)=>'<tr><th class="ink'+i+'">'+['○ ','□ ','△ '][i]+name+'</th>'+[...s.points[i],Math.hypot(...s.points[i]),s.errors[i]].map((v,k)=>'<td>'+fmt(v,k===3&&v>0&&v<.0001?6:4)+'</td>').join('')+'</tr>').join('')
+ $('scrub').value=j
+ $('home').disabled=$('back').disabled=j===0
+ $('next').disabled=$('end').disabled=j===rows.length-1
+ $('clock').textContent='t = '+s.t+'　　 n = '+j+' / '+(rows.length-1)+'　　 h = '+h
+ $('scrub').setAttribute('aria-valuetext',$('clock').textContent)
+ $('zoom').setAttribute('aria-pressed',zoom)
+ $('zoom').textContent=zoom?'全圖 · Fit':'放大 · Zoom'
+ plot();inside()
+}
+function stop(){
+ cancelAnimationFrame(raf);raf=0;$('play').textContent=reduced.matches?'分段 · Advance':'播放 · Play'
+}
+function seek(n){
+ stop();j=Math.max(0,Math.min(rows.length-1,n));update()
+}
+function choose(size){
+ stop()
+ const t=rows[j].t
+ h=size;build();seek(Math.round(t/h))
+ if(t!==rows[j].t)$('status').textContent+=' 取最近的格點 · Nearest grid time　'+t+' → '+rows[j].t
+}
+function tab(n){
+ stop();stage=n
+ Array.from($('tabs').children).forEach((b,i)=>b.setAttribute('aria-pressed',n===i))
+ $('cue').innerHTML=cues[n][1]+'<span class="en" lang="en">'+cues[n][2]+'</span>'
+}
+function make(id,label,fn){const el=document.createElement('button');el.textContent=label;el.onclick=fn;$(id).append(el)}
+steps.forEach(q=>make('hbar',q,()=>choose(q)))
+cues.forEach(([name],n)=>make('tabs',1+n+' '+name,()=>tab(n)))
+$('home').onclick=()=>seek(0)
+$('end').onclick=()=>seek(rows.length-1)
+$('back').onclick=()=>seek(j-1)
+$('next').onclick=()=>seek(j+1)
+$('scrub').oninput=e=>seek(Number(e.target.value))
+$('zoom').onclick=()=>{zoom=!zoom;update()}
+$('show').onclick=()=>{stop();reveal=!reveal;inside()}
+$('reset').onclick=()=>{zoom=false;reveal=false;h=.5;build();seek(0);tab(0)}
+$('play').onclick=()=>{
+ if(raf){stop();return}
+ if(j===rows.length-1)seek(0)
+ if(reduced.matches){seek(j+Math.max(1,Math.round(.5/h)));return}
+ const init=j,t0=performance.now()
+ $('play').textContent='暫停 · Pause'
+ const frame=time=>{
+  const i=Math.min(rows.length-1,init+Math.floor(Math.max(0,time-t0)/(h*1250)))
+  if(i!==j){j=i;update()}
+  if(j===rows.length-1)stop();else raf=requestAnimationFrame(frame)
+ }
+ raf=requestAnimationFrame(frame)
+}
+reduced.onchange=stop
+document.onvisibilitychange=()=>{if(document.hidden)stop()}
+function pick(e){
+ const left=$('error').getBoundingClientRect().left
+ seek(Math.round(Xtime(e.clientX-left)/h))
+}
+$('error').onpointerdown=e=>{if(e.button===0&&e.isPrimary){$('error').setPointerCapture(e.pointerId);pick(e)}}
+$('error').onpointermove=e=>{if($('error').hasPointerCapture(e.pointerId)&&e.buttons)pick(e)}
+$('full').hidden=!document.fullscreenEnabled
+$('full').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch{$('status').textContent='請用瀏覽器全屏 · Use browser fullscreen'}}
+document.onfullscreenchange=()=>$('full').textContent=document.fullscreenElement?'離開 · Exit':'全屏 · Full'
+function save(name,value){
+ stop()
+ const a=document.createElement('a')
+ a.href=URL.createObjectURL(new Blob(['\uFEFF',value],{type:'text/plain;charset=utf-8'}))
+ a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),30000)
+}
+$('export').onclick=()=>save('step-'+h+'.csv',['h,n,t,exact_x,exact_y,euler_x,euler_y,heun_x,heun_y,euler_error,heun_error',...rows.map(({t,points,errors},n)=>[h,n,t,...points.flat(),...errors.slice(1)].join(','))].join('\r\n'))
+$('save').onclick=()=>save('step-note.txt',[$('clock').textContent,$('cue').innerText,$('body').parentElement.innerText,$('note').value].join('\r\n'))
+build();tab(0);update()
+const obs=new ResizeObserver(plot)
+obs.observe($('orbit'));obs.observe($('error'))
+</script></body></html>
