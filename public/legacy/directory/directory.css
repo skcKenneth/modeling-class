@@ -145,7 +145,8 @@
   .kc-finder .kc-action { font-size:.86rem;padding:.55rem .8rem }
 }
 @media(max-width:24rem) {
-  .kc-head .kc-brand img { display:none }
+  .kc-head .kc-brand { gap:.25rem }
+  .kc-head .kc-brand img { width:24px;height:24px }
   .kc-head .kc-brand strong { font-size:.82rem }
   .kc-head .kc-brand small { font-size:.64rem }
   .kc-page[data-kc-site=""] .kc-hero img { width:30%;top:3.3rem }

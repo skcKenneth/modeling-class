@@ -11,11 +11,14 @@ const {title,chapter=0}=Astro.props
 <title>{title} · 數學建模班</title>
 <meta name="description" content="由高中數學起步，親自動手做建模、Python 和最優化。Bilingual modeling and optimization lessons with interactive Python labs."/>
 <link rel="canonical" href={new URL(Astro.url.pathname,Astro.site)}/>
-<link rel="icon" href={url('mark.svg')} type="image/svg+xml"/>
+<link rel="icon" href={url('favicon.ico?v=kc20261220')} sizes="16x16 32x32 48x48 64x64"/>
+<link rel="icon" href={url('favicon-32x32.png?v=kc20261220')} sizes="32x32" type="image/png"/>
+<link rel="icon" href={url('favicon.svg?v=kc20261220')} type="image/svg+xml" sizes="any"/>
+<link rel="apple-touch-icon" href={url('apple-touch-icon.png?v=kc20261220')} sizes="180x180"/>
 </head>
 <body style={palette(chapter)} data-base={base}>
 <header><nav>
-<a class="brand" href={base}><img src={url('mark.svg')} width="40" height="40" alt=""/><span>數學建模班<small>Mathematical Modeling</small></span></a>
+<a class="brand" href={base}><img src={url('images/kc-fold.svg')} width="40" height="40" alt=""/><span>數學建模班<small>Mathematical Modeling</small></span></a>
 <div class="navlinks"><a href={url('core/')}>共同課程<small>Core</small></a><a href={url('#tracks')}>進階方向<small>Tracks</small></a><a href={url('library/')}>教材庫<small>Library</small></a></div>
 <a class="back" href="https://skckenneth.github.io/zh/">返回個人網誌 ↗<small>Back to blog</small></a>
 </nav></header>

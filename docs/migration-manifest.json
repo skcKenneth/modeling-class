@@ -463,33 +463,39 @@
     },
     {
       "path": "legacy/apple-touch-icon.png",
-      "bytes": 5449,
-      "sha256": "d3122d7b4d59d12d65ca9bd85b11f616f36585983691c16c307a33d32afc6730"
+      "bytes": 3759,
+      "sha256": "a790cc66d3a95367c09337c6411b86bee978b29a5bde40e70aec1745eba1be69",
+      "sourceSha256": "d3122d7b4d59d12d65ca9bd85b11f616f36585983691c16c307a33d32afc6730"
     },
     {
       "path": "legacy/directory/directory.css",
-      "bytes": 10794,
-      "sha256": "c1c93983ad4338bf0310e08046e23a44bd62c42e5ac567d9bfc0b8b003016c7e"
+      "bytes": 10840,
+      "sha256": "6d507461ffebdad20801b3c25dcd1ef74d63848ef7d7948d89dcbea25fadf7ad",
+      "sourceSha256": "c1c93983ad4338bf0310e08046e23a44bd62c42e5ac567d9bfc0b8b003016c7e"
     },
     {
       "path": "legacy/favicon-32x32.png",
-      "bytes": 1061,
-      "sha256": "8c2e6ff4d920396fea8231d4def073879278396b84df4058b7bf851b98eb897e"
+      "bytes": 904,
+      "sha256": "b9feb169441564e1697a5c687a4f6cae7a80df63df3f5a490850184827d6e69a",
+      "sourceSha256": "8c2e6ff4d920396fea8231d4def073879278396b84df4058b7bf851b98eb897e"
     },
     {
       "path": "legacy/favicon.ico",
-      "bytes": 5226,
-      "sha256": "064f871e81ddeb3d78ff907859a4640159f80831b06ce86d85ccf57e73a109ae"
+      "bytes": 4748,
+      "sha256": "d51f084390a059b4c7e3b851a5646b40be47ef8a99fcd9189f422b2457a9dcdd",
+      "sourceSha256": "064f871e81ddeb3d78ff907859a4640159f80831b06ce86d85ccf57e73a109ae"
     },
     {
       "path": "legacy/favicon.svg",
-      "bytes": 8438,
-      "sha256": "58c614493f9d380561d3b27fcd04bfaa714d28f3cdf31d0b28c6aab9b62494c2"
+      "bytes": 1595,
+      "sha256": "62940e66ba78b235445359bfbf339942c416ca11cafd1a0fc5dc070378481d94",
+      "sourceSha256": "58c614493f9d380561d3b27fcd04bfaa714d28f3cdf31d0b28c6aab9b62494c2"
     },
     {
       "path": "legacy/images/kenneth-woven-knot.svg",
-      "bytes": 8342,
-      "sha256": "d034a060535b649ea72a1a7aa62ecc6d5c24bbec75e10301185a3577ef07f9c0"
+      "bytes": 793,
+      "sha256": "2f444070c292bfff116e941d349aadd0604a5843f38ccf9d62daa0b9b3762f46",
+      "sourceSha256": "d034a060535b649ea72a1a7aa62ecc6d5c24bbec75e10301185a3577ef07f9c0"
     },
     {
       "path": "legacy/math-shared/storage.js",
@@ -1196,554 +1202,554 @@
     },
     {
       "path": "legacy/teaching/beginner-pathway/index.html",
-      "bytes": 11320,
-      "sha256": "b4609481faaf57d6f367438418b296098a18b26095e165c0d3de0114c231213d",
+      "bytes": 11354,
+      "sha256": "f686cca54c7b12dedbc1026f07fad13aad8888b4b39776e540a49e8b5aabf0d8",
       "sourceSha256": "d41cf9d46857095211b90897962c078fb7f2bf4e69649f6bc6f1012aab47ea78"
     },
     {
       "path": "legacy/teaching/classroom-packs/mixing-tank/index.html",
-      "bytes": 25538,
-      "sha256": "0cf3ecc6816d91f713792d9c51bc0430e76b82c73d9a4c976b99d6306d949d7e",
+      "bytes": 25572,
+      "sha256": "c432dabe29589ce5fae3cc1d7e5b4563e2f848abdf66e414a1b04092bdcda91d",
       "sourceSha256": "f3e3e03dfaf70dc85ea56bcb78e774a0aead193da6d17c54eba5c7528f950a4e"
     },
     {
       "path": "legacy/teaching/classroom-packs/mixing-tank/teacher/index.html",
-      "bytes": 32661,
-      "sha256": "786f8b7cb752b5027ae282c48abd253d079621487861152a5053efeebf3e5c0e",
+      "bytes": 32695,
+      "sha256": "bba63c2cfc78c2ceb05732974d522bc1b603787939b97cc67801313cf2ef4b4c",
       "sourceSha256": "78fd8f79a790ca964423940df5b1362c4068b7a79a9449d06d903c9bcf02120c"
     },
     {
       "path": "legacy/teaching/competition-pathway/index.html",
-      "bytes": 12191,
-      "sha256": "529486dc2fa686a88948bdd2d9ee0e482b1612de6bfdf48f267e09ef3f29ed4f",
+      "bytes": 12225,
+      "sha256": "22765157cc496ac6d1dd1c6a1f7a587b9f526560583c999f1d32011c139ee64f",
       "sourceSha256": "5404feeb9ec1a85c70de55cf8329dfc27838a3f00ce4fb6b642af63a659c1d4b"
     },
     {
       "path": "legacy/teaching/frontier-model-studio/index.html",
-      "bytes": 70083,
-      "sha256": "262c9b432c3deeb7ccc94b12cbb1eda81aee01cd34d1c0210460ae76aefce19e",
+      "bytes": 70117,
+      "sha256": "89c977cdc020a479a6be7b990a15740904a27ed24ad89b2cead85971ac54a157",
       "sourceSha256": "10ef475dc7decc0b91c4736b11412db84a9afcfecd2187d1b44d8e9207096fc9"
     },
     {
       "path": "legacy/teaching/instructor-resources/index.html",
-      "bytes": 11856,
-      "sha256": "13efa4591c65ffe9ccc50627b989ded647bc10f27f3972bad9cf7572e54460d2",
+      "bytes": 11890,
+      "sha256": "ac5459151d832b995c6611d5b3907502728aff5191f03b1da256000359363266",
       "sourceSha256": "d1c7cd776658cca34869dec9ba0ba09fca5a39b698bedcb2048062d5a0e85d50"
     },
     {
       "path": "legacy/teaching/mathematical-modeling-lecture-programme/index.html",
-      "bytes": 36965,
-      "sha256": "6469b73fbc5738a4801d92b459672f807271528ce5c12cfdadc33d819b395d8c",
+      "bytes": 36999,
+      "sha256": "d051bafe4108398aef840f6df9457f01219e76579c8e1b2f380c3fc435309751",
       "sourceSha256": "9d1fdbb295ab8a930e67bdafad4fed2f9e25666cd3810adc8e88880376a108d7"
     },
     {
       "path": "legacy/teaching/mathematical-modeling-lecture-programme/lecture-01/index.html",
-      "bytes": 14585,
-      "sha256": "3fe033d8a47594db38f663d1dedbb18bce59651e852e1b704d3e42bf21df06ee",
+      "bytes": 14619,
+      "sha256": "c8af78be2438af215b2bd9a938e149b363f8d72776b36a99ce3b652023b3eeab",
       "sourceSha256": "d1314f093d010443ff1676a2390454df69b59aafccdfda6533890963be47f4ed"
     },
     {
       "path": "legacy/teaching/mathematical-modeling-lecture-programme/lecture-02/index.html",
-      "bytes": 14926,
-      "sha256": "087996fde494330149c5d7e57aa21c05d00ea23865dc99a37e34a20b655fb605",
+      "bytes": 14960,
+      "sha256": "1e065f7df042b74246e7d821953ac4f88192b34593ae475c6b54749c7e5fb4cf",
       "sourceSha256": "0f1a5dfed49b9dc029818cd2680cfa0cfb411f88e6092437efbd9eb363f99ce6"
     },
     {
       "path": "legacy/teaching/mathematical-modeling-lecture-programme/lecture-03/index.html",
-      "bytes": 14573,
-      "sha256": "a78a719f5f3264022164ee7068076e84669d03b1ad16260ee1a5d7533eda0680",
+      "bytes": 14607,
+      "sha256": "7e033a9f2fce9248e68f856f919b61ce652d9164c2be491654036045bfad4c87",
       "sourceSha256": "447ce62e4cfbf8522a0fef7ad52cf9d77006d28e43a3f8fa71a75dea9fad1952"
     },
     {
       "path": "legacy/teaching/mathematical-modeling-lecture-programme/lecture-04/index.html",
-      "bytes": 14528,
-      "sha256": "2a71fb89925d29cde10f5ac6c66b00280e0965d3f5ebf4c534a267f9976121a7",
+      "bytes": 14562,
+      "sha256": "047336b04eea5bda8be929d217003654c10125460f5e8d1591879245854cf127",
       "sourceSha256": "7bd3c4018f4618720c65fc83a8ad1212b1c8e44c3dfce82a3f02918ebba1435c"
     },
     {
       "path": "legacy/teaching/mathematical-modeling-lecture-programme/lecture-05/index.html",
-      "bytes": 14635,
-      "sha256": "79c8ece442f769198b7c6548c6681ad3f4b24dab92675e93ddf794bb93086e09",
+      "bytes": 14669,
+      "sha256": "90ba92bcd888d9f9479b7c34790dbb31a2d96ea04b1bd4a50eda0eaa52c6d74b",
       "sourceSha256": "6cb2f7c1edb42b09f573a2a24d7229005942b8ea256fc6765f3ca59da50512c4"
     },
     {
       "path": "legacy/teaching/mathematical-modeling-lecture-programme/lecture-06/index.html",
-      "bytes": 14759,
-      "sha256": "0a96e5326c2d2dda12fd85dd62ca9f5d198a02900dff094b546c224a6281e681",
+      "bytes": 14793,
+      "sha256": "d27a121d3922b85259122e899551a1cd17ec3efa75bf8b5eeaa6b1f0cfc7b05d",
       "sourceSha256": "1d21b3015e130a765ab97e1568e3efb841fb978515a76236e3ec621c7d59238b"
     },
     {
       "path": "legacy/teaching/mathematical-modeling-lecture-programme/lecture-07/index.html",
-      "bytes": 14608,
-      "sha256": "d4a7460090090f0c65bf0a767f5f48f28ef84ad8633a84eafefcd64ba1855823",
+      "bytes": 14642,
+      "sha256": "dcb08c45ddb84f1dd6454ae103088808cc56573cc0dda8a2d5ac1d95e2cf6ded",
       "sourceSha256": "f953e045f429ff80ef56fdc09f7ecc683a43ab6f6938895d96449ed5ead3b2d2"
     },
     {
       "path": "legacy/teaching/mathematical-modeling-lecture-programme/lecture-08/index.html",
-      "bytes": 14691,
-      "sha256": "ffb81d3f7f7f3cef914b1e5264972e6186444beef37915bd96592308513476ba",
+      "bytes": 14725,
+      "sha256": "9aa116cf63a92c68c135605847d2181ffd314f99e06ce062aec8da279cb37ea3",
       "sourceSha256": "8f04de51cd706f35898779b8d1c3de0f0ffcfb1994a8e836622dde3dd567cd22"
     },
     {
       "path": "legacy/teaching/mathematical-modeling-lecture-programme/lecture-09/index.html",
-      "bytes": 14757,
-      "sha256": "20d4e94d964f8722703a85d796c13cba20562baaaa99ef158d9ab435edc1355b",
+      "bytes": 14791,
+      "sha256": "36adca85586f078e04761a784d608827de22d8f0b8ffe1867f694bc410514fac",
       "sourceSha256": "164b4e55ffe1aa84e1fc68e745f3eebc9b95dbeb24b3692f58148f6e0b4105c1"
     },
     {
       "path": "legacy/teaching/mathematical-modeling-lecture-programme/lecture-10/index.html",
-      "bytes": 14651,
-      "sha256": "04733eee2913ede9715b5a6ef278ee4a586b2f43bc265a42dd8e42d5da4ad952",
+      "bytes": 14685,
+      "sha256": "7a3bdaa54af27bffc1720af8a385d33b7f6f17594408a9109c317b179b23e35d",
       "sourceSha256": "e1ee27e18ec977e8aed685061169cbc536cb1c6d91e8989e42c5c5e27089b1ed"
     },
     {
       "path": "legacy/teaching/mathematical-modeling-lecture-programme/lecture-11/index.html",
-      "bytes": 14646,
-      "sha256": "f6b2e865be24d4c42e9b7fd63358c5a463734b532ca1343d45ca78e820b282cf",
+      "bytes": 14680,
+      "sha256": "6da2d5ba2901e4e97dc225a1951f6abdf3defbf36b626c5da6e200f1a719a0ac",
       "sourceSha256": "178ef094ccb538713f3af0a1346aae3d8715ded01e8450baac3374c5481f1d92"
     },
     {
       "path": "legacy/teaching/mathematical-modeling-lecture-programme/lecture-12/index.html",
-      "bytes": 14748,
-      "sha256": "c5dade4b518edbcd2b6aceb06fe5a8d51f67858b7996023680df860d694d2b06",
+      "bytes": 14782,
+      "sha256": "481aff4f16f602c2ba6d3728db9edcde34a8dbccdb31a5a05742e75cce5f1c7c",
       "sourceSha256": "b64fb62d834407385a656ea0ea2c35a469bcded11061ac16c74d99641a08d67d"
     },
     {
       "path": "legacy/teaching/mathematical-modeling-lecture-programme/supplementary-01/index.html",
-      "bytes": 14427,
-      "sha256": "17f95a48281d6cf02e07047d7b34594e7bf7dd5113a503774d62727dd7853cc9",
+      "bytes": 14461,
+      "sha256": "a103a2fefa9a60541d52ca8186242fae777896b099f529a0bd5538834943fba4",
       "sourceSha256": "ecd32626e48f08d94b5fa38e89b776eaf7af8234a1fdb33dbf458d644604d1b8"
     },
     {
       "path": "legacy/teaching/mathematical-modeling-lecture-programme/supplementary-02/index.html",
-      "bytes": 14735,
-      "sha256": "93fc861dc15fef4e6b0fc975a30dfc0d33b3a81bacd6b175474de2301ea26cf1",
+      "bytes": 14769,
+      "sha256": "8b4915f5224ebda9c49f82faaaf70e5ba3a2f6a34dc41dabf2ce7e3e552dba6f",
       "sourceSha256": "7e2454bd18c586a3464f97cd10bcf3c50a7e02b63fc23e4ee477f7aec6d92479"
     },
     {
       "path": "legacy/teaching/mathematical-modeling-lecture-programme/supplementary-03/index.html",
-      "bytes": 14507,
-      "sha256": "d5ff58c41c9f7633a763dca9ef7276bec73af12ec728ec6fa9e314088c1dd1c0",
+      "bytes": 14541,
+      "sha256": "431568dcf3aa006d7cc83636c196faf5aadbd5c07050fe8053cc0604e7a90dc8",
       "sourceSha256": "0f29e482cca8e879143af6ecf35aa256a86c4cf5cb9ab05c5007ca1dc03033e3"
     },
     {
       "path": "legacy/teaching/mathematical-modeling-lecture-programme/supplementary-04/index.html",
-      "bytes": 14420,
-      "sha256": "29f91378d8b042afa6191bfb501520cae4f98c622ccedab7806649efe4be3fa8",
+      "bytes": 14454,
+      "sha256": "d7717b83992daf9f099e0fdce7fd35f35e0c43a6afd6471674c1f94c771a2f80",
       "sourceSha256": "3aff746ca80865e1215dd7f22159da5e454802fcd3d18a0d0639eca5ca444478"
     },
     {
       "path": "legacy/teaching/mathematical-modeling-lecture-programme/supplementary-05/index.html",
-      "bytes": 14410,
-      "sha256": "9fdcb2da80b6669e264d12ad51a8262641f921787afafe546fc7f720459cba03",
+      "bytes": 14444,
+      "sha256": "a2d89a3d7b09344c1bf5d590ed627b2676c5b3d403a41f0b3a0de4b5cf9222e9",
       "sourceSha256": "b5f9f19e1708208bc71628cae33e4b73398040edd0799202cba400e18eb2d8ba"
     },
     {
       "path": "legacy/teaching/mathematical-modeling-lecture-programme/supplementary-06/index.html",
-      "bytes": 14656,
-      "sha256": "3cf69ca0982b1bc3e41204c8e61dc1790bdfd63868fab1e4fd4ba64db7a1b78d",
+      "bytes": 14690,
+      "sha256": "f3365c9b529838031c3c9d667fa0e4e182da09eea5abde369494128196c0aeb3",
       "sourceSha256": "993753784f1e58afe6d6b889614e7cb85548e69dd89cb3273bc0c751d5a0974d"
     },
     {
       "path": "legacy/teaching/mathematical-modeling-lecture-programme/supplementary-07/index.html",
-      "bytes": 14744,
-      "sha256": "b3f71d4a309b1cb2cad88f4962d96b6c6c25531258ae898d7268e164c7481d83",
+      "bytes": 14778,
+      "sha256": "3b0ca37d2419927edde78cc0d049436e5caca652c1419b5f8cfcace8b29f7019",
       "sourceSha256": "0a94261e24b659260928eb676a146b3f1b9ee1d82b58a19f09c285bde9ab2788"
     },
     {
       "path": "legacy/teaching/mathematical-modeling-lecture-programme/supplementary-08/index.html",
-      "bytes": 14545,
-      "sha256": "9f9dcd106e485f338564a6691a6a9787c6498d9614d094aafedacc9036404f92",
+      "bytes": 14579,
+      "sha256": "2121eb2c74b0e74874cfad53938aa41f4090b199a6eb189ef1771d32d5ecb69a",
       "sourceSha256": "5892080908bd4c02a59329a0cbf1b8995bb3d9b9b21a406a19058f11f7792a33"
     },
     {
       "path": "legacy/teaching/mathematical-modeling-lecture-programme/supplementary-09/index.html",
-      "bytes": 14471,
-      "sha256": "fc4d009f02d57589897e30385d63a7c3f0ae0ce3a190515e00fc293c979ea984",
+      "bytes": 14505,
+      "sha256": "4e41c15402ed4d57d67a355cc6f4e6589809e7185159613eed1e80e8e897bffc",
       "sourceSha256": "af1cd0c9e597e812649d05e8aa7aa07fce0cf2c82efad61d77fe0928014a16f6"
     },
     {
       "path": "legacy/teaching/mathematical-modeling-lecture-programme/supplementary-10/index.html",
-      "bytes": 14802,
-      "sha256": "2eba42587ff8b4c81b13b37d7702e19c32efec2dcf9e29c46dbe88bc147a520d",
+      "bytes": 14836,
+      "sha256": "930b6e3e6b94a051a1f19ace64c1697b8d915562957b5b55472c441748799d38",
       "sourceSha256": "587fa1afeb65fe68ff5cb555e3d3dab7321deaf707521c4344e4e316c1841a36"
     },
     {
       "path": "legacy/teaching/mathematical-modeling-lecture-programme/writing-01/index.html",
-      "bytes": 15025,
-      "sha256": "ed3fe9577459e9e73c984c1606787a178813e89f287e54cf6ac119592a49cb0d",
+      "bytes": 15059,
+      "sha256": "44f18e4d3c6ced1446e221c69f0005ab2fb217217c8e3664912c1d418dffd785",
       "sourceSha256": "d45fd3e53e8030c62c563db65d81fdeb4c90464a7c0a69c0d5926b09ed8b33e2"
     },
     {
       "path": "legacy/teaching/mathematical-modeling-lecture-programme/writing-02/index.html",
-      "bytes": 14731,
-      "sha256": "841057eed001e42b388a05fc7fbf9dfd25272c2231662ba44770dc3d78b42b2f",
+      "bytes": 14765,
+      "sha256": "abfe16778114a7f799c97520e89de40ff96b6337591c66bf5ac0845d29dcafb8",
       "sourceSha256": "fa08b5db14d9187a31bd3b6a96b99a8578313f0cb5f62a7a190706a1e4270d92"
     },
     {
       "path": "legacy/teaching/mathematical-modeling-lecture-programme/writing-03/index.html",
-      "bytes": 14935,
-      "sha256": "6660dc4a589e9721514124312357a246ef81dd82fba5dc30362a3b48af623108",
+      "bytes": 14969,
+      "sha256": "de4658bcd7acd68226c083577b9f004fb0093b643218999f4d8c4496ed83306d",
       "sourceSha256": "ef7af50808d4c3c33463b73b9e6c5791aa15957964b0562f8344c22bdfa9b6a8"
     },
     {
       "path": "legacy/teaching/mathematical-modeling-lecture-programme/writing-04/index.html",
-      "bytes": 14484,
-      "sha256": "9b5c33624c7b66a744ce44ad789ac2542769af63a0a430f551b004e0e4f079b7",
+      "bytes": 14518,
+      "sha256": "7da90840eb97175781bd0b6383ff996a22aaf770c30e67a0c6374ff7a689874e",
       "sourceSha256": "c8e778c982a3e2e2dbb795db0d250919682efa4dc4cf9d1f5b5486733fb6d8d8"
     },
     {
       "path": "legacy/teaching/mathematical-modeling-lecture-programme/writing-05/index.html",
-      "bytes": 15318,
-      "sha256": "42c2aa3ecf95c1e076f8bcfcfcbb5ee657114ceceb150c6cd495c08d40429be7",
+      "bytes": 15352,
+      "sha256": "9ee258c8d7ffb67c118c8215d1c1ddcb91fcaba97777a60f22b955fc45040a5e",
       "sourceSha256": "568b54180915cfa604fe5c7106409d3735978aa7fc7b6a4b53ec7719a7f2512a"
     },
     {
       "path": "legacy/teaching/model-laboratory/index.html",
-      "bytes": 52973,
-      "sha256": "f795471affd412383dc50634cc0c99dfca9650b917fbbfe399166ddd83007ba0",
+      "bytes": 53007,
+      "sha256": "e0757391b886487421306d31f56cae598c2282ecb4cb4b203a77002062cdc2e4",
       "sourceSha256": "191a867502b77096b4140676654d279a4c69b7b97cd4bb91fbeff1f2e965693d"
     },
     {
       "path": "legacy/teaching/modeling-workshop/agent-simulation/index.html",
-      "bytes": 48324,
-      "sha256": "7add4302db1c3870444f9f99d4fe08ffef300ada5655e475636825a4a01215a9",
+      "bytes": 48358,
+      "sha256": "0ae23730c55ae283dfea97c8a9ffa183aa3e213ebd7a8e924674d3a05026f1df",
       "sourceSha256": "3455e6b1fd3f43cfed2fd74a638237c92243366eae5951c37111de4d5ef38577"
     },
     {
       "path": "legacy/teaching/modeling-workshop/diffusion/index.html",
-      "bytes": 51064,
-      "sha256": "8d07fe5e8487ad8004873315b45d34b9c3c3434acaa192ccfe95dc4dc921a2f8",
+      "bytes": 51098,
+      "sha256": "d02bf9b7573b8887bbb09516b5d74410427a9db956a1cce784c9e2e5c397369f",
       "sourceSha256": "ae6e54889877bfc3b3fca776c7caeb1a5979055e551b8c47ee55f3020f29dcb6"
     },
     {
       "path": "legacy/teaching/modeling-workshop/index.html",
-      "bytes": 21866,
-      "sha256": "3cd8706e5118900f5c87000b4d7efc4cf2d37a984224e981f04520e45a03ac0e",
+      "bytes": 21900,
+      "sha256": "251ed97595580c6842295b9270af8630afbc8202892bcaf5203f15e33064b60b",
       "sourceSha256": "b362a2cb1d95686ce38737abaa7c476d527f91f8ee07facd0303d267343815b4"
     },
     {
       "path": "legacy/teaching/modeling-workshop/mixing-tank/index.html",
-      "bytes": 48841,
-      "sha256": "9101fb13b43e734ef37d25bfcb939cc8538710301e94e15acb7d75fe4602413a",
+      "bytes": 48875,
+      "sha256": "eb1123cfa2550df911b991dfc7572dc73bcdd7334f44344033048ac0aebe1971",
       "sourceSha256": "db785a7eae25fed75a7185e2dd290a9a51224e1826ba33e27a4e9d43e9428317"
     },
     {
       "path": "legacy/teaching/modeling-workshop/population-inference/index.html",
-      "bytes": 48752,
-      "sha256": "b19ea7448d7d9327185cc7351ab2646b43a6a4bf90bb91a2c6bde81cc92cf04c",
+      "bytes": 48786,
+      "sha256": "a914c6307d079374d483394e93d907dff95f33958a79f8888cb10f25377aec10",
       "sourceSha256": "e49b110d2d26b92c7dda95ecf02026c8ab8eb52e4560fab8a9a8443f34f77d1f"
     },
     {
       "path": "legacy/teaching/modeling-workshop/resource-allocation/index.html",
-      "bytes": 45494,
-      "sha256": "303dfeb781baba2a4a3b88bd343767f1d450dce7c07434e0e6d704e5b4c69c16",
+      "bytes": 45528,
+      "sha256": "9da91c19f5837573cfb68d7ffb3be2659c60459f17b014ec1f81840b1368cbfd",
       "sourceSha256": "b4afe05f8532751bcd3126c6e748e3224f1bc07165d0af3d41177f63123fbbca"
     },
     {
       "path": "legacy/teaching/modeling-workshop/sir-dynamics/index.html",
-      "bytes": 47490,
-      "sha256": "025b03b887fd966cc77e111396d6691259e3dc34577075100e1bd9701a9a5fdd",
+      "bytes": 47524,
+      "sha256": "5f5d87b22c3f6ddaa5171ae06e836854bd46f24d8c78ae0d45428ae49902ef67",
       "sourceSha256": "dd842eb787656df19d6ce211175e88a39441b49ad3f89da519165b2a813b2728"
     },
     {
       "path": "legacy/teaching/modeling-workshop/sources/index.html",
-      "bytes": 26979,
-      "sha256": "1a0a9408eec2e06c07b8cab5f9c04be687bf22779d7c912bc9b85ce08a811ecf",
+      "bytes": 27013,
+      "sha256": "714c119c3f09dd11e834c694e1fca83ce6aa5729cd09facff7b4f2eac8989ed9",
       "sourceSha256": "8dda2628c42c32dc6be4a4016bd22dc623aaaf2bc0c06e184bd3653b784f047f"
     },
     {
       "path": "legacy/teaching/python-labs/index.html",
-      "bytes": 11357,
-      "sha256": "74ad85d009aa8e2f235900640a6537181efc7087905bee937cebb60ae426d53e",
+      "bytes": 11391,
+      "sha256": "baed5836986f8b464eb758322bd8d8cd377ea635fa2c949fb327a3a16f4ffa14",
       "sourceSha256": "ac041ad3aaa7fbbee1dd3efb7a0fbd67e6c9b86387ade069d7cedb7e0a9deb79"
     },
     {
       "path": "legacy/teaching/student-research-studio/index.html",
-      "bytes": 13947,
-      "sha256": "98714023569449ed23db189a46c191e902348baf6aafedfce85d6f006ec09460",
+      "bytes": 13981,
+      "sha256": "01ecb950dae90072e49c5d23e17bda08f4b9fe06b6e4ddd46b63c00254473c01",
       "sourceSha256": "34fa7a5e1ad6b9ac0bfe073c75e7568ca0bd33f36236f1f7f602cd40b446a71e"
     },
     {
       "path": "legacy/teaching/ventilation-case-clinic/index.html",
-      "bytes": 12686,
-      "sha256": "f3d77f8c37936609f2bf1aae30ec294258331c3f082babff65ca25b72742d932",
+      "bytes": 12720,
+      "sha256": "598683703838e160185506208223f37ff80ffa86186a20a4f76899cc5538975c",
       "sourceSha256": "df2a9d7a32e52b498235d0049219a29c0aa32cb4346bcd8687785e4d10fd3f9b"
     },
     {
       "path": "legacy/zh/teaching/beginner-pathway/index.html",
-      "bytes": 10423,
-      "sha256": "ad5618c5515be46eb30d9d9953561f6437e21ce78f79db1ba5b804bab09ae453",
+      "bytes": 10457,
+      "sha256": "dac2a35b57304d8de5f6fc9c55b196e5034f379b63166c2380d0a82b7ac210dc",
       "sourceSha256": "cde07a0484146185ed5a36a7fed5ca2f9d91cb1b244ccf61c0a581a71b8cf4de"
     },
     {
       "path": "legacy/zh/teaching/classroom-packs/mixing-tank/index.html",
-      "bytes": 24646,
-      "sha256": "a91682d613dc526ed187e326127059c4e2f809a9b897f12a746a88b25bd06035",
+      "bytes": 24680,
+      "sha256": "ca564678954ad442da0b245458cf48b40ac49cfe929e6dd23e41cb62f677b97b",
       "sourceSha256": "d52ac755f77dcd209d306805a596b4ccccb3520075cb38fa7f561494c08b1fe5"
     },
     {
       "path": "legacy/zh/teaching/classroom-packs/mixing-tank/teacher/index.html",
-      "bytes": 31383,
-      "sha256": "ad570873de46b16624abe8dc93b02251d62e629c3787928fe9a7f28b4a714102",
+      "bytes": 31417,
+      "sha256": "ed948f600da33f6e5648a998c73ac07321cc7d741067bb81b09899216aa07da3",
       "sourceSha256": "456a9a4463b61e458f031b61d02c8a55b32a5d0a4db5d0bef2a10485a81c47c8"
     },
     {
       "path": "legacy/zh/teaching/competition-pathway/index.html",
-      "bytes": 11044,
-      "sha256": "48ee3446036d123d9ab5a2c2afdc11b37e1de5a628bd3aa11ab1554c005e8dc3",
+      "bytes": 11078,
+      "sha256": "493a51c15c7ed97481817a4abc4466beea231526d19d7cc441d9d659b21b563b",
       "sourceSha256": "f54be21921de372cc508dbda2caed4219b04955ff1132acfab21b5b600a90630"
     },
     {
       "path": "legacy/zh/teaching/frontier-model-studio/index.html",
-      "bytes": 68823,
-      "sha256": "9ad1d4c0008d932631a07b438dc985e35fa67c5a33de2396fbc6fa3be2478e90",
+      "bytes": 68857,
+      "sha256": "272b8e04dbcbbde6eb0190bddd3950fcdf7731dae43ea1bd4b7f09e73e3d1d4f",
       "sourceSha256": "6c5dfb6124e9cf5beecc560ffeddfead3303bb4b7ccdd9d36cc284fac1260a37"
     },
     {
       "path": "legacy/zh/teaching/instructor-resources/index.html",
-      "bytes": 10735,
-      "sha256": "404676583c08ee2dbca6d346f0ea70337f6758d5e5e5b742c51331417260cf37",
+      "bytes": 10769,
+      "sha256": "029c6511a1bcf20328646dac21886b8b89a3723de02be9bdb0c23e69930de9f9",
       "sourceSha256": "a7fc33fbfd199c56c5076ca64811daf3e619a4e433e0ab24e52ab2cfa6263457"
     },
     {
       "path": "legacy/zh/teaching/mathematical-modeling-lecture-programme/index.html",
-      "bytes": 36187,
-      "sha256": "630c415b53e1526245b3ccf5a4f9b0d4ee8a6e66ba4e918f65a5beaa63ae0dd1",
+      "bytes": 36221,
+      "sha256": "16e6a34ed7e460119f83ecbce6a95fbf88a9f06e7b951679088173f68c10c49c",
       "sourceSha256": "dcd139186099336254a0cf704c1a3b5acca1dc078a788791ad2ce89b700f3ecb"
     },
     {
       "path": "legacy/zh/teaching/mathematical-modeling-lecture-programme/lecture-01/index.html",
-      "bytes": 14418,
-      "sha256": "9a1d955045b93b47b09ccd9cfad9848b04a3fd912eccba67ed66eab5c1dc22d5",
+      "bytes": 14452,
+      "sha256": "6d89b4cf9b82500dbf7639b462e45e242b87b74f79e0fb8c4619056e3b3dc4f2",
       "sourceSha256": "59a65229ab7697f653185e43c44ac5e01330f84a885016220a63fc44642b5b69"
     },
     {
       "path": "legacy/zh/teaching/mathematical-modeling-lecture-programme/lecture-02/index.html",
-      "bytes": 14742,
-      "sha256": "441a06d1d283c511eddbc2f3b88c5a9a41419dd6f735d411faaa2cd95525983b",
+      "bytes": 14776,
+      "sha256": "001d286ebe912d12f44024411fe6a05b28abbe8cede75e301d15b7399238097a",
       "sourceSha256": "96225d99952539107f49d17a098ce5a1ae3f1356ea2b4b25299b04aae5b1a365"
     },
     {
       "path": "legacy/zh/teaching/mathematical-modeling-lecture-programme/lecture-03/index.html",
-      "bytes": 14404,
-      "sha256": "b92653ce8aab6b4d7e5364783b558a977af5a4f7b716d904f20ed9dd526c9cd2",
+      "bytes": 14438,
+      "sha256": "49358728ecb95989a824cbd64b7ab9edd1200dad09b68ba8a902df4dd01c87fc",
       "sourceSha256": "eeb0a1bdc28042363098779d5c90e8f94c961c8e065207038e7413c61ab26c79"
     },
     {
       "path": "legacy/zh/teaching/mathematical-modeling-lecture-programme/lecture-04/index.html",
-      "bytes": 14300,
-      "sha256": "aa68b2f9c440c8a67314b5d721afff7189aec046582dc1a7430cd38fa60c1172",
+      "bytes": 14334,
+      "sha256": "de636a347356bac4b90b5371b297b0e509aeb8478ea5a4699e114a1d9d9ccf33",
       "sourceSha256": "75a550ac7843aa7d78a9cdbe543e12a86c5f9f6f1ca2a1ddb484e956173e1e6f"
     },
     {
       "path": "legacy/zh/teaching/mathematical-modeling-lecture-programme/lecture-05/index.html",
-      "bytes": 14438,
-      "sha256": "59a4f2d6e63f4622467514c3072d6ac7b9d811239cabb72ec22de72288cbe1a1",
+      "bytes": 14472,
+      "sha256": "153d471099ebcf31b8268f6e34aea0f7290d1a4163e96077040a42bcf4ceda09",
       "sourceSha256": "79cf68df59458d3d6f032386182a290333e3499ddcba69a8faa4f7bba12bdf54"
     },
     {
       "path": "legacy/zh/teaching/mathematical-modeling-lecture-programme/lecture-06/index.html",
-      "bytes": 14448,
-      "sha256": "51af48aea99d4a34a7b77babc84ec19a01f2f4ec92bb402460638991ba2a9b62",
+      "bytes": 14482,
+      "sha256": "23a6deccbbe812b39d5e74600c304b318b70a0031f8b45031507123b1a7c9523",
       "sourceSha256": "71ac8937440a02cb007dc407601e77499961721c15b6975952e423b65a854eae"
     },
     {
       "path": "legacy/zh/teaching/mathematical-modeling-lecture-programme/lecture-07/index.html",
-      "bytes": 14439,
-      "sha256": "b9d5deabfd5750a1aeca7b56cfad8b6109997c8a624e0ece6115e043d761a882",
+      "bytes": 14473,
+      "sha256": "104241eba28700ab931f07218e8f4081e6f5eb87b10c6d3682d4b18db7868d69",
       "sourceSha256": "fa7230417d39aaada9657f6f15c3300257d5cd86776911d946b63e4904dbdd21"
     },
     {
       "path": "legacy/zh/teaching/mathematical-modeling-lecture-programme/lecture-08/index.html",
-      "bytes": 14427,
-      "sha256": "aac2057cd52fe924aa1ddf185e5eccb9f5784d4b2952547e7f8f8fc27c7bb242",
+      "bytes": 14461,
+      "sha256": "d26e15a3085fd5da26448a0c3240c9b3fa4097a7881443c7722becf30b1fc800",
       "sourceSha256": "b8ffc078382ae54714ececad642b0d92385be63e76a46cdf5db92aeca4473954"
     },
     {
       "path": "legacy/zh/teaching/mathematical-modeling-lecture-programme/lecture-09/index.html",
-      "bytes": 14420,
-      "sha256": "98d4ade043892648f0033fd42b063f902b36797a97583dd936a1df0e9ca95e6e",
+      "bytes": 14454,
+      "sha256": "bd4a216fde97c04e86588ad24a5d087a1264bfb9e988fa90fc21dd43ac0cc795",
       "sourceSha256": "29a2c7c92e10719d1fbc1ac9d08c09db62d17687aee268d94c1638e4915798e6"
     },
     {
       "path": "legacy/zh/teaching/mathematical-modeling-lecture-programme/lecture-10/index.html",
-      "bytes": 14451,
-      "sha256": "a1f17c22b8b3132bf4d72bf88279f0150921520b7763cbd85c7d2924d5b060f7",
+      "bytes": 14485,
+      "sha256": "d599fff70af6fe2a42c3d06613b057c789a92fa9a98e715dcd0e98f117597684",
       "sourceSha256": "0a10a65a6e8e32eeafe8c169c0fdd09bdd2566ea70d577e941d1613ee51f26e6"
     },
     {
       "path": "legacy/zh/teaching/mathematical-modeling-lecture-programme/lecture-11/index.html",
-      "bytes": 14425,
-      "sha256": "85c8d1b11e56ae7cd567458a19a3b3ef4c6238c0b3abe23297337fe4d8829657",
+      "bytes": 14459,
+      "sha256": "782219f5b2df7004c6da5f10dbb4319fd5f2e029655965b67aae779a5f9a5bf9",
       "sourceSha256": "3c30e1fa29bb4b42111658a9d67beda68e543ce92705d8a1c99f4a35576c814d"
     },
     {
       "path": "legacy/zh/teaching/mathematical-modeling-lecture-programme/lecture-12/index.html",
-      "bytes": 14460,
-      "sha256": "af497b0234946f414534cf1f2a784807820ff6cc1003e4fe4b85b233ff8f1a28",
+      "bytes": 14494,
+      "sha256": "7e1af1c22f44bb87c581d67dafa5ea61d9109fb3b7c2963b67e6fadecb293545",
       "sourceSha256": "a16c4b11bc9b7329ba7e36140ffbd84d92816b15fb229babb2fb54d507eb2fc2"
     },
     {
       "path": "legacy/zh/teaching/mathematical-modeling-lecture-programme/supplementary-01/index.html",
-      "bytes": 14255,
-      "sha256": "f5ce12355eb4edbb901f6a5aa3b4fc8c1061e0e2e408e2a95d02612c1712d5a0",
+      "bytes": 14289,
+      "sha256": "78f420e69514913916de652758d576da8281c6417307587f896e9cbd857f7c5b",
       "sourceSha256": "a54c2e6a200e74ca7c76c0e11c62144d80ddee076b23ab3e14f90da4bd2e89aa"
     },
     {
       "path": "legacy/zh/teaching/mathematical-modeling-lecture-programme/supplementary-02/index.html",
-      "bytes": 14499,
-      "sha256": "908cc656d6fb57733442dd7db41149d7c9344a1e8fff123cd4972bc8ef523178",
+      "bytes": 14533,
+      "sha256": "f34cacdf26e140af6192eab044da4f6e3c0df9cf7579bc3b0d5ca42ff6e2d536",
       "sourceSha256": "3d8cf1cc28119e2618f03717344f5d917a78b666586ca4be549d48172b524be4"
     },
     {
       "path": "legacy/zh/teaching/mathematical-modeling-lecture-programme/supplementary-03/index.html",
-      "bytes": 14218,
-      "sha256": "fda2db5e5648557a9f9edd498143e527bb032eba4158f5dccfd747afe544decc",
+      "bytes": 14252,
+      "sha256": "52d59cd8110006deac53394c0213c2601b71100b74ad471dfefa95d2342825a2",
       "sourceSha256": "163b3a26c67b7e86c677935ca640a815e07cbe8c0805b5c1ebed0acba1ad80b1"
     },
     {
       "path": "legacy/zh/teaching/mathematical-modeling-lecture-programme/supplementary-04/index.html",
-      "bytes": 14200,
-      "sha256": "3380faab1d41582dd29daca8a3498bc2d31541faab90e52a7d4b3de9237df460",
+      "bytes": 14234,
+      "sha256": "4b836982d7d8525502896ed940e85bae7a1b4c28c6f0c808ace6b4879ca7d01c",
       "sourceSha256": "3469daa93a46d77e39602acb3243e00e0e204a9a4cafa255d0792bb54286e9ca"
     },
     {
       "path": "legacy/zh/teaching/mathematical-modeling-lecture-programme/supplementary-05/index.html",
-      "bytes": 14281,
-      "sha256": "46aa60d36db5e86b08a6267afe0576e6e9298a69ef8a1a258c220c3695c7259e",
+      "bytes": 14315,
+      "sha256": "728ae578ad0c44eb98f06e0c21cb4ce5b5c288b9b271e7eac382dff92f34ff8c",
       "sourceSha256": "34aad4d48a1d866fb30f156a2f1d8c151825779ff6af595194a46a5103c83998"
     },
     {
       "path": "legacy/zh/teaching/mathematical-modeling-lecture-programme/supplementary-06/index.html",
-      "bytes": 14401,
-      "sha256": "3e56cd093e6e082264028a32608104443ce9f941227492b6e26bafa868245e5c",
+      "bytes": 14435,
+      "sha256": "90807434241e3e872d169499db92930e0214b76660f40f5b4d0a582761fa7cac",
       "sourceSha256": "de6d1099f4e8248e3903abc33c62a524d573efa3535df09d78e7f1ebe0dbf491"
     },
     {
       "path": "legacy/zh/teaching/mathematical-modeling-lecture-programme/supplementary-07/index.html",
-      "bytes": 14436,
-      "sha256": "0fc5648a780f8f9d05c047f7acd2452c324e1e6a072fcd398695bc06d08b2654",
+      "bytes": 14470,
+      "sha256": "f58c4d48844688893b80c5c1ca28887ae277d10ae6fd76b3b6013c8144291a7c",
       "sourceSha256": "291a2b131d63c529d2a0c1ed4e7e95038c5e70483ebcd618681bdb939f11a201"
     },
     {
       "path": "legacy/zh/teaching/mathematical-modeling-lecture-programme/supplementary-08/index.html",
-      "bytes": 14242,
-      "sha256": "c998c93603cb7fdeeca54a3f0233ffd056f66ff348d4222c65b760b2ab3940ba",
+      "bytes": 14276,
+      "sha256": "3c0eae754625e8c40c6fad364779e119b2c57927b6ebfd334f1c33fd68dafdeb",
       "sourceSha256": "86f9a857ff5c658fea4a4d0d0dc9f1c3925ba0fc2d9b85cc50abffeea3f0cf93"
     },
     {
       "path": "legacy/zh/teaching/mathematical-modeling-lecture-programme/supplementary-09/index.html",
-      "bytes": 14284,
-      "sha256": "deb2a5bce9a541e17cfe19e025934b6c493579edc9ead1b8aec68f0fc44acf09",
+      "bytes": 14318,
+      "sha256": "20909750931cff033e931c6e9a4f59f4ee0a99988ef7d771e44e7a1871ef07b1",
       "sourceSha256": "ad2c3f7506287c7c652d788853f7b58e3bdb2447b2c87456dcaab8115ebd0829"
     },
     {
       "path": "legacy/zh/teaching/mathematical-modeling-lecture-programme/supplementary-10/index.html",
-      "bytes": 14579,
-      "sha256": "1563dfdb884104552b05cc47c11f09b05209f36f4880b4166266b7cdb739acf6",
+      "bytes": 14613,
+      "sha256": "9fbd04ab1add3a76033ff48880482561ffbdbac629aacc9528d996139412c84d",
       "sourceSha256": "4905c8689bce2f1ae45cf9ec3e8e7a70f89cb375e3ce242d04573100389242af"
     },
     {
       "path": "legacy/zh/teaching/mathematical-modeling-lecture-programme/writing-01/index.html",
-      "bytes": 14718,
-      "sha256": "c67192b604d67fbf6dbec680416fef492cd5135c5a4e9f8c353569e769640b54",
+      "bytes": 14752,
+      "sha256": "241afeb41df7030cfc5754f1b2b98970eb111484df6fc7da472c4122ec8bcb32",
       "sourceSha256": "928107822a9122eefe59fad58079fe9092d24787711ee8119570979dea3a1c86"
     },
     {
       "path": "legacy/zh/teaching/mathematical-modeling-lecture-programme/writing-02/index.html",
-      "bytes": 14546,
-      "sha256": "cc2ad891c8e77fed4e3152e4ce2f1b5c5ea1d56f4f0b25076ec787d041b19447",
+      "bytes": 14580,
+      "sha256": "37d81324ce178bd4e49988f29ffd87d786cb8a40a1a1f5ca8c714ebb85a5969c",
       "sourceSha256": "38f2e5abffc2ee3337d8a04493d15f13f5aaf98df221b255063e78a698f5521a"
     },
     {
       "path": "legacy/zh/teaching/mathematical-modeling-lecture-programme/writing-03/index.html",
-      "bytes": 14659,
-      "sha256": "ee9de567e52483516fcba964245ec8c2d710a43bb0d91e0888458348b0d4ab8b",
+      "bytes": 14693,
+      "sha256": "de99214a677017ac0d9096c5c86b197899e217c547c4e0ec0b24ca69593123f0",
       "sourceSha256": "1dd279fc29aabfcfa881ea6cc3e569bada484e81ac3321f74d4b127bf81224fd"
     },
     {
       "path": "legacy/zh/teaching/mathematical-modeling-lecture-programme/writing-04/index.html",
-      "bytes": 14311,
-      "sha256": "910ed1269c56381399d1b60f0f57f5221b6df8ca1557324a68d4a7a077bbb030",
+      "bytes": 14345,
+      "sha256": "f10115cfee406966c0da390ba4e99fa18b0ef10aecd485916980aadd760aeb9c",
       "sourceSha256": "5f7206942b1ceb89c636e3c5c607ac077b3f5b927b9b9281d39a830281e5e285"
     },
     {
       "path": "legacy/zh/teaching/mathematical-modeling-lecture-programme/writing-05/index.html",
-      "bytes": 15025,
-      "sha256": "1865b40a6098200e6a4102212682893ff626db61053989d3b2cc2f04652d32f6",
+      "bytes": 15059,
+      "sha256": "26ba5d22da0423faa101599d1e18d93474f8244da4daf8b21d45d07eb6e3f0c6",
       "sourceSha256": "33dd16c235928b202d1356e36a2a14b9599da8d44f3a8b5d5eb6d93bbe24784d"
     },
     {
       "path": "legacy/zh/teaching/model-laboratory/index.html",
-      "bytes": 52263,
-      "sha256": "0d7dec738892b7576932ed722d99455515af33a1c4cdd0ab649c674de9c56d3a",
+      "bytes": 52297,
+      "sha256": "88662637237fb971f269bc5eede80b310c42bc777ce11aa685a525d9e802cf4f",
       "sourceSha256": "994a15bc34b636b347846087f8383812fb0bf7eb44130ea5d16372a7d6b845bc"
     },
     {
       "path": "legacy/zh/teaching/modeling-workshop/agent-simulation/index.html",
-      "bytes": 47038,
-      "sha256": "f2e75c4c409d4efd9f5106a6aae36fbadd99db8e34f256c0c971e75d76d9d7b8",
+      "bytes": 47072,
+      "sha256": "5be9933a178c8a4352cd49e0dc29278b786da59ef9de80ede1e15781fa38184f",
       "sourceSha256": "0e6145189ab536c13cd3e2d99501afc200e05092b0d09b831af13cb2e63bcc85"
     },
     {
       "path": "legacy/zh/teaching/modeling-workshop/diffusion/index.html",
-      "bytes": 49744,
-      "sha256": "4a72c0a11beb651ae6b41483028ac42dff19853d8fd08cb6acdf3bc71ac727ee",
+      "bytes": 49778,
+      "sha256": "e316acfa8a666f0254bcf6253fdb886a0647bbc7fc49f53e6f6de4bfbc8e6763",
       "sourceSha256": "47d12b7e0ae44be27f94ad3e158dece2430bfd0e3ee332c900bc63d365deb77f"
     },
     {
       "path": "legacy/zh/teaching/modeling-workshop/index.html",
-      "bytes": 21463,
-      "sha256": "dbd0715a783272dc7d7645f923fe85ba8266be498ad8e9c762d57667c86bf4f3",
+      "bytes": 21497,
+      "sha256": "362f25a22e24dc5eb0d96c35d739e7efa4db0b91ee3580c3a8e6cd4d171b2e22",
       "sourceSha256": "70be97f5a6f96334a74c3f066e18ec355de42ca5da6fea0146edceba474a3e24"
     },
     {
       "path": "legacy/zh/teaching/modeling-workshop/mixing-tank/index.html",
-      "bytes": 47664,
-      "sha256": "0a5d142667b7926aa267df3dd52ec578a74bddc90066f48a01ea06090c8fcc27",
+      "bytes": 47698,
+      "sha256": "0855010f84f280ab37460c6ea17c081c25d0cfbc72b78e46d8f8d549c2f60e93",
       "sourceSha256": "4414f50f2cf1080737538836cdb22021613840845c3aeef19d929817996eafb7"
     },
     {
       "path": "legacy/zh/teaching/modeling-workshop/population-inference/index.html",
-      "bytes": 47543,
-      "sha256": "75ae0c34604caea7ea3f26b93c25e1a4ec773bbe4589b26bfc757119d7eb448d",
+      "bytes": 47577,
+      "sha256": "218c67598cd6a4b478d738649e02627d36621de285d8c0edbdbc08d294d7159b",
       "sourceSha256": "b08d123572d6513707150877d2ce6c27c265d961861f4ed52a09a2178d1fd5ad"
     },
     {
       "path": "legacy/zh/teaching/modeling-workshop/resource-allocation/index.html",
-      "bytes": 44320,
-      "sha256": "b493173c325592c3d11f119252015ea39412c0aa77f471e6a33a0548a5a0b934",
+      "bytes": 44354,
+      "sha256": "5e3a35c7763533416fec9e824ef68f27fbdeee5baacf6014d9b6972a6ae6c48c",
       "sourceSha256": "16979f2efdd25cca31b47ba667b9955f70e2301ffdf6504f7bd23ed6338ef977"
     },
     {
       "path": "legacy/zh/teaching/modeling-workshop/sir-dynamics/index.html",
-      "bytes": 46332,
-      "sha256": "e6d8520ed87745506a1e2d0d572636234d7efca93fbdaa39107c902b41367a7a",
+      "bytes": 46366,
+      "sha256": "40db7445ca3d5edc6e67a1be61f933285a5e1e3926329b5b3b446e54d7948f89",
       "sourceSha256": "1374254738d224197ea919214de151fdfd1db1763cec8e3e94f1c7e5c682615e"
     },
     {
       "path": "legacy/zh/teaching/modeling-workshop/sources/index.html",
-      "bytes": 26857,
-      "sha256": "32237dbad2c267dcae1d0b1934f2b711899c0d43080439b8ab7e4384ef213478",
+      "bytes": 26891,
+      "sha256": "5f625b013135ad02378e256555630931ee46cf936c6808946ef0e9d2ccd4df84",
       "sourceSha256": "8fe3533360fba56e3563f55673a55b99d819a06d9307213a58d6ea6271f63f7f"
     },
     {
       "path": "legacy/zh/teaching/python-labs/index.html",
-      "bytes": 10346,
-      "sha256": "6facee74b9c78c3cf3237822fc6e620114ae0cd38c06cca93b91594087beb225",
+      "bytes": 10380,
+      "sha256": "02431a48451cc93635ad2351842d25f4b750917cd7c849b8c50eeb27dadd684f",
       "sourceSha256": "1b0888103139b1945f17e50688fbf0f61861e7abbba96ca1c32df9f4512fc3c4"
     },
     {
       "path": "legacy/zh/teaching/student-research-studio/index.html",
-      "bytes": 12692,
-      "sha256": "660bd23aae4c9c402c368beb535e2f001432577643fabde45cd4343f44b82a81",
+      "bytes": 12726,
+      "sha256": "0769490445b3f370a9ca49290d64dca5bb5171d61c9c092cf552829a15a1e15b",
       "sourceSha256": "9aca4862a6b8ef04862dc679d8cba189925a4a9518baad64ef9e3874eec158f9"
     },
     {
       "path": "legacy/zh/teaching/ventilation-case-clinic/index.html",
-      "bytes": 11593,
-      "sha256": "01c76c3a844bffe60288165e9ef33c076dd9e50d4527031a8dc26b9a208171d7",
+      "bytes": 11627,
+      "sha256": "eabb83b24b4bdc545317e38bf1723e02fe6768f872ba2769a777275c4df3b484",
       "sourceSha256": "017fc00b6c1d0b2a29d3f895c6169c5c37f5446981ae3728d355554d4d7cb659"
     },
     {
