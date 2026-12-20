@@ -1,0 +1,156 @@
+[
+  {
+    "id": "G5-8.2-P-01",
+    "parent": null,
+    "unit": "9.4",
+    "type": "practice",
+    "prompt": [
+      "把模擬校園的六個站畫在方格紙上。上排由左至右 A(0,3)、B(4,3)、E(6,3)，下排 D(0,0)、C(4,0)、F(6,0)。三條雙向校車線依次停靠 A–B–E–F、A–D–C–F、A–C–B–D。相連兩站之間畫一條直線。只有標字母的站才可以轉車。用一張無向簡單圖 G 完成以下任務。",
+      "Plot six stops on a simulated campus. The top row has A(0,3), B(4,3), E(6,3) and the bottom row D(0,0), C(4,0), F(6,0). Three two-way shuttles call in order at A–B–E–F, A–D–C–F and A–C–B–D. Join consecutive stops by straight segments. Transfers are possible only at lettered stops. Use a simple undirected graph G for the tasks below."
+    ],
+    "hint": [
+      "用不同線型畫三條線，在每個正式車站畫一個實心點。",
+      "Trace the shuttles with distinct line styles and mark each official stop with a solid dot."
+    ]
+  },
+  {
+    "id": "G5-8.2-P-01-a",
+    "parent": "G5-8.2-P-01",
+    "unit": "9.4",
+    "type": "practice",
+    "prompt": [
+      "列出完整邊集 $E(G)$，每條邊只寫一次。",
+      "List the edge set $E(G)$ with no duplicates."
+    ],
+    "hint": [
+      "兩端站名按字母排列，避免把回程另計。",
+      "Alphabetise the two endpoints so the reverse trip is not counted twice."
+    ]
+  },
+  {
+    "id": "G5-8.2-P-01-b",
+    "parent": "G5-8.2-P-01",
+    "unit": "9.4",
+    "type": "practice",
+    "prompt": [
+      "哪些邊與 B 站關聯？請用站名對表示。",
+      "Which edges are incident with B? Give pairs of stops."
+    ],
+    "hint": [
+      "在每條線上找 B 的前站和後站。",
+      "Find the stops immediately before and after B on each line."
+    ]
+  },
+  {
+    "id": "G5-8.2-P-01-c",
+    "parent": "G5-8.2-P-01",
+    "unit": "9.4",
+    "type": "practice",
+    "prompt": [
+      "哪些頂點與 C 相鄰？列出站名，並說明直線交叉處能否轉車。",
+      "Which vertices are adjacent to C? List the stops and decide whether passengers may transfer at the crossing."
+    ],
+    "hint": [
+      "從 C 沿一條邊到下一個站，中途不要換線。",
+      "Follow one edge from C to the next stop without changing lines midway."
+    ]
+  },
+  {
+    "id": "G5-8.2-P-01-d",
+    "parent": "G5-8.2-P-01",
+    "unit": "9.4",
+    "type": "practice",
+    "prompt": [
+      "求 $\\deg(A)$，指出你數的是車站、線段端點還是整條車線。",
+      "Find $\\deg(A)$. Explain whether you counted stops, segment ends or whole shuttle lines."
+    ],
+    "hint": [
+      "在 A 附近畫一個很小的圓，觀察有幾條線穿過圓周。",
+      "Draw a tiny circle around A and inspect the lines crossing its boundary."
+    ]
+  },
+  {
+    "id": "G5-8.2-P-01-e",
+    "parent": "G5-8.2-P-01",
+    "unit": "9.4",
+    "type": "practice",
+    "prompt": [
+      "求 $|E(G)|$，再用所有頂點的度數作獨立核對。",
+      "Find $|E(G)|$ and independently check it from the vertex degrees."
+    ],
+    "hint": [
+      "一條無向邊在幾個站的紀錄出現？",
+      "How many stop records include a given undirected edge?"
+    ]
+  },
+  {
+    "id": "G5-8.2-P-02",
+    "parent": null,
+    "unit": "9.4",
+    "type": "practice",
+    "prompt": [
+      "三個補給站分別距離倉庫 1、2、3 公里，單程派送箱數為 $r_1=5, r_2=2, r_3=6$。每箱直接由倉庫運到所屬車站。把下列和式逐項展開、計算及解釋。",
+      "Three supply stops are 1, 2 and 3 km from a depot. Their one-way delivery counts are $r_1=5, r_2=2, r_3=6$. Each crate goes directly from the depot to its stop. Expand, evaluate and interpret the sums."
+    ],
+    "hint": [
+      "先列三欄，分別放站號、箱數和距離。",
+      "Start with a table of stop numbers, crate counts and distances."
+    ]
+  },
+  {
+    "id": "G5-8.2-P-02-a",
+    "parent": "G5-8.2-P-02",
+    "unit": "9.4",
+    "type": "practice",
+    "prompt": [
+      "計算 $\\sum_{i=1}^{3}r_i$，並標明單位。",
+      "Compute $\\sum_{i=1}^{3}r_i$ and state the unit."
+    ],
+    "hint": [
+      "按站號依次讀取下標。",
+      "Substitute the stop numbers in order."
+    ]
+  },
+  {
+    "id": "G5-8.2-P-02-b",
+    "parent": "G5-8.2-P-02",
+    "unit": "9.4",
+    "type": "practice",
+    "prompt": [
+      "把各站箱數的平方作為擁擠程度的分數，求 $\\sum_{i=1}^{3}r_i^2$。這和總箱數的平方有何不同？",
+      "Use the square of each stop count as a congestion score. Compute $\\sum_{i=1}^{3}r_i^2$. How does it differ from squaring the total count?"
+    ],
+    "hint": [
+      "找出平方符號的作用範圍。",
+      "Identify exactly what the exponent applies to."
+    ]
+  },
+  {
+    "id": "G5-8.2-P-02-c",
+    "parent": "G5-8.2-P-02",
+    "unit": "9.4",
+    "type": "practice",
+    "prompt": [
+      "求 $\\sum_{i=1}^{3} i r_i$，說明這個數能否直接當作貨車的總里程。",
+      "Compute $\\sum_{i=1}^{3} i r_i$. Is this necessarily the distance travelled by the delivery vehicle?"
+    ],
+    "hint": [
+      "同一輛車可以同時運兩箱。",
+      "One vehicle can carry two crates together."
+    ]
+  },
+  {
+    "id": "G5-8.2-P-03",
+    "parent": null,
+    "unit": "9.4",
+    "type": "open",
+    "prompt": [
+      "校際交流會上，每次交流都由兩位不同同學各記一次。A 至 F 的模擬記錄是 4、4、3、3、2、0。先假設每兩人最多交流一次，再容許重複交流。每種規則都構造一份可能的配對表，第二份須有重複。用圖的記號證明總記錄數必為偶數。若只把 F 的數字改為 1，結果怎樣？另舉一個總數為偶數但仍不可行的例子。",
+      "At a school exchange each conversation involves two different pupils who each record it once. The simulated counts for A through F are 4, 4, 3, 3, 2, 0. First allow each pair to meet at most once, then allow repeated conversations. Construct a possible log under each rule, including repeats in the second log. Prove in graph notation that the total count must be even. What if only F changes to 1? Give another example with an even total that is still impossible."
+    ],
+    "hint": [
+      "用一欄代表一次交流，在兩位參與者的列各填 1。分別按列及按欄加總。",
+      "Use one column per conversation. Put a 1 in the two participants’ rows. Compare row and column totals."
+    ]
+  }
+]

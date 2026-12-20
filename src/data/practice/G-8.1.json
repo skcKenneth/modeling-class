@@ -1,0 +1,170 @@
+[
+  {
+    "id": "G5-8.1-P-01",
+    "parent": null,
+    "unit": "9.4",
+    "type": "open",
+    "prompt": [
+      "校園開放日有 11 個崗位，每個要一名義工，同一人最多當一個崗位。15 人可任崗位如下，首項為當前首選。A(1,2,3) B(2,3,5) C(1,4) D(2,4,5) E(5,6,10) F(6,7) G(7,8) H(6,8,11) I(9,10) J(10,11) K(7,11) L(6,9) M(8,9) N() O(10,11)。空括號表示沒有合資格崗位。畫出人與崗位的關係，判斷能否全數填滿及安排是否唯一。先讓上崗人數最多，再讓獲首選人數最多。若 E 只能任 (6,10)，6 成為新首選，重做比較。所有資料均為模擬。",
+      "An open day needs one volunteer at each of 11 stations. Nobody can take two. The 15 volunteers list eligible stations with their current first choice first. A(1,2,3) B(2,3,5) C(1,4) D(2,4,5) E(5,6,10) F(6,7) G(7,8) H(6,8,11) I(9,10) J(10,11) K(7,11) L(6,9) M(8,9) N() O(10,11). Empty parentheses mean no eligible station. Sketch the links between people and stations. Can all stations be filled? Is the plan unique? First maximise coverage, then the number getting their first choice. Repeat after E changes to (6,10), making 6 the new first choice. All data are simulated."
+    ],
+    "hint": [
+      "把每個崗位連到所有合資格者。若一組崗位合起來能找的人比崗位少，意味甚麼？",
+      "Link each station to all eligible people. What happens when a group of stations collectively has fewer candidates than places?"
+    ]
+  },
+  {
+    "id": "G5-8.1-P-02",
+    "parent": null,
+    "unit": "9.4",
+    "type": "practice",
+    "prompt": [
+      "模擬校園水道有六個平台 A 至 F。AB 表示一條可雙向行走的橋。橋清單為 AB、BC、CD、DE、EF、FA、AC、CE。值日生可重訪平台，每條橋卻要恰好走一次。畫圖回答兩問。",
+      "A simulated campus waterway has six platforms A through F. AB denotes one bridge usable in either direction. The bridges are AB, BC, CD, DE, EF, FA, AC and CE. A monitor may revisit platforms but must traverse each bridge exactly once. Draw the network and answer both questions."
+    ],
+    "hint": [
+      "用一枚棋子沿橋移動，走過後刪去該橋的標記。",
+      "Move a token along each bridge and remove its marker after crossing it."
+    ]
+  },
+  {
+    "id": "G5-8.1-P-02-a",
+    "parent": "G5-8.1-P-02",
+    "unit": "9.4",
+    "type": "practice",
+    "prompt": [
+      "若起點和終點必須相同，能否完成？用每個平台的進出次數論證。",
+      "Can the monitor finish at the starting point? Justify your decision by counting entries and exits at each platform."
+    ],
+    "hint": [
+      "進一次和出一次合計用了幾條橋？",
+      "How many bridges are used by one arrival paired with one departure?"
+    ]
+  },
+  {
+    "id": "G5-8.1-P-02-b",
+    "parent": "G5-8.1-P-02",
+    "unit": "9.4",
+    "type": "practice",
+    "prompt": [
+      "若容許不同起終點，判斷能否完成。若可以，指出起終點並交一條路線，否則證明原因。",
+      "Allow different start and end platforms. Decide whether a walk exists. Give endpoints and a route if it does, or prove impossibility."
+    ],
+    "hint": [
+      "除了首尾，其他平台是否還需要進出成對？",
+      "Must arrivals and departures still pair up away from the ends?"
+    ]
+  },
+  {
+    "id": "G5-8.1-P-03",
+    "parent": null,
+    "unit": "9.4",
+    "type": "practice",
+    "prompt": [
+      "把模擬園區的方格地圖抄在紙上。北排由西至東依次是 A、B、C、D、E 五格，南排五格全屬 F。每格只與共邊格接壤，同區內不畫邊，兩區間即使有多段邊界也只連一條邊。先以區作點，畫出陸上鄰接圖。再增設島區 G，只以四條雙向船線連往 B、C、D、F。對兩圖分別判斷能否從任一區出發，沿每條圖邊恰走一次再回到出發區。能做到時列出一個次序。",
+      "Copy a fictional park map onto squared paper. Its north row runs A, B, C, D, E from west to east. All five cells of the south row form one district F. Shared sides count as borders. Ignore internal boundaries and draw only one edge per neighbouring district pair. With districts as vertices, draw the land graph. Add island G with only four two-way boat links to B, C, D and F. In each graph, could you start in any district, cross every graph edge exactly once and return to the starting district? Give an order when possible."
+    ],
+    "hint": [
+      "先合併五個 F 格，再記錄每區的鄰居。增加一條船線會改變哪些區的度？",
+      "Merge the five F cells before listing neighbours. Which degrees change with each boat link?"
+    ]
+  },
+  {
+    "id": "G5-8.1-P-04",
+    "parent": null,
+    "unit": "9.4",
+    "type": "open",
+    "prompt": [
+      "設計兩個不同的校園任務，每個任務都要求經過每條指定連線恰好一次。為每個任務編一份小型模擬資料，交代頂點、邊、重訪規則及端點限制。用圖或清單驗證方案，並改一項假設使其中一個結論改變。說明為何只到過每個地點仍可能未完成任務。",
+      "Design two different school tasks in which every designated link must be traversed exactly once. Make a small simulated dataset for each. Define vertices, edges, revisit rules and endpoint restrictions. Verify each plan by a graph or a list, then vary one assumption to change one conclusion. Explain why visiting every location might still leave the task unfinished."
+    ],
+    "hint": [
+      "想想要覆蓋的是一段長度還是一個地點。先用四或五個點試畫。",
+      "Decide whether you must cover lengths or locations. Start with four or five vertices."
+    ]
+  },
+  {
+    "id": "G5-8.1-P-05",
+    "parent": null,
+    "unit": "9.4",
+    "type": "practice",
+    "prompt": [
+      "園區導覽圖的北排依次是 A、B、C、D、E，南排五格同屬 F。不同區共邊便要異色，僅在角位接觸不算。第二版另加島區 G，與 B、C、D、F 有船線，船線兩端也須異色。兩版最少各需幾色？各給一份配色，證明少一色不可行。",
+      "A park guide shows A, B, C, D, E across the north row and five cells of district F below. Distinct districts sharing a side need different colours. Corner contact does not count. Version two adds island G with boat links to B, C, D and F. The two ends of each link must also differ. Find the fewest colours for each version. Give a colouring and prove one fewer cannot work."
+    ],
+    "hint": [
+      "找出一組兩兩相鄰的區，然後嘗試用同樣多的顏色填完整張圖。",
+      "Look for mutually adjacent districts, then try to complete the map with that many colours."
+    ]
+  },
+  {
+    "id": "G5-8.1-P-06",
+    "parent": null,
+    "unit": "9.4",
+    "type": "practice",
+    "prompt": [
+      "展覽有六個攤位 A 至 F。以下每對攤位的招牌不得同色，清單外沒有其他限制。AB、AC、BC、BD、CD、DE、EF、CF。可用紅、藍、金三色。用圖表示這些衝突。",
+      "Six exhibition stalls A through F have signs. Each listed pair must use different colours. There are no other conflicts. The list is AB, AC, BC, BD, CD, DE, EF and CF. Red, blue and gold are available. Model the conflicts by a graph."
+    ],
+    "hint": [
+      "把三個兩兩衝突的攤位先圍起來。",
+      "Circle three stalls that conflict in pairs."
+    ]
+  },
+  {
+    "id": "G5-8.1-P-06-a",
+    "parent": "G5-8.1-P-06",
+    "unit": "9.4",
+    "type": "practice",
+    "prompt": [
+      "交一份三色方案，逐對驗證。能否再省去一色？",
+      "Give a three-colour assignment and check every pair. Can you remove one colour?"
+    ],
+    "hint": [
+      "共用同一條邊的兩個三角形各需要甚麼顏色？",
+      "Which colours are needed in two triangles sharing one edge?"
+    ]
+  },
+  {
+    "id": "G5-8.1-P-06-b",
+    "parent": "G5-8.1-P-06",
+    "unit": "9.4",
+    "type": "practice",
+    "prompt": [
+      "若主辦方指定 A 和 E 都用紅色，仍能只用這三色嗎？證明你的結論。",
+      "If A and E must both be red, can the same three colours still work? Prove your conclusion."
+    ],
+    "hint": [
+      "由 A 的顏色推到 B 和 C，再看 D 可以用哪些顏色。",
+      "Use the colour of A to reason about B and C, then examine the options for D."
+    ]
+  },
+  {
+    "id": "G5-8.1-P-07",
+    "parent": null,
+    "unit": "9.4",
+    "type": "practice",
+    "prompt": [
+      "七項校內選修考核的模擬報名表以學生編號表示。A(1,2,3) B(1,4,5) C(1,6,7) D(2,5,7) E(2,6,8) F(3,4,9) G(3,6,10)。每項佔一整節，試室與監考人手足夠，同一學生不可同節應考兩項。畫衝突圖，找出最少節數，交時間表並逐名核對。為甚麼只看一人最多報了幾項未必足夠？",
+      "Seven school assessments have simulated enrolments by pupil ID. A(1,2,3) B(1,4,5) C(1,6,7) D(2,5,7) E(2,6,8) F(3,4,9) G(3,6,10). Each takes a whole period. Rooms and staff are sufficient. No pupil can take two assessments at once. Draw the conflict graph, minimise the number of periods, give a timetable and check it pupil by pupil. Why might the largest individual course load be an insufficient guide?"
+    ],
+    "hint": [
+      "把同一學生的所有考核兩兩連起來。不同學生可能造成同一對衝突。",
+      "Connect every pair of exams taken by one pupil. Two pupils may create the same conflict."
+    ]
+  },
+  {
+    "id": "G5-8.1-J-01",
+    "parent": null,
+    "unit": "9.4",
+    "type": "comprehensive",
+    "prompt": [
+      "校園導賞組要沿所有模擬步道至少走一次，記錄每段標記。步道雙向，所有重走距離都計入總長。AB4 表示 A 到 B 長 4 個單位，每單位 10 米。完整清單為 AB4 BC5 CD3 EF5 FG3 GH6 IJ4 JK4 KL5 AE6 BF4 CG5 DH4 EI3 FJ6 GK4 HL5 BM2 CM4 FM3 GM2 AF6 DG5 EJ5 GL6。可把 A 至 D、E 至 H、I 至 L 依次畫成三排，每排四點，M 放在 B、C、F、G 圍成的格內。以清單為準。模型一須從 A 出發並回到 A。模型二可自選不同起終點，不計接送。分別求最短巡查路線，交邊清單、重走證明及可重跑的 Python 核查。若異地收隊需額外接送，找出甚麼距離會改變選擇。撰寫中英文示範報告，說明數據限制。",
+      "School guides must inspect the markers on every simulated path at least once. Paths work both ways and all repeated distance counts. AB4 means 4 units from A to B, with 10 metres per unit. The full list is AB4 BC5 CD3 EF5 FG3 GH6 IJ4 JK4 KL5 AE6 BF4 CG5 DH4 EI3 FJ6 GK4 HL5 BM2 CM4 FM3 GM2 AF6 DG5 EJ5 GL6. Sketch A to D, E to H and I to L as three rows of four, with M in the cell bounded by B, C, F and G. Use the listed lengths. Model one starts and finishes at A. Model two chooses distinct endpoints freely with no transfers. Find the shortest inspection walk in each case, with an edge list, proof of the extra distance and a reproducible Python check. What extra transfer distance for ending elsewhere would change your choice? Submit reports in Chinese and English and discuss data limitations."
+    ],
+    "hint": [
+      "先把每段長度只計一次。重走一段路會改變哪兩點的奇偶性？若用一整條連續路徑，內部各點呢？",
+      "Count each length once first. Which two degree parities change when an edge is repeated? What happens at interior vertices if an entire path is repeated?"
+    ]
+  }
+]

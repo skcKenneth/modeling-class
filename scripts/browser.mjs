@@ -223,6 +223,18 @@ if(process.env.FULL){
     if(m==='lab')assert(await page.isVisible('#run'),id)
     if(m==='present'){
      assert(await page.isVisible('#number'),id)
+     if(id==='9.4'){
+      await page.waitForFunction(()=>typeof document.querySelector('#present [data-network]')?.onclick==='function')
+      await page.locator('#present [data-network]').click()
+      const network=page.locator('#dispatch')
+      assert(await network.isVisible())
+      assert(await network.evaluate(d=>d.scrollWidth<=d.clientWidth+1))
+      for(const k of 'BEF')await network.locator('[data-pick="'+k+'"]').click()
+      assert.match(await network.locator('[data-calc]').textContent(),/5 min/)
+      assert.match(await network.locator('[data-limit]').textContent(),/= 1$/)
+      await network.locator('[data-clear]').click()
+      await network.locator('[data-close]').click()
+     }
      if(width===1366){
       await page.waitForFunction(()=>typeof document.querySelector('#play')?.onclick==='function')
       const result=await page.evaluate(()=>{

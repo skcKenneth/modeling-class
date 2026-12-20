@@ -50,7 +50,7 @@ def build(uid, unit, heading, title, write_lesson):
     doc.metadata.modeling = dict(kind='tutorial', exercise=uid, unit=unit, palettes=palettes, swatches=swatches)
 
     def md(key, zh, en, section=None):
-        if key == 'exercise' and uid.startswith('G5-7.'):
+        if key == 'exercise' and uid.startswith(('G5-7.', 'G5-8.')):
             zh += ' 下方的 def 用來定義函數。pass 只是留空，請換成自己的步驟，保留行首縮排。寫完後另開一格呼叫函數驗算。'
             en += ' Below, def defines a function. Replace each pass placeholder with your steps, keeping the indentation. Call the function in a new cell to test it.'
         assert re.search('[一-鿿]', zh) and re.search('[a-zA-Z]', en)
@@ -79,7 +79,7 @@ def build(uid, unit, heading, title, write_lesson):
 
     write_lesson(md, code)
     # Keep the independent task usable after extracting the notebook by itself.
-    if uid.startswith(('G5-5.', 'G5-6.', 'G5-7.')):
+    if uid.startswith(('G5-5.', 'G5-6.', 'G5-7.', 'G5-8.')):
         section = uid.split('-')[1]
         bank = ROOT / 'src/data/practice' / f'G-{section}.json'
         rows = json.loads(bank.read_text(encoding='utf-8'))
@@ -4369,7 +4369,235 @@ def describe_breakpoints(results):
                "Give optimal plans and values by segment, checks on both sides of each transition and resource prices with their ranges.")
 
 
+def staffing(md, code):
+    md("intro", "音樂會要安排門口 D、燈光 L 和音響 S 各一人。安可做 D 或 L，彬只會 D，晴可做 S。每人只可做一項。",
+       "One concert needs a person each for door D, lights L and sound S. Ann can do D or L, Bo only D, and Ching S. Give each person at most one job.")
+    md("hook", "若安先選門口，彬還有甚麼選擇？如果全隊要上崗，第一個決定應怎樣改？",
+       "If Ann takes the door first, what can Bo do? Reconsider the first decision to get everyone working.",
+       "## 1　留意選擇較少的人 · Find the least flexible person")
+    code('prediction','''my_guess = ""''')
+    md("explore", "用 access 改燈光資格。0 表示無人會做，1 表示只有安會，2 表示安和彬都會。字串的第一個字母是首選，減號表示休息。",
+       "Change lighting access. At 0 nobody qualifies, at 1 only Ann and at 2 both Ann and Bo. Each string begins with the preferred job. A dash means a break.",
+       "## 2　只改一種資格 · Change one qualification")
+    code('inputs','''access = 1
+if access not in (0,1,2):
+    raise ValueError("請用 0、1 或 2。Use 0, 1 or 2.")
+choices = ["DL" if access >= 1 else "D", "DL" if access == 2 else "D", "S"]
+print(choices)''')
+    md("theory", "product 逐人各選一項，列出所有組合。去掉休息者後，若清單長度等於集合大小，便沒有重複崗位。",
+       "The product chooses one option per person. Exclude breaks. If the list and its set have equal size, no job is repeated.",
+       "## 3　排除撞位 · Exclude conflicts")
+    code('model','''from itertools import product
+groups = [[],[],[],[]]
+for plan in product(*(jobs+"-" for jobs in choices)):
+    taken = [x for x in plan if x != "-"]
+    if len(taken) == len(set(taken)):
+        groups[len(taken)].append("".join(plan))
+counts = [len(g) for g in groups]
+best = max(i for i in range(4) if groups[i])
+print(counts)
+print(groups[best])''')
+    md("proof", "每個可行分配恰好對應一個三字串，枚舉不會漏掉任何分配。可上崗人數亦不會超過全隊能做的崗位總數。在這三個小例子，能否達到這個上界？",
+       "Each feasible assignment has exactly one three-character code, so enumeration is exhaustive. The number working cannot exceed the number of distinct jobs anyone can do. Is that bound attained here?",
+       "## 4　把結果與上界對照 · Compare with an upper bound")
+    code('check','''bound = len(set("".join(choices)))
+print(best,bound)
+assert best == bound''')
+    md("example", "柱高是安排的種數。頂端人數相同時，為甚麼排班仍可不同？逐人說明安改選燈光的影響。",
+       "Bars count assignments. Why can schedules differ at the same maximum headcount? Trace the effect of moving Ann to lights.",
+       "## 5　讀出可選安排 · Count alternatives")
+    code('plot-work','''fig,ax = plt.subplots(figsize=(7.4,3.7),dpi=125,layout="constrained")
+ax.bar(range(4),counts,color=[accent if i==best else ink for i in range(4)])
+ax.set(xlabel="People working",ylabel="Feasible assignments",xticks=range(4))
+ax.set_ylim(0,max(counts)+1)
+plt.show()
+plt.close(fig)''')
+    md("exercise", "換回開放日資格表。先比較上崗人數，再比較首選數。可逐人處理並保留已用崗位集合，避免直接展開巨大乘積。",
+       "Return to the open day. Compare staffed positions before first choices. Process one person at a time and track occupied jobs to avoid a huge product.",
+       "## 6　擴展到開放日 · Scale up to the open day")
+    code('trial-work','''def update_options(states, person, eligible):
+    pass''')
+    fit_report(md, code, "G5-8.1-P-01", "8.1", "交兩份資格表的最佳方案、是否唯一的證據和沒有重複上崗的核查。",
+               "Submit best plans for both tables, evidence on uniqueness and a check that nobody works twice.")
+
+
+def postwalk(md, code):
+    md("intro", "倉庫 A 通往 B 和 C，兩段分別長 1 及 2。另有 B–C 短廊和 B–C 外廊，長度分別是 link 及 6。巡查員要走遍四條走廊，回到 A。",
+       "A depot A connects to B and C by corridors of lengths 1 and 2. Two more corridors run from B to C, of lengths link and 6. Inspect all four and return to A.")
+    md("hook", "去到一個站就要再離開。哪兩個站的出入口數量配不成對？",
+       "Each arrival needs a departure. Which two stops have an unpaired corridor?",
+       "## 1　出入配對 · Pair arrivals and departures")
+    code('prediction','''my_guess = ""''')
+    md("explore", "把四條走廊當四個不同的編號。改動 link，記下只走一次的總長。",
+       "Give the four corridors distinct IDs. Vary link and record their total length for one traversal each.",
+       "## 2　先計必走距離 · Find the unavoidable distance")
+    code('inputs','''link = 5
+if link not in (2,3,5):
+    raise ValueError("選 2、3 或 5。Choose 2, 3 or 5.")
+length = {"AB":1,"AC":2,"BC1":link,"BC2":6}
+base = sum(length.values())
+print(base)''')
+    md("theory", "B 和 C 的度數都是 3。重走 B 到 C 的一條路，兩個端點各多一次，中途的站各多兩次。比較直走兩廊和經 A 的路。",
+       "B and C each have degree 3. Repeating a path between them adds one incidence at each end and two at internal stops. Compare both direct corridors with the detour via A.",
+       "## 3　修補奇度點 · Pair the odd vertices")
+    code('model','''extra = [length["BC1"],length["BC2"],length["AB"]+length["AC"]]
+closed = base + min(extra)
+print(extra)
+print(closed)''')
+    md("proof", "閉合巡查的重走部分只有 B、C 為奇度。每個連通部分的奇度點數必為偶數，所以兩者必在同一部分。重走至少包含一條 B 到 C 的路。加最短的一條已使所有度數為偶數，且圖連通。",
+       "Only B and C have odd degree among the repeated edges. Every component has an even number of odd vertices, so they lie together. Repeats must contain a B–C path. Adding a shortest such path gives a connected graph with even degrees.",
+       "## 4　證明下界可達 · Attain the lower bound")
+    code('check','''# A-B-C-B-C-A or A-B-C-B-A-C-A
+steps = ["AB","BC1","BC2"] + (["BC1"] if link<=3 else ["AB","AC"]) + ["AC"]
+assert set(steps) == set(length)
+stop = "A"
+for key in steps:
+    u,v = key[:2]
+    assert stop in (u,v)
+    stop = v if stop == u else u
+assert stop=="A"
+print(sum(length[k] for k in steps))
+assert sum(length[k] for k in steps) == closed''')
+    md("example", "比較三種補法。link 等於 3 時有幾條同樣短的補路？路線方向相反應否分開計？",
+       "Compare the three repairs. At link equal to 3 how many shortest repairs tie? Should reversing a route count separately?",
+       "## 5　相同成本的不同走法 · Equal costs, different routes")
+    code('plot-work','''fig,ax = plt.subplots(figsize=(7.4,3.7),dpi=125,layout="constrained")
+ax.barh(["BC1","BC2","Via A"],[base]*3,color=ink,label="Required")
+ax.barh(["BC1","BC2","Via A"],extra,left=base,color=accent,label="Repeated")
+ax.set(xlabel="Closed walk length",xlim=(0,base+8))
+ax.legend(frameon=False,bbox_to_anchor=(1,1))
+plt.show()
+plt.close(fig)''')
+    md("exercise", "校園步道有更多奇度點。把經過的邊逐條核對，開放路線另記兩端。說明接送距離何時改變選擇。",
+       "On the larger campus, check the edge sequence and record the two endpoints for an open route. Explain how transfers affect the choice.",
+       "## 6　巡查計劃 · Inspection plan")
+    code('trial-work','''def audit_walk(required_edges, itinerary):
+    pass''')
+    fit_report(md, code, "G5-8.1-J-01", "8.1", "交可核算的路線、重走距離下界及接送成本的敏感度比較。",
+               "Provide auditable routes, a lower bound for repeats and sensitivity to transfer costs.")
+
+
+def crossstop(md, code):
+    md("intro", "兩條行人道連接 P–Q 和 R–S，在紙上交叉。另一條小徑連 Q–R。每走完一段計一步，其中各段長度不必相等。",
+       "Paths P–Q and R–S cross on a map. A side path joins Q–R. Count one step per segment, regardless of length.")
+    md("hook", "若 P 跟 S 在圖上很接近，能否抄近路？一條架空橋會改變答案嗎？",
+       "If P and S look close on paper, can we take a shortcut? Would an overpass change the answer?",
+       "## 1　先畫交叉位置 · Sketch the crossing")
+    code('prediction','''my_guess = ""''')
+    md("explore", "bridge 取 0 或 2 時兩條路分層，取 1 時交叉處有出口 X。取 2 時還要封閉 Q–R。先猜 P 到 S 最少走幾段。",
+       "With bridge 0 or 2 the paths are on separate levels. With 1 a junction X connects them. At 2 also close Q–R. Predict the least number of segments from P to S.",
+       "## 2　改變可達性 · Change connectivity")
+    code('inputs','''bridge = 0
+if bridge not in (0,1,2):
+    raise ValueError("請用 0、1 或 2。Use 0, 1 or 2.")
+edges = [["PQ","RS","QR"],["PX","XQ","RX","XS","QR"],["PQ","RS"]][bridge]
+print(edges)''')
+    md("theory", "把一步能到的站放在第一層，兩步才新到的放在第二層。集合 seen 儲存已到過的站，每次只擴展最新的一層。",
+       "Put neighbours in layer one and new stops reached in two steps in layer two. Keep visited stops in the set seen. Expand only the latest layer.",
+       "## 3　逐層搜尋 · Search by layers")
+    code('model','''seen = {"P"}
+layers = [seen.copy()]
+while True:
+    new = set()
+    for edge in edges:
+        if set(edge) & layers[-1]:
+            new.update(edge)
+    new -= seen
+    if not new:
+        break
+    layers.append(new)
+    seen.update(new)
+distance = {k:i for i,group in enumerate(layers) for k in group}
+print([sorted(x) for x in layers])
+print(distance.get("S","unreachable"))''')
+    md("proof", "從第 k 層多走一段最多抵達第 k+1 層。反過來，每個新站都跟上一層相鄰，所以真的有這麼短的路。若停止時 S 從未出現，它跟 P 分屬不同的連通部分。",
+       "One step from layer k reaches at most layer k+1. Conversely each new stop has a neighbour in the preceding layer, giving a path of that length. If S never appears it is in a different component from P.",
+       "## 4　驗證各層 · Verify the layers")
+    code('check','''for u,v in edges:
+    assert (u in seen)==(v in seen)
+    if u in seen:
+        assert abs(distance[u]-distance[v])<=1
+print(len(seen))''')
+    md("example", "站旁的數字是從 P 出發要走的最少段數，問號表示走不到。比較過街口與分層通道在圖上的差別。",
+       "Labels give the fewest segments from P. A question mark means unreachable. Compare the junction and the overpass on this drawing.",
+       "## 5　看站點標記 · Read the marked stops")
+    code('plot-work','''fig,ax = plt.subplots(figsize=(7.4,3.7),dpi=125,layout="constrained")
+xy = {"P":(0,2),"Q":(4,0),"R":(0,0),"S":(4,2),"X":(2,1)}
+for u,v in edges:
+    ax.plot(*zip(xy[u],xy[v]),color=ink,zorder=1)
+for k in sorted(set("".join(edges))):
+    x,y=xy[k]
+    ax.scatter(x,y,s=125,color=accent,edgecolor=ink,zorder=2)
+    ax.annotate(k+" "+str(distance.get(k,"?")),(x,y),xytext=(10,-15 if k in "RQ" else 6),textcoords="offset points",bbox=dict(facecolor="white",edgecolor="none",pad=.6))
+ax.set(xlim=(-.4,4.8),ylim=(-.35,2.45),xlabel="East",ylabel="North")
+plt.show()
+plt.close(fig)''')
+    md("exercise", "換成校車服務。列出每條線相鄰兩站，再對照網頁的線路開關。逐項區分相鄰、可達和轉線。",
+       "Switch to the shuttle services. List consecutive stops and check them against the route toggles. Distinguish adjacency, reachability and a change of service.",
+       "## 6　三條校車線 · Three shuttles")
+    code('trial-work','''def neighbours(stops, services):
+    pass''')
+    fit_report(md, code, "G5-8.2-P-01", "8.2", "交一張可核查的圖和各小題記錄。寫明交叉點在現實中代表甚麼。",
+               "Submit a checkable graph and records for each part. State what each crossing represents in practice.")
+
+
+def handpairs(md, code):
+    md("intro", "三間小店 X、Y、Z 的每次交易各由兩店記帳。X 和 Y 有若干筆交易，Y 和 Z 只有一筆。",
+       "Shops X, Y and Z each log their side of a trade. X and Y trade several times or once. Y and Z trade once.")
+    md("hook", "Y 認識的交易夥伴增加了嗎？帳簿的行數會怎樣變？",
+       "Does Y gain new partners? How does the number of log entries change?",
+       "## 1　認人還是數次數？ · Partners or trades?")
+    code('prediction','''my_guess = ""''')
+    md("explore", "repeat 控制 X 和 Y 交易的次數。先保留所有記錄，再把完全相同的一對店合併。",
+       "Set repeat to the number of X–Y trades. Keep every record first, then collapse repeated pairs.",
+       "## 2　由逐筆紀錄開始 · Start with individual trades")
+    code('inputs','''repeat = 1
+if repeat not in (1,2,3):
+    raise ValueError("試 1、2 或 3。Try 1, 2 or 3.")
+trades = ["XY"]*repeat+["YZ"]
+print(trades)''')
+    md("theory", "把每對伙伴排成字母次序，確保 XY 和 YX 算同一對。分別數每間店參與的交易和不同的交易夥伴。",
+       "Sort each pair so XY and YX count as the same pair. For each shop count all trades and then distinct partners.",
+       "## 3　選擇計數單位 · Choose the counting unit")
+    code('model','''pairs = set("".join(sorted(t)) for t in trades)
+def counts(rows):
+    return [sum(shop in t for t in rows) for shop in "XYZ"]
+transactions = counts(trades)
+partners = counts(pairs)
+print(transactions)
+print(partners)''')
+    md("proof", "每一筆交易都牽涉兩間不同的店，總記帳數等於交易筆數的兩倍。合併後同樣成立，但乘二前要改用不同配對的數目。",
+       "Each trade involves two distinct shops, so total entries equal twice the number of trades. After collapsing repeats the same argument counts distinct pairs twice.",
+       "## 4　每條邊的兩端 · Count both ends")
+    code('check','''assert all(len(set(t))==2 for t in trades)
+assert sum(transactions)==2*len(trades)
+assert sum(partners)==2*len(pairs)
+print(sum(transactions),sum(partners))''')
+    md("example", "試加一筆重複交易。圖上哪些柱會改變？能否從總數判斷是哪兩間店增加了交易？",
+       "Add a repeated trade. Which bars change? Can the total alone identify which two shops traded again?",
+       "## 5　讀兩種度數 · Compare two degree counts")
+    code('plot-work','''fig,ax = plt.subplots(figsize=(7.4,3.7),dpi=125,layout="constrained")
+ax.bar([i-.18 for i in range(3)],transactions,width=.36,color=ink,label="Trades")
+ax.bar([i+.18 for i in range(3)],partners,width=.36,color=accent,edgecolor=ink,label="Partners")
+ax.set_xticks(range(3),list("XYZ"))
+ax.set(xlabel="Shop",ylabel="Count",yticks=range(6),ylim=(0,5))
+ax.legend(frameon=False,bbox_to_anchor=(1,1))
+plt.show()
+plt.close(fig)''')
+    md("exercise", "回到交流會。先說明是否容許重複，再檢查每人的數目。用極端的數字測試偶數條件是否足夠。",
+       "Return to the exchange event. Specify the repetition rule and check each person. Test whether an even total is enough with an extreme sequence.",
+       "## 6　由記錄反推配對 · Recover pairs from counts")
+    code('trial-work','''def check_pairs(records, proposed_pairs, allowed_repeats):
+    pass''')
+    fit_report(md, code, "G5-8.2-P-03", "8.2", "交兩種規則的配對表、逐人驗算和推翻錯誤判準的反例。",
+               "Give pair lists under both rules, checks by person and a counterexample to an incorrect criterion.")
+
+
 LABS = {
+    "G5-8.1-P-01": ("9.4", "先到先得會漏掉誰？", "Who loses out under first come, first served?", staffing),
+    "G5-8.1-J-01": ("9.4", "巡查需要折返多遠？", "How far must the inspector backtrack?", postwalk),
+    "G5-8.2-P-01": ("9.4", "交叉點能否轉線？", "Can we change at a crossing?", crossstop),
+    "G5-8.2-P-03": ("9.4", "一次交流，兩筆記錄", "One exchange, two records", handpairs),
     "G5-7.4-P-01": ("9.2", "先用盡哪一種資源？", "Which resource runs out first?", pivotstep),
     "G5-7.5-P-02": ("9.5", "多一個工時值多少？", "What is an extra hour worth?", pricebreak),
     "G5-7.1-P-01": ("9.1", "只揀單價最高的款式？", "Should we make only the highest earner?", batchmix),

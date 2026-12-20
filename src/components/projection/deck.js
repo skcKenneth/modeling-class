@@ -1,4 +1,5 @@
 import diagrams from './index.mjs'
+import { dispatchLab } from './network.js'
 
 export function classroom(root, go) {
  const get=q=>root.querySelector(q)
@@ -7,6 +8,7 @@ export function classroom(root, go) {
  const figure=get('.diagram'), svg=get('.scene'), scrub=get('#timeline'), play=get('#play')
  const board=get('.board'),writing=get('.writing'),pen=get('#pen'),undo=get('#undo'),mask=get('#mask')
  const demo=diagrams[root.dataset.unit]
+ if(get('#dispatch')) dispatchLab(root,()=>stop())
  const first=slides.findIndex(s=>s.dataset.key==='0')
  const reduce=matchMedia('(prefers-reduced-motion: reduce)')
  let index=0, time=0, raf, auto=false, following=false, stroke=null, visible=true
@@ -164,6 +166,7 @@ export function classroom(root, go) {
  new ResizeObserver(paint).observe(board)
  document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()})
  document.addEventListener('keydown',e=>{
+   if(document.querySelector('#dispatch[open]'))return
    if(root.hidden||e.ctrlKey||e.altKey||e.metaKey||/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))return
    if(e.key.toLowerCase()==='p')pen.click()
    if(e.key.toLowerCase()==='r'&&!figure.hidden)start(true)

@@ -1,6 +1,7 @@
 ---
 import Shell from '../../../components/Shell.astro'
 import Pair from '../../../components/Pair.astro'
+import {shuttleMap} from '../../../lib/shuttle.mjs'
 import {url} from '../../../lib/course.mjs'
 import {byUnit,unitPath} from '../../../lib/foundation.mjs'
 import {groups,kinds,practiceUnit} from '../../../lib/practice.mjs'
@@ -28,6 +29,7 @@ const lesson=byUnit[t.unit]
 {entries.map(p=><section id={p.id} data-entry={p.id}>
 <h2>{p.id===t.id?'題目 · Problem':p.id.slice(t.id.length+1)} <small>{p.id}</small></h2>
 <Pair pair={p.prompt}/>
+{p.id==='G5-8.2-P-01'&&<Fragment set:html={shuttleMap()}/>}
 <label>初稿 · First attempt<textarea rows="4" data-field="first"></textarea></label>
 {p.holdout&&<details class="observations">
  <summary>記下預測後，揭開實際值 · Reveal observations after predicting</summary>
