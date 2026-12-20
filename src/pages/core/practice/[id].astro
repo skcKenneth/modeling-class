@@ -22,7 +22,17 @@ const activity=t.id.startsWith('G5-11.2-')?({'P-07':'lag','P-08':'floor','J-04':
  t.id.startsWith('G5-11.6-')?(Number(t.id.slice(-2))<=24?'area':'branch'):
  t.id.startsWith('G5-11.3-P-01')?'brake':t.id.startsWith('G5-11.4-')||t.id.startsWith('G5-11.1-P-07')?'field':
  t.id.startsWith('G5-11.3-J-01')?'mix':t.id.startsWith('G5-11.3-J-02')?'flow':'rate'
+const portrait={
+ 'G5-12.1':['saddle','saddle','saddle','still','orbit','orbit','still','axes','spiral'],
+ 'G5-12.2':['compete','spiral','compete','compete','compete','cycle','saddle'],
+ 'G5-12.3':['','cycle','cycle','cycle','saddle']
+}[t.id.split('-P-')[0]]?.[Number(t.id.slice(-2))-1] || (['G5-12.1-J-01','G5-12.3-J-02'].includes(t.id)?'cycle':'')
 const umap={
+ 'G5-12.1-J-01':['610','https://www.comap.org/membership/member-resources/item/whales-and-krill-a-mathematical-model-umap','簡介 · Overview'],
+ 'G5-12.2-J-01':['332 / 333','https://files.eric.ed.gov/fulltext/ED218085.pdf','閱讀 · Reading'],
+ 'G5-12.2-J-02':['304 / 305','https://files.eric.ed.gov/fulltext/ED218123.pdf#page=20','閱讀 · Reading'],
+ 'G5-12.2-J-03':['520','https://www.comap.org/membership/member-resources/item/random-walks-an-introduction-to-stochastic-processes-umap','簡介 · Overview'],
+ 'G5-12.3-J-01':['553','https://faculty.weber.edu/aghoreishi/Math3550_f14/553-Graphical%20Analysis%20of%20Some%20Difference%20Equations%20in%20Biology.pdf','閱讀 · Reading'],
  'G5-11.2-J-02':['70','https://comap.org/membership/member-resources/item/selection-in-genetics-umap','簡介 · Overview'],
  'G5-11.2-J-03':['73','https://files.eric.ed.gov/fulltext/ED214784.pdf#page=27','閱讀 · Reading'],
  'G5-11.2-J-04':['74','https://files.eric.ed.gov/fulltext/ED214784.pdf#page=51','閱讀 · Reading'],
@@ -41,9 +51,13 @@ const umap={
 <div class="crumb"><a href={url('core/practice/')}>← 課本改編題 · Textbook practice</a>
 <a href={practiceUnit(t.unit)}>{t.unit}　同課練習 · Related problems</a></div>
 <div class="eyebrow">{t.id.startsWith('G')?'GIORDANO':'姜 · JIANG'}　/　{kinds[t.type]}
-{(dynamics||t.id.startsWith('G5-8.')||t.id.startsWith('G5-9.')||t.id.startsWith('G5-10.'))&&(/^(?:G5-8\.5-|G5-10\.[245]-|G5-11\.2-)/.test(t.id)?'　/　延伸 · Extension':'　/　必修 · Core')}</div>
+{(/^G5-(?:[89]|10|11|12)\./.test(t.id))&&(/^G5-(?:8\.5|10\.[245]|11\.2|12\.[24])-/.test(t.id)?'　/　延伸 · Extension':'　/　必修 · Core')}</div>
 <h1>{t.id}<small><a href={unitPath(t.unit)}>{t.unit}　{lesson.title.join(' · ')} ↗</a></small></h1>
 {demo&&<p><a data-sketch href={url('core/sketch.html')+'?lab='+demo} target="_blank" rel="noopener">{t.notebook?'先畫再驗 · Sketch and test':'試一個相關例子 · Try a related example'}　{demo} ↗</a></p>}
+{portrait&&<p><a data-phase href={url('core/phase.html')+'?model='+portrait} target="_blank" rel="noopener">相圖實驗 · Phase plane lab ↗</a><br/>
+改動示範的起點，對照兩條軌跡。回到本題時，哪些判斷要按方程重新檢查？<br/>
+<span lang="en">Change the starting point and compare two paths in the demo. Which conclusions need checking again for the equations here?</span></p>}
+{t.id==='G5-12.3-J-02'&&<p><a href="https://pubmed.ncbi.nlm.nih.gov/17747032/" target="_blank" rel="noopener">May 等人的原文摘要 · Abstract by May et al. ↗</a></p>}
 {dynamics&&!demo&&<p><a href={url('core/dynamics.html')+'#'+activity} target="_blank" rel="noopener">連續變化互動示範 · Explore a related model ↗</a></p>}
 {t.id==='G5-11.2-J-01'&&<p><a href="https://doi.org/10.1080/0020739810120607" target="_blank" rel="noopener">原書延伸閱讀 · Further reading ↗</a><br/>本題另用模擬展板資料。<br/><span lang="en">The new project uses simulated display data.</span></p>}
 {umap&&<p><a target="_blank" rel="noopener" href={umap[1]}>UMAP {umap[0]}　{umap[2]} ↗</a><br/>

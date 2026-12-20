@@ -1,0 +1,198 @@
+[
+  {
+    "id": "G5-12.1-P-01",
+    "parent": null,
+    "unit": "10.5",
+    "type": "practice",
+    "prompt": [
+      "顯示器上兩個有符號的讀數為 $x=-3e^{2t},\\ y=3e^{2t}$。檢查能否滿足 $x'=-2y,\\ y'=-2x$。標出 $t=0$ 時的位置和速度箭頭，說明軌跡覆蓋整條直線還是其中一段。",
+      "Two signed readings on a display are $x=-3e^{2t},\\ y=3e^{2t}$. Test them against $x'=-2y,\\ y'=-2x$. Mark the position and velocity arrow at $t=0$. Does the path cover a whole line or part of it?"
+    ],
+    "hint": [
+      "驗完第一條等式，再把另一個讀數代入第二條。想想指數能否取零或負值。",
+      "After checking the first equation, use the other reading in the second. Can an exponential ever vanish or turn negative?"
+    ]
+  },
+  {
+    "id": "G5-12.1-P-02",
+    "parent": null,
+    "unit": "10.5",
+    "type": "practice",
+    "prompt": [
+      "檢驗 $x=-2+3e^{2t},\\ y=-4+3e^{2t}+2e^{-2t}$ 是否滿足 $x'=2x+4,\\ y'=4x-2y$。找出 $y$ 在全部實數時間的最低點，說明只看 $t\\ge0$ 會漏掉甚麼。",
+      "Test $x=-2+3e^{2t},\\ y=-4+3e^{2t}+2e^{-2t}$ against $x'=2x+4,\\ y'=4x-2y$. Locate the minimum of $y$ over all real times. What does observing only $t\\ge0$ miss?"
+    ],
+    "hint": [
+      "先按指數增長、指數衰減和常數把項分組。求出斜率變號的時刻。",
+      "Group the growing, decaying and constant terms separately. Locate the change in slope sign."
+    ]
+  },
+  {
+    "id": "G5-12.1-P-03",
+    "parent": null,
+    "unit": "10.5",
+    "type": "practice",
+    "prompt": [
+      "對 $x'=3y^2,\\ y'=\\tfrac32 y$，檢查候選讀數 $x=3+4e^{3t},\\ y=2e^{3t/2}$。消去時間，標出可到達的部分及時間增加的方向。若把 $y$ 的符號反轉，仍是解嗎？",
+      "For $x'=3y^2,\\ y'=\\tfrac32 y$, check the candidate readings $x=3+4e^{3t},\\ y=2e^{3t/2}$. Eliminate time and mark the reachable part and direction of increasing time. Does reversing the sign of $y$ also give a solution?"
+    ],
+    "hint": [
+      "比較 $x'$ 和 $(y^2)'$。再想想平方時會遺失哪一項資料。",
+      "Compare $x'$ with $(y^2)'$. What information does squaring discard?"
+    ]
+  },
+  {
+    "id": "G5-12.1-P-04",
+    "parent": null,
+    "unit": "10.5",
+    "type": "practice",
+    "prompt": [
+      "取任意實數 $a$。設 $u=2at,\\ T=(e^u-e^{-u})/(e^u+e^{-u}),\\ S=2/(e^u+e^{-u})$。一位同學說 $x=aT,\\ y=aS$ 滿足 $x'=2y^2,\\ y'=2xy$。由定義驗證，若有錯則只改一個符號修復，並解釋為何只測 $t=0$ 不足夠。再用半徑覆核。",
+      "Take any real $a$. Set $u=2at,\\ T=(e^u-e^{-u})/(e^u+e^{-u}),\\ S=2/(e^u+e^{-u})$. A classmate says $x=aT,\\ y=aS$ solves $x'=2y^2,\\ y'=2xy$. Check from the definitions, repair one sign if needed and explain why testing only $t=0$ is insufficient. Cross-check with the radius."
+    ],
+    "hint": [
+      "先對 $u$ 求商的導數，再乘 $du/dt$。可用半徑的變化交叉檢查。",
+      "Use the quotient rule in $u$, then multiply by $du/dt$. The changing radius offers a cross-check."
+    ]
+  },
+  {
+    "id": "G5-12.1-P-05",
+    "parent": null,
+    "unit": "10.5",
+    "type": "practice",
+    "prompt": [
+      "模擬搖桿誤差滿足 $x'=3y,\\ y'=-4x$。找出所有平衡點並分類。由 $(3,0)$ 出發時向哪裏轉？證明起點愈近，整段軌跡也能保持愈近，再判斷誤差會否自行消失。",
+      "Simulated joystick errors satisfy $x'=3y,\\ y'=-4x$. Find and classify all equilibria. Which way does motion from $(3,0)$ turn? Prove that starting close keeps the whole path close. Will the error fade away?"
+    ],
+    "hint": [
+      "把兩個平方加權，使其導數中的兩項相消。",
+      "Weight the two squares so the two derivative terms cancel."
+    ]
+  },
+  {
+    "id": "G5-12.1-P-06",
+    "parent": null,
+    "unit": "10.5",
+    "type": "practice",
+    "prompt": [
+      "繪圖筆滿足 $x'=-2(y+2),\\ y'=2(x-1)$。找出所有平衡點並分類。若由 $(3,-2)$ 出發，給出轉向、軌跡及首次回到起點的時刻。",
+      "A plotter pen follows $x'=-2(y+2),\\ y'=2(x-1)$. Find and classify all equilibria. Starting at $(3,-2)$, determine the direction, path and first return time."
+    ],
+    "hint": [
+      "由平衡點量度位移。試把位移寫成同一角度的正弦與餘弦。",
+      "Measure displacements from equilibrium. Try the sine and cosine of a common angle."
+    ]
+  },
+  {
+    "id": "G5-12.1-P-07",
+    "parent": null,
+    "unit": "10.5",
+    "type": "practice",
+    "prompt": [
+      "給定 $x'=-y(y-2),\\ y'=(x-1)(y-2)$。找出所有平衡點並逐類判斷穩定性。討論以 $(1,0)$ 為圓心的圓與靜止線相切時的接觸點。可使用極角公式 $\\theta'=(u v'-v u')/(u^2+v^2)$，其中 $u=x-1,\\ v=y$ 且分母非零。",
+      "For $x'=-y(y-2),\\ y'=(x-1)(y-2)$, find and classify all equilibria. Include the contact point where a circle centred at $(1,0)$ touches the line of still points. You may use the polar angle formula $\\theta'=(u v'-v u')/(u^2+v^2)$ for $u=x-1,\\ v=y$ with nonzero denominator."
+    ],
+    "hint": [
+      "先列出公共因子等於零的整個集合。再查離開靜止線的垂直距離如何變化。切點附近可沿相切的圓追蹤一個起點。",
+      "Keep the entire zero set of the common factor. Track the vertical offset from the line. Near contact, follow one point on the tangent circle."
+    ]
+  },
+  {
+    "id": "G5-12.1-P-08",
+    "parent": null,
+    "unit": "10.5",
+    "type": "practice",
+    "prompt": [
+      "對 $x'=2/y,\\ y'=2/x$，寫出定義域，找出並分類所有平衡點。從 $(2,1)$ 與 $(2,-1)$ 出發，求軌跡、向前的時間範圍和方向。能否因為畫出的兩條線相交，就把交點視為可到達的狀態？",
+      "For $x'=2/y,\\ y'=2/x$, give the domain and find and classify every equilibrium. From $(2,1)$ and $(2,-1)$ find each path, forward time interval and direction. Does the intersection of their extended lines represent a reachable state?"
+    ],
+    "hint": [
+      "分別求乘積和比值的導數。不要把兩個分母同時消去後忘記原來的限制。",
+      "Differentiate both product and ratio. Keep the original restrictions when clearing the denominators."
+    ]
+  },
+  {
+    "id": "G5-12.1-P-09",
+    "parent": null,
+    "unit": "10.5",
+    "type": "practice",
+    "prompt": [
+      "每小題都找出平衡點，畫出至少三條不同軌跡，標出時間增加的方向，並以距離或反例把平衡點分為漸近穩定、穩定但非漸近穩定或不穩定。可自行補充坐標軸上的特殊解。",
+      "For each part locate all equilibria and sketch at least three different trajectories with forward arrows. Use a bound or a counterexample to classify each equilibrium as asymptotically stable, stable without asymptotic stability or unstable. Include special axis solutions where useful."
+    ],
+    "hint": [
+      "先找速度等於零的位置。把該點移到原點，選取方向明顯的初值。",
+      "Locate zero velocity first. Shift that point to the origin and choose starts with easily interpreted directions."
+    ]
+  },
+  {
+    "id": "G5-12.1-P-09-a",
+    "parent": "G5-12.1-P-09",
+    "unit": "10.5",
+    "type": "practice",
+    "prompt": [
+      "取 $x'=2x,\\ y'=2y$。判斷有沒有非零起點可在以原點為圓心的單位圓內永遠停留。",
+      "Take $x'=2x,\\ y'=2y$. Can any nonzero start remain forever inside the unit circle centred at the origin?"
+    ],
+    "hint": [
+      "沿兩個坐標方向的放大倍率相同。",
+      "Both components share a scale factor."
+    ]
+  },
+  {
+    "id": "G5-12.1-P-09-b",
+    "parent": "G5-12.1-P-09",
+    "unit": "10.5",
+    "type": "practice",
+    "prompt": [
+      "取 $x'=-2x,\\ y'=y$。從哪一條線出發才會逐漸靠近原點？",
+      "Take $x'=-2x,\\ y'=y$. Which line contains all starts that converge to the origin?"
+    ],
+    "hint": [
+      "留意每條軸上的運動，並求 $xy^2$ 的導數。",
+      "Track each axis and differentiate $xy^2$."
+    ]
+  },
+  {
+    "id": "G5-12.1-P-09-c",
+    "parent": "G5-12.1-P-09",
+    "unit": "10.5",
+    "type": "practice",
+    "prompt": [
+      "取 $x'=2y,\\ y'=-8x$。同一條非靜止軌跡上的最大縱向位移與最大橫向位移的比是多少？",
+      "Take $x'=2y,\\ y'=-8x$. For one moving trajectory, what is the ratio of maximum vertical to maximum horizontal displacement?"
+    ],
+    "hint": [
+      "先驗算 $4x^2+y^2$。",
+      "Test $4x^2+y^2$ first."
+    ]
+  },
+  {
+    "id": "G5-12.1-P-09-d",
+    "parent": "G5-12.1-P-09",
+    "unit": "10.5",
+    "type": "practice",
+    "prompt": [
+      "取 $x'=-2(x+1),\\ y'=-4(y-1)$。當兩個坐標的偏差均非零時，哪個偏差的相對衰減率較大？",
+      "Take $x'=-2(x+1),\\ y'=-4(y-1)$. When both coordinate errors are nonzero, which has the larger relative decay rate?"
+    ],
+    "hint": [
+      "先把兩個括號本身當成新坐標。",
+      "Use the bracketed expressions as new coordinates."
+    ]
+  },
+  {
+    "id": "G5-12.1-J-01",
+    "parent": null,
+    "unit": "10.5",
+    "type": "comprehensive",
+    "prompt": [
+      "校園印刷工房每週把待印工作 $X$（單）交內部或外判。內部產能 $Y$ 以等效工作站計，容許小數。全部資料均為模擬。新單由轉介產生，每單每週引入 $r(1-X/K)$ 單。內部完成率為 $bXY$，外判率為 $hX$。模型 A 每完成一宗內部工作會增加 $e$ 個等效工作站，現有工作站按每週比例速率 $d$ 流失。模型 B 固定 $Y=2$。取 $r=0.60,\\ K=120,\\ b=0.05,\\ e=0.20,\\ d=0.40$，選擇恆定 $0\\le h\\le0.60$。 建立兩個模型，標示單位並消去量綱，找全非負平衡點。要求平衡時 $X\\ge30,\\ Y\\ge2$，求各模型可長期維持的最大每週外判量。若按每外判一單計兩分、每內印一單計一分，最優決策會否改變？另對 A 在 $0.30\\le d\\le0.50$ 求保證可行且最差外判量最大的固定選擇。 以初點 $(60,2)$ 和 $h=0.25$ 作留出驗證。第 4、8 週分別錄得 $(48,3.5),(39,3.8)$。比較各坐標平均絕對誤差，步長減半重算，再檢查平衡條件是否保證過渡期安全。提交雙語建模報告、相圖或曲線、數據及 Python 程式。",
+      "A campus print workshop assigns queued jobs $X$ to internal production or outsourcing. Capacity $Y$ counts equivalent workstations and can be fractional. All data are simulated. Each queued job generates referrals at rate $r(1-X/K)$ per week. Internal and external completion rates are $bXY$ and $hX$. In model A each internally completed job funds $e$ additional equivalent stations and capacity decays at relative weekly rate $d$. Model B fixes $Y=2$. Use $r=0.60,\\ K=120,\\ b=0.05,\\ e=0.20,\\ d=0.40$ and choose a constant $0\\le h\\le0.60$. Build both models with units, remove dimensions and identify all nonnegative equilibria. Require $X\\ge30,\\ Y\\ge2$ at equilibrium and maximise sustainable outsourced jobs per week under each model. Would the optimum change for two points per outsourced job and one per internal job? For A also choose one rate feasible throughout $0.30\\le d\\le0.50$ that maximises worst-case outsourcing. Use $(60,2)$ initially and $h=0.25$ for holdout checks. Weeks 4 and 8 record $(48,3.5),(39,3.8)$ respectively. Compare mean absolute errors separately by coordinate, halve the numerical step and check whether equilibrium requirements guarantee compliance during transition. Submit a bilingual modelling report, trajectories or curves, data and Python."
+    ],
+    "hint": [
+      "先逐項列出一週的流入和流出。平衡時先分開零值的分支。將工作量除以容量刻度，再把時間換成自然增長時間。",
+      "List each inflow and outflow per week. Keep zero branches when solving for equilibrium. Scale jobs by capacity and time by the natural growth time."
+    ]
+  }
+]

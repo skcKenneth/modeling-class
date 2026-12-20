@@ -7978,7 +7978,649 @@ plt.close(fig)''')
                "Discuss intersections on one interval for matching and distinct initial data.")
 
 
+def quartictrace(md, code):
+    md("intro", "兩個顯示器在 t ≥ 0 每秒報一次數。連續模型為 x′ = 2y⁴，y′ = −y/2，初始讀數是 (3−a⁴, a)。",
+       "Two displays report once per second from t = 0. The continuous model is x′ = 2y⁴ and y′ = −y/2 with initial readings (3−a⁴, a).")
+    md("hook", "消去時間得到一條曲線，就能從一端走到另一端嗎？",
+       "If eliminating time gives a curve, can we travel from one end to the other?",
+       "## 1　先預測 · Predict")
+    code('prediction','''my_prediction = ""''')
+    md("explore", "把 offset 設為 −1.5、1 或 1.5。這是 a 的值。**4 表示四次方。比較兩個起點的 x 值相同時 y 的符號。",
+       "Set offset to −1.5, 1 or 1.5 for a. The notation **4 raises a number to the fourth power. Find starts with the same x but different signs of y.",
+       "## 2　探索 · Explore")
+    code('inputs','''offset = -1.5
+if offset not in (-1.5, 1, 1.5):
+    raise ValueError("使用建議數值。Try -1.5, 1, 1.5.")
+import math
+print(3-offset**4, offset)''')
+    md("theory", "由 y′ = −y/2 得 y = a exp(−t/2)。因為 (y⁴)′ = 4y³y′ = −2y⁴，x + y⁴ 便保持初值 3。",
+       "We get y = a exp(−t/2). Since the derivative of y⁴ is 4y³y′ = −2y⁴, the sum x + y⁴ keeps its initial value 3.",
+       "## 3　模型 · Model")
+    code('model','''def point(t):
+    y = offset * math.exp(-t/2)
+    return 3-y**4, y
+for t in [0, 1, 6]:
+    print(*point(t))''')
+    md("proof", "指數恆正，所以 y 保留起點的符號。用 t = 1 左右的讀數計算兩個斜率，分別代回原式。",
+       "The exponential is positive, so y keeps its initial sign. Estimate both slopes either side of t = 1 and test the original equations.",
+       "## 4　簡證 · Justify")
+    code('check','''h = 0.00001
+x1, y1 = point(1-h)
+x2, y2 = point(1+h)
+x, y = point(1)
+assert abs((x2-x1)/(2*h) - 2*y**4) < 1e-8
+assert abs((y2-y1)/(2*h) + y/2) < 1e-8
+assert y * offset > 0
+print(x + y**4)''')
+    md("plot", "虛線標示幾何曲線，實線由起點沿時間走到第 6 秒。沿箭頭走，會在有限時間抵達空心圓嗎？",
+       "The dashed line shows the geometric curve. The solid trace runs to second 6. Following the arrow, can you reach the open circle in finite time?",
+       "## 5　讀圖 · Read the plot")
+    code('plot-work','''fig, ax = plt.subplots(figsize=(7.4, 3.7), dpi=125, layout="constrained")
+grid = [j/100 for j in range(-155,156)]
+ax.plot([3-y**4 for y in grid], grid, "--", color=accent, label="Geometric curve")
+path = [point(j/50) for j in range(301)]
+ax.plot(*zip(*path), color=ink, label="First 6 s")
+ax.scatter(*point(0), color=ink, label="Start", zorder=3)
+ax.scatter(3, 0, edgecolors=ink, facecolors="white", zorder=4)
+ax.annotate("", xy=point(0.5), xytext=point(0.3), arrowprops=dict(arrowstyle="->", color=ink))
+ax.set(xlabel="x", ylabel="y", xlim=(-3,3.4), ylim=(-1.7,1.7))
+ax.legend(frameon=False, loc="center left")
+plt.show()
+plt.close(fig)''')
+    md("exercise", "對新題先核對兩個導數。判斷反轉符號會改變哪個等式，再標出真正可走的部分和方向。",
+       "Check both derivatives in the new problem. Test the effect of a sign change on each equation. Mark the reachable part and direction.",
+       "## 6　獨立練習 · Apply")
+    code('trial-work','''def check_candidate(t, sign):
+    pass''')
+    fit_report(md, code, "G5-12.1-P-03", "12.1", "區分圖中畫出的線段、完整可達軌跡和極限點。解釋每個端點是否包含在內。",
+               "Distinguish the plotted segment, the whole reachable path and its limiting point. Justify which endpoints belong.")
+
+
+def turncentre(md, code):
+    md("intro", "相圖把兩個讀數畫成一點。光點滿足 x′ = −(y+1)，y′ = x−2，從 (2+r, −1) 出發。",
+       "A phase portrait combines two readings into a point. A spot follows x′ = −(y+1), y′ = x−2 from (2+r, −1).")
+    md("hook", "如果光點繞了一圈又回來，它會漸漸貼近中心嗎？",
+       "If the spot comes back after each turn, will it approach the centre?",
+       "## 1　先預測 · Predict")
+    code('prediction','''my_prediction = ""''')
+    md("explore", "把 radius 設為 0.5、1 或 2。計算起點的兩個變化率。它們組成初始速度箭頭。",
+       "Choose radius 0.5, 1 or 2. Evaluate both rates at the start. Together they give the initial velocity arrow.",
+       "## 2　探索 · Explore")
+    code('inputs','''radius = 0.5
+if radius not in (0.5, 1, 2):
+    raise ValueError("使用建議數值。Try 0.5, 1, 2.")
+import math
+def speed(x, y):
+    return -(y+1), x-2
+print(*speed(2+radius, -1))''')
+    md("theory", "設 u = x−2、v = y+1，則 u′ = −v，v′ = u。代入 u = r cos t、v = r sin t，兩式和初值都成立。角度用弧度。",
+       "Set u = x−2 and v = y+1. Then u′ = −v and v′ = u. The pair u = r cos t, v = r sin t satisfies both equations and the start. Use radians.",
+       "## 3　模型 · Model")
+    code('model','''def spot(t):
+    return 2+radius*math.cos(t), -1+radius*math.sin(t)
+for t in [0, math.pi/2, 2*math.pi]:
+    print(*spot(t))''')
+    md("proof", "由 (u²+v²)′ = 2u(−v)+2vu = 0，任何起點到中心的距離保持不變。這比有限次抽樣能解釋更多。",
+       "We have (u²+v²)′ = 2u(−v)+2vu = 0. The distance to the centre stays constant for every start. This argument covers more than a finite sample can.",
+       "## 4　簡證 · Justify")
+    code('check','''path = [spot(2*math.pi*j/120) for j in range(121)]
+distances = [math.hypot(x-2, y+1) for x,y in path]
+assert max(abs(d-radius) for d in distances) < 1e-12
+assert speed(2,-1) == (0,0)
+print(min(distances), max(distances))''')
+    md("plot", "比較三次執行的半徑。圖中十字是平衡點，實心圓是起點。坐標軸採用相同刻度，有甚麼好處？",
+       "Compare the three radii. The cross marks equilibrium and the dot marks the start. Why use the same scale on both axes?",
+       "## 5　讀圖 · Read the plot")
+    code('plot-work','''fig, ax = plt.subplots(figsize=(8, 6.2), dpi=125, layout="constrained")
+ax.plot(*zip(*path), color=ink)
+ax.scatter(*spot(0), color=ink, label="Start", zorder=3)
+ax.scatter(2, -1, color=accent, marker="x", s=60, label="Centre")
+ax.annotate("", xy=spot(0.65), xytext=spot(0.24), arrowprops=dict(arrowstyle="->",color=ink))
+ax.set(xlabel="x", ylabel="y", xlim=(-0.5,4.5), ylim=(-3.5,1.5), aspect="equal")
+ax.legend(frameon=False, loc="center left", bbox_to_anchor=(1,0.5))
+plt.show()
+plt.close(fig)''')
+    md("exercise", "新題的兩個係數大小不同。找出適合它的加權平方和，說明如何由起點的距離控制日後的距離。",
+       "The new coefficients differ in magnitude. Find a weighted sum of squares and bound later distances using the initial distance.",
+       "## 6　獨立練習 · Apply")
+    code('trial-work','''def weighted_distance(x, y, weight_x, weight_y):
+    pass''')
+    fit_report(md, code, "G5-12.1-P-05", "12.1", "分開說明「夠近就一直留近」和「距離最後趨零」，指出實驗能核對哪部分、哪部分須用論證。",
+               "Separate staying close from tending to zero. Identify what the experiment checks and what needs a proof.")
+
+
+def resttrack(md, code):
+    md("intro", "兩支筆的讀數滿足 x′ = 1−x，y′ = 2(x−1)。起點為 (a, 1)。這個例子用直線軌跡研究一整列平衡點。",
+       "Two pen readings obey x′ = 1−x and y′ = 2(x−1), starting at (a, 1). Straight paths help us study a line of equilibria.")
+    md("hook", "兩條軌跡都靠近同一條直線，它們最後一定靠近同一點嗎？",
+       "If two paths approach the same line, must they approach the same point?",
+       "## 1　先預測 · Predict")
+    code('prediction','''my_prediction = ""''')
+    md("explore", "startx 是 a。試 −1、1 和 2。先在 x = 1 測兩個不同的 y，觀察速度。",
+       "Set startx to −1, 1 and 2. First test the velocity at two different y values on x = 1.",
+       "## 2　探索 · Explore")
+    code('inputs','''startx = -1
+if startx not in (-1, 1, 2):
+    raise ValueError("使用建議數值。Try -1, 1, 2.")
+import math
+def speed(x,y):
+    return 1-x, 2*(x-1)
+print(speed(1,-2), speed(1,3))''')
+    md("theory", "有 (x−1)′ = −(x−1)，故 x = 1 + (a−1) exp(−t)。同時 (2x+y)′ = 0，所以 y = 2a+1−2x。",
+       "Since (x−1)′ = −(x−1), x = 1 + (a−1) exp(−t). Also (2x+y)′ = 0, giving y = 2a+1−2x.",
+       "## 3　模型 · Model")
+    code('model','''def pen(t):
+    x = 1+(startx-1)*math.exp(-t)
+    return x, 2*startx+1-2*x
+print(*pen(0))
+print(*pen(5))''')
+    md("proof", "到直線的距離是 ∣x−1∣，到指定點 (1, 1) 的距離還要計入 y−1。檢查守恆量與兩種距離。",
+       "Distance to the line is ∣x−1∣. Distance to the particular point (1, 1) also involves y−1. Check the conserved value and both distances.",
+       "## 4　簡證 · Justify")
+    code('check','''path = [pen(j/20) for j in range(101)]
+for x,y in path:
+    assert abs(2*x+y-(2*startx+1)) < 1e-12
+x,y = pen(5)
+print(abs(x-1), math.hypot(x-1,y-1))''')
+    md("plot", "虛線上每一點都靜止。為甚麼起點在虛線上時，圖中看不到移動的箭頭？",
+       "Every point on the dashed line is stationary. Why is there no motion arrow for a start already on that line?",
+       "## 5　讀圖 · Read the plot")
+    code('plot-work','''fig, ax = plt.subplots(figsize=(7.4, 3.7), dpi=125, layout="constrained")
+ax.axvline(1, ls="--", color=accent, label="At rest")
+ax.plot(*zip(*path), color=ink)
+ax.scatter(*pen(0), color=ink, label="Start", zorder=4)
+if startx != 1:
+    ax.annotate("", xy=pen(1), xytext=pen(0.5), arrowprops=dict(arrowstyle="->", color=ink))
+ax.set(xlabel="x", ylabel="y", xlim=(-1.5,2.5), ylim=(-3.5,3.5))
+ax.legend(frameon=False, loc="upper left")
+plt.show()
+plt.close(fig)''')
+    md("exercise", "回到新題，分開找靜止線與其他平衡點。挑線上不同位置，在各處旁邊試小擾動，最後研究相切的情況。",
+       "Find the stationary line and any other equilibria in the task. Test small disturbances near different positions along the line. Investigate tangency separately.",
+       "## 6　獨立練習 · Apply")
+    code('trial-work','''def perturbation(x, y, dx, dy):
+    pass''')
+    fit_report(md, code, "G5-12.1-P-07", "12.1", "說明距離、起點、終點的選擇。若要否定某個點對附近所有起點都有吸引力，可用哪個反例？",
+               "Specify the distance and starting and limiting points. Give a counterexample to attraction of every nearby start to one particular point.")
+
+
+def spiralcheck(md, code):
+    md("intro", "以 x′ = gx−y、y′ = x+gy 模擬兩個互相耦合的誤差。每次從三個不同半徑的點開始。",
+       "Model two coupled errors with x′ = gx−y and y′ = x+gy. Use three different starting radii on every run.")
+    md("hook", "三條路徑的轉向相同，能否由轉向判斷它們會否收斂？",
+       "If all three paths turn the same way, does the direction alone tell you whether they converge?",
+       "## 1　先預測 · Predict")
+    code('prediction','''my_prediction = ""''')
+    md("explore", "把 gain 設為 −0.2、0、0.2。變量 radii 是初始半徑的列表。路徑從正 x 軸開始。",
+       "Try gain values −0.2, 0 and 0.2. The list radii holds the starting radii. All paths start on the positive x-axis.",
+       "## 2　探索 · Explore")
+    code('inputs','''gain = -0.2
+if gain not in (-0.2, 0, 0.2):
+    raise ValueError("使用建議數值。Try -0.2, 0, 0.2.")
+import math
+radii = [0.5,1,2]
+print(radii)''')
+    md("theory", "嘗試 x = r exp(gt) cos t、y = r exp(gt) sin t。乘積法則產生一項改變大小、一項改變角度。逐條打印半圈後的位置。",
+       "Try x = r exp(gt) cos t and y = r exp(gt) sin t. The product rule gives one term for size and another for angle. Print each position after half a turn.",
+       "## 3　模型 · Model")
+    code('model','''def path(t,r):
+    length = r*math.exp(gain*t)
+    return length*math.cos(t), length*math.sin(t)
+for r in radii:
+    print(*path(math.pi,r))''')
+    md("proof", "若 D = x²+y²，則 D′ = 2gD，所以一圈後半徑乘 exp(2πg)。驗算三條路徑的倍率。",
+       "Writing D = x²+y² gives D′ = 2gD. The radius is multiplied by exp(2πg) in one turn. Check the factor for each path.",
+       "## 4　簡證 · Justify")
+    code('check','''period = 2*math.pi
+for r in radii:
+    x,y = path(period,r)
+    factor = math.hypot(x,y)/r
+    assert abs(factor-math.exp(gain*period)) < 1e-12
+    assert abs(y) < 1e-12
+    print(factor)''')
+    md("plot", "每條曲線的箭頭表示前進方向。比較各次軸上數值和半徑倍率。圖的自動縮放可能令兩次運算看來一樣大。",
+       "Arrows show forward motion. Compare the axis numbers and radius factors across runs. Automatic scaling can make different runs look equally large.",
+       "## 5　讀圖 · Read the plot")
+    code('plot-work','''fig, ax = plt.subplots(figsize=(8, 6.2), dpi=125, layout="constrained")
+time = [period*j/180 for j in range(181)]
+for r,style in zip(radii,["-", "--", ":"]):
+    pts = [path(t,r) for t in time]
+    ax.plot(*zip(*pts), style, color=ink, label=f"Start r = {r}")
+    ax.annotate("", xy=pts[66], xytext=pts[52], arrowprops=dict(arrowstyle="->", color=accent))
+ax.scatter(0, 0, color=accent, marker="x")
+ax.set(xlabel="x", ylabel="y", aspect="equal")
+ax.legend(frameon=False, loc="center left", bbox_to_anchor=(1,0.5))
+plt.show()
+plt.close(fig)''')
+    md("exercise", "給每個新系統選三個不同起點。檢查是否遺漏軸上解或特殊方向，分開比較誤差大小與相對變化率。",
+       "Choose three starts per new system. Check axes and exceptional directions. Distinguish error magnitude from its relative rate of change.",
+       "## 6　獨立練習 · Apply")
+    code('trial-work','''def draw_three(system, starts, times):
+    pass''')
+    fit_report(md, code, "G5-12.1-P-09", "12.1", "每個分類要附推導或反例。交代為甚麼三條有限時間的軌跡不能證明所有起點的長期行為。",
+               "Support every classification with an argument or counterexample. Explain why three finite runs cannot prove long-term behaviour for every start.")
+
+
+def stocktarget(md, code):
+    md("intro", "展覽館有 10 幅已數碼化圖像，每週增加 20 幅。到期與借出分別以每週 0.4 和 h 的連續比例速率令庫存下降。館方希望留有至少 22 幅。以連續量作近似。",
+       "A gallery has 10 digitised images and adds 20 per week. Expiry and loans remove stock at continuous proportional rates of 0.4 and h per week. The target is at least 22 images. Treat stock as continuous.")
+    md("hook", "三個計劃中，庫存平衡值達標的是否由第一週結束起就一直達標？",
+       "Among three policies that we test, does a feasible equilibrium guarantee meeting the target from the end of week one?",
+       "## 1　先預測 · Predict")
+    code('prediction','''my_prediction = ""''')
+    md("explore", "設 release 為 0.1、0.4、0.6。把兩個移出率相加，列出令每週增加和移出量相等的存量。",
+       "Set release to 0.1, 0.4 or 0.6. Add the removal rates and calculate the stock that balances weekly additions and removals.",
+       "## 2　探索 · Explore")
+    code('inputs','''release = 0.1
+if release not in (0.1, 0.4, 0.6):
+    raise ValueError("使用建議數值。Try 0.1, 0.4, 0.6.")
+import math
+rate = 0.4+release
+steady = 20/rate
+print(steady)''')
+    md("theory", "寫 S′ = 20−(0.4+h)S。把平衡存量 S* 減掉後，偏差以速率 0.4+h 衰減。每週借出量為 hS。",
+       "Write S′ = 20−(0.4+h)S. Subtracting equilibrium stock S* leaves a gap that decays at rate 0.4+h. Loans per week are hS.",
+       "## 3　模型 · Model")
+    code('model','''def stock(t):
+    return steady + (10-steady)*math.exp(-rate*t)
+print(stock(1), release*steady)''')
+    md("proof", "把解析式代回初值及平衡流量。用歐拉法從初值推進一週，把步長減半，將兩個近似量和解析值對照。",
+       "Check the initial value and balanced flow. Use Euler steps to advance one week. Halve the step size and compare both approximations with the exact value.",
+       "## 4　簡證 · Justify")
+    code('check','''assert abs(stock(0)-10) < 1e-12
+assert abs(20-rate*steady) < 1e-12
+for steps in [4,8]:
+    value = 10
+    for j in range(steps):
+        value = value + (20-rate*value)/steps
+    print(steps, value, abs(value-stock(1)))''')
+    md("plot", "虛線是目標，點線是平衡值。記下第一週庫存及長期借出量。可行計劃中，哪個長期借出較多？",
+       "The dashed line is the target. The dotted line marks equilibrium. Record week-one stock and long-run loans. Which equilibrium-feasible policy lends more?",
+       "## 5　讀圖 · Read the plot")
+    code('plot-work','''fig, ax = plt.subplots(figsize=(7.4, 3.7), dpi=125, layout="constrained")
+time = [j/25 for j in range(151)]
+ax.plot(time, [stock(t) for t in time], color=ink, label="Stock")
+ax.axhline(22, ls="--", color=accent, label="Target")
+ax.axhline(steady, ls=":", color=ink, label="Equilibrium")
+ax.scatter(1, stock(1), color=accent, zorder=4)
+ax.set(xlabel="Time (weeks)", ylabel="Images", ylim=(8,42))
+ax.legend(frameon=False, loc="center left", bbox_to_anchor=(1,0.5))
+plt.show()
+plt.close(fig)''')
+    md("exercise", "獨立題增加了會變動的第二個量。標明每個速率的單位，分開處理平衡、過渡和不確定性，保留驗證點作最後核對。",
+       "A second quantity can change in the independent task. Label rate units, separate equilibrium, transitions and uncertainty, and reserve the validation points for a final test.",
+       "## 6　獨立練習 · Apply")
+    code('trial-work','''def compare_policies(plan, rates, observations):
+    pass''')
+    fit_report(md, code, "G5-12.1-J-01", "12.1", "在報告中分列達標限制、最大化目標和驗證資料，指出哪一條證據足以使你改變建議。",
+               "Separate constraints, objective and validation data in the report. Identify evidence that could change your recommendation.")
+
+
+def orbitband(md, code):
+    md("intro", "動畫中的光點從 (a, 0) 出發。以逆時針為正，角度每秒增加 1 弧度。半徑 r 滿足 r′ = r(1−r²)。",
+       "An animated spot starts at (a, 0). With the anticlockwise direction positive, its angle grows by one radian per second. The radius obeys r′ = r(1−r²).")
+    md("hook", "三個起點的轉速都一樣，哪些光點能在一圈後準確返回起點？",
+       "With the same angular speed from three starts, which spots return exactly after a turn?",
+       "## 1　先預測 · Predict")
+    code('prediction','''my_prediction = ""''')
+    md("explore", "initial 是 a，試 0.25、1 及 1.5。先比較徑向速度的正負。",
+       "Choose 0.25, 1 and 1.5 for initial, the value of a. Compare the signs of the radial rates.",
+       "## 2　探索 · Explore")
+    code('inputs','''initial = 0.25
+if initial not in (0.25, 1, 1.5):
+    raise ValueError("使用建議數值。Try 0.25, 1, 1.5.")
+import math
+def radial_rate(r):
+    return r*(1-r**2)
+print(radial_rate(initial))''')
+    md("theory", "這三個起點都有 r > 0。設 w = 1/r²，則 w′ = 2(1−w)。由此得 w = 1 + (1/a²−1) exp(−2t)。再把半徑和角度變回 x 和 y。",
+       "All three starts have r > 0. Set w = 1/r² to get w′ = 2(1−w). Hence w = 1 + (1/a²−1) exp(−2t). Recover x and y from radius and angle.",
+       "## 3　模型 · Model")
+    code('model','''def radius(t):
+    w = 1+(1/initial**2-1)*math.exp(-2*t)
+    return 1/math.sqrt(w)
+def spot(t):
+    return radius(t)*math.cos(t), radius(t)*math.sin(t)
+turn = 2*math.pi
+print(radius(0), radius(1), radius(turn))''')
+    md("proof", "有限時間內 exp(−2t) 仍然大於零。若 a ≠ 1，半徑便一直在 1 的同一邊。核對一圈的首尾距離，再用兩個鄰近時刻檢查徑向速度。",
+       "At finite times exp(−2t) remains positive. For a ≠ 1 the radius stays on the same side of 1. Measure the start-to-finish distance and check the radial rate using adjacent times.",
+       "## 4　簡證 · Justify")
+    code('check','''h = 0.00001
+slope = (radius(1+h)-radius(1-h))/(2*h)
+assert abs(slope-radial_rate(radius(1))) < 1e-8
+assert abs(radius(0)-initial) < 1e-12
+print(math.dist(spot(0),spot(turn)))''')
+    md("plot", "虛線是單位圓。比較起點和一圈後的標記。兩個點看來重疊，還需要甚麼證據才能斷定它們相同？",
+       "The dashed line is the unit circle. Compare the start and finish. What evidence beyond overlapping marks do you need for equality?",
+       "## 5　讀圖 · Read the plot")
+    code('plot-work','''fig, ax = plt.subplots(figsize=(8, 6.2), dpi=125, layout="constrained")
+time = [turn*j/240 for j in range(241)]
+ax.plot([math.cos(t) for t in time], [math.sin(t) for t in time], "--", color=accent, label="Unit circle")
+ax.plot(*zip(*[spot(t) for t in time]), color=ink, label="Path")
+ax.scatter(*spot(0), color=ink, label="Start", zorder=4)
+ax.scatter(*spot(turn), s=110, facecolors="none", edgecolors=accent, label="One turn", zorder=5)
+ax.annotate("", xy=spot(1.2), xytext=spot(0.9), arrowprops=dict(arrowstyle="->",color=ink))
+ax.set(xlabel="x", ylabel="y", aspect="equal", xlim=(-1.25,1.7), ylim=(-1.25,1.25))
+ax.legend(frameon=False, loc="center left", bbox_to_anchor=(1,0.5))
+plt.show()
+plt.close(fig)''')
+    md("exercise", "新題由直角坐標出發。先註明正角方向，再決定公式中的符號。原點沒有唯一的角度，須分開檢查。",
+       "The task starts in Cartesian coordinates. Declare the positive angular direction before choosing signs. Check the origin separately because its angle is not unique.",
+       "## 6　獨立練習 · Apply")
+    code('trial-work','''def angular_and_radial(x, y, dx, dy, clockwise):
+    pass''')
+    fit_report(md, code, "G5-12.2-P-02", "12.2", "給出半徑、周角和時間各自的條件，區分準確回到起點和只在遠期靠近閉軌道。",
+               "State the conditions on radius, total angle and time. Distinguish an exact return from a long-run approach to a closed orbit.")
+
+
+def linecross(md, code):
+    md("intro", "兩個校準偏差 x、y 可以為負。其變化率是 x′ = 4−x−qy、y′ = 5−x−4y。先找出哪裏只有一個讀數暫時不變。",
+       "Two calibration errors x and y can be negative. Their rates are x′ = 4−x−qy and y′ = 5−x−4y. Locate points where just one reading is momentarily stationary.")
+    md("hook", "在一條零增長線上選一點，箭頭一定會消失嗎？",
+       "Pick a point on a nullcline. Must the velocity arrow vanish?",
+       "## 1　先預測 · Predict")
+    code('prediction','''my_prediction = ""''')
+    md("explore", "coupling 是 q，試 1、4 和 6。先在 (4, 0) 計算速度，分開讀取水平與垂直分量。",
+       "Set coupling to 1, 4 or 6 for q. At (4, 0) inspect the horizontal and vertical velocity components separately.",
+       "## 2　探索 · Explore")
+    code('inputs','''coupling = 1
+if coupling not in (1, 4, 6):
+    raise ValueError("使用建議數值。Try 1, 4, 6.")
+def rates(x,y):
+    return 4-x-coupling*y, 5-x-4*y
+print(*rates(4,0))''')
+    md("theory", "零增長線由單一變化率為零定義。兩線都經過的點才是平衡點。相減得 (4−q)y = 1。若 q = 4，先判斷這個等式能否成立。",
+       "A nullcline sets one rate to zero. Equilibrium requires both. Subtract the two equations to obtain (4−q)y = 1. For q = 4 check whether this equality is possible.",
+       "## 3　模型 · Model")
+    code('model','''if coupling == 4:
+    meeting = None
+    print("Parallel")
+else:
+    y = 1/(4-coupling)
+    meeting = (4-coupling*y,y)
+    print(*meeting)''')
+    md("proof", "若有交點，代回兩個速率。若沒有，檢查兩式之差在不同位置是否都是同一個非零常數。",
+       "For an intersection test both rates by substitution. Otherwise check that their difference stays at the same nonzero constant at several points.",
+       "## 4　簡證 · Justify")
+    code('check','''if meeting is None:
+    for x,y in [(4,0),(0,1),(2,2)]:
+        dx,dy = rates(x,y)
+        assert dy-dx == 1
+    print(dy-dx)
+else:
+    dx,dy = rates(*meeting)
+    assert abs(dx)+abs(dy) < 1e-12
+    print(dx,dy)''')
+    md("plot", "沿實線 x′ = 0 觀察 (4, 0) 的箭頭。若 x 與 y 改為不可為負的量，有哪個交點需要排除？",
+       "Read the arrow at (4, 0) along the solid nullcline x′ = 0. If both measurements had to be nonnegative, which intersection would be excluded?",
+       "## 5　讀圖 · Read the plot")
+    code('plot-work','''fig, ax = plt.subplots(figsize=(7.4, 3.7), dpi=125, layout="constrained")
+xs = [j/20 for j in range(161)]
+ax.plot(xs, [(4-x)/coupling for x in xs], color=ink, label="Zero x rate")
+ax.plot(xs, [(5-x)/4 for x in xs], "--", color=accent, label="Zero y rate")
+ax.axhline(0, lw=0.6, color="0.6")
+ax.annotate("", xy=(4,1), xytext=(4,0), arrowprops=dict(arrowstyle="->",color=ink))
+if meeting is not None:
+    ax.scatter(*meeting, color=ink, label="Both zero", zorder=4)
+ax.set(xlabel="x", ylabel="y", xlim=(-0.1,8), ylim=(-1.1,2))
+ax.legend(frameon=False, loc="center left", bbox_to_anchor=(1,0.5))
+plt.show()
+plt.close(fig)''')
+    md("exercise", "新題的速率含有整體乘數。先處理乘數為零的情況，再比較其餘直線的截距、交點與重合條件。",
+       "The new rates contain prefactors. Examine zero prefactors first, then compare intercepts, intersections and possible coincidence of the remaining lines.",
+       "## 6　獨立練習 · Apply")
+    code('trial-work','''def zero_rate_sets(u, v):
+    pass''')
+    fit_report(md, code, "G5-12.2-P-05", "12.2", "列出方程、可行域與箭頭方向。檢查兩條平行直線究竟分開還是重合。",
+               "Give the equations, feasible region and arrow directions. Check whether parallel lines are distinct or coincident.")
+
+
+def targetlag(md, code):
+    md("intro", "排隊屏的兩個模擬指標按日調整。等候指標 a 朝 8/(1+b) 靠近，服務指標 b 朝 a 靠近。模型為 a′ = 8/(1+b)−a，b′ = a−b，起點是 (0.5, 2.5)。",
+       "Two simulated queue indicators adjust daily. Waiting index a tracks 8/(1+b), and service index b tracks a. Use a′ = 8/(1+b)−a and b′ = a−b, starting at (0.5, 2.5).")
+    md("hook", "每步都朝自己的目標走，兩個讀數就一定會單調變化嗎？",
+       "If each reading moves towards its own target, must both readings change monotonically?",
+       "## 1　先預測 · Predict")
+    code('prediction','''my_prediction = ""''')
+    md("explore", "steps 指每天的步數，試 2、4、8。把 h 取為其倒數，先算初始兩個速率。",
+       "Choose 2, 4 or 8 for steps per day. Take h as its reciprocal and compute the two initial rates.",
+       "## 2　探索 · Explore")
+    code('inputs','''steps = 2
+if steps not in (2, 4, 8):
+    raise ValueError("使用建議數值。Try 2, 4, 8.")
+import math
+h = 1/steps
+def rates(a,b):
+    return 8/(1+b)-a, a-b
+print(*rates(0.5,2.5))''')
+    md("theory", "用同一個舊狀態計算兩個速率，然後同時更新。函數 advance 回傳兩個新讀數。列表的最後一項用 [-1] 取出。",
+       "Compute both rates from one old state and update together. The function advance returns the two new readings. Index [-1] retrieves the last entry in the list.",
+       "## 3　模型 · Model")
+    code('model','''def advance(a,b):
+    da,db = rates(a,b)
+    return a+h*da,b+h*db
+path = [(0.5,2.5)]
+for j in range(4*steps):
+    path.append(advance(*path[-1]))
+print(*path[steps])
+print(*path[-1])''')
+    md("proof", "若 h 介乎 0 與 1，每個新值都是舊值和舊目標的加權平均，故正值保持為正。平衡時 a = b 且 a(1+a) = 8。把正根代回。",
+       "For h between 0 and 1 each update is a weighted mean of the old value and old target. Positive values stay positive. At equilibrium a = b and a(1+a) = 8. Test the positive root.",
+       "## 4　簡證 · Justify")
+    code('check','''level = (math.sqrt(33)-1)/2
+assert all(a > 0 and b > 0 for a,b in path)
+assert all(abs(v)<1e-12 for v in rates(level,level))
+print(level)''')
+    md("plot", "每個標記是一個步點。比較第一天和第四天的估計。步長減半後，哪些轉向仍然存在？",
+       "Each marker shows one step. Compare estimates at days one and four. Which turns persist after halving the step?",
+       "## 5　讀圖 · Read the plot")
+    code('plot-work','''fig, ax = plt.subplots(figsize=(7.4, 3.7), dpi=125, layout="constrained")
+time = [j*h for j in range(len(path))]
+ax.plot(time, [p[0] for p in path], "o-", ms=3, color=ink, label="Waiting")
+ax.plot(time, [p[1] for p in path], "s--", ms=3, color=accent, label="Service")
+ax.axhline(level, color="0.45", ls=":", label="Common target")
+ax.set(xlabel="Days", ylabel="Index")
+ax.legend(frameon=False, loc="lower right")
+plt.show()
+plt.close(fig)''')
+    md("exercise", "新題的追趕速率還乘以當前狀態。檢查正值限制、兩種反應方向和時間單位。說明模型未涵蓋的因素。",
+       "In the independent task, rates also depend multiplicatively on current values. Check positivity, both response directions and time units. Identify omitted effects.",
+       "## 6　獨立練習 · Apply")
+    code('trial-work','''def simultaneous_step(price, quantity, h):
+    pass''')
+    fit_report(md, code, "G5-12.2-P-06", "12.2", "列出同一時刻的步長比較，把數值趨勢與解析證明分開。另說明現實中反應速度可能受甚麼限制。",
+               "Compare step sizes at matching times and distinguish numerical trends from proof. Discuss real constraints on the speed of adjustment.")
+
+
+def windowmean(md, code):
+    md("intro", "燈光裝置的亮度指標 B(t) = exp(sin(t)/2) 永遠為正，時間以秒計。研究相對變化率 g = B′/B 的時間平均。",
+       "A lighting display has a positive brightness index B(t) = exp(sin(t)/2), with time in seconds. Study the time average of its relative rate g = B′/B.")
+    md("hook", "只看到亮度回到初值，足以斷定裝置已跑完一整個週期嗎？",
+       "If brightness returns to its initial reading, must the display have completed a cycle?",
+       "## 1　先預測 · Predict")
+    code('prediction','''my_prediction = ""''')
+    md("explore", "quarters 是由零開始觀察的四分之一週期數。試 1、2、4，把時段終點 T 和首尾亮度列出。",
+       "Set quarters to 1, 2 or 4 quarter-turns starting at zero. Print the endpoint T and both endpoint readings.",
+       "## 2　探索 · Explore")
+    code('inputs','''quarters = 1
+if quarters not in (1, 2, 4):
+    raise ValueError("使用建議數值。Try 1, 2, 4.")
+import math
+T = quarters*math.pi/2
+def brightness(t):
+    return math.exp(math.sin(t)/2)
+print(T, brightness(0), brightness(T))''')
+    md("theory", "由鏈式法則，g(t) = cos(t)/2，也等於 ln B(t) 的導數。因此 g 的累積量等於末值與初值的自然對數之差，再除以 T 得平均。",
+       "By the chain rule g(t) = cos(t)/2 is the derivative of ln B(t). Its accumulation is the difference of the two endpoint logarithms. Divide by T to obtain its average.",
+       "## 3　模型 · Model")
+    code('model','''def relative(t):
+    return math.cos(t)/2
+mean = math.log(brightness(T)/brightness(0))/T
+print(T, mean, relative(T))''')
+    md("proof", "把觀察時段等分，取各段中點的 g 值，再求算術平均。檢查段數加倍後是否更接近端點公式。注意浮點運算可能令零顯示為極小量。",
+       "Divide the window evenly. Average the midpoint values of g. Check the endpoint formula again with twice as many pieces. Floating-point arithmetic can display a tiny number for zero.",
+       "## 4　簡證 · Justify")
+    code('check','''for count in [100,200]:
+    values = [relative((j+0.5)*T/count) for j in range(count)]
+    estimate = sum(values)/count
+    assert abs(estimate-mean) < 0.00001
+    print(count, estimate, abs(estimate-mean))''')
+    md("plot", "陰影由零延伸到觀測終點。把橫軸上方與下方的面積相減，能否解釋各次平均值的正負？",
+       "Shading runs to the end of the observation. Can the areas above and below the axis explain the signs of the averages?",
+       "## 5　讀圖 · Read the plot")
+    code('plot-work','''fig, ax = plt.subplots(figsize=(7.4, 3.7), dpi=125, layout="constrained")
+time = [j*math.pi/100 for j in range(201)]
+window = [j*T/100 for j in range(101)]
+ax.plot(time, [relative(t) for t in time], color=ink, label="Relative rate")
+ax.fill_between(window, [relative(t) for t in window], 0, color=accent, alpha=0.3)
+ax.axhline(0, color="0.45", lw=0.7)
+ax.axvline(T, ls="--", color=accent, label="Window end")
+ax.plot([0,T], [mean,mean], ":", lw=2, color=ink, label="Mean rate")
+ax.set(xlabel="Time (s)", ylabel="Relative rate (per s)")
+ax.legend(frameon=False, loc="center left", bbox_to_anchor=(1,0.5))
+plt.show()
+plt.close(fig)''')
+    md("exercise", "新題要推導兩個狀態量的時間平均。逐個判斷要用哪條方程、哪一個端點比值，並寫明所需的正值條件。",
+       "For the new system derive both state averages. Identify the equation and endpoint ratio for each, and state the required positivity conditions.",
+       "## 6　獨立練習 · Apply")
+    code('trial-work','''def estimate_means(start, finish, elapsed, rates):
+    pass''')
+    fit_report(md, code, "G5-12.3-P-02", "12.3", "舉例說明同值與同相位的差別。把解析平均、數值估計和取樣窗口一起列出。",
+               "Give an example distinguishing equal readings from equal phase. Report the analytic average, numerical estimate and sampling window.")
+
+
+def stepchange(md, code):
+    md("intro", "兩盞燈由 8 格亮度開始，運作 4 分鐘。燈 A 按每分鐘 0.25 的連續比例速率變暗。燈 B 在第 s 分鐘只調暗一次，其餘時間保持不變。",
+       "Two lamps start at 8 brightness units and run for 4 minutes. Lamp A dims continuously at proportional rate 0.25 per minute. Lamp B dims once at minute s and stays constant otherwise.")
+    md("hook", "若兩燈最後一樣亮，全程的累計亮度也一樣嗎？",
+       "If both lamps end equally bright, must they give equal accumulated light?",
+       "## 1　先預測 · Predict")
+    code('prediction','''my_prediction = ""''')
+    md("explore", "switch 是跳變時刻 s，試 1、2、3。先決定燈 B 跳變後要保持的數值，使兩燈終值相同。",
+       "Set switch to minute 1, 2 or 3. Choose the level for lamp B after the jump to match the final level of A.",
+       "## 2　探索 · Explore")
+    code('inputs','''switch = 1
+if switch not in (1, 2, 3):
+    raise ValueError("使用建議數值。Try 1, 2, 3.")
+import math
+def smooth(t):
+    return 8*math.exp(-t/4)
+finish = smooth(4)
+print(finish)''')
+    md("theory", "燈 A 的亮度為 8 exp(−t/4)。燈 B 在跳變前保持 8，跳變後保持 8 exp(−1)。A 的累計亮度由積分得到，B 的由兩個長方形面積相加。",
+       "Lamp A follows 8 exp(−t/4). Lamp B stays at 8 before the jump and at 8 exp(−1) after. Integrate for A and add two rectangular areas for B.",
+       "## 3　模型 · Model")
+    code('model','''def jump(t):
+    if t < switch:
+        return 8
+    return finish
+total_a = 4*(8-finish)
+total_b = 8*switch + finish*(4-switch)
+print(total_a, total_b)''')
+    md("proof", "核對終點和跳變兩側讀數。用中點法近似兩盞燈的累計量。此處跳變恰好在小區間的邊界上。",
+       "Check both endpoints and the values just before and after the jump. Approximate both totals using midpoints. Here the jump lies exactly on a grid boundary.",
+       "## 4　簡證 · Justify")
+    code('check','''assert jump(0)==smooth(0) and jump(4)==smooth(4)
+assert jump(switch-0.001)==8 and jump(switch)==finish
+times = [(j+0.5)/100 for j in range(400)]
+for curve,exact in [(smooth,total_a),(jump,total_b)]:
+    estimate = sum(curve(t) for t in times)/100
+    assert abs(estimate-exact) < 0.00001
+    print(estimate)''')
+    md("plot", "空心點表示左側趨近的亮度，實心點表示當刻記錄的亮度。哪個跳變時刻能令兩燈的累計量最接近？",
+       "The open point gives the left limit. The filled point gives the recorded value at that instant. Which switch time makes the totals closest?",
+       "## 5　讀圖 · Read the plot")
+    code('plot-work','''fig, ax = plt.subplots(figsize=(7.4, 3.7), dpi=125, layout="constrained")
+time = [j/50 for j in range(201)]
+ax.plot(time, [smooth(t) for t in time], color=ink, label="Lamp A")
+ax.plot([0,switch], [8,8], "--", color=accent, label="Lamp B")
+ax.plot([switch,4], [finish,finish], "--", color=accent)
+ax.scatter(switch, 8, edgecolors=accent, facecolors="white", zorder=4)
+ax.scatter(switch, finish, color=accent, zorder=4)
+ax.set(xlabel="Time (minutes)", ylabel="Brightness units", ylim=(2,9))
+ax.legend(frameon=False, loc="center left", bbox_to_anchor=(1,0.5))
+plt.show()
+plt.close(fig)''')
+    md("exercise", "新題有兩個同時改變的狀態。分開寫連續演化規則和事件規則，標明事件前後兩個位置及時間方向。",
+       "The new task changes two states together. Write the continuous and event rules separately. Label both event states and the time direction.",
+       "## 6　獨立練習 · Apply")
+    code('trial-work','''def event_update(before_x, before_y, retained_fraction):
+    pass''')
+    fit_report(md, code, "G5-12.3-P-03", "12.3", "同時交代瞬時值、累計量的單位與取樣規則。檢查圖有沒有畫出從未出現過的中間狀態。",
+               "Specify the units of instantaneous and accumulated readings and the sampling convention. Check the plot for invented intermediate states.")
+
+
+def capresponse(md, code):
+    md("intro", "兩間工作室的正服務指標 x、y 互相支援。支援有上限，x′ = 2y/(1+y)−x，y′ = 2x/(1+x)−y。兩者從同一數值開始。",
+       "Two studios support each other through positive service indices x and y. The support saturates. Use x′ = 2y/(1+y)−x and y′ = 2x/(1+x)−y. Start both at the same value.")
+    md("hook", "兩方互相支援，是否代表指標只會上升？",
+       "If two services support each other, must their indices always rise?",
+       "## 1　先預測 · Predict")
+    code('prediction','''my_prediction = ""''')
+    md("explore", "把 initial 設為 0.25、1 或 4。在 x = y 時，先核對兩個變化率是否一樣，再看符號。",
+       "Choose initial 0.25, 1 or 4. On x = y check that the two rates agree, then inspect their signs.",
+       "## 2　探索 · Explore")
+    code('inputs','''initial = 0.25
+if initial not in (0.25, 1, 4):
+    raise ValueError("使用建議數值。Try 0.25, 1, 4.")
+import math
+def rates(x,y):
+    return 2*y/(1+y)-x, 2*x/(1+x)-y
+print(*rates(initial,initial))''')
+    md("theory", "在對角線上取 x = y = u，兩式都化成 u′ = u(1−u)/(1+u)。取 q = (1−u)/√u，求導得 q′ = −q/2。用 q 找回 √u 時只取正根。",
+       "On the diagonal x = y = u, both equations become u′ = u(1−u)/(1+u). Set q = (1−u)/√u. Differentiation gives q′ = −q/2. Recover √u from q using the positive root.",
+       "## 3　模型 · Model")
+    code('model','''q0 = (1-initial)/math.sqrt(initial)
+def service(t):
+    q = q0*math.exp(-t/2)
+    root = (math.sqrt(q*q+4)-q)/2
+    return root**2
+print(service(0),service(2),service(6))''')
+    md("proof", "由 q√u = 1−u 得到關於 √u 的二次方程。核對初值，並用鄰近兩點驗算所得函數是否同時符合原來兩個速率。",
+       "The identity q√u = 1−u gives a quadratic in √u. Check the start and use nearby times to test the recovered function against both rates.",
+       "## 4　簡證 · Justify")
+    code('check','''assert abs(service(0)-initial) < 1e-12
+h = 0.00001
+for t in [0.5,1,2]:
+    u = service(t)
+    slope = (service(t+h)-service(t-h))/(2*h)
+    for rate in rates(u,u):
+        assert abs(slope-rate) < 1e-8
+    print(slope)''')
+    md("plot", "虛線代表讀數 1。從其上方及下方出發，分別朝甚麼方向走？只有對角線上的試驗，能否代表所有起點？",
+       "The dashed line marks level 1. In which direction do readings move from above and below it? Can diagonal tests alone cover all starts?",
+       "## 5　讀圖 · Read the plot")
+    code('plot-work','''fig, ax = plt.subplots(figsize=(7.4, 3.7), dpi=125, layout="constrained")
+time = [j/25 for j in range(201)]
+ax.plot(time, [service(t) for t in time], color=ink, label="Equal indices")
+ax.axhline(1, ls="--", color=accent, label="Level 1")
+ax.scatter(0, initial, color=ink, zorder=4)
+ax.set(xlabel="Time", ylabel="Service index", ylim=(0,4.2))
+ax.legend(frameon=False, loc="upper right")
+plt.show()
+plt.close(fig)''')
+    md("exercise", "新題有另一種互相作用。先查對角線是否保持，另試非對角起點。說明解存在的時間範圍及何時需要改寫模型。",
+       "The new task uses a different interaction. Test whether the diagonal is preserved and try off-diagonal starts too. State the time interval of validity and when the model needs revision.",
+       "## 6　獨立練習 · Apply")
+    code('trial-work','''def diagonal_rate(level, parameters):
+    pass''')
+    fit_report(md, code, "G5-12.3-P-05", "12.3", "比較兩個模型的支援項在大讀數時的行為，指出哪個假設決定了可否無限增長。",
+               "Compare the support terms at large readings. Identify the assumption controlling whether growth can be unbounded.")
+
+
 LABS = {
+    "G5-12.3-P-02": ("10.5", "同一個平均值，等於完整一圈嗎？", "Can a short window match a whole cycle?", windowmean),
+    "G5-12.3-P-03": ("10.5", "最後一樣，中途也一樣嗎？", "Same finish, same history?", stepchange),
+    "G5-12.3-P-05": ("10.5", "互相推動，增長有上限嗎？", "Can mutual support stay bounded?", capresponse),
+    "G5-12.2-P-02": ("10.5", "轉完一圈就回到原位嗎？", "Is one turn a return?", orbitband),
+    "G5-12.2-P-05": ("10.5", "一個速率為零，系統就靜止嗎？", "Is one zero rate enough?", linecross),
+    "G5-12.2-P-06": ("10.5", "追趕移動中的目標", "Chasing a moving target", targetlag),
+    "G5-12.1-P-03": ("10.5", "一條曲線，能走到哪裏？", "How much of the curve can we visit?", quartictrace),
+    "G5-12.1-P-05": ("10.5", "回到起點算不算穩定？", "What does a return to the start tell us?", turncentre),
+    "G5-12.1-P-07": ("10.5", "走近一條線，還是一個點？", "A whole line or a single point?", resttrack),
+    "G5-12.1-P-09": ("10.5", "旋轉時離中心有多遠？", "How far from the centre as we turn?", spiralcheck),
+    "G5-12.1-J-01": ("10.5", "長期達標，開頭也達標嗎？", "Does meeting a long-run target guarantee a safe start?", stocktarget),
     "G5-11.7-P-01": ("10.3", "先乘上甚麼才看得見整體？", "Which multiplier reveals the product?", curvedweight),
     "G5-11.7-P-11": ("10.3", "消去因子能補回缺口嗎？", "Can cancellation repair a missing point?", brokenaxis),
     "G5-11.7-P-20": ("10.3", "把 y 放在橫軸", "Putting y on the horizontal axis", swapaxes),

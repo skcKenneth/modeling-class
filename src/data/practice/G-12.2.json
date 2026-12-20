@@ -1,0 +1,366 @@
+[
+  {
+    "id": "G5-12.2-P-01",
+    "parent": null,
+    "unit": "10.5",
+    "type": "practice",
+    "prompt": [
+      "兩班共用舞台，$x,y$ 是每週投入排練的等效時數，時間以週計。模型為 $x'=x(a-by),\\ y'=y(m-nx)$，四參數均正。請指出三個會令預測失準的遺漏因素。每項提出一個可觀察的徵兆、一項數學修訂及一次公平的驗證。",
+      "Two groups share a stage. Their weekly rehearsal loads in equivalent hours are $x,y$. With time in weeks use $x'=x(a-by),\\ y'=y(m-nx)$ with positive parameters. Name three omissions that could upset a forecast. For each give an observable symptom, a mathematical revision and a fair test."
+    ],
+    "hint": [
+      "先想像移走對方，再想像全校停課，最後想像一班由零開始。",
+      "Imagine removing the other group, closing the school and restarting an inactive group."
+    ]
+  },
+  {
+    "id": "G5-12.2-P-02",
+    "parent": null,
+    "unit": "10.5",
+    "type": "practice",
+    "prompt": [
+      "兩個有符號的展板讀數滿足 $x'=2y+x(1-(x^2+y^2)/4),\\ y'=-2x+y(1-(x^2+y^2)/4)$。令 $x=r\\cos\\theta,\\ y=-r\\sin\\theta$，順時針為正。推導極座標方程，證明由 $(2,0)$ 出發會週期運行，求最短正週期。比較初始半徑 $0,1,3$，並說明改用通常極角的影響。",
+      "Two signed display readings satisfy $x'=2y+x(1-(x^2+y^2)/4),\\ y'=-2x+y(1-(x^2+y^2)/4)$. Set $x=r\\cos\\theta,\\ y=-r\\sin\\theta$ with clockwise angles positive. Derive the polar equations. Prove periodic motion starting at $(2,0)$ and find its least positive period. Compare initial radii $0,1,3$. What changes under the conventional angle?"
+    ],
+    "hint": [
+      "先求 $r^2$ 的導數。再把速度投影到半徑的垂直方向。",
+      "First differentiate $r^2$. Then project the velocity onto the direction perpendicular to the radius."
+    ]
+  },
+  {
+    "id": "G5-12.2-P-03",
+    "parent": null,
+    "unit": "10.5",
+    "type": "practice",
+    "prompt": [
+      "兩個展區爭用參觀時段。面積指數 $x,y$ 均非負。單獨時，甲每週以相對速率 $0.3$ 收縮，乙按邏輯斯蒂規律擴張，低密度速率 $0.8$，上限 $4$。每單位對方指數令甲、乙每週相對速率分別減 $0.2,0.1$。建立連續模型，畫零增長線和典型路徑，判斷平衡、邊界和長期共存。",
+      "Two exhibits compete for visitor time. Their area indices $x,y$ are nonnegative. In isolation the first declines at weekly relative rate $0.3$. The second grows logistically with low-load rate $0.8$ and capacity $4$. Each unit of the rival reduces their respective weekly relative rates by $0.2,0.1$. Build a continuous model, sketch nullclines and typical paths and analyse equilibria, boundaries and coexistence."
+    ],
+    "hint": [
+      "先用甲的最大可能相對速率限制 $x$。乙的低負荷增長率在後期會恢復到多少？",
+      "Use the largest possible relative rate of the first exhibit to bound $x$. What low-load rate does the second recover?"
+    ]
+  },
+  {
+    "id": "G5-12.2-P-04",
+    "parent": null,
+    "unit": "10.5",
+    "type": "practice",
+    "prompt": [
+      "兩個劇團使用 $x'=x(a-by),\\ y'=y(m-nx)$，時間以週計。合成記錄依次列出 $(x,y,x'/x,y'/y)$。訓練記錄為 $(1,1,0.9,0.6),(3,2,0.6,0.2),(2,3,0.3,0.4)$，留出 $(4,4,-0.03,0.02)$。估計參數，按每個相對速率絕對誤差不超過 $0.025$ 評估。比較常速基準，說明如何規劃兩團持續運作及核實假設。",
+      "Two theatre companies use $x'=x(a-by),\\ y'=y(m-nx)$ with weekly time. Synthetic records give $(x,y,x'/x,y'/y)$. Train on $(1,1,0.9,0.6),(3,2,0.6,0.2),(2,3,0.3,0.4)$ and hold out $(4,4,-0.03,0.02)$. Estimate the parameters and test whether each relative rate has absolute error at most $0.025$. Compare a constant-rate baseline and plan how to sustain both groups and verify assumptions."
+    ],
+    "hint": [
+      "把每組的相對速率對另一組的投入量畫成直線。要預測留出點，擬合時先把它遮住。",
+      "Plot each relative rate against the other load. Hide the test point while fitting."
+    ]
+  },
+  {
+    "id": "G5-12.2-P-05",
+    "parent": null,
+    "unit": "10.5",
+    "type": "practice",
+    "prompt": [
+      "設兩條印刷線的工作量 $x,y$ 非負，時間以日計。模型為 $x'=ax(1-x/K)-bxy,\\ y'=my(1-y/L)-nxy$，參數均正。令 $X=x/K,\\ Y=y/L,\\ u=bL/a,\\ v=nK/m$。以下各問先討論一般參數，再以 $a=m=1$ 及 $(u,v)=(0.5,0.5),(2,2),(0.5,2),(2,0.5),(1,1)$ 作五個試驗。",
+      "Two print lines have nonnegative loads $x,y$ with time in days. Use $x'=ax(1-x/K)-bxy,\\ y'=my(1-y/L)-nxy$ with positive parameters. Define $X=x/K,\\ Y=y/L,\\ u=bL/a,\\ v=nK/m$. Discuss the general model then run five trials with $a=m=1$ and $(u,v)=(0.5,0.5),(2,2),(0.5,2),(2,0.5),(1,1)$."
+    ],
+    "hint": [
+      "在兩軸上先找平衡。再看正象限內兩條直線的截距，切勿把整條直線都當作平衡。",
+      "Locate the axial equilibria first. Compare both line intercepts in the interior. Avoid labelling every nullcline point an equilibrium."
+    ]
+  },
+  {
+    "id": "G5-12.2-P-05-a",
+    "parent": "G5-12.2-P-05",
+    "unit": "10.5",
+    "type": "practice",
+    "prompt": [
+      "移去另一條線後，各線假設如何增長？比較從零、低於容量及高於容量出發的情形。",
+      "How does each line grow on its own? Compare starts at zero, below capacity and above capacity."
+    ],
+    "hint": [
+      "把另一條線的負荷設為零，檢查餘下括號的符號。",
+      "Set the rival load to zero and check the remaining bracket."
+    ]
+  },
+  {
+    "id": "G5-12.2-P-05-b",
+    "parent": "G5-12.2-P-05",
+    "unit": "10.5",
+    "type": "practice",
+    "prompt": [
+      "解釋六個參數與單位。若只改用雙倍大的甲線工作量單位，哪些數值會變？",
+      "Explain the six parameters and units. Which values change if only the first line uses a unit twice as large?"
+    ],
+    "hint": [
+      "把 $x$ 換成 $2z$ 並對左邊一起換算。",
+      "Replace $x$ by $2z$ and rescale the derivative as well."
+    ]
+  },
+  {
+    "id": "G5-12.2-P-05-c",
+    "parent": "G5-12.2-P-05",
+    "unit": "10.5",
+    "type": "practice",
+    "prompt": [
+      "導出正規化系統，畫出使各分量速度為零的曲線，說明如何在各區域組合方向。再完成下列四問。",
+      "Derive the scaled system, draw the curves where each component vanishes and explain how to combine signs in each region. Then complete the four parts below."
+    ],
+    "hint": [
+      "在正象限可以約去正因子。在坐標軸上要另算。",
+      "Cancel positive factors in the interior. Treat the axes separately."
+    ]
+  },
+  {
+    "id": "G5-12.2-P-05-c.i",
+    "parent": "G5-12.2-P-05-c",
+    "unit": "10.5",
+    "type": "practice",
+    "prompt": [
+      "列出五組試驗的所有平衡點。再處理剛好有一個干擾係數等於 $1$ 及兩條線平行的情況。",
+      "List all equilibria in each trial. Also handle exactly one interference coefficient equal to $1$ and parallel lines."
+    ],
+    "hint": [
+      "先保留兩軸解，再看直線交點有沒有兩個正坐標。",
+      "Retain axial solutions, then inspect both coordinates at the intersection."
+    ]
+  },
+  {
+    "id": "G5-12.2-P-05-c.ii",
+    "parent": "G5-12.2-P-05-c",
+    "unit": "10.5",
+    "type": "practice",
+    "prompt": [
+      "對正初值判斷哪些情況有穩定共存，哪些只容許精準的初值。重合時有沒有唯一的吸引點？",
+      "For positive starts distinguish attracting coexistence from coexistence requiring a precise start. Does coincidence give a unique attracting point?"
+    ],
+    "hint": [
+      "正平衡附近先檢查兩個回復方向。對稱情況再看 $X/Y$。",
+      "Check both restoring directions at an interior equilibrium. In symmetric cases inspect $X/Y$."
+    ]
+  },
+  {
+    "id": "G5-12.2-P-05-c.iii",
+    "parent": "G5-12.2-P-05-c",
+    "unit": "10.5",
+    "type": "practice",
+    "prompt": [
+      "每組都畫由 $(0.2,0.8),(0.8,0.2),(0.2,0.2)$ 出發的正向軌跡，再選一個總量大於容量尺度的起點。說明對稱組如何驗證方向。",
+      "In each trial plot forward paths from $(0.2,0.8),(0.8,0.2),(0.2,0.2)$ and one start with total above the capacity scale. How can one verify direction in the symmetric cases?"
+    ],
+    "hint": [
+      "在 $a=m=1,\\ u=v$ 時，對角線上的兩個導數相同。",
+      "For $a=m=1,\\ u=v$ the derivatives coincide on the diagonal."
+    ]
+  },
+  {
+    "id": "G5-12.2-P-05-c.iv",
+    "parent": "G5-12.2-P-05-c",
+    "unit": "10.5",
+    "type": "practice",
+    "prompt": [
+      "以原參數解釋五種結果。若一項剛好達到臨界值，哪條線會保留？說明只看截距時可能誤判的情況。",
+      "Interpret the five results in original parameters. Which line persists at an exact threshold? Explain where reading only intercepts can mislead."
+    ],
+    "hint": [
+      "把少量甲放進乙單獨滿載的情形，反向也做一次。",
+      "Introduce a small first load beside a fully occupied second line, then reverse their roles."
+    ]
+  },
+  {
+    "id": "G5-12.2-P-06",
+    "parent": null,
+    "unit": "10.5",
+    "type": "practice",
+    "prompt": [
+      "虛構表演的票價指數 $P$ 與當日可售票指數 $Q$ 為無量綱正數。以日為時間，模型為 $P'=P(12/Q-P),\\ Q'=Q(3P-Q)$。先解釋兩個反應方向，指出兩個不足，然後研究平衡。",
+      "In an imaginary show the price index $P$ and daily ticket supply index $Q$ are positive and dimensionless. With time measured in days assume $P'=P(12/Q-P),\\ Q'=Q(3P-Q)$. Justify both responses, discuss two weaknesses and then study equilibrium."
+    ],
+    "hint": [
+      "若當天供應固定，票價會追向哪個值？票價固定時供應又如何？",
+      "Where does price head at fixed supply? Where does supply head at fixed price?"
+    ]
+  },
+  {
+    "id": "G5-12.2-P-06-a",
+    "parent": "G5-12.2-P-06",
+    "unit": "10.5",
+    "type": "practice",
+    "prompt": [
+      "求正平衡並分類。若容許 $P=0$ 或 $Q=0$，哪些候選應排除？",
+      "Find and classify the positive equilibrium. If $P=0$ or $Q=0$ is considered, which candidates must be excluded?"
+    ],
+    "hint": [
+      "消去分母前先寫出定義域。考慮兩個讀數的小偏差如何互相影響。",
+      "Record the domain before clearing denominators. Consider how small deviations interact."
+    ]
+  },
+  {
+    "id": "G5-12.2-P-06-b",
+    "parent": "G5-12.2-P-06",
+    "unit": "10.5",
+    "type": "practice",
+    "prompt": [
+      "畫出零增長曲線及兩個正起點的軌跡，解釋長期走勢。進一步以一個逐漸下降的量核對所有正初值，避免只憑局部圖形猜測。",
+      "Draw the nullclines and paths from two positive starts. Explain the trend and use a decreasing quantity to test all positive starts beyond local graphical evidence."
+    ],
+    "hint": [
+      "可設 $p=P/2,\\ q=Q/6$，試把 $p-1-\\ln p$ 和 $\\ln q+1/q-1$ 加權。",
+      "Set $p=P/2,\\ q=Q/6$ and try weighting $p-1-\\ln p$ and $\\ln q+1/q-1$."
+    ]
+  },
+  {
+    "id": "G5-12.2-P-06-c",
+    "parent": "G5-12.2-P-06",
+    "unit": "10.5",
+    "type": "practice",
+    "prompt": [
+      "解釋兩條正零增長曲線的經濟意義。站在其中一條上能否保證兩個量不再改變？",
+      "Interpret both positive nullclines economically. Does a point on one curve keep both readings fixed?"
+    ],
+    "hint": [
+      "試 $P=3,Q=4$。",
+      "Try $P=3,Q=4$."
+    ]
+  },
+  {
+    "id": "G5-12.2-P-07",
+    "parent": null,
+    "unit": "10.5",
+    "type": "practice",
+    "prompt": [
+      "兩種爭用屏幕時間的節目滿足 $x'=x(2-y),\\ y'=y(3-x)$。時間及讀數均已標準化，取 $x,y>0$。證明除平衡本身外，只有兩條不同的幾何軌道在時間增加時趨向 $(3,2)$。沿同一路徑改變計時起點只算一次。",
+      "Two competing programmes use screen time according to $x'=x(2-y),\\ y'=y(3-x)$. Time and readings are scaled, with $x,y>0$. Prove that apart from the equilibrium itself exactly two geometric orbits approach $(3,2)$ in forward time. Count time shifts on the same path only once."
+    ],
+    "hint": [
+      "先找沿軌道固定的量。等位線給出幾何候選，再靠速度符號篩掉向外的分支。",
+      "Find a conserved quantity. Use its level sets as candidates and velocity signs to remove outgoing branches."
+    ]
+  },
+  {
+    "id": "G5-12.2-P-07-a",
+    "parent": "G5-12.2-P-07",
+    "unit": "10.5",
+    "type": "practice",
+    "prompt": [
+      "求軌跡斜率，註明商式在哪裏不適用。",
+      "Find the slope of the orbit and identify where the quotient is unavailable."
+    ],
+    "hint": [
+      "只有橫向速度非零時才除以它。",
+      "Divide only when the horizontal velocity is nonzero."
+    ]
+  },
+  {
+    "id": "G5-12.2-P-07-b",
+    "parent": "G5-12.2-P-07",
+    "unit": "10.5",
+    "type": "practice",
+    "prompt": [
+      "分離、積分、取指數，再以時間導數核對守恆。",
+      "Separate, integrate, exponentiate and verify conservation by differentiating in time."
+    ],
+    "hint": [
+      "利用 $\\int dz/z=\\ln z+C$，此處只取正值。",
+      "Use $\\int dz/z=\\ln z+C$ for positive values."
+    ]
+  },
+  {
+    "id": "G5-12.2-P-07-c",
+    "parent": "G5-12.2-P-07",
+    "unit": "10.5",
+    "type": "practice",
+    "prompt": [
+      "求 $f(y)=y^2e^{-y},\\ g(x)=x^3e^{-x}$ 在正半軸的唯一極大值，畫出峰值兩側的趨勢。",
+      "Find the unique maxima of $f(y)=y^2e^{-y},\\ g(x)=x^3e^{-x}$ on the positive half-lines. Sketch both sides of the peaks."
+    ],
+    "hint": [
+      "先把指數抽出，再看導數的其餘因子。",
+      "Factor out the exponential and inspect the remaining factors."
+    ]
+  },
+  {
+    "id": "G5-12.2-P-07-d",
+    "parent": "G5-12.2-P-07",
+    "unit": "10.5",
+    "type": "practice",
+    "prompt": [
+      "若路徑趨向平衡，守恆常數必定是多少？是否足以保證正向收斂？",
+      "If a path approaches equilibrium, which constant must it have? Does that guarantee forward convergence?"
+    ],
+    "hint": [
+      "考慮兩個連續函數的比，再想哪一項決定時間方向。",
+      "Consider a ratio of continuous functions. What determines time direction?"
+    ]
+  },
+  {
+    "id": "G5-12.2-P-07-e",
+    "parent": "G5-12.2-P-07",
+    "unit": "10.5",
+    "type": "practice",
+    "prompt": [
+      "固定 $0<y_0<2$，證明恰有一個 $x_0$ 給正向收斂。為甚麼所有這些點是一條軌道？",
+      "Fix $0<y_0<2$. Show that exactly one $x_0$ gives forward convergence. Why are all such points on one orbit?"
+    ],
+    "hint": [
+      "高度介乎零與峰值之間的水平線會切出兩個根。分辨嚴格不等式和指定等式。",
+      "A horizontal line strictly between zero and the peak gives two roots. Distinguish a strict inequality from the required equation."
+    ]
+  },
+  {
+    "id": "G5-12.2-P-07-f",
+    "parent": "G5-12.2-P-07",
+    "unit": "10.5",
+    "type": "practice",
+    "prompt": [
+      "固定 $y_0>2$，證明上方亦只有一條進入軌道。排除水平線上的其他起點。",
+      "Fix $y_0>2$. Show that there is only one incoming upper orbit and exclude other starts on the horizontal line."
+    ],
+    "hint": [
+      "從上方接近平衡要求 $y'<0$。",
+      "An approach from above requires $y'<0$."
+    ]
+  },
+  {
+    "id": "G5-12.2-J-01",
+    "parent": null,
+    "unit": "10.5",
+    "type": "comprehensive",
+    "prompt": [
+      "甲乙兩社每週分配 $100$ 個可分割的場地時段。初始紀錄及分配均為 $(40,60)$。每週申請固定為 $(a,50)$，試 $a=60,70,80$。各自把舊紀錄乘 $0.7$ 加上申請乘 $0.3$，再把兩個結果按比例縮放至合計 $100$ 才分配。 模型 A 繼續記錄縮放前的值，模型 B 記錄實際分配。求通式、長期分配及穩定性。列出三組首 $8$ 週的配額，畫出中間申請的兩條路徑。當 $a=70$，合成留出資料顯示第 $2,5$ 週甲獲 $50.35,56.00$。按平均絕對誤差比較。 由第 $5$ 週起每週甲至少獲 $56$，乙至少獲 $40$。兩個模型的建議有何不同？推遲一週會怎樣？寫一篇含假設、推導、驗證、敏感度及建議的報告。",
+      "Two clubs divide $100$ divisible room slots each week. Initial records and awards both equal $(40,60)$. Weekly requests are fixed at $(a,50)$. Test $a=60,70,80$. Each club combines $0.7$ times its old record with $0.3$ times its request. Scale both results by the same factor to a total of $100$ before making awards. A carries forward the values before scaling and B the actual awards. Derive trajectories, limits and stability. Tabulate awards for the first $8$ weeks in all three cases and plot both paths for the middle request. For $a=70$ the first club’s synthetic holdout awards for weeks $2,5$ are $50.35,56.00$ respectively. Compare by mean absolute error. From week $5$ onward the first club needs at least $56$ and the second at least $40$ every week. How do the decisions differ? What if the deadline slips one week? Report assumptions, derivations, validation, sensitivity and advice."
+    ],
+    "hint": [
+      "先解未縮放的等比回歸。另一模型每輪的分母可以預先算出。",
+      "Solve the geometric adjustment of the raw claims first. The other model has a predictable denominator."
+    ]
+  },
+  {
+    "id": "G5-12.2-J-02",
+    "parent": null,
+    "unit": "10.5",
+    "type": "comprehensive",
+    "prompt": [
+      "把一週曾使用閱讀器的學生比例記作 $x$，下一週為 $y$。合成訓練對為 $(0.1,0.126),(0.3,0.354),(0.5,0.550),(0.7,0.714),(0.9,0.846)$。留出 $(0.2,0.247),(0.8,0.780)$，各對來自不同小組。 用普通最小二乘分別擬合 $y=c+dx$ 及 $y=\\rho x+\\beta x(1-x)$。說明參數、比例界、平衡和穩定性，按留出平均絕對誤差比較。 由 $x_0=0.2$ 起，第 $12$ 週能否達到 $0.70$？再檢查有沒有更早達標。把第二模型的 $\\beta$ 上下調 $0.05$，保留其他估計。撰寫有圖、有核對及局限的決策報告。",
+      "Let $x$ be the fraction using a reader this week and $y$ the following week. Synthetic training pairs are $(0.1,0.126),(0.3,0.354),(0.5,0.550),(0.7,0.714),(0.9,0.846)$. Hold out $(0.2,0.247),(0.8,0.780)$. Each pair comes from a different group. Use ordinary least squares to fit $y=c+dx$ and $y=\\rho x+\\beta x(1-x)$ separately. Interpret the parameters, check fraction bounds, and study equilibria and stability. Compare holdout mean absolute errors. Starting at $x_0=0.2$, is the forecast for week $12$ at least $0.70$? Check for an earlier crossing as well. Vary $\\beta$ in the second model by $0.05$ either way, leaving other estimates fixed. Write a decision report with a graph, checks and limitations."
+    ],
+    "hint": [
+      "第一式用平均數和離均差。第二式若用兩列設計矩陣精確配合所有點，還需說明解的唯一性。",
+      "Use means and deviations for the first fit. If two design columns fit every training point exactly in the second fit, also justify uniqueness."
+    ]
+  },
+  {
+    "id": "G5-12.2-J-03",
+    "parent": null,
+    "unit": "10.5",
+    "type": "comprehensive",
+    "prompt": [
+      "虛構攤位遊戲從 $2$ 分開始，每步獨立，以機率 $p$ 加一分，否則減一分，首次到 $0$ 或 $6$ 便停止。到上界算成功。基本規則 $p=0.50$，升級規則 $p=0.60$ 並先扣一次 $0.70$ 分的獎勵成本。 成本另計，不影響行走。每步另扣 $0.05$ 分。淨獎勵為終點分數減起點、步費及升級費。方案須成功機率至少 $0.5$、平均步數不超過 $10$ 且平均淨獎勵為正。 以第一步分析求兩模型的成功機率和平均步數，證明停止。升級機率另試 $0.55,0.65$。用每組至少 $5000$ 次可重跑模擬核對，畫圖並寫報告，區分平均值與每局保證。",
+      "A fictional booth game starts with $2$ points. Independent moves add a point with probability $p$ and otherwise remove one. Stop on first reaching $0$ or $6$. The upper exit is success. The basic rule uses $p=0.50$. An upgrade sets $p=0.60$ and charges a one-off reward cost of $0.70$ points. Keep costs outside the walk. Each move costs another $0.05$ points. Net reward is the terminal score less the start, move fees and upgrade cost. Require success probability at least $0.5$, expected duration at most $10$ moves and positive mean net reward. Derive success probabilities and expected durations for both models by conditioning on the first step and prove termination. Also test upgraded probabilities $0.55,0.65$. Check with at least $5000$ reproducible runs per setting. Plot and report, distinguishing averages from guarantees for a single play."
+    ],
+    "hint": [
+      "先寫兩端的邊界值，再從每個內部整數起點寫兩個遞推關係。時間遞推別漏掉剛走的一步。",
+      "Set the boundary values first, then write both recurrences for each interior integer score. Include the step just taken in the time recurrence."
+    ]
+  }
+]

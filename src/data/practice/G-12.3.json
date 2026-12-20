@@ -1,0 +1,268 @@
+[
+  {
+    "id": "G5-12.3-P-01",
+    "parent": null,
+    "unit": "10.5",
+    "type": "practice",
+    "prompt": [
+      "展板的無量綱資訊密度 $y>0$ 的模擬可讀度為 $f(y)=y^a e^{-by}$，其中 $a,b>0$。用一階與二階導數檢驗唯一臨界點，判斷極值及當 $y$ 無限增大時的極限。若 $a=3,b=0.5$，比較最佳值與密度加倍後的值。",
+      "A display with dimensionless information density $y>0$ has a simulated readability score $f(y)=y^a e^{-by}$ with $a,b>0$. Use both derivative tests on its unique critical point. Determine the extremum and the limit as $y$ tends to infinity. For $a=3,b=0.5$, compare the maximum score with the score at twice the optimal density."
+    ],
+    "hint": [
+      "先看分數的相對斜率，再代回原函數。",
+      "Start with the relative slope and then substitute into the original score."
+    ]
+  },
+  {
+    "id": "G5-12.3-P-02",
+    "parent": null,
+    "unit": "10.5",
+    "type": "practice",
+    "prompt": [
+      "展館以週為時間，$x$ 表示等候需求，$y$ 表示接待能力，兩者均為正的無量綱指數。設 $x'=x(2-y),\\ y'=y(x-1)$。對已知週期為 $T$ 的正軌道，從微分方程導出 $x$ 的時間平均，再核對 $y$ 的平均。推廣至 $x'=x(a-by),\\ y'=y(nx-m)$，四常數皆正。若從 $(1,2)$ 以外開始，只取任意一週，何時仍能用整週期的 $x$ 平均？",
+      "An exhibition uses weeks as time and positive dimensionless indices $x$ for pending demand and $y$ for service capacity. Let $x'=x(2-y),\\ y'=y(x-1)$. For a positive orbit known to have period $T$, derive the time average of $x$ from the equations and check the mean of $y$. Generalise to $x'=x(a-by),\\ y'=y(nx-m)$ with positive constants. Away from the steady state $(1,2)$, when can a one-week window give the same $x$ average as a whole period?"
+    ],
+    "hint": [
+      "把 $y'$ 除以 $y$。哪個函數的導數正是這個比值？",
+      "Divide $y'$ by $y$. Which derivative gives that ratio?"
+    ]
+  },
+  {
+    "id": "G5-12.3-P-03",
+    "parent": null,
+    "unit": "10.5",
+    "type": "practice",
+    "prompt": [
+      "展館需求及能力指數滿足 $x'=x(2-y),\\ y'=y(x-1)$，時間按週計。先在 $(1,2)$。連續停運使兩指數各按當時數值每週額外流失 $q=0.4$ 倍。另一方案為僅在第 2 週末把兩者即時減半，之後恢復原方程。寫兩個模型，畫有方向的相圖，對比短期變化、正平衡點及完整週期均值，並找使連續模型不再有正平衡的臨界率。若另一次停運時間不固定，應如何作圖？",
+      "Pending demand and capacity follow $x'=x(2-y),\\ y'=y(x-1)$ in weeks. Begin at $(1,2)$. A sustained disruption removes an extra $q=0.4$ times each current index per week. Alternatively halve both indices instantly at the end of week 2 only, then restore the original dynamics. Write both models, draw directed phase plots, and compare short-run changes, positive equilibria and complete-cycle means. Find the critical continuous rate that removes the positive equilibrium. How would you plot another disruption at an irregular time?"
+    ],
+    "hint": [
+      "將連續流失寫在右端。瞬間跳變要另記跳變前後的數值。",
+      "Include continuous loss in the derivatives. For an instantaneous jump, keep separate before and after states."
+    ]
+  },
+  {
+    "id": "G5-12.3-P-04",
+    "parent": null,
+    "unit": "10.5",
+    "type": "comprehensive",
+    "prompt": [
+      "展館每週觀察等候需求 $x$ 和接待能力 $y$ 的無量綱指數。原模型 A 為 $x'=x(1-y),\\ y'=y(x-2)$。團隊懷疑兩者各有擠塞成本，軌跡會逐步收窄。在兩個括號內分別加上 $\\beta(2-x)$ 及 $\\gamma(1-y)$ 得 B。模擬記錄依次為狀態及每週相對斜率 $(x,y,x'/x,y'/y)$。訓練用 $(3,1,-1,1),(2,2,-1,-1)$，留出用 $(1,2,0.08,-1.90),(2.5,0.5,-0.10,1.05)$。按各分題完成由提問至檢驗的建模報告，附有方向的圖、可重跑程式與政策建議。",
+      "A hall tracks dimensionless indices of pending demand $x$ and service capacity $y$ in weeks. Model A is $x'=x(1-y),\\ y'=y(x-2)$. The team suspects congestion in each service will progressively narrow the orbit. Add $\\beta(2-x)$ and $\\gamma(1-y)$ inside the respective brackets for B. Synthetic rows give states and relative slopes per week $(x,y,x'/x,y'/y)$. Train on $(3,1,-1,1),(2,2,-1,-1)$ and hold out $(1,2,0.08,-1.90),(2.5,0.5,-0.10,1.05)$. Follow the parts to write a report from question to validation. Include directed plots, runnable code and a policy recommendation."
+    ],
+    "hint": [
+      "先封存留出兩行。每一個相對斜率只含一個待估參數。",
+      "Seal both holdout rows first. Each relative slope involves just one unknown."
+    ]
+  },
+  {
+    "id": "G5-12.3-P-04-a",
+    "parent": "G5-12.3-P-04",
+    "unit": "10.5",
+    "type": "comprehensive",
+    "prompt": [
+      "列明 B 的假設、變量範圍和單位，從訓練記錄估算 $\\beta,\\gamma$，解釋兩個修訂項。",
+      "State assumptions, domains and units for B. Estimate $\\beta,\\gamma$ from training rows and interpret both adjustments."
+    ],
+    "hint": [
+      "擠塞成本相對哪個參考值計算？",
+      "Which reference level anchors each congestion adjustment?"
+    ]
+  },
+  {
+    "id": "G5-12.3-P-04-b",
+    "parent": "G5-12.3-P-04",
+    "unit": "10.5",
+    "type": "comprehensive",
+    "prompt": [
+      "在留出集比較兩個模型的平均絕對誤差。解釋修訂是否較合理，並指出還缺甚麼證據。",
+      "Compare holdout mean absolute errors. Explain whether the revision is better justified and what evidence is missing."
+    ],
+    "hint": [
+      "兩行共有四個誤差。",
+      "There are four errors across the two rows."
+    ]
+  },
+  {
+    "id": "G5-12.3-P-04-c",
+    "parent": "G5-12.3-P-04",
+    "unit": "10.5",
+    "type": "comprehensive",
+    "prompt": [
+      "找出 B 在閉第一象限的所有平衡，與 A 比較。",
+      "Find all equilibria of B in the closed first quadrant and compare with A."
+    ],
+    "hint": [
+      "先逐條坐標軸求解。",
+      "Solve on each axis first."
+    ]
+  },
+  {
+    "id": "G5-12.3-P-04-d",
+    "parent": "G5-12.3-P-04",
+    "unit": "10.5",
+    "type": "comprehensive",
+    "prompt": [
+      "分類兩個模型所有平衡。哪些鄰近軌道會形成週期？",
+      "Classify every equilibrium of both models. Which nearby paths are periodic?"
+    ],
+    "hint": [
+      "用局部線性近似檢查增長，再用一個沿軌道變化的量判別閉合。",
+      "Check growth in the local linear approximation and use a quantity along the orbit to test closure."
+    ]
+  },
+  {
+    "id": "G5-12.3-P-04-e",
+    "parent": "G5-12.3-P-04",
+    "unit": "10.5",
+    "type": "comprehensive",
+    "prompt": [
+      "從任意非負初值預測 B 的長期結果，與 A 比較，並畫出從 $(3,1)$ 出發的兩條軌道。",
+      "Predict the outcome of B from any nonnegative start. Compare A and plot both paths from $(3,1)$."
+    ],
+    "hint": [
+      "檢查 $V$ 在接近零或遠離原點時的值。",
+      "Inspect $V$ near zero and far from the origin."
+    ]
+  },
+  {
+    "id": "G5-12.3-P-04-f",
+    "parent": "G5-12.3-P-04",
+    "unit": "10.5",
+    "type": "comprehensive",
+    "prompt": [
+      "加入外館的分流強度 $z$，使兩個相對斜率都減去 $z$。設 $z'=\\alpha h-z,\\ z(0)=0$，按週計，$\\alpha$ 取 $0.9,1,1.1$，指令 $h$ 選自 $0,0.2,0.4,0.6,0.8$。對 B 的正初值，若各情境長期都須滿足 $x\\ge1.5,y\\ge0.6$，如何使最差情境的長期分流分數 $z(x+y)$ 最大？與只看名義情境 $\\alpha=1$ 的選擇比較。",
+      "Add a competing hall with diversion intensity $z$ and subtract $z$ from both relative slopes. In weekly units $z'=\\alpha h-z,\\ z(0)=0$, with $\\alpha$ in $0.9,1,1.1$ and command $h$ in $0,0.2,0.4,0.6,0.8$. From positive starts under B, require $x\\ge1.5,y\\ge0.6$ in every scenario at the limit and maximise the worst long-run diversion score $z(x+y)$. Compare choosing by nominal $\\alpha=1$ alone."
+    ],
+    "hint": [
+      "先解線性方程求 $z$ 的極限，再驗證另兩個指數會否跟上。",
+      "Solve the linear equation for the limit of $z$ and check that both other indices follow."
+    ]
+  },
+  {
+    "id": "G5-12.3-P-05",
+    "parent": null,
+    "unit": "10.5",
+    "type": "practice",
+    "prompt": [
+      "展館的字幕製作量 $x$ 與導覽錄音量 $y$ 可互相帶來訂單，按週計。兩項產量均以各自的標準產量為一單位。分析 $x'=x(by-a),\\ y'=y(nx-m)$，其中 $a,b,m,n$ 皆正。用 $a=m=2,b=n=1$ 作詳細計算。",
+      "Captioning output $x$ and audio guide output $y$ attract orders for each other in a hall. Measure time in weeks and each output in units of its own standard level. Study $x'=x(by-a),\\ y'=y(nx-m)$ with positive $a,b,m,n$. Use $a=m=2,b=n=1$ for detailed calculations."
+    ],
+    "hint": [
+      "先看關掉一項服務後會怎樣。",
+      "First switch off one service."
+    ]
+  },
+  {
+    "id": "G5-12.3-P-05-a",
+    "parent": "G5-12.3-P-05",
+    "unit": "10.5",
+    "type": "practice",
+    "prompt": [
+      "列出模型假設，求只有一項服務時的變化。",
+      "Give the assumptions and solve when just one service operates."
+    ],
+    "hint": [
+      "把另一項設為零，檢查它會否再出現。",
+      "Set one service to zero and check whether it reappears."
+    ]
+  },
+  {
+    "id": "G5-12.3-P-05-b",
+    "parent": "G5-12.3-P-05",
+    "unit": "10.5",
+    "type": "practice",
+    "prompt": [
+      "逐一解釋四個係數和單位，求兩個相對增長轉正的條件。",
+      "Explain all four coefficients with units and find when each relative growth rate becomes positive."
+    ],
+    "hint": [
+      "把相對變化寫成「轉介貢獻減流失」。",
+      "Express relative change as referrals less losses."
+    ]
+  },
+  {
+    "id": "G5-12.3-P-05-c",
+    "parent": "G5-12.3-P-05",
+    "unit": "10.5",
+    "type": "practice",
+    "prompt": [
+      "找閉第一象限的平衡並分類。",
+      "Find and classify equilibria in the closed first quadrant."
+    ],
+    "hint": [
+      "兩個分量的斜率必須同時為零。",
+      "Both slopes must vanish together."
+    ]
+  },
+  {
+    "id": "G5-12.3-P-05-d",
+    "parent": "G5-12.3-P-05",
+    "unit": "10.5",
+    "type": "practice",
+    "prompt": [
+      "按數值例畫零變化線與四區的方向。畫代表性軌道，說明穿過直線時如何轉向。",
+      "For the numerical case draw nullclines and directions in the four regions. Trace representative trajectories and explain turns at the lines."
+    ],
+    "hint": [
+      "先判斷水平速度，再判斷垂直速度。",
+      "Determine horizontal velocity first and vertical velocity second."
+    ]
+  },
+  {
+    "id": "G5-12.3-P-05-e",
+    "parent": "G5-12.3-P-05",
+    "unit": "10.5",
+    "type": "practice",
+    "prompt": [
+      "對正初值先求一般係數下的隱式軌跡，再解數值例的時間函數。比較從 $(1,1),(3,3),(3,1),(3,1.5)$ 出發的結果，並說明鞍點附近的分界。",
+      "For positive starts derive an implicit orbit for general coefficients, then solve for time dependence in the numerical case. Compare starts $(1,1),(3,3),(3,1),(3,1.5)$ and explain the dividing curve near the saddle."
+    ],
+    "hint": [
+      "先相減消去乘積，再嘗試對 $x$ 取倒數。",
+      "First subtract to cancel the product, then try a reciprocal of $x$."
+    ]
+  },
+  {
+    "id": "G5-12.3-P-05-f",
+    "parent": "G5-12.3-P-05",
+    "unit": "10.5",
+    "type": "practice",
+    "prompt": [
+      "判斷這種相互支援是否足以預測長期產量。提出一個合理的替代模型，並與數值例的高起點比較。",
+      "Judge whether reciprocal support alone predicts long-run output adequately. Propose a defensible alternative and compare a high start."
+    ],
+    "hint": [
+      "甚麼會限制轉介帶來的實際產量？",
+      "What limits the output that referrals can produce?"
+    ]
+  },
+  {
+    "id": "G5-12.3-J-01",
+    "parent": null,
+    "unit": "10.5",
+    "type": "comprehensive",
+    "prompt": [
+      "為展館撰寫數學報告，比較每週更新的訂單指數模型。下標表示更新次數，$z^+$ 為下一值，$\\Delta z=z^+-z$。下列五組對應 Eisen 的 UMAP 553 第 2–6 節，均用新情境與參數。由題內資料即可完成。附逐步數表、圖形、驗算及適用範圍。指數可取非負實數，遇負值即停止實際解讀。 第 2 組。① $z_0=10$，分別每週乘 1.10 或 1.25，比較第 4、8 週。② 另設每小段乘 1.2，從 10 前進三段及從終值 20 倒推三段。③ 求前兩種週倍率達雙倍的實數時間及首個整週。 第 3 組。① 從 2 起將 $z^+=2z-dz^2$ 迭代四步，比較 $d=0.1,0.2,0.25$ 與各正定點。② 同一起點改用 $z^+=z-0.2z^2$，列四步及極限。③ 設 $F_r(z)=z(r-z)$，從 0.5 以 $r=5$ 迭代至首次負值，解釋失效原因。 第 4 組。①② 對 $F_r$ 分別取 $r=1.6,5$。每次求定點，逐一分析三個起點，再分類各定點的穩定性。前者取 $2,1,0.2$，後者取 $1,0.5,2.5$。③ 對 $r=3.5$ 找非定常的二週期，檢查微小偏差。 第 5 組。令 $G=(\\Delta x/x,\\Delta y/y)$，同步更新兩項正的訂單指數。①② 比較 $G=(0.3-0.2x-0.1y,0.1+0.1x-0.2y)$ 及 $G=((1-y)/4,(x-1)/4)$ 的正定點和穩定性，各從 $(1.1,0.9)$ 追蹤 80 步。③ 若兩條零增長直線均與正半軸相交，其中一條的兩截距都較大，證明無正定點。④ 交叉時用 $G=0.1(3-x-2y,3-2x-y)$ 證明正定點不穩定並畫例。 第 6 組。①② 以蛛網圖覆核第 4 組兩個參數的定點分類。③ 令 $r=2.5$，證明從 $(1,2),(0,1),(2,2.5),[2.5,\\infty)$ 出發各有甚麼結果，補上端點。若改用 $2<r<3$，是否每個 $1<z<2$ 都保證從第一步起步步跨過正定點？",
+      "Write a mathematical report comparing weekly order-index models for a hall. Subscripts count updates, $z^+$ is the next value and $\\Delta z=z^+-z$. Five sets follow Eisen’s UMAP 553 Sections 2–6 in a new setting with new parameters. All inputs appear here. Include iterations, figures, checks and scope. Indices are nonnegative real numbers. End practical interpretation at any negative value. Set 2. ① From $z_0=10$ use weekly factors 1.10 and 1.25 to compare weeks 4 and 8. ② With a separate factor 1.2 per substep move forward three steps from 10 and back three from a final 20. ③ Find real doubling times and first whole weeks for both weekly factors. Set 3. ① Iterate $z^+=2z-dz^2$ four times from 2. Compare $d=0.1,0.2,0.25$ with their positive fixed points. ② From the same start list four steps and the limit for $z^+=z-0.2z^2$. ③ Put $F_r(z)=z(r-z)$. Iterate from 0.5 with $r=5$ to the first negative value and diagnose the failure. Set 4. ①② For $F_r$ take $r=1.6,5$ separately. For each find fixed points, analyse three starts in turn and classify each fixed point. Use $2,1,0.2$ for the former and $1,0.5,2.5$ for the latter. ③ Find a nonconstant two-cycle at $r=3.5$ and check small perturbations. Set 5. Write $G=(\\Delta x/x,\\Delta y/y)$ and update two positive order indices simultaneously. ①② Compare positive fixed points and stability for $G=(0.3-0.2x-0.1y,0.1+0.1x-0.2y)$ and $G=((1-y)/4,(x-1)/4)$. From $(1.1,0.9)$ track 80 updates for each. ③ If two zero-growth lines each meet both positive axes and one has both larger intercepts, prove there is no positive fixed point. ④ For intersecting lines use $G=0.1(3-x-2y,3-2x-y)$ to prove instability at the positive fixed point and plot an example. Set 6. ①② Recheck both fixed-point classifications from Set 4 with cobweb plots. ③ For $r=2.5$, prove the outcome for starts in $(1,2),(0,1),(2,2.5),[2.5,\\infty)$ and fill in endpoints. If $2<r<3$, does every $1<z<2$ cross the positive fixed point at every step from the start?"
+    ],
+    "hint": [
+      "先畫 $z^+=z$，再交替作垂線和橫線。二維更新須保存兩個舊值。",
+      "Draw $z^+=z$, then alternate vertical and horizontal segments. Keep both old values when updating two indices."
+    ]
+  },
+  {
+    "id": "G5-12.3-J-02",
+    "parent": null,
+    "unit": "10.5",
+    "type": "open",
+    "prompt": [
+      "讀第 548 頁列出的 May 等人 1979 年 Science 論文之公開摘要（PMID 17747032），核對作者與書目，撰寫有來源界線的雙語摘要。再作獨立的展館類比。方案 A、B 的直接缺口 $(a,b)$ 分別為 $(1,0),(0,0.9)$。以兩種模型比較總缺口最小的選擇，一種假設服務獨立，另一種令 $x=a+y/2,\\ y=b+x/4$。求排名翻轉的條件，說明哪些結論無法由論文得出。",
+      "From p. 548 select the 1979 Science paper by May and colleagues and read its public abstract (PMID 17747032). Check authors and citation and write a bilingual summary that identifies its source limits. Separately consider a hall analogy. Policies A and B create direct shortfalls $(a,b)$ of $(1,0),(0,0.9)$. Minimise total shortfall using independent services and then $x=a+y/2,\\ y=b+x/4$. Determine a ranking reversal condition and explain what cannot be inferred from the paper."
+    ],
+    "hint": [
+      "分開記錄原文主張、你加入的假設及計算結果。",
+      "Keep the published claims, additional assumptions and calculations in separate notes."
+    ]
+  }
+]

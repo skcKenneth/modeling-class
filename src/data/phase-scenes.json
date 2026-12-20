@@ -1,0 +1,354 @@
+[
+  [
+    "orbit",
+    "橢圓與週期",
+    "Oscillation",
+    "x′ = y     y′ = −k x",
+    "k",
+    [
+      1,
+      2,
+      4
+    ],
+    1,
+    [
+      2,
+      0
+    ],
+    7,
+    [
+      [
+        "把游標放在 (2, 0)。如果 x 這刻不變，整個點會停下嗎？",
+        "Place the cursor at (2, 0). If x is momentarily still, must the whole point stop?"
+      ],
+      [
+        "先看箭頭，再播放。指着右圖 y 過零的位置，在左圖找出 x 取得極值的時刻。",
+        "Read the arrow, then play. When y crosses zero on the time plot, locate an extreme value of x on the portrait."
+      ],
+      [
+        "x′、y′ 表示兩個讀數每單位時間的瞬時變化率。兩者同時為零才是平衡點。量 Q = kx² + y² 決定橢圓大小。",
+        "Primes denote instantaneous rates. Equilibrium requires both rates to vanish. Q = kx² + y² sets the size of the ellipse."
+      ],
+      [
+        "沿軌跡求導，Q′ = 2kx·y + 2y·(−kx) = 0。Q 不變，起點愈近原點，整條橢圓也愈小。非零軌跡不會收斂到原點。",
+        "Along a path, Q′ = 2kx·y + 2y·(−kx) = 0. A small initial Q confines the motion to a small ellipse. A nonzero orbit never converges to the origin."
+      ],
+      [
+        "從 (2, 0) 出發，k = 4 時速度為 (0, −8)。x = 2 cos(2t)，y = −4 sin(2t)。到 t = π/4 時讀數為 (0, −4)。",
+        "At (2, 0) with k = 4 the velocity is (0, −8). Substitution gives x = 2 cos(2t), y = −4 sin(2t). At t = π/4 the point is (0, −4)."
+      ],
+      [
+        "先保留 k = 1 的軌跡，再改成 4。預測週期會如何改變，用兩次同方向過零驗證。",
+        "Keep a k = 1 run, then switch to 4. Predict the change in period and check two zero crossings in the same direction."
+      ]
+    ]
+  ],
+  [
+    "spiral",
+    "旋轉與阻尼",
+    "Spiral motion",
+    "x′ = −a x − y     y′ = x − a y",
+    "a",
+    [
+      -0.18,
+      0,
+      0.18
+    ],
+    2,
+    [
+      2,
+      1
+    ],
+    9,
+    [
+      [
+        "控制器把兩個偏差一起旋轉。繞完一圈後，誤差會比起步時小嗎？",
+        "A controller rotates two errors. After a full turn, will the error be smaller than at the start?"
+      ],
+      [
+        "選 a = 0，播放並保留軌跡。只改 a 的正負，觀察每圈離原點的距離。",
+        "Play and keep a run at a = 0. Change the sign of a and track the distance to the origin after each turn."
+      ],
+      [
+        "距離 r = √(x² + y²)。穩定指起點夠近就能一直留近。漸近穩定還要求附近的軌跡最終趨向平衡。",
+        "The distance is r = √(x² + y²). Stability means close enough starts stay close. Asymptotic stability also requires nearby paths to approach the equilibrium."
+      ],
+      [
+        "把兩式分別乘 2x、2y 再相加。交叉項抵消，(r²)′ = −2a r²，故 r(t) = r(0) exp(−at)。",
+        "Multiply the two equations by 2x and 2y and add. The cross terms cancel. Thus (r²)′ = −2a r², giving r(t) = r(0) exp(−at)."
+      ],
+      [
+        "a = 0.18 時，一圈需 2π 個時間單位，半徑剩 exp(−0.36π) ≈ 32.3%。比較 t 約 6.28 的讀數。",
+        "For a = 0.18, one turn takes 2π time units. The radius falls to exp(−0.36π) ≈ 32.3% of its initial value. Check near t = 6.28."
+      ],
+      [
+        "找出一個穩定但不收斂的設定。再試負 a，解釋離開畫框與解不存在有何分別。",
+        "Choose a stable setting without convergence. Try negative a and explain the difference between leaving the frame and a solution ceasing to exist."
+      ]
+    ]
+  ],
+  [
+    "saddle",
+    "鞍點的兩個方向",
+    "Saddle directions",
+    "x′ = −x     y′ = b y",
+    "b",
+    [
+      0.5,
+      1,
+      2
+    ],
+    1,
+    [
+      2,
+      0.1
+    ],
+    6,
+    [
+      [
+        "同一個平衡點，會不會由一條路靠近，從另一條路離開？",
+        "Can one path approach an equilibrium while a nearby path moves away?"
+      ],
+      [
+        "先從 (2, 0) 開始，再把 y₀ 調到 0.1。兩次都先向左，之後呢？",
+        "Start at (2, 0), then change y₀ to 0.1. Both initially move left. What happens next?"
+      ],
+      [
+        "鞍點有吸引和排斥的方向。只觀察一條走近原點的軌跡，不能判定整個平衡點穩定。",
+        "A saddle has attracting and repelling directions. One approaching path cannot establish stability."
+      ],
+      [
+        "由 x = x₀ exp(−t)，y = y₀ exp(bt) 可見，任意小但非零的 y₀ 都會使 |y| 增大，最終超過 1。",
+        "The solutions x = x₀ exp(−t) and y = y₀ exp(bt) show that even an arbitrarily small nonzero y₀ eventually gives |y| > 1."
+      ],
+      [
+        "b = 1 且 y₀ = 0.1 時，到 y = 1 需 ln(10) ≈ 2.30。若起點恰好在 x 軸，y 永遠為零。",
+        "For b = 1 and y₀ = 0.1, reaching y = 1 takes ln(10) ≈ 2.30. On the x-axis, y stays zero."
+      ],
+      [
+        "將 b 加倍，記下首次離開 |y| ≤ 1 的時間。再把 y₀ 改為負數，觀察出口。",
+        "Double b and record the first exit from |y| ≤ 1. Try negative y₀ and note the exit side."
+      ]
+    ]
+  ],
+  [
+    "still",
+    "一條靜止線",
+    "A line at rest",
+    "x′ = −y(x−a)     y′ = x(x−a)",
+    "a",
+    [
+      1,
+      2,
+      3
+    ],
+    1,
+    [
+      1,
+      0
+    ],
+    10,
+    [
+      [
+        "沿同一個圓出發，能否因為一條線而無法跑完一圈？",
+        "Can a line of stationary points prevent a full turn on a circle?"
+      ],
+      [
+        "固定 a = 2，依次試 (1, 0)、(2, 0)、(3, 0)。看箭頭在哪裏消失或改向。",
+        "With a = 2 try (1, 0), (2, 0) and (3, 0). Where do arrows vanish or change direction?"
+      ],
+      [
+        "x = a 時兩個變化率都是零。原點也是平衡點。離開原點後，方向由 x−a 的符號決定。",
+        "Both rates vanish on x = a and at the origin. Away from the origin the sign of x−a determines the turning direction."
+      ],
+      [
+        "(x² + y²)′ = −2xy(x−a) + 2xy(x−a) = 0。半徑固定。若圓碰到靜止線，光滑方程的解唯一，所以非靜止軌跡不能穿過接點。",
+        "The derivative of x² + y² vanishes by cancellation. The radius stays fixed. Uniqueness for this smooth system prevents a moving solution from crossing a point at rest."
+      ],
+      [
+        "a = 2，半徑為 3 的圓和靜止線交於 (2, ±√5)。從 (3, 0) 向上走，接近上面的交點。",
+        "With a = 2 a circle of radius 3 meets the line at (2, ±√5). Starting at (3, 0) gives upward motion towards the upper intersection."
+      ],
+      [
+        "調到半徑剛好等於 a。從切點上、下兩邊靠近它，觀察方向。短時間內走得慢能否證明穩定？",
+        "Match the radius to a. Inspect points just above and below tangency on the circle. Can slow movement over a short time establish stability?"
+      ]
+    ]
+  ],
+  [
+    "axes",
+    "坐標軸上的缺口",
+    "Excluded axes",
+    "x′ = c/y     y′ = c/x",
+    "c",
+    [
+      0.5,
+      1,
+      2
+    ],
+    1,
+    [
+      2,
+      -1
+    ],
+    5,
+    [
+      [
+        "兩條直線看似相交。若方程在交點沒有定義，點真的可以走到那裏嗎？",
+        "Two lines appear to meet. Can the motion reach a point where the equations are undefined?"
+      ],
+      [
+        "試選坐標軸。再比較同號和異號的起點，觀察 xy 的讀數和箭頭。",
+        "Try selecting an axis. Compare starts with matching and opposite signs. Watch xy and the arrows."
+      ],
+      [
+        "兩個分母都要非零。四個象限各自分開。合法範圍內沒有一點使兩個變化率同時為零。",
+        "Both denominators must be nonzero. The four quadrants are separate. No point in the domain has both rates zero."
+      ],
+      [
+        "乘法法則給 (xy)′ = x′y + xy′ = 2c。另有 (y/x)′ = 0，故解沿固定射線走，且 xy = x₀y₀ + 2ct。",
+        "The product rule gives (xy)′ = x′y + xy′ = 2c. Also (y/x)′ = 0. A solution stays on one ray and xy = x₀y₀ + 2ct."
+      ],
+      [
+        "(2, −1) 配 c = 1 時 xy = −2 + 2t。在 t = 1 前接近原點。t = 1 被排除，圖中最後一點只代表最後一次有效取樣。",
+        "For (2, −1) with c = 1, xy = −2 + 2t. The point approaches the origin before t = 1. The endpoint is excluded. The last dot is the last valid sample."
+      ],
+      [
+        "保持起點，將 c 減半。預測有效區間的右端點，再比較圖上最後一次有效取樣。",
+        "Keep the start and halve c. Predict the right endpoint of the interval and compare it to the last valid sample."
+      ]
+    ]
+  ],
+  [
+    "compete",
+    "兩條生產線",
+    "Competing lines",
+    "x′ = x(1−x−b y)     y′ = y(1−y−b x)",
+    "b",
+    [
+      0.4,
+      1,
+      1.6
+    ],
+    0,
+    [
+      0.8,
+      0.5
+    ],
+    16,
+    [
+      [
+        "兩條生產線共用機房。起初多開一點，長期會保持優勢嗎？",
+        "Two lines share a workshop. Will a small initial lead persist?"
+      ],
+      [
+        "用 (0.8, 0.5) 起步，先試 b = 0.4，再試 1.6。將兩個坐標對調，看結果是否對稱。",
+        "Start at (0.8, 0.5) with b = 0.4, then try 1.6. Swap the coordinates to check symmetry."
+      ],
+      [
+        "x、y 是按容量縮放的工作量。b 表示對方佔用資源的影響。每條虛線上有一個分量的增長率為零。兩軸也要檢查。",
+        "x and y are scaled loads. b measures competition. On each dashed line one rate vanishes. Check the axes too."
+      ],
+      [
+        "兩量為正時，令括號為零，相減得 (1−b)(x−y) = 0。若 b ≠ 1，內部平衡在 x = y = 1/(1+b)。若 b = 1，整段 x+y = 1 靜止。",
+        "For positive loads, subtract the zero-rate conditions to get (1−b)(x−y) = 0. For b ≠ 1 the interior equilibrium has x = y = 1/(1+b). At b = 1 the entire segment x+y = 1 is stationary."
+      ],
+      [
+        "b = 1，從 (0.8, 0.5) 出發，相對增長率相同，比例保持 8:5。總量趨向 1，所以極限是 (8/13, 5/13)。",
+        "At b = 1 both relative rates agree. The ratio stays 8:5 from (0.8, 0.5). The sum tends to 1, giving (8/13, 5/13)."
+      ],
+      [
+        "固定 b = 1.6。先試兩線同量，再加 0.1 到一邊。有限時間圖能否單獨證明最終只剩一條線運作？",
+        "Set b = 1.6. Try equal loads, then add 0.1 to one. Can a finite plot alone prove that only one line remains active in the limit?"
+      ]
+    ]
+  ],
+  [
+    "cycle",
+    "工作量與人手",
+    "Queue and staffing",
+    "x′ = x(1−y)     y′ = a y(x−1)",
+    "a",
+    [
+      0.5,
+      1,
+      2
+    ],
+    1,
+    [
+      1.6,
+      1
+    ],
+    10,
+    [
+      [
+        "積壓訂單與人手都會變。兩者會同時達到最高點嗎？",
+        "Backlog and staffing both vary. Do their peaks coincide?"
+      ],
+      [
+        "x 是積壓量，y 是人手，均按參考值縮放。從 (1.6, 1) 開始看哪個先回落，再把 a 加倍。",
+        "x is backlog and y is staffing, both scaled by reference values. Start at (1.6, 1). Which falls first? Double a."
+      ],
+      [
+        "人手高於 1，積壓量便下降。積壓量高於 1，人手便增加。兩條虛線是改變方向的門檻。",
+        "Staffing above 1 reduces backlog. Backlog above 1 increases staffing. Dashed lines mark these thresholds."
+      ],
+      [
+        "正象限內令 H = a(x−ln x) + y−ln y。代入後 H′ = a(x−1)(1−y) + a(y−1)(x−1) = 0。縮小步長可覆查數值誤差。",
+        "For positive states let H = a(x−ln x) + y−ln y. Then H′ = a(x−1)(1−y) + a(y−1)(x−1) = 0. Use a smaller time step to check numerical drift."
+      ],
+      [
+        "a = 1，從 (1.6, 1) 出發，x′ = 0，y′ = 0.6。人手上升後 x 轉為下降，人手要等 x 回到 1 才到高點。",
+        "At (1.6, 1) with a = 1, x′ = 0 and y′ = 0.6. Staffing rises and backlog turns down. Staffing peaks when x falls back to 1."
+      ],
+      [
+        "從時間圖估算兩個高峰的間隔。用相圖上的門檻驗證，再提出一個模型忽略的現實限制。",
+        "Estimate the lag between peaks from the time plot. Check the thresholds, then state a real-world limitation."
+      ]
+    ]
+  ],
+  [
+    "euler",
+    "步長會改變形狀嗎？",
+    "Euler drift",
+    "Δx = h y     Δy = −h x",
+    "h",
+    [
+      0.5,
+      0.25,
+      0.125
+    ],
+    0,
+    [
+      1,
+      0
+    ],
+    5,
+    [
+      [
+        "理想運動是圓。若每一步都沿切線走，會留在圓上嗎？",
+        "The ideal path is a circle. Will a step along each tangent keep us on it?"
+      ],
+      [
+        "灰圈是精確軌跡。從 (1, 0) 走到 t = 5，記下半徑。保留舊圖，將 h 減半再到相同時刻。",
+        "The grey circle is the exact orbit. Start at (1, 0). Record the radius at t = 5. Keep the run, halve h and return to the same time."
+      ],
+      [
+        "向前歐拉法從同一舊點同時計算兩個變量，下個點是 (x + h y, y − h x)。這裏近似 x′ = y、y′ = −x。",
+        "Forward Euler updates both coordinates from one old point. The next point is (x + h y, y − h x). We approximate x′ = y and y′ = −x."
+      ],
+      [
+        "展開 (x + h y)² + (y − h x)²，交叉項抵消，得到 (1 + h²)(x² + y²)。非零半徑每步都放大，即使原模型的半徑不變。",
+        "Expand (x + h y)² + (y − h x)². Cross terms cancel, leaving (1 + h²)(x² + y²). Each step enlarges a nonzero radius even though the true radius is constant."
+      ],
+      [
+        "h = 0.5，從 (1, 0) 到 (1, −0.5)，半徑為 √1.25。十步後 t = 5，半徑是 1.25⁵ ≈ 3.052。",
+        "With h = 0.5 the first step goes from (1, 0) to (1, −0.5), with radius √1.25. At t = 5 after ten steps the radius is 1.25⁵ ≈ 3.052."
+      ],
+      [
+        "從 (1, 0) 出發，要在 t = 5 讓半徑誤差少於 20%，這三個步長中有哪個可行？若都不行，提出下一個試驗。",
+        "From (1, 0), which of the three steps keeps the radius error below 20% at t = 5? If none works, design a further test."
+      ]
+    ]
+  ]
+]

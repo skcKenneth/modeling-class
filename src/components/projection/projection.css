@@ -42,6 +42,8 @@
 .chalk .diagram {--tone:color-mix(in srgb,var(--second) 29%,#154750);--mark:#a64d2b;--ink:#223549;--line:#c9d7da;
   border:1px solid var(--edge);border-radius:8px;background:white;margin:0;overflow:hidden}
 .chalk .scene {display:block;width:100%;height:auto;max-height:47vh;font-family:"Segoe UI","Microsoft JhengHei",sans-serif;font-variant-numeric:tabular-nums}
+.chalk .diagram figcaption:has(.draw-model){flex-wrap:wrap}
+.chalk .diagram figcaption .draw-model{font:600 .9rem/1.4 system-ui;color:#713955;text-decoration:underline;text-underline-offset:3px;padding:.3rem 0;white-space:nowrap}
 .chalk .diagram figcaption{font:inherit;padding:.48rem .55rem;border-top:1px solid var(--edge);color:var(--black)}
 .chalk .diagram #play{font-size:.79rem;min-width:8.6em;background:var(--wash);color:var(--accent)}
 .chalk .diagram #rewind{font-size:1.22rem;border:0;padding:.1rem .55rem}
