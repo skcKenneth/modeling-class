@@ -1,0 +1,114 @@
+[
+  {
+    "id": "G5-B.1-P-01",
+    "parent": null,
+    "unit": "7.4",
+    "type": "practice",
+    "prompt": [
+      "圖書館用一道閘交替處理甲、乙兩條還書帶。每格 $20$ 秒。第 $0$ 至 $179$ 格開始時，甲到書量從 $1,2,3,4,5$ 等機會抽取，乙從 $1,2,3$ 等機會抽取。兩帶各格獨立。用 Python 的 random.Random(710)，每格先後呼叫 random() 取得 $u,v$，到書量為 $1+\\lfloor5u\\rfloor,1+\\lfloor3v\\rfloor$。初始兩帶皆空。 每個週期 $C$ 格，依次開甲 $g$ 格、全關一格、開乙 $C-g-2$ 格、全關一格。先取 $(C,g)=(12,5)$。每格先到達，開閘帶隨即按先到先出放行，甲最多 $8$ 本，乙最多 $6$ 本。未開的帶視為紅燈。記錄放行後隊長。首小時後停止到書，沿用週期直至清空。等待由到達計到放行，即格放行記零。手算開首幾格，再用程式回答各分題。 另比較 $C\\in\\{8,10,12,15,18,20\\}$ 及所有滿足 $1\\le g\\le C-3$ 的整數。以種子 $710$ 至 $739$ 選出首小時到書的兩帶總等待秒數平均最小的方案，同分先選短週期，再選較小的 $g$。固定選擇，以種子 $740$ 至 $769$ 與原方案逐次配對比較。每個種子只產生一條兩帶到書紀錄，供所有方案共用。解釋為何某次較慢仍可能值得採用。",
+      "One library gate alternates between return belts A and B. Each slot lasts $20$ seconds. At the start of slots $0$ through $179$, A receives a uniform draw from $1,2,3,4,5$ and B a uniform draw from $1,2,3$. Draws are independent across belts and slots. Use Python random.Random(710). Call random() twice in order each slot for $u,v$ and take counts $1+\\lfloor5u\\rfloor,1+\\lfloor3v\\rfloor$. Both belts start empty. The cycle of $C$ slots opens A for $g$ slots, closes both for one, opens B for $C-g-2$ slots and closes both for one. Start with $(C,g)=(12,5)$. Arrivals precede immediate first-in first-out release on the open belt, up to $8$ on A or $6$ on B. A closed belt has a red signal. Record the queue after release. Stop arrivals after the first hour and continue the cycle until empty. Wait runs from arrival to release, with same-slot release counting as zero. Work the first few slots by hand and program the parts below. Also compare $C\\in\\{8,10,12,15,18,20\\}$ with every integer satisfying $1\\le g\\le C-3$. On seeds $710$ to $739$ minimize mean total waiting seconds across both belts for all books arriving in the first hour. Break ties by shorter cycle, then smaller $g$. Freeze the choice and compare against the original on paired seeds $740$ to $769$. Generate one two-belt arrival history per seed and reuse it across plans. Explain why a plan can be worth choosing even if it loses a trial."
+    ],
+    "hint": [
+      "畫出一個週期，標出第幾格開乙。用一張有到達格的紙條代表一本書。停收後仍要逐格處理剩下的紙條。",
+      "Draw one cycle and mark the first B slot. Use one slip with an arrival index per book. Process the remaining slips even after closing intake."
+    ]
+  },
+  {
+    "id": "G5-B.1-P-01-a",
+    "parent": "G5-B.1-P-01",
+    "unit": "7.4",
+    "type": "practice",
+    "prompt": [
+      "用基準與種子 $710$，求甲帶首小時放行總數。另列到書總數與截止一刻剩餘量，寫出三者的核對式。",
+      "Using the baseline and seed $710$, find the number released by A during the first hour. Give arrivals, stock left at cutoff and a check relating all three."
+    ],
+    "hint": [
+      "停收後才離開的書屬於哪一欄？",
+      "Which column should include a book released after intake has closed?"
+    ]
+  },
+  {
+    "id": "G5-B.1-P-01-b",
+    "parent": "G5-B.1-P-01",
+    "unit": "7.4",
+    "type": "practice",
+    "prompt": [
+      "甲帶到達時為紅燈的書，平均及最長等待多少秒？再對甲帶所有到書重算，列明兩個分母。",
+      "For A arrivals on red, compute mean and longest wait in seconds. Repeat for all A arrivals and state both denominators."
+    ],
+    "hint": [
+      "紅燈是一個到達時標記。有些書即使到達時已開閘，仍可能排在前一批後面。",
+      "Red is a tag at arrival. An arrival on green can still be blocked by the previous batch."
+    ]
+  },
+  {
+    "id": "G5-B.1-P-01-c",
+    "parent": "G5-B.1-P-01",
+    "unit": "7.4",
+    "type": "practice",
+    "prompt": [
+      "只看首小時甲帶紅燈格，按每格放行後的整條隊伍求平均及最大隊長。說明此平均與每本平均等待的分母有何不同。",
+      "During A red slots in the first hour, compute the mean and maximum of the entire queue after release. How does this denominator differ from that of mean wait per book?"
+    ],
+    "hint": [
+      "同一本書可能出現在多張隊伍照片內。",
+      "One book may appear in several queue snapshots."
+    ]
+  },
+  {
+    "id": "G5-B.1-P-01-d",
+    "parent": "G5-B.1-P-01",
+    "unit": "7.4",
+    "type": "practice",
+    "prompt": [
+      "甲帶首小時每個開閘格平均和最多放行多少本？以一段連續開閘為單位另算兩個統計量。",
+      "For each open A slot in the first hour, compute mean and maximum releases. Repeat using complete runs of consecutive open slots."
+    ],
+    "hint": [
+      "先把每段開閘的格數標在時間線上。",
+      "Mark the open slots belonging to each run on the timeline."
+    ]
+  },
+  {
+    "id": "G5-B.1-P-01-e",
+    "parent": "G5-B.1-P-01",
+    "unit": "7.4",
+    "type": "practice",
+    "prompt": [
+      "乙帶重做前四項，逐項列出分母、平均、最大值及流量核對。比較兩帶在基準下的等待，指出一個可能原因及一項需額外試驗的解釋。",
+      "Repeat the four calculations for B, giving denominators, means, maxima and a flow check. Compare baseline waits, mention a possible cause and propose one explanation needing another experiment."
+    ],
+    "hint": [
+      "注意乙帶開閘的相位和容量。",
+      "Watch the phase and capacity of the B opening."
+    ]
+  },
+  {
+    "id": "G5-B.1-P-02",
+    "parent": null,
+    "unit": "7.4",
+    "type": "practice",
+    "prompt": [
+      "美術材料倉兩輛小車均在第 $5$ 秒回站，每輛可載 $2$ 箱。新箱依次到達於 $0,1,2,3,4,7,13,14,15,17,22,23,24$ 秒。按到達順序編號。同時到達時按輸入次序，兩車同時空閒時車號小者先。前一趟不列入統計。 有箱等候便立即開始裝載，空車無箱則留站。由開窗 $s$ 起，在 $[s,s+2)$ 內可續裝，滿載仍於 $s+2$ 封車，離站後 $6$ 秒回來。同秒先封車，再處理全部回站、全部到達，最後從隊首填滿已開窗有空位的車，再按車號開新窗。等待到上車即止，隊長在分配後讀取。 舊程式只在下一箱出現時檢查回站。改寫成事件演算法，保留尚未到達的箱而不重抽。列出各車每趟開窗、封車、回站和箱號，求逐箱等待、平均、最長與峰值隊長。展示舊規則第一次出錯處，另寫逐秒版本核對並設邊界測試。",
+      "Two art supply carts return to the depot at second $5$. Each takes $2$ crates. New crates arrive at seconds $0,1,2,3,4,7,13,14,15,17,22,23,24$. Number crates in arrival order, using input order on ties. Give an equal-time choice of idle carts to the lower number. Exclude earlier trips from the statistics. Start loading immediately if crates wait. An empty cart without a crate stays idle. From opening $s$, admit crates throughout $[s,s+2)$. Even a full cart seals at $s+2$ and returns $6$ seconds after departure. At a tie seal first, then process all returns and all arrivals. Finally serve the queue front, using spare places in open windows before opening new ones by cart number. Wait ends at boarding. Read queue length after allocation. An old program checks returns only when another crate appears. Rewrite it as an event algorithm, retaining the pending crate without redrawing. List openings, departures, returns and crates by trip. Compute each wait, the mean, maximum and peak queue. Locate the old rule’s first error, check against a one-second clock and design boundary tests."
+    ],
+    "hint": [
+      "把尚未到達的一箱、排隊中的箱、已上車的箱畫在三個不同位置。沒有新箱時，甚麼事件仍能改變隊伍？",
+      "Use separate places for the pending crate, queued crates and loaded crates. What can change a queue even without another arrival?"
+    ]
+  },
+  {
+    "id": "G5-B.1-J-01",
+    "parent": null,
+    "unit": "12.3",
+    "type": "comprehensive",
+    "prompt": [
+      "選一座本地共 $4$ 至 $12$ 層、用 $1$ 至 $4$ 部升降機的建築。獲准後在繁忙的一小時匿名記錄到達秒數，另在可行及獲准時記錄目的層，說明首尾截斷與缺漏。畫出相鄰到達間隔及目的層的累積直方圖，試建聯合與獨立模型。若無目的層，另列合成情境。不得把模擬說成實察。 不論能否實察，另做以下合成基準。博物館共 $6$ 層，由第 $1$ 層出發。校準資料按「間隔秒數對目的樓層串」分組，每個數字代表一次目的層。$4\\mapsto55566666$，$8\\mapsto445566$，$12\\mapsto233445$，$20\\mapsto2223$。留出組依次為 $4\\mapsto64$，$8\\mapsto56$，$12\\mapsto32$，$20\\mapsto24$。模型 I 獨立抽兩個邊際，模型 C 先抽間隔再按所在組抽樓層。按樓層門檻 $2$ 至 $5$ 的預測累積機率與實際指標的平方差之和，比較留出組每筆平均分。 每次用 Python random.Random，種子 $2701$ 至 $2715$。由零起每對用兩次 random()，各自從排序樣本以下標 $\\lfloor nu\\rfloor$ 抽一個值，先間隔後樓層。累加間隔，首次到達亦要抽間隔。只接納到達時刻小於 $3600$ 秒者，然後清空。兩模型、兩種運力共用每次抽數。 初始大堂無人，所有車均在大堂空閒。比較 $2$ 或 $3$ 部車，每部載 $4$ 人，有人即開窗 $10$ 秒，右端點不計，滿載仍待窗終。按先到先上，先填已開窗車，同類按較小車號。每秒先發車、再回站、再入隊和上車。逐層行車 $4$ 秒，只停被選樓層，由低到高。每站開門、關門各 $3$ 秒，同層按上車先後逐人離車，每人耗 $2$ 秒，以各人完成離車的一刻計時，最後直返大堂。 逐次列人數、到達至離車及發車至離車的平均與最大秒數、分配後最大隊長、全體與正等待者的平均上車等待、最大等待、逐車停站總數及小時內運送時間百分比。運送由發車至回站。若每模型每次等候超過 $60$ 秒者均不多於 $10\\%$，選合格的最少車數，另試 $5\\%$。交可重跑程式、觀察或缺資料說明、驗證與建議報告。",
+      "Choose a local building with $4$ to $12$ floors and $1$ to $4$ lifts. With permission, log anonymous arrival seconds during a busy hour. Record destination floors only where permitted and feasible. Explain boundary censoring and missing data. Draw cumulative histograms of interarrival gaps and destinations. Try joint and independent models. Use a separate synthetic scenario for missing destinations. Distinguish simulation from observation. Complete this separate synthetic benchmark with or without field access. The museum has $6$ floors with departures from floor $1$. Group calibration pairs by gap in seconds and a string of destination floors, one digit per record. Use $4\\mapsto55566666$, $8\\mapsto445566$, $12\\mapsto233445$ and $20\\mapsto2223$. The holdout groups are $4\\mapsto64$, $8\\mapsto56$, $12\\mapsto32$ and $20\\mapsto24$. Model I samples both marginals independently. Model C samples a gap then a floor from that gap’s group. For each held-out record sum the squared errors of the predicted cumulative probabilities against observed indicators across floor thresholds $2$ through $5$. Compare mean scores. Use Python random.Random with seeds $2701$ to $2715$. Starting at zero, consume two random() calls per pair. Use index $\\lfloor nu\\rfloor$ in each sorted sample of size n, drawing the gap before the floor. Accumulate gaps, including a sampled gap before the first arrival. Admit only arrivals strictly before $3600$ seconds, then drain. Share draws across both models and fleet sizes. The lobby starts empty with all lifts idle there. Compare $2$ and $3$ lifts. Each holds $4$ people. Open for $10$ seconds on demand, excluding the right endpoint, and wait until close even if full. Board first arrivals first, filling open cars before idle ones and breaking like ties by lower car number. At each second depart, return, enqueue and board in order. Travel takes $4$ seconds per floor. Stop only at selected floors in ascending order. At each stop opening and closing each take $3$ seconds, and people on the same floor exit in boarding order. Each exit takes $2$ seconds. Record each rider’s own exit completion time. Return directly to the lobby. For each trial report people served, mean and maximum arrival-to-exit and departure-to-exit seconds, peak queue after allocation, mean boarding waits overall and among positive waits, maximum wait, stops by car and percentage of the hour each car spends from departure to return. Choose the smallest fleet for which the fraction waiting more than $60$ seconds never exceeds $10\\%$ in any trial under either model. Repeat at $5\\%$. Submit rerunnable code, observations or an account of unavailable data, validation and a recommendation."
+    ],
+    "hint": [
+      "先用幾人同層的小例分辨「停一次」與「多人落車」。為每人分開記錄到達、上車、發車、離車。控制比較用同一列隨機數。",
+      "Trace a few people sharing a floor to distinguish a single stop from several exits. Record arrival, boarding, departure and exit separately for each passenger. Use matching random draws for controlled comparisons."
+    ]
+  }
+]

@@ -1,0 +1,551 @@
+<!doctype html>
+<html lang="zh-Hant"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<link rel="icon" href="data:,">
+<title>取件處的第 4 分鐘 · Minute four at pickup</title>
+<style>
+*{box-sizing:border-box}
+:root{--blue:#4F6D8A;--wash:#7FA6C9;--jade:#6B9B8F;--sage:#A7C4B0;--mint:#DCEDE6;--ink:#182f44;--sea:#245448;--line:#b6c9d7;--soft:#ecf3f8;--paper:#fcfdfd;--ochre:#874d20}
+body{margin:0;background:var(--paper);border-top:5px solid var(--blue);font:clamp(16px,1.22vw,22px)/1.48 system-ui,"Microsoft JhengHei",sans-serif;color:var(--ink);overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+main{margin:auto;width:min(96%,1540px);padding:.72em 0 2em}
+h1,h2,p,ol,figure,dl,dd{margin:0}
+h1{font-size:1.51em;font-weight:650;line-height:1.3}h2{font-size:1.08em;line-height:1.35;color:var(--sea);margin-bottom:.32em}
+p[lang=en],span[lang=en]{display:block;font:1.06em/1.33 Georgia,serif;color:#34546a}
+small,figcaption{font-size:.91em;display:block}
+header,.row,nav,.spread{display:flex;align-items:center;flex-wrap:wrap;gap:.42em .63em}
+header,.spread{justify-content:space-between}
+header small{color:var(--blue);letter-spacing:.045em}
+button,textarea,select{font:inherit;border-radius:.35em;color:inherit;background:white;border:1px solid #91a9bb;max-width:100%;min-width:0;padding:.46em .7em}
+button,select{cursor:pointer;min-height:2.6em}
+button:hover,select:hover{border-color:var(--ink)}
+button.main,button[aria-pressed=true]{color:white;background:var(--blue);border-color:var(--blue)}
+button.green{background:var(--sea);color:white}
+button:disabled{cursor:default;opacity:.48}
+:focus-visible{outline:3px solid var(--ochre);outline-offset:2px}
+nav{gap:.21em;margin:.68em 0 .46em}
+nav button{flex:1 1 auto;border:0;border-bottom:.2em solid var(--line);border-radius:0;background:transparent;padding:.26em}
+#cue{border-left:.28em solid var(--jade);padding:.25em .78em;margin:.45em 0 .83em;background:linear-gradient(90deg,#eaf6f1,transparent)}
+#settings{gap:.45em .84em;margin:.45em 0}
+label{display:flex;align-items:center;gap:.3em;flex-wrap:wrap}
+select{padding:.24em .4em;color:var(--sea)}
+#controls{background:var(--soft);border-top:2px solid var(--blue);padding:.45em .58em;gap:.43em;scroll-margin-top:.3em}
+#play{min-width:7.7em}
+#step{flex:1 1 12em;accent-color:var(--sea);min-width:0;margin-inline:.4em;min-height:2.55em;touch-action:pan-y}
+#pos{color:var(--blue);font-weight:650;min-width:4.3em;text-align:center}
+#clock{display:inline-block;color:white;background:var(--sea);font-weight:650;padding:.24em .55em;border-radius:.28em}
+.split{display:grid;grid-template-columns:minmax(0,1.32fr) minmax(0,1fr);gap:1.25em;margin:.55em 0 1em}
+.split>*{min-width:0}
+#station{background:white;border-bottom:1px solid var(--line)}
+#station .spread,#queueHead{min-height:2.2em}
+#station h2,#queueHead h2{margin-bottom:0}
+#scene,#chart{display:block;width:100%;height:auto;overflow:visible}
+#scene{background:linear-gradient(180deg,#f4f8fb,#f9fcfa);border-top:1px solid var(--line);margin-top:.32em}
+svg text{font-family:system-ui,sans-serif;fill:var(--ink);font-variant-numeric:tabular-nums}
+svg .token text{fill:white;font-weight:700}
+#balance{display:block;background:var(--soft);padding:.38em .65em;color:var(--ink);font-size:.9em}
+#action{border-left:.28em solid var(--jade);padding:.36em .68em;background:var(--mint);min-height:4em}
+#schedule{min-width:0;padding-left:1.02em;border-left:1px solid var(--line)}
+#upcoming{list-style:none;padding:0;margin:.32em 0}
+#upcoming li{display:grid;grid-template-columns:3.5em 1fr auto;padding:.32em .5em;align-items:center;gap:.35em;border-bottom:1px solid var(--line)}
+#upcoming li:first-child{background:var(--blue);color:white;font-weight:650}
+#upcoming li.tie{background:var(--soft)}
+#upcoming li b:last-child{font-size:1.15em}
+#count{color:var(--blue);font-weight:550}
+#instant{color:var(--sea);font-weight:650}
+#state{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.35em;margin:.52em 0}
+#state>div{padding:.32em .42em .48em;border-top:3px solid var(--sage);background:#f1f6f5}
+dt{font-size:.9em}
+dd{font-weight:700;font-size:1.14em;letter-spacing:.08em;color:var(--sea)}
+#more{margin:.5em 0}
+summary{cursor:pointer;color:var(--sea);font-weight:650}
+details[open]>summary{margin-bottom:.55em}
+.panel{border-top:2px solid var(--jade);padding:.7em 0}
+#trace,#notesPanel{scroll-margin-top:.5em}
+#chart{margin:.5em 0}
+#mean{display:block;color:var(--sea);font-size:1.23em;font-weight:650;margin:.45em 0}
+#explain{margin:.52em 0}
+table{width:100%;border-collapse:collapse;margin:.5em 0;table-layout:fixed}
+th,td{text-align:left;border-bottom:1px solid var(--line);padding:.42em .44em;vertical-align:top}
+thead{color:var(--ink);background:var(--soft)}
+tbody tr[data-fit="yes"]{background:#e9f4ef}
+tbody tr[data-fit="no"]{color:#763e15}
+#sample th:first-child{width:13%}
+#sample th:last-child{width:22%}
+#arrivals{display:grid;grid-template-columns:repeat(11,1fr);gap:.25em;margin:.5em 0}
+#arrivals div{border:1px solid var(--line);padding:.32em;text-align:center;background:white}
+#arrivals b{display:block;color:var(--sea)}
+#arrivals .done{background:var(--mint)}
+#notesPanel{background:var(--soft);padding:1em;border-top:2px solid var(--blue)}
+#notesPanel label{font-weight:650;margin-top:.6em}
+textarea{display:block;width:100%;min-height:6em;resize:vertical;margin:.4em 0 .65em}
+#notesPanel .row{margin:.6em 0}
+#message{font-weight:650;color:var(--sea)}
+footer{margin-top:1em;font-size:.95em;color:var(--blue)}
+@media(min-width:1040px) and (max-height:850px){
+ main{padding-top:.35em}nav,#cue,#settings,.split{margin:.26em 0}
+ #controls{padding:.25em .46em}#scene{height:clamp(220px,33vh,290px)}
+ #state{margin:.35em 0}
+}
+@media(max-width:980px){
+ .split{grid-template-columns:1fr;gap:.82em}
+ #schedule{padding-left:0;border:none}
+ #settings label{flex:1 1 15em}
+ #settings select{flex-grow:1}
+ #arrivals{grid-template-columns:repeat(6,1fr)}
+ #step{flex-basis:60%}
+}
+@media(max-width:680px){
+ main{width:94%}
+ nav button{flex-basis:30%;font-size:.93em;min-height:44px}
+ h1{font-size:1.35em}
+ h2{font-size:1em}
+ #settings label{justify-content:space-between}
+ #controls button,header button{padding:.38em .46em;font-size:.9em;min-height:44px}
+ #controls{gap:.3em .33em;padding:.4em}
+ #controls button{flex-grow:1}
+ #jump{flex-basis:50%}
+ #play{min-width:0}
+ #step{flex-basis:65%;margin:0;min-height:44px}
+ #state>div{padding:.26em .33em}
+ #arrivals{grid-template-columns:repeat(4,1fr)}
+ #notesPanel{padding:.72em}
+ #notesPanel button{width:100%}
+ #scene .token text{font-size:25px}
+ #station .spread{gap:.25em}
+ #clock{font-size:.91em}
+ #chart text{font-size:21px}
+ #settings label{min-width:0}
+ #settings button{width:100%}
+ th,td{padding:.33em .22em}
+ table{font-size:.88em}
+ #sample th:first-child{width:14%}
+ #sample th:last-child{width:24%}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head>
+<body><main>
+<header><div><small>7.4　 /　附錄 B.1　事件模擬 · Event simulation</small>
+<h1>取件處的第 4 分鐘 · Minute four at pickup</h1></div>
+<div class="row"><button class="green" id="write">先寫預測 · Predict</button><button id="full">全屏 · Full</button></div></header>
+<nav id="tabs" aria-label="學習階段 · Learning stages"></nav>
+<p id="cue"></p>
+<div class="row" id="settings">
+<label>櫃台 · Desks<select id="staff"><option>1</option><option>2</option></select></label>
+<label>候位 · Seats<select id="seats"><option>0</option><option>1</option><option selected>2</option><option>3</option></select></label>
+<label>同刻次序 · Ties<select id="rule"><option value="exit">先離開 · Departures first</option><option value="entry">先到達 · Arrivals first</option></select></label>
+<button id="replay">重看第 4 分鐘 · Replay minute 4</button>
+</div>
+<div id="controls" class="row">
+<button id="reset">起點 · Start</button>
+<button id="prev" aria-label="退一個事件 · Previous event">−1</button>
+<button class="main" id="play">播放 · Play</button>
+<button id="next" aria-label="下一個事件 · Next event">+1</button>
+<button id="jump">同刻結算 · Close time</button>
+<input type="range" id="step" min="0" step="1" value="0" aria-label="已處理事件 · Events processed"><output id="pos" for="step"></output>
+</div>
+<div class="split">
+<figure id="station">
+<div class="spread"><h2>校園取件處 · Campus pickup</h2><output id="clock"></output></div>
+<svg id="scene" role="img" viewBox="0 0 560 244" aria-label="取件處狀態 · Counter state"></svg>
+<figcaption id="action" aria-live="polite"></figcaption><output id="balance"></output>
+</figure>
+<section id="schedule">
+<div class="spread" id="queueHead"><h2>未來事件表 · Event calendar</h2><output id="count"></output></div>
+<ol id="upcoming"></ol>
+<details id="more"><summary>其餘事件 · Later events</summary><p id="later"></p></details>
+<p id="instant"></p>
+<dl id="state">
+<div><dt>候位 · Line</dt><dd id="line"></dd></div>
+<div><dt>取妥 · Served</dt><dd id="done"></dd></div>
+<div><dt>滿額 · Turned away</dt><dd id="lost"></dd></div>
+</dl>
+<small>首行是下一件事。其餘淺底行與它同刻。每次開始服務，表內就加入離開事件。<span lang="en">The top event is next. Pale rows share its time. Each service start schedules a departure.</span></small>
+</section>
+</div>
+<details class="panel" id="inputs"><summary>11 人的到達紀錄與服務規則 · Arrivals and rules for 11 visitors</summary>
+<p>小格列出「到達分鐘 / 服務分鐘」。綠底表示已處理到達。由空櫃台開始，服務時間固定。最後一位到達後繼續，直到所有已接納者離開。</p>
+<p lang="en">Each ticket gives arrival minute / service minutes. Green means the arrival has been processed. Start empty with fixed service durations. After the last arrival continue until all accepted visitors have left.</p>
+<div id="arrivals"></div>
+<p>先到先服務。空櫃台優先選編號小的，否則依次候位。沒座位便離開，不再回來。完成一宗即補上首位等候者。同刻多次到達依字母順序，多次離開依櫃台編號。改設定會重算至同一分鐘末，保留起點。按「重看」可回到第 4 分鐘前。</p>
+<p lang="en">Use the lowest free desk, else join the line in arrival order. Visitors who find no desk or seat leave for good. A departing visitor hands the desk to the first in line immediately. Order simultaneous arrivals alphabetically and departures by desk number. Rule changes replay to the end of the current minute, or stay at the start. Replay returns to just before minute 4.</p>
+</details>
+<div class="split" id="trace">
+<figure class="panel">
+<h2>等候人數隨時間變化 · Line length over time</h2>
+<svg id="chart" viewBox="0 0 540 186" role="img" aria-label="等候人數與分鐘 · People waiting against minutes"></svg>
+<figcaption id="area"></figcaption>
+</figure>
+<section class="panel">
+<h2>誰的等待計入平均？ · Whose wait counts?</h2>
+<label>由第幾分鐘到達起計 · Arrival cutoff<select id="warm"><option>0</option><option>4</option><option>7</option></select></label>
+<output id="mean"></output><p id="explain"></p>
+<small>暖機期只改統計，不清空隊伍。若第 1 分鐘到達的人在第 4 分鐘仍候位，之後的等待仍增加陰影面積。若以 4 為起點，他不屬於新到達的一組。<span lang="en">Warm-up changes measurement only. Someone arriving at minute 1 who still waits at minute 4 contributes to the shaded area afterwards. With cutoff 4 this person is outside the new arrival group.</span></small>
+</section>
+</div>
+<section class="panel">
+<h2>哪個設定符合紀錄？ · Which settings fit the log?</h2>
+<p>這是另一組設定的模擬紀錄。用第 4、7 分鐘選模型，再用第 10、12 分鐘驗證。每列依次記下「服務中 / 等候中 / 累計因滿額離開者」。短線代表空位。完成同刻全部事件才比較。</p>
+<p lang="en">This synthetic log uses one hidden configuration. Fit on minutes 4 and 7. Check minutes 10 and 12 afterwards. Each row shows visitors at desks / in line / turned away so far. A dash marks an empty slot. Compare after processing every event at that time.</p>
+<table id="sample"><thead><tr><th>分<br>min</th><th>紀錄<br>Log</th><th>模型<br>Model</th><th>比對<br>Fit</th></tr></thead><tbody id="comparison"></tbody></table>
+<div class="row"><button id="fit">跑至 7 分 · Fit to 7</button><button id="finish">跑至清空 · Drain</button><button id="reveal" aria-pressed="false">揭示驗證列 · Reveal checks</button></div>
+</section>
+<section id="notesPanel">
+<h2>預測與修訂 · Predict and revise</h2>
+<p>第 4 分鐘到達的 D、E 誰能留下？改變同刻次序，先預測，再記錄兩次結果。若平均等待較短，是否一定較好？請連同滿額離開人數解釋。</p>
+<p lang="en">Who can stay when D and E arrive at minute 4? Predict before switching the tie rule. Record both outcomes. Is a shorter mean wait always better? Include the number turned away in your explanation.</p>
+<label for="notes">我的預測、證據與新問題 · Prediction, evidence and new questions</label>
+<textarea id="notes" rows="5" maxlength="5600" aria-describedby="store"></textarea>
+<div class="row"><button id="back">返回時間軸 · Back to timeline</button><button id="capture">記下此刻 · Append snapshot</button></div>
+<p id="store">關閉頁面前請備份。JSON 保存設定、進度及筆記。CSV 匯出當前設定的完整事件表，包含時間、等候、拒收與統計，不含筆記。資料只在本機處理。<span lang="en">Back up before leaving. JSON stores settings, position and notes. CSV exports the full simulated event log for this policy, including timestamps, waits, turnaways and statistics. Notes remain separate. Data stays on this device.</span></p>
+<div class="row"><button id="save" class="green">備份 · Save JSON</button><button id="load">載入 · Restore JSON</button><input hidden id="upload" type="file" accept=".json,application/json" aria-label="備份檔 · Backup"><button id="csv">匯出 · Save CSV</button></div>
+<p id="message" role="status"></p>
+</section>
+<footer>本課採用自編模擬資料，並非現場觀察。固定的到達和服務時間只代表這次情境。<span lang="en">Original simulated teaching data. The fixed arrivals and durations describe this scenario only. No field measurements were taken.</span></footer>
+</main>
+<script>
+'use strict'
+const $=id=>document.getElementById(id)
+const reduced=matchMedia('(prefers-reduced-motion: reduce)')
+const prompts=[
+ ['初始設定有一個櫃台、兩個候位。A 正在取件，B、C 已坐滿。第 4 分鐘 A 完成，D、E 同時來到。誰能留下？','Start with one desk and two seats. A is collecting an order and B and C fill both seats. A finishes as D and E arrive at minute 4. Who gets in?'],
+ ['按「重看」再逐次按 +1。留意時間有沒有變，誰從候位走到櫃台？換成先到達，重看同一分鐘。','Replay minute 4 and step with +1. Does time move at every step? Who moves from a seat to a desk? Switch to arrivals first and replay.'],
+ ['先找下一個事件的時間，再按同刻次序處理。有人開始取件，就把「開始時間 + 服務時間」排入未來事件表。','Find the earliest event time, then apply the tie rule. Each service start adds a departure to the calendar at start time plus service duration.'],
+ ['每人到達後恰好屬於一類。逐步數算「服務中 + 候位 + 已完成 + 滿額離開」。為何每次到達總數加一，每次完成總數不變？','Every arrival is in exactly one group. Count those at desks, waiting, served and turned away. Why does each arrival raise the total by one while a departure leaves it unchanged?'],
+ ['一個櫃台、兩個候位，先離開。第 4 分鐘 A 離開，B 立即補上，等了 4 − 1 = 3 分鐘。D 坐下，E 找不到空位。比較第 7 分鐘的模擬紀錄。','With one desk, two seats and departures first, A leaves at minute 4. B starts after 4 − 1 = 3 minutes. D sits down and E finds no seat. Compare the log at minute 7.'],
+ ['只用紀錄前兩行推斷規則。寫下預測後再揭示後兩行。換一個暖機截止時間，看看平均等待和滿額人數各有何變化。','Infer the rules from the first two rows only. Record a prediction before revealing the last two. Change the warm-up cutoff. Which of the mean wait and the turnaway count changes?']
+]
+const stages=['引入 · Ask','探索 · Explore','理論 · Theory','簡證 · Proof','例題 · Example','練習 · Practice']
+function pair(id,z,e){
+ const span=document.createElement('span')
+ span.lang='en';span.textContent=e;$(id).replaceChildren(z,span)
+}
+let stage=0
+function lesson(i){
+ stage=i
+ Array.from($('tabs').children).forEach((b,j)=>b.setAttribute('aria-pressed',i===j))
+ pair('cue',...prompts[i])
+}
+stages.forEach((label,i)=>{
+ const b=document.createElement('button')
+ b.textContent=label;b.onclick=()=>{pause();lesson(i)}
+ $('tabs').append(b)
+})
+const inputs=[['A',0,4],['B',1,3],['C',2,2],['D',4,1],['E',4,4],['F',5,2],['G',7,3],['H',8,1],['I',10,2],['J',10,3],['K',12,1]]
+const ids=inputs.map(a=>a[0])
+const arrival=Object.fromEntries(inputs.map(([u,t])=>[u,t]))
+const cost=Object.fromEntries(inputs.map(([u,,v])=>[u,v]))
+function simulate(staff,seats,rule){
+ const desks=Array(staff).fill(''),line=[],done=[],lost=[],starts={},calendar=inputs.map(([id,t])=>({kind:'enter',id,t,desk:-1}))
+ let time=0
+ const history=[]
+ const rank=e=>+(rule==='exit'?e.kind==='enter':e.kind==='leave')
+ function save(event,started='',desk=-1){
+  calendar.sort((a,b)=>a.t-b.t||rank(a)-rank(b)||a.desk-b.desk||ids.indexOf(a.id)-ids.indexOf(b.id))
+  history.push({event,started,desk,time,desks:[...desks],line:[...line],done:[...done],lost:[...lost],starts:{...starts},calendar:[...calendar]})
+ }
+ save({kind:'initial',t:0,id:''})
+ while(calendar.length){
+  const event=calendar.shift(),u=event.id
+  time=event.t
+  if(event.kind==='leave'){
+   desks[event.desk]=''
+   done.push(u)
+  }else if(desks.includes('')||line.length<seats)line.push(u)
+  else lost.push(u)
+  const j=desks.indexOf('')
+  if(j>=0&&line.length){
+   const v=line.shift()
+   desks[j]=v;starts[v]=time
+   calendar.push({kind:'leave',id:v,t:time+cost[v],desk:j})
+   save(event,v,j)
+  }else save(event)
+ }
+ return history
+}
+function stats(history,i,warm){
+ const s=history[i]
+ const who=Object.keys(s.starts).filter(u=>arrival[u]>=warm)
+ const minutes=who.reduce((sum,u)=>sum+s.starts[u]-arrival[u],0)
+ let area=0
+ for(let j=1;j<=i;j++){
+  const a=history[j-1],b=history[j]
+  area+=a.line.length*Math.max(0,b.time-Math.max(warm,a.time))
+ }
+ return {minutes,n:who.length,area,who}
+}
+const mean=m=>m.n?(m.minutes/m.n).toFixed(2):'—'
+const compact=a=>a.join('')||'–'
+const deskList=s=>s.desks.map(u=>u||'–').join('')
+const coded=s=>[deskList(s),compact(s.line),compact(s.lost)].join(' / ')
+const model=()=>simulate(+$('staff').value,+$('seats').value,$('rule').value)
+let historyLog=model(),cursor=0,timer=0,revealed=false
+const phase=s=>s.calendar[0]?.t===s.time?'partial':'closed'
+const endAt=t=>historyLog.findLastIndex(s=>s.time<=t)
+const stable=(i,t)=>i>0&&historyLog[i].time>=t&&(historyLog[i].time>t||phase(historyLog[i])==='closed')
+const mark=(x,y,content,fs=18,extra='')=>'<text x="'+x+'" y="'+y+'" font-size="'+fs+'" text-anchor="middle" '+extra+'>'+content+'</text>'
+const loc=(x,y)=>'translate('+x+' '+y+')'
+const assigned=(s,u)=>{
+ const d=s.desks.indexOf(u),q=s.line.indexOf(u)
+ if(d>=0)return [310,98+92*d]
+ if(q>=0)return [164,77+56*q]
+ if(s.done.at(-1)===u)return [489,100]
+ if(s.lost.at(-1)===u)return [489,191]
+ return null
+}
+function scene(s,previous){
+ const seats=+$('seats').value,svg=$('scene')
+ let g='<defs><marker id="arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="4.5" markerHeight="4.5" orient="auto"><path d="M 0 0 L 8 4 L 0 8 Z" fill="#4F6D8A"/></marker></defs>'
+ const path=d=>'<path d="'+d+'" stroke="#4F6D8A" stroke-width="2" fill="none" marker-end="url(#arrow)"/>'
+ g+=path('M 78 133 H 112')+path('M 205 133 H 247')+path('M 377 100 H 442')
+ for(const [x,z,e] of [[44,'到達','Entry'],[164,'候位','Line'],[310,'櫃台','Desk'],[489,'出口','Exit']]){
+  g+=mark(x,21,z,19,'font-weight="650"')+mark(x,44,e,17)
+ }
+ g+='<rect x="13" y="76" width="62" height="118" rx="30" fill="#e1ebf3" stroke="#7FA6C9" stroke-width="2"/>'
+ const next=s.calendar.find(e=>e.kind==='enter')
+ g+=mark(44,123,next?.id||'–',25,'font-weight="700"')+mark(44,156,next?'t '+next.t:'',17)
+ g+=mark(44,215,'下一位',16)+mark(44,237,'Next',16)
+ for(let j=0;j<3;j++){
+  const y=77+56*j,on=j<seats
+  g+='<rect x="134" y="'+(y-24)+'" width="60" height="48" rx="12" stroke="'+(on?'#6B9B8F':'#c0cbd1')+'" stroke-width="2" stroke-dasharray="'+(on?'none':'5 4')+'" fill="'+(on?'#DCEDE6':'none')+'"/>'
+  if(!on)g+=mark(164,y+6,'×',19)
+ }
+ for(let j=0;j<2;j++){
+  const y=98+92*j,on=j<s.desks.length
+  g+='<rect x="253" y="'+(y-36)+'" width="118" height="72" rx="9" fill="'+(on?'#dbeaf5':'none')+'" stroke="'+(on?'#4F6D8A':'#c0cbd1')+'" stroke-width="2" stroke-dasharray="'+(on?'none':'5 4')+'"/>'
+  g+=mark(271,y+6,j+1,18)+mark(310,y+6,on?'':'×',17)
+  if(on)g+='<path d="M 254 '+(y+29)+' h112" stroke="#7FA6C9" stroke-width="5"/>'
+ }
+ for(const [y,ok] of [[100,true],[191,false]]){
+  g+='<circle cx="489" cy="'+y+'" r="26" stroke="'+(ok?'#6B9B8F':'#874d20')+'" stroke-width="2" fill="'+(ok?'#DCEDE6':'#f9efe4')+'"/>'
+  g+=mark(489,y+44,ok?'取妥 · Served':'滿額 · Full',17)
+ }
+ for(const u of ids){
+  const dest=assigned(s,u)
+  if(!dest)continue
+  const start=previous&&(assigned(previous,u)||(s.event.kind==='enter'&&s.event.id===u?[82,133]:null))
+  const moving=start&&!reduced.matches&&(start[0]!==dest[0]||start[1]!==dest[1])
+  const color=s.lost.includes(u)?'#874d20':s.desks.includes(u)?'#365674':'#245448'
+  let travel=''
+  if(moving){
+   const path=[start]
+   if(dest[0]===489&&start[0]===44)path.push([106,217],[213,233],[392,233])
+   else if(start[0]===44&&dest[0]===164)path.push([108,dest[1]])
+   else if(start[0]===310&&dest[0]===489)path.push([399,start[1]])
+   path.push(dest)
+   travel='<animateTransform attributeName="transform" type="translate" values="'+path.map(v=>v.join(' ')).join(';')+'" calcMode="paced" begin="indefinite" dur=".68s"/>'
+  }
+  g+='<g class="token" data-id="'+u+'" transform="'+loc(...dest)+'">'+travel+'<circle r="20" stroke="white" stroke-width="2" fill="'+color+'"/>'+mark(0,8,u,23)+'</g>'
+ }
+ svg.innerHTML=g
+ for(const a of svg.querySelectorAll('animateTransform'))a.beginElement()
+ svg.setAttribute('aria-label','下一位 / Next '+(next?.id||'–')+'，櫃台 / Desks '+deskList(s)+'，輪候 / Line '+compact(s.line)+'，取妥 / Served '+compact(s.done)+'，滿額 / Turned away '+compact(s.lost))
+}
+function explain(s,i){
+ const u=s.event.id,v=s.started,d=s.desk+1
+ let z='',e=''
+ if(i===0){
+  z='起點。櫃台及候位都是空的。按 +1 處理 A 的到達。'
+  e='Start empty. Press +1 to process the arrival of A.'
+ }else if(s.event.kind==='leave'){
+  z=u+' 取妥離開，騰出 '+(s.event.desk+1)+' 號櫃台。'
+  e=u+' leaves desk '+(s.event.desk+1)+'. '
+ }else if(s.lost.includes(u)){
+  z=u+' 到達時櫃台及候位已滿，離開且不會再來。'
+  e=u+' arrives to a full system and leaves without service.'
+ }else if(!v){
+  z=u+' 到達，在隊尾坐下，排第 '+s.line.length+'。'
+  e=u+' joins the line in position '+s.line.length+'.'
+ }else{z=u+' 到達。';e=u+' arrives. '}
+ if(v){
+  z+=v+' 在 '+d+' 號櫃台開始，等了 '+(s.time-arrival[v])+' 分鐘。預定 '+s.time+' + '+cost[v]+' = '+(s.time+cost[v])+' 分離開。'
+  e+=v+' starts at desk '+d+' after '+(s.time-arrival[v])+' min. Departure at '+s.time+' + '+cost[v]+' = '+(s.time+cost[v])+'.'
+ }
+ pair('action',z,e)
+}
+function schedule(s,i){
+ const list=s.calendar,top=list[0]?.t
+ const label=x=>x.kind==='enter'?'到達 · Arrival':'離開 · Exit '+(x.desk+1)
+ $('count').textContent=list.length+' 項 · Pending'
+ $('upcoming').innerHTML=list.slice(0,4).map((x,j)=>'<li class="'+(j&&x.t===top?'tie':'')+'"><b>t '+x.t+'</b><span>'+label(x)+'</span><b>'+x.id+'</b></li>').join('')
+ $('more').hidden=list.length<=4
+ $('later').textContent=list.slice(4).map(x=>'t '+x.t+'　'+x.id+' '+label(x)).join('　 /　')
+ $('instant').textContent=i===0?'尚未開始 · Before arrivals':!list.length?'已清空 · Drained':top===s.time?'同刻尚餘 '+list.filter(x=>x.t===s.time).length+' 項 · '+list.filter(x=>x.t===s.time).length+' more at t = '+s.time:'本刻已結算 · Time '+s.time+' closed'
+ const values=[s.desks.filter(Boolean).length,s.line.length,s.done.length,s.lost.length]
+ const total=inputs.length-list.filter(x=>x.kind==='enter').length
+ $('balance').textContent='服務、輪候、取妥、滿額 · Serving, waiting, served, turned away　'+values.join(' + ')+' = '+total+' 人 · arrivals'
+ $('line').textContent=compact(s.line)
+ $('done').textContent=compact(s.done)
+ $('lost').textContent=compact(s.lost)
+ $('arrivals').innerHTML=inputs.map(([u,t,n])=>'<div class="'+(list.some(x=>x.kind==='enter'&&x.id===u)?'':'done')+'"><b>'+u+'</b>'+t+' / '+n+'</div>').join('')
+}
+function chart(s,i,warm,m){
+ const X=t=>42+20*t,Y=q=>141-37*q
+ let g=''
+ const line=(x,y,x2,y2,color,dash='none')=>'<path d="M'+x+' '+y+' L'+x2+' '+y2+'" stroke="'+color+'" fill="none" stroke-width="1.8" stroke-dasharray="'+dash+'"/>'
+ let track='M42 141'
+ for(let j=1;j<=i;j++){
+  const a=historyLog[j-1],b=historyLog[j]
+  if(b.time>Math.max(warm,a.time)&&a.line.length){
+   const start=X(Math.max(a.time,warm))
+   g+='<rect x="'+start+'" y="'+Y(a.line.length)+'" width="'+(X(b.time)-start)+'" height="'+(141-Y(a.line.length))+'" fill="#A7C4B0"/>'
+  }
+  if(j===i||historyLog[j+1].time!==b.time)track+=' H'+X(b.time)+' V'+Y(b.line.length)
+ }
+ for(let q=0;q<=3;q++)g+=line(42,Y(q),522,Y(q),'#c8d5df')+mark(22,Y(q)+6,q,18)
+ for(let t=0;t<=24;t+=4)g+=mark(X(t),165,t,18)
+ g+=line(X(warm),14,X(warm),141,'#245448','5 4')
+ g+='<path d="'+track+'" stroke="#4F6D8A" stroke-width="3.8" fill="none"/><circle r="6" cx="'+X(s.time)+'" cy="'+Y(s.line.length)+'" fill="#245448" stroke="white" stroke-width="1.5"/>'
+ $('chart').innerHTML=g
+ $('chart').setAttribute('aria-label','等候人數 / People waiting '+s.line.length+' at t = '+s.time+'，面積 / area '+m.area+' 人分鐘 · person-min')
+ pair('area','作圖至第 '+s.time+' 分鐘，現有 '+s.line.length+' 人候位。由第 '+warm+' 分鐘起的陰影為 '+m.area+' 人分鐘。每段長度乘人數再相加，同刻事件不增加面積。','Shown through minute '+s.time+' with '+s.line.length+' waiting now. Shaded area from minute '+warm+' totals '+m.area+' person-minutes. Sum duration × line length. Simultaneous events add no area.')
+ $('mean').textContent=m.n?m.minutes+' ÷ '+m.n+' ≈ '+mean(m)+' 分鐘 · min':'未有合資格者 · No eligible starts'
+ pair('explain','計入到達時間 ≥ '+warm+' 且已開始服務的人，包括零等待。合計 '+m.minutes+' 分鐘。名單 '+compact(m.who)+'。','Count service starts among arrivals at or after minute '+warm+', including zero waits. Total '+m.minutes+' min. IDs '+compact(m.who)+'.')
+}
+const log=[[4,'B / CD / E'],[7,'C / DF / EG'],[10,'F / HI / EGJ'],[12,'H / IK / EGJ']]
+function compare(i){
+ $('comparison').innerHTML=log.map(([t,row],j)=>{
+  const open=j<2||revealed,ready=stable(i,t)
+  const model=ready?coded(historyLog[endAt(t)]):''
+  const fit=!open?'hidden':!ready?'pending':row===model?'yes':'no'
+  const label={hidden:'待揭示<br>Hidden',pending:'未結算<br>Pending',yes:'相符<br>Match',no:'有別<br>Differs'}[fit]
+  return '<tr data-fit="'+fit+'"><th scope="row">'+t+'</th><td>'+(open?row:'…')+'</td><td>'+(model||'…')+'</td><td>'+label+'</td></tr>'
+ }).join('')
+ $('reveal').textContent=revealed?'收起驗證列 · Hide checks':'揭示驗證列 · Reveal checks'
+ $('reveal').setAttribute('aria-pressed',revealed)
+}
+function draw(previous){
+ const s=historyLog[cursor],end=historyLog.length-1,warm=+$('warm').value
+ $('step').max=end;$('step').value=cursor
+ $('step').setAttribute('aria-valuetext',cursor+' / '+end+'，第 '+s.time+' 分鐘 · Minute '+s.time)
+ $('pos').textContent=cursor+' / '+end
+ $('clock').textContent='t = '+s.time+' 分 · min'
+ $('prev').disabled=cursor===0
+ $('next').disabled=$('jump').disabled=cursor===end
+ scene(s,previous);explain(s,cursor);schedule(s,cursor);chart(s,cursor,warm,stats(historyLog,cursor,warm));compare(cursor)
+}
+function pause(){
+ clearInterval(timer);timer=0
+ $('play').textContent=reduced.matches?'單步 · Step':'播放 · Play'
+}
+function move(i,animate=true){
+ const next=Math.min(historyLog.length-1,Math.max(0,i))
+ const previous=animate&&next===cursor+1?historyLog[cursor]:null
+ cursor=next
+ draw(previous)
+ if(cursor===historyLog.length-1)pause()
+}
+function go(i){pause();move(i)}
+$('play').onclick=()=>{
+ if(timer){pause();return}
+ if(cursor===historyLog.length-1)move(0)
+ if(reduced.matches){go(cursor+1);return}
+ $('play').textContent='暫停 · Pause'
+ timer=setInterval(()=>move(cursor+1),1620)
+}
+$('step').oninput=()=>go(+$('step').value)
+$('next').onclick=()=>go(cursor+1)
+$('prev').onclick=()=>go(cursor-1)
+$('reset').onclick=()=>go(0)
+$('replay').onclick=()=>go(endAt(3))
+$('jump').onclick=()=>go(endAt(historyLog[cursor+1].time))
+$('fit').onclick=()=>go(endAt(7))
+$('finish').onclick=()=>go(historyLog.length-1)
+$('reveal').onclick=()=>{pause();revealed=!revealed;compare(cursor)}
+for(const key of ['staff','seats','rule'])$(key).onchange=()=>{
+ pause()
+ const t=historyLog[cursor].time
+ historyLog=model()
+ move(cursor?endAt(t):0,false)
+}
+$('warm').onchange=()=>{pause();draw()}
+$('full').onclick=async()=>{
+ try{
+  if(document.fullscreenElement)await document.exitFullscreen()
+  else await document.documentElement.requestFullscreen()
+ }catch{$('full').hidden=true}
+}
+if(!document.fullscreenEnabled)$('full').hidden=true
+reduced.addEventListener('change',()=>{pause();draw()})
+document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()})
+const notes=$('notes')
+const tell=(z,e)=>pair('message',z,e)
+function snapshot(){
+ return {schema:'modeling-class/queue/v1',staff:+$('staff').value,seats:+$('seats').value,rule:$('rule').value,warm:+$('warm').value,stage,cursor,revealed,notes:notes.value}
+}
+function valid(x){
+ const keys=Object.keys(snapshot()),index=(v,max)=>Number.isInteger(v)&&v>=0&&v<=max
+ return x!==null&&typeof x==='object'&&!Array.isArray(x)&&Object.keys(x).length===keys.length&&keys.every(key=>Object.hasOwn(x,key))&&
+  x.schema==='modeling-class/queue/v1'&&[1,2].includes(x.staff)&&index(x.seats,3)&&['entry','exit'].includes(x.rule)&&[0,4,7].includes(x.warm)&&
+  index(x.stage,5)&&index(x.cursor,simulate(x.staff,x.seats,x.rule).length-1)&&typeof x.revealed==='boolean'&&
+  typeof x.notes==='string'&&x.notes.length<=notes.maxLength&&!x.notes.includes('\r')
+}
+function exportFile(text,type,name){
+ const a=document.createElement('a')
+ a.download=name
+ const url=URL.createObjectURL(new Blob([text],{type:type+';charset=utf-8'}))
+ a.href=url;document.body.append(a);a.click();a.remove()
+ setTimeout(()=>URL.revokeObjectURL(url),12000)
+}
+$('write').onclick=()=>{pause();notes.focus({preventScroll:true});$('notesPanel').scrollIntoView({block:'start'})}
+$('back').onclick=()=>{
+ pause()
+ $('step').focus({preventScroll:true})
+ $('settings').scrollIntoView({block:'start'})
+}
+$('capture').onclick=()=>{
+ pause()
+ const p=snapshot(),s=historyLog[cursor],m=stats(historyLog,cursor,p.warm)
+ const line=['櫃台 / Desks '+p.staff,'候位 / Seats '+p.seats,$('rule').selectedOptions[0].textContent,'t = '+s.time+' ('+cursor+'/'+(historyLog.length-1)+')','櫃台、隊伍、滿額 / Desks, line, full '+coded(s),'起計 / Cutoff '+p.warm,'平均等待 / Mean wait '+mean(m)+' min (n = '+m.n+')'].join(' · ')
+ const next=notes.value+(notes.value&&!notes.value.endsWith('\n')?'\n':'')+line+'\n'
+ if(next.length>notes.maxLength)return tell('筆記空間不足，請先備份及縮短。','Not enough space. Save a backup and shorten the notes.')
+ notes.value=next;notes.scrollTop=notes.scrollHeight
+ tell('已加入當前事件。','Current event appended.')
+}
+$('save').onclick=()=>{
+ pause()
+ exportFile(JSON.stringify(snapshot(),null,2)+'\n','application/json','pickup-v1.json')
+ tell('已要求下載備份。','Backup download requested.')
+}
+$('load').onclick=()=>{pause();$('upload').click()}
+$('upload').onchange=async()=>{
+ pause()
+ const file=$('upload').files[0]
+ $('upload').value=''
+ if(!file)return
+ let state
+ try{
+  if(file.size>65536)throw Error()
+  state=JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(await file.arrayBuffer()))
+  if(!valid(state))throw Error()
+ }catch{
+  tell('備份無效或版本不符，原有筆記與進度已保留。','Invalid backup or incompatible version. Notes and progress are unchanged.')
+  return
+ }
+ if(notes.value&&notes.value!==state.notes&&!confirm('會取代現有筆記，確定要載入？\nRestore and replace your current notes?')){
+  tell('已取消，原有筆記與進度已保留。','Restore cancelled. Notes and progress are unchanged.')
+  return
+ }
+ pause()
+ for(const key of ['staff','seats','rule','warm'])$(key).value=state[key]
+ historyLog=model();revealed=state.revealed;notes.value=state.notes
+ lesson(state.stage);move(state.cursor,false)
+ tell('筆記、設定及進度已還原。','Notes, settings and position restored.')
+}
+$('csv').onclick=()=>{
+ pause()
+ const p=snapshot()
+ const rows=['staff,seats,tie_priority,arrival_cutoff_min,step,t_min,event,visitor,arrival_min,duration_min,desk_1,desk_2,waiting,served,turned_away,start_id,start_desk,wait_min,end_due_min,eligible_wait_sum_min,eligible_starts,mean_wait_min,area_person_min,minute_closed,calendar_left']
+ for(const [i,s] of historyLog.entries()){
+  const u=s.event.id,v=s.started,m=stats(historyLog,i,p.warm)
+  rows.push([p.staff,p.seats,p.rule+'_first',p.warm,i,s.time,s.event.kind,u,arrival[u]??'',cost[u]??'',s.desks[0],s.desks[1]||'',
+   s.line.join(''),s.done.join(''),s.lost.join(''),v,v?s.desk+1:'',v?s.time-arrival[v]:'',v?s.time+cost[v]:'',
+   m.minutes,m.n,m.n?m.minutes/m.n:'',m.area,+(phase(s)==='closed'),s.calendar.length].join(','))
+ }
+ exportFile(rows.join('\r\n')+'\r\n','text/csv','pickup-events.csv')
+ tell('已要求下載完整事件表。mean_wait_min 是平均等待，minute_closed = 1 表示同刻已結算。','Full log download requested. mean_wait_min gives the mean wait. minute_closed = 1 marks a closed timestamp.')
+}
+lesson(0);pause();draw()
+</script>
+</body></html>

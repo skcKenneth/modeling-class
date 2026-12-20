@@ -82,12 +82,16 @@ const umap={
 <div class="crumb"><a href={url('core/practice/')}>← 課本改編題 · Textbook practice</a>
 <a href={practiceUnit(t.unit)}>{t.unit}　同課練習 · Related problems</a></div>
 <div class="eyebrow">{t.id.startsWith('G')?'GIORDANO':'姜 · JIANG'}　/　{kinds[t.type]}
+{t.id.startsWith('G5-B.1-')?'　/　附錄 B.1 延伸 · Appendix B.1 extension':''}
 {(/^G5-(?:[89]|10|11|12|13|14|15)\./.test(t.id))&&(/^G5-(?:8\.5|10\.[245]|11\.2|12\.[24]|13\.4|14\.[34]|15\.[1245])-/.test(t.id)?'　/　延伸 · Extension':'　/　必修 · Core')}</div>
 <h1>{t.id}<small><a href={unitPath(t.unit)}>{t.unit}　{lesson.title.join(' · ')} ↗</a></small></h1>
 {demo&&<p><a data-sketch href={url('core/sketch.html')+'?lab='+demo} target="_blank" rel="noopener">{t.notebook?'先畫再驗 · Sketch and test':'試一個相關例子 · Try a related example'}　{demo} ↗</a></p>}
 {t.id.startsWith('G5-12.5-')&&<p><a data-steps href={url('core/steps.html')} target="_blank" rel="noopener">比較歐拉法與 Heun 法 · Compare Euler and Heun ↗</a><br/>
 先在旋轉指針示範中固定終點時間，比較兩種步長。回到本題，你會用甚麼量檢查誤差？<br/>
 <span lang="en">Compare two step sizes at a fixed final time in the pointer demo. Which quantity could you use to check the error in this problem?</span></p>}
+{t.id.startsWith('G5-B.1-')&&<p><a data-queue href={url('core/queue.html')} target="_blank" rel="noopener">換一個情境試事件次序 · Explore event order in a different setting ↗</a><br/>
+預測校園取件處同一分鐘有人到達和離開時的隊長。試兩種次序，再寫出本題記錄輪候人數的時點。<br/>
+<span lang="en">Predict the queue length when an arrival coincides with a departure. Try both orders, then state when you will count the queue in your own model.</span></p>}
 {marketView&&<p><a data-market href={url('core/market.html')+'?scene='+marketView} target="_blank" rel="noopener">用獨立例子作比較 · Try a separate experiment ↗</a><br/>
 先預測，再固定一次讀數，只改一個條件。回到本題，說明哪一個假設需要修訂。<br/>
 <span lang="en">Predict, pin one reading and change a single condition. Return to this problem and explain which assumption needs revising.</span></p>}

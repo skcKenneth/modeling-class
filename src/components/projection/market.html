@@ -28,7 +28,7 @@ figcaption{font-size:.88em}figure h2{color:var(--ink)}
 svg{display:block;width:100%;height:clamp(245px,35vh,520px);overflow:hidden;touch-action:none;cursor:crosshair}
 svg text{fill:#263f58;font:15px Georgia,serif;font-variant-numeric:tabular-nums}
 #readings{margin:.6em 0;background:var(--pale);justify-content:space-evenly;gap:.12em;font-variant-numeric:tabular-nums}
-#readings span{flex:1 1 5em;min-width:0;text-align:center;padding:.26em .25em}
+#readings span{display:flex;flex:1 1 5em;flex-wrap:wrap;align-items:center;justify-content:center;column-gap:.6em;min-width:0;text-align:center;padding:.26em .25em}
 output{font:600 1.1em Georgia,serif;color:var(--ink)}
 #readings b{color:var(--ink);font-size:.85em}
 .flex{flex:1;min-width:0}input[type=range]{flex:1;min-width:5em;accent-color:var(--ink);height:2.2em;cursor:pointer}

@@ -52,8 +52,14 @@ def build(uid, unit, heading, title, write_lesson):
     doc.metadata.language_info = dict(name='python')
     doc.metadata.modeling = dict(kind='tutorial', exercise=uid, unit=unit, palettes=palettes, swatches=swatches)
 
+    def extended_task(minimum_chapter):
+        if not uid.startswith('G5-'):
+            return False
+        chapter = uid.split('-')[1].split('.')[0]
+        return chapter in ('A', 'B') or (chapter.isdecimal() and int(chapter) >= minimum_chapter)
+
     def md(key, zh, en, section=None):
-        if key == 'exercise' and uid.startswith('G5-') and int(uid.split('-')[1].split('.')[0]) >= 7:
+        if key == 'exercise' and extended_task(7):
             zh += ' 下方的 def 用來定義函數。pass 只是留空，請換成自己的步驟，保留行首縮排。寫完後另開一格呼叫函數驗算。'
             en += ' Below, def defines a function. Replace each pass placeholder with your steps, keeping the indentation. Call the function in a new cell to test it.'
         assert re.search('[一-鿿]', zh) and re.search('[a-zA-Z]', en)
@@ -82,7 +88,7 @@ def build(uid, unit, heading, title, write_lesson):
 
     write_lesson(md, code)
     # Keep the independent task usable after extracting the notebook by itself.
-    if uid.startswith('G5-') and int(uid.split('-')[1].split('.')[0]) >= 5:
+    if extended_task(5):
         section = uid.split('-')[1]
         bank = ROOT / 'src/data/practice' / f'G-{section}.json'
         rows = json.loads(bank.read_text(encoding='utf-8'))
@@ -11027,6 +11033,195 @@ plt.close(fig)''')
                "Compare two paths and their convergence conditions.")
 
 
+def cliphold(md, code):
+    md("intro", "校園電台有六段錄音，完成時間以分鐘計。第 unlock 分鐘解禁，已完成的片段同時上架，其後完成的即時上架。這是自編時間表，兩段可以同時完成。",
+       "A school radio station has six clips. At minute unlock it publishes all ready clips together. Later clips go live immediately. Completion times in this fictional schedule may coincide.")
+    md("hook", "把即時上架的片段也算進去，平均等候時間會改變嗎？",
+       "What happens to the mean wait if we include clips that go live immediately?",
+       "## 1　先預測 · Predict")
+    code("prediction",'''my_prediction = ""''')
+    md("explore", "按 Shift + Enter 逐格執行。把 unlock 依次改成 2、4、6，每次由該格向下重跑。清單內兩個 3 代表兩段錄音。max 取完成和解禁兩個時間中較遲的一個。",
+       "Run cells with Shift + Enter. Try 2, 4 and 6 for unlock and rerun from that cell each time. Two entries of 3 represent distinct clips. The function max picks the later of completion and release.",
+       "## 2　探索 · Explore")
+    code("inputs",'''unlock = 2
+if unlock not in (2, 4, 6):
+    raise ValueError("請試以下數值。Try 2, 4, 6.")
+ready = [0, 1, 3, 3, 6, 7]
+live = [max(t, unlock) for t in ready]
+print(unlock, len(ready), *live)''')
+    md("theory", "zip 把每段的完成和上架時間配對。只把等候大於零的紀錄放入 delayed。輸出依次是等過的段數、全體平均和等過者的平均分鐘。若沒人等，最後一項用 None。",
+       "Use zip to pair completion and publication. Keep positive waits in delayed. Print the number delayed, mean minutes for all clips and mean minutes for delayed clips. None means no clip waited.",
+       "## 3　模型 · Model")
+    code("model",'''waits = [end - start for start, end in zip(ready, live)]
+delayed = [w for w in waits if w > 0]
+all_mean = sum(waits) / len(waits)
+if delayed:
+    delayed_mean = sum(delayed) / len(delayed)
+else:
+    delayed_mean = None
+print(len(delayed), round(all_mean, 6), delayed_mean)''')
+    md("proof", "在整分鐘 t，已完成而未上架的片段各多等一分鐘。數一數每分鐘有幾段，總和應等於逐段相加的等候分鐘。assert 會在兩邊不同時停下來。",
+       "At whole minute t each ready but unpublished clip waits through the next minute. Summing these counts must give the same clip-minutes as adding the individual waits. An assert check stops on a mismatch.",
+       "## 4　簡證 · Justify")
+    code("check",'''minutes = list(range(9))
+backlog = []
+for t in minutes:
+    count = sum(start <= t < end for start, end in zip(ready, live))
+    backlog.append(count)
+assert backlog[-1] == 0
+assert sum(backlog) == sum(waits)
+print(sum(backlog), max(backlog))''')
+    md("plot", "階梯線由每個整分鐘向右延伸，虛線表示解禁。數一數陰影佔多少個一段乘一分鐘的小格。在哪個設定下，第三分鐘剛完成的兩段要等？",
+       "The steps extend right from each whole minute. The dashed line marks release. Count the shaded one-clip by one-minute squares. When do both clips completed at minute three have to wait?",
+       "## 5　讀圖 · Read the plot")
+    code("plot-work",'''fig, ax = plt.subplots(figsize=(7.4, 3.7), dpi=125, layout="constrained")
+ax.step(minutes, backlog, where="post", color=ink, lw=2, label="Unpublished")
+ax.fill_between(minutes, backlog, step="post", color=ink, alpha=0.16)
+ax.axvline(unlock, ymin=0.027, ymax=0.85, color=accent, ls="--", lw=2, label="Release")
+ax.set(xlabel="Minute", ylabel="Ready clips still waiting", xlim=(-0.1, 8), ylim=(-0.15, 5.4))
+ax.set_xticks(minutes)
+ax.set_yticks(range(5))
+ax.grid(alpha=0.17)
+ax.legend(frameon=False, ncol=2, loc="upper right")
+plt.show()
+plt.close(fig)''')
+    md("exercise", "回到圖書分流題，分別替兩個方向定義觀測時點及等候者。先手算一小段紀錄，再用程式核對。",
+       "For the book sorter define the sampling instant and who counts as waiting in each direction. Work through a short log by hand before checking it in code.",
+       "## 6　獨立練習 · Apply")
+    code("trial-work",'''def describe_sorter(log, direction):
+    pass''')
+    fit_report(md, code, "G5-B.1-P-01", "B.1", "寫清楚平均數的分母。用一段有即時通過紀錄的例子，檢查你的定義。",
+               "Name the denominator of each mean. Test your definitions on a log that includes immediate passage.")
+
+
+def cueclock(md, code):
+    md("intro", "三次獨立綵排都從第 0 秒開始。燈具準備好並收到舞台指令後即可亮燈。試比較即時觸發和每隔 poll 秒檢查一次的控制器。資料均為模擬。",
+       "Three independent rehearsals each start at second zero. A light can turn on once the lamp is ready and the stage cue has arrived. Compare immediate triggering with a controller that checks every poll seconds using fictional times.")
+    md("hook", "燈具就緒和舞台指令若同時發生，定時檢查的控制器一定能立刻亮燈嗎？",
+       "If setup and cue finish together, must a controller that checks periodically switch on at once?",
+       "## 1　先預測 · Predict")
+    code("prediction",'''my_prediction = ""''')
+    md("explore", "按 Shift + Enter 向下執行。把 poll 改為 2、4、5，各重跑一次。兩個清單的相同位置屬於同一次綵排。先圈出每對時間中較遲的一個。",
+       "Run from the top with Shift + Enter. Rerun with poll set to 2, 4 and 5. Matching positions in the two lists belong to one rehearsal. Circle the later time in each pair.",
+       "## 2　探索 · Explore")
+    code("inputs",'''poll = 2
+if poll not in (2, 4, 5):
+    raise ValueError("請試以下數值。Try 2, 4, 5.")
+ready = [3, 4, 11]
+cue = [1, 6, 11]
+earliest = [max(a, b) for a, b in zip(ready, cue)]
+assert poll > 0
+print(poll, *earliest)''')
+    md("theory", "每次從第 0 秒開始檢查。while 會在條件成立時重複加上檢查間隔。剛好在檢查時刻收到的訊號先處理，所以相等時毋須再等。輸出三個亮燈時刻及總延誤秒數。",
+       "Check from time zero. The while loop advances by one interval while the check is too early. Process signals at a check time before testing, so equality counts. Print three switch times and the total delay in seconds.",
+       "## 3　模型 · Model")
+    code("model",'''switched = []
+for start in earliest:
+    tick = 0
+    while tick < start:
+        tick += poll
+    switched.append(tick)
+delays = [b - a for a, b in zip(earliest, switched)]
+print(*switched, sum(delays))''')
+    md("proof", "每次選出的時刻都應落在檢查格點上，符號 % 求除法的餘數。向前退一格必定太早，故每次延誤都小於一個完整間隔。輸出逐次延誤。",
+       "Every selected time should land on the check grid. The % operator gives the remainder. The preceding check is too early, so each delay is less than a full interval. Print the three delays.",
+       "## 4　簡證 · Justify")
+    code("check",'''for start, tick in zip(earliest, switched):
+    assert tick % poll == 0
+    assert tick - poll < start <= tick
+print(*delays)''')
+    md("plot", "每行是一次綵排。實心圓是最早可亮燈的時刻，空心方框是定時檢查後的亮燈時刻。比較 B 行的兩個標記，何時剛好重合？",
+       "Each row is one rehearsal. The dot marks the earliest possible start and the open square marks the polling result. When do the two markers in row B coincide?",
+       "## 5　讀圖 · Read the plot")
+    code("plot-work",'''fig, ax = plt.subplots(figsize=(7.4, 3.7), dpi=125, layout="constrained")
+rows = [2, 1, 0]
+for tick in range(0, 17, poll):
+    ax.axvline(tick, ymax=0.81, color="0.85", lw=1, zorder=0)
+ax.hlines(rows, earliest, switched, color="0.4", lw=2)
+ax.scatter(earliest, rows, color=ink, s=36, zorder=3, label="Immediate")
+ax.scatter(switched, rows, marker="s", s=130, facecolors="none", edgecolors=accent, lw=2, zorder=4, label="Periodic")
+ax.set_yticks(rows, ["A", "B", "C"])
+ax.set_xticks(range(0, 17, 2))
+ax.set(xlabel="Seconds from rehearsal start", ylabel="Rehearsal", xlim=(-0.5, 16.5), ylim=(-0.5, 2.8))
+ax.legend(frameon=False, ncol=2, loc="upper center")
+plt.show()
+plt.close(fig)''')
+    md("exercise", "回到美術物資車的題目，畫出一段事件時間線。若兩車同時回來，先寫下處理次序，再標明此刻已到場的物資。",
+       "For the art supply carts draw a short event timeline. When both return together, specify a tie rule and mark only supplies already present.",
+       "## 6　獨立練習 · Apply")
+    code("trial-work",'''def next_depot_event(clock, pending_events):
+    pass''')
+    fit_report(md, code, "G5-B.1-P-02", "B.1", "交出一條事件時間線，標明同時事件的次序及下一個尚未發生的事件。",
+               "Submit a timeline showing the tie rule and the next event that has yet to happen.")
+
+
+def raindelay(md, code):
+    md("intro", "雨量記錄器把八則訊息送到顯示板。這組延遲秒數是自編資料。假設未來每則訊息獨立抽取其中一列，傳送時間不超過 deadline 秒便算準時。",
+       "A rain gauge sends eight reports to a display. These transmission delays in seconds are fictional. Model each future delay as an independent draw from those rows. A delay of at most deadline seconds is on time.")
+    md("hook", "把期限由一秒放寬至兩秒，準時比例會剛好翻倍嗎？",
+       "Will extending the deadline from one to two seconds exactly double the on-time proportion?",
+       "## 1　先預測 · Predict")
+    code("prediction",'''my_prediction = ""''')
+    md("explore", "用 Shift + Enter 逐格執行。把 deadline 依次改成 1、2、4，再向下重跑。先數不超過期限的紀錄，再除以總數。這個比值就是經驗累積分布在該期限的值。",
+       "Run cells with Shift + Enter. Try 1, 2 and 4 for deadline and rerun below. Count delays at or below the deadline and divide by the record count. This evaluates the empirical cumulative distribution at that deadline.",
+       "## 2　探索 · Explore")
+    code("inputs",'''deadline = 1
+if deadline not in (1, 2, 4):
+    raise ValueError("請試以下數值。Try 1, 2, 4.")
+from random import Random
+delays = [1, 2, 2, 2, 4, 4, 5, 8]
+on_time = sum(t <= deadline for t in delays)
+target = on_time / len(delays)
+print(deadline, on_time, target)''')
+    md("theory", "Random(271) 固定亂數起點，方便比較。random() 產生 0 至 1 之間、可取 0 但不取 1 的數。乘以清單長度再用 int 去掉小數，選出一列。重複六輪，每輪抽十次，列可重複抽中。",
+       "Random(271) fixes the starting seed for comparison. The method random() gives a number from 0 inclusive to 1 exclusive. Multiply by list length and use int to drop the fraction for a row index. Draw ten times with replacement in each of six runs.",
+       "## 3　模型 · Model")
+    code("model",'''rng = Random(271)
+hits = []
+samples = []
+for run in range(6):
+    total = 0
+    for draw in range(10):
+        index = int(rng.random() * len(delays))
+        delay = delays[index]
+        samples.append(delay)
+        if delay <= deadline:
+            total += 1
+    hits.append(total)
+print(*hits)''')
+    md("proof", "八個位置各佔等長區間。延遲兩秒出現三次，所以抽到的機會是 3/8。把六輪準時則數相加，再與逐則重數的結果核對。輸出總準時數、模擬比例與資料比例之差。",
+       "Each position covers an equal interval. Three entries of two seconds give probability 3/8. Add the six on-time counts and recount individual draws to check. Print total hits, simulated proportion and its difference from the data proportion.",
+       "## 4　簡證 · Justify")
+    code("check",'''late = [t for t in samples if t > deadline]
+assert sum(hits) + len(late) == len(samples) == 60
+estimate = sum(hits) / len(samples)
+print(sum(hits), round(estimate, 6), round(estimate - target, 6))''')
+    md("plot", "每條柱是十則訊息中準時的比例，虛線是八列資料給出的模型值。同一組抽樣只改期限，有哪些輪次的柱高不變？",
+       "Each bar gives the fraction on time out of ten reports. The dashed line is the model value from the eight rows. With the draws held fixed, which bars stay unchanged as the deadline changes?",
+       "## 5　讀圖 · Read the plot")
+    code("plot-work",'''fig, ax = plt.subplots(figsize=(7.4, 3.7), dpi=125, layout="constrained")
+runs = list(range(1, 7))
+rates = [total / 10 for total in hits]
+ax.bar(runs, rates, color=ink, width=0.58, label="Simulated")
+ax.axhline(target, color="white", lw=4)
+ax.axhline(target, color=accent, lw=2.5, ls="--", label="Empirical model")
+ax.set_xticks(runs)
+ax.set_yticks([0, 0.25, 0.5, 0.75, 1])
+ax.set(xlabel="Run (10 reports each)", ylabel="Fraction on time", ylim=(0, 1.1))
+ax.set_axisbelow(True)
+ax.grid(axis="y", alpha=0.18)
+ax.legend(frameon=False, ncol=2, loc="upper center")
+plt.show()
+plt.close(fig)''')
+    md("exercise", "回到博物館升降機專題。分開標記實察和合成紀錄，說明哪些欄位一起抽取，哪些分開抽取。為每次模擬留一行紀錄。",
+       "For the museum lift project label observations and synthetic records separately. Explain which columns you sample together or separately. Keep one row per run.",
+       "## 6　獨立練習 · Apply")
+    code("trial-work",'''def simulate_museum(records, seed, sampling_rule):
+    pass''')
+    fit_report(md, code, "G5-B.1-J-01", "B.1", "附上每輪的亂數設定及資料來源，並用一個重複值解釋抽樣權重。",
+               "Report each run’s seed and data source. Use a repeated value to explain its sampling weight.")
+
+
 def lamprelay(md, code):
     md("intro", "舞台動畫有兩盞模擬燈。左燈基礎亮度 2 格，右燈 4 格。左燈會加上右燈亮度的指定百分比，右燈會加上左燈亮度的四分之一。亮度格數可有小數，規則只用於這個動畫。",
        "In a stage simulation the left lamp starts with 2 brightness units and the right with 4. The left adds a chosen percentage of the right lamp’s brightness. The right adds a quarter of the left lamp’s brightness. Fractional units are allowed. This rule is specific to the animation.")
@@ -11519,6 +11714,9 @@ LABS = {
     "G5-15.2-P-01": ("10.2", "兩塊螢幕幾時一樣亮？", "When do two screens look equally bright?", screenpair),
     "G5-15.2-J-01": ("10.2", "美術包怎樣排成一條曲線？", "How do art packs become one curve?", craftpacks),
     "G5-15.2-J-02": ("10.2", "兩台動畫工作站能互補嗎？", "Can two animation workstations back each other up?", renderpair),
+    "G5-B.1-P-01": ("7.4", "節目解禁前，誰在等？", "Who waits for release?", cliphold),
+    "G5-B.1-P-02": ("7.4", "舞台燈何時亮起？", "When does the spotlight come on?", cueclock),
+    "G5-B.1-J-01": ("12.3", "雨量訊息趕得及嗎？", "Will the rain reports arrive on time?", raindelay),
     "G5-15.1-P-01": ("10.2", "兩盞燈會互相照亮嗎？", "Can two lamps brighten one another?", lamprelay),
     "G5-15.1-P-04": ("10.2", "列印機要先暖機嗎？", "Does a printer need warm-up time?", pagecheck),
     "G5-15.1-P-05": ("10.2", "花瓣向哪裏移動？", "Which way does a petal move?", petalray),
