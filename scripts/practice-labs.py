@@ -17,6 +17,7 @@ PALETTES = {
     '6': ('桑葚煙粉', ['mulberry_smoke'], ['#794B68', '#687B87']),
     '7': ('霧藍青瓷', ['mist_porcelain'], ['#4F6D8A', '#6B9B8F']),
     '8': ('靛紫冰橙 × 勃艮第灰', ['indigo_orange', 'burgundy_gray'], ['#C0895D', '#713E50']),
+    '9': ('薄荷淺海藍', ['mint_sea'], ['#7C9B8F', '#7E98AB']),
     '11': ('霧藍青瓷 × 紫煙薄荷', ['mist_porcelain', 'violet_mint'], ['#6B9B8F', '#8F80AE'])
 }
 
@@ -75,7 +76,7 @@ def build(uid, unit, heading, title, write_lesson):
 
     write_lesson(md, code)
     # Keep the independent task usable after extracting the notebook by itself.
-    if uid.startswith(('G5-5.', 'G5-6.')):
+    if uid.startswith(('G5-5.', 'G5-6.', 'G5-7.')):
         section = uid.split('-')[1]
         bank = ROOT / 'src/data/practice' / f'G-{section}.json'
         rows = json.loads(bank.read_text(encoding='utf-8'))
@@ -3866,7 +3867,176 @@ def fit_table(inputs,measurements):
                "Submit coefficients, sums of squares, coefficients of determination and residual plots. Discuss the limits of extrapolation to 15 cm.")
 
 
+def plotgrid(md, code):
+    md("intro", "活動室有甲、乙兩種桌子。甲桌佔兩格地板，乙桌佔一格。最多借出六張，甲桌坐五人，乙桌坐三人。先用紙格表示可用位置。",
+       "A room lends at most six tables. Type A takes two floor tiles and seats five. Type B takes one tile and seats three. Sketch the available space on squared paper.")
+    md("hook", "試借三張甲及四張乙。會先碰到地板上限，還是借用張數上限？畫出你預計能坐最多人的組合。",
+       "Try three A and four B tables. Which limits are exceeded? Sketch a plan you expect to seat the most people.",
+       "## 1　座位夠嗎？ · Enough seats?")
+    code('prediction','''my_guess = ""''')
+    md("explore", "把 space 依次改為 9、8、12。range(7) 給出 0 至 6。兩層 for 令每一種甲桌數目配上每一種乙桌數目。",
+       "Try space at 9, 8 and 12. The values in range(7) run from 0 to 6. Nested for loops pair each count of A with every count of B.",
+       "## 2　逐點點算 · Count the dots")
+    code('inputs','''space = 9
+if type(space) is not int or space < 0:
+    raise ValueError("請用非負整數。Use a nonnegative integer.")
+plans = []
+for a in range(7):
+    for b in range(7):
+        if a+b <= 6 and 2*a+b <= space:
+            plans.append((a,b))
+print(len(plans), (3,4) in plans)''')
+    md("theory", "每個點代表一種借用方案。先算所有座位數，再留下達到最大值的全部點。列表中的 if 決定保留哪些項。",
+       "Each dot is a lending plan. Compute every seating capacity, then keep every plan that reaches the largest. The if inside the list filters entries.",
+       "## 3　由可行到最優 · From feasible to best")
+    code('model','''seats = [5*a+3*b for a,b in plans]
+best = max(seats)
+winners = [(a,b) for a,b in plans if 5*a+3*b == best]
+print(best, winners)''')
+    md("proof", "因為兩種桌子都是非負整數，借用上限令兩個數都不超過六。再把地板限制乘二，加上張數限制，便得到座位上界。試判斷哪個設定剛好達到它。",
+       "Nonnegative whole counts and the lending cap bound each count by six. Twice the space inequality plus the table limit gives an upper bound on seats. Which settings attain it?",
+       "## 4　有漏掉方案嗎？ · Could a plan be missed?")
+    code('check','''upper = 2*space+6
+assert best <= upper
+print(upper, upper-best)''')
+    md("example", "在虛線上，地板剛好用盡。在實線上，借出的桌子剛好六張。看星號和兩條線的位置，再改動一格地板。",
+       "The dashed line uses every tile and the solid line lends exactly six tables. Locate the star against both lines, then change the floor area by one tile.",
+       "## 5　看兩條邊界 · Read two boundaries")
+    code('plot-work','''fig,ax = plt.subplots(figsize=(7.4,3.7),dpi=125,layout="constrained")
+xs = [k/100 for k in range(601)]
+ax.plot(xs,[6-a for a in xs],color=ink,label="Table limit")
+ax.plot(xs,[space-2*a for a in xs],"--",color=accent,label="Space limit")
+ax.scatter(*zip(*plans),s=24,color=ink,label="Whole plans")
+ax.scatter(*zip(*winners),s=155,marker="*",color="0.12",label="Best",zorder=5)
+ax.set(xlim=(-.3,6.3),ylim=(-.3,6.5),xlabel="Tables A",ylabel="Tables B")
+ax.legend(frameon=False,loc="upper left",bbox_to_anchor=(1,1))
+plt.show()
+plt.close(fig)''')
+    md("exercise", "農場可把一畦切成兩半嗎？在下題先寫可分割模型，另作整畦表。把兩個結論分別交給農場。",
+       "Can the farm split a plot? Build a divisible model first, then a whole-plot table. Give the farm both recommendations.",
+       "## 6　重新決定單位 · Revisit the unit")
+    code('trial-work','''def feasible_plots(wheat, maize):
+    pass
+def compare_plans():
+    pass''')
+    fit_report(md, code, "G5-7.2-P-03", "7.2", "交可行域、整數點、候選收益表和兩項建議，指出哪項資源阻止種滿。",
+               "Submit a feasible region, integer dots, candidate profits and two recommendations. Explain what could prevent full planting.")
+
+
+def bandfit(md, code):
+    md("intro", "一台機器每分鐘剪出同樣長的紙帶。第一次讀數是 1 分鐘 3 米，第二次是 2 分鐘。要用同一個速度預測兩次長度。",
+       "A cutter feeds paper at constant speed. The first reading is 3 metres after one minute. The second is taken after two minutes. Predict both lengths with one speed.")
+    md("hook", "第二次若讀到 9 米，直接取兩次速度的平均值，能讓最嚴重的長度誤差最小嗎？",
+       "If the second length is 9 metres, will averaging the two speeds minimise the worst length error?",
+       "## 1　先猜速度 · Guess a speed")
+    code('prediction','''my_guess = ""''')
+    md("explore", "reading 是第二次讀到的米數，試 9、6、3。先寫出「預測減觀測」。abs 只看偏差的大小。",
+       "Set the second length reading to 9, 6 or 3 metres. Start with prediction minus observation. The abs function measures magnitude.",
+       "## 2　同一個速度 · One speed")
+    code('inputs','''reading = 9
+if reading not in (9,6,3):
+    raise ValueError("本例可試 9、6、3。Use 9, 6 or 3 in this example.")
+average = (3+reading/2)/2
+def loss(c):
+    return max(abs(c-3),abs(2*c-reading))
+print(average,loss(average))''')
+    md("theory", "試算 0 至 6 米每分鐘，每次相隔 0.01。min 的 key 指定比較的量。網格只能挑出試過的最佳數值。",
+       "Test speeds from 0 to 6 m per minute in steps of 0.01. The key in min specifies what to compare. This grid can only pick the best value tested.",
+       "## 3　搜尋一條帶 · Search a band")
+    code('model','''grid = [k/100 for k in range(601)]
+pick = min(grid,key=loss)
+print(pick,loss(pick))''')
+    md("proof", "令兩個誤差為 $e_1=c-3$ 和 $e_2=2c-r$。由 $2e_1-e_2=r-6$，若兩者大小不超過 $t$，就有 $|r-6|≤3t$。在圖上檢查試算值能否達界。",
+       "With $e_1=c-3$ and $e_2=2c-r$, we have $2e_1-e_2=r-6$. If both errors have magnitude at most $t$, then $|r-6|≤3t$. Check whether the grid reaches this bound.",
+       "## 4　為何不能更窄？ · Why no narrower?")
+    code('check','''lower = abs(reading-6)/3
+print(lower,pick-3,2*pick-reading)
+assert abs(loss(pick)-lower) < 1e-9''')
+    md("example", "兩條細線分別量度兩次的誤差大小。黑點位於兩線較高者的最低處。說明為何兩次量測相隔的時間值得留意。",
+       "The thin lines show individual error magnitudes. The black dot marks the minimum of their upper envelope. Explain why the observation times matter.",
+       "## 5　讀上邊界 · Read the envelope")
+    code('plot-work','''fig,ax = plt.subplots(figsize=(7.4,3.7),dpi=125,layout="constrained")
+ax.plot(grid,[abs(c-3) for c in grid],color=ink,label="1 minute")
+ax.plot(grid,[abs(2*c-reading) for c in grid],"--",color=accent,label="2 minutes")
+ax.scatter([pick],[loss(pick)],color="0.12",zorder=4,label="Best worst error")
+ax.set(xlabel="Speed (m/min)",ylabel="Absolute error (m)")
+ax.legend(frameon=False,loc="upper left",bbox_to_anchor=(1,1))
+plt.show()
+plt.close(fig)''')
+    md("exercise", "換到四筆觀測，先檢查自變量在哪一列，再找控制帶寬的兩筆。分清量度長度與面積的情況。",
+       "With four observations, identify the input row before finding the pair that controls the width. Distinguish length from area.",
+       "## 6　兩張美術表 · Two art tables")
+    code('trial-work','''def signed_errors(c, inputs, observations):
+    pass
+def check_band(errors, width):
+    pass''')
+    fit_report(md, code, "G5-7.2-P-13", "7.2", "交兩張誤差圖、逐筆有符號殘差和一段能排除更小誤差的論證。",
+               "Submit two error plots, signed residuals for every row and an argument ruling out smaller errors.")
+
+
+def paircount(md, code):
+    md("intro", "兩間展室各有一個人數上限，另有限制總人數的規則。把人數先放寬成非負實數，黑板上每兩條線相交都算一個可行角點嗎？",
+       "Two rooms have individual occupancy caps and one combined cap. Relax the counts to nonnegative real values. Does every pair of boundary lines give a feasible corner?")
+    md("hook", "甲最多 3 人，乙最多 2 人。試把合計上限從 6 變成 5，再變成 4。先畫出右上角會怎樣變。",
+       "A holds at most 3 and B at most 2. Change the combined cap from 6 to 5 to 4. Sketch the upper right corner before running.",
+       "## 1　第五條線 · The fifth line")
+    code('prediction','''my_guess = ""''')
+    md("explore", "用三個數代表一條直線 $ax+by=d$。combinations(lines,2) 每次選兩條不同的線，交換次序只算一次。",
+       "Three numbers describe a line $ax+by=d$. Each choice in combinations(lines,2) selects two distinct lines. Swapping their order counts only once.",
+       "## 2　先數配對 · Count pairs first")
+    code('inputs','''cap = 6
+from itertools import combinations
+lines = [(1,0,0),(0,1,0),(1,0,3),(0,1,2),(1,1,cap)]
+pairs = list(combinations(lines,2))
+print(len(lines),len(pairs))''')
+    md("theory", "把第一式乘第二式的 y 係數，再減去第二式乘第一式的 y 係數，便消去了 y。若 x 的新係數是零，就不能除。set 會自動合併重複的坐標。",
+       "Multiply each equation by the other y coefficient and subtract to eliminate y. A zero coefficient of x prevents division. A set merges repeated coordinates.",
+       "## 3　把交點分類 · Classify intersections")
+    code('model','''hits = []
+parallel = 0
+for (a,b,d),(u,v,w) in pairs:
+    det = a*v-b*u
+    if det == 0:
+        parallel += 1
+        continue
+    x,y = (d*v-b*w)/det,(a*w-d*u)/det
+    if 0 <= x <= 3 and 0 <= y <= 2 and x+y <= cap:
+        hits.append((x,y))
+corners = sorted(set(hits))
+print(parallel,len(hits),len(corners))''')
+    md("proof", "五條線有五個首選、四個次選。每對都數了兩次。把配對總數和相異可行點數並排，記錄兩者差距。",
+       "Five lines give five first choices and four second choices. Each pair occurs twice. Compare the pair count with distinct feasible corners and record the gap.",
+       "## 4　兩種計數 · Two counts")
+    code('check','''assert len(pairs) == len(lines)*(len(lines)-1)//2
+print(len(pairs)-len(corners),len(hits)-len(corners))''')
+    md("example", "點旁的數字是該點在可行配對中出現的次數。試找出哪個上限令三條邊界通過同一點。",
+       "Each label counts how often a corner occurs among feasible pairs. Find the cap that sends three boundaries through one point.",
+       "## 5　一點多名 · Several pairs, one point")
+    code('plot-work','''fig,ax = plt.subplots(figsize=(7.4,3.7),dpi=125,layout="constrained")
+ax.plot([0,3,3,0,0],[0,0,2,2,0],color=ink,label="Individual caps")
+ax.plot([0,6],[cap,cap-6],"--",color=accent,label="Combined cap")
+for x,y in corners:
+    ax.plot(x,y,"o",color="0.2")
+    ax.annotate(str(hits.count((x,y))),(x,y),xytext=(6,5),textcoords="offset points")
+ax.set(xlabel="Room A",ylabel="Room B",xlim=(-.3,4.6),ylim=(-.25,3.1))
+ax.legend(frameon=False,loc="upper left",bbox_to_anchor=(1,1))
+plt.show()
+plt.close(fig)''')
+    md("exercise", "改為更多決策變量後，試用選擇組合計數。大規模時先估位數，避免逐組產生清單。",
+       "For more decisions, count by choosing sets. Estimate the number of digits before attempting to list any large collection.",
+       "## 6　跨越二維 · Beyond the plane")
+    code('trial-work','''def candidate_count(m,n):
+    pass
+def decimal_length(count):
+    pass''')
+    fit_report(md, code, "G5-7.3-P-08", "7.3", "交五列計數表和推導，附一個候選數與相異頂點數不同的反例。",
+               "Give five rows of counts and a derivation. Include a counterexample where candidates and distinct vertices differ.")
+
+
 LABS = {
+    "G5-7.2-P-03": ("9.2", "半張桌子也能借嗎？", "Can we lend half a table?", plotgrid),
+    "G5-7.2-P-13": ("9.2", "最窄的誤差帶在哪裏？", "Where is the narrowest error band?", bandfit),
+    "G5-7.3-P-08": ("9.2", "兩條線就有一個角嗎？", "Does every pair make a corner?", paircount),
     "G5-6.1-J-01": ("4.3", "兩邊都有人走，總數會變嗎？", "Both sides move. Does the total change?", twozones),
     "G5-6.2-P-01": ("7.3", "多一條路徑，系統一定更可靠嗎？", "Does a second path always improve reliability?", twopaths),
     "G5-6.3-P-02": ("8.2", "擬合直線後，殘差為何呈弧形？", "Why do the residuals of a straight line curve?", bendfit),

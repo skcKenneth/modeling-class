@@ -1,0 +1,184 @@
+[
+  {
+    "id": "G5-7.3-P-01",
+    "parent": null,
+    "unit": "9.2",
+    "type": "practice",
+    "prompt": [
+      "展櫃每週生產標準、寬木飾條各 $x,y$ 米。木料、切割、修飾依次限制 $x+2y\\le20, 2x+y\\le16, x+2y\\le17$，單位為米、工時、工時。最大化每週利潤 $7x+8y$ 點，說明哪項增加上限也無助增利。 本題為模擬。取非負實數為決策變量，加入非負餘量或超出量。用代數法逐對設零，列出奇異、不可行及可行組合，去重後和圖解法比較。",
+      "A display workshop makes $x,y$ metres of standard and wide trim weekly. Timber in metres, cutting and finishing in hours give $x+2y\\le20, 2x+y\\le16, x+2y\\le17$. Maximise weekly profit $7x+8y$ in credits. Which resource alone could be increased without helping? Use nonnegative real decisions in this simulation. Add nonnegative slacks or surpluses. Algebraically set each pair to zero, list singular, infeasible and feasible cases, remove duplicates and compare with a graph."
+    ],
+    "hint": [
+      "把木料與修飾兩行相減。",
+      "Subtract the finishing row from the timber row."
+    ]
+  },
+  {
+    "id": "G5-7.3-P-02",
+    "parent": null,
+    "unit": "9.2",
+    "type": "practice",
+    "prompt": [
+      "舞台組每日翻新素色、花紋展板布各 $x,y$ 米。上色及修補工時滿足 $2x+3y\\le24, x+y\\le10$。最大化每日利潤 $8x+5y$ 點。比較兩組人都忙足全日的安排。 本題為模擬。取非負實數為決策變量，加入非負餘量或超出量。用代數法逐對設零，列出奇異、不可行及可行組合，去重後和圖解法比較。",
+      "A stage crew restores $x,y$ metres of plain and patterned backdrop daily. Painting and mending hours satisfy $2x+3y\\le24, x+y\\le10$. Maximise daily profit $8x+5y$ in credits. Compare with keeping both crews fully occupied. Use nonnegative real decisions in this simulation. Add nonnegative slacks or surpluses. Algebraically set each pair to zero, list singular, infeasible and feasible cases, remove duplicates and compare with a graph."
+    ],
+    "hint": [
+      "坐標軸也是邊界。兩個工時餘量同時為零時，是否還有別的配對值得檢查？",
+      "The axes are boundaries too. After setting both idle times to zero, what other pairs remain?"
+    ]
+  },
+  {
+    "id": "G5-7.3-P-03",
+    "parent": null,
+    "unit": "9.2",
+    "type": "practice",
+    "prompt": [
+      "校園農場種小麥及玉米各 $x,y$ 畦，每畦 10 平方米。土地、工時及肥料公斤數限制為 $x+y\\le11, 3x+y\\le21, x+3y\\le19$。最大化每季利潤 $4x+6y$ 點。可否強制用盡土地？另查只許整畦時的最佳分配。 本題為模擬。取非負實數為決策變量，加入非負餘量或超出量。用代數法逐對設零，列出奇異、不可行及可行組合，去重後和圖解法比較。",
+      "A school farm grows wheat and maize on $x,y$ plots of 10 square metres each. Land, hours and kilograms of fertiliser give $x+y\\le11, 3x+y\\le21, x+3y\\le19$. Maximise seasonal profit $4x+6y$ in credits. Could all land be required to be planted? Separately solve the whole-plot version. Use nonnegative real decisions in this simulation. Add nonnegative slacks or surpluses. Algebraically set each pair to zero, list singular, infeasible and feasible cases, remove duplicates and compare with a graph."
+    ],
+    "hint": [
+      "先把工時和肥料兩條數值不等式相加。整畦時固定一種作物，另一種最多有幾畦？",
+      "Add the numerical labour and fertiliser inequalities first. With one whole-plot count fixed, how large can the other be?"
+    ]
+  },
+  {
+    "id": "G5-7.3-P-04",
+    "parent": null,
+    "unit": "9.2",
+    "type": "practice",
+    "prompt": [
+      "錄音室 A、B 的預約時數 $x,y$ 滿足 $x+y\\le8, 2x-y\\le7$。最大化總時數 $x+y$。寫出全部最優安排並驗算一個非頂點。 本題為模擬。取非負實數為決策變量，加入非負餘量或超出量。用代數法逐對設零，列出奇異、不可行及可行組合，去重後和圖解法比較。",
+      "Booking hours $x,y$ at studios A and B satisfy $x+y\\le8, 2x-y\\le7$. Maximise total hours $x+y$. Give every optimum and test one that is not a vertex. Use nonnegative real decisions in this simulation. Add nonnegative slacks or surpluses. Algebraically set each pair to zero, list singular, infeasible and feasible cases, remove duplicates and compare with a graph."
+    ],
+    "hint": [
+      "若兩個頂點同分，把總時數固定，消去其中一個變量。",
+      "If two vertices tie, fix the total and eliminate one variable."
+    ]
+  },
+  {
+    "id": "G5-7.3-P-05",
+    "parent": null,
+    "unit": "9.2",
+    "type": "practice",
+    "prompt": [
+      "錄音室 A、B 的預約時數 $x,y$ 改須符合 $x+y\\ge8, 2x-y\\ge7, x+y\\le12$。最小化總時數 $x+y$，求全部最優安排。取消 12 小時上限再做一次，區分可行域是否有界與是否存在最小值。 本題為模擬。取非負實數為決策變量，加入非負餘量或超出量。用代數法逐對設零，列出奇異、不可行及可行組合，去重後和圖解法比較。",
+      "Bookings $x,y$ in hours at studios A and B now require $x+y\\ge8, 2x-y\\ge7, x+y\\le12$. Minimise total hours $x+y$ and describe every optimum. Repeat without the 12-hour ceiling. Distinguish boundedness of the region from existence of a minimum. Use nonnegative real decisions in this simulation. Add nonnegative slacks or surpluses. Algebraically set each pair to zero, list singular, infeasible and feasible cases, remove duplicates and compare with a graph."
+    ],
+    "hint": [
+      "最低要求要扣去非負的超出量才變成等式。試找一條可以一直走下去的射線。",
+      "Subtract a nonnegative surplus to turn a floor into an equality. Find a ray that can be followed indefinitely."
+    ]
+  },
+  {
+    "id": "G5-7.3-P-06",
+    "parent": null,
+    "unit": "9.2",
+    "type": "practice",
+    "prompt": [
+      "每週生產樺木及松木飾條各 $x,y$ 米。木料 $x+2y\\le16$ 米、工作台 $3x+y\\le18$ 工時，松木訂單要求 $y\\ge3$ 米。最大化每週利潤 $2x+7y$ 點，指出訂單超額多少。 本題為模擬。取非負實數為決策變量，加入非負餘量或超出量。用代數法逐對設零，列出奇異、不可行及可行組合，去重後和圖解法比較。",
+      "Weekly birch and pine trim lengths $x,y$ in metres use timber $x+2y\\le16$ metres and bench time $3x+y\\le18$ hours. A pine order requires $y\\ge3$ metres. Maximise weekly profit $2x+7y$ in credits and report excess pine output. Use nonnegative real decisions in this simulation. Add nonnegative slacks or surpluses. Algebraically set each pair to zero, list singular, infeasible and feasible cases, remove duplicates and compare with a graph."
+    ],
+    "hint": [
+      "先試原點是否可行。每多做一米樺木，木料上限容許的松木長度如何改變？",
+      "Test the origin first. How does another metre of birch affect the pine ceiling imposed by timber?"
+    ]
+  },
+  {
+    "id": "G5-7.3-P-07",
+    "parent": null,
+    "unit": "9.2",
+    "type": "practice",
+    "prompt": [
+      "美術組的兩個表都先列觀測值 $y$，再列輸入 $x$。甲表飾邊長度（米）為 4、8、18、26，板寬（米）為 1、2、4、7，模型 $y=cx$。乙表顏料重量（克）為 3、12、27、53，正方形邊長（分米）為 1、2、3、4，模型 $y=cx^2$。每表用 $c,t$ 作決策變量，令最大絕對誤差 $t$ 最小。列出兩組有符號殘差、係數及誤差單位，證明更窄的誤差帶不可行。 本題為模擬。取非負實數為決策變量，加入非負餘量或超出量。用代數法逐對設零，列出奇異、不可行及可行組合，去重後和圖解法比較。",
+      "Two art tables give observations $y$ before inputs $x$. For borders, lengths in metres are 4, 8, 18, 26 and panel widths in metres are 1, 2, 4, 7. Fit $y=cx$. For paint, masses in grams are 3, 12, 27, 53 and square side lengths in decimetres are 1, 2, 3, 4. Fit $y=cx^2$. In each case choose $c,t$ to minimise the largest absolute error $t$. Give signed residuals, coefficient and error units and prove a narrower band impossible. Use nonnegative real decisions in this simulation. Add nonnegative slacks or surpluses. Algebraically set each pair to zero, list singular, infeasible and feasible cases, remove duplicates and compare with a graph."
+    ],
+    "hint": [
+      "每筆資料帶來兩個不等式。表乙的平方是已知數。找兩個方向相反的誤差限制來消去 $c$。",
+      "Each observation gives two inequalities. The square in the second table is known. Eliminate $c$ using two errors of opposite signs."
+    ]
+  },
+  {
+    "id": "G5-7.3-P-08",
+    "parent": null,
+    "unit": "9.2",
+    "type": "practice",
+    "prompt": [
+      "校園排程器有 $m$ 個非負決策變量和 $n$ 條資源上限，每條加入一個非負餘量。程式打算把其中若干個變量設為零，使留下的未知數和等式一樣多。推導不計次序的候選組數，逐組求下列五個規模的精確整數及位數。解釋這個數和相異可行頂點數的分別，並以 Python 核對。",
+      "A school scheduler has $m$ nonnegative decisions and $n$ capacity inequalities, each with one nonnegative slack. The program sets enough variables to zero to leave as many unknowns as equations. Derive the unordered candidate count. For each of five sizes find the exact integer and its digit count. Explain how it differs from the number of distinct feasible vertices. Check with Python."
+    ],
+    "hint": [
+      "先寫出所有變量的名字。選留下哪些，與選哪幾個設為零，可以一一配對。",
+      "List all variable names. Each choice of kept variables has one complementary set to fix at zero."
+    ]
+  },
+  {
+    "id": "G5-7.3-P-08-a",
+    "parent": "G5-7.3-P-08",
+    "unit": "9.2",
+    "type": "practice",
+    "prompt": [
+      "規模 $m=2, n=4$。計算候選組數及十進制位數。",
+      "For $m=2, n=4$ count candidate sets and decimal digits."
+    ],
+    "hint": [
+      "先畫六格，逐一劃掉兩格。",
+      "Draw six boxes and cross out two."
+    ]
+  },
+  {
+    "id": "G5-7.3-P-08-b",
+    "parent": "G5-7.3-P-08",
+    "unit": "9.2",
+    "type": "practice",
+    "prompt": [
+      "規模 $m=2, n=12$。計算候選組數及十進制位數。",
+      "For $m=2, n=12$ count candidate sets and decimal digits."
+    ],
+    "hint": [
+      "先數有次序的選法，再處理交換。",
+      "Count ordered choices before accounting for swaps."
+    ]
+  },
+  {
+    "id": "G5-7.3-P-08-c",
+    "parent": "G5-7.3-P-08",
+    "unit": "9.2",
+    "type": "practice",
+    "prompt": [
+      "規模 $m=6, n=10$。計算候選組數及十進制位數。",
+      "For $m=6, n=10$ count candidate sets and decimal digits."
+    ],
+    "hint": [
+      "試把階乘上下相同的因子約掉。",
+      "Cancel common factorial factors first."
+    ]
+  },
+  {
+    "id": "G5-7.3-P-08-d",
+    "parent": "G5-7.3-P-08",
+    "unit": "9.2",
+    "type": "practice",
+    "prompt": [
+      "規模 $m=24, n=48$。計算候選組數及十進制位數。",
+      "For $m=24, n=48$ count candidate sets and decimal digits."
+    ],
+    "hint": [
+      "先估算位數，再用整數乘除檢查。",
+      "Estimate the digit count before checking with integer arithmetic."
+    ]
+  },
+  {
+    "id": "G5-7.3-P-08-e",
+    "parent": "G5-7.3-P-08",
+    "unit": "9.2",
+    "type": "practice",
+    "prompt": [
+      "規模 $m=1800, n=4200$。計算候選組數及十進制位數。",
+      "For $m=1800, n=4200$ count candidate sets and decimal digits."
+    ],
+    "hint": [
+      "保留任意精度整數，輸出為文字檔，再檢查首尾及長度。",
+      "Keep arbitrary-precision integers. Save as text and inspect both ends and the length."
+    ]
+  }
+]

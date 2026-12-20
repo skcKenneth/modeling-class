@@ -1,0 +1,212 @@
+[
+  {
+    "id": "G5-7.2-P-01",
+    "parent": null,
+    "unit": "9.2",
+    "type": "practice",
+    "prompt": [
+      "學校木工室每週為展櫃製作標準木飾條和寬木飾條，長度分別為 $x,y$ 米，均可分割。模擬記錄中，每米標準款用木料 1 米、切割 2 小時、修飾 1 小時，淨賺 7 點。每米寬款依次用 2 米、1 小時、2 小時，淨賺 8 點。每週有木料 20 米、切割 16 小時、修飾 17 小時。假設成品全售出，列式並畫圖找出每週利潤最高的安排。逐項核對餘量。",
+      "A school workshop makes standard and wide wooden display trim in divisible lengths of $x,y$ metres per week. In a simulation, each metre of standard trim uses 1 m of stock, 2 hours of cutting and 1 hour of finishing, earning 7 credits net. Wide trim uses 2 m, 1 hour and 2 hours respectively, earning 8 credits per metre. Weekly limits are 20 m of stock, 16 cutting hours and 17 finishing hours. Assume all output sells. Formulate and graph the plan with the greatest weekly profit. Check unused amounts for each resource."
+    ],
+    "hint": [
+      "把三種資源各寫成一行，註明單位。畫線後先比較斜率相同的兩條邊界，再平移等利潤線。",
+      "Write one row per resource, with units. Compare boundaries of equal slope before sliding a line of constant profit."
+    ]
+  },
+  {
+    "id": "G5-7.2-P-02",
+    "parent": null,
+    "unit": "9.2",
+    "type": "practice",
+    "prompt": [
+      "舞台組每天翻新素色及花紋展板布各 $x,y$ 米，可按任意長度計。模擬工單上，素色每米要上色 2 工時、修補 1 工時，淨賺 8 點。花紋每米要上色 3 工時、修補 1 工時，淨賺 5 點。兩組人手每天分別可上色 24 工時、修補 10 工時，訂單充足。畫出所有可行安排，求每日最大利潤。若有人認為兩組人都要忙足全日才最賺，你會怎樣回應？",
+      "A stage crew refurbishes $x,y$ metres of plain and patterned exhibition backdrops daily. Lengths can be split. In a simulation each plain metre needs 2 person-hours of painting and 1 of mending for 8 net credits. Each patterned metre needs 3 of painting and 1 of mending for 5 net credits. The teams have 24 painting and 10 mending person-hours daily. Orders are plentiful. Graph the possible schedules and maximise daily profit. Does the best schedule have to occupy both teams for the full day?"
+    ],
+    "hint": [
+      "試把一米花紋改為一米素色，記下兩種工時及利潤的變化，再在圖上找同一方向。",
+      "Replace one patterned metre with one plain metre on paper. Track both kinds of labour and profit, then mark that direction on the graph."
+    ]
+  },
+  {
+    "id": "G5-7.2-P-03",
+    "parent": null,
+    "unit": "9.2",
+    "type": "open",
+    "prompt": [
+      "校園農場有 11 畦，每畦 10 平方米。用 $x,y$ 畦表示小麥及玉米面積。模擬一季中，每畦小麥需 3 工時、1 公斤肥料，淨賺 4 點。玉米每畦需 1 工時、3 公斤肥料，淨賺 6 點。共可用 21 工時及 19 公斤肥料。先容許留空及按面積分割，畫圖找出利潤最高的分配。若每畦只能整畦種一種作物或留空，建議會怎樣變？另查規定種滿 11 畦是否可行，說明農場應先問清楚哪項規則。",
+      "A school farm has 11 plots of 10 square metres each. Let $x,y$ be the areas of wheat and maize in plot units. In a simulated season a wheat plot needs 3 labour hours and 1 kg of fertiliser for 4 net credits. Maize needs 1 hour and 3 kg for 6 credits per plot. There are 21 labour hours and 19 kg of fertiliser. First allow idle land and divisible areas. Graph the most profitable allocation. What would you recommend if each plot must have a single crop throughout or stay empty? Separately test whether all 11 plots can be planted. Which rule should the farm clarify first?"
+    ],
+    "hint": [
+      "先分清「最多」和「剛好」。在同一張圖上圈出整數點。固定一種作物的整數面積後，另一種最多能種幾畦？",
+      "Separate “at most” from “exactly”. Circle the whole plots on the same graph. For a fixed whole number of plots of one crop, how many plots of the other fit?"
+    ]
+  },
+  {
+    "id": "G5-7.2-P-04",
+    "parent": null,
+    "unit": "9.2",
+    "type": "practice",
+    "prompt": [
+      "校內兩間錄音室 A、B 的模擬預約時數為非負實數 $x,y$。要符合 $x+y\\le8$ 和 $2x-y\\le7$。畫圖求總時數 $x+y$ 的最大值，列出所有達到該值的安排。用一組不在坐標軸上的預約驗算。",
+      "In a school simulation, bookings for studios A and B are nonnegative real hours $x,y$ with $x+y\\le8$ and $2x-y\\le7$. Graph the region and find the maximum total time $x+y$. Describe every schedule attaining it. Check a schedule away from the axes."
+    ],
+    "hint": [
+      "把第二條線寫成以 y 為主項的式子，留意乘以負數時不等號的方向。沿等時線找兩端。",
+      "Isolate y in the second constraint, watching the sign when multiplying by a negative number. Follow a constant-time line to both ends."
+    ]
+  },
+  {
+    "id": "G5-7.2-P-05",
+    "parent": null,
+    "unit": "9.2",
+    "type": "practice",
+    "prompt": [
+      "錄音室改用另一份模擬規則。A、B 各預約非負實數 $x,y$ 小時，要求 $x+y\\ge8$ 和 $2x-y\\ge7$，另設 $x+y\\le12$。畫圖求總時數 $x+y$ 的最小值及全部最優安排。再取消 12 小時上限，重畫可行域，比較兩次答案並解釋原因。",
+      "In a second studio simulation A and B take nonnegative real hours $x,y$. Require $x+y\\ge8$ and $2x-y\\ge7$ with an added cap $x+y\\le12$. Graph the feasible region and find the minimum $x+y$ and all optimal schedules. Remove the 12-hour cap, redraw the region and explain how the answers compare."
+    ],
+    "hint": [
+      "在總時數固定的一條線上解第二個不等式。移去最外一條邊後，哪個方向可一直走？",
+      "Solve the second inequality on one line of constant total time. Which direction allows indefinite travel when the outer edge is removed?"
+    ]
+  },
+  {
+    "id": "G5-7.2-P-06",
+    "parent": null,
+    "unit": "9.2",
+    "type": "practice",
+    "prompt": [
+      "學校木工室為展牆製作樺木和松木飾條，週產長度分別為非負實數 $x,y$ 米。模擬木料限額為 $x+2y\\le16$ 米，工作台時間限額為 $3x+y\\le18$ 小時，松木訂單至少 3 米。畫圖求每週最高利潤 $2x+7y$ 點及相應用量。若只看兩條資源線的交點，會錯過甚麼？",
+      "A school workshop makes birch and pine trim for an exhibition wall. Weekly lengths are nonnegative real metres $x,y$. The simulated stock limit is $x+2y\\le16$ metres and the bench limit is $3x+y\\le18$ hours. At least 3 m of pine must be supplied. Graph the region and maximise weekly profit $2x+7y$ in credits. Report resource use. What could a search limited to the crossing of the two resource lines miss?"
+    ],
+    "hint": [
+      "先畫最低交貨量的水平線，圈出符合訂單的一側。逐一比較該區域與縱軸的交點。",
+      "Start with a horizontal line for the minimum order and mark the allowed side. Compare the endpoints on the vertical axis."
+    ]
+  },
+  {
+    "id": "G5-7.2-P-07",
+    "parent": null,
+    "unit": "9.2",
+    "type": "practice",
+    "prompt": [
+      "校園錄音節用模擬預約單安排 A、B 兩室，時數 $x,y$ 是非負實數。規則為 $x+2y\\ge4$、$2x-y\\le10$、$-x+y\\le3$、$x+3y\\le18$。畫出可行域，列出頂點，找出成本 $3x+5y$ 點最低的安排。用一個被排除的交點解釋為何每條規則都要查。",
+      "A simulated school recording festival books studios A and B for nonnegative real hours $x,y$. The rules are $x+2y\\ge4$, $2x-y\\le10$, $-x+y\\le3$ and $x+3y\\le18$. Graph the region, list its vertices and minimise the cost $3x+5y$ in credits. Use one rejected crossing to explain why all rules matter."
+    ],
+    "hint": [
+      "將每條限制轉成 y 的上限或下限。由左向右描出每段實際生效的邊界。",
+      "Turn each rule into a lower or upper bound on y. Trace the boundary that actually applies on each stretch from left to right."
+    ]
+  },
+  {
+    "id": "G5-7.2-P-08",
+    "parent": null,
+    "unit": "9.2",
+    "type": "practice",
+    "prompt": [
+      "同一錄音節改用另一計分方式。A、B 兩室的模擬預約時數 $x,y$ 是非負實數，須滿足 $x+2y\\ge4$、$2x-y\\le10$、$-x+y\\le3$、$x+3y\\le18$。用圖求得分 $x+2y$ 點的最大值和最小值，標出所有相應安排。可行域不變時，為甚麼換計分方式仍要重查並列情況？",
+      "The festival changes its scoring. Simulated bookings for studios A and B are nonnegative real hours $x,y$ with $x+2y\\ge4$, $2x-y\\le10$, $-x+y\\le3$ and $x+3y\\le18$. Graph the maximum and minimum of the score $x+2y$ in points. Mark all schedules attaining each. Why recheck ties when only scoring changes?"
+    ],
+    "hint": [
+      "沿同一方向平移等分線，再向相反方向移。分別記下它與區域最後接觸的部分。",
+      "Slide a constant-score line one way and then the other. Record all points of last contact in each direction."
+    ]
+  },
+  {
+    "id": "G5-7.2-P-09",
+    "parent": null,
+    "unit": "9.2",
+    "type": "practice",
+    "prompt": [
+      "開放日模擬預約中，A、B 兩室各用非負實數 $x,y$ 小時。B 最多比 A 多 4 小時，總時數不超過 12，另有 $x+2y\\le18$。以圖解法找出得分 $5x+3y$ 點的最大值和最小值，以及所有對應安排。指出一個只查兩條限制就可能誤選的交點。",
+      "During a simulated open day, studios A and B run for nonnegative real hours $x,y$. B may run at most 4 hours longer than A. Their combined time is at most 12 hours and $x+2y\\le18$. Graph the region and find the maximum and minimum of $5x+3y$ points and all corresponding schedules. Identify a crossing that could slip through a two-rule check."
+    ],
+    "hint": [
+      "把「B 比 A 多」寫成有方向的差。畫完三條線後也要檢查坐標軸。",
+      "Write the excess of B over A as an ordered difference. After drawing the three boundaries, check the axes too."
+    ]
+  },
+  {
+    "id": "G5-7.2-P-10",
+    "parent": null,
+    "unit": "9.2",
+    "type": "practice",
+    "prompt": [
+      "一份模擬合約只列最低服務量。A、B 兩室的非負實數時數 $x,y$ 要符合 $x+y\\ge8$、$3x+y\\ge14$。用圖研究得分 $5x+4y$ 點的最大值和最小值。若某一方向沒有有限極值，請用一整列可行安排作證。圖紙邊緣可否算作邊界？",
+      "A simulated contract gives only service floors. Nonnegative real hours $x,y$ for studios A and B satisfy $x+y\\ge8$ and $3x+y\\ge14$. Graph the region and investigate both the maximum and minimum of $5x+4y$ points. If there is no finite extremum in a direction, exhibit a family of feasible schedules proving it. Does the edge of the paper count as a boundary?"
+    ],
+    "hint": [
+      "畫線時在仍可延伸的地方加箭頭。固定一個時數，讓另一個逐步增加，代回兩條限制。",
+      "Use arrows where the region continues. Hold one duration fixed, increase the other and check both constraints."
+    ]
+  },
+  {
+    "id": "G5-7.2-P-11",
+    "parent": null,
+    "unit": "9.2",
+    "type": "practice",
+    "prompt": [
+      "模擬預約的限制仍是 $x+y\\ge8$、$3x+y\\ge14$。A、B 兩室的時數 $x,y$ 均為非負實數。現在每用 A 一小時加 2 點，每用 B 一小時扣 1 點。列出得分式，在圖上分別判斷最大值與最小值是否存在，逐一提出能驗算的理由。",
+      "Keep the simulated rules $x+y\\ge8$ and $3x+y\\ge14$. Studio hours $x,y$ for A and B are nonnegative real numbers. Each hour in A earns 2 points and each hour in B loses 1. Form the score and decide graphically whether a maximum and a minimum exist. Give a checkable argument for each direction."
+    ],
+    "hint": [
+      "從同一可行點出發，分別只增加 A 或只增加 B。比較每多一小時的得分變化。",
+      "From one feasible point increase A alone, then B alone. Compare the score changes per extra hour."
+    ]
+  },
+  {
+    "id": "G5-7.2-P-12",
+    "parent": null,
+    "unit": "9.2",
+    "type": "practice",
+    "prompt": [
+      "兩室的模擬預約時數 $x,y$ 為非負實數。兩項資源分別要求 $0.8x+0.4y\\le8$ 及 $1.5x+1.2y\\le30$。作圖求得分 $4x+3y$ 點的最大和最小值及對應安排。若可刪去某條限制而不影響整個可行域，請證明。",
+      "Simulated studio bookings $x,y$ are nonnegative real hours. The resource rules are $0.8x+0.4y\\le8$ and $1.5x+1.2y\\le30$. Graph the region and find the maximum and minimum of $4x+3y$ points with their schedules. If any rule can be removed without changing the feasible region, prove it."
+    ],
+    "hint": [
+      "整行同乘一個正數消去小數。比較兩條線在兩軸上的位置，再看線段中間。",
+      "Multiply each entire row by a positive number to clear decimals. Compare the two intercepts on each axis and consider the points between."
+    ]
+  },
+  {
+    "id": "G5-7.2-P-13",
+    "parent": null,
+    "unit": "9.2",
+    "type": "practice",
+    "prompt": [
+      "美術組有兩份模擬記錄，各有四對數值，每張表先列 y，再列 x，同一位置配成一對。兩表各自選非負實數係數 c，令最大絕對誤差 t 最小，這叫切比雪夫準則。對每張表寫出限制，在 $(c,t)$ 平面畫出可行域的下邊界，求最佳係數及誤差並標明單位。逐筆檢查「預測值減記錄值」，說明為何再減小 t 一定失敗。",
+      "The art club has two simulated records, each with four pairs. Each table lists y first and x second. Pair entries in the same position. For each table separately choose a nonnegative real coefficient c to minimise the largest absolute error t, the Chebyshev criterion. Write the constraints and graph the lower boundary in the $(c,t)$ plane. Find the best coefficient and error with units. Check prediction minus record for each pair and explain why no smaller t can work."
+    ],
+    "hint": [
+      "把預測值寫成 $cu$，每筆的 u 已知。將 $|cu-y|\\le t$ 改成兩個不等式，找能同時滿足全部記錄的最低水平線。",
+      "Write the prediction as $cu$ with u known in each case. Split $|cu-y|\\le t$ into two inequalities. Find the lowest horizontal line meeting all requirements."
+    ]
+  },
+  {
+    "id": "G5-7.2-P-13-a",
+    "parent": "G5-7.2-P-13",
+    "unit": "9.2",
+    "type": "practice",
+    "prompt": [
+      "表甲記錄展板配用的飾邊總長，模型為 $y=cx$。第一列 y 為飾邊長度（米）4、8、18、26。第二列 x 為板寬（米）1、2、4、7。按上述準則求解。",
+      "Table A records border lengths used on panels with model $y=cx$. First row y gives border lengths in metres of 4, 8, 18, 26. Second row x gives panel widths in metres of 1, 2, 4, 7. Apply the criterion above."
+    ],
+    "hint": [
+      "先寫出第一對資料的高估及低估上限。其餘三對也用相同的 t。",
+      "Start with the upper bounds on overprediction and underprediction for the first pair. Use the same t for the other three pairs."
+    ]
+  },
+  {
+    "id": "G5-7.2-P-13-b",
+    "parent": "G5-7.2-P-13",
+    "unit": "9.2",
+    "type": "practice",
+    "prompt": [
+      "表乙記錄正方形紙板的顏料用量，模型為 $y=cx^2$。第一列 y 為用量（克）3、12、27、53。第二列 x 為邊長（分米）1、2、3、4。按上述準則求解，並說明平方項為甚麼不妨礙畫直線。",
+      "Table B records paint used on square cards with model $y=cx^2$. First row y gives amounts in grams of 3, 12, 27, 53. Second row x gives side lengths in decimetres of 1, 2, 3, 4. Apply the criterion above and explain why straight lines still work despite the square."
+    ],
+    "hint": [
+      "先把每個邊長換成面積，再分清哪兩個量要在圖上改動。",
+      "Convert each side to an area first. Identify the two quantities that vary on the graph."
+    ]
+  }
+]
