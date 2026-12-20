@@ -1,0 +1,170 @@
+[
+  {
+    "id": "G5-10.7-P-01",
+    "parent": null,
+    "unit": "11.4",
+    "type": "practice",
+    "prompt": [
+      "兩隊各有一次搶答機會，同時暗選早段或尾段。A 的模擬答對概率按早、尾為 (0.4,0.9)，B 為 (0.3,0.7)，彼此獨立。早段有人答對就取消尚未進行的尾段。若同時作答，兩人均可得分。每答對一次得 10 分，其他得 0 分。A 選行，B 選欄，各要自己分數最高。列出期望得分對，找齊納殊均衡，並用 Python 核對。這是零和賽嗎？",
+      "Two teams each get one try in a quiz and secretly choose early or late at the same time. Simulated success probabilities in this order are (0.4,0.9) for A and (0.3,0.7) for B, independently. An early success cancels any later attempt. Both can score if trying simultaneously. Each correct answer earns 10 points and otherwise 0. A picks a row and B a column, each maximising its own score. Derive all expected payoff pairs, find every Nash equilibrium and check in Python. Is this zero sum?"
+    ],
+    "hint": [
+      "先畫先答者失手後才輪到另一隊的兩層樹。同時作答時畫另一棵樹。",
+      "Draw a two-level tree with the second chance conditional on an early miss. Treat simultaneous attempts separately."
+    ]
+  },
+  {
+    "id": "G5-10.7-P-02",
+    "parent": null,
+    "unit": "11.4",
+    "type": "practice",
+    "prompt": [
+      "校慶兩個攤位的代幣值依次為 12 和 6。尋寶隊只能選一攤拿代幣，守方只能封一攤。雙方同時暗選。若同攤就沒有轉帳，否則守方按所選代幣值付給尋寶隊。建構尋寶隊得分表，找出純解或最優混合、每輪平均轉帳及雙方可以保證的界。以 Python 核對。若守方先見到實際選擇才決定，答案有何變化？",
+      "Two fair booths offer tokens worth 12 and 6. The hunters choose one booth. The guard can close one. They choose secretly and simultaneously. If the booths coincide nothing changes hands. Otherwise the guard pays the hunters the selected token value. Build the hunters’ table, solve for pure or optimal mixed play, expected transfer and each side’s guarantee. Check in Python. What changes if the guard observes the actual choice before acting?"
+    ],
+    "hint": [
+      "兩個概率屬於不同玩家。固定對方的純選擇，分別寫出兩條期望線。",
+      "Each probability belongs to a different player. Fix the opponent’s pure choice and form two expected payoffs for each side."
+    ]
+  },
+  {
+    "id": "G5-10.7-P-03",
+    "parent": null,
+    "unit": "11.4",
+    "type": "practice",
+    "prompt": [
+      "兩個機械人在遠、中、近三個位置先後經過感應器。每方限按一次，同時暗選政策 F、M 或 N。F 在遠按，M 在對方未按時於中按，若對方已在遠按便等到近，N 一律在近按。先按成功便結束。若先按失敗，另一方仍按原政策。模擬成功概率依遠、中、近排列，A 為 (0.3,0.8,1)，B 為 (0.6,0.7,1)。同時按時兩結果獨立。只有 A 成功記 +10，只有 B 成功記 −10，同時成功或都失敗記 0，B 得相反數。A 選行，B 選欄。畫時間樹，算出全表，找齊所有最優混合及保證分，用 Python 驗證。",
+      "Two robots pass sensors at far, middle and near positions. Each may press once. They simultaneously commit in secret to policy F, M or N. F presses at far. M presses at middle unless the opponent pressed at far, in which case it waits until near. N always presses at near. A first success ends play. After a miss the other continues under its policy. Simulated probabilities at far, middle and near are (0.3,0.8,1) for A and (0.6,0.7,1) for B. Simultaneous attempts are independent. A alone succeeds for +10, B alone for −10, both or neither for 0. B earns the negative. A picks rows and B columns. Draw the timing tree, compute the table, find all optimal mixtures and guarantees, and check with Python."
+    ],
+    "hint": [
+      "同時按時，先分出只有一方成功的兩個事件。另查 M 遇到 F 時實際在哪裏按。",
+      "Separate the two exclusive successes in a simultaneous attempt. Trace where M actually acts against F."
+    ]
+  },
+  {
+    "id": "G5-10.7-P-04",
+    "parent": null,
+    "unit": "11.4",
+    "type": "practice",
+    "prompt": [
+      "兩校玩推桿模擬賽，每場各推短、長兩球。短球距離少於 4 呎，長球由 4 至 8 呎，兩校每輪同一距離。A 的短長入球概率為 (0.96,0.60)，B 為 (0.92,0.68)，試推獨立。賽前各自暗選讓對手免推的政策，依次為不讓、只讓短、只讓長、兩種都讓。免推算入球。每個距離單獨計分，只有一校入球就得 10 分、對手得 0 分，兩校同結果各得 5 分。建構 A 的全場期望表，判斷雙方策略。比較雙方事先約定只讓短球的方案。用 Python 枚舉實際結果作核對。",
+      "In a simulated putting match each school has a short and a long putt. Short is below 4 feet. Long is from 4 to 8 feet inclusive. The schools face the same distance each round. A succeeds with probabilities (0.96,0.60) and B with (0.92,0.68), independently. Before play each privately chooses what to concede to the opponent, ordered as neither, short only, long only or both. A concession counts as a success. Score each distance separately. A sole success earns 10 points against 0, while matching results give 5 each. Build A’s expected match table and identify both strategies. Compare agreeing in advance to concede short putts only. Enumerate outcomes in Python to check."
+    ],
+    "hint": [
+      "讓球改變的是對手的入球概率。逐距離先算一球的期望。",
+      "A concession changes the opponent’s chance. Work on one distance at a time."
+    ]
+  },
+  {
+    "id": "G5-10.7-P-05",
+    "parent": null,
+    "unit": "11.4",
+    "type": "open",
+    "prompt": [
+      "兩隊參加校園闖關。A 有 m 個接力員，B 有 n 個站務員，皆為正整數。兩隊同時選東站或西站，全員在同站。選站不同則 A 過關。同站且 m>n 時 A 過關，同站且 n≥2m 時 B 守住。每次只有一隊得 1 分。對 m≤n<2m 的空白區間，提出兩個不同而合理的過關概率模型。給出全區間的得分表及均衡，比較 m=6、n=9 的結論和邊界，寫出如何用新數據選模。用 Python 核對。",
+      "In a school relay A has m runners and B has n stewards, both positive integers. Each side simultaneously assigns everyone to one station, east or west. Different stations let A pass. At the same station A passes if m>n and B holds if n≥2m. Exactly one team scores 1 point. Propose two defensible pass-probability models for m≤n<2m. Build tables and equilibria for all regimes. Compare m=6, n=9 and the boundaries. Explain how new data could distinguish the models. Check in Python."
+    ],
+    "hint": [
+      "先以一個符號代表同站時的過關概率，最後才選函數。把概率端點代回，看看還有沒有唯一解。",
+      "Use a symbol for the pass probability at a matched station. Choose a function last. Substitute its endpoints and check uniqueness."
+    ]
+  },
+  {
+    "id": "G5-10.7-P-06",
+    "parent": null,
+    "unit": "11.4",
+    "type": "practice",
+    "prompt": [
+      "編題員將 2 張貼紙和 2 張白卡分放在 4 個編號信封，每封一張。查驗員同時暗選 2 封。任何人提交前均看不到對方選擇。若兩張貼紙都被查到則查驗員贏，否則編題員贏。贏方得 1 分，輸方得 0 分。建構兩方得分表，求兩方所有最佳策略，解釋唯一性。再問若第一次只查 1 封，看完內容才選另一封，採用均勻藏法時查驗員最多有多大勝率？用 Python 枚舉。",
+      "A setter hides 2 stickers and 2 blank cards in 4 numbered envelopes, one item each. An inspector simultaneously selects 2 envelopes. Neither sees the other’s choice before committing. Finding both stickers wins for the inspector. Otherwise the setter wins. The winner gets 1 point and the loser 0. Construct both tables and solve for every optimal strategy, explaining uniqueness. Suppose the inspector can first inspect 1 envelope and see the contents before selecting another. What is the largest win probability against uniform hiding? Check by Python enumeration."
+    ],
+    "hint": [
+      "先只記貼紙所在位置，不用區分相同貼紙。再考慮最大與最小的位置配對概率。",
+      "Record only the positions occupied by stickers. Identical stickers need no labels. Compare largest and smallest pair masses."
+    ]
+  },
+  {
+    "id": "G5-10.7-P-07",
+    "parent": null,
+    "unit": "11.4",
+    "type": "practice",
+    "prompt": [
+      "兩隊模擬尋找一面流動旗。觀察隊想增加看見旗幟的時數，藏旗隊想減少時數。雙方各自暗選北線或南線。行為觀察隊，欄為藏旗隊，均按北、南排序。原估觀察小時為 (4,4)、(2,6)，更新天氣後為 (5,5.5)、(6,7)。以小時及其相反數作雙方得益。比較兩張表的最優策略、均衡值及全部最佳隨機化，解釋為何一方改道。用 Python 核對。",
+      "Two teams simulate tracking a moving flag. The observers want more viewing hours and the hiders want fewer. Both secretly choose north or south. Observers select rows, hiders columns, each in north, south order. Original hours are (4,4), (2,6). Revised weather estimates give (5,5.5), (6,7). Use hours and their negatives as payoffs. Compare optimal strategies, values and all optimal randomisations. Explain a route change. Check with Python."
+    ],
+    "hint": [
+      "兩次估計要分開解。若第一張表有平手，不要只列一個純策略。",
+      "Solve the two forecasts separately. Keep any mixed alternatives implied by a tie in the first table."
+    ]
+  },
+  {
+    "id": "G5-10.7-P-08",
+    "parent": null,
+    "unit": "11.4",
+    "type": "practice",
+    "prompt": [
+      "校刊作者與出版組同時決定。作者可延期或交稿，出版組可沿用合約或改約。每格先列作者的分數，再列出版組的。按上述行欄次序，重新評估後得到 [(2,10),(4,4)]、[(-2,20),(6,0)]。雙方各自求高分。列出最佳回應及所有納殊均衡。若作者必須先作公開承諾，出版組看見才選，結果又如何？用 Python 核對。可以將這張表直接當作得分差的零和賽嗎？",
+      "A school magazine’s writers and publishers decide simultaneously. Writers may delay or submit. Publishers may retain or revise the contract. Entries list writer then publisher scores. In that row and column order a revised assessment gives [(2,10),(4,4)], [(-2,20),(6,0)]. Each maximises its own score. List best replies and all Nash equilibria. What happens if writers first commit publicly and publishers respond after observing the move? Check with Python. Would a zero-sum game of score differences be justified?"
+    ],
+    "hint": [
+      "分開讀兩個分數，對手固定時才比較自己的選擇。",
+      "Read each score separately. Fix the opponent before comparing your own actions."
+    ]
+  },
+  {
+    "id": "G5-10.7-J-01",
+    "parent": null,
+    "unit": "11.4",
+    "type": "comprehensive",
+    "prompt": [
+      "選一個你熟悉的雙方決策情境。界定玩家、目標、可選行動、先後次序和量尺。先為每人設計兩個行動。說明每格的兩個得分是怎樣估出來的，求出所有納殊均衡。把獨立抽籤與事先約束雙方的輪替或共同抽籤比較。至少改一項假設，說明甚麼觀察會推翻建議。提交雙語報告及可重跑的 Python 模型。沒有觀察資料時請明示模擬。",
+      "Choose a familiar two-party decision. Define players, objectives, actions, timing and scales. Start with two actions each. Justify both scores in every cell and find every Nash equilibrium. Compare independent draws with a binding rotation or shared lottery. Vary an assumption and say which observation would overturn your advice. Submit a bilingual report with reproducible Python. Label simulations explicitly when observations are absent."
+    ],
+    "hint": [
+      "先敘述兩人同選時的後果，再列分開選時的後果。共同抽籤需要誰來履行？",
+      "Start with the consequences of matching and splitting choices. Who would enforce a shared draw?"
+    ]
+  },
+  {
+    "id": "G5-10.7-J-02",
+    "parent": null,
+    "unit": "11.4",
+    "type": "comprehensive",
+    "prompt": [
+      "研讀 1962 年古巴導彈危機的外交文件 FRUS 第 VI 卷文件 67、68。將美國列為行、蘇聯列為欄，區分兩方公開主張、時間次序和可證事實。先根據兩份文件，各為雙方界定並辯護兩個可選行動，自訂一份得益表，再與下列基準比較。課堂基準把每方選項簡化為堅持原提議或接受協商。虛構效用依次為 [(-5,-5),(6,1)]、[(1,6),(4,4)]。先提出支持或反駁這個排序的理由，再比較同時行動與有公開先行承諾的模型。若雙方都堅持的效用變為 (-9,-9)，哪些建議會改？寫雙語報告，附文獻定位及 Python 驗證，清楚區分模型內建議與實際歷史。",
+      "Read diplomatic records on the 1962 Cuban missile crisis in FRUS volume VI, documents 67 and 68. Put the US on rows and the Soviet Union on columns. Distinguish public positions, timing and documented facts. First use the documents to define and justify two actions per side and propose your own payoffs. Compare these with the baseline below. The classroom baseline lets each side insist on its initial proposal or accept negotiation, with fictional utilities [(-5,-5),(6,1)], [(1,6),(4,4)]. Defend or challenge this ranking. Compare simultaneous play with observable prior commitment. If mutual insistence changes to (-9,-9), which recommendations change? Submit a bilingual report, source locators and Python checks. Keep in-model advice separate from historical events."
+    ],
+    "hint": [
+      "先按日期排文件，再列哪個假設將先後選擇壓成同時行動。效用不能當作史料。",
+      "Put the records in order, then identify which assumption collapses sequential choices into simultaneous actions. Utilities are not archival facts."
+    ]
+  },
+  {
+    "id": "G5-10.7-J-03",
+    "parent": null,
+    "unit": "11.4",
+    "type": "comprehensive",
+    "prompt": [
+      "研讀 UMAP 311 的得益四邊形及有條件合作。兩支校隊可分享或保留心得，得益對按分享、保留排列為 [(8,8),(0,10)]、[(10,0),(6,6)]。首輪都分享。次輪必須履行約定，僅當認出對方上輪曾分享才分享。行、欄兩隊各自認出的概率為 p、q，辨認事件相互獨立。把概率正方形的四邊映到得益平面，與容許共同抽籤時的凸包比較。畫出 p=q 從 0 至 1 時的期望路徑。比較次輪得益與單輪保證分，找出兩方都嚴格提高的條件。再試 p=0.9、q=0.6。若約定不能強制執行，原結論有何限制？交雙語閱讀及建模報告與 Python 程式。",
+      "Read UMAP 311 on the payoff quadrilateral and conditional cooperation. Two school teams may share or withhold ideas. In that order the payoff pairs are [(8,8),(0,10)], [(10,0),(6,6)]. Both share in the first round. A binding rule requires sharing next round exactly when the team recognises that the other shared previously. Row and column recognise independently with probabilities p and q respectively. Map the four edges of the probability square to payoff space and compare with the convex hull under a shared lottery. Draw the expected path for p=q from 0 to 1. Compare second-round scores with one-round security levels and find conditions for strict gains to both. Also try p=0.9, q=0.6. Discuss what changes without enforcement. Submit a bilingual reading and modelling report with Python."
+    ],
+    "hint": [
+      "列出次輪四個聯合概率，檢查加總，再用它們對兩個坐標分別取平均。",
+      "List the four joint probabilities, check their sum and weight each coordinate separately."
+    ]
+  },
+  {
+    "id": "G5-10.7-J-04",
+    "parent": null,
+    "unit": "11.4",
+    "type": "comprehensive",
+    "prompt": [
+      "參照 Straffin 關於納殊協商的討論。用校刊雙方重新評估之前的得益表，作者延期、交稿為行，出版組沿用、改約為欄，按行列為 [(0,4),(6,2)]、[(3,6),(9,0)]。另假設每方分數都是等距量尺，可訂立有約束力的抽籤協議。談判破裂時得 (3,4)。畫凸包。雙方以期望分評價抽籤，各自期望分不得低於破裂得益。求兩方得益增量乘積的最大值和對應得益對，列出一種實現方式。改為 (3,3) 再算，並與無協議時的獨立策略比較。交雙語報告，附不用微積分的證明及 Python 驗證。",
+      "Consult Straffin’s discussion of Nash bargaining. Use the school magazine’s earlier scores. Writers delay or submit, publishers retain or revise. Rows are [(0,4),(6,2)], [(3,6),(9,0)]. Assume each scale has meaningful equal intervals and binding lotteries are possible. Disagreement gives (3,4). Draw the convex hull. Each party evaluates lotteries by its expected score. Neither expected score may fall below its disagreement level. Maximise the product of the two gains and report the payoff pair and an implementing lottery. Repeat for (3,3) and compare with independent play without agreement. Submit a bilingual report with a calculus-free proof and Python checks."
+    ],
+    "hint": [
+      "先找出可行區上的得益總和上界。寫出增量的和及差，檢查候選點是否真的能透過原表實現。",
+      "Bound total payoff on the feasible region. Use the sum and difference of gains, then check that the table can implement the candidate."
+    ]
+  }
+]

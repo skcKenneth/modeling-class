@@ -34,7 +34,7 @@ $('#earlier').onclick=()=>advance(-1)
 $('#later').onclick=()=>advance(1)
 $('#full').onclick=async()=>{if(document.fullscreenElement)await document.exitFullscreen();else try{await $('#present').requestFullscreen()}catch{$('#present').classList.toggle('big')}}
 document.addEventListener('keydown',e=>{
- if(document.querySelector('#dispatch[open],#decisions[open],#strategy-room[open]'))return
+ if(document.querySelector('#dispatch[open],#decisions[open],#strategy-room[open],#cooperate[open]'))return
  if(['INPUT','SELECT','TEXTAREA'].includes(e.target.tagName)||mode!=='present')return
  if(e.key==='Escape')$('#present').classList.remove('big')
  if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();advance(e.key==='ArrowRight'?1:-1)}

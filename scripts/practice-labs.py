@@ -6233,7 +6233,386 @@ plt.close(fig)''')
                "Submit the two equalisation equations, oddment weights, probability bounds and a numerical check. Label every quantity by player.")
 
 
+def bindingfee(md, code):
+    md("intro", "兩社可自用或共享材料。得分表每格先列 A，再列 B。雙方同時選擇時，各自只看自己的分數。",
+       "Clubs can keep or share materials. The first entry in each pair is A’s score and the second is B’s. In simultaneous play, each club compares its own scores.")
+    md("hook", "若 B 已經共享，A 還有理由跟隨嗎？先寫下沒有協議時兩人會怎樣選擇。",
+       "If B already shares, does A want to follow? Predict what each club will do without an agreement.",
+       "## 1　改口的誘因 · Temptation")
+    code('prediction','''my_prediction = ""''')
+    md("explore", "A 可先付費鎖定一個規則，B 共享時 A 就共享，B 自用時 A 就自用。B 看得見規則。費用只從 A 的得分扣除。將 fee 依次改為 1、3、4。",
+       "A can pay to commit to matching B. B sees this rule before deciding. Only A pays. Try fee values 1, 3 and 4.",
+       "## 2　一筆固定費用 · A flat fee")
+    code('inputs','''fee = 1
+if fee not in (1, 3, 4):
+    raise ValueError("使用建議數值。Try 1, 3, 4.")
+table = [[(3, 3), (8, 1)], [(1, 8), (6, 6)]]
+print(table)''')
+    md("theory", "行與欄依次是自用、共享。索引由 0 開始。固定 B 時，檢查 A 自用是否比共享好。再固定 A 比較 B 的分數。all 要求每一次比較都成立。",
+       "Both axes list keep, then share. Indexing starts at zero. Fix B and test whether A prefers keeping. Repeat for B with A fixed. The all function requires every comparison to hold.",
+       "## 3　看誰可改選 · Who can switch?")
+    code('model','''a_keeps = all(table[0][j][0] > table[1][j][0] for j in range(2))
+b_keeps = all(table[i][0][1] > table[i][1][1] for i in range(2))
+assert a_keeps and b_keeps
+outside = table[0][0][0]
+print(a_keeps, b_keeps, outside)''')
+    md("proof", "鎖定後 B 只比較對角格第二個分數。若 B 的選擇唯一，A 能預計會落在哪一格。A 願意付費的條件是簽約後淨分至少與原結果一樣高。",
+       "Once matching is binding, B compares second entries on the diagonal. With a unique best reply, A can anticipate the cell. Compare A’s net score with its original result.",
+       "## 4　倒過來想 · Work backwards")
+    code('check','''diagonal = [table[i][i] for i in range(2)]
+assert diagonal[1][1] > diagonal[0][1]
+net = diagonal[1][0] - fee
+print(net, net - outside)''')
+    md("plot", "水平虛線是 A 不簽約的分數。沿實線找出兩種安排一樣好的費用。若 A 可以反悔，哪一個比較要重做？",
+       "The dashed line is A’s score without commitment. Find the fee where the alternatives tie. Which comparison changes if A can break the promise?",
+       "## 5　找出臨界費用 · Locate the threshold")
+    code('plot-work','''fig, ax = plt.subplots(figsize=(7.4, 3.7), dpi=125, layout="constrained")
+fees = list(range(6))
+ax.plot(fees, [diagonal[1][0]-f for f in fees], "o-", color=ink, label="Matching")
+ax.axhline(outside, color=accent, linestyle="--", label="No agreement")
+ax.scatter(fee, net, s=125, facecolor="none", edgecolor="#20364d", linewidth=2, zorder=3)
+ax.set(xlabel="Flat fee (points)", ylabel="A net points", xticks=fees)
+ax.legend(frameon=False)
+plt.show()
+plt.close(fig)''')
+    md("exercise", "現在以獨立題的新表計算。分開列出同時、先手及承諾分支。用另一個函數保留所有同分選擇。",
+       "Start afresh with the task table. Separate simultaneous play, first moves and commitments. Retain all tied responses.",
+       "## 6　換回題目 · Return to the task")
+    code('trial-work','''def compare_moves(payoffs):
+    pass''')
+    fit_report(md, code, "G5-10.6-P-03", "10.6", "交代哪個回應有約束力、誰先行，及哪一個比較支持結論。",
+               "Report who moves first, which responses bind and which comparison supports your conclusion.")
+
+
+def visiblelead(md, code):
+    md("intro", "校慶有兩個場館。A 決定在哪裏設攤，B 選擇場館提供音響。兩者各有自己的分數，會看見先行者不可更改的選擇。",
+       "Two halls host a school festival. A places a booth and B sends sound equipment. They have different scores. The second player sees an irreversible choice.")
+    md("hook", "B 偏愛西堂。當東堂得分夠高時，A 偏愛東堂。若兩人都想在同一場館，先公布的一方一定能如願嗎？",
+       "B prefers West. A prefers East when the reward is high enough. If both want to meet, can the leader always secure their preferred outcome?",
+       "## 1　先手是優勢嗎？ · Lead or follow")
+    code('prediction','''my_prediction = ""''')
+    md("explore", "先用 3，再用 5 和 7 作為兩人同在東堂時 A 的分數。每一橫行是 A 的一個選擇，每一欄是 B 的一個選擇。",
+       "Try 3, 5 and 7 for A when both choose East. A chooses the row, B the column. Order is East then West.",
+       "## 2　改變東堂評分 · East hall score")
+    code('inputs','''reward = 3
+if reward not in (3, 5, 7):
+    raise ValueError("使用建議數值。Try 3, 5, 7.")
+# 東堂和西堂 · East then West
+table = [[(reward, 4), (0, 1)], [(1, 0), (5, 9)]]
+print(table)''')
+    md("theory", "若 A 先行，B 在同一行比較第二個數。反過來 A 在同一欄比較第一個數。輸出每個開局後跟隨者的所有最佳回應。",
+       "If A goes first, B compares second entries along a row. If B leads, A compares first entries down a column. List all best replies after each opening.",
+       "## 3　找跟隨者 · Find followers")
+    code('model','''after_A = []
+after_B = []
+for i in range(2):
+    b = [table[i][j][1] for j in range(2)]
+    a = [table[j][i][0] for j in range(2)]
+    after_A.append([j for j in range(2) if b[j] == max(b)])
+    after_B.append([j for j in range(2) if a[j] == max(a)])
+print(after_A, after_B)''')
+    md("proof", "這裏兩名跟隨者都嚴格偏好跟對方去同一地點。A 先行時只需比較兩個對角格的第一個數。B 先行時比較第二個數。平手須保留所有開局。",
+       "Both followers strictly prefer joining the leader here. A compares the first diagonal scores when leading and B compares the second scores when leading. Keep ties.",
+       "## 4　先行者比較 · Compare openings")
+    code('check','''assert after_A == after_B == [[0], [1]]
+venues = ["East", "West"]
+a_scores = [table[i][i][0] for i in range(2)]
+best = [venues[i] for i in range(2) if a_scores[i] == max(a_scores)]
+assert table[1][1][1] > table[0][0][1]
+print(best)
+print(max(a_scores), table[1][1][0])''')
+    md("plot", "每組兩條棒是主導者不同時，A 可獲的分數。圖能否分辨誰在平手時選了哪一個場館？",
+       "Each pair shows A’s payoff for the two orders of play. Can the graph alone identify the chosen venue at a tie?",
+       "## 5　比較兩種次序 · Compare both orders")
+    code('plot-work','''fig, ax = plt.subplots(figsize=(7.4, 3.7), dpi=125, layout="constrained")
+scores = [3, 5, 7]
+ax.bar([k-.18 for k in scores], [max(k,5) for k in scores], .36, color=ink, label="A leads")
+ax.bar([k+.18 for k in scores], [5]*3, .36, color=accent, label="B leads")
+ax.axvline(reward, linestyle=":", color="#23384e")
+ax.set(xticks=scores, ylim=(0,9), xlabel="East score for A", ylabel="Points for A")
+ax.legend(ncol=2, frameon=False)
+plt.show()
+plt.close(fig)''')
+    md("exercise", "獨立練習未必是同地點最好。由實際得分重新計算跟隨者回應。不要沿用本例的對角假設。",
+       "Meeting may not be best in the task. Recompute follower replies from the actual scores. Check the diagonal assumption again.",
+       "## 6　更換博弈 · Change the game")
+    code('trial-work','''def follower_replies(payoffs, leader):
+    pass''')
+    fit_report(md, code, "G5-10.6-P-04", "10.6", "交出兩棵決策樹並另列同時行動的穩定格。列明如何處理同分。",
+               "Submit two decision trees and the stable cells in simultaneous play. Explain tie handling.")
+
+
+def sharedhall(md, code):
+    md("intro", "A 和 B 各自有十張票，當中部分寫東堂，其餘寫西堂。比較兩人各抽一張和兩人共用一張票。",
+       "A and B each have ten tickets marked East or West. Compare independent draws with a single shared draw.")
+    md("hook", "若兩袋票的組成完全一樣，兩人會不會一定相遇？先預測各有五張東堂票的情況。",
+       "With identical bags, must the two teams meet? Predict the outcome with five East tickets in each bag.",
+       "## 1　相同機會 · Same chances")
+    code('prediction','''my_prediction = ""''')
+    md("explore", "east 是每袋東堂票數，先試 5，再試 2 和 8。方括號中的項目是字串，乘整數可重複整份清單。",
+       "Set east to 5, 2 and 8 in turn. The entries in brackets are strings. Multiplying a list by an integer repeats it.",
+       "## 2　建立票袋 · Make the bags")
+    code('inputs','''east = 5
+if east not in (5, 2, 8):
+    raise ValueError("使用建議數值。Try 5, 2, 8.")
+tickets = ["E"] * east + ["W"] * (10 - east)
+print(tickets)''')
+    md("theory", "每人均勻抽取一張，兩次抽取獨立。兩層 for 迴圈列出所有等可能票對。兩地相同時，布林值 True 在 sum 中當作 1。",
+       "Each team draws uniformly and independently. Nested loops visit all equally likely ticket pairs. In sum, a True comparison counts as one.",
+       "## 3　算盡配對 · Count all pairs")
+    code('model','''pairs = [(a,b) for a in tickets for b in tickets]
+matches = sum(a == b for a,b in pairs)
+print(matches, len(pairs), matches/len(pairs))''')
+    md("proof", "若有 k 張東堂票，兩人選東堂有 k² 個票對，同選西堂有 (10 − k)² 個。共用一票時兩人的結果必然相同。",
+       "With k East tickets there are k² East matches and (10 − k)² West matches. One common ticket always sends both teams to the same hall.",
+       "## 4　重複是否必要？ · A shorter count")
+    code('check','''assert matches == east**2 + (10-east)**2
+shared = [(t,t) for t in tickets]
+assert all(a == b for a,b in shared)
+assert sum(a == "E" for a,b in pairs) == 10*east
+print(len(shared), east/10)''')
+    md("plot", "觀察獨立相遇率的最低點。改用共用票後，相遇率和各自去東堂的概率分別怎樣變？",
+       "Find the lowest independent meeting rate. Under shared tickets, what changes about the match rate and each team’s probability of East?",
+       "## 5　兩條曲線 · Two traces")
+    code('plot-work','''fig, ax = plt.subplots(figsize=(7.4, 3.7), dpi=125, layout="constrained")
+ks = list(range(11))
+rate = [(k**2 + (10-k)**2)/100 for k in ks]
+ax.plot(ks, rate, "o-", color=ink, label="Independent")
+ax.plot(ks, [1]*11, "s--", color=accent, label="Shared")
+ax.axvline(east, ls=":", color="#20364d")
+ax.set(xticks=ks, ylim=(.4,1.08), xlabel="East tickets per bag", ylabel="Meeting probability")
+ax.legend(loc="lower left", frameon=False)
+plt.show()
+plt.close(fig)''')
+    md("exercise", "獨立題須比較雙方得益。把四種場館組合的概率分別乘上每人的得分，再研究單方改選。",
+       "For the task, multiply each of the four scores by the probability of its outcome for each team. Then check unilateral changes.",
+       "## 6　從相遇到得分 · From meetings to scores")
+    code('trial-work','''def expected_pair(table, first_chance, second_chance):
+    pass''')
+    fit_report(md, code, "G5-10.6-P-06", "10.6", "交兩個期望得分與相應策略。用一個偏離測試解釋策略是否穩定。",
+               "Report the two expected scores and the strategies. Use a deviation test to explain stability.")
+
+
+def firstbutton(md, code):
+    md("intro", "校園機械人按掣比賽。A 在遠處嘗試，若成功就結束。A 失手後 B 才有一次近距離機會。只有一人成功時，A 成功得 1 分，B 成功令 A 得 −1 分，都失敗得 0。",
+       "In a school robot contest A tries from far away. A success ends play. Only after an A miss does B try nearby. An A success pays A 1, a B success pays A −1 and two misses pay 0.")
+    md("hook", "B 每次出手有八成成功率。若 A 更準，B 每輪成功的機會會改變嗎？",
+       "B succeeds on 80% of its attempts. If A improves, does B’s success rate per round change?",
+       "## 1　沒有出手 · No attempt")
+    code('prediction','''my_prediction = ""''')
+    md("explore", "early 是 A 的十個等可能讀數中成功的個數。依次試 4、2、7。除以十得到概率。B 的成功率只適用於已輪到 B 的情況。",
+       "Try 4, 2 and 7 for early, the number of successful readings out of ten equally likely readings for A. Divide by ten. B’s rate is conditional on getting a turn.",
+       "## 2　分母在哪 · Choose a denominator")
+    code('inputs','''early = 4
+if early not in (4, 2, 7):
+    raise ValueError("使用建議數值。Try 4, 2, 7.")
+a = early / 10
+b = 8 / 10
+print(a, b)''')
+    md("theory", "設 A 成功概率為 a。B 有機會出手的概率是 1 − a，所以 B 每輪成功概率是 (1 − a) × 0.8。三個末端互斥。",
+       "If A succeeds with probability a, B gets a turn with probability 1 − a. B wins with probability (1 − a) × 0.8 per round. The three leaves are mutually exclusive.",
+       "## 3　乘上到達率 · Reach the branch")
+    code('model','''leaves = [a, (1-a)*b, (1-a)*(1-b)]
+mean = leaves[0] - leaves[1]
+print([round(x, 3) for x in leaves])''')
+    md("proof", "列出兩個獨立的十格讀數。A 成功時不理會第二個讀數。把每次得分相加再除以 100，應與分支計算吻合。",
+       "Pair two independent ten-way readings. Ignore the second one when A succeeds. Divide the sum of scores by 100 and compare it with the branch calculation.",
+       "## 4　百格覆核 · Check on a grid")
+    code('check','''scores = []
+for i in range(10):
+    for j in range(10):
+        if i < early:
+            scores.append(1)
+        elif j < 8:
+            scores.append(-1)
+        else:
+            scores.append(0)
+assert abs(sum(leaves)-1) < 1e-9
+assert abs(sum(scores)/100-mean) < 1e-9
+print(sum(scores))''')
+    md("plot", "比較 A 成功、B 成功、都失手三條棒。若兩部機械人同時按掣，哪一條分支要拆開？",
+       "Compare A successes, B successes and two misses. If both press simultaneously, which branch must split?",
+       "## 5　讀懂橫棒 · Read the bars")
+    code('plot-work','''fig, ax = plt.subplots(figsize=(7.4, 3.7), dpi=125, layout="constrained")
+bars = ax.barh(["A wins", "B wins", "Both miss"], leaves, color=[ink, accent, "#647680"])
+ax.bar_label(bars, fmt="%.2f", padding=5)
+ax.set(xlim=(0,1), xlabel="Probability per round")
+ax.invert_yaxis()
+plt.show()
+plt.close(fig)''')
+    md("exercise", "對每一對政策先確定最先出手者。分清實際出手時點和最初選的政策，再處理同時成功。",
+       "Determine which robot actually tries first for each policy pair. Distinguish planned actions from realised timing. Handle simultaneous success explicitly.",
+       "## 6　回到三個時點 · Three times")
+    code('trial-work','''def play(row_policy, column_policy, chances):
+    pass''')
+    fit_report(md, code, "G5-10.7-P-03", "10.7", "交一棵有條件概率標籤的樹及表格。挑一個非對角格按路徑重算。",
+               "Submit a tree with conditional probabilities and a table. Recalculate one off-diagonal entry path by path.")
+
+
+def sealsets(md, code):
+    md("intro", "展覽有五盒，其中兩盒有星章。抽查員在看見結果之前，均勻抽出若干個不同盒。先研究查到至少一個星章的機會。",
+       "Two of five exhibition boxes hold stars. Inspectors choose a uniform subset of distinct boxes before seeing results. First study the chance of finding at least one star.")
+    md("hook", "抽查盒一和盒二，次序對結果有影響嗎？把次序倒轉，能否當成另一個選擇？",
+       "If boxes one and two are inspected, does their order matter? Is the reverse order a different choice?",
+       "## 1　重複計數 · Double counting")
+    code('prediction','''my_prediction = ""''')
+    md("explore", "依次查 2、1、3 個盒。combinations 不會重複盒子，也不會把同一組再排一次。range(1,6) 給出 1 至 5。",
+       "Inspect 2, 1 and 3 boxes in turn. combinations uses each box at most once and ignores order. range(1,6) gives 1 through 5.",
+       "## 2　列出組合 · List subsets")
+    code('inputs','''checks = 2
+if checks not in (2, 1, 3):
+    raise ValueError("使用建議數值。Try 2, 1, 3.")
+from itertools import combinations
+boxes = range(1, 6)
+plans = list(combinations(boxes, checks))
+print(len(plans))''')
+    md("theory", "兩組盒子用 set 表示，符號 & 取共同元素。先固定星章在 1、4 號盒。按找到的數目分組，三組次數相加必為抽查方案總數。",
+       "Use sets for boxes and & to keep their common members. Place the stars in boxes 1 and 4. Counts for zero, one and two hits must add up to the number of inspection plans.",
+       "## 3　計交集 · Count overlaps")
+    code('model','''def counts(pair):
+    hits = [len(set(plan) & set(pair)) for plan in plans]
+    return [hits.count(k) for k in range(3)]
+
+freq = counts((1,4))
+print(freq)''')
+    md("proof", "抽查方案等可能。把兩個星章搬到任意一對盒，只等於把編號重新排列。用十種藏法核對分布不變。",
+       "All inspection subsets are equally likely. Moving the stars to a different pair only relabels the boxes. Compare the distribution for all ten hiding pairs.",
+       "## 4　換一個藏法 · Change the hiding pair")
+    code('check','''assert all(counts(pair)==freq for pair in combinations(boxes,2))
+assert sum(freq) == len(plans)
+probabilities = [f/len(plans) for f in freq]
+print(round(1-probabilities[0], 3))''')
+    md("plot", "柱高是概率。先把各種命中次數除以該設定的方案總數。比較查到至少一個和兩個都查到的機會。",
+       "Heights are probabilities. Divide each count by the total for the current setting. Compare at least one hit with finding both.",
+       "## 5　數目與概率 · Counts and probability")
+    code('plot-work','''fig, ax = plt.subplots(figsize=(7.4, 3.7), dpi=125, layout="constrained")
+bars = ax.bar([0,1,2], probabilities, color=[accent,ink,ink])
+ax.bar_label(bars, fmt="%.2f")
+ax.set(xticks=[0,1,2], xlabel="Stars found", ylabel="Probability", ylim=(0,1))
+plt.show()
+plt.close(fig)''')
+    md("exercise", "獨立題的盒數和勝負條件不同。先列清雙方全部選擇，再比較事前決定與看過一次結果才決定。",
+       "The task changes both the number of containers and the win condition. List both sets of choices, then distinguish advance decisions from decisions after an observation.",
+       "## 6　改寫勝負規則 · A new win condition")
+    code('trial-work','''def inspection_game(hidden_pairs, inspection_pairs):
+    pass''')
+    fit_report(md, code, "G5-10.7-P-06", "10.7", "交雙方矩陣，解釋是否需要知道對方選中的實際組合，並說明最優性如何驗證。",
+               "Submit both matrices, explain whether actual opposing choices are visible and justify optimality.")
+
+
+def detectclubs(md, code):
+    md("intro", "兩社在第一輪都合作。第二輪須按規則行動，收到對方上一輪的合作記錄便合作，否則拒絕。兩份記錄能否送達彼此獨立。以下是課堂模擬，沒有量度真實社團。",
+       "Both clubs cooperated in round one. Each must cooperate in round two exactly when it receives the other club’s record. Deliveries are independent. This is a classroom simulation.")
+    md("hook", "如果只有 A 收到記錄，誰會合作？若單獨合作者失去所有得分，提高送達率是否必然更好？",
+       "If only A receives a record, who cooperates? If a lone cooperator earns nothing, does better delivery always improve both scores?",
+       "## 1　看清楚有用嗎？ · Clearer records")
+    code('prediction','''my_prediction = ""''')
+    md("explore", "每封記錄有十種等可能狀態，首 seen 種送達，試 4、8、10。按「皆收、只有 A 收、只有 B 收、皆失」排列得分對。",
+       "For each record the first seen of ten equally likely states succeed. Try 4, 8 and 10. List score pairs in the order both, A only, B only, neither.",
+       "## 2　四種結果 · Four outcomes")
+    code('inputs','''seen = 4
+if seen not in (4, 8, 10):
+    raise ValueError("使用建議數值。Try 4, 8, 10.")
+pay = [(9,9), (0,12), (12,0), (8,8)]
+p = seen/10
+print(p)''')
+    md("theory", "設送達率為 p。四種概率是 p²、p(1 − p)、(1 − p)p、(1 − p)²。zip 將同一結果的概率和得分放在一起。",
+       "With delivery probability p the four weights are p², p(1 − p), (1 − p)p and (1 − p)². zip pairs each weight with its score pair.",
+       "## 3　只計第二輪 · Round two only")
+    code('model','''def means(t):
+    weights = [t*t, t*(1-t), (1-t)*t, (1-t)**2]
+    return [sum(w*pair[j] for w,pair in zip(weights,pay)) for j in range(2)]
+
+a,b = means(p)
+print(round(a, 3), round(b, 3))''')
+    md("proof", "只看 A。按四種結果展開可得 9p² + 12(1 − p)p + 8(1 − p)²。收集同類項後，與皆拒絕的 8 分差距為 p(5p − 4)。",
+       "For A the mean is 9p² + 12(1 − p)p + 8(1 − p)². Collect terms. The difference from mutual refusal at 8 is p(5p − 4).",
+       "## 4　用兩條路覆查 · Cross-check")
+    code('check','''assert abs(a-b) < 1e-9
+assert abs((a-8) - p*(5*p-4)) < 1e-9
+print(round(a-8, 3))''')
+    md("plot", "虛線是兩隊都拒絕的 8 分。沿曲線找出等於 8 的兩個概率。把其中一邊改成固定送達率後，兩隊還會同分嗎？",
+       "The dashed line represents mutual refusal. Find both probabilities that yield 8. If one delivery rate stays fixed, must the means still agree?",
+       "## 5　過了哪條線？ · Which side of the baseline?")
+    code('plot-work','''fig, ax = plt.subplots(figsize=(7.4, 3.7), dpi=125, layout="constrained")
+xs = [k/100 for k in range(101)]
+ax.plot(xs, [means(x)[0] for x in xs], color=ink, lw=2)
+ax.axhline(8, ls="--", color=accent)
+ax.plot([p], [a], "o", color="#193a50", ms=8)
+ax.set(xlabel="Delivery probability for both clubs", ylabel="Mean points in round two", xlim=(-.03,1.03))
+plt.show()
+plt.close(fig)''')
+    md("exercise", "獨立題改用新的得分與兩個不同概率。分開畫概率正方形的邊界及可共同抽籤的區域，檢查兩者何時不同。",
+       "Use the task’s new scores and distinct probabilities. Plot the image of the probability square boundary and the region for shared lotteries separately. Compare them.",
+       "## 6　由一條線到一個面 · From curve to region")
+    code('trial-work','''def second_round(p, q, payoffs):
+    pass''')
+    md("reading", "原讀物可參閱 [UMAP 311 第 4 至 14 頁](https://files.eric.ed.gov/fulltext/ED221382.pdf)。圖形及校園情境為本課自編。",
+       "For background see [UMAP 311, printed pages 4–14](https://files.eric.ed.gov/fulltext/ED221382.pdf). The graphs and school setting here are original.")
+    fit_report(md, code, "G5-10.7-J-03", "10.7", "交兩個模型、兩幅圖與一項敏感度測試。區分履行規則與個別改選的誘因。",
+               "Submit two models, two plots and a sensitivity check. Separate compliance from incentives to deviate.")
+
+
+def sharingarea(md, code):
+    md("intro", "兩隊分配場館，全年可按比例輪替。有效方案的得分是 (x,10 − x)，2 ≤ x ≤ 10。雙方只接受不低於原有分數的安排。每隊的分數差有實際意義。",
+       "Teams time-share a venue over a year. Efficient plans pay (x,10 − x), with 2 ≤ x ≤ 10. Each team requires at least its fallback. Differences within each scale are meaningful.")
+    md("hook", "如果 A 已保住 4 分，B 已保住 2 分，把總分平分是否等於平分改善量？先猜 A 的得分。",
+       "A already secures 4 and B secures 2. Is splitting the total equally the same as splitting improvements equally? Predict A’s final score.",
+       "## 1　如何比較？ · Compare proposals")
+    code('prediction','''my_prediction = ""''')
+    md("explore", "B 原有分數固定為 2。A 的 fallback 依次試 4、2、6。先在每 0.1 分一格的網格列出可接受的 x。",
+       "B has a fallback of 2. Try A’s fallback at 4, 2 and 6. List acceptable x on a grid of tenths.",
+       "## 2　原有分數 · Fallbacks")
+    code('inputs','''fallback = 4
+if fallback not in (4, 2, 6):
+    raise ValueError("使用建議數值。Try 4, 2, 6.")
+a, b = fallback, 2
+xs = [k/10 for k in range(20,101) if a*10 <= k <= (10-b)*10]
+print(xs[0], xs[-1])''')
+    md("theory", "g = x − a 和 h = 10 − x − b 都要非負。先按網格找最大乘積，再問最佳點是否剛好落在網格上。",
+       "Both g = x − a and h = 10 − x − b must be nonnegative. Find the largest product on the grid. Does the exact solution lie on that grid?",
+       "## 3　增益乘積 · Product of gains")
+    code('model','''areas = [(x-a)*(10-x-b) for x in xs]
+best_x = xs[areas.index(max(areas))]
+print(best_x, 10-best_x, max(areas))''')
+    md("proof", "展開平方得 4gh = (g + h)² − (g − h)²。總增益固定，故 g = h 時乘積最大。先確認這點確實可行。",
+       "Expanding squares gives 4gh = (g + h)² − (g − h)². With a fixed sum, equal gains maximise the product if the point is feasible.",
+       "## 4　不用微積分 · No calculus")
+    code('check','''equal_gain = (10-a-b)/2
+target = a + equal_gain
+assert 2 <= target <= 10 and 10-target >= b
+assert abs(best_x-target) < 1e-9
+assert abs(max(areas)-equal_gain**2) < 1e-9
+print(equal_gain)''')
+    md("plot", "實線只畫雙方都接受的部分。比較三次最高點的橫坐標和高度。網格驗算支持推導，不能獨自排除格點之間的解。",
+       "The line covers only acceptable plans. Compare the location and height of the three peaks. A grid check supports the argument but cannot exclude optima between grid points.",
+       "## 5　找最高處 · Read the peak")
+    code('plot-work','''fig, ax = plt.subplots(figsize=(7.4, 3.7), dpi=125, layout="constrained")
+ax.plot(xs, areas, color=ink, lw=2)
+ax.vlines(target, 0, max(areas), color=accent, linestyle="--")
+ax.scatter([target], [max(areas)], color=accent, s=60)
+ax.set(xlabel="A score", ylabel="Product of gains", xlim=(1.8,8.2), ylim=(-.3,10))
+plt.show()
+plt.close(fig)''')
+    md("exercise", "獨立題的凸包不同。由題目四個方案先找有效邊界，再檢查增益與實現該點的抽籤。",
+       "The task uses a different polygon. Find its efficient frontier first. Check the gains and a lottery that implements the chosen point.",
+       "## 6　先找邊界 · Derive the frontier")
+    code('trial-work','''def feasible_lotteries(points, disagreement):
+    pass''')
+    md("reading", "另可參閱 Straffin 的[仲裁補充文章](https://maa.org/wp-content/uploads/2025/04/Applications_of_Calculus.pdf#page=26)。與原書指定的書頁分開列出。",
+       "See also Straffin’s [supplementary article on arbitration](https://maa.org/wp-content/uploads/2025/04/Applications_of_Calculus.pdf#page=26). This is a separate reading from the assigned book pages.")
+    fit_report(md, code, "G5-10.7-J-04", "10.7", "交可行區、精確最大值證明、抽籤權重及原有分數改變後的比較。",
+               "Submit the feasible set, an exact optimality proof, lottery weights and a comparison after changing the fallback.")
+
+
 LABS = {
+    "G5-10.6-P-03": ("11.5", "承諾值得付多少？", "What is a promise worth?", bindingfee),
+    "G5-10.6-P-04": ("11.5", "先公開選擇有利嗎？", "Does moving first help?", visiblelead),
+    "G5-10.6-P-06": ("11.5", "兩張票與一張票", "Two tickets or one?", sharedhall),
+    "G5-10.7-P-03": ("11.4", "早一步按掣有甚麼代價？", "What does an early press cost?", firstbutton),
+    "G5-10.7-P-06": ("11.4", "抽查組合有幾多種？", "How many inspections are possible?", sealsets),
+    "G5-10.7-J-03": ("11.4", "辨認對方的合作", "Recognising cooperation", detectclubs),
+    "G5-10.7-J-04": ("11.4", "平分分數，還是平分增益？", "Equal scores or equal gains?", sharingarea),
     "G5-10.4-P-08": ("11.4", "加分後，保底也會上升嗎？", "Will a bonus raise the guarantee?", checkpointbonus),
     "G5-10.4-P-09": ("11.4", "畫齊所有箭頭了嗎？", "Did we draw every arrow?", allreplies),
     "G5-10.5-P-06": ("11.4", "多收一分，還值得玩嗎？", "What changes when the fee rises?", entryfee),

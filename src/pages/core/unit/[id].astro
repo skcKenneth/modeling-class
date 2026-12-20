@@ -36,6 +36,10 @@ const labels=['模型與假設 · Model & assumptions','初稿或預測 · First
  <a href={url('core/bounds.html')} target="_blank" rel="noopener">改一格分數，拖動兩條保證線 · Edit the scores and test both bounds ↗</a>
  <a href={url('core/bounds.html')} download="Payoff-lab.html">離線雙圖實驗 · Save payoff lab ↓</a>
 </nav>}
+{['11.4','11.5'].includes(id)&&<nav class="room-entry" data-coop-links aria-label="合作與談判 · Cooperation and bargaining">
+ <a href={url('core/cooperation.html')+(id==='11.5'?'#promise':'#signal')} target="_blank" rel="noopener">合作與談判 · Cooperation and bargaining ↗</a>
+ <a href={url('core/cooperation.html')} download="Cooperation.html">離線示範 · Save offline ↓</a>
+</nav>}
 {roomView&&<nav class="room-entry" aria-label="決策教室 · Decision classroom">
  <a href={url('core/decisions.html')+'#'+roomView} target="_blank" rel="noopener">決策教室 · Five decision demos ↗</a>
  <a href={url('core/decisions.html')} download="Decision-classroom.html">離線教室 · Save offline ↓</a>
@@ -78,6 +82,7 @@ const labels=['模型與假設 · Model & assumptions','初稿或預測 · First
 <Pair pair={l.lab}/>
   {id==='9.4'&&<button data-network>試運貨　最短路徑與最大流 · Try shortest paths and maximum flow</button>}
   {tactics&&<button data-strategy>互動示範　純策略、混合與風險 · Explore strategies and risk</button>}
+  {['11.4','11.5'].includes(id)&&<button data-coop>互動示範　承諾、相約與談判 · Promises, meetings and bargaining</button>}
   {id==='11.4'&&<p><a href={url('core/bounds.html')} target="_blank" rel="noopener">試改分數，核對兩方概率 · Test new payoffs on both graphs ↗</a></p>}
   {['7.1','11.1','11.2'].includes(id)&&<button data-decision>互動示範　條件概率、場地與預報 · Explore probabilities, venues and forecasts</button>}
 {extraLabs.map(t=><aside class="practice-lab">

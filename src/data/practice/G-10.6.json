@@ -1,0 +1,142 @@
+[
+  {
+    "id": "G5-10.6-P-01",
+    "parent": null,
+    "unit": "11.5",
+    "type": "practice",
+    "prompt": [
+      "校園廣播組用直播或預錄，攝影組用主場或分場。兩組可否靠改變行動次序令廣播組更滿意？ 模擬賽中，各方同時選自己的行動，各求自身高分。行方 R1、R2 和欄方 C1、C2 依題述次序，每格先行後欄。 R1 (4,6) (6,1) / R2 (1,8) (9,4). 畫單方改善的移動圖，列齊穩定格，另算各自只選一個行動時的保底配對。輪流先選並讓對方看見，再讓一方先鎖定一份「對方選甚麼、我就回應甚麼」的規則。每個分支須鎖定一項純行動。比較兩種先後的所有分支，逐一檢驗單方威嚇、承諾及組合，寫明被替換的結果與是否奏效。行方比保底配對及各穩定格好嗎？指出規則如何取信，並用 Python 覆核。",
+      "A school broadcast team picks live or recorded audio. A photography team picks the main or side venue. Can changing the order of play help the broadcasters? In this simulation each side chooses simultaneously to maximise its own score. Rows R1, R2 and columns C1, C2 follow the order given. Each pair lists row then column. R1 (4,6) (6,1) / R2 (1,8) (9,4). Draw each unilateral improvement. List all stable cells and find the pair of pure security choices separately. Let each player lead visibly in turn. Then let either side bind itself to one fixed pure response for each opposing action. Check every branch in both orders. For threats, promises and combinations show which outcomes are replaced and whether the change works. Can row improve on the security pair or each stable cell? Explain credibility and verify with Python."
+    ],
+    "hint": [
+      "先固定廣播組的一行，逐行比較第二個分數。再反過來固定場地。",
+      "Fix a row and compare the second score across venues. Then hold the venue fixed."
+    ]
+  },
+  {
+    "id": "G5-10.6-P-02",
+    "parent": null,
+    "unit": "11.5",
+    "type": "practice",
+    "prompt": [
+      "舞台組選自備或借用投影機，燈光組選常亮或變色。舞台組能用一個可執行的條件改變燈光組的選擇嗎？再檢查沒有約束力時的結果。 模擬賽中，各方同時選自己的行動，各求自身高分。行方 R1、R2 和欄方 C1、C2 依題述次序，每格先行後欄。 R1 (1,5) (6,2) / R2 (4,10) (11,7). 畫單方改善的移動圖，列齊穩定格，另算各自只選一個行動時的保底配對。輪流先選並讓對方看見，再讓一方先鎖定一份「對方選甚麼、我就回應甚麼」的規則。每個分支須鎖定一項純行動。比較兩種先後的所有分支，逐一檢驗單方威嚇、承諾及組合，寫明被替換的結果與是否奏效。行方比保底配對及各穩定格好嗎？指出規則如何取信，並用 Python 覆核。",
+      "Stage crew brings or borrows a projector. Lighting crew uses steady or changing lights. Can one enforceable condition alter the lighting decision? Check the nonbinding case too. In this simulation each side chooses simultaneously to maximise its own score. Rows R1, R2 and columns C1, C2 follow the order given. Each pair lists row then column. R1 (1,5) (6,2) / R2 (4,10) (11,7). Draw each unilateral improvement. List all stable cells and find the pair of pure security choices separately. Let each player lead visibly in turn. Then let either side bind itself to one fixed pure response for each opposing action. Check every branch in both orders. For threats, promises and combinations show which outcomes are replaced and whether the change works. Can row improve on the security pair or each stable cell? Explain credibility and verify with Python."
+    ],
+    "hint": [
+      "對一個燈光選擇改用舞台組較差的回應。比較燈光組兩個選擇的新分數。",
+      "Change the stage response to a worse one for one lighting choice. Recompare both lighting scores."
+    ]
+  },
+  {
+    "id": "G5-10.6-P-03",
+    "parent": null,
+    "unit": "11.5",
+    "type": "practice",
+    "prompt": [
+      "兩個學會各自選擇保留器材或共用。雙方都想多得分。若要改善現狀，應由誰作甚麼可執行的回應？列明臨時改口的誘因。 模擬賽中，各方同時選自己的行動，各求自身高分。行方 R1、R2 和欄方 C1、C2 依題述次序，每格先行後欄。 R1 (4,4) (10,1) / R2 (1,10) (7,7). 畫單方改善的移動圖，列齊穩定格，另算各自只選一個行動時的保底配對。輪流先選並讓對方看見，再讓一方先鎖定一份「對方選甚麼、我就回應甚麼」的規則。每個分支須鎖定一項純行動。比較兩種先後的所有分支，逐一檢驗單方威嚇、承諾及組合，寫明被替換的結果與是否奏效。行方比保底配對及各穩定格好嗎？指出規則如何取信，並用 Python 覆核。",
+      "Two clubs each keep their equipment or share it. Both want more points. Who could bind themselves to which response to improve on the status quo? Identify any incentive to back out. In this simulation each side chooses simultaneously to maximise its own score. Rows R1, R2 and columns C1, C2 follow the order given. Each pair lists row then column. R1 (4,4) (10,1) / R2 (1,10) (7,7). Draw each unilateral improvement. List all stable cells and find the pair of pure security choices separately. Let each player lead visibly in turn. Then let either side bind itself to one fixed pure response for each opposing action. Check every branch in both orders. For threats, promises and combinations show which outcomes are replaced and whether the change works. Can row improve on the security pair or each stable cell? Explain credibility and verify with Python."
+    ],
+    "hint": [
+      "比較對方共用時，自己由保留轉為共用前後兩方的得分。",
+      "When the other club shares, compare both scores before and after switching from keeping to sharing."
+    ]
+  },
+  {
+    "id": "G5-10.6-P-04",
+    "parent": null,
+    "unit": "11.5",
+    "type": "practice",
+    "prompt": [
+      "校慶工作坊選短示範或長實驗，場務組選大廳或課室。另一位同學說保底配對一定穩定。你會怎樣用圖和數字檢查？若只准比較純行動，先報保底，再分別比較穩定格。 模擬賽中，各方同時選自己的行動，各求自身高分。行方 R1、R2 和欄方 C1、C2 依題述次序，每格先行後欄。 R1 (3,8) (17,6) / R2 (7,12) (-1,-2). 畫單方改善的移動圖，列齊穩定格，另算各自只選一個行動時的保底配對。輪流先選並讓對方看見，再讓一方先鎖定一份「對方選甚麼、我就回應甚麼」的規則。每個分支須鎖定一項純行動。比較兩種先後的所有分支，逐一檢驗單方威嚇、承諾及組合，寫明被替換的結果與是否奏效。行方比保底配對及各穩定格好嗎？指出規則如何取信，並用 Python 覆核。",
+      "A festival workshop offers a short demo or a long experiment. The venue team chooses the hall or classroom. Test a classmate’s claim that a pair of security actions is always stable. Under pure actions compare the security pair and each stable cell separately. In this simulation each side chooses simultaneously to maximise its own score. Rows R1, R2 and columns C1, C2 follow the order given. Each pair lists row then column. R1 (3,8) (17,6) / R2 (7,12) (-1,-2). Draw each unilateral improvement. List all stable cells and find the pair of pure security choices separately. Let each player lead visibly in turn. Then let either side bind itself to one fixed pure response for each opposing action. Check every branch in both orders. For threats, promises and combinations show which outcomes are replaced and whether the change works. Can row improve on the security pair or each stable cell? Explain credibility and verify with Python."
+    ],
+    "hint": [
+      "每人考慮最壞情況時防備的對手行動，未必是對手真的會採用的行動。",
+      "The opposing action guarded against in the worst case may differ from the one actually used."
+    ]
+  },
+  {
+    "id": "G5-10.6-P-05",
+    "parent": null,
+    "unit": "11.5",
+    "type": "practice",
+    "prompt": [
+      "手作社選單人或小組作品，展覽組選室內或露天。找齊所有納殊均衡，包括可能的混合解。若行方放棄個人最佳回應，是否一定構成威嚇或承諾？ 模擬賽中，各方同時選自己的行動，各求自身高分。行方 R1、R2 和欄方 C1、C2 依題述次序，每格先行後欄。 R1 (5,9) (3,-1) / R2 (7,2) (1,-1). 畫單方改善的移動圖，列齊穩定格，另算各自只選一個行動時的保底配對。輪流先選並讓對方看見，再讓一方先鎖定一份「對方選甚麼、我就回應甚麼」的規則。每個分支須鎖定一項純行動。比較兩種先後的所有分支，逐一檢驗單方威嚇、承諾及組合，寫明被替換的結果與是否奏效。行方比保底配對及各穩定格好嗎？指出規則如何取信，並用 Python 覆核。",
+      "The craft club submits solo or group work. Exhibitors choose indoors or outdoors. Find all Nash equilibria including possible mixtures. Does sacrificing a best response always create a threat or promise? In this simulation each side chooses simultaneously to maximise its own score. Rows R1, R2 and columns C1, C2 follow the order given. Each pair lists row then column. R1 (5,9) (3,-1) / R2 (7,2) (1,-1). Draw each unilateral improvement. List all stable cells and find the pair of pure security choices separately. Let each player lead visibly in turn. Then let either side bind itself to one fixed pure response for each opposing action. Check every branch in both orders. For threats, promises and combinations show which outcomes are replaced and whether the change works. Can row improve on the security pair or each stable cell? Explain credibility and verify with Python."
+    ],
+    "hint": [
+      "留意露天一欄的第二個分數，區分跨行平手與玩家改選時平手。",
+      "Inspect the second score in the outdoor column. Distinguish equality across rows from indifference between a player’s own actions."
+    ]
+  },
+  {
+    "id": "G5-10.6-P-06",
+    "parent": null,
+    "unit": "11.5",
+    "type": "practice",
+    "prompt": [
+      "合唱團和管弦樂團各選禮堂或露天台，偏好不同但希望同場。先禁止溝通，同時獨立選擇。設兩團選禮堂的概率分別為 x 和 y，分數可取期望。找齊純與混合納殊均衡。再開放溝通，列出兩種先後及單方可執行條件下所有可實現的結果，分辨口頭協調和約束力。 每格分數按行方、欄方次序。 R1 (9,6) (3,2) / R2 (1,0) (7,10). 畫單方改善的移動圖，列齊穩定格，另算各自只選一個行動時的保底配對。輪流先選並讓對方看見，再讓一方先鎖定一份「對方選甚麼、我就回應甚麼」的規則。每個分支須鎖定一項純行動。比較兩種先後的所有分支，逐一檢驗單方威嚇、承諾及組合，寫明被替換的結果與是否奏效。行方比保底配對及各穩定格好嗎？指出規則如何取信，並用 Python 覆核。",
+      "A choir and an orchestra each choose the hall or terrace. They prefer different venues but want to meet. With no communication choose simultaneously and independently. The respective hall probabilities are x and y. Expected points are meaningful. Find all pure and mixed Nash equilibria. Then allow communication and list all outcomes from either order or unilateral binding conditions. Distinguish coordination by words from enforcement. Scores in each pair follow row then column order. R1 (9,6) (3,2) / R2 (1,0) (7,10). Draw each unilateral improvement. List all stable cells and find the pair of pure security choices separately. Let each player lead visibly in turn. Then let either side bind itself to one fixed pure response for each opposing action. Check every branch in both orders. For threats, promises and combinations show which outcomes are replaced and whether the change works. Can row improve on the security pair or each stable cell? Explain credibility and verify with Python."
+    ],
+    "hint": [
+      "令合唱團的兩個期望相等時，應調哪一團的概率？再反過來做一次。",
+      "Whose probability makes the choir indifferent? Then reverse the calculation."
+    ]
+  },
+  {
+    "id": "G5-10.6-J-01",
+    "parent": null,
+    "unit": "11.5",
+    "type": "comprehensive",
+    "prompt": [
+      "延續第 10.1 節第 3 題 e 的場館分流。兩隊分別控制進場路線和查驗點，路線 R1、R2 對查驗點 C1、C2。每格先列路線隊分數，再列查驗隊分數，各求自身最大。使用同一張模擬表與 Python，寫出供兩隊討論的雙語建模報告。比較純保底、同時獨立隨機與有約束的先後決定，測試一項假設。 每格分數按行方、欄方次序。 R1 (5,7) (1,2) / R2 (9,3) (-2,6).",
+      "Revisit venue routing from Section 10.1 Problem 3e. The entry team controls routes R1 and R2, the inspection team checkpoints C1 and C2. Each pair lists entry then inspection points. Each side maximises its own score. Use the same simulated table and Python to write a bilingual report for both teams. Compare pure security, simultaneous independent randomisation and binding sequential decisions. Stress-test one assumption. Scores in each pair follow row then column order. R1 (5,7) (1,2) / R2 (9,3) (-2,6)."
+    ],
+    "hint": [
+      "保底是各自防範最壞結果。順序決定則先求觀察者的最佳回應。",
+      "Security protects against a worst case. For sequential decisions start with the informed follower."
+    ]
+  },
+  {
+    "id": "G5-10.6-J-01-a",
+    "parent": "G5-10.6-J-01",
+    "unit": "11.5",
+    "type": "comprehensive",
+    "prompt": [
+      "兩隊同時各選純行動，使各自最低分最高。求每個行動的最低分、所選配對和實得分。該格是否穩定？",
+      "Both teams simultaneously choose a pure action to maximise their own minimum. Give each action’s floor, the selected pair and actual scores. Is this cell stable?"
+    ],
+    "hint": [
+      "查驗隊要逐欄檢查第二個分數。不要把兩隊各自的最低分當成同一格。",
+      "For inspection minimise the second score down each column. The individual minima need not occur in the selected cell."
+    ]
+  },
+  {
+    "id": "G5-10.6-J-01-b",
+    "parent": "G5-10.6-J-01",
+    "unit": "11.5",
+    "type": "comprehensive",
+    "prompt": [
+      "兩隊輪流先行或先公開一份可強制執行的條件回應，每個分支只鎖定一項純行動。各方能否比 a 所選配對得到更高分？檢查威嚇、承諾及兩者組合。若只可口頭表示，結論會怎樣？",
+      "Let either team lead or announce a binding response rule with one fixed pure action per branch. Can either side improve on the pair in part a? Check threats, promises and their combination. What changes if the announcement is only verbal?"
+    ],
+    "hint": [
+      "寫出每份條件回應後，先比較尚可自由選擇一方的兩個分數。",
+      "After listing each conditional rule, compare the two scores available to the player still free to choose."
+    ]
+  },
+  {
+    "id": "G5-10.6-J-02",
+    "parent": null,
+    "unit": "11.5",
+    "type": "comprehensive",
+    "prompt": [
+      "從協調偏好不同的兩方、互不相讓風險及囚徒困境中任選一類，設計原創校園情境。兩方各有兩個行動，逐格交代各自偏好由 1 至 4 的次序，4 最好。用移動圖及 Python 找所有純均衡、純保底、兩種先後和雙方可執行的條件回應，每個分支只鎖定一項純行動。說明序數能決定甚麼。另設兩套保持次序的數值效用，完整比較隨機策略及敏感度。交雙語建模報告與可重跑資料。",
+      "Choose conflicting coordination preferences, chicken or a prisoner’s dilemma. Invent a school scenario. Give each side two actions. Justify each side’s ranking from 1 to 4 in all cells, with 4 best. Use a movement diagram and Python to find all pure equilibria, pure security, both orders and enforceable conditional responses by either player, fixing one pure action per branch. Explain what ranks determine. Compare randomisation and sensitivity under two rank-preserving numerical utility scales. Submit a bilingual report and reproducible data."
+    ],
+    "hint": [
+      "先把兩方的偏好分開排序。若只知道先後次序，能否斷定兩個相鄰名次之間的差距？",
+      "Rank the outcomes for each side separately. Does order alone tell you the gap between neighbouring ranks?"
+    ]
+  }
+]

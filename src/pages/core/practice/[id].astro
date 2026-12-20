@@ -19,8 +19,14 @@ const lesson=byUnit[t.unit]
 {(t.id.startsWith('G5-8.')||t.id.startsWith('G5-9.')||t.id.startsWith('G5-10.'))&&(/^(?:G5-8\.5-|G5-10\.[245]-)/.test(t.id)?'　/　延伸 · Extension':'　/　必修 · Core')}</div>
 <h1>{t.id}<small><a href={unitPath(t.unit)}>{t.unit}　{lesson.title.join(' · ')} ↗</a></small></h1>
 {t.id==='G5-10.1-P-02'&&<p><a href={url('core/practice/G5-10.1-P-01/')} target="_blank" rel="noopener">查閱九個關卡的矩陣 · Open the nine checkpoint matrices ↗</a></p>}
-{t.id.startsWith('G5-10.')&&<p><a target="_blank" rel="noopener" href={url('core/strategy.html')+'#'+(t.unit==='11.1'?'nature':t.id.startsWith('G5-10.2-')?'mix':'saddle')}>博弈教室 · Strategy classroom ↗</a></p>}
+{(/^G5-10\.[1-5]-/.test(t.id)||t.id.startsWith('G5-10.7-P-0')&&Number(t.id.slice(-1))<8)&&<p><a target="_blank" rel="noopener" href={url('core/strategy.html')+'#'+(t.unit==='11.1'?'nature':t.id.startsWith('G5-10.2-')?'mix':'saddle')}>博弈教室 · Strategy classroom ↗</a></p>}
+{(/^G5-10\.6-/.test(t.id)||/^G5-10\.7-(J-|P-08)/.test(t.id))&&<p><a target="_blank" rel="noopener" href={url('core/cooperation.html')+'#'+(/10\.6-(P-06|J-02)|10\.7-J-01/.test(t.id)?'venue':t.id.endsWith('J-03')?'signal':/10\.7-(J-04|P-08)/.test(t.id)?'deal':'promise')}>合作與談判 · Cooperation and bargaining ↗</a></p>}
 {/^G5-10\.[45]-/.test(t.id)&&<p><a target="_blank" rel="noopener" href={url('core/bounds.html')}>雙圖實驗　用 2 × 2 小整數表核對原理 · Payoff lab for small 2 × 2 integer examples ↗</a></p>}
+{t.id==='G5-10.7-J-02'&&<p>先讀原始文件 · Read the two primary documents first<br/>
+<a href="https://history.state.gov/historicaldocuments/frus1961-63v06/d67" target="_blank" rel="noopener">10 月 27 日　美方提議 · 27 October 1962, US proposal ↗</a><br/>
+<a href="https://history.state.gov/historicaldocuments/frus1961-63v06/d68" target="_blank" rel="noopener">10 月 28 日　蘇方回覆 · 28 October 1962, Soviet reply ↗</a></p>}
+{t.id==='G5-10.7-J-03'&&<p><a href="https://files.eric.ed.gov/fulltext/ED221382.pdf" target="_blank" rel="noopener">指定閱讀 · UMAP 311, The Geometry of the Arms Race, pp. 4–14 ↗</a></p>}
+{t.id==='G5-10.7-J-04'&&<p><a href="https://maa.org/wp-content/uploads/2025/04/Applications_of_Calculus.pdf#page=26" target="_blank" rel="noopener">延伸閱讀 · Philip Straffin, Arbitrating Disputes ↗</a><br/>此文另收於《Applications of Calculus》，請另查指定書頁 104–110。<br/><span lang="en">This article is in <i>Applications of Calculus</i>. Consult the assigned book separately for pages 104–110.</span></p>}
 <nav class="actions" aria-label="分題 Parts">{t.parts.map(p=><a href={'#'+p.id}>{p.id.slice(t.id.length+1)} ↓</a>)}</nav>
 {t.notebook&&<aside class="practice-lab">
 <a href={t.notebook} download data-practice-notebook>下載實驗檔 · Jupyter Notebook ↓</a>
