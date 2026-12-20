@@ -1,0 +1,198 @@
+[
+  {
+    "id": "G5-10.5-P-01",
+    "parent": null,
+    "unit": "11.4",
+    "type": "practice",
+    "prompt": [
+      "校園電競，以行代表攻方，以欄代表守方。開場加分。第 10.2 節第 3 題 a 的攻方淨分為 (1,5), (7,2)。分別把每格減去 1，策略和博弈值會怎樣變？將原表結論與前題圖解比較。基準情境中，雙方同時行動，可各自獨立抽籤。按行列出行方收益，行方求大、欄方求小。先查純鞍點。適用時用期望等值法及交叉差法（oddments）各求雙方最優概率和博弈值，若不適用則逐法指出原因並另求解。用 Python 代回所有純回應驗證。",
+      "School esports. Row attacks and column defends. Opening bonus. Section 10.2 Problem 3a gives net attack scores (1,5), (7,2). Subtract 1 from every entry. Which strategies and value change? Compare the original result with the earlier graph. In the baseline game both players act simultaneously and may randomise independently. Row maximises the listed row scores and column minimises them. Check pure saddles first. Use equalisation and oddments separately for both optimal mixes and the value when applicable. Otherwise diagnose each method and solve directly. Verify all pure replies in Python."
+    ],
+    "hint": [
+      "試把同一個常數放到兩條期望式的右邊，看看兩線的交點如何移動。",
+      "Add the same constant to both expected payoffs and track the crossing."
+    ]
+  },
+  {
+    "id": "G5-10.5-P-02",
+    "parent": null,
+    "unit": "11.4",
+    "type": "practice",
+    "prompt": [
+      "校園電競，以行代表攻方，以欄代表守方。失誤反扣。第 10.2 節第 3 題 b 淨分為 (-3,4), (5,0)。假設禁止抽籤，各自最有利的保底和封頂是多少？允許抽籤後誰能改善自己的界？基準情境中，雙方同時行動，可各自獨立抽籤。按行列出行方收益，行方求大、欄方求小。先查純鞍點。適用時用期望等值法及交叉差法（oddments）各求雙方最優概率和博弈值，若不適用則逐法指出原因並另求解。用 Python 代回所有純回應驗證。",
+      "School esports. Row attacks and column defends. Error penalty. Section 10.2 Problem 3b has net scores (-3,4), (5,0). With randomisation banned, find the best floor and ceiling. Who can improve their bound if the ban is lifted? In the baseline game both players act simultaneously and may randomise independently. Row maximises the listed row scores and column minimises them. Check pure saddles first. Use equalisation and oddments separately for both optimal mixes and the value when applicable. Otherwise diagnose each method and solve directly. Verify all pure replies in Python."
+    ],
+    "hint": [
+      "守方要截住的是攻方得分的上限。先問守方固定每個行動時攻方最好可得幾多。",
+      "Defence caps the attacker's score. For each fixed defence ask what the attacker could gain at best."
+    ]
+  },
+  {
+    "id": "G5-10.5-P-03",
+    "parent": null,
+    "unit": "11.4",
+    "type": "practice",
+    "prompt": [
+      "校園電競，以行代表攻方，以欄代表守方。達標挑戰。第 10.2 節第 3 題 c 的過關概率為 (0.4,0.2), (0.7,0.9)。有人說兩條期望線相交就應當在交點抽籤。分別測試這個主張及把兩組絕對差直接化成概率的做法，用對手回應裁決。基準情境中，雙方同時行動，可各自獨立抽籤。按行列出行方收益，行方求大、欄方求小。先查純鞍點。適用時用期望等值法及交叉差法（oddments）各求雙方最優概率和博弈值，若不適用則逐法指出原因並另求解。用 Python 代回所有純回應驗證。",
+      "School esports. Row attacks and column defends. Completion challenge. Section 10.2 Problem 3c gives success probabilities (0.4,0.2), (0.7,0.9). A classmate proposes randomising wherever two expectation lines meet. Test this claim and the proposal to normalise both sets of absolute differences. Use opposing replies to decide. In the baseline game both players act simultaneously and may randomise independently. Row maximises the listed row scores and column minimises them. Check pure saddles first. Use equalisation and oddments separately for both optimal mixes and the value when applicable. Otherwise diagnose each method and solve directly. Verify all pure replies in Python."
+    ],
+    "hint": [
+      "把橫軸限制在可行的概率內，再比較端點和交點的較低一條線。",
+      "Restrict the horizontal axis to valid probabilities, then compare the lower of the two lines at the endpoints and the crossing."
+    ]
+  },
+  {
+    "id": "G5-10.5-P-04",
+    "parent": null,
+    "unit": "11.4",
+    "type": "practice",
+    "prompt": [
+      "校園電競，以行代表攻方，以欄代表守方。空手而回。第 10.2 節第 3 題 d 淨分為 (4,-2), (0,6)。若雙方都各半抽籤，誰有誘因單方面改變？說明實現的期望與各方能保證的界有何不同。基準情境中，雙方同時行動，可各自獨立抽籤。按行列出行方收益，行方求大、欄方求小。先查純鞍點。適用時用期望等值法及交叉差法（oddments）各求雙方最優概率和博弈值，若不適用則逐法指出原因並另求解。用 Python 代回所有純回應驗證。",
+      "School esports. Row attacks and column defends. Empty-handed. Section 10.2 Problem 3d gives net points (4,-2), (0,6). If both use equal probabilities, who can improve unilaterally? Distinguish their joint expectation from what each can guarantee. In the baseline game both players act simultaneously and may randomise independently. Row maximises the listed row scores and column minimises them. Check pure saddles first. Use equalisation and oddments separately for both optimal mixes and the value when applicable. Otherwise diagnose each method and solve directly. Verify all pure replies in Python."
+    ],
+    "hint": [
+      "暫時鎖定一方各半，讓另一方只揀一種行動。然後交換角色。",
+      "Freeze one side at equal weights and let the other choose a fixed action. Swap roles."
+    ]
+  },
+  {
+    "id": "G5-10.5-P-05",
+    "parent": null,
+    "unit": "11.4",
+    "type": "practice",
+    "prompt": [
+      "校園電競，以行代表攻方，以欄代表守方。兩次倒扣。第 10.2 節第 3 題 e 淨分為 (-4,6), (2,-2)。把欄次序反轉，請同伴按新表重新求解。比較兩人的第一個行動概率及實際建議。基準情境中，雙方同時行動，可各自獨立抽籤。按行列出行方收益，行方求大、欄方求小。先查純鞍點。適用時用期望等值法及交叉差法（oddments）各求雙方最優概率和博弈值，若不適用則逐法指出原因並另求解。用 Python 代回所有純回應驗證。",
+      "School esports. Row attacks and column defends. Two penalties. Section 10.2 Problem 3e gives net points (-4,6), (2,-2). Ask a partner to reverse the columns and solve again. Compare first-action probabilities and actual recommendations. In the baseline game both players act simultaneously and may randomise independently. Row maximises the listed row scores and column minimises them. Check pure saddles first. Use equalisation and oddments separately for both optimal mixes and the value when applicable. Otherwise diagnose each method and solve directly. Verify all pure replies in Python."
+    ],
+    "hint": [
+      "在重排的表頭寫回每個原行動名，切勿先假定兩個概率都要改。",
+      "Write the original action labels above the reordered table. Decide separately which probabilities change."
+    ]
+  },
+  {
+    "id": "G5-10.5-P-06",
+    "parent": null,
+    "unit": "11.4",
+    "type": "practice",
+    "prompt": [
+      "校園電競，以行代表攻方，以欄代表守方。逆風局。第 10.2 節第 3 題 f 淨分為 (6,-5), (-3,-1)。有人把交叉差和博弈值的分子一律取絕對值，再宣布攻方可保證正分。用一種固定防守檢驗這個說法，解釋何處要保留正負號。基準情境中，雙方同時行動，可各自獨立抽籤。按行列出行方收益，行方求大、欄方求小。先查純鞍點。適用時用期望等值法及交叉差法（oddments）各求雙方最優概率和博弈值，若不適用則逐法指出原因並另求解。用 Python 代回所有純回應驗證。",
+      "School esports. Row attacks and column defends. Playing from behind. Section 10.2 Problem 3f has net points (6,-5), (-3,-1). Someone takes absolute differences and also the absolute numerator in the value formula, then promises a positive attack score. Check this claim using one fixed defence. Explain where signs matter. In the baseline game both players act simultaneously and may randomise independently. Row maximises the listed row scores and column minimises them. Check pure saddles first. Use equalisation and oddments separately for both optimal mixes and the value when applicable. Otherwise diagnose each method and solve directly. Verify all pure replies in Python."
+    ],
+    "hint": [
+      "有沒有一整欄把攻方限制在零以下？概率和得分需要的範圍是否一樣？",
+      "Can a whole column keep attack below zero? Do probabilities and scores need the same range?"
+    ]
+  },
+  {
+    "id": "G5-10.5-P-07",
+    "parent": null,
+    "unit": "11.4",
+    "type": "practice",
+    "prompt": [
+      "校園電競，以行代表攻方，以欄代表守方。小數計分。第 10.2 節第 3 題 g 淨分為 (13.6,9.4), (-5.2,18.4)。先改用十分之一分作單位，再還原。若抽籤器只接受整數百分比，攻方將其最佳首選概率四捨五入後，最壞期望會損失多少？基準情境中，雙方同時行動，可各自獨立抽籤。按行列出行方收益，行方求大、欄方求小。先查純鞍點。適用時用期望等值法及交叉差法（oddments）各求雙方最優概率和博弈值，若不適用則逐法指出原因並另求解。用 Python 代回所有純回應驗證。",
+      "School esports. Row attacks and column defends. Decimal scoring. Section 10.2 Problem 3g gives net points (13.6,9.4), (-5.2,18.4). Work in tenths of a point and restore points. If the lottery accepts only integer percentages and attack rounds its optimal first probability to the nearest percent, how much does the worst expected score fall? In the baseline game both players act simultaneously and may randomise independently. Row maximises the listed row scores and column minimises them. Check pure saddles first. Use equalisation and oddments separately for both optimal mixes and the value when applicable. Otherwise diagnose each method and solve directly. Verify all pure replies in Python."
+    ],
+    "hint": [
+      "把四捨五入之後的概率代進兩條線，對手可挑其中任何一條。",
+      "Substitute the rounded probability into both lines. The opponent can pick either."
+    ]
+  },
+  {
+    "id": "G5-10.5-P-08",
+    "parent": null,
+    "unit": "11.4",
+    "type": "practice",
+    "prompt": [
+      "設計一張兩人零和賽的計分表。按行為 (a,c), (b,d)，行方求大，欄方求小。給出沒有純鞍點的充要條件，證明沒有純鞍點時，最高的兩格必在同一條對角線。容許平分，說清楚第二與第三名同分時如何判斷。說明此條件如何確保等值法和交叉差法可用。用 Python 枚舉小整數表反查。",
+      "Design a two-player zero-sum scoreboard with rows (a,c), (b,d), maximised by row and minimised by column. Characterise absence of a pure saddle and prove that in that case the top two entries must be diagonally opposite. Allow ties, addressing a tie between second and third place. Explain why the condition licenses equalisation and oddments. Check small integer tables in Python."
+    ],
+    "hint": [
+      "每個行最低若不是鞍點，在它所在欄必有更大的數。再想像某行有兩個最低。",
+      "Each row minimum must have a larger neighbour in its column if it is no saddle. What if a row has two minima?"
+    ]
+  },
+  {
+    "id": "G5-10.5-P-09",
+    "parent": null,
+    "unit": "11.4",
+    "type": "practice",
+    "prompt": [
+      "校隊分析員記錄零和得分，兩行為 (a,c), (b,d)，a>d>b>c。行方求大，欄方求小。x 為首行概率，y 為首欄概率，其餘分別為 1−x、1−y。令 D=(a−c)+(d−b)。隊友寫下「y=(d−b)/D」。用兩方各自的等值式與交叉差法判斷這個標籤，推導兩個正確概率並證明可行。用 (9,1), (4,6) 作 Python 檢驗，試找錯配時對手能獲得的優勢。",
+      "A school analyst records a zero-sum score with rows (a,c), (b,d) and a>d>b>c. Row maximises and column minimises. Use x for the first row and y for the first column, leaving 1−x and 1−y respectively. Set D=(a−c)+(d−b). A teammate writes “y=(d−b)/D”. Test the label by equalising for both players and by oddments. Derive both correct probabilities and prove feasibility. Check (9,1), (4,6) in Python and look for an exploitable advantage from mislabelling."
+    ],
+    "hint": [
+      "把欄方硬幣固定，分別寫選上行及下行的得分。留意常數項。",
+      "Fix the column coin and compute scores for the top and bottom rows. Watch the constant terms."
+    ]
+  },
+  {
+    "id": "G5-10.5-P-10",
+    "parent": null,
+    "unit": "11.4",
+    "type": "practice",
+    "prompt": [
+      "延續第 9 題。得分按行為 (a,c), (b,d)，a>d>b>c，行方求大，欄方求小。設 x、y 分別為首行、首欄概率，D=(a−c)+(d−b)。用等值法和交叉差權重，分別從行方保底和欄方封頂證明 v=(ad−bc)/D。為何分子不能任意取絕對值？用 Python 把 (9,1), (4,6) 每格減 8 後核對。",
+      "Continue Problem 9 with rows (a,c), (b,d), a>d>b>c, row maximising and column minimising. Use x and y for first row and first column, D=(a−c)+(d−b). Use equalisation and oddment weights to prove v=(ad−bc)/D from the row guarantee and the column ceiling. Why must the numerator keep its sign? Check (9,1), (4,6) in Python after subtracting 8 from every entry."
+    ],
+    "hint": [
+      "以未約分的兩個權重做加權和，展開交叉項。另一方的兩個權重是否相同？",
+      "Use unnormalised weights in each sum and expand the products. Does the other side use the same weights?"
+    ]
+  },
+  {
+    "id": "G5-10.5-P-11",
+    "parent": null,
+    "unit": "11.4",
+    "type": "practice",
+    "prompt": [
+      "補給線。行方暗選兩條路線之一，欄方同時暗選兩個檢查站之一。運達箱數按行為 (8,6), (5,3)。若兩方都用公平硬幣，運送方或攔截方可以單方面改善嗎？基準情境中，雙方同時行動，可各自獨立抽籤。按行列出行方收益，行方求大、欄方求小。先查純鞍點。適用時用期望等值法及交叉差法（oddments）各求雙方最優概率和博弈值，若不適用則逐法指出原因並另求解。用 Python 代回所有純回應驗證。",
+      "Supply routes. Row secretly picks one of two routes while column simultaneously picks one of two checkpoints. Boxes delivered by row are (8,6), (5,3). If both toss fair coins, can either side improve unilaterally? In the baseline game both players act simultaneously and may randomise independently. Row maximises the listed row scores and column minimises them. Check pure saddles first. Use equalisation and oddments separately for both optimal mixes and the value when applicable. Otherwise diagnose each method and solve directly. Verify all pure replies in Python."
+    ],
+    "hint": [
+      "比較兩行差距在兩欄有沒有變，兩條平行線如何相交？",
+      "Does the row gap change between columns? How could parallel lines meet?"
+    ]
+  },
+  {
+    "id": "G5-10.5-P-12",
+    "parent": null,
+    "unit": "11.4",
+    "type": "practice",
+    "prompt": [
+      "龍門攻防。行是射手的兩種方向，欄是守門員的兩種撲救方向。訓練淨分按行為 (-3,5), (4,-2)。如果守門員已知射手本次方向才作選擇，射手最好的保證會如何改變？基準情境中，雙方同時行動，可各自獨立抽籤。按行列出行方收益，行方求大、欄方求小。先查純鞍點。適用時用期望等值法及交叉差法（oddments）各求雙方最優概率和博弈值，若不適用則逐法指出原因並另求解。用 Python 代回所有純回應驗證。",
+      "Goalkeeper drill. Rows denote two shot directions and columns two dives. Training net scores by row are (-3,5), (4,-2). What happens to the shooter’s best guarantee if the keeper sees the actual direction before choosing? In the baseline game both players act simultaneously and may randomise independently. Row maximises the listed row scores and column minimises them. Check pure saddles first. Use equalisation and oddments separately for both optimal mixes and the value when applicable. Otherwise diagnose each method and solve directly. Verify all pure replies in Python."
+    ],
+    "hint": [
+      "觀察實際抽籤結果與只知道對手採用哪一枚硬幣有何分別？",
+      "How does seeing the draw differ from knowing the coin’s bias?"
+    ]
+  },
+  {
+    "id": "G5-10.5-P-13",
+    "parent": null,
+    "unit": "11.4",
+    "type": "practice",
+    "prompt": [
+      "區域得分。行為兩種進攻編排，欄為兩種區域佈防。按行得分 (2,8), (9,5)。有人把首行和首欄的最佳概率對調。求對調後攻方保底和守方封頂，哪邊受損較大？基準情境中，雙方同時行動，可各自獨立抽籤。按行列出行方收益，行方求大、欄方求小。先查純鞍點。適用時用期望等值法及交叉差法（oddments）各求雙方最優概率和博弈值，若不適用則逐法指出原因並另求解。用 Python 代回所有純回應驗證。",
+      "Zone scoring. Rows are two attacks and columns two zone defences with scores (2,8), (9,5). A player swaps the optimal first-row and first-column probabilities. Compute the new attack floor and defence ceiling. Which side loses more security? In the baseline game both players act simultaneously and may randomise independently. Row maximises the listed row scores and column minimises them. Check pure saddles first. Use equalisation and oddments separately for both optimal mixes and the value when applicable. Otherwise diagnose each method and solve directly. Verify all pure replies in Python."
+    ],
+    "hint": [
+      "把錯用的概率分開代入兩方的期望式，對手仍可單方面調整。",
+      "Substitute each misplaced probability separately. The opponent can still adjust unilaterally."
+    ]
+  },
+  {
+    "id": "G5-10.5-P-14",
+    "parent": null,
+    "unit": "11.4",
+    "type": "practice",
+    "prompt": [
+      "棒球模擬。打者預判速球或指叉球，投手同時選速球或指叉球。行按預判、欄按實際球種排列，安打概率為 (0.32,0.23), (0.14,0.39)。每次只記安打或沒有安打。解讀兩方策略及安打率。若打者總猜速球，投手如何反制？說明模型能否保證短局安打數。基準情境中，雙方同時行動，可各自獨立抽籤。按行列出行方收益，行方求大、欄方求小。先查純鞍點。適用時用期望等值法及交叉差法（oddments）各求雙方最優概率和博弈值，若不適用則逐法指出原因並另求解。用 Python 代回所有純回應驗證。",
+      "Baseball simulation. A batter anticipates a fastball or splitter while a pitcher selects one of the same two pitches. Rows are guesses and columns are pitches in that order. Hit probabilities are (0.32,0.23), (0.14,0.39). Each trial records hit or no hit. Interpret both strategies and the hit rate. How should the pitcher counter a batter always expecting a fastball? Is the short-run hit count guaranteed? In the baseline game both players act simultaneously and may randomise independently. Row maximises the listed row scores and column minimises them. Check pure saddles first. Use equalisation and oddments separately for both optimal mixes and the value when applicable. Otherwise diagnose each method and solve directly. Verify all pure replies in Python."
+    ],
+    "hint": [
+      "分清「猜速球」、「投速球」、「安打」三種事件。",
+      "Separate the events of expecting a fastball, throwing a fastball and getting a hit."
+    ]
+  }
+]

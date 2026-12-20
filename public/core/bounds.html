@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="zh-Hant"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<link rel="icon" href="data:,"><title>雙方的保證 · Testing a 2 × 2 game</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#edf3f3;color:#193a50;font:500 clamp(16px,1.28vw,22px)/1.42 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{margin:auto;max-width:1460px;padding:.85em}header,nav,.line{display:flex;align-items:center;gap:.5em;flex-wrap:wrap}header{justify-content:space-between;margin-bottom:.5em}
+h1,h2,h3,p{margin:0}h1{font-weight:720;font-size:1.52em;letter-spacing:.01em}h1 span{display:block;font-size:.78em}h2{font-size:1.16em}h3{font-size:1.04em}
+[lang=en]{font-family:Georgia,serif}p[lang=en]{color:#354e61}p+p[lang=en]{margin-top:.2em}
+button,input,summary{font:inherit;cursor:pointer;accent-color:#664982}button{background:white;border:1px solid #99b5bb;color:#234761;font-size:.91em;border-radius:7px;padding:.52em .74em;min-height:43px;font-weight:620}
+button[aria-pressed=true],button#seek{background:#234d64;color:white;border-color:#234d64}
+:focus-visible{outline:3px solid #ad601d;outline-offset:3px}
+#panels{display:grid;grid-template-columns:1fr 1.14fr 1.14fr;gap:.72em;margin:.7em auto}
+section,details,.task{background:white;border-top:5px solid var(--accent,#345874);padding:.8em 1em;border-radius:4px 4px 12px 12px;min-width:0}
+section:nth-child(2){--accent:#24655c}section:nth-child(3){--accent:#674e84}
+section h2{color:var(--accent);margin-bottom:.38em}table{border-spacing:.3em;table-layout:fixed;width:100%;text-align:center}
+tr>:first-child,tr>:last-child{width:20%;line-height:1.15;font-size:.9em}th{font-size:.92em}th small{display:block;font-size:.9em}
+td{background:#e6eff3;border-radius:7px;font-weight:700}td input{background:transparent;border:none;text-align:center;font-weight:680;color:#153b52;width:100%;min-height:2.35em;padding:.2em 0;font-size:1.13em}
+td span{font:italic .93em Georgia,serif;display:block;margin:.12em 0 -.2em}
+td.bound{background:#def1e9}td.cap{background:#eae4f1}td.fixed{box-shadow:inset 0 0 0 3px #97641c;background:#fff1d2}
+small{font-size:.85em}svg{display:block;width:100%;margin:.2em 0;touch-action:pan-y;cursor:crosshair}
+svg text{font:500 16px system-ui,sans-serif;fill:#254158}svg path,svg line{fill:none;stroke-linecap:round}
+.readout{display:flex;justify-content:space-between;flex-wrap:wrap;gap:.4em}.readout strong{color:var(--accent)}
+output{font-weight:bold;font-size:1.08em}input[type=range]{width:100%;display:block;margin:.45em 0;height:1.7em;accent-color:var(--accent)}
+.both{display:grid;grid-template-columns:1fr 1fr;gap:.72em}.task{background:#183b51;color:white}
+.task p[lang=en]{color:#e8f3f7}.task button{border:none}
+.panel-note{font-size:.91em}.task .line{margin:.6em 0 .1em}
+details{margin-top:.65em}summary{font-weight:700}details p{max-width:76ch;margin:.65em 0 0}
+#check{font-size:1.04em;margin-top:.5em;border-left:.26em solid #f2c378;padding-left:.75em}
+footer{margin:.75em 0;color:#36596b;font-size:.85em}
+@media(max-width:1010px){#panels{grid-template-columns:1fr 1fr}section:first-child{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:.5em}table{grid-column:1;grid-row:1/4}main{max-width:780px}}
+@media(max-width:680px){#panels,.both{display:block}section:first-child{display:block}section,.task{margin-bottom:.65em}main{padding:.55em;max-width:510px}h1{font-size:1.27em}.line button,nav button{flex:1 1 44%;padding:.38em}section,details,.task{padding:.65em}}
+@media(prefers-reduced-motion:no-preference){td{transition:background-color .24s ease}button:active{transform:translateY(1px)}}
+@media(min-width:1011px) and (max-height:805px){main{padding:.45em}header{margin:0}#panels{margin:.5em auto}section,.task{padding:.55em .8em}h1{font-size:1.38em}.task .line{margin-top:.4em}svg{max-height:26vh}#panels section:first-child{line-height:1.32}td input{min-height:2.15em}}
+@media print{body{background:white}button,nav,input[type=range]{display:none}main{font-size:11pt}.task{color:#183b51;background:white}.task p[lang=en]{color:#354e61}}
+</style></head>
+<body><main>
+<header><h1>兩條保證線何時相遇？<span lang="en">When do the guarantees meet?</span></h1>
+<nav aria-label="示例 · Examples"><button id="duel" data-id="0">攻防 · Duel</button><button id="loss" data-id="1">虧損 · Loss</button><button id="purecase" data-id="2">純解 · Pure</button><button id="ties" data-id="3">平手 · Ties</button></nav></header>
+<div id="panels">
+<section>
+<div><h2>01　改一格 · Edit a score</h2>
+<p class="panel-note">雙方同時、獨立抽籤。行方要高分，欄方要低分。</p><p class="panel-note" lang="en">Draw independently and simultaneously. Rows seek a high score, columns a low one.</p></div>
+<table aria-label="行方得分 · Row player’s score">
+<thead><tr><th>分<small>Score</small></th><th>C1</th><th>C2</th><th>行低<small>Min</small></th></tr></thead>
+<tbody>
+<tr><th>R1</th><td><span>a</span><input min="-9" max="9" step="1" type="number" aria-label="R1 C1 a"></td><td><span>c</span><input min="-9" max="9" step="1" type="number" aria-label="R1 C2 c"></td><td class="bound"></td></tr>
+<tr><th>R2</th><td><span>b</span><input min="-9" max="9" step="1" type="number" aria-label="R2 C1 b"></td><td><span>d</span><input min="-9" max="9" step="1" type="number" aria-label="R2 C2 d"></td><td class="bound"></td></tr>
+<tr><th>欄高<small>Max</small></th><td class="cap"></td><td class="cap"></td><td>↗</td></tr>
+</tbody></table>
+<div><p id="bounds"></p><p id="pure" class="panel-note"></p></div>
+</section>
+<section>
+<h2>02　行方 · Row player</h2>
+<p>選 R1 的概率 x</p><p lang="en">Probability x of R1</p>
+<svg viewBox="0 0 376 210" role="img"></svg>
+<div class="readout"><span></span><span></span></div>
+<input aria-label="R1 概率 · Probability of R1" type="range" min="0" max="1" step="any">
+<div class="readout"><output></output><strong></strong></div>
+</section>
+<section>
+<h2>03　欄方 · Column player</h2>
+<p>選 C1 的概率 y</p><p lang="en">Probability y of C1</p>
+<svg viewBox="0 0 376 210" role="img"></svg>
+<div class="readout"><span></span><span></span></div>
+<input aria-label="C1 概率 · Probability of C1" type="range" min="0" max="1" step="any">
+<div class="readout"><output></output><strong></strong></div>
+</section>
+</div>
+<div class="both">
+<div class="task"><h3>先估再驗 · Predict, then test</h3>
+<p>改一個分數（−9 至 9 的整數），再拖動兩條線圖上的標記。能讓下界和上界重合嗎？</p>
+<p lang="en">Edit an integer from −9 to 9. Drag the markers on the graphs. Can you make the lower and upper bounds meet?</p>
+<div class="line"><button id="seek">逐步靠近 · Animate</button><button id="swap">交換 x, y · Swap</button><button id="reset">重設 · Reset</button><button id="full">全屏 · Full</button></div></div>
+<div class="task" aria-live="polite"><h3 id="score"></h3><div id="check"></div></div>
+</div>
+<details><summary>為何要先找鞍點？ · Why test for a saddle first?</summary>
+<p>黃色格是行內最低、欄內最高的一格。雙方都不能單靠改選改善自己的結果。逐格檢查保留所有平手。若有純解，圖示會找出其中一個，其他混合選法可能同樣最優。</p>
+<p lang="en">A gold cell is a row minimum and column maximum. Neither player gains by switching alone. Check every cell to keep ties. The animation chooses one pure saddle if available. Other mixtures may also be optimal.</p>
+<p>給定 x，欄方可以選兩條線中較低的得分。加粗的下界是行方可保證的最低期望。給定 y，行方可以選較高的得分，故加粗的上界是欄方能限制的最高期望。兩者夾住實際的期望。</p>
+<p lang="en">For a fixed x the column player can choose the lower line. Its bold trace gives a guaranteed floor. For a fixed y the row player can choose the higher line. Its bold trace gives a ceiling. The actual expectation falls between them.</p>
+<p id="work"></p><p lang="en" id="workEn"></p>
+</details>
+<footer>11.4　模擬示例。以未取整數值計算差距，顯示至多三位小數。按預設會換表，重設只改回兩個概率。 · Simulated examples. Differences use unrounded values. Display rounded to three decimal places. A preset replaces the table. Reset changes only the probabilities.</footer>
+</main>
+<script>
+'use strict'
+const one=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)]
+const fields=all('td input'),sliders=all('input[type=range]'),plots=all('svg')
+const presets=[[7,-3,0,4],[3,-7,-2,-1],[1,0,3,6],[5,5,5,2]]
+const fmt=v=>String(+v.toFixed(3)).replace('-','−')
+const near=(a,b)=>Math.abs(a-b)<1e-9
+const gcd=(a,b)=>b?gcd(b,a%b):Math.abs(a)
+const ratio=(n,d)=>{
+ if(!d)return '—'
+ const h=gcd(n,d)*Math.sign(d)
+ return d===h?fmt(n/h):fmt(n/h)+'/'+d/h
+}
+function solve([a,c,b,d]){
+ const min=[Math.min(a,c),Math.min(b,d)],max=[Math.max(a,b),Math.max(c,d)]
+ const fixed=[a,c,b,d].flatMap((v,i)=>v===min[i>>1]&&v===max[i%2]?[i]:[])
+ const D=a-b-c+d
+ if(fixed.length){
+  const idx=fixed[0]
+  return {min,max,fixed,D,x:1-(idx>>1),y:1-idx%2,v:min[idx>>1]}
+ }
+ return {min,max,fixed,D,x:(d-b)/D,y:(d-c)/D,v:(a*d-b*c)/D}
+}
+function value(l,t){return (1-t)*l[0]+t*l[1]}
+function envelope(graph,k,lines,f){
+ const section=graph.parentElement
+ const T=k?'R':'C',select=k?Math.max:Math.min
+ const vs=lines.map(l=>value(l,f)),outer=select(...vs)
+ const w=lines.flat(),start=Math.min(...w,0)-.55,end=Math.max(...w,0)+.55
+ const X=u=>40+319*u,Y=v=>15+156*(end-v)/(end-start)
+ const path=(x,y,x1,y1)=>'M'+X(x)+' '+Y(y)+' L'+X(x1)+' '+Y(y1)
+ const [l,r]=lines,cut=(r[0]-l[0])/(l[1]-l[0]-r[1]+r[0])
+ const knots=cut>0&&cut<1?[0,cut,1]:[0,1]
+ const bold=knots.map(u=>[X(u),Y(select(value(l,u),value(r,u)))]).map(p=>p.join(' ')).join(' L')
+ const txt=(x,y,v,a='middle')=>'<text x="'+x+'" y="'+y+'" text-anchor="'+a+'">'+v+'</text>'
+ const labels=[...new Set([Math.max(...w,0),Math.min(...w,0),0])].filter((v,i,arr)=>arr.slice(0,i).every(m=>Math.abs(Y(v)-Y(m))>17))
+ graph.innerHTML=labels.map(v=>'<path stroke="'+(v?'#cadbde':'#738e99')+'" d="'+path(0,v,1,v)+'"/>'+txt(29,Y(v)+5,fmt(v),'end')).join('')+
+ [0,.25,.5,.75,1].map(u=>txt(X(u),197,fmt(u*100)+'%')).join('')+
+ '<path d="M'+bold+'" stroke="#1b3549" stroke-width="10" stroke-linejoin="round"/>'+
+ '<path d="'+path(0,l[0],1,l[1])+'" stroke="#49b496" stroke-width="4"/>'+
+ '<path d="'+path(0,r[0],1,r[1])+'" stroke="#ad90ce" stroke-width="4" stroke-dasharray="6 7"/>'+
+ '<path d="M'+X(f)+' 8V173" stroke="#193a50" stroke-width="2" stroke-dasharray="3 4"/>'+
+ '<rect fill="#674e84" stroke="white" stroke-width="1.6" width="16" height="16" x="'+(X(f)-8)+'" y="'+(Y(vs[1])-8)+'"/>'+
+ '<circle fill="#24655c" stroke="white" stroke-width="1.5" r="6" cx="'+X(f)+'" cy="'+Y(vs[0])+'"/>'
+ const readout=[...section.querySelectorAll('.readout span')]
+ readout.forEach((el,i)=>{el.textContent=(i?'■ ':'● ')+T+(i+1)+' = '+fmt(vs[i]);el.style.color=i?'#674e84':'#24655c'})
+ graph.setAttribute('aria-label',readout.map(el=>el.innerText).join(', '))
+ const rooted=!solution.fixed.length&&near(f,k?solution.y:solution.x)
+ const exact=rooted?ratio(table[3]-table[k?1:2],solution.D):null
+ section.querySelector('output').textContent=(k?'y':'x')+(rooted?' = '+exact:(near(+f.toFixed(3),f)?' = ':' ≈ ')+fmt(f))
+ section.querySelector('strong').textContent=(k?'上界 · High  ':'下界 · Low  ')+fmt(outer)
+ return {vs,outer}
+}
+let table,solution,frame
+const pair=(z,e)=>'<p>'+z+'</p><p lang="en">'+e+'</p>'
+function paint(){
+ const [a,c,b,d]=table,[x,y]=sliders.map(s=>+s.value)
+ const A=envelope(plots[0],0,[[b,a],[d,c]],x)
+ const B=envelope(plots[1],1,[[c,a],[d,b]],y)
+ const E=A.vs[0]*y+A.vs[1]*(1-y),diff=B.outer-A.outer
+ one('#score').textContent='期望 · Mean　'+fmt(A.outer)+' ≤ '+fmt(E)+' ≤ '+fmt(B.outer)
+ const {D,fixed,v}=solution
+ let hint
+ if(near(diff,0)){
+  const valueText=fixed.length?fmt(v):ratio(a*d-b*c,D)
+  hint=pair('兩界在 '+valueText+' 相合。'+(v<0?'保住的仍是負分。取絕對值會將損失變成得分。':'試交換兩個概率，觀察兩界是否分開。'),
+   'Bounds meet at '+valueText+'. '+(v<0?'The guarantee is a loss. Taking its magnitude would reverse the sign.':'Swap the probabilities. Do the two bounds separate?'))
+ }else{
+  const rowGap=Math.abs(A.vs[0]-A.vs[1]),colGap=Math.abs(B.vs[0]-B.vs[1])
+  hint=fixed.length?
+   pair('先找黃色格。下界與上界相距 '+fmt(diff)+' 分。能用一行一欄達到同一分數嗎？','Start at a gold cell. Gap '+fmt(diff)+'. Can one row and one column secure the same score?'):
+   pair('調 x 令兩欄打和，目前差 '+fmt(rowGap)+'。調 y 令兩行打和，目前差 '+fmt(colGap)+'。','Adjust x to tie the columns. Current difference '+fmt(rowGap)+'. Adjust y to tie the rows. Current difference '+fmt(colGap)+'.')
+ }
+ one('#check').innerHTML=hint
+}
+function stop(){
+ cancelAnimationFrame(frame);frame=0
+ one('#seek').textContent='逐步靠近 · Animate'
+ one('#check').parentElement.setAttribute('aria-live','polite')
+}
+function set(x,y){sliders[0].value=x;sliders[1].value=y;paint()}
+function refresh(){
+ stop()
+ if(fields.some(el=>!el.validity.valid||el.value==='')){
+   one('#check').innerHTML=pair('輸入 −9 至 9 的整數。圖暫用上一次的分數。','Enter integers from −9 to 9. Charts retain the last valid scores.')
+   return
+ }
+ table=fields.map(el=>+el.value)
+ const [a,c,b,d]=table
+ solution=solve(table)
+ const {D,min,max,fixed}=solution
+ fields.forEach((el,i)=>el.parentElement.classList.toggle('fixed',fixed.includes(i)))
+ for(const [cls,t] of [['bound',min],['cap',max]])all('.'+cls).forEach((el,i)=>el.textContent=fmt(t[i]))
+ all('nav button').forEach((el,i)=>el.setAttribute('aria-pressed',table.every((v,k)=>v===presets[i][k])))
+ one('#bounds').textContent='max min = '+fmt(Math.max(...min))+'　 min max = '+fmt(Math.min(...max))
+ one('#pure').textContent=fixed.length?'鞍點 · Saddle　'+fixed.map(i=>'R'+(1+(i>>1))+'C'+(1+i%2)).join('、'):'沒有純鞍點 · No pure saddle'
+ const pure=fixed.length>0
+ const expr='D = a − b − c + d = '+fmt(D)+'.'
+ const detail=' x = (d − b)/D = '+ratio(d-b,D)+', y = (d − c)/D = '+ratio(d-c,D)+'. v = (ad − bc)/D = '+ratio(a*d-b*c,D)+'.'
+ one('#work').textContent=expr+(pure?(D?' 已有純解。即使 D 不等於零，也要先檢查鞍點，毋須強求兩行、兩欄打和。':' 分母為零。先找純鞍點，不能套除法公式。'):' 沒有純鞍點。令 ax + b(1 − x) = cx + d(1 − x)，再令 ay + c(1 − y) = by + d(1 − y)。'+detail)
+ one('#workEn').textContent=expr+' '+(pure?(D?'A pure saddle already solves the game. Even with nonzero D, test the saddle first. Indifference is unnecessary.':'D is zero. Use the pure saddle. Division by D is undefined.'):'No pure saddle. To find x, tie the columns with ax + b(1 − x) = cx + d(1 − x). To find y, tie the rows with ay + c(1 − y) = by + d(1 − y). Keep the sign of the value.'+detail)
+ paint()
+}
+function choose(i){
+ fields.forEach((el,k)=>el.value=presets[i][k])
+ sliders[0].value=.25;sliders[1].value=.75
+ refresh()
+}
+fields.forEach((el,i)=>{
+ el.oninput=refresh
+ el.onchange=()=>{if(el.value===''||!el.validity.valid)el.value=table[i];refresh()}
+})
+all('nav button').forEach((el,i)=>el.onclick=()=>choose(i))
+sliders.forEach((el,i)=>{
+ el.oninput=()=>{stop();paint()}
+ const g=plots[i]
+ function drag(e){
+  stop()
+  const pt=new DOMPoint(e.clientX,e.clientY).matrixTransform(g.getScreenCTM().inverse())
+  el.value=Math.max(0,Math.min(1,(pt.x-40)/319))
+  paint()
+ }
+ g.onpointerdown=e=>{g.setPointerCapture(e.pointerId);drag(e)}
+ g.onpointermove=e=>{if(g.hasPointerCapture(e.pointerId))drag(e)}
+})
+one('#seek').onclick=()=>{
+ if(frame){stop();return}
+ const [x,y]=sliders.map(s=>+s.value),t0=performance.now()
+ const draw=now=>{
+  const u=Math.max(0,Math.min(1,(now-t0)/3300))
+  set(x+(solution.x-x)*Math.min(2*u,1),y+(solution.y-y)*Math.max(0,2*u-1))
+  if(u<1)frame=requestAnimationFrame(draw)
+  else{stop();set(solution.x,solution.y)}
+ }
+ if(matchMedia('(prefers-reduced-motion:reduce)').matches){set(solution.x,solution.y);return}
+ one('#check').parentElement.setAttribute('aria-live','off')
+ one('#seek').textContent='暫停 · Pause'
+ frame=requestAnimationFrame(draw)
+}
+one('#swap').onclick=()=>{stop();set(+sliders[1].value,+sliders[0].value)}
+one('#reset').onclick=()=>{stop();set(.25,.75)}
+document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()})
+const full=one('#full')
+full.hidden=!document.fullscreenEnabled
+full.onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()
+document.onfullscreenchange=()=>full.textContent=document.fullscreenElement?'退出 · Exit':'全屏 · Full'
+function fromHash(){
+ const i=all('nav button').findIndex(el=>el.id===location.hash.slice(1))
+ choose(Math.max(i,0))
+ window.scrollTo(0,0)
+}
+window.addEventListener('hashchange',fromHash)
+fromHash()
+</script></body></html>

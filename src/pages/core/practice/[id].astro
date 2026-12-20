@@ -20,6 +20,7 @@ const lesson=byUnit[t.unit]
 <h1>{t.id}<small><a href={unitPath(t.unit)}>{t.unit}　{lesson.title.join(' · ')} ↗</a></small></h1>
 {t.id==='G5-10.1-P-02'&&<p><a href={url('core/practice/G5-10.1-P-01/')} target="_blank" rel="noopener">查閱九個關卡的矩陣 · Open the nine checkpoint matrices ↗</a></p>}
 {t.id.startsWith('G5-10.')&&<p><a target="_blank" rel="noopener" href={url('core/strategy.html')+'#'+(t.unit==='11.1'?'nature':t.id.startsWith('G5-10.2-')?'mix':'saddle')}>博弈教室 · Strategy classroom ↗</a></p>}
+{/^G5-10\.[45]-/.test(t.id)&&<p><a target="_blank" rel="noopener" href={url('core/bounds.html')}>雙圖實驗　用 2 × 2 小整數表核對原理 · Payoff lab for small 2 × 2 integer examples ↗</a></p>}
 <nav class="actions" aria-label="分題 Parts">{t.parts.map(p=><a href={'#'+p.id}>{p.id.slice(t.id.length+1)} ↓</a>)}</nav>
 {t.notebook&&<aside class="practice-lab">
 <a href={t.notebook} download data-practice-notebook>下載實驗檔 · Jupyter Notebook ↓</a>

@@ -1,0 +1,170 @@
+[
+  {
+    "id": "G5-10.4-P-01",
+    "parent": null,
+    "unit": "11.4",
+    "type": "practice",
+    "prompt": [
+      "機械人社在模擬直路關選路線（行），對手同時選障礙（欄）。社團想得分最高，對手想讓它最低。R1、R2 按 C1、C2 的得分為 [8,8]、[2,-1]。用每行最低分的最大值 L、每欄最高分的最小值 U 和移動圖找齊純策略鞍點，報告座標及得分。用 Python 複核。把同分欄合併會漏掉甚麼？",
+      "At a simulated straight track the robotics club chooses a route (row) while a rival chooses an obstacle (column) simultaneously. The club maximises the score and the rival minimises it. Rows R1 and R2 in C1, C2 order are [8,8] and [2,-1]. Use the largest row minimum L, the smallest column maximum U and a movement diagram to find all pure saddles with coordinates and scores. Check in Python. What could merging tied columns hide?"
+    ],
+    "hint": [
+      "每一格固定對方，從較差選擇畫箭頭到本方所有最佳回應。兩格同分時，改選能嚴格改善嗎？",
+      "At each cell hold the opponent fixed. Draw arrows from inferior choices to all your best replies. Can switching between ties give a strict improvement?"
+    ]
+  },
+  {
+    "id": "G5-10.4-P-02",
+    "parent": null,
+    "unit": "11.4",
+    "type": "practice",
+    "prompt": [
+      "模擬斜坡關中，機械人社選路線（行）求過關概率最大，對手同時選障礙（欄）求最小。R1、R2 按 C1、C2 的概率為 [0.6,0.6]、[0.9,0.2]。先預測 R1 的平手是否足夠判定兩格都穩定。計算最大行最低值及最小欄最高值，畫移動圖，列出所有純策略鞍點與概率，再用 Python 檢查預測。",
+      "At a simulated ramp the club chooses a route (row) to maximise the chance of passing and the rival simultaneously chooses an obstacle (column) to minimise it. Rows R1 and R2 in C1, C2 order are [0.6,0.6] and [0.9,0.2]. Predict whether the tie in R1 makes both cells stable. Compute the maximin and minimax, draw a movement diagram, list all pure saddles with probabilities and test your prediction in Python."
+    ],
+    "hint": [
+      "在 R1 上平手的是哪一方？分別固定兩個障礙，另一方的最佳回應有沒有改變？",
+      "Which player is indifferent along R1? Fix each obstacle in turn. Does the other player's best reply change?"
+    ]
+  },
+  {
+    "id": "G5-10.4-P-03",
+    "parent": null,
+    "unit": "11.4",
+    "type": "practice",
+    "prompt": [
+      "模擬彎道關中，機械人社選路線（行），對手同時選障礙（欄）。社團求過關概率最高，對手求最低。R1、R2 按 C1、C2 的概率為 [0.7,0.2]、[0.5,0.4]。隊長主張只看每行最高值來選路。用最大行最低值、最小欄最高值及移動圖求出全部純策略鞍點與概率，說明隊長建議的風險。以 Python 複核。",
+      "On a simulated bend the club picks a route (row) and the rival picks an obstacle (column) simultaneously. The club maximises the chance of passing and the rival minimises it. Rows R1 and R2 in C1, C2 order are [0.7,0.2] and [0.5,0.4]. The captain ranks routes by row maxima. Use maximin, minimax and a movement diagram to find every pure saddle and its probability. Explain the risk of the proposal. Check in Python."
+    ],
+    "hint": [
+      "把你所選的路線告訴對手，想像他會怎樣針對你。這個假設檢查的是哪一個界？",
+      "Imagine disclosing your route to the rival. Which bound do you test by anticipating that response?"
+    ]
+  },
+  {
+    "id": "G5-10.4-P-04",
+    "parent": null,
+    "unit": "11.4",
+    "type": "practice",
+    "prompt": [
+      "燈塔積分賽中，兩隊同時選行、欄，各要自己的分數最高。每格先列行方、後列欄方。R1 按 C1、C2 為 (4,-4)、(1,-1)，R2 為 (7,-7)、(9,-9)。先判斷可否只用第一個分數分析雙方，再用最大行最低分、最小欄最高分和移動圖找出所有純策略均衡，寫出雙方得分。以 Python 核對原有分數對。",
+      "In a beacon credit game the teams choose row and column simultaneously, each maximising its own score. Pairs give row then column points. R1 in C1, C2 order gives (4,-4) and (1,-1), R2 gives (7,-7) and (9,-9). Justify whether the first score alone determines both preferences. Use maximin, minimax and a movement diagram to find all pure equilibria with both scores. Cross-check the original pairs in Python."
+    ],
+    "hint": [
+      "先逐格把兩數相加。若固定一行，欄方會怎樣按第二個數選欄？",
+      "Add the entries within each pair. Holding a row fixed, how would the column player use the second number to choose a column?"
+    ]
+  },
+  {
+    "id": "G5-10.4-P-05",
+    "parent": null,
+    "unit": "11.4",
+    "type": "practice",
+    "prompt": [
+      "模擬避障關中，機械人社選路線（行）求過關概率最高，對手同時選障礙（欄）求最低。R1、R2 按 C1、C2 的概率為 [0.15,0.45]、[0.85,0.65]。用最大行最低值、最小欄最高值和移動圖求全部純策略鞍點與概率。若改用百分數，兩界與箭頭各怎樣變？用 Python 比較兩張表。",
+      "In a simulated slalom the club picks a route (row) to maximise its chance of passing while the rival simultaneously picks an obstacle (column) to minimise it. Rows R1 and R2 in C1, C2 order are [0.15,0.45] and [0.85,0.65]. Use maximin, minimax and a movement diagram to find all pure saddles with probabilities. What changes in the bounds and arrows when you use percentages? Compare both tables in Python."
+    ],
+    "hint": [
+      "想一想，同乘一個正數時，兩數原來的大小關係會怎樣？",
+      "What happens to the order of two numbers if both are multiplied by the same positive factor?"
+    ]
+  },
+  {
+    "id": "G5-10.4-P-06",
+    "parent": null,
+    "unit": "11.4",
+    "type": "practice",
+    "prompt": [
+      "模擬隧道關中，機械人社選路線（行）求得分最高，對手同時選障礙（欄）求最低。R1、R2 按 C1、C2 的分數為 [6,2]、[4,-1]。用最大行最低分、最小欄最高分和移動圖求所有純策略鞍點與得分。若抄表時把扣分 -1 誤記為 +1，哪些行最低分、欄最高分及均衡會改變？以 Python 驗算。",
+      "At a simulated tunnel the club chooses a route (row) to maximise points while the rival simultaneously chooses an obstacle (column) to minimise them. Rows R1 and R2 in C1, C2 order are [6,2] and [4,-1]. Use maximin, minimax and a movement diagram to find all pure saddles with scores. If the penalty -1 were copied as +1, which row minima, column maxima and equilibria would change? Check in Python."
+    ],
+    "hint": [
+      "先把兩張表中被改動的格子圈起來。它只直接參與哪一行和哪一欄的比較？",
+      "Circle the altered cell in both tables. Which row and column comparisons directly use that cell?"
+    ]
+  },
+  {
+    "id": "G5-10.4-P-07",
+    "parent": null,
+    "unit": "11.4",
+    "type": "practice",
+    "prompt": [
+      "模擬迷宮關中，機械人社選路線（行）求得分最高，對手同時選障礙（欄）求最低。R1、R2 按 C1、C2 的分數為 [2,6]、[8,3]。算出最大行最低分與最小欄最高分及差距，從左上格沿移動圖追蹤改選，再用 Python 逐格判斷有沒有純策略鞍點。解釋兩種判斷如何互相印證。",
+      "In a simulated maze the club chooses a route (row) to maximise points while a rival simultaneously chooses an obstacle (column) to minimise them. Rows R1 and R2 in C1, C2 order are [2,6] and [8,3]. Compute the maximin, minimax and gap. Trace switches from the top left in a movement diagram. Test each cell in Python for pure saddles. Explain how both tests support each other."
+    ],
+    "hint": [
+      "一條路徑未必經過所有格。怎樣才足以排除漏看的可能？",
+      "A path may miss some cells. How can you ensure none has been overlooked?"
+    ]
+  },
+  {
+    "id": "G5-10.4-P-08",
+    "parent": null,
+    "unit": "11.4",
+    "type": "practice",
+    "prompt": [
+      "校慶送件模擬賽中，配送隊選四條路線之一（行），對手同時選四個封路點之一（欄）。配送隊求淨分最高，對手求最低。R1 至 R4 按 C1 至 C4 的分數為 [7,6,3,9]、[-13,4,0,-2]、[11,9,3,6]、[0,14,-5,-8]。用最大行最低分、最小欄最高分及移動圖找齊純策略鞍點及得分。若只把 R1C3 加 1 分，原來哪些配對仍穩定？用 Python 複核兩個版本。",
+      "In a simulated school fair delivery game the delivery team chooses one of four routes (rows) while its opponent simultaneously chooses one of four closures (columns). The team maximises the net score and its opponent minimises it. Rows R1 to R4 in C1 to C4 order are [7,6,3,9], [-13,4,0,-2], [11,9,3,6] and [0,14,-5,-8]. Find all pure saddles and scores using maximin, minimax and a movement diagram. If R1C3 alone gains 1 point, which original pairs remain stable? Check both versions in Python."
+    ],
+    "hint": [
+      "每一欄可能有幾個最高分。從較差的格子向每個並列最佳回應畫箭頭。修改後再檢查相交的行和欄。",
+      "A column may have several maxima. Draw arrows from inferior cells to every tied best reply. After the change revisit the affected row and column."
+    ]
+  },
+  {
+    "id": "G5-10.4-P-09",
+    "parent": null,
+    "unit": "11.4",
+    "type": "practice",
+    "prompt": [
+      "校慶配送賽試行三套獨立規則。配送隊選路線（行 R1 起）求淨分最高，對手同時選封路點（欄 C1 起）求最低。各表從上至下逐行列出。每題用最大行最低分和最小欄最高分求全部純策略鞍點與分數，再畫移動圖。從每個較差選擇指向所有最佳回應，平手不畫箭頭。用 Python 逐格查核，解釋為何不能只找第一個符合條件的格子。",
+      "The school fair delivery game trials three separate scoring systems. The delivery team selects a route (rows from R1) to maximise net points while the rival simultaneously selects a closure (columns from C1) to minimise them. Each table lists rows from top to bottom. In each part use maximin and minimax to find all pure saddles with scores. Draw a movement diagram from each inferior choice to all best replies, omitting arrows between ties. Check each cell in Python and explain why stopping at the first match can fail."
+    ],
+    "hint": [
+      "若兩個界相等，把所有達到最佳保底的行與所有達到最佳上限的欄交叉配對，再逐格核對。",
+      "When the two bounds coincide, cross every best guarantee row with every best cap column and check each intersection."
+    ]
+  },
+  {
+    "id": "G5-10.4-P-09-a",
+    "parent": "G5-10.4-P-09",
+    "unit": "11.4",
+    "type": "practice",
+    "prompt": [
+      "規則 A 的分數為 [7,2,10,2]、[5,2,7,0]、[0,0,0,0]。最低分相同的行必定都能用來保底最高嗎？",
+      "System A scores are [7,2,10,2], [5,2,7,0] and [0,0,0,0]. Do tied row minima always identify routes with the best guarantee?"
+    ],
+    "hint": [
+      "先在行內找最小，再跨行比較。別把兩層比較混在一起。",
+      "Find each minimum within a row before comparing across rows. Keep the two comparisons separate."
+    ]
+  },
+  {
+    "id": "G5-10.4-P-09-b",
+    "parent": "G5-10.4-P-09",
+    "unit": "11.4",
+    "type": "practice",
+    "prompt": [
+      "規則 B 的分數為 [7,5,10,5]、[5,2,7,0]、[5,5,5,5]。恆定得分的行能否和每一欄都形成均衡？",
+      "System B scores are [7,5,10,5], [5,2,7,0] and [5,5,5,5]. Does the constant row form an equilibrium with every column?"
+    ],
+    "hint": [
+      "固定欄後，配送隊可能看見比恆定值更高的分數。",
+      "For a fixed column, the delivery team may find a score above the constant value."
+    ]
+  },
+  {
+    "id": "G5-10.4-P-09-c",
+    "parent": "G5-10.4-P-09",
+    "unit": "11.4",
+    "type": "practice",
+    "prompt": [
+      "規則 C 的分數為 [-6,0,10]、[5,2,7]、[7,-3,-8]。若刪去負分的格子，會破壞甚麼假設？",
+      "System C scores are [-6,0,10], [5,2,7] and [7,-3,-8]. Which assumption would be broken by deleting cells with negative points?"
+    ],
+    "hint": [
+      "同時選擇時，一方能否只排除某一個行欄組合？",
+      "Can one player rule out just one specific row and column combination when choices are simultaneous?"
+    ]
+  }
+]

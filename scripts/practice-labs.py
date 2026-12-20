@@ -5991,7 +5991,253 @@ plt.close(fig)''')
                "Submit payoffs, floors under both timings, a checkable upper bound and remaining risks.")
 
 
+def checkpointbonus(md, code):
+    md("intro", "校園尋郵票比賽中，尋寶隊選一個站（行），守方同時選一個查驗點（欄）。表內為尋寶隊淨分，尋寶隊要高分，守方要低分。先試一個三站的模擬。",
+       "A campus stamp hunt has three stations. The hunters choose one station (row) while the guards simultaneously choose one checkpoint (column). The hunters maximise the net points shown. The guards minimise them.")
+    md("hook", "站一遇到查驗點二時會獲加分。這一格的分數一直升，能保住的分數也會一直升嗎？先猜哪個查驗點會接替它成為站一最差的情況。",
+       "Only station one at checkpoint two earns a bonus. Will the guaranteed score keep rising as the bonus grows? Guess which checkpoint might become the worst one for station one.",
+       "## 1　加分有沒有限度？ · Does a bonus always help?")
+    code('prediction','''my_limit = ""''')
+    md("explore", "先看沒有加分的表，再把 bonus 改為 1 或 4。Python 首項編號是 0。table[0][1] 表示第一行第二欄。每次只改一項。",
+       "Start with no bonus, then change bonus to 1 or 4. Python starts counting at 0, so table[0][1] is the first row and second column. Change one input at a time.",
+       "## 2　只改一格 · Edit one score")
+    code('inputs','''bonus = 0
+if bonus not in (0,1,4):
+    raise ValueError("試 0、1 或 4。Try 0, 1 or 4.")
+table = [[6,2+bonus,5],[4,2,7],[8,-1,0]]
+for row in table:
+    print(row)''')
+    md("theory", "先找每站最低分，取其中最大值 L。再找每欄最高分，取其中最小值 U。若守方不知道尋寶隊選哪站，這條欄把得分限制在 U 或以下。先手計 L 和 U。",
+       "Find each station’s lowest score. Their maximum L is the best pure guarantee. Find each column’s highest score. Their minimum U caps the score even if the guards do not know the station. Compute L and U by hand.",
+       "## 3　保底與上限 · Floors and caps")
+    code('model','''floors = [min(row) for row in table]
+caps = [max(row[j] for row in table) for j in range(3)]
+L,U = max(floors),min(caps)
+print(floors,caps)
+print(L,U)''')
+    md("proof", "選出保底最高的行與上限最低的欄，交格分數夾在 L 與 U 之間。兩界相等時，每個這樣的交格都是鞍點。反過來，鞍點必同時為本行最低和本欄最高。用程式逐格重查。",
+       "A best floor row and a best cap column meet at a score between L and U. If the bounds coincide, each such intersection is a saddle. Conversely a saddle must be a row minimum and column maximum. Check every cell.",
+       "## 4　上下界何時相遇？ · When do the bounds meet?")
+    code('check','''saddles = []
+for i in range(3):
+    for j in range(3):
+        if floors[i]==table[i][j]==caps[j]:
+            saddles.append((i+1,j+1))
+assert L<=U and bool(saddles)==(L==U)
+print(saddles)''')
+    md("example", "圓圈標出本行最低，方框標出本欄最高。重疊表示雙方單獨改選都不會改善。若找不到重疊，能否斷言隨機選擇也沒用？",
+       "Circles show row minima and squares mark column maxima. Overlap means neither side can gain by switching alone. If no marks overlap, does that rule out randomised strategies?",
+       "## 5　雙重記號 · Look for both marks")
+    code('plot-work','''fig,ax = plt.subplots(figsize=(7.4,3.7),dpi=125,layout="constrained")
+for i,row in enumerate(table):
+    for j,score in enumerate(row):
+        ax.text(j,i,str(score),ha="center",va="center",fontsize=13)
+        if score==floors[i]:
+            ax.scatter(j,i,s=720,facecolors="none",edgecolors=ink,linewidths=2)
+        if score==caps[j]:
+            ax.scatter(j,i,s=1350,marker="s",facecolors="none",edgecolors=accent,linewidths=2)
+ax.plot([],[],"o",color=ink,mfc="none",label="Row minimum")
+ax.plot([],[],"s",color=accent,mfc="none",label="Column maximum")
+ax.set(xticks=range(3),xticklabels=["C1","C2","C3"],xlim=(-0.5,2.5),
+       yticks=range(3),yticklabels=["R1","R2","R3"],ylim=(2.5,-0.5),
+       xlabel="Checkpoint",ylabel="Station",title="Net points")
+ax.legend(frameon=False,bbox_to_anchor=(1,1))
+plt.show()
+plt.close(fig)''')
+    md("exercise", "轉到四條配送路線。改分前後各找一次上下界，逐格畫出可改善的走法。先把行和欄的數量改成由輸入表決定。",
+       "Move to four delivery routes. Find both bounds and draw improving moves before and after the change. Let the input table determine the numbers of rows and columns.",
+       "## 6　從三站到四路 · From three stations to four routes")
+    code('trial-work','''def inspect_routes(table):
+    pass''')
+    fit_report(md, code, "G5-10.4-P-08", "10.4", "交兩張移動圖、上下界及保留下來的原有配對，註明改分位置。",
+               "Submit both movement diagrams, bounds and surviving pairs. Mark the changed cell.")
+
+
+def allreplies(md, code):
+    md("intro", "兩班玩配對遊戲，各自秘密選一張牌，再同時亮牌。甲班選行求高分，乙班選欄求低分。格內數字是甲班得分。",
+       "Two classes secretly choose cards and reveal them together. Class A picks a row to maximise its score. Class B picks a column to minimise that score. Entries give A’s points.")
+    md("hook", "若甲班可以換成兩張同樣好的牌，從一張較差的牌出發，應畫幾支箭頭？如果原有的牌已經同樣好呢？",
+       "Suppose A can switch to either of two equally good best cards. How many arrows should leave an inferior card? What if the original card is just as good?",
+       "## 1　平手怎樣畫？ · How do we show ties?")
+    code('prediction','''my_rule = ""''')
+    md("explore", "只改中央格。座標用第一個數表示行，第二個表示欄。程式用 0 起算，輸出時再加 1。試由右下角開始畫一次。",
+       "Change only the centre. The first coordinate is the row and the second is the column. Code starts at 0 and adds 1 for display. Start drawing from the bottom right.",
+       "## 2　中央格的變化 · Change the centre")
+    code('inputs','''centre = 3
+if centre not in (3,1,5):
+    raise ValueError("試 3、1 或 5。Try 3, 1 or 5.")
+scores = [[3,3,5],[3,centre,6],[-1,2,8]]
+for row in scores:
+    print(row)''')
+    md("theory", "由每格出發。固定欄，甲班只在有嚴格改善時指向所有最高分。固定行，乙班只在有嚴格改善時指向所有最低分。終點列表為空，表示雙方都不能單獨改善。",
+       "Start at each cell. In the same column, A points to all maxima only if they strictly improve the score. In the same row, B points to all minima only if they lower it. An empty list means neither side can improve alone.",
+       "## 3　找齊最佳回應 · List every best reply")
+    code('model','''arrows = {}
+for i,row in enumerate(scores):
+    for j,value in enumerate(row):
+        col = [r[j] for r in scores]
+        vertical = [(k+1,j+1) for k,v in enumerate(col) if v==max(col)>value]
+        horizontal = [(i+1,k+1) for k,v in enumerate(row) if v==min(row)<value]
+        arrows[i+1,j+1] = vertical+horizontal
+stable = [cell for cell in arrows if not arrows[cell]]
+print(arrows[3,3])
+print(stable)
+print(arrows)''')
+    md("proof", "若有更好選擇，最佳回應必比原來好，至少有一支箭頭。沒有箭頭就等於同時達到行最低、欄最高。另用最佳保底行與最佳上限欄的所有交格覆查。",
+       "If any switch helps, a best reply improves strictly, so at least one arrow exists. No outgoing arrow means a row minimum and a column maximum. Cross every best floor row with every best cap column as a second check.",
+       "## 4　沒有箭頭代表甚麼？ · What does no exit mean?")
+    code('check','''low = [min(r) for r in scores]
+high = [max(c) for c in zip(*scores)]
+pairs = [(i+1,j+1) for i in range(3) for j in range(3)
+         if low[i]==max(low)==min(high)==high[j]]
+assert pairs==stable
+print(len(stable),sum(len(v) for v in arrows.values()))''')
+    md("example", "橫軸依次列出九格。每支柱表示由該格出發的箭頭數。圈出柱高為零的格，再從終點列表重畫箭頭。相同高度一定有相同終點嗎？",
+       "The nine positions follow row order. Each bar counts arrows leaving one cell. Circle cells with zero height and use the destination lists to redraw the moves. Do equal heights imply equal destinations?",
+       "## 5　比較出口數目 · Count outgoing arrows")
+    code('plot-work','''fig,ax = plt.subplots(figsize=(7.4,3.7),dpi=125,layout="constrained")
+labels = [f"{i},{j}" for i,j in arrows]
+counts = [len(v) for v in arrows.values()]
+bars = ax.bar(labels,counts,color=ink)
+for k,total in enumerate(counts):
+    if total==0:
+        ax.plot(k,0,"s",color=accent,ms=9)
+ax.bar_label(bars,labels=[str(n) if n else "" for n in counts],padding=3)
+ax.plot([],[],"s",color=accent,label="No improving move")
+ax.set(xlabel="Cell (row, column)",ylabel="Outgoing arrows",ylim=(-0.3,4.8),yticks=range(5),
+       title=f"Centre score = {centre}")
+ax.legend(frameon=False,loc="upper left")
+plt.show()
+plt.close(fig)''')
+    md("exercise", "三套配送規則要分開處理。保留全部並列的最佳回應。先在紙上畫箭頭，再用輸出覆查每一格。",
+       "Treat the three delivery systems separately. Keep all tied best replies. Draw arrows on paper first and check each cell against the output.",
+       "## 6　三套新規則 · Three new systems")
+    code('trial-work','''def all_best_moves(scores):
+    pass''')
+    fit_report(md, code, "G5-10.4-P-09", "10.4", "交三張圖、各自的界與全部穩定配對，解釋若只取第一個會漏掉甚麼。",
+               "Submit three diagrams, the bounds and all stable pairs. Explain what taking only the first match could miss.")
+
+
+def entryfee(md, code):
+    md("intro", "操場上兩隊玩搶旗。攻方選上路或下路，守方同時守左或右。四格記攻方毛分，攻方求高，守方求低。每局攻方另扣同一筆入場費。這個模擬先用毛分求策略，再考慮淨分。",
+       "In a simulated flag game, attackers choose the upper or lower route as defenders choose left or right. The table gives gross attack points. Attackers maximise and defenders minimise. Subtract one fixed entry fee per round. Start with gross points.")
+    md("hook", "如果無論雙方怎樣走都扣相同分數，你會改變選路概率嗎？若入場費超過最好的平均保證，你還能否保證正的平均淨分？",
+       "Would you change your route probability if every possible outcome lost the same number of points? Could you still guarantee a positive mean net score if the fee exceeded the best mean gross guarantee?",
+       "## 1　入場費改變策略嗎？ · Can a fee change strategy?")
+    code('prediction','''my_prediction = ""''')
+    md("explore", "兩行毛分是 (7,1) 和 (0,4)，次序是守左、守右。試把 fee 設為 2、3、5。每格先扣一次，往後別再扣。F 把兩個整數寫成準確分數。",
+       "Gross points are (7,1) and (0,4), ordered by left and right defence. Try a fee of 2, 3 and 5. Deduct it once per cell. F turns two integers into an exact fraction.",
+       "## 2　由毛分到淨分 · From gross to net")
+    code('inputs','''from fractions import Fraction as F
+fee = 2
+if fee not in (2,3,5):
+    raise ValueError("試 2、3 或 5。Try 2, 3 or 5.")
+gross = [[7,1],[0,4]]
+net = [[s-fee for s in row] for row in gross]
+print(net)''')
+    md("theory", "上路概率 p 使兩欄毛分相等時，7p = p + 4(1−p)。守左概率 q 使兩行毛分相等時，7q + (1−q) = 4(1−q)。兩式兩邊各減相同的費用仍然成立。交叉差法看兩行的分差 6 和 4，兩者方向相反。要抵消差距，上、下路權重取 4 比 6。兩欄的分差是 7 和 3，故守左、守右權重取 3 比 7。",
+       "At upper probability p, equal gross scores against both columns give 7p = p + 4(1−p). At left probability q, equal scores for both rows give 7q + (1−q) = 4(1−q). Deducting the same fee on both sides preserves equality. Oddments use the opposite gaps. Across columns the two row gaps are 6 and 4 in opposite directions. Weights of 4 to 6 on upper and lower cancel them. The column gaps are 7 and 3, so weight left and right by 3 to 7.",
+       "## 3　哪兩式保持相等？ · Which equalities survive?")
+    code('model','''p,q = F(4,10),F(3,10)
+def against_columns(t):
+    return [t*net[0][j]+(1-t)*net[1][j] for j in range(2)]
+def against_rows(t):
+    return [t*a+(1-t)*b for a,b in net]
+floor = min(against_columns(p))
+cap = max(against_rows(q))
+print(p,q)
+print(floor,cap)''')
+    md("proof", "固定一方的概率後，另一方的任何混合只會把兩種純回應的得分加權平均。若保底與上限一致便夾出博弈值。再逐格相乘，用獨立抽籤的四個概率核對。每個概率非負，得分卻可以為負。",
+       "With one player’s probabilities fixed, a mixture of the other player’s two replies only averages their scores. Matching floor and cap pin down the value. Recompute it from four independent joint outcomes. Probabilities must be nonnegative, but scores can be negative.",
+       "## 4　核對正負號 · Check the sign")
+    code('check','''mean = sum(a*b*gross[i][j] for i,a in enumerate([p,1-p])
+            for j,b in enumerate([q,1-q]))
+assert mean-fee==floor==cap
+print(mean,mean-fee,max(row[1] for row in net))''')
+    md("example", "橫軸為上路概率。兩線各代表一種固定防守。找出交點和零分線。當整條線都在零以下，一個固定防守已能阻止正的期望。若沒有這種線，能否單靠這一點保證正分？",
+       "Each line shows one fixed defence as upper-route probability varies. Locate the crossing and the zero line. A whole line below zero rules out a positive mean with just one defence. Does the absence of such a line guarantee a positive score?",
+       "## 5　與零分線比較 · Compare with zero")
+    code('plot-work','''fig,ax = plt.subplots(figsize=(7.4,3.7),dpi=125,layout="constrained")
+for j,style,colour,name in [(0,"o-",ink,"Guard left"),(1,"s--",accent,"Guard right")]:
+    ax.plot([0,1],[against_columns(t)[j] for t in (0,1)],style,color=colour,lw=2,label=name)
+ax.axhline(0,color="#3d4656",ls=":",label="Zero")
+ax.scatter(float(p),float(floor),color="#1f3140",s=55,zorder=4,label="Equal scores")
+ax.set(xlabel="Upper route probability",ylabel="Expected net points",ylim=(-5.6,5.6),
+       title=f"Fee = {fee} points")
+ax.legend(frameon=False,bbox_to_anchor=(1,1))
+plt.show()
+plt.close(fig)''')
+    md("exercise", "回到逆風局。題目給的是淨分，不另扣費。先用一種固定防守嘗試反駁正分聲稱，再用兩種方法計算並交叉核對。",
+       "Return to the game played from behind. Its scores are already net. Try to disprove the positive guarantee with one fixed defence, then calculate and compare two methods.",
+       "## 6　查核一個聲稱 · Audit a claim")
+    code('trial-work','''def test_positive_claim(net_scores):
+    pass''')
+    fit_report(md, code, "G5-10.5-P-06", "10.5", "提交固定防守的界、兩種方法得出的概率和有號期望，寫清每個數的意思。",
+               "Submit a fixed-defence bound, probabilities by both methods and the signed expectation. Identify what each quantity means.")
+
+
+def coinlabels(md, code):
+    md("intro", "校隊模擬攻防，攻方選山路或橋路（行），守方同時選左或右（欄）。攻方想得高分，守方想壓低攻方得分。兩隊各有一袋十二張卡，各自獨立抽一張。標籤掉了，如何認出哪袋屬於哪隊？",
+       "A school team simulates an attack. The attacker chooses the hill or bridge route (rows) while the defender picks left or right (columns). The attacker maximises points and the defender minimises them. Each side draws independently from its own bag of twelve cards. The labels fall off. Which bag belongs to whom?")
+    md("hook", "若一袋卡是給守方用的，它應令守方兩個選擇同分，還是令攻方兩條路線同分？先寫下你要比較哪兩個平均。",
+       "Should a bag designed for the defender equalise the defender’s two choices or the attacker’s two routes? Write down which means you would compare.",
+       "## 1　先猜袋主 · Predict the owner")
+    code('prediction','''my_two_means = ""''')
+    md("explore", "山路遇守左、守右，攻方分別得 0、7 分。橋路相應得 4、−1 分。守方候選袋內有 left 張守左卡，其餘守右。試 5、8、10。每張卡被抽到的機會相同。",
+       "Against left and right, the hill route earns 0 and 7, while the bridge route earns 4 and −1. The variable left counts cards marked left. The rest read right. Try 5, 8 and 10. Each card is equally likely.",
+       "## 2　袋內有甚麼？ · Count the cards")
+    code('inputs','''from fractions import Fraction as F
+left = 5
+if left not in (5,8,10):
+    raise ValueError("試 5、8 或 10。Try 5, 8 or 10.")
+q = F(left,12)
+print(q,1-q)''')
+    md("theory", "保持守方抽卡規則不變。若攻方每次走山路，平均是 7(1−q)。每次走橋路則是 4q−(1−q)。差為零時，攻方換路不會改變期望。先看差的正負。",
+       "Fix the defence bag. Always choosing hill gives a mean of 7(1−q). Always choosing bridge gives 4q−(1−q). When the difference vanishes, switching routes cannot change the mean. Inspect its sign first.",
+       "## 3　替對方比較兩條路 · Compare the opponent’s routes")
+    code('model','''def hill(t):
+    return 7*(1-t)
+def bridge(t):
+    return 4*t-(1-t)
+gap = hill(q)-bridge(q)
+print(hill(q),bridge(q))
+print(gap)''')
+    md("proof", "把全部十二張卡逐張計分再取平均。若改看攻方的袋，應固定山路卡張數，比較守左與守右。設 k 張山路卡，守左總分是 4(12−k)，守右總分是 7k−(12−k)。再用交叉差法核對。守左時兩行相差 4，守右時相差 8，要抵消差距，兩欄權重便是 8 比 4。",
+       "Score all twelve cards one by one and average them. For an attack bag, fix the hill count and compare defending left with defending right. With k hill cards the two totals are 4(12−k) and 7k−(12−k). Check the defence bag by oddments. The two rows differ by 4 against left and 8 in the opposite direction against right. Give the columns weights 8 to 4 so the differences cancel.",
+       "## 4　不靠小數驗算 · Check by enumeration")
+    code('check','''hill_cards = [0]*left+[7]*(12-left)
+bridge_cards = [4]*left+[-1]*(12-left)
+assert F(sum(hill_cards),12)==hill(q)
+assert F(sum(bridge_cards),12)==bridge(q)
+hill_counts = [k for k in range(13) if 4*(12-k)==7*k-(12-k)]
+print(hill_counts)
+print(max(hill(q),bridge(q)))''')
+    md("example", "每個點代表一個可行袋。直線只協助閱讀，半張卡不可用。垂直點線表示正在檢查的袋。留意在哪一點兩條路線相遇，再比較程式找到的山路卡張數。",
+       "Each point is a feasible bag. Lines guide the eye, but half a card is not allowed. The vertical guide marks the bag under test. Compare the crossing with the hill count found by the code.",
+       "## 5　兩袋的標籤 · Restore the labels")
+    code('plot-work','''fig,ax = plt.subplots(figsize=(7.4,3.7),dpi=125,layout="constrained")
+k = range(13)
+ax.plot(k,[float(hill(F(j,12))) for j in k],"o-",color=ink,lw=2,ms=7,label="Hill route")
+ax.plot(k,[float(bridge(F(j,12))) for j in k],"s--",color=accent,lw=2,ms=5,label="Bridge route")
+ax.axvline(left,color="#3d4656",ls=":",label="Bag tested")
+ax.set(xticks=k,xlabel="Left cards in defence bag",ylabel="Mean attack points")
+ax.legend(frameon=False,bbox_to_anchor=(1,1))
+plt.show()
+plt.close(fig)''')
+    md("exercise", "改用分析員的符號和分數。先寫明每個概率控制哪一方，分別驗算兩個標籤。列出錯配時對手實際會選的回應。",
+       "Switch to the analyst’s symbols and scores. Identify the player behind each probability, test both labels and state which reply would exploit a misplaced label.",
+       "## 6　從卡片到字母 · From cards to symbols")
+    code('trial-work','''def audit_labels(table,first_row,first_column):
+    pass''')
+    fit_report(md, code, "G5-10.5-P-09", "10.5", "交兩組等值式、交叉差權重、概率範圍證明及數字反查。給每個量標上所屬玩家。",
+               "Submit the two equalisation equations, oddment weights, probability bounds and a numerical check. Label every quantity by player.")
+
+
 LABS = {
+    "G5-10.4-P-08": ("11.4", "加分後，保底也會上升嗎？", "Will a bonus raise the guarantee?", checkpointbonus),
+    "G5-10.4-P-09": ("11.4", "畫齊所有箭頭了嗎？", "Did we draw every arrow?", allreplies),
+    "G5-10.5-P-06": ("11.4", "多收一分，還值得玩嗎？", "What changes when the fee rises?", entryfee),
+    "G5-10.5-P-09": ("11.4", "哪一袋卡屬於守方？", "Which bag belongs to the defender?", coinlabels),
     "G5-10.1-P-01": ("11.4", "雙方都願意留在哪一格？", "Where would both players stay?", saddlemap),
     "G5-10.1-P-02": ("11.4", "刪掉一欄會錯過哪些平手？", "Which ties disappear with a column?", weakmove),
     "G5-10.1-P-03": ("11.4", "一人的得分是另一人的損失嗎？", "Does one gain exactly what the other loses?", pairtotal),
