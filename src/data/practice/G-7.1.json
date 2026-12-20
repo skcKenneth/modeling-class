@@ -1,0 +1,170 @@
+[
+  {
+    "id": "G5-7.1-P-01",
+    "parent": null,
+    "unit": "9.1",
+    "type": "practice",
+    "prompt": [
+      "模擬題。展覽組每天可用紙 16 張、箔 6 片、設計 11 分鐘、切割 14 分鐘。每套海報、書籤、卡片按上述次序各耗 (3,1,1,2)、(2,0,2,3)、(4,2,3,1)，淨賺 6、7、8 分。全數售出。比較可拆套的平均日產量與整套出售，怎樣令每日利潤最高？ 先說明決策者和假設，再列 (a) 變量及單位、(b) 目標、(c) 全部限制及符號。檢查線性規劃假設，對照本節模型選求解法，代回驗算，說明如何試行和更新。",
+      "Simulation. An exhibit team has 16 sheets, 6 foil pieces, 11 design minutes and 14 cutting minutes per day. In that order, a poster, bookmark or card set uses (3,1,1,2), (2,0,2,3) or (4,2,3,1) and earns 6, 7 or 8 credits of profit. All sell. Maximise daily profit for divisible daily averages and for whole sets. State the decision maker and assumptions. Give (a) variables and units, (b) objective and (c) constraints including signs. Check linear programming assumptions. Compare with section examples to choose a method. Verify by substitution, describe a pilot and say when to update."
+    ],
+    "hint": [
+      "試把一套書籤放入資源表。每一列應計同一種資源。找幾列上限相加，可否限制所有方案的利潤？",
+      "Put one bookmark set in a resource table. Keep each row in a single unit. Can adding some ceilings bound profit for every plan?"
+    ]
+  },
+  {
+    "id": "G5-7.1-P-02",
+    "parent": null,
+    "unit": "9.1",
+    "type": "practice",
+    "prompt": [
+      "模擬題。美術社每週至少要 7 張底紙、6 條絲帶、5 枚貼花。四種材料包的三項數量和包價（分）依次為 A(3,1,0,4)、B(0,2,1,3)、C(1,0,3,4)、D(2,1,2,6)。存量不限，多買不退款。怎樣以最低費用達標？比較跨班按比例分包付款和本班只買整包。 先說明決策者和假設，再列 (a) 變量及單位、(b) 目標、(c) 全部限制及符號。檢查線性規劃假設，對照本節模型選求解法，代回驗算，說明如何試行和更新。",
+      "Simulation. Each week the art club needs at least 7 backing sheets, 6 ribbons and 5 stickers. Counts in that order followed by price in credits are A(3,1,0,4), B(0,2,1,3), C(1,0,3,4), D(2,1,2,6). Supply is unlimited. Extras earn no refund. Minimise cost. Compare proportional sharing across classes with whole packs for one class. State the decision maker and assumptions. Give (a) variables and units, (b) objective and (c) constraints including signs. Check linear programming assumptions. Compare with section examples to choose a method. Verify by substitution, describe a pilot and say when to update."
+    ],
+    "hint": [
+      "先試一個費用很低但漏了一種材料的方案。若每件材料暫算一分，哪包收費高於件數？",
+      "Try a cheap plan missing one material. At one credit per item, which pack charges more than its item count?"
+    ]
+  },
+  {
+    "id": "G5-7.1-P-03",
+    "parent": null,
+    "unit": "9.1",
+    "type": "open",
+    "prompt": [
+      "模擬題。校刊三個月末必須各交 6、16、8 本。每月最多印 12 本，期初及第三月末均無庫存，不能拖欠。印一本 4 分，每月末每本存貨收 1 分。求最低總費用的整本排程。另有報價「印 x 本共收 4x+5 分」，分別按每月固定收費及只在開印月收固定費建模。若整期只開一張單又如何？ 先說明決策者和假設，再列 (a) 變量及單位、(b) 目標、(c) 全部限制及符號。檢查線性規劃假設，對照本節模型選求解法，代回驗算，說明如何試行和更新。",
+      "Simulation. Deliver 6, 16 and 8 school journals at the ends of three months. Print at most 12 each month. Start and finish empty. No late deliveries. Printing costs 4 credits per copy and storage costs 1 per copy left each month end. Minimise total cost for whole copies. A second quote charges 4x+5 credits in total for x copies. Model both a fixed fee every month and a fee only in active months. What if billed once for the full term? State the decision maker and assumptions. Give (a) variables and units, (b) objective and (c) constraints including signs. Check linear programming assumptions. Compare with section examples to choose a method. Verify by substitution, describe a pilot and say when to update."
+    ],
+    "hint": [
+      "逐月畫「上月留下＋今月印＝今月交＋今月留下」。先找第二個月之前一定要留下多少。",
+      "Sketch opening stock plus printing versus deliveries plus closing stock. What must be ready before month two?"
+    ]
+  },
+  {
+    "id": "G5-7.1-P-04",
+    "parent": null,
+    "unit": "9.1",
+    "type": "practice",
+    "prompt": [
+      "模擬題。校慶模擬攤位每週調配三款可分裝彩砂，按克計，成品全售。表一列款式、每克售價（分）及重量規格。R 售 3，C 至多 20%、D 至少 40%、B 至多 25%。S 售 4，C 至多 35%、A 至少 25%。T 售 5，C 佔 30% 至 50%（包括兩端）、A 至少 30%。其餘比例不限，可不製作某款。表二按顏色列每克成本（分）與每週供應上限（克），A(1,30)、B(2,15)、C(3,15)、D(1,40)。只付用量。找每款各色的用量，令週利潤最高。 先說明決策者和假設，再列 (a) 變量及單位、(b) 目標、(c) 全部限制及符號。檢查線性規劃假設，對照本節模型選求解法，代回驗算，說明如何試行和更新。",
+      "Simulation. A simulated school stall mixes divisible coloured sand by mass and sells all it makes. Table 1 gives credits per gram and blend rules. R sells for 3 with at most 20% C, at least 40% D and at most 25% B. S sells for 4 with at most 35% C and at least 25% A. T sells for 5 with 30% to 50% C inclusive and at least 30% A. Other shares are free. A blend may be omitted. Table 2 gives cost per gram in credits and weekly supply in grams by colour, A(1,30), B(2,15), C(3,15), D(1,40). Pay only for use. Find the grams of each colour in each blend for maximum weekly profit. State the decision maker and assumptions. Give (a) variables and units, (b) objective and (c) constraints including signs. Check linear programming assumptions. Compare with section examples to choose a method. Verify by substitution, describe a pilot and say when to update."
+    ],
+    "hint": [
+      "一格放某色用於某款的克數。比例乘該款總重，想想該款總重為零時如何檢驗。",
+      "Give each colour and blend pair its own cell. Multiply a share by the mass of that blend. How would you check a zero batch?"
+    ]
+  },
+  {
+    "id": "G5-7.1-P-05",
+    "parent": null,
+    "unit": "9.1",
+    "type": "open",
+    "prompt": [
+      "模擬題。紀念品工作坊每週製作底片 A、雙片章 B 和禮盒 C。每造一件 A 用成形 1 分鐘、檢查 2 分鐘，直接成本 1 分。每件 B 另用兩件 A、檢查 1 分鐘，另費 2 分。每件 C 另用一件 A、兩件 B、印刷 1 分鐘及包裝 2 分鐘，另費 6 分。四區各有 60 分鐘。三款對外售價各 3、8、21 分，需求不限。不留庫存。先令整件銷售收入最高，再比較利潤最高的方案。列出各款製造量和外售量。 先說明決策者和假設，再列 (a) 變量及單位、(b) 目標、(c) 全部限制及符號。檢查線性規劃假設，對照本節模型選求解法，代回驗算，說明如何試行和更新。",
+      "Simulation. A souvenir workshop makes tiles A, twin badges B and gift boxes C weekly. One A takes 1 forming minute, 2 inspection minutes and 1 credit of direct cost. Each B additionally consumes two A, 1 inspection minute and 2 credits. Each C additionally uses one A, two B, 1 printing minute, 2 packing minutes and 6 credits. Each of the four stations has 60 minutes. External prices are 3, 8 and 21 credits with unlimited demand. Keep no inventory. Maximise revenue from whole items first, then compare maximum profit. Report production and external sales by type. State the decision maker and assumptions. Give (a) variables and units, (b) objective and (c) constraints including signs. Check linear programming assumptions. Compare with section examples to choose a method. Verify by substitution, describe a pilot and say when to update."
+    ],
+    "hint": [
+      "拆開一盒，逐層點算底片。對外售出的底片與已裝進章內的底片要分開記。",
+      "Unpack a box one layer at a time. Keep externally sold tiles separate from tiles embedded in badges."
+    ]
+  },
+  {
+    "id": "G5-7.1-P-06",
+    "parent": null,
+    "unit": "9.1",
+    "type": "practice",
+    "prompt": [
+      "模擬題。物流桌遊可用 42 代幣買最多 6 輛虛擬小車。A、B、C 每輛依次按「價格、載箱數、時速（公里）、三班合計每日行駛小時、每班人偶」列為 (6,2,3,6,1)、(8,4,3,6,2)、(10,3,3,9,2)。每天 27 個人偶，每個只值一班。每車都滿載跑足三班。找每日箱公里最大的購車組合。少一個人偶會改變甚麼？ 先說明決策者和假設，再列 (a) 變量及單位、(b) 目標、(c) 全部限制及符號。檢查線性規劃假設，對照本節模型選求解法，代回驗算，說明如何試行和更新。",
+      "Simulation. In a logistics board game spend up to 42 tokens on at most six virtual carts. Each tuple lists price, crates carried, speed in km/h, daily hours over all three shifts and crew figures per shift. A, B and C have (6,2,3,6,1), (8,4,3,6,2) and (10,3,3,9,2). Each of 27 figures covers one shift a day. Every cart runs full for all three shifts. Maximise daily crate-kilometres. What changes with one fewer figure? State the decision maker and assumptions. Give (a) variables and units, (b) objective and (c) constraints including signs. Check linear programming assumptions. Compare with section examples to choose a method. Verify by substitution, describe a pilot and say when to update."
+    ],
+    "hint": [
+      "把每天與每班的資料分兩欄。固定兩款車的數量後，試逐條限制估算第三款能買幾多輛。",
+      "Separate per-day and per-shift data. Fix two cart counts and use each limit to bound the third."
+    ]
+  },
+  {
+    "id": "G5-7.1-P-07",
+    "parent": null,
+    "unit": "9.1",
+    "type": "open",
+    "prompt": [
+      "模擬題。校園花園模擬有 10 畦、投資額 14 分、涼季 24 工時和暖季 20 工時。可留地。餘時全做展覽工作，每小時涼季得 1 分、暖季得 2 分。作物免投資，可分畦。每畦的（涼季工時、暖季工時、年淨得分）為香草 (2,3,10)、鮮花 (3,4,16)、豆 (1,3,7)。另可放整套藤架或育苗盤。按（投資、佔畦、涼季工時、暖季工時、年淨得分、數量上限）分別為 (4,1.5,4,2,20,3)、(1,0,1,1,5,6)。投資只限額。求年淨得分最高的安排。暖季外勤改為每小時 3 分，再作決定。 先說明決策者和假設，再列 (a) 變量及單位、(b) 目標、(c) 全部限制及符號。檢查線性規劃假設，對照本節模型選求解法，代回驗算，說明如何試行和更新。",
+      "Simulation. A garden simulation allows 10 beds, 14 investment credits and 24 cool-season and 20 warm-season labour hours. Beds may lie idle. Use all spare hours on exhibits for 1 credit per cool hour and 2 per warm hour. Divisible crops need no investment. Per bed, cool hours, warm hours and annual net credits are herbs (2,3,10), flowers (3,4,16), beans (1,3,7). Whole trellises and trays have tuples (4,1.5,4,2,20,3) and (1,0,1,1,5,6) for investment, beds, cool hours, warm hours, annual net credits and count limit. Investment is a cap only. Maximise annual net credits. Reconsider at 3 credits per warm exhibit hour. State the decision maker and assumptions. Give (a) variables and units, (b) objective and (c) constraints including signs. Check linear programming assumptions. Compare with section examples to choose a method. Verify by substitution, describe a pilot and say when to update."
+    ],
+    "hint": [
+      "先算全部時間做展覽會得多少。每加一畦鮮花，兩季各放棄幾多展覽得分？",
+      "Score an all-exhibit year first. Which credits from each season would a bed of flowers displace?"
+    ]
+  },
+  {
+    "id": "G5-7.1-J-01",
+    "parent": null,
+    "unit": "9.1",
+    "type": "comprehensive",
+    "prompt": [
+      "自編模擬專題。投影校準。光點在方格上的實數座標 (x,y) 可正可負。由 (−1,0) 移向 (3,−2)，誤差分為 (x−3)²+w(y+2)²。先設 w=2。每一步分別沿兩軸各試前後一格，用前後分差除以 2 表示該軸的上升速度。由同一舊點同時計算兩軸，再各減去上升速度乘步長。比較步長 1/4 與 1/2 的首四步及長期走勢。把 w 改為 1 重做。用代數證明最低分，解釋為何可能來回跳動。 交兩個模型的推導、可重跑檔、圖表和中英文短論文，列出建議及限制。",
+      "Original simulated project. Calibrate a projected dot. Coordinates (x,y) are signed real numbers in grid squares. Move from (−1,0) towards (3,−2). The error score is (x−3)²+w(y+2)². Start with w=2. For each axis, try one square forward and back. Use forward score minus backward score divided by 2 as the rate of increase. Compute both rates at the same old point and subtract step size times each rate from its coordinate. Compare the first four updates and long-run behaviour for step sizes 1/4 and 1/2. Repeat at w=1. Prove the minimum algebraically and explain possible bouncing. Submit two model derivations, reproducible files, a chart and a short paper in Chinese and English with recommendations and limits."
+    ],
+    "hint": [
+      "把距目標的有向差當作新變量。展開前後兩個平方，看看哪些項互相抵消。",
+      "Use the signed gap from the target. Expand the two squares and look for terms that cancel."
+    ]
+  },
+  {
+    "id": "G5-7.1-J-02",
+    "parent": null,
+    "unit": "9.1",
+    "type": "comprehensive",
+    "prompt": [
+      "自編模擬專題。動畫社要為光點設計一條路徑。五個等距時刻的位置為 0,a,b,c,8 格，三個中間位置可為任何實數。四段位移是後一位置減前一位置。評分 A 是四段位移平方之和，評分 B 另減 2(a+b+c)，獎勵早些向右。兩種評分各求最低分的完整路徑。只改一個中間位置，推導相鄰三點要滿足的關係。用平方或全列舉核對，另試只准整格的版本。這個離散例子可說明甚麼，還欠哪些物理假設？ 交兩個模型的推導、可重跑檔、圖表和中英文短論文，列出建議及限制。",
+      "Original simulated project. An animation club places a dot at 0,a,b,c,8 squares on five equally spaced ticks. Interior positions are unrestricted real numbers. Each displacement is next position minus current position. Score A sums the squares of four displacements. B also subtracts 2(a+b+c) to reward early progress to the right. Find the entire path minimising each score. Move one interior point to derive a relation between neighbours. Check by squares or enumeration, then try whole squares only. What does the discrete example illustrate and what physical assumptions are missing? Submit two model derivations, reproducible files, a chart and a short paper in Chinese and English with recommendations and limits."
+    ],
+    "hint": [
+      "移動 b 時，只有哪兩段位移會變？對照加一小格與減一小格後的總分。",
+      "Which two displacements change when b moves? Compare the total after a small movement in each direction."
+    ]
+  },
+  {
+    "id": "G5-7.1-J-03",
+    "parent": null,
+    "unit": "9.1",
+    "type": "comprehensive",
+    "prompt": [
+      "自編模擬專題。虛構水質桌遊每輪有 14 點負荷。開 A 站付 3 枚代幣，可減最多 4 點，每點另付 1 枚。開 B 站付 1 枚，可減最多 8 點，每點另付 2 枚。可減非整數點，按比例付款，剩餘負荷不能為負。分別把剩餘上限設為 10、8、6、4 點。比較只准開一站與可同開兩站的最低費用，找出做不到的要求。若 A 的能力減半，建議怎樣改變？說明真實場景還欠哪些資料。 交兩個模型的推導、可重跑檔、圖表和中英文短論文，列出建議及限制。",
+      "Original simulated project. In a fictional water-quality board game each round starts with 14 load points. Opening A costs 3 tokens and allows removal of up to 4 points at 1 extra token per point. B costs 1 to open and removes up to 8 at 2 per point. Fractional removal and proportional payment are allowed. Residual load cannot be negative. Test residual ceilings of 10, 8, 6 and 4 points. Minimise cost with at most one site, then with both allowed. Identify impossible targets. Halve A’s capacity and reconsider. What information would a real setting require? Submit two model derivations, reproducible files, a chart and a short paper in Chinese and English with recommendations and limits."
+    ],
+    "hint": [
+      "先畫四張卡代表兩站的開關組合。每張卡先看能否達標，再把所需減量分到站內。",
+      "Make four cards for the on and off combinations. Check capacity on each card before allocating the required removal."
+    ]
+  },
+  {
+    "id": "G5-7.1-J-04",
+    "parent": null,
+    "unit": "9.1",
+    "type": "comprehensive",
+    "prompt": [
+      "自編模擬專題。校展板的寬 x 和高 y 都是正數，以厘米計，面積至少 80 平方厘米。兩條橫邊合計每增加一厘米寬費 1 分，兩條直邊合計每增加一厘米高費 2 分。先讓尺寸連續，再限整厘米。求最低費用、所有同價整數款式及同價時多餘面積最小的選擇。若直邊費率升至 3 分，重做比較。用平方差或配方證明連續結果，說明此題為何適合幾何規劃。 交兩個模型的推導、可重跑檔、圖表和中英文短論文，列出建議及限制。",
+      "Original simulated project. An exhibition panel has positive width x and height y in centimetres. Area must reach 80 square centimetres. The two horizontal edges together cost 1 credit per centimetre of width. The two vertical edges together cost 2 per centimetre of height. Minimise cost with continuous dimensions and then with whole centimetres. Give all integer ties and use least excess area to break ties. Repeat when the vertical rate rises to 3. Prove the continuous result with squares and explain why geometric programming fits. Submit two model derivations, reproducible files, a chart and a short paper in Chinese and English with recommendations and limits."
+    ],
+    "hint": [
+      "固定高度後先找最低可用寬度。比較兩項費用之和的平方與它們乘積的四倍。",
+      "For each height find the least usable width. Compare the square of the sum of the two costs with four times their product."
+    ]
+  },
+  {
+    "id": "G5-7.1-J-05",
+    "parent": null,
+    "unit": "9.1",
+    "type": "comprehensive",
+    "prompt": [
+      "自編模擬專題。閱讀以下自編校園短文。四個課室在走廊的 0、20、50、80 米處，每週回收物單程送達次數為 6、1、2、1。校方只選一個回收點，候選位置是 0、20、40、50、80 米。值日生想省總路程，班代表關注最遠的一班。兩方各會選哪裏？改為 3、1、2、4 次時再評估。按兩準則列出全部候選值，找出沒有其他位置能改善一項而不惡化另一項的方案。另交十分鐘雙語匯報稿，設一條可由同學驗算的問題。這是原創替代閱讀，沒有核對指定文章全文。日後讀到原文，另記頁碼、假設和一處方法異同。 交兩個模型的推導、可重跑檔、圖表和中英文短論文，列出建議及限制。",
+      "Original simulated project. Read this original school case. Four classrooms at 0, 20, 50 and 80 metres along a corridor make 6, 1, 2 and 1 one-way recycling deliveries per week. Choose one collection point at 0, 20, 40, 50 or 80 metres. Duty students want less total walking. Class representatives care about the most distant class. What would each group choose? Reassess at 3, 1, 2 and 4 deliveries. Tabulate both scores at all sites and find choices for which no other site improves one score without worsening the other. Add a ten-minute bilingual classroom script and a question classmates can check. This original alternative reading has no full-text comparison with the assigned article. If you obtain it, record page references, assumptions and a methodological comparison separately. Submit two model derivations, reproducible files, a chart and a short paper in Chinese and English with recommendations and limits."
+    ],
+    "hint": [
+      "每行選一個回收點。逐班量距離後，分開記錄加權總和與最大的單程距離。",
+      "Use one row per site. Measure each class distance, then record the weighted sum and the longest individual walk separately."
+    ]
+  }
+]

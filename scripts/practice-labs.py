@@ -50,6 +50,9 @@ def build(uid, unit, heading, title, write_lesson):
     doc.metadata.modeling = dict(kind='tutorial', exercise=uid, unit=unit, palettes=palettes, swatches=swatches)
 
     def md(key, zh, en, section=None):
+        if key == 'exercise' and uid.startswith('G5-7.'):
+            zh += ' 下方的 def 用來定義函數。pass 只是留空，請換成自己的步驟，保留行首縮排。寫完後另開一格呼叫函數驗算。'
+            en += ' Below, def defines a function. Replace each pass placeholder with your steps, keeping the indentation. Call the function in a new cell to test it.'
         assert re.search('[一-鿿]', zh) and re.search('[a-zA-Z]', en)
         if key == 'intro':
             section = f"""<div style="border-left:6px solid #{swatches[0]};background:#{swatches[-1]};color:#22384f;padding:10px 16px"><strong>數學建模　/　MATHEMATICAL MODELING　 ·　{unit}　 ·　{uid}</strong></div>
@@ -3870,8 +3873,8 @@ def fit_table(inputs,measurements):
 def plotgrid(md, code):
     md("intro", "活動室有甲、乙兩種桌子。甲桌佔兩格地板，乙桌佔一格。最多借出六張，甲桌坐五人，乙桌坐三人。先用紙格表示可用位置。",
        "A room lends at most six tables. Type A takes two floor tiles and seats five. Type B takes one tile and seats three. Sketch the available space on squared paper.")
-    md("hook", "試借三張甲及四張乙。會先碰到地板上限，還是借用張數上限？畫出你預計能坐最多人的組合。",
-       "Try three A and four B tables. Which limits are exceeded? Sketch a plan you expect to seat the most people.",
+    md("hook", "先設地板有九格。試借三張甲及四張乙。哪幾項限制會超出？畫出你預計能坐最多人的組合。",
+       "Start with nine floor tiles. Try three A and four B tables. Which limits are exceeded? Sketch a plan you expect to seat the most people.",
        "## 1　座位夠嗎？ · Enough seats?")
     code('prediction','''my_guess = ""''')
     md("explore", "把 space 依次改為 9、8、12。range(7) 給出 0 至 6。兩層 for 令每一種甲桌數目配上每一種乙桌數目。",
@@ -4033,7 +4036,235 @@ def decimal_length(count):
                "Give five rows of counts and a derivation. Include a counterexample where candidates and distinct vertices differ.")
 
 
+def batchmix(md, code):
+    md("intro", "美術室兩款紙袋每個分別賺 5 和 4 點。甲用紙兩張、製作一分鐘。乙用紙一張、製作兩分鐘。每天有九張紙。",
+       "Two kinds of art bags earn 5 and 4 credits each. A needs two sheets and one minute. B needs one sheet and two minutes. Nine sheets are available each day.")
+    md("hook", "如果只做甲，九張紙會剩多少？用剩下的紙還可以再做一個乙嗎？先寫出你會怎樣安排時間。",
+       "If you make only A, how many sheets are left? Could you use the remainder for a B? Write a time plan first.",
+       "## 1　找限制 · Find the limits")
+    code('prediction','''my_guess = ""''')
+    md("explore", "minutes 是當日工時，以分鐘計，試 9、6、12。用一對數表示甲乙數量。函數傳回兩種資源用量和收益，次序固定。",
+       "Try 9, 6 and 12 available minutes. Use a pair of counts for A and B. The function returns both resource totals and the profit in that order.",
+       "## 2　建立資源表 · Make a resource table")
+    code('inputs','''minutes = 9
+if minutes not in (9,6,12):
+    raise ValueError("請試 9、6 或 12。Try 9, 6 or 12.")
+def ledger(a,b):
+    return 2*a+b, a+2*b, 5*a+4*b
+print(ledger(4,1))''')
+    md("theory", "每款至少用一張紙，所以各自從 0 試到 9 已足夠。字典以方案為索引，查到的數就是收益。",
+       "Each bag uses at least one sheet. Trying 0 through 9 for each type is sufficient. The dictionary looks up profit by plan.",
+       "## 3　列出整數方案 · List whole plans")
+    code('model','''plans = {}
+for a in range(10):
+    for b in range(10):
+        paper,time,profit = ledger(a,b)
+        if paper <= 9 and time <= minutes:
+            plans[a,b] = profit
+top = max(plans.values())
+winners = [k for k in plans if plans[k] == top]
+print(top,winners)''')
+    md("proof", "兩倍紙張用量加上時間數值，剛好等於收益點數。這相當於每張紙折算兩點、每分鐘折算一點。上界是否達到，還要看有沒有可行方案。",
+       "Valuing each sheet at two credits and each minute at one makes the resource value equal to profit. Test whether a feasible plan attains the resulting upper bound.",
+       "## 4　給資源定值 · Value the resources")
+    code('check','''bound = 2*9+minutes
+print(bound,bound-top)
+assert all(value <= bound for value in plans.values())''')
+    md("example", "一點代表一種方案，星號標出最佳點。比較不同工時下星號如何移動，說明為甚麼多一分鐘可能改變較便宜款式的產量。",
+       "Each dot represents one plan. The star marks a best plan. Compare its position across time budgets. Why might another minute affect production of the lower-earning item?",
+       "## 5　畫出取捨 · Plot the trade-off")
+    code('plot-work','''fig,ax = plt.subplots(figsize=(7.4,3.7),dpi=125,layout="constrained")
+ax.scatter(*zip(*plans),s=32,color=ink,label="Feasible plans")
+ax.scatter(*zip(*winners),marker="*",s=180,color="0.15",label="Highest profit")
+ax.plot([0,4.5],[9,0],color=ink,label="Paper cap")
+ax.plot([0,minutes],[minutes/2,0],"--",color=accent,label="Time cap")
+ax.set(xlabel="A bags",ylabel="B bags",xlim=(-.25,5),ylim=(-.35,7))
+ax.legend(frameon=False,bbox_to_anchor=(1,1),loc="upper left")
+plt.show()
+plt.close(fig)''')
+    md("exercise", "展覽組有三款產品。先在紙上寫一個產品的四個用量，再逐欄累加。思考平均日產和整套出售有何差別。",
+       "The exhibition team has three products. Write the four resource needs of one item first, then add by resource. Distinguish average daily output from whole sets.",
+       "## 6　多一種產品 · Add one product")
+    code('trial-work','''def usage(posters, bookmarks, cards):
+    pass
+def meets_all_limits(totals, limits):
+    pass''')
+    fit_report(md, code, "G5-7.1-P-01", "7.1", "交一份有單位的資源表，列出兩種模型的決策、上界與可行證據。",
+               "Submit a resource table with units. Specify the decisions, upper bounds and evidence of feasibility for both models.")
+
+
+def framecost(md, code):
+    md("intro", "印章的印面至少 36 平方厘米。寬每加一厘米多花一點，高每加一厘米多花 rate 點。先讓寬和高自由取正實數。",
+       "A stamp face needs at least 36 square centimetres. A centimetre of width costs one credit, while a centimetre of height costs rate credits. Allow any positive dimensions.")
+    md("hook", "若高度變貴，應該做得更高還是更寬？寫下你最先想到的一對尺寸和理由。",
+       "If height becomes more expensive, should the stamp be taller or wider? Give your first pair of dimensions and a reason.",
+       "## 1　方形永遠最省嗎？ · Is square always cheapest?")
+    code('prediction','''my_guess = ""''')
+    md("explore", "試 rate 為 1、2、4。固定寬 w 時，高愈大愈貴，故先用剛好符合面積的高。斜線 / 表示除法。",
+       "Try rates of 1, 2 and 4. With width w fixed, extra height costs more. Start with height that exactly meets the area. A slash / denotes division.",
+       "## 2　消去高度 · Eliminate height")
+    code('inputs','''rate = 1
+if rate <= 0:
+    raise ValueError("費率必須為正。The rate must be positive.")
+def cost(w):
+    return w+rate*36/w
+print(cost(6),cost(9))''')
+    md("theory", "把寬度從 2 到 20 厘米每隔 0.1 試一次。min 的 key 參數指定用費用來排序。網格以外還可能有更便宜的寬度。",
+       "Try widths from 2 to 20 cm by 0.1. The key in min compares costs. Another width outside this grid might cost less.",
+       "## 3　用表格估計 · Estimate with a table")
+    code('model','''widths = [i/10 for i in range(20,201)]
+trial = min(widths,key=cost)
+print(trial,cost(trial))''')
+    md("proof", "設 $q=\\sqrt{36r}$。當 $w>0$，費用減 $2q$ 等於 $(w-q)^2/w$，永遠非負。這同時說明最便宜的寬度和最小費用。",
+       "Let $q=\\sqrt{36r}$. For $w>0$ the cost minus $2q$ equals $(w-q)^2/w$, always nonnegative. This gives both the optimal width and the minimum cost.",
+       "## 4　配方找下界 · Complete the square")
+    code('check','''from math import sqrt
+q = sqrt(36*rate)
+assert all(abs(cost(w)-2*q-(w-q)**2/w)<1e-9 for w in widths)
+print(q,36/q,2*q)''')
+    md("example", "實線是費用曲線，橫虛線是證明所得下界。切換費率後，比較網格讀數和精確根式。",
+       "The solid curve shows cost. The dashed line gives the lower bound. Switch rates and compare the grid result to the exact radical.",
+       "## 5　比較兩個答案 · Compare two answers")
+    code('plot-work','''fig,ax = plt.subplots(figsize=(7.4,3.7),dpi=125,layout="constrained")
+ax.plot(widths,[cost(w) for w in widths],color=ink,label="Cost")
+ax.axhline(2*q,ls="--",color=accent,label="Lower bound")
+ax.scatter([q],[2*q],color="0.15",label="Exact minimum",zorder=3)
+ax.set(xlabel="Width (cm)",ylabel="Cost (credits)")
+ax.legend(frameon=False,bbox_to_anchor=(1,1),loc="upper left")
+plt.show()
+plt.close(fig)''')
+    md("exercise", "換成展板後，要求兩個長度都是整數。想一想怎樣計算每個寬度所需的最小整數高度，以及為甚麼不必試無限多個寬度。",
+       "For the panel, both dimensions must be integers in the second model. Find the smallest allowed integer height for each width and explain where enumeration may stop.",
+       "## 6　整厘米製作 · Whole centimetres")
+    code('trial-work','''def required_height(width,area):
+    pass
+def compare_ties(plans):
+    pass''')
+    fit_report(md, code, "G5-7.1-J-04", "7.1", "提交連續與整數模型、全體同價方案和按面積再篩選的理由，另交可重跑的比較圖。",
+               "Submit continuous and integer models, every cost tie and your area tie-break, along with a reproducible comparison plot.")
+
+
+def absfit(md, code):
+    md("intro", "一個計數器假設每分鐘增加相同分數。三個讀數是第 1 分鐘 2 分、第 2 分鐘 6 分，以及稍後的 16 分。要讓三次預測的絕對誤差總和最小。",
+       "A counter is assumed to gain points at a constant rate. It reads 2 at minute 1, 6 at minute 2 and 16 later. Minimise the sum of absolute prediction errors.")
+    md("hook", "當最後一次在第 4 分鐘讀取，三次各自推算的速度是甚麼？若三個速度不一致，你會信哪一個？",
+       "With the final reading at minute 4, what rate does each measurement suggest? Which one would you trust if the three disagree?",
+       "## 1　不同的斜率 · Different slopes")
+    code('prediction','''my_guess = ""''')
+    md("explore", "把 last 設為 4、3、2，改變最後一次測量的時間。第 2 分鐘可以有兩次重複試驗。zip 按相同位置把時間與讀數配對。",
+       "Try last at 4, 3 and 2 to change the final observation time. Minute 2 can have two separate trials. The zip function pairs corresponding times and readings.",
+       "## 2　變動時間 · Vary the time")
+    code('inputs','''last = 4
+if last not in (4,3,2):
+    raise ValueError("請用 4、3 或 2。Use 4, 3 or 2.")
+times = [1,2,last]
+scores = [2,6,16]
+slopes = [y/x for x,y in zip(times,scores)]
+print(slopes)''')
+    md("theory", "逐個斜率計算三次偏差大小的總和，保留所有同分的折點。若有兩個折點同樣好，還要查中間的斜率。",
+       "At each slope, sum the three error magnitudes and keep all tied breakpoints. If two breakpoints tie, investigate the slopes between them.",
+       "## 3　比較總誤差 · Compare total error")
+    code('model','''def loss(a):
+    return sum(abs(a*x-y) for x,y in zip(times,scores))
+values = [loss(a) for a in slopes]
+best = min(values)
+ties = [a for a in slopes if abs(loss(a)-best)<1e-9]
+print([round(v,6) for v in values])
+print(ties)''')
+    md("proof", "對正時間 $x$，有 $|ax-y|=x|a-y/x|$。兩個相鄰折點之間，每項都沿直線變化，總和也如此。若直線兩端同低，中間就全都同低。 輸出取六位小數，計算保留原精度。",
+       "For positive $x$, $|ax-y|=x|a-y/x|$. Between successive breakpoints each term is linear, so the sum is linear too. If both ends share the minimum, the entire segment does. Round the display to six decimal places, keeping the unrounded values in the calculation.",
+       "## 4　為何檢查折點？ · Why test breakpoints?")
+    code('check','''middle = (min(ties)+max(ties))/2
+print(round(best,6),round(loss(middle),6))
+assert abs(loss(middle)-best)<1e-9''')
+    md("example", "看最低點是否變成一段水平線。最後一筆時間愈長，斜率改變一單位時，預測分數改變多少？",
+       "Look for a flat minimum. As the final time increases, how much does that prediction change when the rate increases by one?",
+       "## 5　找水平的一段 · Find a flat stretch")
+    code('plot-work','''fig,ax = plt.subplots(figsize=(7.4,3.7),dpi=125,layout="constrained")
+grid = sorted([i/40 for i in range(401)]+slopes)
+ax.plot(grid,[loss(a) for a in grid],color=ink,label="Total error")
+ax.scatter(slopes,values,color=accent,s=55,label="Breakpoints",zorder=4)
+ax.set(xlabel="Rate (points/min)",ylabel="Absolute error sum (points)")
+ax.legend(frameon=False,bbox_to_anchor=(1,1),loc="upper left")
+plt.show()
+plt.close(fig)''')
+    md("exercise", "在 LED 題中，依次把時間、時間平方、時間立方看成新的輸入。每換模型一次便重建整張權重表。",
+       "For the LED task use time, its square and its cube as successive inputs. Rebuild the entire weight table each time.",
+       "## 6　換一個輸入 · Change the input")
+    code('trial-work','''def evaluate_model(times, scores, power):
+    pass
+def compare_last_reading(data):
+    pass''')
+    fit_report(md, code, "G5-7.6-P-03", "7.6", "交三份折點表、各筆預測和誤差，以及改動最後一次觀測前後的模型比較。",
+               "Give three breakpoint tables, predictions and errors for each row and a model comparison before and after the last observation changes.")
+
+
+def reuseprobe(md, code):
+    md("intro", "為舞台燈調焦，旋鈕從 0 到 80 格。量一次模糊度要花時間。先只用兩個讀數決定捨去哪段，再考慮能否重用一個讀數。",
+       "A stage light has a focus dial from 0 to 80. Measuring blur takes time. Decide what to discard from two readings, then try to reuse one of them.")
+    md("hook", "先試 30 和 50 格。如果左邊較清楚，而模糊度先嚴格下降再嚴格上升，應保留哪段？",
+       "Probe 30 and 50 first. If the left is clearer and blur first strictly decreases then strictly increases, which interval should stay?",
+       "## 1　先畫一個谷 · Sketch one valley")
+    code('prediction','''my_guess = ""''')
+    md("explore", "把 focus 設為 26、65、50。這個值只用來模擬讀數及事後核對。measure 首次量度時把結果存在字典。",
+       "Try focus at 26, 65 and 50. This number only simulates a reading and checks the result later. The measure function saves a new reading in a dictionary.",
+       "## 2　給讀數編號 · Keep a reading log")
+    code('inputs','''focus = 26
+if not 0 <= focus <= 80:
+    raise ValueError("請在刻度內設定。Stay on the dial.")
+seen = {}
+def measure(x):
+    if x not in seen:
+        seen[x] = (x-focus)**2
+    return seen[x]
+left,right = measure(30),measure(50)
+print(left,right)''')
+    md("theory", "若左值較小或相等，保留 0 至 50，以 20 和 30 作第二輪。否則保留 30 至 80，試 50 和 60。第二輪只需新增一次量度。",
+       "If the left reading is no larger, keep 0 to 50 and use 20 and 30 next. Otherwise keep 30 to 80 and probe 50 and 60. Round two needs just one new measurement.",
+       "## 3　保留舊點 · Keep one probe")
+    code('model','''if left <= right:
+    lo,hi = 0,50
+else:
+    lo,hi = 30,80
+u,v = lo+20,lo+30
+if measure(u) <= measure(v):
+    hi = v
+else:
+    lo = u
+print(sorted(seen))
+print(lo,hi,len(seen))''')
+    md("proof", "若最低點在兩個試點右方，函數在兩點之間必嚴格下降，左值不可能較小。對稱情形也成立。八段中留五段，再從五段留三段。",
+       "If the minimum lay beyond both probes to the right, strict decrease between them would rule out a smaller left value. The other direction is symmetric. Retain five of eight equal steps, then three of five.",
+       "## 4　刪掉哪一段？ · Which segment can go?")
+    code('check','''assert lo <= focus <= hi and len(seen) == 3
+print(hi-lo,(hi-lo)/2)''')
+    md("example", "只畫量過的點，底部陰影表示剩餘區間。若用中點作答案，最多相差幾格？比較「最清楚的試點」和「誤差有保證的代表點」。",
+       "Plot measured points only. The shading marks the retained range. How far off could the midpoint be? Compare the best probe with a representative that carries an error bound.",
+       "## 5　從讀數到區間 · From readings to a bracket")
+    code('plot-work','''fig,ax = plt.subplots(figsize=(7.4,3.7),dpi=125,layout="constrained")
+ax.axvspan(lo,hi,alpha=.25,color=ink,label="Retained interval")
+ax.scatter(list(seen),list(seen.values()),s=55,color=accent,label="Measured blur")
+ax.axvline((lo+hi)/2,color="0.3",ls="--",label="Midpoint")
+ax.set(xlabel="Dial position",ylabel="Blur score",xlim=(0,80))
+ax.legend(frameon=False,bbox_to_anchor=(1,1),loc="upper left")
+plt.show()
+plt.close(fig)''')
+    md("exercise", "換成六次試拍時，先做一張表，免得把重用讀數算成新試拍。遇到最後兩個試點重合，要清楚寫出處理規則。",
+       "For six photographs, make a table so that reused readings do not count as new shots. State your rule if the last probes coincide.",
+       "## 6　六次試拍 · Six photographs")
+    code('trial-work','''def allocate_trials(budget):
+    pass
+def bracket(probe, budget):
+    pass''')
+    fit_report(md, code, "G5-7.6-J-01", "7.6", "交每一步的區間、試點、新增讀數和最後誤差。分開記錄單谷假設與實際測試。",
+               "Report intervals, probes, new readings and final error. Distinguish the one-valley assumption from your tests.")
+
+
 LABS = {
+    "G5-7.1-P-01": ("9.1", "只揀單價最高的款式？", "Should we make only the highest earner?", batchmix),
+    "G5-7.1-J-04": ("9.1", "固定面積下，邊長怎樣影響成本？", "How do dimensions affect cost at fixed area?", framecost),
+    "G5-7.6-P-03": ("5.5", "哪個讀數最能拉動斜率？", "Which reading pulls hardest on the slope?", absfit),
+    "G5-7.6-J-01": ("5.5", "下一輪可以少量一次嗎？", "Can we reuse a measurement?", reuseprobe),
     "G5-7.2-P-03": ("9.2", "半張桌子也能借嗎？", "Can we lend half a table?", plotgrid),
     "G5-7.2-P-13": ("9.2", "最窄的誤差帶在哪裏？", "Where is the narrowest error band?", bandfit),
     "G5-7.3-P-08": ("9.2", "兩條線就有一個角嗎？", "Does every pair make a corner?", paircount),

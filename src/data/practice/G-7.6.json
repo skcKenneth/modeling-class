@@ -1,0 +1,268 @@
+[
+  {
+    "id": "G5-7.6-P-01",
+    "parent": null,
+    "unit": "5.5",
+    "type": "practice",
+    "prompt": [
+      "校園放映會把鏡架相對刻度零的偏移記作 $x$ 厘米，負值表示向左。兩個模擬評分可以是負數。用雙點二分搜尋，取當前區間中點 $m$ 兩側 $m-0.01,m+0.01$。先說明只有一個谷或峰，再逐輪記兩點、分數和保留區間。寬度首次小於 0.2 厘米時，報中點、分數、位置誤差上界與試算次數。",
+      "At the school film night, $x$ cm measures the lens mount offset from zero, negative to the left. Both simulated scores may be negative. At the current midpoint $m$, use dichotomous search with two probes $m-0.01,m+0.01$. First justify a single valley or peak. Record probes, scores and retained interval each round. At the first width below 0.2 cm, report midpoint, score, position error bound and number of evaluations."
+    ],
+    "hint": [
+      "把區間畫成紙帶，兩個試點之間的一小段可以同時屬於兩種保留方案。",
+      "Draw a strip. The small stretch between the probes can belong to either retained interval."
+    ]
+  },
+  {
+    "id": "G5-7.6-P-01-a",
+    "parent": "G5-7.6-P-01",
+    "unit": "5.5",
+    "type": "practice",
+    "prompt": [
+      "將相對模糊分 $f(x)=x^2+2x$ 在 $[-3,6]$ 上降至最低。用配方另求精確位置與分數，核對搜尋誤差。",
+      "Minimise the relative blur score $f(x)=x^2+2x$ on $[-3,6]$. Complete a square for the exact position and score, then check the search error."
+    ],
+    "hint": [
+      "左點較低時，想想谷底能否在右點以右。",
+      "If the left probe scores lower, could the valley bottom lie beyond the right probe?"
+    ]
+  },
+  {
+    "id": "G5-7.6-P-01-b",
+    "parent": "G5-7.6-P-01",
+    "unit": "5.5",
+    "type": "practice",
+    "prompt": [
+      "改以 $g(x)=-4x^2+3.2x+3$ 在 $[-2,2]$ 上量度清晰度，分數越高越好。求最高分的位置和分數，再用配方核對。",
+      "Switch to clarity $g(x)=-4x^2+3.2x+3$ on $[-2,2]$. Higher is better. Find the best position and score, then check by completing a square."
+    ],
+    "hint": [
+      "先用零左右兩點決定要移動哪個端點。",
+      "Use the probes on either side of zero to decide which endpoint moves."
+    ]
+  },
+  {
+    "id": "G5-7.6-P-02",
+    "parent": null,
+    "unit": "5.5",
+    "type": "practice",
+    "prompt": [
+      "放映組想減少重新調焦的次數。對下面兩個模擬評分作黃金分割搜尋，偏移 $x$ 用厘米。每輪從左端起，在全寬的 $1-r$ 和 $r$ 處試算，$r=(\\sqrt{5}-1)/2$。寬度首次小於 0.2 厘米就停。交逐輪紀錄、末段中點和分數、位置誤差界。比較各題與雙點二分法每輪在中點兩側各移 0.01 厘米所需的新試算總數。",
+      "To reduce refocusing, run golden section search on both simulated scores below with offset $x$ in cm. Probe fractions $1-r$ and $r$ of the width from the left where $r=(\\sqrt{5}-1)/2$. Stop at the first width below 0.2 cm. Submit the round log, final midpoint and score, and a position error bound. Compare total fresh evaluations in each case with dichotomous search probing 0.01 cm either side of each midpoint."
+    ],
+    "hint": [
+      "把舊試點在新紙帶上的位置標出，看看哪一個分數可以沿用。",
+      "Mark the old probes on the new strip. Which score can be reused?"
+    ]
+  },
+  {
+    "id": "G5-7.6-P-02-a",
+    "parent": "G5-7.6-P-02",
+    "unit": "5.5",
+    "type": "practice",
+    "prompt": [
+      "在 $[-3,6]$ 使模糊分 $f(x)=x^2+2x$ 最小。標出第二輪沿用的點。",
+      "On $[-3,6]$ minimise blur $f(x)=x^2+2x$. Mark the reused probe in round two."
+    ],
+    "hint": [
+      "用完整比例計算，抄表時才捨入。",
+      "Use the full ratio and round only when transcribing the log."
+    ]
+  },
+  {
+    "id": "G5-7.6-P-02-b",
+    "parent": "G5-7.6-P-02",
+    "unit": "5.5",
+    "type": "practice",
+    "prompt": [
+      "在 $[-2,2]$ 使清晰分 $g(x)=-4x^2+3.2x+3$ 最大。比較中點位置偏差及分數損失。",
+      "On $[-2,2]$ maximise clarity $g(x)=-4x^2+3.2x+3$. Compare midpoint displacement with loss of points."
+    ],
+    "hint": [
+      "先把清晰分寫成常數減去一個平方項。",
+      "Express clarity as a constant minus a squared term."
+    ]
+  },
+  {
+    "id": "G5-7.6-P-03",
+    "parent": null,
+    "unit": "5.5",
+    "type": "open",
+    "prompt": [
+      "校慶 LED 板在亮起後 $x$ 秒顯示 $y$ 分。把六組習題數字當作模擬紀錄，依次為 (7,8)、(14,41)、(21,133)、(28,250)、(35,280)、(42,297)。對以下三個過原點模型分別選係數 $a$，使六個實際分與預測分之差的絕對值總和最小。列出各點預測和誤差，用搜尋核對，依同一準則選模型。若末次讀數改為 360 分會否改選？",
+      "At $x$ seconds after switch-on, an LED board displays $y$ points. Treat six exercise pairs as simulated readings (7,8), (14,41), (21,133), (28,250), (35,280), (42,297). For each of the following three models through the origin choose $a$ to minimise the sum of absolute differences between recorded and predicted scores. Report predictions and errors at every point, check by search and compare on this common criterion. Would replacing the last score by 360 change your choice?"
+    ],
+    "hint": [
+      "當係數穿過一個能準確預測某次讀數的值，該項就會改變增減方向。",
+      "As the coefficient crosses a value that predicts one observation exactly, that term reverses its direction of change."
+    ]
+  },
+  {
+    "id": "G5-7.6-P-03-a",
+    "parent": "G5-7.6-P-03",
+    "unit": "5.5",
+    "type": "practice",
+    "prompt": [
+      "若每秒增分固定，用 $y=ax$。推導各個折點及其權重。",
+      "Assume constant gain per second and use $y=ax$. Derive the breakpoints and their weights."
+    ],
+    "hint": [
+      "提取正數 $x$ 後，觀察絕對值內剩下的比值。",
+      "Factor out positive $x$ and inspect the ratio inside the absolute value."
+    ]
+  },
+  {
+    "id": "G5-7.6-P-03-b",
+    "parent": "G5-7.6-P-03",
+    "unit": "5.5",
+    "type": "practice",
+    "prompt": [
+      "若時間加倍時預測分變成四倍，用 $y=ax^2$ 擬合並解釋係數單位。",
+      "Fit $y=ax^2$ if doubling time quadruples the prediction. Explain the coefficient units."
+    ],
+    "hint": [
+      "同一個係數偏差對第 6 次與第 1 次預測各放大多少？",
+      "How much does a given coefficient error affect prediction six compared with prediction one?"
+    ]
+  },
+  {
+    "id": "G5-7.6-P-03-c",
+    "parent": "G5-7.6-P-03",
+    "unit": "5.5",
+    "type": "practice",
+    "prompt": [
+      "若時間加倍時預測分變成八倍，用 $y=ax^3$。核對哪一次讀數最能牽動擬合。",
+      "Use $y=ax^3$ if doubling time multiplies the prediction by eight. Check which reading carries the most weight."
+    ],
+    "hint": [
+      "先按每次剛好吻合的係數排列，再逐項累加權重。",
+      "Sort by the coefficient that fits each reading exactly, then accumulate weights."
+    ]
+  },
+  {
+    "id": "G5-7.6-P-04",
+    "parent": null,
+    "unit": "5.5",
+    "type": "practice",
+    "prompt": [
+      "小型校準板在 1、2、3 秒讀出 2、5、8 分。用 $y=cx^2$ 預測，$0\\le c\\le3$。把三項絕對偏差和依符號展開為分段直線，證明最佳係數並求最小偏差和。再用黃金分割法縮至闊度小於 0.2，比較中點與精確解。",
+      "A small calibration board reads 2, 5 and 8 points at 1, 2 and 3 seconds. Predict with $y=cx^2$ for $0\\le c\\le3$. Expand total absolute deviation by sign into straight segments, prove the optimal coefficient and give the minimum total. Use golden section search to a width below 0.2 and compare its midpoint with the exact result."
+    ],
+    "hint": [
+      "在係數軸標出三個誤差變號的位置，分段寫出斜率。",
+      "Mark where each error changes sign on the coefficient axis. Write down each segment's slope."
+    ]
+  },
+  {
+    "id": "G5-7.6-P-05",
+    "parent": null,
+    "unit": "5.5",
+    "type": "practice",
+    "prompt": [
+      "舞台組模擬兩段調光。旋鈕刻度 $0<x\\le1.5$ 時得分 $2+2x-x^2$，$1.5<x\\le4$ 時得分 $17/4-x$，零是關機，沒有評分。證明開機範圍內何處分數最高，求最高分。用黃金分割法從 0 和 4 之間試算，闊度小於 0.20 時停。這個停止規則能否保證位置誤差不超過 0.020？",
+      "The stage team simulates a two-mode dimmer. Settings $0<x\\le1.5$ score $2+2x-x^2$ and $1.5<x\\le4$ score $17/4-x$. Zero is off and has no score. Prove which active setting maximises the score and find that maximum. Probe between 0 and 4 by golden section search until the width is below 0.20. Does this stopping rule guarantee position error at most 0.020?"
+    ],
+    "hint": [
+      "比較兩段在接點的表達式，另查最大刻度。把末段闊度和中點的最壞距離分開。",
+      "Compare the formulas at the join and inspect the upper setting. Distinguish width from worst midpoint distance."
+    ]
+  },
+  {
+    "id": "G5-7.6-J-01",
+    "parent": null,
+    "unit": "5.5",
+    "type": "comprehensive",
+    "prompt": [
+      "校園攝影組想用六次試拍，在 0 至 13 厘米的滑軌上找出模糊分最低的位置。用 $F_0=F_1=1$ 和 $F_n=F_{n-1}+F_{n-2}$ 建立 Fibonacci 搜尋。以 $u=(x-4.3)^2$ 為模擬模糊分，再試跨過 6 厘米後額外加 2 分的版本。搜尋時只能比較已試分數，事後才用公式驗算。交短文及課堂短講。",
+      "The school photography team has six shots to find the least blur along a 0 to 13 cm rail. Develop Fibonacci search with $F_0=F_1=1$ and $F_n=F_{n-1}+F_{n-2}$. Simulate blur by $u=(x-4.3)^2$ and again with a two-point surcharge beyond 6 cm. Use only sampled score comparisons during search and the formula afterwards to check. Submit a paper and give a short class talk."
+    ],
+    "hint": [
+      "先畫 13 格紙帶，想想第一次比較後如何保留一個已拍的位置。",
+      "Draw a 13-unit strip. How can you keep an already sampled location after the first comparison?"
+    ]
+  },
+  {
+    "id": "G5-7.6-J-01-a",
+    "parent": "G5-7.6-J-01",
+    "unit": "5.5",
+    "type": "practice",
+    "prompt": [
+      "由遞推式重算至 $F_{16}$。一份抄錄在 233、377 後寫 510，檢查並修正。列表求前項除後項及其倒數，算至 $F_{30}$ 估計極限並解釋與黃金分割的關係。",
+      "Rebuild through $F_{16}$. A copy has 510 after 233 and 377. Check it and correct the sequence. Tabulate earlier over later and its reciprocal. Continue to $F_{30}$ to estimate the limits and explain their relation to golden section search."
+    ],
+    "hint": [
+      "把遞推式兩邊除以前一項，再看比值如何更新。",
+      "Divide the recurrence by the preceding term and see how the ratio updates."
+    ]
+  },
+  {
+    "id": "G5-7.6-J-01-b",
+    "parent": "G5-7.6-J-01",
+    "unit": "5.5",
+    "type": "open",
+    "prompt": [
+      "查找大學教材，註明出處和起始編號。用每個模型各六次評分，分別做 Fibonacci 搜尋和黃金分割搜尋。比較保留闊度與中點誤差，解釋重用試點、末輪試點重合的處理及何時可以有跳躍。準備短講並向同學展示一次刪段，讓同學判斷下一步。",
+      "Consult university sources and document their indexing. Give each method six evaluations per model. Compare Fibonacci and golden section search for retained width and midpoint error. Explain probe reuse, coincident final probes and when jumps are allowed. Prepare and deliver a short talk showing a deletion and inviting the class to choose the next step."
+    ],
+    "hint": [
+      "先看教材的數列從 0 還是 1 起算。用紙條標記已付費的試點。",
+      "Check whether the source sequence starts at 0 or 1. Mark the paid probes on paper."
+    ]
+  },
+  {
+    "id": "G5-7.6-J-02",
+    "parent": null,
+    "unit": "5.5",
+    "type": "comprehensive",
+    "prompt": [
+      "校園投影工作坊用模擬分數測試牛頓法能否找到最低分。把 $d$ 看作當前斜率，$h$ 是斜率的變化率。小移動 $s$ 後用 $f(x)+ds+hs^2/2$ 近似分數。從配方推出新點，逐步記錄。當 $|d|<0.01$ 或 $|s|<0.01$ 就停。另查無定義點、零分母和循環。交短文，區分停機、局部性質和整個可行域的結論。",
+      "The school projection workshop tests whether Newton's method finds minimum simulated scores. Let $d$ be the current slope and $h$ its rate of change. Approximate the score after a small move $s$ by $f(x)+ds+hs^2/2$. Derive the new point by completing a square and log each step. Stop if $|d|<0.01$ or $|s|<0.01$. Also check undefined points, zero denominators and cycles. Submit a paper distinguishing termination, local behaviour and conclusions on the full domain."
+    ],
+    "hint": [
+      "把小移動代入多項式展開。一次項係數是斜率，二次項係數的兩倍是斜率變化率。",
+      "Expand the polynomial after a small move. The linear coefficient is the slope and twice the quadratic coefficient is its rate of change."
+    ]
+  },
+  {
+    "id": "G5-7.6-J-02-a",
+    "parent": "G5-7.6-J-02",
+    "unit": "5.5",
+    "type": "practice",
+    "prompt": [
+      "在 $[-3,6]$ 上由 4 出發，對 $f(x)=x^2+2x$ 用牛頓法找最小值。用配方和端點驗算。",
+      "On $[-3,6]$ start at 4 and minimise $f(x)=x^2+2x$ with Newton's method. Check by a completed square and endpoints."
+    ],
+    "hint": [
+      "看清小移動的二次式與原式相差多少。",
+      "Check how much the quadratic in the move differs from the original formula."
+    ]
+  },
+  {
+    "id": "G5-7.6-J-02-b",
+    "parent": "G5-7.6-J-02",
+    "unit": "5.5",
+    "type": "practice",
+    "prompt": [
+      "由 0.4 出發。當 $x>0$ 用 $4x^3-3x^4$，當 $x<0$ 用 $4x^3+3x^4$。排除零，沒有其他界限。執行牛頓法並判斷能否求得全域最低分。若另加 $|x|\\le1.2$，結論如何？",
+      "Start at 0.4. For $x>0$ use $4x^3-3x^4$ and for $x<0$ use $4x^3+3x^4$. Exclude zero with no further bounds. Run Newton's method and decide whether a global minimum is attainable. What changes if $|x|\\le1.2$ is imposed?"
+    ],
+    "hint": [
+      "沿正方向試越來越大的數，並另查加限後的端點和內部候選。",
+      "Try larger and larger positive values. Separately inspect endpoints and interior candidates under the extra bound."
+    ]
+  },
+  {
+    "id": "G5-7.6-J-02-c",
+    "parent": "G5-7.6-J-02",
+    "unit": "5.5",
+    "type": "open",
+    "prompt": [
+      "沿用兩分支及容差，改由 0.6 起步。比較與 0.4 起步的行為，解釋能否信任小斜率或小步長。把另加的範圍改成 $0<|x|\\le2$，與 $0<|x|\\le1.2$ 比較。提出能檢查全域結果的做法。",
+      "Keep the two branches and tolerance, starting instead at 0.6. Compare with 0.4 and explain how much to trust small slopes or steps. Change the added range to $0<|x|\\le2$ and compare with $0<|x|\\le1.2$. Propose a way to check global results."
+    ],
+    "hint": [
+      "用分數計頭兩步。跨過零之後要重新選公式。",
+      "Compute the first two moves as fractions. Choose the formula again after crossing zero."
+    ]
+  }
+]
