@@ -1,0 +1,436 @@
+[
+  {
+    "id": "G5-11.1-P-01",
+    "parent": null,
+    "unit": "10.1",
+    "type": "practice",
+    "prompt": [
+      "新社團的活躍人數以連續量 $P(t)$ 表示，時間以週計。假設 $P'=rP(M-P)$，$r>0$，$P(t_0)=P_0$ 在 0 與容量 $M$ 之間。推導後用 $M=180,t_0=2,P_0=36,r=(\\ln 2)/360$ 核算。",
+      "A new society models its active membership as a continuous quantity $P(t)$ in weeks. Assume $P'=rP(M-P)$, $r>0$, with $P(t_0)=P_0$ between 0 and capacity $M$. After deriving the formulas check $M=180,t_0=2,P_0=36,r=(\\ln 2)/360$."
+    ],
+    "hint": [
+      "先用「已加入人數除以尚可加入人數」作新變量。",
+      "Start from the ratio of occupied to available places."
+    ]
+  },
+  {
+    "id": "G5-11.1-P-01-a",
+    "parent": "G5-11.1-P-01",
+    "unit": "10.1",
+    "type": "practice",
+    "prompt": [
+      "推導首次達到 $M/2$ 的時刻 $t_*$。若結果早於 $t_0$，如何解讀？",
+      "Derive the time $t_*$ at which the curve reaches $M/2$. How should a time before $t_0$ be read?"
+    ],
+    "hint": [
+      "半滿時，上述比值是多少？",
+      "What is the ratio when half full?"
+    ]
+  },
+  {
+    "id": "G5-11.1-P-01-b",
+    "parent": "G5-11.1-P-01",
+    "unit": "10.1",
+    "type": "practice",
+    "prompt": [
+      "改寫為以 $t_*$ 為中心的顯式函數，代入一組數值檢查初值。",
+      "Express the curve explicitly about $t_*$ and check the initial value numerically."
+    ],
+    "hint": [
+      "先把比值用指數表示，再交叉相乘。",
+      "Express the ratio as an exponential before cross multiplying."
+    ]
+  },
+  {
+    "id": "G5-11.1-P-01-c",
+    "parent": "G5-11.1-P-01",
+    "unit": "10.1",
+    "type": "practice",
+    "prompt": [
+      "由上式推出一條直線。說明縱軸的變換、斜率和截距，以及怎樣由直線讀出 $t_*$。",
+      "Derive a straight line from the last expression. Identify the transformed vertical axis, slope, intercept and how to read $t_*$."
+    ],
+    "hint": [
+      "橫軸仍用週數。求縱座標為零的位置。",
+      "Keep weeks on the horizontal axis and find where the ordinate is zero."
+    ]
+  },
+  {
+    "id": "G5-11.1-P-02",
+    "parent": null,
+    "unit": "10.1",
+    "type": "practice",
+    "prompt": [
+      "器材借用服務有 100 個長期名額，短期可超額。每週 $P'=0.002P(100-P)$。若 $P(0)=125$，求 $\\ln|P/(100-P)|=0.2t+C$ 的常數及相應的帶符號常數，畫出 $t\\ge0$ 的走勢。再與初值 75 的曲線比較增減、凹凸和極限。",
+      "A loan service has 100 long-term places but can temporarily exceed capacity. In weeks $P'=0.002P(100-P)$. For $P(0)=125$, find the constant in $\\ln|P/(100-P)|=0.2t+C$ and the corresponding signed constant. Sketch for $t\\ge0$. Compare monotonicity, curvature and limits with an initial 75."
+    ],
+    "hint": [
+      "去掉絕對值前，先判斷分母符號。",
+      "Check the denominator sign before removing the absolute value."
+    ]
+  },
+  {
+    "id": "G5-11.1-P-03",
+    "parent": null,
+    "unit": "10.1",
+    "type": "practice",
+    "prompt": [
+      "六學期的模擬圖書館活躍戶數依次為 90、163、280、410、515、505。設第一期 $t=0$。比較兩個容量假設，判斷固定容量模型能解釋多少變化。",
+      "Simulated active library accounts over six terms number 90, 163, 280, 410, 515 and 505. Start at $t=0$. Compare two proposed capacities and judge how much variation a fixed-capacity model explains."
+    ],
+    "hint": [
+      "畫點時保留最後一次回落。",
+      "Keep the final dip visible on the plot."
+    ]
+  },
+  {
+    "id": "G5-11.1-P-03-a",
+    "parent": "G5-11.1-P-03",
+    "unit": "10.1",
+    "type": "practice",
+    "prompt": [
+      "畫原數據，目測一個合理容量範圍。為何把容量定為已見最大值會令下一步失效？",
+      "Plot the observations and give a plausible capacity range by eye. Why would the observed maximum fail as the capacity in the next step?"
+    ],
+    "hint": [
+      "檢查最大觀測值處有沒有未佔用名額。",
+      "Check the spare places at the maximum observation."
+    ]
+  },
+  {
+    "id": "G5-11.1-P-03-b",
+    "parent": "G5-11.1-P-03",
+    "unit": "10.1",
+    "type": "practice",
+    "prompt": [
+      "分別設 $M=600$ 和 $M=550$。畫對數比，用最小二乘直線求 $rM$ 和 $t_*$，反算原尺度的平均絕對誤差。哪個假設較合適？末期有何疑點？",
+      "Try $M=600$ and $M=550$. Plot log ratios, estimate $rM$ and $t_*$ by least squares and compute mean absolute error back on the count scale. Which fits better? What is questionable near the end?"
+    ],
+    "hint": [
+      "以離均差的乘積和除以時間離均差平方和。",
+      "Divide the sum of centred cross-products by the sum of squared time deviations."
+    ]
+  },
+  {
+    "id": "G5-11.1-P-04",
+    "parent": null,
+    "unit": "10.1",
+    "type": "practice",
+    "prompt": [
+      "新圖書館在第 0、1、2 學期分別有 120、200、300 名登記讀者。站在第 2 期末，依三個等距觀測值的倒數差估計 $P'=rP(M-P)$ 的 $M,r,t_*$，並以訓練期平均每期增量作直線基準。先寫死第 3 至 7 期兩套預測，再開提示看留起的模擬紀錄。用 Python 比較平均絕對誤差和有符號偏差，並檢驗容量假設。",
+      "At terms 0, 1 and 2 a new library has 120, 200 and 300 registered readers. At the end of term 2 use differences of reciprocal counts at equal intervals to estimate $M,r,t_*$ in $P'=rP(M-P)$. Use the average training increment as a linear benchmark. Freeze both forecasts for terms 3 to 7 before opening the hint for held-out simulated records. In Python compare mean absolute errors and signed biases, then examine the capacity assumption."
+    ],
+    "hint": [
+      "只在寫好預測後打開。第 3 至 7 期依次為 410、492、560、630、702。誤差一律用預測減紀錄。",
+      "Open only after recording your predictions. Terms 3 to 7 give 410, 492, 560, 630 and 702. Use forecast minus record throughout."
+    ]
+  },
+  {
+    "id": "G5-11.1-P-05",
+    "parent": null,
+    "unit": "10.1",
+    "type": "open",
+    "prompt": [
+      "兩個分區共用一個讀書會。城區招募率較低、退出率較高，且每期有固定比例郊區成員轉到城區。有人斷言如此下去全會必定消失。用兩套符合描述的每期比率，建立可核對的兩區模型，分別展示支持與反駁的結果。轉區在總量中扮演甚麼角色？會收集甚麼來判斷？",
+      "A reading club has two branches. The urban branch recruits at a lower rate and loses members at a higher rate. A fixed fraction of suburban members transfers there each term. Someone concludes that the entire club must vanish. Build a two-branch model with two sets of admissible rates giving supporting and opposing outcomes. What role do transfers play in the total? What would you measure?"
+    ],
+    "hint": [
+      "把每項流量按期初人數計，分別寫兩式再相加。",
+      "Compute flows from opening membership. Write the two equations before adding them."
+    ]
+  },
+  {
+    "id": "G5-11.1-P-06",
+    "parent": null,
+    "unit": "10.1",
+    "type": "practice",
+    "prompt": [
+      "有 600 個固定名額的設計課逐步轉用新軟件。把已轉用名額 $X(t)$ 視為連續量，假設 $X'=kX(600-X)$，$k>0$。時間用日。所有數據均為模擬。",
+      "A design course with 600 fixed seats is switching to new software. Treat switched seats $X(t)$ as continuous and assume $X'=kX(600-X)$ with $k>0$. Time is in days. All records are simulated."
+    ],
+    "hint": [
+      "分清已轉用數、未轉用數及每天新增數。",
+      "Distinguish switched seats, remaining seats and switches per day."
+    ]
+  },
+  {
+    "id": "G5-11.1-P-06-a",
+    "parent": "G5-11.1-P-06",
+    "unit": "10.1",
+    "type": "practice",
+    "prompt": [
+      "列出兩個隱含假設。若校方統一推送更新或學生可復原舊版，各會改變哪一項？",
+      "Identify two hidden assumptions. Which would change with central updates or reversions to the older version?"
+    ],
+    "hint": [
+      "測試 $X=0$ 及 $X=600$ 時的預測。",
+      "Test predictions at $X=0$ and $X=600$."
+    ]
+  },
+  {
+    "id": "G5-11.1-P-06-b",
+    "parent": "G5-11.1-P-06",
+    "unit": "10.1",
+    "type": "practice",
+    "prompt": [
+      "以 $X$ 為橫軸畫 $X'$。標出零點、最大值和單位。",
+      "Plot $X'$ against $X$. Label the zeros, maximum and units."
+    ],
+    "hint": [
+      "把二次式配方。",
+      "Complete the square."
+    ]
+  },
+  {
+    "id": "G5-11.1-P-06-c",
+    "parent": "G5-11.1-P-06",
+    "unit": "10.1",
+    "type": "practice",
+    "prompt": [
+      "同軸比較 $X(0)=120$ 和 $X(0)=480$ 的走勢。分別在哪一段加速？",
+      "Compare trajectories starting at $X(0)=120$ and $X(0)=480$ on the same axes. When does each accelerate?"
+    ],
+    "hint": [
+      "結合速率圖和移動方向判斷斜率大小。",
+      "Use the rate graph and direction to track slope size."
+    ]
+  },
+  {
+    "id": "G5-11.1-P-06-d",
+    "parent": "G5-11.1-P-06",
+    "unit": "10.1",
+    "type": "practice",
+    "prompt": [
+      "對任意內部初值 $X(0)=x$ 求顯式解。代回導數及初值檢查。",
+      "For any interior $X(0)=x$, derive the explicit solution and check its derivative and initial value."
+    ],
+    "hint": [
+      "先拆開 $1/[X(600-X)]$。",
+      "Decompose $1/[X(600-X)]$ first."
+    ]
+  },
+  {
+    "id": "G5-11.1-P-06-e",
+    "parent": "G5-11.1-P-06",
+    "unit": "10.1",
+    "type": "practice",
+    "prompt": [
+      "求長期極限。初始時沒有名額轉用會怎樣？",
+      "Find the long-term limit. What if no seat has switched initially?"
+    ],
+    "hint": [
+      "分開看內部解和常數解。",
+      "Separate interior and constant solutions."
+    ]
+  },
+  {
+    "id": "G5-11.1-P-06-f",
+    "parent": "G5-11.1-P-06",
+    "unit": "10.1",
+    "type": "practice",
+    "prompt": [
+      "另一次試行在第 1、3、5 日的 $X$ 分別是 120、300、480。檢查對數比的符號及共線性。能否確定只有這個模型成立？",
+      "Another trial on days 1, 3 and 5 records $X$ of 120, 300 and 480. Test signs and collinearity of the log ratios. Does this establish a unique mechanism?"
+    ],
+    "hint": [
+      "在半滿前，比值在 0 和 1 之間。",
+      "Before halfway the ratio is between 0 and 1."
+    ]
+  },
+  {
+    "id": "G5-11.1-P-06-g",
+    "parent": "G5-11.1-P-06",
+    "unit": "10.1",
+    "type": "practice",
+    "prompt": [
+      "從上題紀錄反推 $k$ 和 $X(0)$。預測第 6 日的轉用數，報連續值和整數近似。",
+      "Infer $k$ and $X(0)$ from the last records. Predict day 6 and report the continuous and rounded counts."
+    ],
+    "hint": [
+      "用第 3 日作時間中心再回推。",
+      "Centre time on day 3 and work back."
+    ]
+  },
+  {
+    "id": "G5-11.1-P-07",
+    "parent": null,
+    "unit": "10.1",
+    "type": "practice",
+    "prompt": [
+      "創客社以等效活躍人數 $x$ 衡量運作規模。時間以月計，模型為 $x'=k(M-x)(x-m)$，$m=20$，$M=80$，$k=0.005$。到達零後活動停止，除非外部重啟。用 Python 核對。",
+      "A makerspace club measures activity in equivalent active members $x$. In months the model is $x'=k(M-x)(x-m)$ with $m=20$, $M=80$ and $k=0.005$. Stop at zero unless restarted externally. Check with Python."
+    ],
+    "hint": [
+      "先在數線標出兩個門檻和停止邊界。",
+      "Mark both thresholds and the stopping boundary on a number line."
+    ]
+  },
+  {
+    "id": "G5-11.1-P-07-a",
+    "parent": "G5-11.1-P-07",
+    "unit": "10.1",
+    "type": "practice",
+    "prompt": [
+      "解釋兩個因子、參數單位和每個區間的變化方向。哪些平衡穩定？",
+      "Explain both factors, parameter units and directions in each interval. Which equilibria are stable?"
+    ],
+    "hint": [
+      "對正狀態，分開看兩因子正負。",
+      "For positive states examine each factor’s sign."
+    ]
+  },
+  {
+    "id": "G5-11.1-P-07-b",
+    "parent": "G5-11.1-P-07",
+    "unit": "10.1",
+    "type": "practice",
+    "prompt": [
+      "畫 $x'$ 對 $x$ 的圖，再畫初值 10、40、100 的 $x(t)$。最小初值何時首次停止？",
+      "Plot $x'$ against $x$, then plot $x(t)$ for starts of 10, 40 and 100. When does the smallest start first stop?"
+    ],
+    "hint": [
+      "令新變量為 $x-m$，並在首次碰零時截斷。",
+      "Use $x-m$ as a new variable and truncate at the first zero."
+    ]
+  },
+  {
+    "id": "G5-11.1-P-07-c",
+    "parent": "G5-11.1-P-07",
+    "unit": "10.1",
+    "type": "practice",
+    "prompt": [
+      "對 $m<x(0)<M$ 分離變量，寫出 $x(t)$ 並證明長期極限。",
+      "Separate variables for $m<x(0)<M$, give $x(t)$ and prove the limit."
+    ],
+    "hint": [
+      "求 $(x-m)/(M-x)$ 隨時間的關係。",
+      "Track the ratio $(x-m)/(M-x)$ over time."
+    ]
+  },
+  {
+    "id": "G5-11.1-P-07-d",
+    "parent": "G5-11.1-P-07",
+    "unit": "10.1",
+    "type": "practice",
+    "prompt": [
+      "若兩個門檻及 $k$ 都未知，怎樣估計並驗證？以模擬短期斜率 $(x,x')=(10,-3.5),(40,4),(100,-8)$ 示範，並比較單一容量模型。",
+      "How could both thresholds and $k$ be estimated and validated? Demonstrate with synthetic local slopes $(x,x')=(10,-3.5),(40,4),(100,-8)$ and compare a single-cap model."
+    ],
+    "hint": [
+      "先擬合二次式，再問哪兩個根有實際意義。",
+      "Fit a quadratic and interpret its roots."
+    ]
+  },
+  {
+    "id": "G5-11.1-P-07-e",
+    "parent": "G5-11.1-P-07",
+    "unit": "10.1",
+    "type": "practice",
+    "prompt": [
+      "現有 40 個等效成員。若只調走一次，並假設 $m$ 可能介乎 18 至 24，最多可調走多少整數成員而仍能自行回升？比較定期調任的風險。",
+      "There are now 40 equivalent members. If $m$ may lie between 18 and 24, how many whole members can leave once while still allowing recovery? Compare the risk of recurring transfers."
+    ],
+    "hint": [
+      "檢查每一個可能的門檻，分清持平和回升。",
+      "Check all possible thresholds and distinguish constancy from recovery."
+    ]
+  },
+  {
+    "id": "G5-11.1-P-08",
+    "parent": null,
+    "unit": "10.1",
+    "type": "practice",
+    "prompt": [
+      "校園展覽有 300 個合資格班級單位。已知展期資訊的等效單位 $X$ 只增不減，且 $X'=X(300-X)/600$，時間以日計。開始時有 75 個單位知悉。",
+      "A campus exhibition has 300 eligible class units. The equivalent count $X$ aware of its dates cannot decrease and obeys $X'=X(300-X)/600$ in days. Initially 75 units are aware."
+    ],
+    "hint": [
+      "把知悉和未知單位分成兩組。",
+      "Divide units into informed and uninformed groups."
+    ]
+  },
+  {
+    "id": "G5-11.1-P-08-a",
+    "parent": "G5-11.1-P-08",
+    "unit": "10.1",
+    "type": "practice",
+    "prompt": [
+      "推導 $X(t)$，指出曲線形狀。",
+      "Derive $X(t)$ and describe the curve."
+    ],
+    "hint": [
+      "先對已知與未知之比取對數。",
+      "Take the log of the informed to uninformed ratio."
+    ]
+  },
+  {
+    "id": "G5-11.1-P-08-b",
+    "parent": "G5-11.1-P-08",
+    "unit": "10.1",
+    "type": "practice",
+    "prompt": [
+      "求新增最快的時間和速率。如果起點已是 225 個單位，未來最大速率在哪裏出現？",
+      "Find the peak time and rate. If 225 units know initially, when is the future maximum?"
+    ],
+    "hint": [
+      "先按狀態找最大值，再檢查該狀態是否會到達。",
+      "Maximise over states before testing reachability."
+    ]
+  },
+  {
+    "id": "G5-11.1-P-08-c",
+    "parent": "G5-11.1-P-08",
+    "unit": "10.1",
+    "type": "practice",
+    "prompt": [
+      "長期有多少單位知悉？若起點為零，結論相同嗎？",
+      "How many units eventually know? Does the conclusion persist from a zero start?"
+    ],
+    "hint": [
+      "由原方程檢查常數解。",
+      "Check constant solutions in the original equation."
+    ]
+  },
+  {
+    "id": "G5-11.1-J-01",
+    "parent": null,
+    "unit": "10.1",
+    "type": "comprehensive",
+    "prompt": [
+      "印刷室以工時 $L$、機時 $K$ 製作展板，產出 $Q$ 用等效張數。假設兩種邊際產出各與該投入的平均產出成正比，任一投入趨零而另一固定時產出趨零。從假設推導冪函數，再以模擬 $(L,K,Q)$ 為 $(4,1,8),(4,16,16),(16,1,16),(16,16,32)$ 作對數最小二乘，用留起的 $(9,16,25)$ 檢驗。每張收入 1，每機時成本 1，每工時成本先取 1 再取 1.25，兩投入各介乎 0 至 16。求連續及整數利潤最大方案，與在 $(4,16)$ 校準的 $c\\sqrt{LK}$ 比較。提交雙語報告、圖、Python 及假設敏感度。",
+      "A print room uses labour hours $L$ and machine hours $K$ for equivalent output $Q$. Each marginal product is proportional to the corresponding average product. Output vanishes as either input tends to zero with the other fixed. Derive the power law. Fit log least squares to simulated $(L,K,Q)$ of $(4,1,8),(4,16,16),(16,1,16),(16,16,32)$. Check the held-out $(9,16,25)$. Revenue is 1 per board and machine cost is 1 per hour. Labour costs 1 then 1.25 per hour. Each input ranges from 0 to 16. Maximise profit continuously and over integer hours. Compare with $c\\sqrt{LK}$ calibrated at $(4,16)$. Submit a bilingual report, plot, Python and sensitivity analysis."
+    ],
+    "hint": [
+      "取對數後先固定一個投入再改另一個。比較利潤時，也要檢查停工選項。",
+      "After taking logs, hold one input fixed and vary the other. Include shutdown in the profit comparison."
+    ]
+  },
+  {
+    "id": "G5-11.1-J-02",
+    "parent": null,
+    "unit": "10.1",
+    "type": "comprehensive",
+    "prompt": [
+      "100 所模擬學校逐年採納開放教材政策。年末累計數從第 0 年依次為 20、32、48、67、82、93、98。以首段增量校準兩種有限差分模型，分別假設未採納者下一年採納的比例是常數，或與已採納百分比成正比。將第二式展開為一次項加二次項，解釋平衡點和單調條件。證明預測不會越過總數，固定首段參數遞推全部後段，按平均絕對誤差比較。把同儕模型中乘以已採納比例的係數上下調 0.10，總校數維持不變，評估首次達到 90 所的年份及政策解釋的限制。附雙語報告、Python、圖及可反駁的解釋。",
+      "Among 100 simulated schools the cumulative numbers adopting an open-resource policy each year from year 0 are 20, 32, 48, 67, 82, 93 and 98. Fit two finite difference models using only the first increment. The share of remaining schools adopting next year is either constant or proportional to the fraction already adopting. Expand the second model into linear and quadratic terms. Explain equilibria and monotonicity. Prove forecasts stay within bounds, recurse through the holdout without refitting and compare mean absolute errors. Vary the coefficient multiplying the fraction already adopting by plus or minus 0.10, keeping the ceiling fixed. Evaluate the first year reaching 90 schools and limits on policy interpretation. Submit a bilingual report, Python, plot and a falsifiable explanation."
+    ],
+    "hint": [
+      "把年度新增數除以年初仍未採納的數量。分清已採納比例和新增比例。",
+      "Divide each increment by the opening number still eligible. Distinguish penetration from the adoption rate among remaining schools."
+    ]
+  },
+  {
+    "id": "G5-11.1-J-03",
+    "parent": null,
+    "unit": "10.1",
+    "type": "comprehensive",
+    "prompt": [
+      "服務站每期留下半數等效服務員，再補 12 人，初有 10 人。另設資助額 $A_n$ 以千元計，$A_0=10,A_1=24$，$A_{n+2}=1.1A_{n+1}-0.3A_n+8$。用待定係數找兩個非齊次遞推的通項、穩定性及首 6 期結果。另設同樣初始兩值和長期值的一階仿射資助模型，對照第 2 至 6 期模擬紀錄 31、35、37、38、39，比較平均絕對誤差。若固定資助項從 8 降至 7，維持兩個初值，長期能否達到 38 千元？交雙語報告、圖、Python 和模型限制。",
+      "A service centre retains half its effective volunteers and adds 12 each term, starting with 10. Its separate grant $A_n$ in thousands starts at $A_0=10,A_1=24$ and follows $A_{n+2}=1.1A_{n+1}-0.3A_n+8$. Use undetermined coefficients to derive both nonhomogeneous solutions, stability and the first 6 terms after the start. Fit a first-order affine grant alternative matching both initial values and the same limit. Compare mean absolute errors on simulated terms 2 to 6 of 31, 35, 37, 38 and 39. If the fixed grant term falls from 8 to 7 with initial values unchanged, can the long-run grant reach 38 thousand? Submit a bilingual report, plot, Python and limitations."
+    ],
+    "hint": [
+      "先試常數特解。扣除它後，考慮幾何序列能否滿足剩餘關係。",
+      "Try a constant particular solution. After subtracting it, test geometric sequences in the remaining relation."
+    ]
+  }
+]

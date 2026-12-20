@@ -1,0 +1,226 @@
+[
+  {
+    "id": "G5-11.3-P-01",
+    "parent": null,
+    "unit": "10.1",
+    "type": "practice",
+    "prompt": [
+      "一部虛構小車在平直螢幕軌道上做等減速度運動，直至停下。用 w 表示開始減速時的速率（厘米每秒），d 是從這刻起的距離（厘米），不計等候指令的路程。用手算與 Python 比較兩種估計減速度 k 的方法。",
+      "A virtual cart slows uniformly to rest on a straight screen track. Let w be the speed at the onset of braking in cm/s and d the distance in cm from then on. Exclude travel while waiting for a command. Use hand calculations and Python to compare two estimates of deceleration k."
+    ],
+    "hint": [
+      "在速度與時間圖上標出停止時間，再解釋圖形的面積。",
+      "Mark the stopping time on a speed versus time plot and interpret the area."
+    ]
+  },
+  {
+    "id": "G5-11.3-P-01-a",
+    "parent": "G5-11.3-P-01",
+    "unit": "10.1",
+    "type": "practice",
+    "prompt": [
+      "設減速期間速率每秒下降 k 厘米每秒。推導 d 與 w 的關係。舊模型把初速 u 記作毫米每秒，給 d=0.00125u²。改用 w 後求 k，並標明係數單位。",
+      "Speed drops by k cm/s each second during braking. Derive d as a function of w. A previous model uses u in mm/s and gives d=0.00125u². Convert to w, determine k and label the coefficient units."
+    ],
+    "hint": [
+      "先把速度單位換好才平方，寫出停止時速率為零的條件。",
+      "Convert the speed before squaring and set the terminal speed to zero."
+    ]
+  },
+  {
+    "id": "G5-11.3-P-01-b",
+    "parent": "G5-11.3-P-01",
+    "unit": "10.1",
+    "type": "practice",
+    "prompt": [
+      "另一批模擬的 u 依次為 20、40、60、80、100 毫米每秒，相應 d 平均值為 0.55、1.90、4.70、7.80、12.60 厘米。畫 d 對 w²/2 的圖，以過原點的最小平方直線估算 1/k 和 k。列出最大絕對殘差，與 a 比較並指出資料限制。",
+      "In a separate simulation u equals 20, 40, 60, 80, 100 mm/s with mean d of 0.55, 1.90, 4.70, 7.80, 12.60 cm respectively. Plot d against w²/2 and fit a least squares line through the origin to estimate 1/k and k. Report the largest absolute residual, compare with a and identify a data limitation."
+    ],
+    "hint": [
+      "先檢查橫坐標的單位，殘差用觀測平均值減預測值。",
+      "Check the horizontal units and subtract each prediction from the corresponding observed mean."
+    ]
+  },
+  {
+    "id": "G5-11.3-P-02",
+    "parent": null,
+    "unit": "10.1",
+    "type": "practice",
+    "prompt": [
+      "在虛構遊戲裏，小車沿無摩擦直軌移動，連續向後送出標記。小車和車上物品總質量為 m，向前速度為 v，標記相對車向後的速率固定為 c。所有量以一致的遊戲單位表示，忽略外力。用簡短推導及 Python 重算，評估能否達到另一個環形關卡的指定速度。",
+      "In a fictional game a cart moves on a frictionless line and continuously releases markers backwards. The mass m includes everything aboard. Its forward velocity is v and the relative backward release speed c is constant. Use consistent game units and neglect external forces. Derive the speed, check it with Python and assess a separate circular level."
+    ],
+    "hint": [
+      "把車和剛離車的標記合在一起，選向前為正方向。",
+      "Include the cart and newly released markers in one system and take forward as positive."
+    ]
+  },
+  {
+    "id": "G5-11.3-P-02-a",
+    "parent": "G5-11.3-P-02",
+    "unit": "10.1",
+    "type": "practice",
+    "prompt": [
+      "短時內有正質量 Δq 離開，車速變為 v+Δv。以原來的車速為相對速度基準，寫出標記在地面座標中的速度。用總動量守恆推導速率變化和質量變化的微分關係，交代略去的項。",
+      "A positive mass Δq leaves in a short time and the cart velocity becomes v+Δv. Using the original cart velocity as the reference for release, give the marker velocity in ground coordinates. Derive the differential relation between speed and mass by momentum conservation and identify the neglected term."
+    ],
+    "hint": [
+      "Δq 是正數，車上質量的變化卻是負數。",
+      "The amount released is positive but the change in mass aboard is negative."
+    ]
+  },
+  {
+    "id": "G5-11.3-P-02-b",
+    "parent": "G5-11.3-P-02",
+    "unit": "10.1",
+    "type": "practice",
+    "prompt": [
+      "初始靜止。車和可釋放標記的起始質量為 M，另有全程保留的展品 P。分離變量並求速度隨 m 的公式，說明為何對數內須用比值。",
+      "The cart starts at rest. Its initial mass including releasable markers is M, plus an exhibit P retained throughout. Separate variables, find speed as a function of m and explain the ratio inside the logarithm."
+    ],
+    "hint": [
+      "把積分上下限寫成起始質量和當前質量。",
+      "Write the integration limits using initial and current masses."
+    ]
+  },
+  {
+    "id": "G5-11.3-P-02-c",
+    "parent": "G5-11.3-P-02",
+    "unit": "10.1",
+    "type": "practice",
+    "prompt": [
+      "M 中只有比例 ε 的質量可釋放，0<ε<1。設 β=P/M。寫出釋放完畢的速度，只保留 c、ε、β，並用一個極限情況核對。",
+      "Only a fraction ε of M can be released, with 0<ε<1. Set β=P/M. Express the final speed using only c, ε and β, then check a limiting case."
+    ],
+    "hint": [
+      "先區分最終總質量與釋放質量。",
+      "Distinguish final mass aboard from mass released."
+    ]
+  },
+  {
+    "id": "G5-11.3-P-02-d",
+    "parent": "G5-11.3-P-02",
+    "unit": "10.1",
+    "type": "practice",
+    "prompt": [
+      "取 M=5、P=1、ε=0.6、c=2。給出最後速度並用等質量小步的動量更新作數值核對。",
+      "Take M=5, P=1, ε=0.6 and c=2. Evaluate the final speed and check it numerically using momentum updates for equal mass steps."
+    ],
+    "hint": [
+      "把步數加倍，記下與連續模型的差距。",
+      "Double the step count and record the discrepancy from the continuous model."
+    ]
+  },
+  {
+    "id": "G5-11.3-P-02-e",
+    "parent": "G5-11.3-P-02",
+    "unit": "10.1",
+    "type": "practice",
+    "prompt": [
+      "另一個關卡要求小車以固定速率沿半徑 r=4 的圓走。遊戲規則給向心加速度 μ/r²，μ=12，而圓周運動需要 v²/r。求所需速率，與 d 比較。此比較能證明直軌和圓軌可以接合嗎？",
+      "Another level requires constant speed around a circle of radius r=4. Its game rule gives inward acceleration μ/r² with μ=12. Circular motion requires v²/r. Find the required speed, compare with d and discuss whether this proves the two tracks can be connected."
+    ],
+    "hint": [
+      "先在圓軌本身比較兩個加速度。",
+      "Equate the two accelerations in the circular level first."
+    ]
+  },
+  {
+    "id": "G5-11.3-P-03",
+    "parent": null,
+    "unit": "10.1",
+    "type": "practice",
+    "prompt": [
+      "校刊的數碼存檔量 A 每年以當時存量的 4% 連續增加。另一份從不刪除的註釋檔 B，每年新增量按當時 A 的 5% 連續累積。兩者同以 MB 計，起始 A=80、B=20。使用這組虛構資料，交推導和可重跑的 Python 檢查。",
+      "A magazine archive A grows continuously at 4% per year. A separate annotation archive B has no deletions and accumulates continuously at 5% of current A per year. Both use MB, initially A=80 and B=20. Give a derivation and reproducible Python check for these fictional data."
+    ],
+    "hint": [
+      "留意兩條增長規則各自使用哪個基數。",
+      "Check which stock determines each rate."
+    ]
+  },
+  {
+    "id": "G5-11.3-P-03-a",
+    "parent": "G5-11.3-P-03",
+    "unit": "10.1",
+    "type": "practice",
+    "prompt": [
+      "寫兩條微分方程及初值，標出增長率和導數單位。",
+      "Write the two differential equations and initial conditions. Label units for the rates and derivatives."
+    ],
+    "hint": [
+      "把每年的百分數寫成小數。",
+      "Convert annual percentages to decimals."
+    ]
+  },
+  {
+    "id": "G5-11.3-P-03-b",
+    "parent": "G5-11.3-P-03",
+    "unit": "10.1",
+    "type": "practice",
+    "prompt": [
+      "求兩條存量曲線，代回方程核對，另報第 10 年的數值。",
+      "Solve for both stocks, check by substitution and report the values at year 10."
+    ],
+    "hint": [
+      "先求可獨立演化的存量，再累積第二條曲線。",
+      "Solve the autonomous stock first, then accumulate the second."
+    ]
+  },
+  {
+    "id": "G5-11.3-P-03-c",
+    "parent": "G5-11.3-P-03",
+    "unit": "10.1",
+    "type": "practice",
+    "prompt": [
+      "由 B/A 判斷 B 會否超過 A。給出相等時刻和首個 B>A 的整數年。若把兩個百分率換成正數 r、k，且起始 B<A，越過的判準是甚麼？",
+      "Use B/A to decide whether B will exceed A. Find the time of equality and the first whole year with B>A. With positive rates r and k replacing the original percentages and B<A initially, what is the crossing criterion?"
+    ],
+    "hint": [
+      "區分有限時間達到和無限接近。",
+      "Distinguish reaching a value in finite time from approaching it indefinitely."
+    ]
+  },
+  {
+    "id": "G5-11.3-J-01",
+    "parent": null,
+    "unit": "10.1",
+    "type": "comprehensive",
+    "prompt": [
+      "校展的虛擬畫板每分鐘自動清除一部分顏料。時間 t=0、1、2、3、4 分鐘，畫面剩餘量依次為 12、8、6、4.8、4 格，可有小數。以最初兩點校準三種清除速率，分別與餘量的 0、1、2 次方成正比。用後三點測試，推導餘量減半時間，並檢查最後一次讀值增加 0.3 格後結論會否改變。提交中英報告、數據、圖及可重跑 Python。",
+      "A virtual mural fades automatically. At t=0, 1, 2, 3, 4 minutes its remaining amount is 12, 8, 6, 4.8, 4 tiles, allowing fractions. Calibrate three removal rates proportional to powers 0, 1 and 2 of the amount using the first two points. Test on the last three, derive halving times and assess a 0.3 tile increase in the last observation. Submit a bilingual report, data, a plot and reproducible Python."
+    ],
+    "hint": [
+      "用同一批測試時刻比較原單位的預測誤差，餘量不能小於零。",
+      "Compare errors on the same test times in tile units and keep amounts nonnegative."
+    ]
+  },
+  {
+    "id": "G5-11.3-J-02",
+    "parent": null,
+    "unit": "10.1",
+    "type": "comprehensive",
+    "prompt": [
+      "校展動畫有 80 點亮度，起初全在等候區 A。亮度從 A 單向流到展示區 B，再流到已熄區 C，速率各與來源存量成正比。每分鐘係數為 α=ln 2 和 β=ln 4。求各區曲線、B 的峰值與長期比率 B/A。比較 β=α 和 β=10α，區分近似流量平衡、固定比例與靜止。提交中英報告、守恆圖、數據和可重跑 Python。",
+      "A school animation starts with 80 brightness points in a waiting zone A. They pass to a display B and then to an unlit zone C. Each flow is proportional to its source, with rates α=ln 2 and β=ln 4 per minute. Find all curves, peak B and long-run B/A. Compare β=α and β=10α and distinguish near balance of flows, a constant ratio and a stationary state. Submit a bilingual report, conservation plot, data and reproducible Python."
+    ],
+    "hint": [
+      "總亮度點數守恆。兩個速率相等時須另求解或取極限。",
+      "Total points are conserved. Handle equal rates separately or take a limit."
+    ]
+  },
+  {
+    "id": "G5-11.3-J-03",
+    "parent": null,
+    "unit": "10.1",
+    "type": "comprehensive",
+    "prompt": [
+      "虛擬畫筆車前後軸距 2 格，後軸中心每秒前進 1 格。控制盤左轉為正，前輪偏角是盤角的四分之一。由向東開始，依次以盤角 120°、0°、−120° 行走 2、1、2 秒。假設純滾動，從幾何推導航向角隨時間的變化。比較精確模型與小角近似，再把各非零盤角的絕對值減半。用圖及誤差建議何時可容許 1° 的最大航向偏差。提交中英報告、數據和可重跑 Python。",
+      "A virtual drawing cart has a wheelbase of 2 tiles and its rear centre moves at 1 tile/s. Positive control angles turn left. The front wheel angle is a quarter of the control angle. Starting east, drive at control angles 120°, 0°, −120° for 2, 1, 2 seconds respectively. Assume pure rolling and derive heading over time from geometry. Compare the exact and small-angle models, then halve each nonzero control magnitude. Use a graph and errors to decide which schedule meets a 1° maximum heading tolerance. Submit a bilingual report, data and reproducible Python."
+    ],
+    "hint": [
+      "找出兩軸法線的交點。先算弧度，再轉成度數。檢查途中誤差。",
+      "Intersect the normals to the two rolling directions. Work in radians, then degrees. Check errors along the way."
+    ]
+  }
+]

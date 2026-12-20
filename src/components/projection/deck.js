@@ -1,6 +1,7 @@
 import diagrams from './index.mjs'
 import { dispatchLab } from './network.js'
 import { strategyBoard } from './strategy.js'
+import { dynamicsRoom } from './dynamics.js'
 import { cooperationBoard } from './cooperate.js'
 import { decisionLab } from './decisions.js'
 
@@ -13,6 +14,7 @@ export function classroom(root, go) {
  const demo=diagrams[root.dataset.unit]
  if(get('#dispatch')) dispatchLab(root,()=>stop())
  if(get('#strategy-room')) strategyBoard(root,()=>stop())
+ if(get('#dynamics')) dynamicsRoom(root,()=>stop())
  if(get('#cooperate')) cooperationBoard(root,()=>stop())
  if(get('#decisions')) decisionLab(root,()=>stop())
  const first=slides.findIndex(s=>s.dataset.key==='0')
@@ -172,7 +174,7 @@ export function classroom(root, go) {
  new ResizeObserver(paint).observe(board)
  document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()})
  document.addEventListener('keydown',e=>{
-   if(document.querySelector('#dispatch[open],#decisions[open],#strategy-room[open],#cooperate[open]'))return
+   if(document.querySelector('#dispatch[open],#decisions[open],#strategy-room[open],#cooperate[open],#dynamics[open]'))return
    if(root.hidden||e.ctrlKey||e.altKey||e.metaKey||/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))return
    if(e.key.toLowerCase()==='p')pen.click()
    if(e.key.toLowerCase()==='r'&&!figure.hidden)start(true)

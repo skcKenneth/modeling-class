@@ -18,6 +18,7 @@ PALETTES = {
     '7': ('霧藍青瓷', ['mist_porcelain'], ['#4F6D8A', '#6B9B8F']),
     '8': ('靛紫冰橙 × 勃艮第灰', ['indigo_orange', 'burgundy_gray'], ['#C0895D', '#713E50']),
     '9': ('薄荷淺海藍', ['mint_sea'], ['#7C9B8F', '#7E98AB']),
+    '10': ('月白莓霧', ['moonberry_mist'], ['#9C7188', '#7B9AA3']),
     '11': ('霧藍青瓷 × 紫煙薄荷', ['mist_porcelain', 'violet_mint'], ['#6B9B8F', '#8F80AE'])
 }
 
@@ -50,7 +51,7 @@ def build(uid, unit, heading, title, write_lesson):
     doc.metadata.modeling = dict(kind='tutorial', exercise=uid, unit=unit, palettes=palettes, swatches=swatches)
 
     def md(key, zh, en, section=None):
-        if key == 'exercise' and uid.startswith(('G5-7.', 'G5-8.', 'G5-9.', 'G5-10.')):
+        if key == 'exercise' and uid.startswith('G5-') and int(uid.split('-')[1].split('.')[0]) >= 7:
             zh += ' 下方的 def 用來定義函數。pass 只是留空，請換成自己的步驟，保留行首縮排。寫完後另開一格呼叫函數驗算。'
             en += ' Below, def defines a function. Replace each pass placeholder with your steps, keeping the indentation. Call the function in a new cell to test it.'
         assert re.search('[一-鿿]', zh) and re.search('[a-zA-Z]', en)
@@ -79,7 +80,7 @@ def build(uid, unit, heading, title, write_lesson):
 
     write_lesson(md, code)
     # Keep the independent task usable after extracting the notebook by itself.
-    if uid.startswith(('G5-5.', 'G5-6.', 'G5-7.', 'G5-8.', 'G5-9.', 'G5-10.')):
+    if uid.startswith('G5-') and int(uid.split('-')[1].split('.')[0]) >= 5:
         section = uid.split('-')[1]
         bank = ROOT / 'src/data/practice' / f'G-{section}.json'
         rows = json.loads(bank.read_text(encoding='utf-8'))
@@ -102,6 +103,9 @@ def build(uid, unit, heading, title, write_lesson):
                     content.append('**'+ref['id']+'**')
                     content.extend(ref['prompt'])
         doc.cells.insert(index, nb.v4.new_markdown_cell('\n\n'.join(content), id='full-task'))
+        if uid == 'G5-11.1-P-04':
+            md('observed-rows', *task[0]['hint'])
+            doc.cells.insert(index + 1, doc.cells.pop())
     ids = {c.id for c in doc.cells}
     assert len(ids) == len(doc.cells)
     assert {'intro', 'inputs', 'plot-work', 'trial-work', 'report', 'source'} <= ids
@@ -6605,7 +6609,379 @@ plt.close(fig)''')
                "Submit the feasible set, an exact optimality proof, lottery weights and a comparison after changing the fallback.")
 
 
+def reservefit(md, code):
+    md("intro", "學校借用平台每隔一週記錄登記量。第 0、1 週有 50、80 人。第 2 週數據可能需要更正。",
+       "A school platform records weekly totals. Weeks 0 and 1 have 50 and 80 sign-ups. The week 2 count may need revision.")
+    md("hook", "只看三個數字，你覺得還可以用同樣速度增加多久？先寫下一個飽和值。",
+       "How long could those gains continue? Write a possible saturation level before fitting.",
+       "## 1　先預測 · Predict")
+    code('prediction','''my_prediction = ""''')
+    md("explore", "把 latest 改成 125、110、120。列表 inv 記錄每期人數的倒數。索引 0 表示第一項。",
+       "Try latest values of 125, 110 and 120. The list inv holds reciprocal counts. Index 0 means the first entry.",
+       "## 2　探索 · Explore")
+    code('inputs','''latest = 125
+if latest not in (125, 110, 120):
+    raise ValueError("使用建議數值。Try 125, 110, 120.")
+counts = [50, 80, latest]
+inv = [1 / n for n in counts]
+print(inv)''')
+    md("theory", "假設每週倒數 z 滿足 z 的新值等於 q 倍舊值加常數 b。相鄰兩個改變量相除就能求 q。據此推算下一週。",
+       "Suppose each reciprocal z becomes q times the old value plus b. Divide successive changes to get q. Use the fitted rule to predict one more week.",
+       "## 3　模型 · Model")
+    code('model','''q = (inv[2] - inv[1]) / (inv[1] - inv[0])
+b = inv[1] - q * inv[0]
+assert 0 < q < 1 and b > 0
+ceiling = (1 - q) / b
+prediction = 1 / (q * inv[2] + b)
+print(ceiling, prediction)''')
+    md("proof", "若 0 < q < 1，倒數趨向固定值 b/(1−q)。把它再取倒數才得到人數上限。固定值若不為正，就不能宣稱有有限正容量。",
+       "For 0 < q < 1 the reciprocal tends to b/(1−q). Invert that fixed point to obtain the ceiling. A nonpositive fixed point gives no finite positive capacity.",
+       "## 4　簡證 · Justify")
+    code('check','''assert abs((q * inv[1] + b) * latest - 1) < 1e-9
+observed = 170
+print(round(prediction - observed, 4))''')
+    md("plot", "藍色叉號到第 3 週才觀測到。比較三次預測，哪一種量對資料更正敏感，下一週預測還是長期容量？",
+       "The cross is observed only in week 3. Compare forecasts. Which is more sensitive to revisions, the next count or the long-run ceiling?",
+       "## 5　讀圖 · Read the plot")
+    code('plot-work','''fig, ax = plt.subplots(figsize=(7.4, 3.7), dpi=125, layout="constrained")
+ax.plot([0,1,2], counts, "o-", color=ink, label="Fit data")
+ax.plot([2,3], [latest, prediction], "o--", color=ink, label="Forecast")
+ax.scatter(3, observed, c=accent, marker="x", s=110, label="Holdout")
+ax.set(xlabel="Week", ylabel="Sign-ups", xticks=range(4))
+ax.legend(frameon=False)
+plt.show()
+plt.close(fig)''')
+    md("exercise", "回到獨立題，記下校準截止期，再比較五次保留觀測。不要用後期數字更改早期預測。",
+       "Return to the task. Record the cutoff, then evaluate the five held-out observations without refitting the earlier forecast.",
+       "## 6　獨立練習 · Apply")
+    code('trial-work','''def forecast(history, horizon):
+    pass''')
+    fit_report(md, code, "G5-11.1-P-04", "11.1", "說明截止時間、假設、預測誤差和容量估算是否穩定。",
+               "Report the cutoff, assumptions, forecast errors and stability of the ceiling.")
+
+
+def lowerbarrier(md, code):
+    md("intro", "讀書會用連續量 x 表示每期活躍程度。低於 12 時，願意留下的人越來越少。模型只描述 x 非負的時段。",
+       "A reading group uses a continuous activity index x. Below 12, participation fades. The model is defined only for nonnegative activity.")
+    md("hook", "從 6 出發，曲線會慢慢靠近零，還是有限時間便到零？",
+       "Starting at 6, does the curve approach zero gradually or reach it in finite time?",
+       "## 1　先預測 · Predict")
+    code('prediction','''my_prediction = ""''')
+    md("explore", "依次把 start 設為 6、12、18。函數 rate(x) 回傳當下每月的改變速度。",
+       "Set start to 6, 12 and 18. The function rate(x) returns the instantaneous change per month.",
+       "## 2　探索 · Explore")
+    code('inputs','''start = 6
+if start not in (6, 12, 18):
+    raise ValueError("使用建議數值。Try 6, 12, 18.")
+import math
+def rate(x):
+    return (48 - x) * (x - 12) / 72
+print(rate(start))''')
+    md("theory", "用 x′=(48−x)(x−12)/72。令 z=(x−12)/(48−x)，微分後得 z′=z/2。以 z 的指數曲線還原 x。",
+       "Use x′=(48−x)(x−12)/72. Setting z=(x−12)/(48−x) gives z′=z/2 by differentiation. Recover x from its exponential.",
+       "## 3　模型 · Model")
+    code('model','''z0 = (start - 12) / (48 - start)
+stop = 2 * math.log(-0.25 / z0) if start < 12 else math.inf
+def activity(t):
+    if t >= stop:
+        return 0.0
+    z = z0 * math.exp(t / 2)
+    return (12 + 48*z) / (1 + z)
+print(activity(0), activity(2))''')
+    md("proof", "在零處，z=−1/4。求第一次達到這個值的時刻，之後按約定停止。這一步先於代入公式，避免跨過分母為零的位置。",
+       "At zero, z equals −1/4. Solve for its first arrival and stop there by convention. Check the boundary before evaluating the formula to avoid a later zero denominator.",
+       "## 4　簡證 · Justify")
+    code('check','''assert abs(activity(0) - start) < 1e-10
+assert rate(0) < 0
+print(activity(8), rate(0))''')
+    md("plot", "曲線若碰到底部後變平，那一段是額外規則。檢查 rate(0)，它與平直段一致嗎？",
+       "A flat segment along the bottom is an added rule. Does rate(0) agree with it?",
+       "## 5　讀圖 · Read the plot")
+    code('plot-work','''fig, ax = plt.subplots(figsize=(7.4, 3.7), dpi=125, layout="constrained")
+times = [j / 50 for j in range(401)]
+ax.plot(times, [activity(t) for t in times], color=ink, lw=2.8, label="Activity")
+ax.axhline(12, color=accent, linestyle="--", label="Threshold")
+if math.isfinite(stop):
+    ax.axvline(stop, color="#343f50", linestyle=":", label="First zero")
+ax.set(xlabel="Month", ylabel="Activity index", ylim=(-2,52))
+ax.legend(frameon=False)
+plt.show()
+plt.close(fig)''')
+    md("exercise", "回到題目的容量和門檻，補上初值大於容量的情形，並檢查轉移後有沒有跨過門檻。",
+       "Use the task capacity and threshold. Include a start above capacity and check whether a transfer crosses the threshold.",
+       "## 6　獨立練習 · Apply")
+    code('trial-work','''def check_boundary(initial, capacity, threshold):
+    pass''')
+    fit_report(md, code, "G5-11.1-P-07", "11.1", "區分微分方程適用區間和停止規則，解釋為何要另列平衡初值。",
+               "Separate the interval of the equation from the stopping convention. Discuss equilibrium starts.")
+
+
+def cartfit(md, code):
+    md("intro", "在模擬軌道上，速度以格每秒表示，距離以格表示。感應器可能在起點加上一段固定誤差。",
+       "A simulated track measures speed in squares per second and distance in squares. Its sensor may add a fixed offset.")
+    md("hook", "若儀器多報兩格，估計的減速強度會偏高還是偏低？",
+       "If the sensor adds two squares, will the estimated deceleration be too high or too low?",
+       "## 1　先預測 · Predict")
+    code('prediction','''my_prediction = ""''')
+    md("explore", "改動 bias，把誤差加到三次讀數。zip 逐對配合速度和距離。",
+       "Change bias to shift all three readings. The zip function pairs each speed with its distance.",
+       "## 2　探索 · Explore")
+    code('inputs','''bias = 0
+if bias not in (0, 2, -1):
+    raise ValueError("使用建議數值。Try 0, 2, -1.")
+speed = [3, 6, 9]
+x = [v*v/2 for v in speed]
+distance = [s/3 + bias for s in x]
+print(list(zip(speed, distance)))''')
+    md("theory", "停止前的速度圖是三角形。面積 d=v²/(2a)。設 x=v²/2，則 d 對 x 的斜率是 1/a，並非 a。",
+       "The speed triangle has area d=v²/(2a). With x=v²/2 the slope of distance against x is the reciprocal of a.",
+       "## 3　模型 · Model")
+    code('model','''slope = sum(s*d for s,d in zip(x,distance)) / sum(s*s for s in x)
+estimated = 1/slope
+print(slope, estimated)''')
+    md("proof", "強制過原點時，令 d−mx 的加權和 Σx(d−mx) 為零。斜率若再變 c，殘差平方和增加 c²Σx²，因為交叉項為零。",
+       "Force the line through zero and set the weighted sum Σx(d−mx) to zero. A slope change c adds c²Σx² to squared error because the cross term vanishes.",
+       "## 4　簡證 · Justify")
+    code('check','''residuals = [d - slope*s for s,d in zip(x,distance)]
+balance = sum(s*r for s,r in zip(x,residuals))
+assert abs(balance) < 1e-8
+print(residuals)''')
+    md("plot", "看各點離開擬合線的垂直方向。低速和高速讀數會不會偏向相反方向？",
+       "Look vertically from the fit to each dot. Do residuals at low and high speeds point in opposite directions?",
+       "## 5　讀圖 · Read the plot")
+    code('plot-work','''fig, ax = plt.subplots(figsize=(7.4, 3.7), dpi=125, layout="constrained")
+ax.plot([0,45], [0,45*slope], color=ink, label="Fit through zero")
+ax.scatter(x, distance, color=accent, s=60, edgecolor="#2e3945", label="Sensor", zorder=4)
+ax.vlines(x, distance, [s*slope for s in x], colors="#354259", linestyles=":")
+ax.set(xlabel="Half squared speed (squares²/s²)", ylabel="Glide distance (squares)")
+ax.legend(frameon=False)
+plt.show()
+plt.close(fig)''')
+    md("exercise", "回到題目，把兩種速度單位統一。逐點檢查殘差，判斷哪一個量受量度原點影響。",
+       "Return to the task. Convert both speed scales to the same unit. Inspect individual residuals and explain sensitivity to the measurement origin.",
+       "## 6　獨立練習 · Apply")
+    code('trial-work','''def fit_motion(speed_cm_s, distance_cm):
+    pass''')
+    fit_report(md, code, "G5-11.3-P-01", "11.3", "交代單位、比例關係、估計量和誤差方向。",
+               "Give the units, proportional relationship, estimate and error direction.")
+
+
+def slicespeed(md, code):
+    md("intro", "一部遊戲小車由質量 8 減到 4。每減少一小份，速度的改變量等於該份質量乘 1.5，再除以當刻質量。",
+       "A game cart drops from mass 8 to 4. Each tiny loss changes speed by 1.5 times the lost mass divided by the current mass.")
+    md("hook", "同一小份質量在開始或結束時，哪次令速度改變較多？",
+       "Does the same small loss change speed more near the start or the end?",
+       "## 1　先預測 · Predict")
+    code('prediction','''my_prediction = ""''')
+    md("explore", "pieces 控制分份數目。列表 masses 包含起點與終點，所以比份數多一。",
+       "The number of portions is pieces. The list masses includes both endpoints and has one more element than the portion count.",
+       "## 2　探索 · Explore")
+    code('inputs','''pieces = 4
+if pieces not in (4, 8, 32):
+    raise ValueError("使用建議數值。Try 4, 8, 32.")
+import math
+dm = 4 / pieces
+masses = [8 - j*dm for j in range(pieces + 1)]
+print(masses[:3], masses[-1])''')
+    md("theory", "每段開始時車較重，用它當分母得到下估。改用末端較小的質量就得到上估。列表切片 [:-1] 捨去最後一項。",
+       "The heavier starting mass gives a lower estimate. Using the lighter end gives an upper estimate. The slice [:-1] omits the final value.",
+       "## 3　模型 · Model")
+    code('model','''lower = sum(1.5*dm/m for m in masses[:-1])
+upper = sum(1.5*dm/m for m in masses[1:])
+print(lower, upper)''')
+    md("proof", "上下兩個和式的中間項互相消去，差為 1.5 乘每份質量再乘 (1/4−1/8)。份數加倍，差縮小一半。對數值必須落在兩者中間。",
+       "The middle terms cancel. The gap is 1.5 times the portion size times (1/4−1/8). Doubling the count halves the gap. The logarithmic value must lie between the sums.",
+       "## 4　簡證 · Justify")
+    code('check','''exact = 1.5*math.log(8/4)
+assert lower < exact < upper
+assert abs(upper - lower - 1.5*dm*(1/4 - 1/8)) < 1e-10
+print(exact, upper - lower)''')
+    md("plot", "兩條階梯夾住倒數曲線。橫軸向右是累計減少的量，與剩餘質量相反。",
+       "Two staircases bound the reciprocal curve. The horizontal axis measures cumulative loss and runs opposite to remaining mass.",
+       "## 5　讀圖 · Read the plot")
+    code('plot-work','''fig, ax = plt.subplots(figsize=(7.4, 3.7), dpi=125, layout="constrained")
+loss = [8-m for m in masses]
+y = [1.5/m for m in masses]
+ax.step(loss, y, where="post", color=ink, label="Lower")
+ax.step(loss, y, where="pre", color=accent, label="Upper")
+grid = [j/50 for j in range(201)]
+ax.plot(grid, [1.5/(8-t) for t in grid], color="#364350", linestyle="--", label="Rate")
+ax.set(xlabel="Cumulative loss (game mass)", ylabel="Speed change per unit lost")
+ax.legend(frameon=False)
+plt.show()
+plt.close(fig)''')
+    md("exercise", "獨立題要求由守恆式開始。先交代每個速度相對於誰，再建立自己的分份核對。",
+       "In the independent problem start with conservation. Identify the reference frame of each speed before building a new check.",
+       "## 6　獨立練習 · Apply")
+    code('trial-work','''def bound_change(initial, final, relative_speed, parts):
+    pass''')
+    fit_report(md, code, "G5-11.3-P-02", "11.3", "列出上下估、精確式與反過來代入的核對。",
+               "Give both bounds, the exact expression and a reverse substitution check.")
+
+
+def positivepath(md, code):
+    md("intro", "正指標滿足 y′=y−3√y，只容許 y>0。以 z=√y 代入時，z 也必須為正。",
+       "An index obeys y′=y−3√y and is defined only for y>0. The substitution z=√y also requires a positive z.")
+    md("hook", "若 z 變為負數，再平方會不會讓圖看起來仍然合理？",
+       "When z turns negative, could squaring still make the graph look plausible?",
+       "## 1　先預測 · Predict")
+    code('prediction','''my_prediction = ""''')
+    md("explore", "讓 initial 取 4、9、16。math.sqrt 回傳非負平方根。先比較它與 3。",
+       "Try initial values of 4, 9 and 16. Compare the nonnegative root from math.sqrt with 3.",
+       "## 2　探索 · Explore")
+    code('inputs','''initial = 4
+if initial not in (4, 9, 16):
+    raise ValueError("使用建議數值。Try 4, 9, 16.")
+import math
+z0 = math.sqrt(initial)
+print(z0)''')
+    md("theory", "由 y=z² 得 2zz′=z(z−3)。因 z>0 可約去 z，得到 z′=(z−3)/2。解為 3 加上起始偏差乘 exp(t/2)。",
+       "Writing y=z² gives 2zz′=z(z−3). Cancel z since it is positive. For z′=(z−3)/2 the solution is 3 plus the initial gap times exp(t/2).",
+       "## 3　模型 · Model")
+    code('model','''def root(t):
+    return 3 + (z0-3)*math.exp(t/2)
+end = 2*math.log(3/(3-z0)) if z0 < 3 else math.inf
+def valid(t):
+    return root(t)**2 if t < end else None
+print(valid(0), valid(3))''')
+    md("proof", "起點低於 9 時，解 z=0 找到時間上界。用 None 記錄不合定義的時間點，這和輸出零有甚麼分別？",
+       "Below 9, solve z=0 for the endpoint. How does using None to mark invalid times differ from reporting zero?",
+       "## 4　簡證 · Justify")
+    code('check','''assert valid(0) == initial
+if math.isfinite(end):
+    assert valid(end) is None
+    assert abs(root(end)) < 1e-10
+print(end)''')
+    md("plot", "實線保留有效解。如果有虛線，它只是平方所得的延伸。取延伸段一點檢查原方程。",
+       "The solid line shows valid values. Any dashed continuation is a formal square. Test one point there against the equation.",
+       "## 5　讀圖 · Read the plot")
+    code('plot-work','''fig, ax = plt.subplots(figsize=(7.4, 3.7), dpi=125, layout="constrained")
+times = [j/60 for j in range(181)]
+ax.plot(times, [valid(t) for t in times], color=ink, label="Valid path", lw=2.5)
+if math.isfinite(end):
+    ax.plot(times, [root(t)**2 if t>=end else None for t in times], "--", color=accent, label="Invalid continuation")
+    ax.scatter(end, 0, s=65, facecolor="white", edgecolor=ink, zorder=4)
+ax.set(xlabel="Time", ylabel="Index", ylim=(0,None))
+ax.legend(frameon=False)
+plt.show()
+plt.close(fig)''')
+    md("exercise", "題目換了係數。列出新的變數變換和解的區間，分別在端點前後驗證。",
+       "The task changes the coefficients. Derive the transformation and interval again. Test on both sides of the endpoint.",
+       "## 6　獨立練習 · Apply")
+    code('trial-work','''def positive_interval(y0):
+    pass''')
+    fit_report(md, code, "G5-11.4-P-05", "11.4", "說明何時可以約分，何時必須停止，附一個數值核對。",
+               "Explain where cancellation is valid and when to stop. Supply a numerical check.")
+
+
+def fieldturn(md, code):
+    md("intro", "某服務指標的每週變化率為 y′=y(9−y)(y−3)/18。正負號告訴我們移動方向。",
+       "A service index follows y′=y(9−y)(y−3)/18. The sign gives the direction of change per week.")
+    md("hook", "從 2、3、4 出發，三條曲線是否都靠近同一水平？",
+       "Will trajectories starting at 2, 3 and 4 approach the same level?",
+       "## 1　先預測 · Predict")
+    code('prediction','''my_prediction = ""''')
+    md("explore", "改動 seed，先把三個因子各自的正負列成表格，再讀取程式輸出。",
+       "Change seed. List the signs of all three factors before checking the output.",
+       "## 2　探索 · Explore")
+    code('inputs','''seed = 2
+if seed not in (2, 3, 4):
+    raise ValueError("使用建議數值。Try 2, 3, 4.")
+def f(y):
+    return y*(9-y)*(y-3)/18
+print(f(seed))''')
+    md("theory", "同一高度的斜率相同。函數 f 將高度變成斜率。用 0、3、9 把狀態軸切開，每段只取一點測試。",
+       "All points at the same height have equal slope. The function f converts height into slope. Split at 0, 3 and 9 and test one point per interval.",
+       "## 3　模型 · Model")
+    code('model','''tests = [1, 5, 10]
+print([1 if f(y) > 0 else -1 for y in tests])
+assert all(f(y)==0 for y in (0,3,9))''')
+    md("proof", "每段內因子都不變號。這個光滑方程的解具唯一性，不能穿過平衡解。程式用小步畫出近似走勢。",
+       "Each factor keeps its sign within an interval. Solution uniqueness for this smooth equation prevents crossing an equilibrium. Small steps give a numerical sketch.",
+       "## 4　簡證 · Justify")
+    code('check','''ys = [seed]
+for j in range(600):
+    y = ys[-1]
+    ys.append(y + 0.01*f(y))
+assert all(0 <= y <= 9 for y in ys)
+print(ys[-1])''')
+    md("plot", "虛線標出不穩定的平衡。把 seed 改成 3，觀察整條曲線而非只看終點。",
+       "The dashed line marks an unstable equilibrium. Set seed to 3 and inspect the entire path, including the starting point.",
+       "## 5　讀圖 · Read the plot")
+    code('plot-work','''fig, ax = plt.subplots(figsize=(7.4, 3.7), dpi=125, layout="constrained")
+ax.plot([i/100 for i in range(601)], ys, color=ink, linewidth=2.5, label="Step 0.01")
+ax.axhline(3, color=accent, linestyle="--", label="Threshold")
+ax.scatter([0],[seed], s=60, color="#283c4c", zorder=3)
+ax.set(xlabel="Week", ylabel="Service index", ylim=(-0.4,10))
+ax.legend(frameon=False)
+plt.show()
+plt.close(fig)''')
+    md("exercise", "改用獨立題的三個因子。畫方向場並標出平衡點，分開交代長期趨勢和有限時間估計。",
+       "Use the three factors in the assigned task. Plot a slope field and label equilibria. Distinguish limiting behaviour from finite-time estimates.",
+       "## 6　獨立練習 · Apply")
+    code('trial-work','''def sketch_rates(initial_values, horizon):
+    pass''')
+    fit_report(md, code, "G5-11.4-P-09", "11.4", "寫出每段斜率符號和步長檢查。另交代剛好在平衡點起步的情形。",
+               "Report the signs and a step-size check. Include starts exactly at equilibrium.")
+
+
+def thresholdmargin(md, code):
+    md("intro", "排班系統可借出整數個人手單位。只有剩餘量嚴格超過門檻，系統才會恢復到容量 25。",
+       "A roster lends whole staff units. It recovers to capacity 25 only if the remainder strictly exceeds a threshold.")
+    md("hook", "剩下剛好等於門檻，算不算保證恢復？",
+       "Does equality guarantee recovery?",
+       "## 1　先預測 · Predict")
+    code('prediction','''my_prediction = ""''')
+    md("explore", "available 是原有量。試 17、18、19。門檻在 5 至 8 之間，包括兩端。",
+       "Try starting amounts of 17, 18 and 19. The threshold may be anywhere from 5 to 8 inclusive.",
+       "## 2　探索 · Explore")
+    code('inputs','''available = 17
+if available not in (17, 18, 19):
+    raise ValueError("使用建議數值。Try 17, 18, 19.")
+threshold = 8
+loans = list(range(available + 1))
+print(loans)''')
+    md("theory", "借出後的變化率為 f(x)=x(25−x)(x−m)/100。當 0<x<25，正負只由 x−m 決定。",
+       "After lending use f(x)=x(25−x)(x−m)/100. For 0<x<25 the sign depends only on x−m.",
+       "## 3　模型 · Model")
+    code('model','''def margin(loan):
+    return available - loan - threshold
+safe = [h for h in loans if margin(h) > 0]
+best = max(safe)
+print(best, available-best)''')
+    md("proof", "剩餘量固定時，最大門檻最難越過。列出所有可行整數，再測試最大值加一，檢查嚴格不等式。",
+       "With the remainder fixed the largest threshold is hardest to clear. List feasible integers and test one beyond the maximum.",
+       "## 4　簡證 · Justify")
+    code('check','''assert margin(best)>0 and margin(best+1)==0
+print(margin(best), margin(best+1))''')
+    md("plot", "每個圓點是一項方案。空心圈標出剛好碰到門檻的方案。零增長和回到高水平有甚麼分別？",
+       "Each marker is a plan. An open circle marks equality. How does zero growth differ from recovery?",
+       "## 5　讀圖 · Read the plot")
+    code('plot-work','''fig, ax = plt.subplots(figsize=(7.4, 3.7), dpi=125, layout="constrained")
+ax.axhline(0, color=accent, linestyle="--")
+ax.scatter(loans, [margin(h) for h in loans], color=ink, label="Margin")
+ax.scatter(best+1, 0, s=90, facecolor="white", edgecolor="#283c4c", label="Equality", zorder=3)
+ax.set(xlabel="Loan (units)", ylabel="Remainder minus threshold")
+ax.legend(frameon=False)
+plt.show()
+plt.close(fig)''')
+    md("exercise", "把獨立題的初值和門檻組合放入同一張表，另做一個沒有內部門檻的模型。",
+       "Tabulate the assigned combinations of starting states and thresholds. Add a model without an interior threshold.",
+       "## 6　獨立練習 · Apply")
+    code('trial-work','''def robust_limit(starts, thresholds):
+    pass''')
+    fit_report(md, code, "G5-11.4-P-11", "11.4", "交代為何只看某個端點就足夠，並給緊鄰的失敗方案。",
+               "Show why one endpoint suffices. Give the adjacent failure.")
+
+
 LABS = {
+    "G5-11.1-P-04": ("10.1", "用三次觀測預測登記量", "Forecasting sign-ups from three observations", reservefit),
+    "G5-11.1-P-07": ("10.1", "越過零之後怎麼辦？", "What happens at zero?", lowerbarrier),
+    "G5-11.3-P-01": ("10.1", "幾時應該由原點起算？", "Should the line pass through zero?", cartfit),
+    "G5-11.3-P-02": ("10.1", "小份量累加與對數", "Small portions and a logarithm", slicespeed),
+    "G5-11.4-P-05": ("10.2", "平方會掩蓋甚麼？", "What does squaring hide?", positivepath),
+    "G5-11.4-P-09": ("10.2", "平衡點哪邊會回來？", "Which nearby states return?", fieldturn),
+    "G5-11.4-P-11": ("10.2", "保留多少才有餘地？", "How much slack is enough?", thresholdmargin),
     "G5-10.6-P-03": ("11.5", "承諾值得付多少？", "What is a promise worth?", bindingfee),
     "G5-10.6-P-04": ("11.5", "先公開選擇有利嗎？", "Does moving first help?", visiblelead),
     "G5-10.6-P-06": ("11.5", "兩張票與一張票", "Two tickets or one?", sharedhall),

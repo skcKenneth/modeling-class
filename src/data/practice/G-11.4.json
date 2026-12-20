@@ -1,0 +1,478 @@
+[
+  {
+    "id": "G5-11.4-P-01",
+    "parent": null,
+    "unit": "10.2",
+    "type": "practice",
+    "prompt": [
+      "把 x、y 視為無單位座標。六個小組各認領一式，在 0≤x≤2、−3.5≤y≤3.5 畫方向場及穿過指定點的曲線，再互換圖紙辨認方程。手算兩個斜率，寫 Python 以小步長覆核一個終點及步長減半的改變。",
+      "Use dimensionless x and y. Assign one equation to each of six groups. Draw its direction field and the specified curve over 0≤x≤2 and −3.5≤y≤3.5. Exchange sketches and identify the equations. Compute two slopes by hand. In Python estimate an endpoint with a small step and check the effect of halving it."
+    ],
+    "hint": [
+      "先找出哪些點的短線水平。短線只指示當地方向，線長可統一。",
+      "Find where the little strokes are horizontal. Each shows a local direction and can have the same length as the others."
+    ]
+  },
+  {
+    "id": "G5-11.4-P-01-a",
+    "parent": "G5-11.4-P-01",
+    "unit": "10.2",
+    "type": "practice",
+    "prompt": [
+      "y′=y/2，y(0)=1。沿同一高度橫走，斜率會變嗎？",
+      "Take y′=y/2 with y(0)=1. Does the slope change as you move horizontally?"
+    ],
+    "hint": [
+      "固定 y，換兩個 x 代入。",
+      "Hold y fixed and substitute two different x values."
+    ]
+  },
+  {
+    "id": "G5-11.4-P-01-b",
+    "parent": "G5-11.4-P-01",
+    "unit": "10.2",
+    "type": "practice",
+    "prompt": [
+      "y′=2x，y(0)=−1。解穿過橫軸時切線水平嗎？",
+      "Take y′=2x and y(0)=−1. Is the tangent horizontal where the curve crosses the horizontal axis?"
+    ],
+    "hint": [
+      "把斜率為零與高度為零分開看。",
+      "Distinguish zero slope from zero height."
+    ]
+  },
+  {
+    "id": "G5-11.4-P-01-c",
+    "parent": "G5-11.4-P-01",
+    "unit": "10.2",
+    "type": "practice",
+    "prompt": [
+      "y′=x+y/2，y(0)=0。找出短線水平的位置並問這條線本身是不是解。",
+      "Take y′=x+y/2 with y(0)=0. Locate the horizontal strokes. Is their locus itself a solution?"
+    ],
+    "hint": [
+      "把該直線自己的斜率與方程指定的斜率相比。",
+      "Compare the slope of the line with the slope prescribed on it."
+    ]
+  },
+  {
+    "id": "G5-11.4-P-01-d",
+    "parent": "G5-11.4-P-01",
+    "unit": "10.2",
+    "type": "practice",
+    "prompt": [
+      "y′=x−2y，y(0)=0.5。畫出可能轉向的位置並解釋穿過時的變化。",
+      "Take y′=x−2y and y(0)=0.5. Mark the possible turns and explain what changes at a crossing."
+    ],
+    "hint": [
+      "在零斜率線兩側各選一點。",
+      "Test a point on either side of the nullcline."
+    ]
+  },
+  {
+    "id": "G5-11.4-P-01-e",
+    "parent": "G5-11.4-P-01",
+    "unit": "10.2",
+    "type": "practice",
+    "prompt": [
+      "y′=xy/2，y(0)=1。比較兩軸上的短線，哪條軸可作常數解？",
+      "Take y′=xy/2 and y(0)=1. Compare strokes on the axes. Which axis is a constant solution?"
+    ],
+    "hint": [
+      "解需要在一段 x 上有定義。",
+      "A solution must be defined over an interval in x."
+    ]
+  },
+  {
+    "id": "G5-11.4-P-01-f",
+    "parent": "G5-11.4-P-01",
+    "unit": "10.2",
+    "type": "practice",
+    "prompt": [
+      "y′=2/y，y(0)=−1。標出不能畫短線的地方。如何判斷曲線應在橫軸哪側？",
+      "Take y′=2/y with y(0)=−1. Mark where the field is undefined. Which side of the horizontal axis contains the curve?"
+    ],
+    "hint": [
+      "先求 y² 的變化率，再用初始值選分支。",
+      "Find the rate of y², then choose the branch using the initial value."
+    ]
+  },
+  {
+    "id": "G5-11.4-P-02",
+    "parent": null,
+    "unit": "10.2",
+    "type": "practice",
+    "prompt": [
+      "顯示板的無單位模擬偏差滿足 y′=(y+1)(y−3)/4。容許負偏差，從 t=0 的 −2、−1、0、2、3、3.5 出發。",
+      "A display has simulated dimensionless deviation y with y′=(y+1)(y−3)/4. Negative deviations are allowed. Begin at t=0 with −2, −1, 0, 2, 3 and 3.5."
+    ],
+    "hint": [
+      "先觀察兩個因子由負變正的位置。",
+      "Locate where each factor changes sign."
+    ]
+  },
+  {
+    "id": "G5-11.4-P-02-a",
+    "parent": "G5-11.4-P-02",
+    "unit": "10.2",
+    "type": "practice",
+    "prompt": [
+      "列平衡及穩定性。偏差恰在平衡時怎樣走？",
+      "List equilibria and stability. What happens at an equilibrium itself?"
+    ],
+    "hint": [
+      "方向相反的箭頭是否指向同一點？",
+      "Do opposing arrows point toward the same level?"
+    ]
+  },
+  {
+    "id": "G5-11.4-P-02-b",
+    "parent": "G5-11.4-P-02",
+    "unit": "10.2",
+    "type": "practice",
+    "prompt": [
+      "畫相線，同時標出 y′、y″ 的正負。曲線可能在哪裏改變凹向？",
+      "Draw the phase line with signs of y′ and y″. Where could concavity switch?"
+    ],
+    "hint": [
+      "先把 y′ 對 y 求導，再乘以 y′。",
+      "Differentiate the rate with respect to y and then multiply by y′."
+    ]
+  },
+  {
+    "id": "G5-11.4-P-02-c",
+    "parent": "G5-11.4-P-02",
+    "unit": "10.2",
+    "type": "practice",
+    "prompt": [
+      "畫各軌線並用 Python 覆核到 t=1。最高初值的曲線會永久存在嗎？",
+      "Sketch all paths and check to t=1 in Python. Will the highest path exist forever?"
+    ],
+    "hint": [
+      "向上走得快也可能在有限時間越出圖框，檢查解析分母。",
+      "A fast rising path may leave the plot in finite time. Check its analytic denominator."
+    ]
+  },
+  {
+    "id": "G5-11.4-P-03",
+    "parent": null,
+    "unit": "10.2",
+    "type": "practice",
+    "prompt": [
+      "把上一台顯示板的偏差刻度重新標定。新讀數滿足 y′=y(y−4)/4，容許負值。初值為 −1、0、1、3、4、4.5。",
+      "A display is recalibrated. Its new reading satisfies y′=y(y−4)/4 and may be negative. Use initial values −1, 0, 1, 3, 4 and 4.5."
+    ],
+    "hint": [
+      "比較相鄰兩題的根距。",
+      "Compare root spacing in the two display models."
+    ]
+  },
+  {
+    "id": "G5-11.4-P-03-a",
+    "parent": "G5-11.4-P-03",
+    "unit": "10.2",
+    "type": "practice",
+    "prompt": [
+      "找出平衡，分類並解釋為何零讀數能夠穩定。",
+      "Locate and classify equilibria. Explain how a zero reading can be stable."
+    ],
+    "hint": [
+      "試一下正負兩種小偏差。",
+      "Test small deviations of both signs."
+    ]
+  },
+  {
+    "id": "G5-11.4-P-03-b",
+    "parent": "G5-11.4-P-03",
+    "unit": "10.2",
+    "type": "practice",
+    "prompt": [
+      "畫相線及 y′、y″ 符號。下降而愈來愈快出現在哪一段？",
+      "Draw the phase line with signs of y′ and y″. Identify where a fall accelerates."
+    ],
+    "hint": [
+      "若負斜率隨時間變得更負，則 y″ 為負。",
+      "A negative slope that becomes more negative has negative derivative."
+    ]
+  },
+  {
+    "id": "G5-11.4-P-03-c",
+    "parent": "G5-11.4-P-03",
+    "unit": "10.2",
+    "type": "practice",
+    "prompt": [
+      "畫各解並用 Python 驗算至 t=1，找出和前題整組曲線的關係。",
+      "Draw all solutions and check to t=1 in Python. How does the entire family relate to the previous one?"
+    ],
+    "hint": [
+      "嘗試把前題每個高度加上同一常數。",
+      "Try shifting every height in the previous problem by a fixed amount."
+    ]
+  },
+  {
+    "id": "G5-11.4-P-04",
+    "parent": null,
+    "unit": "10.2",
+    "type": "practice",
+    "prompt": [
+      "自動調節器採用無單位規則 y′=(y−1)(y−3)(y−5)/8。取初值 0.5、1、2.4、3、3.6、5、5.5。",
+      "A simulated controller follows the dimensionless law y′=(y−1)(y−3)(y−5)/8. Use starts 0.5, 1, 2.4, 3, 3.6, 5 and 5.5."
+    ],
+    "hint": [
+      "先把狀態原點移到三個根的中間。",
+      "Shift the origin to the central root."
+    ]
+  },
+  {
+    "id": "G5-11.4-P-04-a",
+    "parent": "G5-11.4-P-04",
+    "unit": "10.2",
+    "type": "practice",
+    "prompt": [
+      "列出平衡，畫出附近方向並分類。",
+      "List equilibria, mark nearby directions and classify them."
+    ],
+    "hint": [
+      "用最右區間的符號開始，逐根檢查。",
+      "Start with the rightmost sign and check each root."
+    ]
+  },
+  {
+    "id": "G5-11.4-P-04-b",
+    "parent": "G5-11.4-P-04",
+    "unit": "10.2",
+    "type": "practice",
+    "prompt": [
+      "畫相線，完整列出 y′ 和 y″ 的符號。兩個改變凹向的非平衡高度相隔多遠？",
+      "Draw a phase line with every sign of y′ and y″. How far apart are the two nonequilibrium levels where concavity changes?"
+    ],
+    "hint": [
+      "令 u=y−3，把速率的分子化成三次項與一次項之和。",
+      "Set u=y−3 and write the numerator as a cubic term plus a linear term."
+    ]
+  },
+  {
+    "id": "G5-11.4-P-04-c",
+    "parent": "G5-11.4-P-04",
+    "unit": "10.2",
+    "type": "practice",
+    "prompt": [
+      "用 Python 畫至 t=0.6，再預測每條曲線之後的行為。兩條外軌是否互相對稱？",
+      "Plot to t=0.6 in Python and predict later behaviour. Are the two outer paths symmetric?"
+    ],
+    "hint": [
+      "比較以中央根為基準的正負偏差。",
+      "Compare positive and negative displacements from the central root."
+    ]
+  },
+  {
+    "id": "G5-11.4-P-05",
+    "parent": null,
+    "unit": "10.2",
+    "type": "practice",
+    "prompt": [
+      "一個亮度指標只在 y>0 有意義。模擬規則是 y′=(y−2√y)/2，初值為 1、4、9。",
+      "A brightness index is defined only for y>0. Model it by y′=(y−2√y)/2 with starts 1, 4 and 9."
+    ],
+    "hint": [
+      "求出所有代數候選，再按定義域篩選。",
+      "Find algebraic candidates and check the domain before accepting any."
+    ]
+  },
+  {
+    "id": "G5-11.4-P-05-a",
+    "parent": "G5-11.4-P-05",
+    "unit": "10.2",
+    "type": "practice",
+    "prompt": [
+      "列出容許的平衡並分類。邊界代入右邊即使有值，能否算作平衡？",
+      "List and classify the admissible equilibria. Does a finite value of the rate formula at a boundary suffice?"
+    ],
+    "hint": [
+      "平衡必須是容許的常數解。",
+      "An equilibrium must be an admissible constant solution."
+    ]
+  },
+  {
+    "id": "G5-11.4-P-05-b",
+    "parent": "G5-11.4-P-05",
+    "unit": "10.2",
+    "type": "practice",
+    "prompt": [
+      "畫相線並標出 y′、y″ 符號。接近邊界時速度的絕對值會怎樣？",
+      "Draw the phase line with y′ and y″ signs. How does the magnitude of the rate change near the boundary?"
+    ],
+    "hint": [
+      "把平方根的變化率寫成其倒數的一半。",
+      "The derivative of the square root is half its reciprocal."
+    ]
+  },
+  {
+    "id": "G5-11.4-P-05-c",
+    "parent": "G5-11.4-P-05",
+    "unit": "10.2",
+    "type": "practice",
+    "prompt": [
+      "畫各解，用 Python 覆核至 t=2，並求每條解向前可用多久。若平方後曲線回升，還符合方程嗎？",
+      "Draw all paths. Check to t=2 in Python and determine the forward lifetime of each. Does a rebound after squaring satisfy the equation?"
+    ],
+    "hint": [
+      "設 u=√y，保留 u 必須為正的資訊。",
+      "Set u=√y and retain the positivity requirement."
+    ]
+  },
+  {
+    "id": "G5-11.4-P-06",
+    "parent": null,
+    "unit": "10.2",
+    "type": "practice",
+    "prompt": [
+      "模擬服務站的工作量滿足 P′=3−P。取初值 0、1、3、5。核對到 t=4，並解釋站內空置是否能一直維持。 取 P≥0，時間和工作量均標準化。畫相線，分類平衡，畫各初值的軌線，預測長期走向，再用 Python 覆核。",
+      "A simulated service desk has load P′=3−P. Use starts 0, 1, 3 and 5. Check to t=4. Could the desk remain empty? Take P≥0 with normalised states and time. Draw a phase line, classify the equilibria, plot every start, predict long-run behaviour and check in Python."
+    ],
+    "hint": [
+      "把 0 代回速率，分清流入和流出。",
+      "Evaluate the rate at 0 to distinguish inflow from outflow."
+    ]
+  },
+  {
+    "id": "G5-11.4-P-07",
+    "parent": null,
+    "unit": "10.2",
+    "type": "practice",
+    "prompt": [
+      "服務使用量的模擬方程是 P′=P(8−P)/8。取初值 0、1、4、8、10。核對到 t=3。使用量在甚麼高度增加得最快？ 取 P≥0，時間和工作量均標準化。畫相線，分類平衡，畫各初值的軌線，預測長期走向，再用 Python 覆核。",
+      "Model simulated service use with P′=P(8−P)/8. Start at 0, 1, 4, 8 and 10. Check to t=3. At what level is the increase fastest? Take P≥0 with normalised states and time. Draw a phase line, classify the equilibria, plot every start, predict long-run behaviour and check in Python."
+    ],
+    "hint": [
+      "寫成一個常數減去平方項。",
+      "Complete the square in the rate."
+    ]
+  },
+  {
+    "id": "G5-11.4-P-08",
+    "parent": null,
+    "unit": "10.2",
+    "type": "practice",
+    "prompt": [
+      "待處理工作量滿足模擬規則 P′=P(P−5)/5，取初值 0、2、5、6。核對到 t=1，再考慮「所有初值都能一路預測到 t=2」是否成立。 取 P≥0，時間和工作量均標準化。畫相線，分類平衡，畫各初值的軌線，預測長期走向，再用 Python 覆核。",
+      "A simulated backlog obeys P′=P(P−5)/5 with starts 0, 2, 5 and 6. Check to t=1. Can every start be projected all the way to t=2? Take P≥0 with normalised states and time. Draw a phase line, classify the equilibria, plot every start, predict long-run behaviour and check in Python."
+    ],
+    "hint": [
+      "若數值很大，試觀察正解的倒數何時變成零。",
+      "For a rapidly growing positive path, ask when its reciprocal tends to zero."
+    ]
+  },
+  {
+    "id": "G5-11.4-P-09",
+    "parent": null,
+    "unit": "10.2",
+    "type": "practice",
+    "prompt": [
+      "服務活躍度的模擬方程是 P′=P(6−P)(P−3)/9。取初值 0、1、3、5、6、7。核對到 t=3，並比較從 3 稍微向上或向下移動的長遠結果。 取 P≥0，時間和工作量均標準化。畫相線，分類平衡，畫各初值的軌線，預測長期走向，再用 Python 覆核。",
+      "Simulated service activity satisfies P′=P(6−P)(P−3)/9 with starts 0, 1, 3, 5, 6 and 7. Check to t=3. Compare small upward and downward displacements from 3 over a long horizon. Take P≥0 with normalised states and time. Draw a phase line, classify the equilibria, plot every start, predict long-run behaviour and check in Python."
+    ],
+    "hint": [
+      "先固定容量因子的符號，再看門檻因子何時改變符號。",
+      "Track the capacity factor first and then the sign switch at the threshold."
+    ]
+  },
+  {
+    "id": "G5-11.4-P-10",
+    "parent": null,
+    "unit": "10.2",
+    "type": "open",
+    "prompt": [
+      "模擬工作室使用量 P 以百小時計，每週滿足 dP/dt=P(1−P/M)。原有容量 M=10，搬遷時 t=0、P(0−)=9，之後 M=4。甲認為只改容量，乙認為搬遷一刻另流失 20% 使用量。分別從 t=−2 畫到 4，標出瞬時值與兩側斜率。兩條曲線長遠相同嗎？設計兩個有時間標記的觀察以辨別模型，並以 Python 算例支持。",
+      "A simulated studio tracks use P in hundreds of hours, with dP/dt=P(1−P/M) per week. Capacity M=10 before a move at t=0 with P(0−)=9. Thereafter M=4. Model A changes capacity alone. Model B also loses 20% of use instantly. Draw from t=−2 to 4 and mark values and one-sided slopes at the change. Compare long-run outcomes. Design two time-stamped observations to distinguish the models. Support them with Python calculations."
+    ],
+    "hint": [
+      "把容量和當下使用量分開。分段算解，第二段的起點需要另定。",
+      "Distinguish capacity from current use. Set the initial state of the second segment explicitly."
+    ]
+  },
+  {
+    "id": "G5-11.4-P-11",
+    "parent": null,
+    "unit": "10.2",
+    "type": "comprehensive",
+    "prompt": [
+      "校園共享服務現有 14 單位活躍量。現可一次轉出 h 個完整單位到新服務，每轉一個即少一個。之後不再轉出。以週為時間單位，模型 A 為 P′=P(16−P)(P−4)/64，模型 B 為 P′=P(16−P)/16，P≥0。P 連續近似服務規模。目標是讓原服務長遠回到 16。提交雙語建模報告、圖及 Python 驗證。全屬模擬。",
+      "A campus service has 14 active units. Transfer h whole units to a new service once, removing one active unit per transfer. No later transfers occur. Measure time in weeks. Model A is P′=P(16−P)(P−4)/64 and model B is P′=P(16−P)/16, with P≥0. Approximate activity by a continuous state. Require long-run recovery to 16. Submit a bilingual modelling report, figures and Python checks. The case is simulated."
+    ],
+    "hint": [
+      "先決定轉出一刻的初值，然後才研究長期行為。",
+      "Set the state immediately after the transfer before analysing long-run behaviour."
+    ]
+  },
+  {
+    "id": "G5-11.4-P-11-a",
+    "parent": "G5-11.4-P-11",
+    "unit": "10.2",
+    "type": "comprehensive",
+    "prompt": [
+      "解釋 A 中各因子的意義及係數單位。畫相線，說明何時適合用這條規則。",
+      "Explain each factor in A and give the coefficient units. Draw a phase line and describe when the law might apply."
+    ],
+    "hint": [
+      "試想服務若太小，還有沒有互助效應。",
+      "Consider the loss of peer support at low activity."
+    ]
+  },
+  {
+    "id": "G5-11.4-P-11-b",
+    "parent": "G5-11.4-P-11",
+    "unit": "10.2",
+    "type": "comprehensive",
+    "prompt": [
+      "畫 B 的相線。比較小規模啟動和超容量時兩條規則的方向。甚麼證據會影響你採用哪個模型？",
+      "Draw the phase line for B. Compare directions during small starts and overloads. What evidence should inform model choice?"
+    ],
+    "hint": [
+      "比較同一個正初值附近兩個模型的斜率。",
+      "Compare slopes near the same positive initial state."
+    ]
+  },
+  {
+    "id": "G5-11.4-P-11-c",
+    "parent": "G5-11.4-P-11",
+    "unit": "10.2",
+    "type": "comprehensive",
+    "prompt": [
+      "在 A 下，任意初值高於 16，證明解會一直高於 16 且趨向 16。",
+      "For A prove that a start above 16 remains above 16 and converges to 16."
+    ],
+    "hint": [
+      "單調遞減且有下界的函數有有限極限。若該極限處斜率仍為負，會有甚麼矛盾？",
+      "A decreasing function bounded below has a limit. What contradiction follows from a strictly negative limiting slope?"
+    ]
+  },
+  {
+    "id": "G5-11.4-P-11-d",
+    "parent": "G5-11.4-P-11",
+    "unit": "10.2",
+    "type": "comprehensive",
+    "prompt": [
+      "在 A 下按初值分類，涵蓋所有低於 16 的非負解。為甚麼只知道未達容量仍不足以預測結果？",
+      "Classify all nonnegative starts below 16 under A. Why is spare capacity alone insufficient for prediction?"
+    ],
+    "hint": [
+      "不要略過任何恰好落在根上的初值。",
+      "Include starts exactly at each root."
+    ]
+  },
+  {
+    "id": "G5-11.4-P-11-e",
+    "parent": "G5-11.4-P-11",
+    "unit": "10.2",
+    "type": "comprehensive",
+    "prompt": [
+      "總結各平衡及初值依賴。在 A 和 B 下各求最大可轉出的非負整數。若原有量可能在 [13,15]，A 的門檻 4 亦可能在 [3,5]，其餘係數不變，求保證兩模型都恢復的最大整數。列出緊鄰失敗案例。",
+      "Summarise equilibrium and initial-state dependence. Find the largest nonnegative integer transfer under A and under B. Allow initial activity in [13,15] and replace the threshold 4 of A by any value in [3,5], keeping all other coefficients. Find the largest integer ensuring recovery under both models. Show the adjacent failure."
+    ],
+    "hint": [
+      "嚴格不等式若碰到整數端點，先驗算端點再取整。",
+      "At a strict integer boundary, test equality before rounding."
+    ]
+  }
+]

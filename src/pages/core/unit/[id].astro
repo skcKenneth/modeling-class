@@ -13,6 +13,7 @@ const extraLabs=groups.filter(t=>t.unit===id&&t.notebook)
 const unit=available[pos],ch=chapters[unit.chapter-1],all=tasks(l),n=l.concepts.length
 const links=legacyItems(id),readings=refs.filter(r=>r.unit===id)
 const lessonKey=keyFor(id)
+const dynamicView=({'10.1':'rate','10.2':'field','10.3':'mix','10.4':'euler','10.5':'flow'})[id]
 const docs=handouts(id)
 const tactics=id==='11.4'?'saddle':id==='11.1'?'nature':''
 const roomView=({'7.1':'days','11.1':'venue','11.2':'forecast'})[id]
@@ -27,6 +28,10 @@ const labels=['模型與假設 · Model & assumptions','初稿或預測 · First
  {docs.map(doc=><a href={doc.href} download={doc.file}>
  <span>{doc.label[0]} <small lang="en">{doc.label[1]}</small></span>
  <span>{doc.ext}{doc.pages?' · '+doc.pages+' pp.':''} ↓</span></a>)}
+</nav>}
+{dynamicView&&<nav class="room-entry" data-dynamics-links aria-label="連續變化 · Dynamics">
+ <a href={url('core/dynamics.html')+'#'+dynamicView} target="_blank" rel="noopener">連續變化 · Dynamics ↗</a>
+ <a href={url('core/dynamics.html')} download="Dynamics.html">離線示範 · Save offline ↓</a>
 </nav>}
 {tactics&&<nav class="room-entry" data-tactics aria-label="博弈教室 · Strategy classroom">
  <a href={url('core/strategy.html')+'#'+tactics} target="_blank" rel="noopener">博弈教室 · Four strategy demos ↗</a>
@@ -82,6 +87,7 @@ const labels=['模型與假設 · Model & assumptions','初稿或預測 · First
 <Pair pair={l.lab}/>
   {id==='9.4'&&<button data-network>試運貨　最短路徑與最大流 · Try shortest paths and maximum flow</button>}
   {tactics&&<button data-strategy>互動示範　純策略、混合與風險 · Explore strategies and risk</button>}
+  {dynamicView&&<button data-dynamics>互動示範　由割線到方向場 · From secants to slope fields</button>}
   {['11.4','11.5'].includes(id)&&<button data-coop>互動示範　承諾、相約與談判 · Promises, meetings and bargaining</button>}
   {id==='11.4'&&<p><a href={url('core/bounds.html')} target="_blank" rel="noopener">試改分數，核對兩方概率 · Test new payoffs on both graphs ↗</a></p>}
   {['7.1','11.1','11.2'].includes(id)&&<button data-decision>互動示範　條件概率、場地與預報 · Explore probabilities, venues and forecasts</button>}
