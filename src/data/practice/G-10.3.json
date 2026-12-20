@@ -1,0 +1,114 @@
+[
+  {
+    "id": "G5-10.3-P-01",
+    "parent": null,
+    "unit": "11.1",
+    "type": "practice",
+    "prompt": [
+      "校刊印務組按比例把同一批印刷工時分給短版 S 與長版 L。每種模式獨用全部工時時，在低需求、高需求兩種模擬狀態的淨分依次是 S(16,8)、L(4,28)。分數隨工時比例線性相加，分配後才知道全批的共同狀態。用代數決定使最低淨分最高的配置。再找一組狀態權重，令兩模式中較高的加權分也盡量低，證明上下界相同。若另有可信預測說低需求概率是 0.40，只求平均最高又會怎樣選？",
+      "A school magazine divides one print run between short-run mode S and long-run mode L. Using all press time in one mode gives simulated net scores S(16,8) or L(4,28) under low and high demand, respectively. Scores combine linearly in time shares. The common demand state is revealed after allocation. Use algebra to maximise the guaranteed score, then find state weights that minimise the higher of the two weighted mode scores. Prove the bounds coincide. What maximises the mean if a separate credible forecast puts low demand at 0.40?"
+    ],
+    "hint": [
+      "先把 S 的工時比例設為一個未知數。第二次另設低需求的權重，注意兩個未知數的意思。",
+      "Use one variable for the share of time in S. Start afresh with a weight on low demand for the second calculation. Explain what each variable measures."
+    ]
+  },
+  {
+    "id": "G5-10.3-P-02",
+    "parent": null,
+    "unit": "11.1",
+    "type": "practice",
+    "prompt": [
+      "校園廣播站把備用電力按比例分給 A、B、C 三種服務，分配後才知道會進入正常、集會、網絡中斷或局部停電哪一個模擬狀態。按此順序，全投一種服務的淨分為 A(23,18,9,4)、B(17,26,20,8)、C(13,22,10,18)。混合分數按比例相加。列出並解出電力分配與最不利狀態權重兩個問題。哪幾個狀態剛好達到保障底線？列全四種狀態的結果並用 Python 核對三種純服務的加權分。",
+      "A campus station allocates backup energy across services A, B and C before learning which simulated state applies. The four states are normal use, assembly, network outage and local power failure. In that order the net scores from committing all energy to one service are A(23,18,9,4), B(17,26,20,8), C(13,22,10,18). Shares combine linearly. Formulate and solve both the allocation and the least favourable state weighting. Which states just reach the guarantee? List all four outcomes and use Python to check the weighted scores of all three pure services."
+    ],
+    "hint": [
+      "先用兩欄試出上界。若候選配置在其餘欄跌穿它，就要再找別的權重。",
+      "Use two columns to propose a ceiling. If the candidate allocation falls below it elsewhere, reconsider the weights."
+    ]
+  },
+  {
+    "id": "G5-10.3-P-03",
+    "parent": null,
+    "unit": "11.1",
+    "type": "practice",
+    "prompt": [
+      "校園科學展可把展覽時間分給 A 演示、B 講座、C 自助操作。整場只會出現一種觀眾組合，事前未知。在三種模擬組合下，各活動獨用全場的學習分為 A(8,12,16)、B(3,25,6)、C(12,11,10)。時間比例可連續調整，分數按比例相加。求使最低分最高的配置及其保障，再從自然狀態一方證明無法更好。最不利的三組權重是否唯一？用兩個不同例子或唯一性證明回答。",
+      "A school science fair can divide its time among A demonstrations, B talks and C self-service activities. One audience profile applies throughout and is unknown in advance. For three simulated profiles the full-session learning scores are A(8,12,16), B(3,25,6), C(12,11,10). Continuous time shares combine scores linearly. Find the allocation maximising the worst score and the resulting guarantee. Prove an upper bound from the state side. Are the least favourable weights on the three profiles unique? Give two examples or prove uniqueness."
+    ],
+    "hint": [
+      "若兩個活動的混合恰好在三欄同分，別忘了檢查第三個活動對候選上界有沒有威脅。",
+      "If mixing two activities equalises all three columns, still check whether the third activity breaks the proposed upper bound."
+    ]
+  },
+  {
+    "id": "G5-10.3-P-04",
+    "parent": null,
+    "unit": "11.1",
+    "type": "practice",
+    "prompt": [
+      "海岸清潔隊在出發前選一個補給站，A、B、C 三地對三種互斥的模擬風況有淨服務分 A(15,26,7)、B(11,16,13)、C(9,9,9)。每次只可去一地，但可事先訂下抽籤比例。風況與該次抽籤獨立。列式並求最大化最壞風況下平均分的抽籤及最不利的風況權重。若改為每一次任務都至少要有 11 分，建議會變嗎？解釋你的平均保障是否適用於單次。",
+      "A coastal cleanup team must choose one supply point before departure. Under three mutually exclusive simulated wind states the net service scores are A(15,26,7), B(11,16,13), C(9,9,9). Only one site is used each trip, but a lottery can be agreed in advance. Wind is independent of the realised draw. Formulate and solve for the lottery maximising the minimum conditional mean and the least favourable wind weights. What changes if every trip must score at least 11? Explain whether the average guarantee applies to one trip."
+    ],
+    "hint": [
+      "把一行或一欄劃去前，先說誰想分數高、誰在找低分。檢查抽中的每一地有沒有違反硬限制。",
+      "Before crossing out a row or column, identify who wants a high score and who seeks a low one. Test each possible draw against the hard constraint."
+    ]
+  },
+  {
+    "id": "G5-10.3-P-05",
+    "parent": null,
+    "unit": "11.1",
+    "type": "practice",
+    "prompt": [
+      "重訪第 9.4 節第 5 題。校慶義賣只能保留一個攤位。巴士臨時站可能離攤位近、中等或遠，未有概率。按此順序，模擬淨分為 A 冷飲 (32,12,−10)、B 雨具 (6,15,−14)、C 書籤 (7,8,8)。分數越高越好。先找固定一攤的最高底線。若可事先秘密抽籤選一攤，距離不受抽籤結果影響，列式並解出最佳抽籤及最不利距離權重。量化平均底線的改善，並列一個單次會吃虧的情況。",
+      "Revisit Section 9.4 Problem 5. Keep one fundraiser stall. The temporary bus stop may be near, at an intermediate distance or far away, with unknown probabilities. In order the simulated net scores are A drinks (32,12,−10), B rain gear (6,15,−14) and C bookmarks (7,8,8). Higher is better. First maximise the floor for one fixed stall. If a private lottery can select the stall in advance and distance is independent of its outcome, formulate and solve for the best lottery and least favourable distance weights. Measure the improvement in the guaranteed mean and identify a possible single-event loss."
+    ],
+    "hint": [
+      "畫出近與遠兩欄下，兩種攤位按比例抽籤時的平均分。別略去中等距離或第三攤的檢查。",
+      "Graph the mean for two stalls mixed by lottery under the near and far outcomes. Remember to test the middle distance and the third stall."
+    ]
+  },
+  {
+    "id": "G5-10.3-P-06",
+    "parent": null,
+    "unit": "11.1",
+    "type": "open",
+    "prompt": [
+      "延續第 3 題的校園科學展。仍按相同三種觀眾組合，模擬學習分為 A 演示 (8,12,16)、B 講座 (3,25,6)、C 自助操作 (12,11,10)。這次設備不能移動，全日只可預先指定一項，不能混合或抽籤。先按最壞分數選擇，再假設第二種組合概率為 $s$，其餘兩種平分剩下的概率。按平均分重做決定，找出所有最佳選擇改變的界線與平手。分析 $s=0.60$，向老師說明推薦哪個模型、需要甚麼證據及何時應改變建議。",
+      "Return to the school science fair in problem 3. The same three audience profiles give simulated learning scores A demonstrations (8,12,16), B talks (3,25,6), C self-service activities (12,11,10). Equipment cannot move. Preselect one activity for the whole day without splitting or randomising. Choose by worst score. Then let profile two have probability $s$ with the remainder split equally. Choose by mean, finding all switches in the best choice and any ties. For $s=0.60$ recommend a model to the teacher and explain what evidence is needed and when you would change your advice."
+    ],
+    "hint": [
+      "分開列出每行最低格及每行的加權平均。想想哪些兩線交點會改變第一名。",
+      "List the minimum cell and the weighted mean of each row separately. Which intersections actually change first place?"
+    ]
+  },
+  {
+    "id": "G5-10.3-P-07",
+    "parent": null,
+    "unit": "11.1",
+    "type": "practice",
+    "prompt": [
+      "維修社本週必須在 A 更換零件及 B 租用工具之間挑一個方案。兩種互斥模擬故障下的淨分為 A(12,−5)、B(−8,−1)，負分代表損失。未知故障類型，選擇不影響故障。先用一次固定選擇保障底線，再允許事先秘密抽籤，求最壞故障下最高平均淨分及相應故障權重。解釋為何不能強加博弈值非負。如可暫停並得零分，又會怎樣？",
+      "The repair club must choose A replacing parts or B hiring tools this week. Two mutually exclusive simulated faults give net scores A(12,−5) and B(−8,−1). Negative scores are losses. The unknown fault does not depend on the choice. First protect the floor with one fixed action. Then allow a private lottery and find the best worst-case mean and the corresponding fault weights. Why must the game value be allowed to be negative? What changes if the club may pause for zero?"
+    ],
+    "hint": [
+      "先只看第二種故障，為所有抽籤找一個共同上界。再考慮另一種故障能否使它更低。",
+      "Use the second fault to give a common ceiling for every lottery. Can including the other fault lower that ceiling?"
+    ]
+  },
+  {
+    "id": "G5-10.3-P-08",
+    "parent": null,
+    "unit": "11.1",
+    "type": "practice",
+    "prompt": [
+      "重訪第 9.4 節第 7 題。校慶限量襟章每枚售 20 點。一次只可選一張訂單，訂 4、8、12、16、20 枚，按整張訂單每枚分別收 17、16、15、14、13 點。模擬需求為 6、10、14、18 枚，概率依次為 0.20、0.35、0.30、0.15。每枚餘貨回收 7 點，每少供應一枚扣 3 點，不補貨。用 Python 重建淨分表。比較信任題給概率的最高平均分、無可信概率時的最佳固定底線，以及事先秘密抽籤下一張訂單的最壞平均分。需求與抽籤獨立。為抽籤解提供一組最不利需求權重並核對每張訂單。若只辦一次且不容虧損，建議如何選？",
+      "Revisit Section 9.4 Problem 7. Festival pins sell for 20 credits each. Choose one order of 4, 8, 12, 16 or 20 pins. The corresponding cost per pin applies to the entire order and equals 17, 16, 15, 14 or 13 credits. Simulated demand is 6, 10, 14 or 18 with probabilities 0.20, 0.35, 0.30 and 0.15. Recover 7 per leftover pin and lose 3 per unit of unmet demand. No restocking is possible. Use Python to rebuild the net score table. Compare the best mean under the stated probabilities, the best fixed floor without reliable probabilities and the optimal worst-case mean from a private lottery selecting one order. Demand is independent of the draw. Certify the lottery with least favourable demand weights and check every order. What if a single festival cannot incur a loss?"
+    ],
+    "hint": [
+      "成本按整張訂單計。可從最低和最高需求試配權重。每次仍須落一張合法的整數訂單。",
+      "Cost the entire order at its own rate. Try weights on the lowest and highest demands first. Each draw must still place a permitted integer order."
+    ]
+  }
+]

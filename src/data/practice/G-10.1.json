@@ -1,0 +1,310 @@
+[
+  {
+    "id": "G5-10.1-P-01",
+    "parent": null,
+    "unit": "11.4",
+    "type": "practice",
+    "prompt": [
+      "校園機械人挑戰賽有九個獨立的模擬關卡。機械人社選路線（行 R1 起），對手同時選障礙（欄 C1 起）。表內為機械人社的分數或過關概率，越大越好。對手得相反數。每小題畫移動圖，固定一方，讓另一方從較差選擇指向所有最佳回應，平手之間不畫箭頭。列出所有純策略納殊均衡及雙方得益，沒有就解釋原因。用 Python 查核各格。方括號內每列數字表示一橫行。",
+      "A campus robot rally has nine independent simulated checkpoints. The robotics club chooses a route (rows from R1) while a rival simultaneously chooses an obstacle (columns from C1). The table gives points or completion probability to maximise. The rival receives the negative. For each checkpoint draw a movement diagram. Hold one side fixed and draw arrows from each inferior choice to every best reply of the other side. Omit arrows between ties. Report all pure Nash equilibria with both payoffs, or justify absence. Check every cell in Python. Each bracketed list is one row."
+    ],
+    "hint": [
+      "輪到行方改選便沿欄看，輪到欄方改選便沿行看。箭頭表示假如單方面改選的結果。",
+      "Scan down a column when changing routes and across a row when changing obstacles. Arrows represent hypothetical unilateral changes."
+    ]
+  },
+  {
+    "id": "G5-10.1-P-01-a",
+    "parent": "G5-10.1-P-01",
+    "unit": "11.4",
+    "type": "practice",
+    "prompt": [
+      "直路關的分數為 [8,8]、[2,-1]。從每一格檢查，特別留意同一行中兩個相同分數。",
+      "Straight track scores are [8,8] and [2,-1]. Check each cell, especially two identical scores in one row."
+    ],
+    "hint": [
+      "兩個數字一樣時，換欄有沒有嚴格改善？",
+      "Can switching columns give a strict improvement when scores tie?"
+    ]
+  },
+  {
+    "id": "G5-10.1-P-01-b",
+    "parent": "G5-10.1-P-01",
+    "unit": "11.4",
+    "type": "practice",
+    "prompt": [
+      "斜坡關的過關概率為 [0.6,0.6]、[0.9,0.2]。同樣有相同數字，判斷 (a) 的結論能否沿用。",
+      "Ramp completion probabilities are [0.6,0.6] and [0.9,0.2]. Does the tie have the same consequence as in (a)?"
+    ],
+    "hint": [
+      "先逐欄比兩條路線，再回到平手的那一行。",
+      "Compare the two routes within each column before returning to the tied row."
+    ]
+  },
+  {
+    "id": "G5-10.1-P-01-c",
+    "parent": "G5-10.1-P-01",
+    "unit": "11.4",
+    "type": "practice",
+    "prompt": [
+      "彎道關的過關概率為 [0.7,0.2]、[0.5,0.4]。最高成功率所在格能抵擋對手單方面改選嗎？",
+      "Bend completion probabilities are [0.7,0.2] and [0.5,0.4]. Could the rival profit by changing the obstacle at the cell of highest success?"
+    ],
+    "hint": [
+      "同一條路線上，對手會偏好哪一端？",
+      "Which end of a fixed route's row would the rival prefer?"
+    ]
+  },
+  {
+    "id": "G5-10.1-P-01-d",
+    "parent": "G5-10.1-P-01",
+    "unit": "11.4",
+    "type": "practice",
+    "prompt": [
+      "窄橋關的分數為 [3,1]、[5,7]。畫完圖後說明障礙的最佳回應是否隨路線改變。",
+      "Narrow bridge scores are [3,1] and [5,7]. Use your diagram to explain whether the best obstacle depends on the route."
+    ],
+    "hint": [
+      "分開記錄固定 R1 和固定 R2 時的選擇。",
+      "Record the best obstacle separately for R1 and R2."
+    ]
+  },
+  {
+    "id": "G5-10.1-P-01-e",
+    "parent": "G5-10.1-P-01",
+    "unit": "11.4",
+    "type": "practice",
+    "prompt": [
+      "避障關的過關概率為 [0.15,0.45]、[0.85,0.65]。以百分數重畫，檢查箭頭有沒有改變。",
+      "Slalom completion probabilities are [0.15,0.45] and [0.85,0.65]. Redraw in percentages and check whether the arrows change."
+    ],
+    "hint": [
+      "考慮把每一格乘同一個正數的效果。",
+      "Consider the effect of multiplying every cell by the same positive number."
+    ]
+  },
+  {
+    "id": "G5-10.1-P-01-f",
+    "parent": "G5-10.1-P-01",
+    "unit": "11.4",
+    "type": "practice",
+    "prompt": [
+      "隧道關的分數為 [6,2]、[4,-1]。負分表示扣分，按這項規則畫圖。",
+      "Tunnel scores are [6,2] and [4,-1]. A negative score is a penalty. Include its sign in the diagram."
+    ],
+    "hint": [
+      "先將扣分轉成對手的得益，再決定水平箭頭方向。",
+      "Convert the penalty into the rival's payoff before deciding which way to point horizontally."
+    ]
+  },
+  {
+    "id": "G5-10.1-P-01-g",
+    "parent": "G5-10.1-P-01",
+    "unit": "11.4",
+    "type": "practice",
+    "prompt": [
+      "迷宮關的分數為 [2,6]、[8,3]。由 R1、C1 那一格起追蹤改選，並檢查全部四格。",
+      "Maze scores are [2,6] and [8,3]. Trace possible changes from R1, C1 and check all four cells."
+    ],
+    "hint": [
+      "若沿箭頭回到起點，要看走過的格子有沒有遺漏。",
+      "If arrows return to the starting point, check whether any cells were missed."
+    ]
+  },
+  {
+    "id": "G5-10.1-P-01-h",
+    "parent": "G5-10.1-P-01",
+    "unit": "11.4",
+    "type": "practice",
+    "prompt": [
+      "坡道接力有兩條路線和三種障礙，分數為 [76,38,61]、[63,34,21]。每行檢查所有三欄。",
+      "Ramp relay has two routes, three obstacles and scores [76,38,61] and [63,34,21]. Check all three columns per row."
+    ],
+    "hint": [
+      "最佳回應可以跨過中間一欄。",
+      "A best reply can skip over the middle column."
+    ]
+  },
+  {
+    "id": "G5-10.1-P-01-i",
+    "parent": "G5-10.1-P-01",
+    "unit": "11.4",
+    "type": "practice",
+    "prompt": [
+      "總決賽四條路線的分數為 [38,83,29,62]、[64,94,56,74]、[54,43,41,79]、[42,24,49,52]。列出每欄及每行的最佳回應作為查圖索引。",
+      "Finale scores are [38,83,29,62], [64,94,56,74], [54,43,41,79] and [42,24,49,52]. List the best responses in each column and each row as a diagram index."
+    ],
+    "hint": [
+      "先用兩種記號圈格，再檢查重疊處。",
+      "Use two different marks, then inspect the overlaps."
+    ]
+  },
+  {
+    "id": "G5-10.1-P-02",
+    "parent": null,
+    "unit": "11.4",
+    "type": "practice",
+    "prompt": [
+      "重看第 1 題 (a) 至 (i) 九關。先在原表列出全部可刪路線與障礙，每次指出哪一個純策略在所有應對下至少一樣好，且至少一次更好。再選一個刪除次序，每刪一項都重查餘表，直至沒有可刪項。列出剩餘策略，回原表檢驗均衡是否有遺漏。以 Python 核對九關。不要比較隨機組合。",
+      "Revisit all nine checkpoints (a) through (i) of Problem 1. First list every removable route and obstacle in each original table. Name a pure alternative at least as good against every response and better against at least one. Then choose a deletion order, rechecking after each step until none remains. List the survivors and test the original table for any lost equilibria. Verify all nine cases in Python. Compare pure alternatives only."
+    ],
+    "hint": [
+      "行與行比較時沿各欄檢查，欄與欄比較時沿各行檢查。標記哪些比較帶平手。",
+      "Compare rows across all columns and columns down all rows. Flag comparisons involving ties."
+    ]
+  },
+  {
+    "id": "G5-10.1-P-03",
+    "parent": null,
+    "unit": "11.4",
+    "type": "practice",
+    "prompt": [
+      "校園科技節有兩隊，各自從兩個方案擇一。五套模擬規則均以 (行方得益,欄方得益) 記分。每套都用 Python 畫四個帶行欄標籤的點，橫軸為行方得益，縱軸為欄方得益。由圖判斷是否完全衝突，再列表檢查。按本課定義，得益總和固定是完全衝突，否則為部分衝突。",
+      "Two campus technology fair teams each choose one of two plans. Five simulated scoring rules list (row payoff,column payoff). For each rule plot all four points in Python with action labels, row payoff on the horizontal axis and column payoff on the vertical. Classify conflict from the plot and verify in a table. In this lesson constant sums mean total conflict and variable sums mean partial conflict."
+    ],
+    "hint": [
+      "若總和為常數 k，把直線寫成 y = k − x，再看哪一個點可能偏離。",
+      "For a constant total k, write the line as y = k − x and look for a point off that line."
+    ]
+  },
+  {
+    "id": "G5-10.1-P-03-a",
+    "parent": "G5-10.1-P-03",
+    "unit": "11.4",
+    "type": "practice",
+    "prompt": [
+      "燈塔積分轉移。R1 的兩個點為 (4,-4)、(1,-1)，R2 為 (7,-7)、(9,-9)。各行按 C1、C2 排列。",
+      "Beacon credit transfers. The two R1 points are (4,-4) and (1,-1). R2 gives (7,-7) and (9,-9). Each row follows C1, C2 order."
+    ],
+    "hint": [
+      "先看第二個數落在水平軸哪一側。",
+      "Locate the second coordinate relative to the horizontal axis."
+    ]
+  },
+  {
+    "id": "G5-10.1-P-03-b",
+    "parent": "G5-10.1-P-03",
+    "unit": "11.4",
+    "type": "practice",
+    "prompt": [
+      "聯展攤位的四組得分。R1 為 (3,3)、(6,1)，R2 為 (1,6)、(1,1)。每行按 C1、C2 排列。",
+      "Joint exhibit scores. R1 gives (3,3) and (6,1). R2 gives (1,6) and (1,1). Each row follows C1, C2 order."
+    ],
+    "hint": [
+      "兩點的總和相同，是否已足以判定四點？",
+      "Are two equal sums enough to classify all four points?"
+    ]
+  },
+  {
+    "id": "G5-10.1-P-03-c",
+    "parent": "G5-10.1-P-03",
+    "unit": "11.4",
+    "type": "practice",
+    "prompt": [
+      "重用第 1 題 (c) 的過關概率，現以一正一負記分。R1 為 (0.7,-0.7)、(0.2,-0.2)，R2 為 (0.5,-0.5)、(0.4,-0.4)。每行按 C1、C2 排列。",
+      "Reuse the completion probabilities in Problem 1(c) with opposite payoffs. R1 gives (0.7,-0.7) and (0.2,-0.2). R2 gives (0.5,-0.5) and (0.4,-0.4). Each row follows C1, C2 order."
+    ],
+    "hint": [
+      "第二個數是按概率換算的得益，能否當作另一個概率？",
+      "The second entry is a payoff derived from a probability. Could it itself be a probability?"
+    ]
+  },
+  {
+    "id": "G5-10.1-P-03-d",
+    "parent": "G5-10.1-P-03",
+    "unit": "11.4",
+    "type": "practice",
+    "prompt": [
+      "感應燈障礙測試。R1 為 (0.25,-0.25)、(0.45,-0.45)，R2 為 (0.55,-0.55)、(0.75,-0.75)。每行按 C1、C2 排列。",
+      "Sensor gate trials. R1 gives (0.25,-0.25) and (0.45,-0.45). R2 gives (0.55,-0.55) and (0.75,-0.75). Each row follows C1, C2 order."
+    ],
+    "hint": [
+      "調整兩軸至相同單位長度，再用算式核對線的斜率。",
+      "Use equal axis units, then verify the slope arithmetically."
+    ]
+  },
+  {
+    "id": "G5-10.1-P-03-e",
+    "parent": "G5-10.1-P-03",
+    "unit": "11.4",
+    "type": "practice",
+    "prompt": [
+      "場館分流方案。R1 為 (5,7)、(1,2)，R2 為 (9,3)、(-2,6)。每行按 C1、C2 排列。保留這張表供後續策略分析。",
+      "Venue routing plans. R1 gives (5,7) and (1,2). R2 gives (9,3) and (-2,6). Each row follows C1, C2 order. Keep the table for later strategy analysis."
+    ],
+    "hint": [
+      "有一個橫坐標落在原點左面，選取合適的坐標範圍。",
+      "One horizontal coordinate lies to the left of the origin. Set the axis range accordingly."
+    ]
+  },
+  {
+    "id": "G5-10.1-P-04",
+    "parent": null,
+    "unit": "11.4",
+    "type": "practice",
+    "prompt": [
+      "兩個校園攝影社同時決定保留（K）或分享（S）各自的濾鏡設定。只合作一次，事前沒有協議。模擬得益是額外剪輯小時的相反數，越大越好。把甲的 K、S 放在行，乙的 K、S 放在欄，格內按 (甲,乙) 記錄。甲選 K 時依次為 (-6,-6)、(0,-13)，甲選 S 時為 (-13,0)、(-2,-2)。以 Python 檢查單方面改選和雙方共同改選的差別。",
+      "Two campus photo clubs simultaneously keep (K) or share (S) their filter settings in a single collaboration without prior agreement. Simulated utility is minus extra editing hours, so larger is better. A uses rows K, S and B uses columns K, S. Entries list (A,B). With A choosing K the pairs are (-6,-6) and (0,-13). With A choosing S they are (-13,0) and (-2,-2). Use Python to distinguish unilateral from joint changes."
+    ],
+    "hint": [
+      "同一格中的兩個數屬於兩個人。比較前先圈出正在改選的人的數字。",
+      "The two numbers in a cell belong to different players. Circle the changing player's number before comparing."
+    ]
+  },
+  {
+    "id": "G5-10.1-P-04-a",
+    "parent": "G5-10.1-P-04",
+    "unit": "11.4",
+    "type": "practice",
+    "prompt": [
+      "甲有沒有一個行動不論乙怎樣選都較好？分別列出乙保留和分享時的計算。",
+      "Does A have an action that is better whatever B does? Show the calculations when B keeps and when B shares."
+    ],
+    "hint": [
+      "固定一欄，比較兩格的第一個數。",
+      "Fix one column and compare the first entry in each cell."
+    ]
+  },
+  {
+    "id": "G5-10.1-P-04-b",
+    "parent": "G5-10.1-P-04",
+    "unit": "11.4",
+    "type": "practice",
+    "prompt": [
+      "乙有沒有這樣的行動？用自己的數字再算一次。",
+      "Does B have such an action? Recompute using B's own payoffs."
+    ],
+    "hint": [
+      "固定一行，只比較第二個數。",
+      "Hold one row fixed and compare only second entries."
+    ]
+  },
+  {
+    "id": "G5-10.1-P-04-c",
+    "parent": "G5-10.1-P-04",
+    "unit": "11.4",
+    "type": "practice",
+    "prompt": [
+      "畫移動圖，找出所有純策略納殊均衡及雙方額外工時。",
+      "Draw the movement diagram and find every pure Nash equilibrium with the extra hours for each club."
+    ],
+    "hint": [
+      "問每一格有沒有一方能自己改選並省時。",
+      "Ask at each cell whether one club can save time by changing alone."
+    ]
+  },
+  {
+    "id": "G5-10.1-P-04-d",
+    "parent": "G5-10.1-P-04",
+    "unit": "11.4",
+    "type": "open",
+    "prompt": [
+      "均衡是否對兩社都最好？用雙方各自的工時及總工時比較另一個可行配對。再說明若可以一起商議改選，為何談妥後仍可能有人改變主意。",
+      "Is the equilibrium best for both clubs? Compare another feasible pairing by individual and total hours. If a joint change could be negotiated, why might a club reconsider after agreement?"
+    ],
+    "hint": [
+      "把一起移到另一格與只有一方想移動分開判斷。",
+      "Separate a joint move to another cell from one club's incentive to move."
+    ]
+  }
+]

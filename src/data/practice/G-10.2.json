@@ -1,0 +1,282 @@
+[
+  {
+    "id": "G5-10.2-P-01",
+    "parent": null,
+    "unit": "11.4",
+    "type": "practice",
+    "prompt": [
+      "校運會兩個攤位 A、B 瓜分全部客流。兩社各自選擇主場或入口，同時提交。行是 A 的主場、入口，欄是 B 的主場、入口。A 的模擬客流百分比依行為 (56,69)、(44,57)。兩社都要令自己穩守的份額最高。從 B 的立場列出線性規劃，用幾何及代數兩法求解，列出所有最佳比例、對手的回應和雙方份額。改用 A 的份額寫同一個問題，並用 Python 驗算。",
+      "Two stalls A and B split all foot traffic at a school sports day. They simultaneously choose the arena or the entrance. Rows are A's arena and entrance. Columns are B's arena and entrance. A's simulated percentage shares by row are (56,69), (44,57). Both want to maximise the share they can guarantee. From B's side, formulate a linear program and solve it geometrically and algebraically. Give all optimal mixes, the opponent's response and both shares. Express the same problem using A's share and verify in Python."
+    ],
+    "hint": [
+      "固定 A 的位置。用 B 選主場的概率作橫軸，每個 A 的位置對應一條直線。",
+      "Fix A's location. Put B's arena probability on the horizontal axis and draw one line per location of A."
+    ]
+  },
+  {
+    "id": "G5-10.2-P-02",
+    "parent": null,
+    "unit": "11.4",
+    "type": "practice",
+    "prompt": [
+      "重訪第 10.1 節第 1 題首七個機械人關卡。每局機械人社暗選路線 R1 或 R2，對手同時暗設障礙 C1 或 C2。每小題依行列出行方所得，行方求大，欄方求小，各自獨立隨機。每小題為雙方列線性規劃，畫兩組直線及有效邊界，再用代數求所有最優概率和博弈值。與只用固定策略比較，用 Python 核對端點、交點和平手區間。",
+      "Revisit the first seven robot checkpoints from Section 10.1 Problem 1. The club secretly picks route R1 or R2 while its rival simultaneously sets obstacle C1 or C2. Randomisations are independent. Entries by row are for the row maximiser against the column minimiser. For every part formulate both linear programs, draw both pairs of lines with their active boundaries and solve algebraically for all optimal probabilities and the game value. Compare with fixed actions and verify endpoints, crossings and tied intervals in Python."
+    ],
+    "hint": [
+      "先固定一個對手行動，再把自己的兩個結果按概率加權。換到另一方，想想哪邊才是可行區。",
+      "Fix one opposing action before averaging your two outcomes. On switching sides decide which half-plane is feasible."
+    ]
+  },
+  {
+    "id": "G5-10.2-P-02-a",
+    "parent": "G5-10.2-P-02",
+    "unit": "11.4",
+    "type": "practice",
+    "prompt": [
+      "直路關。淨分矩陣 (8,8), (2,-1)。比較固定路線與混合後的保證值。",
+      "Straight track. Matrix of net points (8,8), (2,-1). Compare guaranteed outcomes with and without mixing routes."
+    ],
+    "hint": [
+      "固定一條路線，觀察換障礙時表現會否改變。",
+      "Fix a route and check whether changing the obstacle affects it."
+    ]
+  },
+  {
+    "id": "G5-10.2-P-02-b",
+    "parent": "G5-10.2-P-02",
+    "unit": "11.4",
+    "type": "practice",
+    "prompt": [
+      "斜坡關。成功率矩陣 (0.6,0.6), (0.9,0.2)。比較固定路線與混合後的保證值。",
+      "Ramp. Matrix of completion probabilities (0.6,0.6), (0.9,0.2). Compare guaranteed outcomes with and without mixing routes."
+    ],
+    "hint": [
+      "哪個行動的表現與對手的概率無關？標出另一條線碰到它的位置。",
+      "Which action ignores the opposing probability? Locate where the other line meets it."
+    ]
+  },
+  {
+    "id": "G5-10.2-P-02-c",
+    "parent": "G5-10.2-P-02",
+    "unit": "11.4",
+    "type": "practice",
+    "prompt": [
+      "彎道關。成功率矩陣 (0.7,0.2), (0.5,0.4)。比較固定路線與混合後的保證值。",
+      "Bend. Matrix of completion probabilities (0.7,0.2), (0.5,0.4). Compare guaranteed outcomes with and without mixing routes."
+    ],
+    "hint": [
+      "交點與端點都要驗算。對手會讓你使用哪條線的數值？",
+      "Test crossings and endpoints. Which line determines what the rival lets you earn?"
+    ]
+  },
+  {
+    "id": "G5-10.2-P-02-d",
+    "parent": "G5-10.2-P-02",
+    "unit": "11.4",
+    "type": "practice",
+    "prompt": [
+      "窄橋關。淨分矩陣 (3,1), (5,7)。比較固定路線與混合後的保證值。",
+      "Narrow bridge. Matrix of net points (3,1), (5,7). Compare guaranteed outcomes with and without mixing routes."
+    ],
+    "hint": [
+      "一條直線一直下降時，另一條線在交點兩旁的斜率如何？",
+      "When one line falls throughout, how does the other slope on either side of their crossing?"
+    ]
+  },
+  {
+    "id": "G5-10.2-P-02-e",
+    "parent": "G5-10.2-P-02",
+    "unit": "11.4",
+    "type": "practice",
+    "prompt": [
+      "避障關。成功率矩陣 (0.15,0.45), (0.85,0.65)。比較固定路線與混合後的保證值。",
+      "Slalom. Matrix of completion probabilities (0.15,0.45), (0.85,0.65). Compare guaranteed outcomes with and without mixing routes."
+    ],
+    "hint": [
+      "在兩個端點分別比較兩條路線的成功率。",
+      "At both endpoints compare the two routes by success probability."
+    ]
+  },
+  {
+    "id": "G5-10.2-P-02-f",
+    "parent": "G5-10.2-P-02",
+    "unit": "11.4",
+    "type": "practice",
+    "prompt": [
+      "隧道關。淨分矩陣 (6,2), (4,-1)。比較固定路線與混合後的保證值。",
+      "Tunnel. Matrix of net points (6,2), (4,-1). Compare guaranteed outcomes with and without mixing routes."
+    ],
+    "hint": [
+      "不要把負分截成零。直線延伸後的交點在可行區內嗎？",
+      "Retain the negative score. Is the crossing of the extended lines feasible?"
+    ]
+  },
+  {
+    "id": "G5-10.2-P-02-g",
+    "parent": "G5-10.2-P-02",
+    "unit": "11.4",
+    "type": "practice",
+    "prompt": [
+      "迷宮關。淨分矩陣 (2,6), (8,3)。比較固定路線與混合後的保證值。",
+      "Maze. Matrix of net points (2,6), (8,3). Compare guaranteed outcomes with and without mixing routes."
+    ],
+    "hint": [
+      "先各自測試固定行動能保證多少，再看隨機化是否改善。",
+      "First test the guarantees of fixed choices on both sides. Does mixing help?"
+    ]
+  },
+  {
+    "id": "G5-10.2-P-03",
+    "parent": null,
+    "unit": "11.4",
+    "type": "practice",
+    "prompt": [
+      "校園電競擂台加賽。攻方暗選 R1 或 R2，守方同時暗選 C1 或 C2，雙方可獨立隨機。下列矩陣依行列出攻方收益，攻方要大、守方要小。每局列雙方的線性規劃，用直線圖找兩方的有效邊界，再逐式驗算最優概率和博弈值。檢查混合是否勝過固定行動，以 Python 重算。保留七張表，供第 10.5 節再分析。",
+      "In a school esports playoff the attacker secretly picks R1 or R2 and the defender simultaneously picks C1 or C2. They can randomise independently. Every matrix lists attacking payoffs by row. Attack maximises and defence minimises. For each round formulate both linear programs, graph the active boundaries, then derive and verify the optimal probabilities and value algebraically. Compare mixing with fixed actions and check in Python. Keep the seven tables for Section 10.5."
+    ],
+    "hint": [
+      "畫直線時標出兩端的原表格值。先看上下界能否相遇，再作建議。",
+      "Label both ends of each line with the original entries. Check whether the bounds can meet before making a recommendation."
+    ]
+  },
+  {
+    "id": "G5-10.2-P-03-a",
+    "parent": "G5-10.2-P-03",
+    "unit": "11.4",
+    "type": "practice",
+    "prompt": [
+      "開場加分。淨分矩陣 (1,5), (7,2)。兩種方法求攻守比例及博弈值。",
+      "Opening bonus. Matrix of net points (1,5), (7,2). Use both methods for both mixes and the game value."
+    ],
+    "hint": [
+      "與上一題末關逐格相減，哪些相對差距沒有改變？",
+      "Subtract the last checkpoint in the previous problem cell by cell. Which differences remain unchanged?"
+    ]
+  },
+  {
+    "id": "G5-10.2-P-03-b",
+    "parent": "G5-10.2-P-03",
+    "unit": "11.4",
+    "type": "practice",
+    "prompt": [
+      "失誤反扣。淨分矩陣 (-3,4), (5,0)。兩種方法求攻守比例及博弈值。",
+      "Error penalty. Matrix of net points (-3,4), (5,0). Use both methods for both mixes and the game value."
+    ],
+    "hint": [
+      "把零和負分分開，列出固定策略的最壞得分。",
+      "Distinguish zero from a negative score. Find each fixed action’s worst payoff."
+    ]
+  },
+  {
+    "id": "G5-10.2-P-03-c",
+    "parent": "G5-10.2-P-03",
+    "unit": "11.4",
+    "type": "practice",
+    "prompt": [
+      "達標概率。成功率矩陣 (0.4,0.2), (0.7,0.9)。兩種方法求攻守比例及博弈值。",
+      "Success probability. Matrix of completion probabilities (0.4,0.2), (0.7,0.9). Use both methods for both mixes and the game value."
+    ],
+    "hint": [
+      "先用兩個端點檢查有沒有一條路線始終較好。",
+      "Use both endpoints to check whether one route is always better."
+    ]
+  },
+  {
+    "id": "G5-10.2-P-03-d",
+    "parent": "G5-10.2-P-03",
+    "unit": "11.4",
+    "type": "practice",
+    "prompt": [
+      "空手而回。淨分矩陣 (4,-2), (0,6)。兩種方法求攻守比例及博弈值。",
+      "Empty-handed. Matrix of net points (4,-2), (0,6). Use both methods for both mixes and the game value."
+    ],
+    "hint": [
+      "將兩種選擇的機率各由零調到一，觀察最差結果何時換邊。",
+      "Move each probability from zero to one and watch where the worst outcome changes sides."
+    ]
+  },
+  {
+    "id": "G5-10.2-P-03-e",
+    "parent": "G5-10.2-P-03",
+    "unit": "11.4",
+    "type": "practice",
+    "prompt": [
+      "兩次倒扣。淨分矩陣 (-4,6), (2,-2)。兩種方法求攻守比例及博弈值。",
+      "Two penalties. Matrix of net points (-4,6), (2,-2). Use both methods for both mixes and the game value."
+    ],
+    "hint": [
+      "哪種概率讓對手的兩個選擇效果相同？把它代回所有限制。",
+      "What probability equalises the two opposing actions? Substitute into every constraint."
+    ]
+  },
+  {
+    "id": "G5-10.2-P-03-f",
+    "parent": "G5-10.2-P-03",
+    "unit": "11.4",
+    "type": "practice",
+    "prompt": [
+      "逆風局。淨分矩陣 (6,-5), (-3,-1)。兩種方法求攻守比例及博弈值。",
+      "Playing from behind. Matrix of net points (6,-5), (-3,-1). Use both methods for both mixes and the game value."
+    ],
+    "hint": [
+      "規劃的得分變數一定要非負嗎？嘗試為它找出負的上界。",
+      "Must the payoff variable be nonnegative? Look for a negative upper bound."
+    ]
+  },
+  {
+    "id": "G5-10.2-P-03-g",
+    "parent": "G5-10.2-P-03",
+    "unit": "11.4",
+    "type": "practice",
+    "prompt": [
+      "小數計分。淨分矩陣 (13.6,9.4), (-5.2,18.4)。兩種方法求攻守比例及博弈值。",
+      "Decimal scoring. Matrix of net points (13.6,9.4), (-5.2,18.4). Use both methods for both mixes and the game value."
+    ],
+    "hint": [
+      "先將所有數字乘十。還原單位時，哪些量要除十？",
+      "Multiply all scores by ten. Which outputs need division when restoring units?"
+    ]
+  },
+  {
+    "id": "G5-10.2-J-01",
+    "parent": null,
+    "unit": "11.4",
+    "type": "comprehensive",
+    "prompt": [
+      "某環境社要測試「棲地不同，躲藏比例應否跟着變」。虛構草澤 A 及林地 B 各有一對捕食與逃避角色。獵物選躲藏、快跑，捕食者同時選伏擊、追趕。每格 20 次模擬遭遇，成功逃脫次數按行為 A(6,14)、(12,8)，B(13,17)、(11,7)。先各自求雙方最優策略。再比較兩種環境等機會而雙方都未知棲地，與必須在任一棲地都守得住的模型。檢查一筆結果誤記的影響。設計兩對物種的文獻資料表，說明哪些觀測能填四格，缺格如何處理。延伸可用可追溯的既有野外紀錄，另列物種依據、重建矩陣和求解，勿用模擬結果作實證。交雙語報告、圖表及程式。",
+      "An ecology club asks whether hiding should depend on habitat. Fictional marsh A and woodland B each feature a predator and a prey. Prey hide or run while predators simultaneously ambush or chase. Each cell has 20 simulated encounters. Escapes by row are A(6,14),(12,8) and B(13,17),(11,7). Solve both games for both sides. Compare equal chances of an unobserved habitat for both players with a guarantee in either habitat. Test one misrecorded outcome. Design a literature data sheet for two species pairs, explaining which observations populate the four cells and how to handle gaps. An extension can use traceable existing field records to justify species choices, reconstruct matrices and solve separately. Keep simulated outcomes separate from empirical evidence. Submit a bilingual paper, figures, tables and code."
+    ],
+    "hint": [
+      "先說明誰知道棲地。以同一個躲藏比例逐一檢查四種棲地與對手行動的組合。",
+      "State who knows the habitat first. Test a common hiding rate against all four habitat and opponent combinations."
+    ]
+  },
+  {
+    "id": "G5-10.2-J-02",
+    "parent": null,
+    "unit": "11.4",
+    "type": "comprehensive",
+    "prompt": [
+      "同一虛構聯賽同季，打者岑對投手羅，每個打數只看決勝一球。打者暗選預判快球或變速，投手同時選快球或變速。每格每期 25 個模擬打數，安打數按行為訓練期 (10,3)、(4,8)，留出期 (9,2)、(5,7)。另有兩項獨立模擬觀察，投手 100 球中 70 球為快球，打者 100 次有 60 次預判快球。只用訓練期設計雙方保守策略，再分別把對手視作習慣固定而找出回應。鎖定策略後才用留出期評估，檢查習慣改變的影響。延伸另選真實同季同聯賽配對，註明來源及哪些意圖無法從紀錄識別。交雙語論文、圖表與程式。",
+      "In a fictional league season, batter Sam meets pitcher Lou. Each at-bat uses one decisive pitch. The batter privately anticipates fast or off-speed and the pitcher simultaneously selects fast or off-speed. Each cell in each period contains 25 simulated at-bats. Hits by row are development (10,3),(4,8) and holdout (9,2),(5,7). In a separate synthetic set of 100 pitches, 70 are fast. In another 100 guesses, 60 anticipate fast. Use development data alone for both security strategies. Then find each best response to a fixed habit. Freeze the policies before testing on holdout and examine changing habits. As an extension select a real same-season, same-league pair, cite records and flag unidentifiable intentions. Submit a bilingual paper, figures, tables and code."
+    ],
+    "hint": [
+      "區分投手實際球路與打者事前猜測。留出期須先測舊決定，才可另算新界線。",
+      "Distinguish pitch type from prior anticipation. Evaluate the frozen choices on holdout before computing new boundaries."
+    ]
+  },
+  {
+    "id": "G5-10.2-J-03",
+    "parent": null,
+    "unit": "11.4",
+    "type": "comprehensive",
+    "prompt": [
+      "模擬網球選手甲、乙互換接發角色。每格有 100 次第一發嘗試。行是接球者事前準備正手或反手，欄是發球者瞄準正手或反手區。甲接乙發時，各欄每格有效發球數為 60、90，成功回入界內次數按行為 (48,45)、(24,81)。乙接甲發時，各欄每格有效發球數為 80、60，成功回球按行為 (72,24)、(40,42)。先建每格都保證有效一發的練習模型，再對每次嘗試計分，回入界得 1，有效球未回入界得 0，失誤轉二發給接方 0.8 的教學分。求兩個方向雙方最優比例。把二發分改為 0 再比較。延伸選真實兩名選手，找可追溯的正反手接發紀錄，指出實際擊球可否代表事前準備。交雙語論文、圖表及程式。",
+      "Simulated tennis players A and B exchange roles. Each cell has 100 first-serve attempts. Rows are forehand or backhand preparation by the returner. Columns are forehand or backhand targets by the server. When A returns B, valid serves per cell are 60 and 90 by column, with returns in play (48,45),(24,81) by row. When B returns A, the valid counts are 80 and 60 with returns (72,24),(40,42). Model a drill guaranteeing a valid first serve for each pairing. Then score each attempt with 1 for a return in play, 0 for a missed valid serve and a teaching credit of 0.8 to the returner after a fault leads to a second serve. Optimise both players in each direction. Set fault credit to 0 and compare. For an extension choose two real players, trace forehand and backhand return records and discuss whether actual strokes identify preparation. Submit a bilingual paper, figures, tables and code."
+    ],
+    "hint": [
+      "先寫分母。每次嘗試只有三種互斥結果。問清在有效一發的練習中是否固定原先選定的目標。",
+      "Write each denominator. Every attempt has three exclusive outcomes. Clarify whether the drill keeps the original target until a valid serve."
+    ]
+  }
+]

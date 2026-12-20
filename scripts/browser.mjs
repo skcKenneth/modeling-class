@@ -74,6 +74,28 @@ await page.locator('#note').click()
 assert.equal(await page.locator('.station:visible .compare article').count(),1)
 assert.equal(await page.locator('[data-view]').count(),5)
 console.log('Decision classroom, teaching steps and trial record verified')
+await go('core/strategy.html#mix')
+await check()
+const game=page.locator('#strategy-room')
+assert.equal(await game.locator('[data-game][aria-pressed=true]').getAttribute('id'),'mix')
+for(const key of ['upper','left']){
+ const slider=game.locator('[data-input='+key+']')
+ await slider.press('Home')
+ await slider.press('ArrowRight')
+}
+assert.equal(await game.locator('[data-range] b').nth(1).innerText(),'1.59375')
+await game.locator('[data-cross]').click()
+await game.locator('[data-axis="0"]').click()
+await game.locator('[data-cross]').click()
+assert.match(await game.locator('[data-gap]').innerText(),/meet at 0.5/)
+await game.locator('#saddle').click()
+for(let i=0;i<4;i++)await game.locator('[data-once]:visible').click()
+assert.match(await game.locator('[data-move]').textContent(),/Back at the start/)
+await game.locator('#nature').click()
+await game.locator('[data-contract="1"]').click()
+await game.locator('[data-floor]').click()
+assert.equal(await game.locator('[data-input=stands]').inputValue(),'2')
+console.log('Strategy classroom, exact means, response cycle and robust allocation verified')
 const garden='courses/optimization/0.8/'
 await go(garden)
 await tab('present');await page.keyboard.press('ArrowRight');assert.match(await page.textContent('#number'),/^2 /)
@@ -383,6 +405,11 @@ if(process.env.FULL){
   await loadPage(href)
   assert.equal(await page.locator('#bank').count(),1,href)
   const key=new URL(href).pathname.split('/').at(-2)
+  if(key.startsWith('G5-10.')){
+   const type=await page.locator('.eyebrow').first().textContent()
+   assert.match(type,/^G5-10\.[245]-/.test(key)?/Extension/:/Core/)
+   if(key==='G5-10.1-P-02')assert(await page.locator('a[href$="/G5-10.1-P-01/"]').first().isVisible())
+  }
   if(key==='G5-2.3-J-04'){
    const nested=key+'-a.ii'
    const field=page.locator('[data-entry="'+nested+'"] [data-field=first]')

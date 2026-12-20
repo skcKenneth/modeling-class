@@ -5,8 +5,10 @@ import diagrams from './index.mjs'
 import './projection.css'
 import './network.css'
 import './decisions.css'
+import './strategy.css'
 const {id,l,all,taskNames}=Astro.props
 const demo=diagrams[id]
+const tactics=['11.1','11.4'].includes(id)
 const choice=['7.1','11.1','11.2'].includes(id)
 const menu=[['引入','Ask'],['探索','Explore'],['理論','Theory'],['證明','Proof'],['例題','Example'],['練習','Practice']]
 const deck=[]
@@ -47,6 +49,7 @@ all.slice(l.concepts.length,2*l.concepts.length+1).forEach(t=>question(t,5))
     <option value={i}>{String(i+1).padStart(2,'0')}　{heading.join(' · ')}</option>)}</select>
    <div class="chalk-tools">
     {id==='9.4'&&<button data-network>試運貨 · Route</button>}
+    {tactics&&<button data-strategy>{id==='11.4'?'試對局 · Play':'防最壞 · Risk'}</button>}
     {choice&&<button data-decision>{id==='7.1'?'揀日子 · Days':id==='11.1'?'揀場地 · Venue':'決策樹 · Tree'}</button>}
     <button id="pen" aria-pressed="false" title="圈畫 · Draw (P)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 16 13-13 4 4L8 20l-5 1Z M14 6l4 4"/></svg>畫筆 <span>Pen</span></button>
     <button id="undo" disabled>復原 <span>Undo</span></button>
@@ -54,6 +57,7 @@ all.slice(l.concepts.length,2*l.concepts.length+1).forEach(t=>question(t,5))
    </div>
  </div>
  {id==='9.4'&&<dialog id="dispatch" aria-labelledby="dispatch-title"></dialog>}
+ {tactics&&<dialog id="strategy-room" aria-label="博弈教室 · Strategy classroom"></dialog>}
  {choice&&<dialog id="decisions" aria-labelledby="decision-title"></dialog>}
  <nav class="arc" aria-label="課堂環節 · Lesson stages">
   {menu.map(([a,b],i)=><button data-take={deck.findIndex(s=>s.stage===i)}><span>{a}</span> <small lang="en">{b}</small></button>)}

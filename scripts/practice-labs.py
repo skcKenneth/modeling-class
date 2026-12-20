@@ -50,7 +50,7 @@ def build(uid, unit, heading, title, write_lesson):
     doc.metadata.modeling = dict(kind='tutorial', exercise=uid, unit=unit, palettes=palettes, swatches=swatches)
 
     def md(key, zh, en, section=None):
-        if key == 'exercise' and uid.startswith(('G5-7.', 'G5-8.', 'G5-9.')):
+        if key == 'exercise' and uid.startswith(('G5-7.', 'G5-8.', 'G5-9.', 'G5-10.')):
             zh += ' 下方的 def 用來定義函數。pass 只是留空，請換成自己的步驟，保留行首縮排。寫完後另開一格呼叫函數驗算。'
             en += ' Below, def defines a function. Replace each pass placeholder with your steps, keeping the indentation. Call the function in a new cell to test it.'
         assert re.search('[一-鿿]', zh) and re.search('[a-zA-Z]', en)
@@ -79,7 +79,7 @@ def build(uid, unit, heading, title, write_lesson):
 
     write_lesson(md, code)
     # Keep the independent task usable after extracting the notebook by itself.
-    if uid.startswith(('G5-5.', 'G5-6.', 'G5-7.', 'G5-8.', 'G5-9.')):
+    if uid.startswith(('G5-5.', 'G5-6.', 'G5-7.', 'G5-8.', 'G5-9.', 'G5-10.')):
         section = uid.split('-')[1]
         bank = ROOT / 'src/data/practice' / f'G-{section}.json'
         rows = json.loads(bank.read_text(encoding='utf-8'))
@@ -91,6 +91,16 @@ def build(uid, unit, heading, title, write_lesson):
             if row['id'] != uid:
                 content.append('**'+row['id']+'**')
             content.extend(row['prompt'])
+        if uid == 'G5-10.1-P-02':
+            content.append('### 前題資料 · Matrices from the preceding problem')
+            content.extend([
+                '機械人社選路線（行），要使得分或過關概率最高。對手選障礙（欄），要使該值最低。雙方同時選擇。',
+                'The robotics club selects a route (row) to maximise its score or pass probability. The rival selects an obstacle (column) to minimise it. They act simultaneously.',
+            ])
+            for ref in rows:
+                if ref['parent'] == 'G5-10.1-P-01':
+                    content.append('**'+ref['id']+'**')
+                    content.extend(ref['prompt'])
         doc.cells.insert(index, nb.v4.new_markdown_cell('\n\n'.join(content), id='full-task'))
     ids = {c.id for c in doc.cells}
     assert len(ids) == len(doc.cells)
@@ -2343,6 +2353,8 @@ my_test = ""''')
 
 
 def fit_report(md, code, uid, section, zh, en):
+    if uid.startswith('G5-') and section != uid.split('-')[1]:
+        raise ValueError(f"Mismatched source section {section} for {uid}")
     md('deliver', zh, en, '### 交給同學核對 · Share for checking')
     code('report','''my_predictions = []
 my_evidence_with_units = ""
@@ -5492,7 +5504,503 @@ plt.close(fig)''')
                "Submit a bilingual report, trees for both decision orders, fee thresholds and reproducible checks.")
 
 
+def saddlemap(md, code):
+    md("intro", "尋寶隊選上或下，守方同時選左或右。四格只寫尋寶隊得分。尋寶隊希望越高越好，守方則希望越低越好。",
+       "The searcher chooses upper or lower while the guard chooses left or right. Cells show the score the searcher wants to increase and the guard wants to decrease.")
+    md("hook", "預測哪張表沒有人願意停留，哪張表有不止一個鞍點。先在博弈教室點選四格，試走一次。",
+       "Predict which table has no stable cell and which has several. Try the four cells in the strategy classroom.",
+       "## 1　輪流試一格 · Try one change")
+    code('prediction','''my_guess = ""''')
+    md("explore", "最外層的清單有三個關卡。Python 從 0 開始數，所以關卡 1 用索引 0。每個內層清單代表一橫行。",
+       "The outer list holds three checkpoints. Python starts at zero, so checkpoint 1 has index 0. Each inner list is a row.",
+       "## 2　輸入格子 · Enter the cells")
+    code('inputs','''checkpoint = 1
+tables = [[[3,-1],[-2,2]], [[3,1],[0,-2]], [[4,4],[4,1]]]
+if checkpoint not in (1,2,3):
+    raise ValueError("只用 1、2 或 3。Use 1, 2 or 3.")
+table = tables[checkpoint-1]
+print(table)''')
+    md("theory", "固定守方時選該欄最大值。固定尋寶隊時選該行最小值。兩個條件同時成立，任何一方單獨改變都不會更好。",
+       "With the guard fixed, take a column maximum. With the searcher fixed, take a row minimum. At a cell satisfying both conditions no one can improve alone.",
+       "## 3　最佳回應的交集 · Match best replies")
+    code('model','''floors = [min(row) for row in table]
+caps = [max(col) for col in zip(*table)]
+stable = []
+for i,row in enumerate(table):
+    for j,value in enumerate(row):
+        if floors[i] == value == caps[j]:
+            stable.append((i+1,j+1))
+print(max(floors),min(caps))
+print(stable)''')
+    md("proof", "若某格是鞍點，它在行內沒有更低分，在欄內沒有更高分。直接查看另外兩格核對。只有兩行兩欄時，1 減索引正是另一個位置。",
+       "A saddle has no lower entry in its row and no higher entry in its column. Check both neighbours directly. For two indices, one minus an index gives the other.",
+       "## 4　逐格挑戰 · Challenge each cell")
+    code('check','''independent = []
+for i in range(2):
+    for j in range(2):
+        if table[1-i][j] <= table[i][j] <= table[i][1-j]:
+            independent.append((i+1,j+1))
+assert independent == stable
+assert bool(stable) == (max(floors) == min(caps))
+print(len(independent))''')
+    md("example", "圖內的框只標示同時通過兩個測試的格。沒有框時，為每格指出一位能改善的玩家。",
+       "Boxes mark cells passing both tests. With no box, name a player who can improve at each cell.",
+       "## 5　讀圖 · Read the matrix")
+    code('plot-work','''fig,ax = plt.subplots(figsize=(4.7,4.7),dpi=235,layout="constrained")
+from matplotlib.patches import Rectangle
+ax.imshow(table,cmap="BuGn",vmin=-4,vmax=10)
+for i,row in enumerate(table):
+    for j,v in enumerate(row):
+        ax.text(j,i,str(v),ha="center",va="center",fontsize=15)
+        if (i+1,j+1) in stable:
+            ax.add_patch(Rectangle((j-.44,i-.44),.88,.88,fill=False,ec="#593c76",lw=3))
+ax.set(xticks=[0,1],xticklabels=["Left","Right"],yticks=[0,1],yticklabels=["Upper","Lower"])
+plt.show()
+plt.close(fig)''')
+    md("exercise", "機械人關卡可能有多於兩個選擇。改用迴圈列出所有可改進的最佳回應。分數與通過概率要分開標示。",
+       "Robot checkpoints can have more than two choices. Loop over all improving best replies. Keep scores and completion probabilities distinct.",
+       "## 6　畫移動圖 · Draw the moves")
+    code('trial-work','''def robot_replies(payoff):
+    pass''')
+    fit_report(md, code, "G5-10.1-P-01", "10.1", "交九張移動圖、每一組平手和逐格驗算。",
+               "Submit nine movement diagrams, all ties and the cell checks.")
+
+
+def weakmove(md, code):
+    md("intro", "重看博弈教室的平手表。上路兩格都得 4，下路左格得 4。只改下路右格。",
+       "Use the tie table in the strategy room. Both upper cells and lower left pay 4. Change only lower right.")
+    md("hook", "若右欄有時較好、有時相同，守方只保留右欄會失去甚麼？",
+       "If the right column is sometimes better for the guard and otherwise tied, what could be lost by keeping only it?",
+       "## 1　一樣好也算嗎？ · When ties matter")
+    code('prediction','''my_guess = ""''')
+    md("explore", "用 zip 配對同一橫行的左右分數。守方想壓低分數。右欄比左欄高的話，這次比較就不利。",
+       "Use zip to pair left and right scores on each row. Higher scores hurt the guard, who wants to keep them down.",
+       "## 2　逐行比較 · Compare row by row")
+    code('inputs','''corner = 1
+if corner not in (1,4,6):
+    raise ValueError("試 1、4 或 6。Try 1, 4 or 6.")
+table = [[4,4],[4,corner]]
+left,right = zip(*table)
+print(left,right)''')
+    md("theory", "此處弱支配要每格不差且至少一格嚴格較好。兩欄完全相同時，這項規則不能刪掉任一欄。",
+       "Weak dominance here requires no worse outcomes everywhere and a strict improvement somewhere. Identical columns cannot be deleted by that rule.",
+       "## 3　同時用 all 與 any · Combine all and any")
+    code('model','''def better(a,b):
+    return all(x<=y for x,y in zip(a,b)) and any(x<y for x,y in zip(a,b))
+removed = 1 if better(right,left) else 2 if better(left,right) else 0
+columns = [j for j in range(2) if j+1!=removed]
+def saddles(js):
+    return {(i+1,j+1) for i in range(2) for j in js
+            if min(table[i][k] for k in js)==table[i][j]==max(r[j] for r in table)}
+full = saddles([0,1])
+reduced = saddles(columns)
+print(removed)
+print(sorted(full-reduced))''')
+    md("proof", "用原表重查留下的策略。比對兩張表的行保底，可以發現這些例子中博弈值不變，均衡集合卻可能改變。",
+       "Recheck retained strategies in the full table. Compare row guarantees. In these examples the value is unchanged even when the equilibrium set changes.",
+       "## 4　還原原表 · Restore the table")
+    code('check','''def floor(js):
+    return max(min(row[j] for j in js) for row in table)
+assert floor(columns)==floor([0,1])
+assert reduced.issubset(full)
+print(floor(columns),len(full),len(reduced))''')
+    md("example", "橫軸是尋寶隊的路線。兩條線各代表一種防守。先看它們有沒有重合，再問哪一條從未較高。",
+       "The horizontal axis gives the route. Each line is a guard choice. Check for overlap, then look for a line that never rises above the other.",
+       "## 5　找平手 · See the ties")
+    code('plot-work','''fig,ax = plt.subplots(figsize=(7.4,3.7),dpi=125,layout="constrained")
+ax.plot([0,1],left,"o-",color=ink,lw=3,ms=10,label="Left")
+ax.plot([0,1],right,"s--",color=accent,lw=2,ms=6,label="Right")
+ax.set(xticks=[0,1],xticklabels=["Upper","Lower"],ylabel="Searcher score",ylim=(0,7))
+ax.legend(frameon=False,bbox_to_anchor=(1,1))
+plt.show()
+plt.close(fig)''')
+    md("exercise", "改回九個機械人關卡。刪去一項之後用剩下的行欄重新比較。保留原有編號，最後找回所有遺漏的均衡。",
+       "Return to all nine robot checkpoints. Compare again after every deletion. Preserve original IDs and recover all omitted equilibria at the end.",
+       "## 6　改成多行多欄 · Extend the comparison")
+    code('trial-work','''def reduce_one_at_a_time(table):
+    pass''')
+    fit_report(md, code, "G5-10.1-P-02", "10.1", "交每一步的比較證據、剩下的策略及原表重查。",
+               "Submit evidence for each deletion, the remaining strategies and the full-table check.")
+
+
+def pairtotal(md, code):
+    md("intro", "兩個社團各選一個時段。每格記兩隊的淨分。主辦單位可以只在第二隊和第一隊都選晚場時改變第二隊的分數。",
+       "Two clubs each choose a time slot. Every cell records both scores. Only the second club’s payoff changes when both choose late.")
+    md("hook", "四個點看來大致向右下走，足以說兩隊得分的總和固定嗎？",
+       "If four points trend downwards, does that prove their total is fixed?",
+       "## 1　先畫再算 · Sketch first")
+    code('prediction','''my_guess = ""''')
+    md("explore", "鍵 11 代表雙方都選早場，22 代表都選晚場。括號先放第一隊得分，再放第二隊得分。",
+       "Key 11 means both choose early and 22 means both choose late. Each pair gives the first score before the second.",
+       "## 2　讀取配對 · Read payoff pairs")
+    code('inputs','''bonus = 0
+if bonus not in (0,2,-1):
+    raise ValueError("試 0、2 或 −1。Try 0, 2 or −1.")
+cells = {"11":(1,7),"12":(6,2),"21":(3,5),"22":(8,bonus)}
+print(cells)''')
+    md("theory", "若總和都是 K，便有 y = K − x。每多一點 x 就少一點 y。用 set 只保留不同的總和，再檢查有多少種。",
+       "A constant sum K gives y = K − x. Every extra point in x costs a point in y. A set retains distinct totals, so count its size.",
+       "## 3　斜率為負一 · Slope minus one")
+    code('model','''totals = [x+y for x,y in cells.values()]
+constant = len(set(totals))==1
+print(totals)
+print(constant)''')
+    md("proof", "以第一格為原點比較變化量。如果每一對變化互相抵銷，加回原點就得到相同總和。",
+       "Measure both changes relative to cell 11. If they cancel at every cell, adding the reference scores back yields the same total.",
+       "## 4　另一種核對 · Verify by differences")
+    code('check','''a,b = cells["11"]
+gaps = [(x-a)+(y-b) for x,y in cells.values()]
+assert constant == all(g==0 for g in gaps)
+print(max(map(abs,gaps)))''')
+    md("example", "每個點旁是原表格號。虛線給出通過第一點的固定總和直線。哪一格偏離？",
+       "Point labels are cell IDs. The dashed constant-sum line passes through the first point. Which cell, if any, departs from it?",
+       "## 5　讀取散點 · Read a payoff plot")
+    code('plot-work','''fig,ax = plt.subplots(figsize=(4.9,4.9),dpi=235,layout="constrained")
+ax.plot([0,9],[8,-1],"--",color=accent,label="x + y = 8")
+for k,(x,y) in cells.items():
+    ax.scatter(x,y,color=ink,s=55)
+    ax.annotate(k,(x,y),xytext=(6,4),textcoords="offset points")
+ax.set(xlabel="First club",ylabel="Second club",xlim=(0,10),ylim=(-2,9),aspect="equal")
+plt.show()
+plt.close(fig)''')
+    md("exercise", "科技節題的五套規則逐套畫圖、核對。遇上重合的點也要保留原本的兩個格號。",
+       "Plot and check the five festival rule sets separately. Preserve both cell IDs if two points overlap.",
+       "## 6　換用五套規則 · Check five sets")
+    code('trial-work','''def classify_rules(payoff_pairs):
+    pass''')
+    fit_report(md, code, "G5-10.1-P-03", "10.1", "提交圖、總和表、分類依據和重合點的處理。",
+               "Submit plots, totals, classification reasons and a policy for coincident points.")
+
+
+def guarantees(md, code):
+    md("intro", "尋寶矩陣上路在左、右防守下得 3、−1，下路得 −2、2。每輪獨立抽籤，守方只知道上路概率。",
+       "Upper pays 3 or −1 against left or right. Lower pays −2 or 2. Each draw is independent. The guard knows only the upper probability.")
+    md("hook", "試在博弈教室把上路概率調到一半。兩個防守選擇還有甚麼分別？",
+       "Set the upper probability to one half in the strategy room. What difference does the guard choice make?",
+       "## 1　先猜保底 · Predict the floor")
+    code('prediction','''my_guess = ""''')
+    md("explore", "滑桿每格是十六分之一。用 Fraction 儲存準確分數，減少判斷平手時的誤差。",
+       "Each slider tick is one sixteenth. Fraction stores exact fractions so a tie is not lost to rounding.",
+       "## 2　輸入概率 · Set a probability")
+    code('inputs','''from fractions import Fraction as F
+tick = 8
+if tick not in (8,4,14):
+    raise ValueError("試 8、4 或 14。Try 8, 4 or 14.")
+p = F(tick,16)
+print(p)''')
+    md("theory", "對守左和守右各算一次平均。若對手會選對你較差的一方，較小值是你能保證的期望。",
+       "Compute one mean for each guard side. If the guard chooses the worse one for you, the smaller mean is what you can guarantee.",
+       "## 3　找較低者 · Find the lower line")
+    code('model','''def replies(p):
+    return 3*p-2*(1-p), -p+2*(1-p)
+def floor(p):
+    return min(replies(p))
+print(*replies(p))
+print(floor(p))''')
+    md("proof", "左線 5p − 2 上升，右線 2 − 3p 下降。兩線在 8p = 4 相交。交點左邊的較低線在上升，右邊則下降，所以只須比較交點和端點。",
+       "The left line 5p − 2 rises while the right line 2 − 3p falls. They meet at 8p = 4. The lower line increases before the crossing and decreases after it. Check that crossing and the endpoints.",
+       "## 4　為何找到最大值 · Why this is optimal")
+    code('check','''candidates = [F(0),F(4,8),F(1)]
+best = max(candidates,key=floor)
+assert floor(p)<=floor(best)
+assert replies(best)[0]==replies(best)[1]
+print(best,floor(best),floor(best)-floor(p))''')
+    md("example", "粗線是較低的那一段。當 p 從左移至右，哪一個防守選擇限制了得分？",
+       "The heavy curve follows the lower line. Which guard choice limits the score as p moves across the plot?",
+       "## 5　追蹤有效邊界 · Follow the active bound")
+    code('plot-work','''fig,ax = plt.subplots(figsize=(7.4,3.7),dpi=125,layout="constrained")
+x = [i/64 for i in range(65)]
+for j,label in enumerate(["Left","Right"]):
+    ax.plot(x,[replies(t)[j] for t in x],ls=["-","--"][j],color=[ink,accent][j],label=label)
+ax.plot(x,[floor(t) for t in x],color="#253547",lw=3,label="Floor")
+ax.scatter([float(p)],[float(floor(p))],s=70,zorder=3,color=accent,edgecolor="white")
+ax.set(xlabel="Upper probability",ylabel="Mean score")
+ax.legend(frameon=False,bbox_to_anchor=(1,1))
+plt.show()
+plt.close(fig)''')
+    md("exercise", "返回七關。若兩線平行或某線水平，不可預設只有一個交點解。檢查兩端、交點及可能出現的整段平手。",
+       "Return to seven checkpoints. Parallel or horizontal lines need special care. Inspect endpoints, intersections and whole intervals of ties.",
+       "## 6　由一點到一段 · From a point to an interval")
+    code('trial-work','''def certify_all_optima(table):
+    pass''')
+    fit_report(md, code, "G5-10.2-P-02", "10.2", "提交兩方的限制式、完整最優集合及純策略比較。",
+               "Submit both sets of constraints, all optimal choices and a pure-strategy comparison.")
+
+
+def guardmix(md, code):
+    md("intro", "改動尋寶題上左格的得分，其餘三格仍為上右 −1、下左 −2、下右 2。令 p 為走上路概率，q 為守左概率。",
+       "Change the upper-left reward. Keep upper right at −1, lower left at −2 and lower right at 2. Use p for upper and q for left.")
+    md("hook", "若最好的保證仍是負數，是否表示模型出錯？",
+       "If even the best guarantee is negative, must the model be wrong?",
+       "## 1　負值也能最優嗎？ · Can a negative value be optimal?")
+    code('prediction','''my_guess = ""''')
+    md("explore", "在格內輸入上左得分。兩個概率未知，先把對手固定在每一個可選行動。",
+       "Enter the upper-left score. Both probabilities are unknown. First fix the opponent at each possible action.",
+       "## 2　改寫一格 · Edit a cell")
+    code('inputs','''from fractions import Fraction as F
+reward = 3
+if reward not in (3,5,0):
+    raise ValueError("試 3、5 或 0。Try 3, 5 or 0.")
+matrix = [[reward,-1],[-2,2]]
+print(matrix)''')
+    md("theory", "尋寶隊要最大化 L，且 L 不高於任一欄平均。守方要最小化 U，且 U 不低於任一行平均。各自令兩個界相等，得到 (reward + 5)p = 4 和 (reward + 5)q = 3。",
+       "Maximise L below both column means. Minimise U above both row means. Equating each pair gives (reward + 5)p = 4 and (reward + 5)q = 3.",
+       "## 3　寫出雙方約束 · State both sets of constraints")
+    code('model','''p,q = F(4,reward+5),F(3,reward+5)
+def columns(p):
+    return [reward*p-2*(1-p), -p+2*(1-p)]
+def rows(q):
+    return [reward*q-(1-q), -2*q+2*(1-q)]
+L,U = min(columns(p)),max(rows(q))
+print(p,q)
+print(L,U)''')
+    md("proof", "先核對 0 至 1 的範圍，再直接以四格概率算出期望。若上下界相等，任何混合回應都是兩個純回應的加權平均，沒有一方可越過該界。",
+       "Check the probability range and compute the expectation from four joint probabilities. With equal bounds, no mixture of the two pure replies can improve on the common value.",
+       "## 4　兩邊夾出博弈值 · Match lower and upper certificates")
+    code('check','''assert 0<=p<=1 and 0<=q<=1
+joint = sum(matrix[i][j]*a*b for i,a in enumerate([p,1-p])
+            for j,b in enumerate([q,1-q]))
+assert joint==L==U
+assert all(t>=L for t in columns(p))
+assert all(t<=U for t in rows(q))
+print(joint)''')
+    md("example", "圖上兩點的縱坐標相同，橫坐標不必相同。每條線的橫坐標是不同玩家自己的概率。",
+       "The two marked scores match. Their horizontal positions need not. Each curve uses its own player’s probability.",
+       "## 5　同分不同策略 · Equal scores, different strategies")
+    code('plot-work','''fig,ax = plt.subplots(figsize=(7.4,3.7),dpi=125,layout="constrained")
+x = sorted([i/40 for i in range(41)]+[float(p),float(q)])
+ax.plot(x,[min(columns(t)) for t in x],color=ink,label="Floor at p")
+ax.plot(x,[max(rows(t)) for t in x],"--",color=accent,label="Ceiling at q")
+ax.scatter([float(p),float(q)],[float(L),float(U)],color=[ink,accent],s=60,zorder=3)
+ax.set(xlabel="Player probability (p or q)",ylabel="Expected score")
+ax.legend(frameon=False,bbox_to_anchor=(1,1))
+plt.show()
+plt.close(fig)''')
+    md("exercise", "用擂台的七張表建立雙方線性規劃。這道示範的分母只適用於本題得分結構。任意矩陣要從原始線性式開始。",
+       "Build both linear programs for seven arena tables. This denominator belongs to the worked example. Rebuild the original linear expressions for each matrix.",
+       "## 6　改動所有得分 · Change the whole table")
+    code('trial-work','''def bounds_and_winners(game):
+    pass''')
+    fit_report(md, code, "G5-10.2-P-03", "10.2", "交逐式可行性檢查、相合的上下界及固定行動比較。",
+               "Submit constraint checks, matching bounds and fixed-action comparisons.")
+
+
+def showers(md, code):
+    md("intro", "有八個攤位。晴天每個露天攤得 12，室內得 4，雨天則分別得 0 和 8。先選位置，之後全場一起遇到同一種天氣。",
+       "There are eight stands. Outside and inside score 12 and 4 in dry weather, 0 and 8 in rain. Place the stands first. All face the same weather.")
+    md("hook", "全放室內會不會太保守？在博弈教室的「自然」選雨具，試移動兩個攤位。",
+       "Is an all-inside allocation too cautious? Open Nature, select Rain gear and move two stands.",
+       "## 1　試改配置 · Try a different allocation")
+    code('prediction','''my_guess = ""''')
+    md("explore", "outside 是放到露天的數目。總分除以八，才能用每攤平均分來比較。",
+       "The variable outside counts outdoor stands. Divide total scores by eight to compare per-stand outcomes.",
+       "## 2　同一把尺 · Use common units")
+    code('inputs','''outside = 2
+if outside not in (2,0,8):
+    raise ValueError("試 2、0 或 8。Try 2, 0 or 8.")
+inside = 8-outside
+print(outside,inside)''')
+    md("theory", "保底是兩種情況中較小的分數。對天氣沒有概率資料時，這是一個可清楚說明的決策準則。",
+       "The floor is the smaller score across the two scenarios. It gives one explicit criterion when weather probabilities are unavailable.",
+       "## 3　算出下界 · Compute the floor")
+    code('model','''def outcomes(k):
+    return ((12*k+4*(8-k))/8,8*(8-k)/8)
+def worst(k):
+    return min(outcomes(k))
+print(*outcomes(outside))
+print(worst(outside))''')
+    md("proof", "兩種分數相加恆為 12，較小者不可能超過兩者平均 6。若某個配置兩邊都達到 6，就已經證明它最優。",
+       "The scores always sum to 12. Their minimum cannot exceed their average of 6. An allocation reaching 6 in both states certifies optimality.",
+       "## 4　用平均數封頂 · Bound by the mean")
+    code('check','''counts = range(9)
+assert all(sum(outcomes(k))==12 for k in counts)
+best = max(map(worst,counts))
+assert best==6
+print([k for k in counts if worst(k)==best])''')
+    md("example", "圖中每個圓點代表可實行的整數配置。對照你改動的方點與最高圓點。",
+       "Each dot is a feasible integer allocation. Compare your square with the highest dot.",
+       "## 5　看清可行點 · See discrete choices")
+    code('plot-work','''fig,ax = plt.subplots(figsize=(7.4,3.7),dpi=125,layout="constrained")
+ax.plot(counts,[worst(k) for k in counts],"o",color=ink,label="Feasible floor")
+ax.scatter(outside,worst(outside),s=130,marker="s",facecolors="none",edgecolors=accent,lw=2,label="Chosen")
+ax.set(xticks=list(counts),xlabel="Outdoor stands",ylabel="Worst points per stand",ylim=(-0.5,7))
+ax.legend(frameon=False,bbox_to_anchor=(1,1))
+plt.show()
+plt.close(fig)''')
+    md("exercise", "回到印刷訂單。可連續分配時改用比例，驗證兩種狀態。再找一組狀態權重，證明任何比例都不能超過你的保底。",
+       "Return to the print order. Use shares for a continuous allocation, verify both states and find state weights proving that no allocation can beat your floor.",
+       "## 6　由整數轉比例 · From counts to shares")
+    code('trial-work','''def print_order_bounds(table):
+    pass''')
+    fit_report(md, code, "G5-10.3-P-01", "10.3", "交可行比例、相反方向的界、等號條件及權重的解釋。",
+               "Submit a feasible share, matching opposite bound, equality conditions and an interpretation of the weights.")
+
+
+def rainreserve(md, code):
+    md("intro", "每個露天攤在晴、雨得 12、0，室內攤得 4、8。這次先容許把人手按任何比例分配，再恢復攤位不能分割的限制。",
+       "Outside scores 12 or 0, inside 4 or 8 in dry or wet weather. First allow any staffing fraction. Then restore indivisible stands.")
+    md("hook", "四分之一在露天能平衡天氣風險。若只有六個攤位，最接近的配置有幾個？",
+       "One quarter outside balances weather risk. With six stands, how many allocations are nearest?",
+       "## 1　能否實行？ · Can we implement it?")
+    code('prediction','''my_guess = ""''')
+    md("explore", "把每個可行的整數 k 除以總數。分數會保留不能整除的情況。",
+       "Divide each feasible count k by the total. Fractions keep remainders exact.",
+       "## 2　列出選項 · Enumerate options")
+    code('inputs','''from fractions import Fraction as F
+stands = 4
+if stands not in (4,6,10):
+    raise ValueError("試 4、6 或 10。Try 4, 6 or 10.")
+counts = list(range(stands+1))
+shares = [F(k,stands) for k in counts]
+print(*shares)''')
+    md("theory", "設露天比例為 x，晴天每攤得 4 + 8x，雨天得 8 − 8x。兩者的較小值先升後降。在允許的配置中找最大值，保留所有平手。",
+       "With outside share x, a dry day yields 4 + 8x and rain yields 8 − 8x per stand. Their minimum rises then falls. Keep every feasible maximiser.",
+       "## 3　連續和離散 · Continuous and discrete choices")
+    code('model','''def floor(x):
+    return min(4+8*x,8-8*x)
+values = [floor(x) for x in shares]
+best = max(values)
+print([k for k,v in zip(counts,values) if v==best])
+print(best)''')
+    md("proof", "兩線交於 1/4。走遠一個單位比例，保底便按斜率大小 8 下跌。所以整數限制的代價正好是最近距離的八倍。",
+       "The lines meet at one quarter. On either side the absolute slope is eight. The cost of integrality equals eight times the distance to the nearest feasible share.",
+       "## 4　解釋差距 · Explain the loss")
+    code('check','''loss = 8*min(abs(x-F(1,4)) for x in shares)
+assert best+loss == floor(F(1,4)) == 6
+print(loss)''')
+    md("example", "細線容許連續切分，圓點只能選整個攤位。不要把兩個圓點的中間位置報成可行解。",
+       "The line allows continuous splitting. Dots require whole stands. A point between dots may not be implementable.",
+       "## 5　比較可行集 · Compare feasible sets")
+    code('plot-work','''fig,ax = plt.subplots(figsize=(7.4,3.7),dpi=125,layout="constrained")
+ax.plot([0,.25,1],[4,6,0],"--",color=accent,label="Divisible")
+ax.scatter(list(map(float,shares)),list(map(float,values)),s=45,color=ink,zorder=3,label="Whole stands")
+ax.set(xlabel="Fraction outside",ylabel="Floor per stand",ylim=(-.5,6.8))
+ax.legend(frameon=False,bbox_to_anchor=(1,1))
+plt.show()
+plt.close(fig)''')
+    md("exercise", "科學展有三種活動、三種觀眾。先確認時間是否可切分，再嘗試找出限制最優值的觀眾組合。不宜假定三組都一樣緊。",
+       "The science fair has three activities and three audiences. Check divisibility and identify which audiences constrain the value. They need not all be binding.",
+       "## 6　轉用三個狀態 · Move to three states")
+    code('trial-work','''def fair_allocation(scores):
+    pass''')
+    fit_report(md, code, "G5-10.3-P-03", "10.3", "交時間比例、三個狀態的得分、上界證明及可行性檢查。",
+               "Submit time shares, three state scores, an upper bound and a feasibility check.")
+
+
+def weatherrisk(md, code):
+    md("intro", "一個義賣點只能固定在一個位置。露天晴天賺 100 元，雨天蝕 50 元。室內無論天氣都賺 40 元。這次沒有硬性虧損上限。",
+       "One stall must occupy one location. Outdoors earns 100 dollars if dry and loses 50 if wet. Inside earns 40 either way. No hard loss limit applies here.")
+    md("hook", "若預報雨率升高，兩個準則的選擇都會改變嗎？",
+       "If forecast rain increases, will the two rules both switch?",
+       "## 1　分清問題 · Separate the questions")
+    code('prediction','''my_guess = ""''')
+    md("explore", "用百分比整數作權重，先保留百倍總數。保底的防備範圍一直是晴、雨兩種狀態。",
+       "Use whole percentages as weights and keep totals scaled by 100. The floor always protects against both weather states.",
+       "## 2　預報與防備 · Forecast and protection")
+    code('inputs','''rain = 40
+if rain not in (40,30,70):
+    raise ValueError("試 40、30 或 70。Try 40, 30 or 70.")
+venues = {"O":(100,-50),"I":(40,40)}
+print(venues)''')
+    md("theory", "第一個準則採用給定概率的平均，第二個只看每個地點的最差結果。最佳值有可能由多個行動同時達到。",
+       "First use the forecast-weighted mean. Then use each location’s worst outcome. More than one action may attain the best value.",
+       "## 3　兩種判準 · Two criteria")
+    code('model','''def scores(p):
+    return {k:dry*(100-p)+wet*p for k,(dry,wet) in venues.items()}
+def winners(table):
+    return [k for k,v in table.items() if v==max(table.values())]
+floor = {k:min(pair) for k,pair in venues.items()}
+print(winners(scores(rain)))
+print(winners(floor))''')
+    md("proof", "露天相對室內的平均優勢等於 60 減去 150 乘雨率。優勢為零就是界線。逐個整數百分點檢查兩側符號。",
+       "The mean advantage outside is 60 minus 150 times the rain fraction. Zero marks the threshold. Check the sign at each whole percentage.",
+       "## 4　由差額找界 · Locate the switch")
+    code('check','''for p in range(101):
+    row = scores(p)
+    assert row["O"]-row["I"]==6000-150*p
+print((scores(rain)["O"]-scores(rain)["I"])/100)''')
+    md("example", "橫軸為預報雨率，縱軸為露天相對室內的優勢。水平線代表保底差額。",
+       "The horizontal axis is forecast rain and the vertical axis the outdoor advantage. A horizontal line marks the difference in floors.",
+       "## 5　以零為界 · Compare with zero")
+    code('plot-work','''fig,ax = plt.subplots(figsize=(7.4,3.7),dpi=125,layout="constrained")
+ax.plot([0,100],[60,-90],color=ink,label="Mean gap")
+ax.axhline(floor["O"]-floor["I"],ls="--",color=accent,label="Floor gap")
+ax.axhline(0,lw=.7,color="0.45")
+ax.scatter(rain,60-1.5*rain,s=60,color=accent,zorder=3)
+ax.set(xlabel="Rain (%)",ylabel="Outside minus inside (dollars)",ylim=(-103,70))
+ax.legend(frameon=False,bbox_to_anchor=(1,1))
+plt.show()
+plt.close(fig)''')
+    md("exercise", "科學展只能預選一項時，列出三條平均分直線。逐一檢查交點有否被第三條線超越，再提出需要哪種觀眾資料。",
+       "With one fixed activity at the science fair, write three mean-score lines. Check whether the third line overtakes each crossing and specify what audience evidence is needed.",
+       "## 6　比較三條直線 · Compare three lines")
+    code('trial-work','''def choose_one(scores, second_share):
+    pass''')
+    fit_report(md, code, "G5-10.3-P-06", "10.3", "交所有選擇區間、平手、資料需要和給老師的建議。",
+               "Submit decision intervals, ties, data needs and a recommendation for the teacher.")
+
+
+def orderlottery(md, code):
+    md("intro", "假設訂貨前不知道需求。訂少在低、高需求分別得 6、−3，訂多則得 −2、9。店主先公布抽籤比例，需求不能看到抽籤結果後才改變。",
+       "Demand is unknown at order time. Small earns 6 or −3 under low or high demand. Large earns −2 or 9. The shop announces a lottery. Demand cannot respond to the realised draw.")
+    md("hook", "如果每種需求下平均都賺，是否每張訂單都賺？列出你最擔心的一格。",
+       "If the mean is positive under each demand, does every order profit? Name the cell you fear most.",
+       "## 1　風險屬於哪一層？ · Which risk remains?")
+    code('prediction','''my_guess = ""''')
+    md("explore", "large 是訂多的百分比。只抽一次。演算一百張等可能的籤只是為了算期望。",
+       "Large is the percentage chance of a large order. Draw once. A hundred equally likely tickets provide a way to compute expectations.",
+       "## 2　機會與訂量 · Chance versus quantity")
+    code('inputs','''from fractions import Fraction as F
+large = 45
+if large not in (45,0,100):
+    raise ValueError("試 45、0 或 100。Try 45, 0 or 100.")
+p = F(large,100)
+orders = [(6,-3),(-2,9)]
+print(p)''')
+    md("theory", "每種需求的期望先按抽籤概率加權，然後取兩個期望的較小值。另在所有可能抽中的實際訂單內找最低一格。",
+       "Average over the lottery in each demand state and take the lower expectation. Separately find the lowest cell among orders the lottery can actually select.",
+       "## 3　先平均還是先取小？ · Mean or minimum first?")
+    code('model','''means = [(1-p)*s+p*l for s,l in zip(*orders)]
+possible = [v for row,w in zip(orders,[1-p,p]) if w>0 for v in row]
+print(*means)
+print(min(means),min(possible))''')
+    md("proof", "試用低、高需求權重 3/5、2/5。兩種訂量的加權分相同，所以任意抽籤下較小的狀態期望不會超過這個值。這些是用來證明界限的權重。",
+       "Weight low and high demand by 3/5 and 2/5. Both orders have the same weighted score, so the smaller state mean under any lottery cannot exceed it. These weights certify a bound.",
+       "## 4　核對順序 · Check the timing")
+    code('check','''bounds = [F(3,5)*s+F(2,5)*l for s,l in orders]
+assert bounds[0]==bounds[1]
+assert min(possible)<=min(means)<=bounds[0]
+print(bounds[0]-min(means))''')
+    md("example", "圓點顯示抽籤前各需求下的平均。虛線標出最壞的實際單格。換成固定訂量時，兩種保底有何關係？",
+       "Dots give means before the draw. Dashes show the worst possible realised cell. What happens to the two floors with one fixed order?",
+       "## 5　比較兩種保底 · Compare the floors")
+    code('plot-work','''fig,ax = plt.subplots(figsize=(7.4,3.7),dpi=125,layout="constrained")
+ax.scatter(["Low","High"],list(map(float,means)),color=ink,s=70,label="State mean")
+ax.axhline(min(possible),ls="--",color=accent,label="Worst cell")
+ax.axhline(0,lw=.7,color="0.5")
+ax.set(xlabel="Demand",ylabel="Score",ylim=(-4,10))
+ax.legend(frameon=False,bbox_to_anchor=(1,1))
+plt.show()
+plt.close(fig)''')
+    md("exercise", "回到襟章訂單。先核對折扣對整張訂單的影響。比較固定訂量與秘密抽籤，再說明對手若看到結果，哪一個保證會失效。",
+       "Return to the pins. Check how discounts apply to a whole order. Compare a fixed order and a private lottery. Explain which guarantee can fail if the realised draw is visible.",
+       "## 6　改變觀測時點 · Change what is observed")
+    code('trial-work','''def stock_certificates(payoffs):
+    pass''')
+    fit_report(md, code, "G5-10.3-P-08", "10.3", "交淨分表、兩種時序的保底、可驗算上界及風險說明。",
+               "Submit payoffs, floors under both timings, a checkable upper bound and remaining risks.")
+
+
 LABS = {
+    "G5-10.1-P-01": ("11.4", "雙方都願意留在哪一格？", "Where would both players stay?", saddlemap),
+    "G5-10.1-P-02": ("11.4", "刪掉一欄會錯過哪些平手？", "Which ties disappear with a column?", weakmove),
+    "G5-10.1-P-03": ("11.4", "一人的得分是另一人的損失嗎？", "Does one gain exactly what the other loses?", pairtotal),
+    "G5-10.2-P-02": ("11.4", "沿較低的一條線找保底", "Trace the lower guarantee", guarantees),
+    "G5-10.2-P-03": ("11.4", "雙方各寫一份保證", "Certify both sides of a game", guardmix),
+    "G5-10.3-P-01": ("11.1", "八個攤位怎樣分配？", "How should eight stands be split?", showers),
+    "G5-10.3-P-03": ("11.1", "可以切開多少份？", "How finely can we split the allocation?", rainreserve),
+    "G5-10.3-P-06": ("11.1", "預報與保底的選擇", "Forecast or worst case?", weatherrisk),
+    "G5-10.3-P-08": ("11.1", "抽籤可以保證每次不虧嗎？", "Does a lottery prevent every loss?", orderlottery),
     "G5-9.3-P-01": ("11.2", "收下這張，還是再抽？", "Keep this card or draw again?", stopcard),
     "G5-9.3-P-07": ("11.2", "紅燈之後，分母是誰？", "After a red light, which group counts?", lampfilter),
     "G5-9.3-P-11": ("11.2", "預報最多值多少？", "What is the most a forecast is worth?", signalworth),
