@@ -151,7 +151,7 @@ export function decisionLab(root,stopDeck) {
       g.lastChild.textContent=visible?b:'?'
     }
     text('all',step<4?'共 · Total':'每日 · Day',step<4?'100':'$'+amount(free/100))
-    for(const [k,title,br] of [['warn','警告 · Alert',first],['quiet','無警告 · Clear',second]]){
+    for(const [k,title,br] of [['warn','警告 · Alert',first],['quiet','無警告 · No alert',second]]){
       text(k,title,br.n+(step>=3?'  '+br.name:''),step>=1)
       q('[data-node="'+k+'"]').classList.toggle('preferred',step>=3&&br.n>0)
       q('[data-node="'+k+'"]').classList.toggle('empty',step>=1&&!br.n)
@@ -169,17 +169,22 @@ export function decisionLab(root,stopDeck) {
         p.classList.toggle('reverse',step>2)
       })
     }
+    const leaves=bi('警告組有雨 '+wr+' 天、無雨 '+wd+' 天。無警告組有雨 '+(wet-wr)+' 天、無雨 '+(dry-wd)+' 天。','Alert group (wet, dry) = ('+wr+', '+wd+'). No alert group (wet, dry) = ('+(wet-wr)+', '+(dry-wd)+').')
+    q('.choice-tree').setAttribute('aria-label','預報分組 · Forecast groups'+(step>=2?' '+leaves.replace(/<[^>]+>/g,' '):''))
     q('[data-step]').textContent=(step+1)+' / 5'
     q('[data-prev]').disabled=!step
     q('[data-next]').disabled=step===4
     const story=[
       ['先估預報會否改變決定。這裏假設可以承擔虧損。','Predict whether the forecast changes the choice. Losses are allowed here.'],
       ['把 100 個模擬日按有、無警告分開。','Group 100 simulated days by the signal received.'],
-      ['有警告時的雨率為 '+rate(first.w,first.n)+'，無警告時為 '+rate(second.w,second.n)+'。沒有日子的分支用「—」表示。','Rain rates are '+rate(first.w,first.n)+' on alert and '+rate(second.w,second.n)+' on clear days. A dash marks an empty branch.'],
+      ['有警告時的雨率為 '+rate(first.w,first.n)+'，無警告時為 '+rate(second.w,second.n)+'。沒有日子的分支用「—」表示。','Rain rates are '+rate(first.w,first.n)+' on alert and '+rate(second.w,second.n)+' on days without an alert. A dash marks an empty branch.'],
       ['在每組選期望較高的場地，雨率高於 40% 就揀室內。','Choose within each group. Indoors wins above a 40% rain probability.'],
       ['把每個分支的最佳總收益加起來，再除以 100。根節點顯示未扣費的每日平均。','Add the best branch totals and divide by 100. The root shows the daily mean before the fee.']
     ]
-    q('[data-story]').innerHTML=bi(...story[step])
+    const action=(b,en)=>!b.n?'—':b.a===b.b?(en?'tie':'平手'):b.a>b.b?(en?'outside':'露天'):(en?'inside':'室內')
+    const gain=amount((added-cost)/100)
+    const summary=bi('警告 '+first.n+' 天，'+action(first,false)+'。無警告 '+second.n+' 天，'+action(second,false)+'。相對不買，扣費後每日增益為 '+gain+' 元。','Alert on '+first.n+' '+(first.n===1?'day':'days')+', '+action(first,true)+'. No alert on '+second.n+' '+(second.n===1?'day':'days')+', '+action(second,true)+'. Daily gain over no forecast after the fee is '+gain+' dollars.')
+    q('[data-story]').innerHTML=bi(...story[step])+(step===2?leaves:step===4?summary:'')
     q('.choice-result').innerHTML=result('無預報','No forecast','$'+amount(base.value/100))+
       result('有預報，未扣費','Before fee',step===4?'$'+amount(free/100):'?')+
       result('最多願付','Value',step===4?'$'+amount(added/100):'?')+
@@ -189,7 +194,7 @@ export function decisionLab(root,stopDeck) {
        status('不買。購買會少 '+amount((cost-added)/100)+' 元。','Skip it. Buying costs $'+amount((cost-added)/100)+' in net value.'))
     const branch=(name,br)=>'<div>'+name+'　'+(br.n?'max(100 × '+br.d+' − 50 × '+br.w+', 40 × '+br.n+') = '+br.value:'0')+'</div>'
     const net='('+first.value+' + '+second.value+') ÷ 100 − '+fee+' = '+amount((free-cost)/100)
-    q('[data-math]').innerHTML=branch('警告 · Alert',first)+branch('無警告 · Clear',second)+
+    q('[data-math]').innerHTML=leaves+branch('警告 · Alert',first)+branch('無警告 · No alert',second)+
       bi('先按收到的訊息各自選場地，才把總收益相加。沒有日子的分支貢獻為零。除以 100 後只扣一次預報費，每日淨額為 '+net+' 元。','Choose a venue for each observed signal before adding the totals. Empty branches contribute zero. Divide by 100 and subtract the fee once. Daily net gain in dollars is '+net+'.')
   }
   function stop(){

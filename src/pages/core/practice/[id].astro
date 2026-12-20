@@ -2,6 +2,7 @@
 import Shell from '../../../components/Shell.astro'
 import Pair from '../../../components/Pair.astro'
 import {shuttleMap} from '../../../lib/shuttle.mjs'
+import {stoppingTable,criteriaTable} from '../../../lib/strategies.mjs'
 import {bendLab} from '../../../lib/bend.mjs'
 import {url} from '../../../lib/course.mjs'
 import {byUnit,unitPath} from '../../../lib/foundation.mjs'
@@ -23,6 +24,8 @@ const lesson=byUnit[t.unit]
 <p>用 Python 3 和 Matplotlib 開啟，先由上至下執行示範，再獨立處理題目。請另存自己的副本。<small lang="en">Open in Jupyter with Python 3 and Matplotlib. Run the example from the top, tackle the problem independently and save your own copy.</small></p>
 </aside>}
 {t.id==='G5-8.3-P-06'&&<Fragment set:html={bendLab()}/>}
+{t.id==='G5-9.3-P-01'&&<Fragment set:html={stoppingTable()}/>}
+{t.id==='G5-9.4-P-04'&&<Fragment set:html={criteriaTable()}/>}
 <p>先記錄自己的思路。初稿和修訂稿只儲存在本機瀏覽器。換裝置或清除瀏覽紀錄前，請下載備份。
 <small lang="en">Record your reasoning first. Both drafts stay in this browser. Download a backup before switching devices or clearing browser data.</small></p>
 <div class="actions"><button id="export">備份整組 · Export ↓</button>

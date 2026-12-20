@@ -61,6 +61,19 @@ const check=async()=>assert(await page.evaluate(()=>document.body.scrollWidth<=i
 const tab=m=>page.click('[data-mode='+m+']')
 await go('')
 await snap('home');await check()
+await go('core/decisions.html#forecast')
+await check()
+assert.equal(await page.locator('section.station:visible').getAttribute('data-station'),'2')
+await page.locator('.launch:visible').click()
+const tree=page.locator('#decisions .choice-tree')
+assert.doesNotMatch(await tree.getAttribute('aria-label'),/24, 14/)
+await page.locator('#decisions [data-why]').click()
+assert.match(await tree.getAttribute('aria-label'),/24, 14.*6, 56/)
+assert.match(await page.locator('#decisions [data-story]').innerText(),/3\.2 dollars/)
+await page.locator('#note').click()
+assert.equal(await page.locator('.station:visible .compare article').count(),1)
+assert.equal(await page.locator('[data-view]').count(),5)
+console.log('Decision classroom, teaching steps and trial record verified')
 const garden='courses/optimization/0.8/'
 await go(garden)
 await tab('present');await page.keyboard.press('ArrowRight');assert.match(await page.textContent('#number'),/^2 /)
@@ -455,6 +468,26 @@ if(process.env.FULL){
     assert(await page.locator('.line-ADCF').isVisible())
     await third.check()
     assert(await page.locator('.line-ACBD').isVisible())
+   }
+   if(key==='G5-9.3-P-01'){
+    const box=page.locator('.strategy-desk')
+    const card=box.locator('[data-card="1"] strong')
+    const initial=await card.innerText()
+    await box.locator('[data-keep]').click()
+    await box.locator('[data-replay]').click()
+    assert.equal(await card.innerText(),initial)
+    for(let i=0;i<2;i++)await box.locator('[data-draw]').click()
+    assert(await box.locator('[data-keep]').isDisabled())
+    for(let i=0;i<3;i++)await box.locator('[data-show]').click()
+    assert.match(await box.locator('.sd-working').innerText(),/56\/9/)
+   }
+   if(key==='G5-9.4-P-04'){
+    const box=page.locator('.strategy-desk')
+    await box.locator('[data-rule="4"]').click()
+    assert.deepEqual(await box.locator('tr.chosen th').allTextContents(),['A','C'])
+    await box.locator('[data-rule="3"]').click()
+    await box.locator('#optimism').press('Home')
+    assert.deepEqual(await box.locator('tr.chosen th').allTextContents(),['B'])
    }
    if(key==='G5-8.3-P-06'){
     const box=page.locator('.bend-demo')

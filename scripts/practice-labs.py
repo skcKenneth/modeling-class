@@ -5178,7 +5178,327 @@ plt.close(fig)''')
                "Submit two trees, probability checks, optimal policies before and after purchase, and fee limits.")
 
 
+def stopcard(md, code):
+    md("intro", "先試網頁的三張卡。每抽一次獨立地得到 0、4 或最高分 top，機會相同。只保留停下時的卡。最多三次，最後一次必須收下。",
+       "Try the three-card web demonstration. Independent draws yield 0, 4 or a top score with equal chance. Keep only the card on which you stop. The third draw is compulsory.")
+    md("hook", "抽到 4 分，手上還有兩次機會或只剩一次，選擇應否一樣？",
+       "You see 4. Should you act the same with two more draws as with only one?",
+       "## 1　選擇的時點 · Timing the choice")
+    code('prediction','''my_guess = ""''')
+    md("explore", "top 先用 8，與網頁相同。改為 6 或 12。Fraction 儲存分數，避免把打和當成嚴格較好。",
+       "Start with top equal to 8 as on the website. Try 6 or 12. Fraction stores exact values so a tie stays a tie.",
+       "## 2　從最後一次開始 · Begin at the last draw")
+    code('inputs','''from fractions import Fraction
+top = 8
+if top not in (8,6,12):
+    raise ValueError("用 8、6 或 12。Use 8, 6 or 12.")
+cards = [0,4,top]
+one = Fraction(sum(cards),3)
+print(one)''')
+    md("theory", "還有一次機會時，換卡的價值是 one。每個已揭開的分數和換卡價值取較大者，平均後就是尚有兩抽時的價值。再向前推一次。",
+       "With one more draw, continuing is worth one, the variable defined above. Compare each revealed score with that value and average the better options to value two draws. Repeat for three.",
+       "## 3　倒推一次再一次 · Roll back twice")
+    code('model','''def before_draw(next_value):
+    return sum(max(Fraction(x),next_value) for x in cards)/3
+two = before_draw(one)
+three = before_draw(two)
+print(one,two,three)''')
+    md("proof", "三次完整抽卡共有 27 條等可能路徑。即使提早停下，後面所有未看的可能都要保留相應權重。按打和就停的規則逐條驗算。",
+       "There are 27 equally likely three-draw paths. Even when stopping early, retain the weights of unseen continuations. Check every path, stopping on ties.",
+       "## 4　列舉未看的卡 · Include unseen continuations")
+    code('check','''from itertools import product
+scores = []
+for a,b,c in product(cards,repeat=3):
+    scores.append(a if a>=two else b if b>=one else c)
+verified = Fraction(sum(scores),len(scores))
+assert verified == three
+print(len(scores),verified)''')
+    md("example", "橫軸是還可抽取的總次數。每多一次機會，期望值增加多少？若換卡有成本，該從哪個值扣除？",
+       "The horizontal axis gives the number of draws available. What does one more opportunity add? If a redraw has a cost, where should that cost enter?",
+       "## 5　量度一次機會 · Value an opportunity")
+    code('plot-work','''fig,ax = plt.subplots(figsize=(7.4,3.7),dpi=125,layout="constrained")
+ax.plot([1,2,3],list(map(float,[one,two,three])),"o-",color=ink,markerfacecolor=accent,markersize=9)
+ax.set(xlabel="Draws available",ylabel="Expected score",xticks=[1,2,3],ylim=(0,13))
+plt.show()
+plt.close(fig)''')
+    md("exercise", "回到機械人。每個分數的機會不相等，不能把所有列出的分數當成同樣常見。先交決定規則，再檢查長期總分。",
+       "Return to the robot. Scores do not have equal probabilities. State the stopping policy before checking long-run totals.",
+       "## 6　改用不同權重 · Change the weights")
+    code('trial-work','''def stopping_policy(points, probabilities, limit):
+    pass''')
+    fit_report(md, code, "G5-9.3-P-01", "9.3", "交每一步的停止條件、一次期望、重複遊戲總分期望及入場分的界線。",
+               "Submit stopping rules, one-round expectation, expected total over repeated play and the entry-fee threshold.")
+
+
+def lampfilter(md, code):
+    md("intro", "模擬檢查 100 部借出的平板電腦。10 部儲存空間不足，其中 8 部亮紅燈。其餘 90 部空間充足，但也可能亮紅燈。",
+       "Check a simulated set of 100 tablets. Ten lack storage and eight of those show a red light. The other 90 have enough storage but may also show red.")
+    md("hook", "如果只收到一盞紅燈，可否直接說空間不足的機會是八成？",
+       "You only see red. Does that mean an 80% chance of insufficient storage?",
+       "## 1　把條件調轉 · Reverse the condition")
+    code('prediction','''my_guess = ""''')
+    md("explore", "改動空間充足但亮紅燈的數目。先按實際狀態分組，再按燈號分組。",
+       "Vary the number of well-provisioned tablets showing red. Group by actual state and then by light.",
+       "## 2　同一張表兩個方向 · One table, two directions")
+    code('inputs','''normal_red = 12
+if normal_red not in (12,4,36):
+    raise ValueError("用 12、4 或 36。Use 12, 4 or 36.")
+table = [[8,2],[normal_red,90-normal_red]]
+print(table)''')
+    md("theory", "每行分別是空間不足和充足，每行內先紅後綠。已知紅燈就只在第一欄中選，已知空間不足則在第一行中選。",
+       "Rows represent low and adequate storage. Columns are red then green. Given red, use only the first column. Given low storage, use the first row.",
+       "## 3　找出分母 · Identify the denominator")
+    code('model','''from fractions import Fraction
+red,green = [sum(col) for col in zip(*table)]
+p_low_red = Fraction(table[0][0],red)
+p_low_green = Fraction(table[0][1],green)
+print(red,green)
+print(p_low_red,p_low_green)''')
+    md("proof", "兩種燈號互斥且覆蓋全部電腦。把各組空間不足比例乘回組別大小，應能找回原有十部。",
+       "The two colours are disjoint and cover all tablets. Weight each conditional proportion by its group size to recover the original ten.",
+       "## 4　把兩組拼回去 · Recombine the groups")
+    code('check','''assert red+green == 100
+total_low = red*p_low_red + green*p_low_green
+assert total_low == sum(table[0])
+print(total_low)''')
+    md("example", "每柱高度都是 1，表示已經選定該種燈號。哪種顏色最能幫你找出空間不足的電腦？",
+       "Each column has height one, conditional on its light. Which signal helps identify tablets low on space?",
+       "## 5　辨認條件比例 · Read conditional proportions")
+    code('plot-work','''fig,ax = plt.subplots(figsize=(7.4,3.7),dpi=125,layout="constrained")
+low = [float(p_low_red),float(p_low_green)]
+labels = ["Red","Green"]
+ax.bar(labels,low,color=ink,label="Low storage")
+ax.bar(labels,[1-x for x in low],bottom=low,color=accent,label="Adequate")
+ax.set(ylabel="Share within light colour",ylim=(0,1.04))
+ax.legend(frameon=False,bbox_to_anchor=(1,1))
+plt.show()
+plt.close(fig)''')
+    md("exercise", "轉到機械人計時器。為每個燈號同時寫出兩個真實狀態的概率。若整欄為零，程式應怎樣報告？",
+       "Switch to robot timers. Give both state probabilities for each light. What should your program report for a zero column?",
+       "## 6　從表到條件樹 · Turn the table into a conditional tree")
+    code('trial-work','''def reverse_condition(counts, light):
+    pass''')
+    fit_report(md, code, "G5-9.3-P-07", "9.3", "交列聯表、兩層概率樹、各組核查和誤判代價說明。",
+               "Give the contingency table, probability tree, checks within groups and the consequences of misclassification.")
+
+
+def signalworth(md, code):
+    md("intro", "用回 11.2 的百日義賣。30 天落雨，雨天有 80% 發警告。晴天也有誤報。室內每日 40 元，露天遇雨蝕 50 元，晴天賺 100 元。",
+       "Reuse the 100-day fair in 11.2. Of 30 rainy days, 80% trigger an alert. Dry days can trigger false alarms. Indoors earns 40 dollars a day. Outside loses 50 in rain and earns 100 when dry.")
+    md("hook", "如果晴天和雨天一樣常收到警告，這個預報還值多少？",
+       "If alerts are equally likely in wet and dry weather, what is the forecast worth?",
+       "## 1　訊息改變決定嗎？ · Does the signal change the action?")
+    code('prediction','''my_guess = ""''')
+    md("explore", "把晴天發警告的百分率設為 20、80、0。先記錄投影的兩個組別的日數。每行先寫雨天，再寫晴天。",
+       "Set the false alarm percentage to 20, 80 or 0. Record the two group sizes in the projection first. Each row gives rainy then dry days.",
+       "## 2　把預報拆成兩組 · Split by forecast")
+    code('inputs','''false_rate = 20
+if false_rate not in (20,80,0):
+    raise ValueError("試 20、80 或 0。Try 20, 80 or 0.")
+dry_alert = 70*false_rate//100
+groups = [(24,dry_alert),(6,70-dry_alert)]
+print(groups)''')
+    md("theory", "先對每組選場地，才把總收益相加。若不看預報，只可用同一個場地應付全部日子。差額除以 100 就是每日最多願付的費用。",
+       "Choose a venue within each group before summing returns. Without a forecast the same venue must cover all days. Divide the gain by 100 for the maximum daily fee.",
+       "## 3　先取大值還是先求和？ · Maximise before or after summing?")
+    code('model','''def earns(w,d):
+    return (100*d-50*w,40*(w+d))
+branches = [earns(w,d) for w,d in groups]
+with_info = sum(max(row) for row in branches)
+without = max(earns(30,70))
+print([max(row) for row in branches])
+print((with_info-without)/100)''')
+    md("proof", "每種訊號下有兩個選擇，只得四個完整政策。分開加總交叉核對。免費訊號至少可以忽略，亦不會好過預先知道天氣。",
+       "Two options per signal give four complete policies. Total them independently. A free signal can be ignored and cannot outperform perfect information.",
+       "## 4　列齊政策 · Enumerate policies")
+    code('check','''values = [a+b for a in branches[0] for b in branches[1]]
+assert max(values)==with_info
+assert without<=with_info<=30*40+70*100
+print(max(values))''')
+    md("example", "橫軸兩個字母分別代表有警告、無警告的場地。O 是露天，I 是室內。比較兩個字母相同及不同的政策。",
+       "The first letter is the venue on alert, the second on no alert. O means outside and I inside. Compare fixed and contingent choices.",
+       "## 5　讀完整策略 · Read a complete policy")
+    code('plot-work','''fig,ax = plt.subplots(figsize=(7.4,3.7),dpi=125,layout="constrained")
+ax.bar(["OO","OI","IO","II"],[v/100 for v in values],color=[ink if v==with_info else accent for v in values])
+ax.axhline(without/100,color="0.25",ls="--",label="No forecast")
+ax.set(xlabel="Venue on alert and no alert",ylabel="Daily gain before fee",ylim=(0,90))
+ax.legend(frameon=False,bbox_to_anchor=(1,1))
+plt.show()
+plt.close(fig)''')
+    md("exercise", "小冊子題有三個印量。先用高低需求和問卷好壞列聯表，再比較各分支的印量。問卷費只扣一次。",
+       "The booklet problem has three print runs. Cross demand states with survey results before comparing print volumes on each branch. Charge the fee once.",
+       "## 6　增加一個行動 · Add a third action")
+    code('trial-work','''def best_print_policy(payoffs, joint_table, fee):
+    pass''')
+    fit_report(md, code, "G5-9.3-P-11", "9.3", "交完整政策、兩種時序的期望、調查費上限及獨立核對。",
+               "Submit complete policies, expectations for both orders of choice, the fee ceiling and a separate check.")
+
+
+def rulechoice(md, code):
+    md("intro", "試用題頁的三個攤位。人流少、中、多時，淨分依次為 A(0,9,18)、B(8,8,8)、C(5,12,10)。三種人流沒有已知概率。",
+       "Use the three stands on the practice page. For low, middle and high traffic their scores are A(0,9,18), B(8,8,8) and C(5,12,10). State probabilities are unknown.")
+    md("hook", "最高分和最低分由同一個攤位取得，應怎樣權衡？先估最保守時會選哪個。",
+       "The same stand has the highest and lowest entries. How could we weigh them? Predict the most cautious choice.",
+       "## 1　先看兩端 · Inspect the extremes")
+    code('prediction','''my_guess = ""''')
+    md("explore", "alpha 表示給各行最大值的權重百分比。它描述態度。每一行的最佳狀態可以不同。",
+       "Alpha is the percentage weight on each row maximum. It expresses an attitude. The best state can differ between rows.",
+       "## 2　給最高分的權重 · Weight each maximum")
+    code('inputs','''alpha = 50
+if alpha not in (50,30,80):
+    raise ValueError("試 50、30 或 80。Try 50, 30 or 80.")
+matrix = {"A":[0,9,18],"B":[8,8,8],"C":[5,12,10]}
+ends = {k:(min(row),max(row)) for k,row in matrix.items()}
+print(ends)''')
+    md("theory", "Hurwicz 準則把最高分乘樂觀權重，再加最低分乘剩餘權重。用整數保留百分之一分，最後才除以 100。",
+       "The Hurwicz rule weights the best score by optimism and the worst by the remaining weight. Work in hundredths of a point until the final division.",
+       "## 3　算出每行分數 · Score every row")
+    code('model','''def rule(weight):
+    return {k:(100-weight)*lo+weight*hi for k,(lo,hi) in ends.items()}
+scores = rule(alpha)
+print(list(scores.values()))
+print([k for k in scores if scores[k]==max(scores.values())])''')
+    md("proof", "權重為零時只看保底，權重為百分百時只看最佳。每個中間得分都夾在該行最差與最好之間。",
+       "Zero weight uses only the worst score and full weight only the best. Every intermediate score lies between its row extremes.",
+       "## 4　用兩端驗算 · Test both extremes")
+    code('check','''assert all(rule(0)[k]==100*min(row) and rule(100)[k]==100*max(row) for k,row in matrix.items())
+assert all(rule(0)[k]<=scores[k]<=rule(100)[k] for k in matrix)
+print(max(scores.values())/100)''')
+    md("example", "三條直線同時畫出權重效應。哪兩條線的交點並不改變最優選擇？試回網頁核對。",
+       "The three lines show the effect of the weight. Which intersection leaves the optimal choice unchanged? Check on the web page.",
+       "## 5　讀上方的線 · Read the upper envelope")
+    code('plot-work','''fig,ax = plt.subplots(figsize=(7.4,3.7),dpi=125,layout="constrained")
+for k,tone,style in zip(matrix,[ink,accent,"0.2"],["-","--",":"]):
+    ax.plot([0,100],[rule(x)[k]/100 for x in (0,100)],style,color=tone,label=k,lw=2)
+    ax.scatter(alpha,scores[k]/100,color=tone,s=48,zorder=4)
+ax.set(xlabel="Optimism (%)",ylabel="Score",ylim=(-1,19))
+ax.legend(frameon=False,bbox_to_anchor=(1,1))
+plt.show()
+plt.close(fig)''')
+    md("exercise", "回到工作坊，逐行計算四種收益準則，再逐欄建立後悔表。先講明該指標取大還是取小。",
+       "Return to the workshops. Compute four payoff criteria by row and build regret by column. State whether each criterion is maximised or minimised.",
+       "## 6　五種準則 · Five criteria")
+    code('trial-work','''def compare_workshops(matrix, alpha):
+    pass''')
+    fit_report(md, code, "G5-9.4-P-04", "9.4", "提交各項分值、所有平手及不同準則可能代表的取向。",
+               "Submit all scores, ties and interpretations of the preferences behind the criteria.")
+
+
+def stockregret(md, code):
+    md("intro", "模擬攤位訂一至四盒小食，需求可能是一、二或四盒。售出每盒得 6 點，每訂一盒成本 3 點，餘貨每盒回收 1 點，缺貨每盒另扣分。",
+       "A simulated stall orders one to four boxes of snacks. Demand is one, two or four. A sale earns 6 points, each order costs 3 per box, salvage earns 1 per leftover box and each unmet request incurs a penalty.")
+    md("hook", "假如事後知道需求，你會改訂幾盒？先想像缺貨不扣分和扣很多分的情況。",
+       "How many boxes would you order with hindsight? Predict the effect of a zero penalty and a steep one.",
+       "## 1　先估哪個決定會後悔 · Predict which order you might regret")
+    code('prediction','''my_guess = ""''')
+    md("explore", "逐個訂量造一行。先試需求為一而訂四盒，三盒餘貨只可回收，不能再計作銷售。",
+       "Build a row per order. Start with four ordered and one requested. The three leftovers earn only salvage.",
+       "## 2　逐格入帳 · Make a ledger for each cell")
+    code('inputs','''shortage = 2
+if shortage not in (2,0,5):
+    raise ValueError("試 2、0 或 5。Try 2, 0 or 5.")
+orders = [1,2,3,4]
+needs = [1,2,4]
+def gain(q,d):
+    return 6*min(q,d)-3*q+max(q-d,0)-shortage*max(d-q,0)
+profits = [[gain(q,d) for d in needs] for q in orders]
+print(profits)''')
+    md("theory", "每欄取最高淨分，減去該格淨分就是後悔值。每個訂量只留最大的後悔值，最後挑其中最小的，保留所有平手。",
+       "Subtract each score from the best in its demand column. Take the worst regret for each order and minimise that number, keeping all ties.",
+       "## 3　逐欄找基準 · Benchmark by column")
+    code('model','''bench = [max(col) for col in zip(*profits)]
+regret = [[b-v for b,v in zip(bench,row)] for row in profits]
+worst = [max(row) for row in regret]
+print(worst)
+print([q for q,w in zip(orders,worst) if w==min(worst)])''')
+    md("proof", "少訂一盒即少賺 3 點並受罰，多訂一盒則花 3 點收回 1 點。逐格用這兩個單位損失重算，檢查每欄都有零。",
+       "One box short loses a margin of 3 plus the penalty. An extra box costs 3 and recovers 1. Check with these unit losses and find a zero in every column.",
+       "## 4　利用差額驗算 · Verify with marginal losses")
+    code('check','''assert all(min(col)==0 for col in zip(*regret))
+for q,row in zip(orders,regret):
+    assert row == [(3+shortage)*max(d-q,0)+2*max(q-d,0) for d in needs]
+print(min(worst))''')
+    md("example", "沿每一行找最大的數字。最深色那格代表哪個需求？缺貨罰分能改變餘貨區的顏色數值嗎？",
+       "Find the largest number across each row. What demand gives the darkest cell? Can a shortage penalty change the values in surplus cells?",
+       "## 5　讀後悔值表 · Read the regret table")
+    code('plot-work','''fig,ax = plt.subplots(figsize=(7.4,3.7),dpi=125,layout="constrained")
+heat = ax.imshow(regret,cmap="Purples",vmin=0,vmax=24,aspect="auto")
+for i,row in enumerate(regret):
+    for j,v in enumerate(row):
+        ax.text(j,i,str(v),color="white" if v>=15 else "#201632",ha="center",va="center")
+ax.set(xticks=range(3),xticklabels=needs,yticks=range(4),yticklabels=orders,xlabel="Demand (boxes)",ylabel="Order (boxes)")
+fig.colorbar(heat,ax=ax,label="Regret (points)")
+plt.show()
+plt.close(fig)''')
+    md("exercise", "轉到襟章題。整張訂單的單價隨訂量改變。指出上面的單位損失驗算法為何需要改寫，再比較五個準則。",
+       "Move to the pin problem. The price for the whole order now depends on quantity. Explain why the unit-loss check needs revision and compare five rules.",
+       "## 6　重建訂單成本 · Rebuild the order cost")
+    code('trial-work','''def pin_orders(prices, demands, probabilities):
+    pass''')
+    fit_report(md, code, "G5-9.4-P-07", "9.4", "交淨分表、後悔值表、各準則全部平手和兩格手算。",
+               "Submit the payoff and regret tables, all tied winners by rule and two hand calculations.")
+
+
+def previewfee(md, code):
+    md("intro", "模擬演出成功賺 30 點，失敗蝕 20 點，不演得零。試演在成功時有八成好評，失敗時有兩成好評。費用不退，試演不會改變公演表現。",
+       "A simulated show earns 30 points on success and loses 20 on failure. Skipping earns zero. A preview draws praise in 80% of successes and 20% of failures. Fees are nonrefundable and the preview only provides information.")
+    md("hook", "好評一定值得公演嗎？試想初始成功機會極低時的情況。",
+       "Is praise enough to justify staging? Consider a very low prior chance of success.",
+       "## 1　先判斷再試演 · Predict before previewing")
+    code('prediction','''my_guess = ""''')
+    md("explore", "在一百次同類機會中，先分成功與失敗，再把兩邊按評語分組。每對數字先寫成功次數。",
+       "Split 100 comparable opportunities by outcome, then by review. Each pair lists successes first.",
+       "## 2　用一百場代替概率 · Count 100 opportunities")
+    code('inputs','''chance = 30
+if chance not in (30,10,70):
+    raise ValueError("試 30、10 或 70。Try 30, 10 or 70.")
+def split(p):
+    return [(p*0.8,(100-p)*0.2),(p*0.2,(100-p)*0.8)]
+print(split(chance))''')
+    md("theory", "不試演只能選一次。試演後可在每一組分開選擇。先不扣費，兩種最佳總分之差除以一百，就是每場可接受的最高費用。",
+       "Decide once without a preview, or separately for each review after a preview. Before fees, divide the difference in optimal totals by 100 for the fee ceiling per opportunity.",
+       "## 3　分清收費時點 · Account for the fee once")
+    code('model','''def totals(p):
+    direct = max(0,30*p-20*(100-p))
+    free = sum(max(0,30*w-20*f) for w,f in split(p))
+    return direct,free,free-direct
+now,free,extra = totals(chance)
+print(now,free,extra)
+print(extra/100)''')
+    md("proof", "把所有評語都當作同一種便回到原有選擇。即使先知道結果，也只能在成功場次賺分。列出四個試演後政策核查上下界。",
+       "Ignoring reviews recovers the original choice. Even knowing outcomes in advance only earns points for successes. Enumerate four contingent policies to check the bounds.",
+       "## 4　核對兩條界 · Check two bounds")
+    code('check','''good,bad = [30*w-20*f for w,f in split(chance)]
+assert max(0,good,bad,good+bad)==free
+assert now<=free<=30*chance
+print(free)''')
+    md("example", "沿線移動，找出兩段最高可付費用為零的區間。比較那裏收到兩種評語時各自會做的決定。",
+       "Follow the curve and locate both intervals where the fee ceiling vanishes. Compare the actions after the two reviews there.",
+       "## 5　哪裏值得取得資訊？ · Where is information valuable?")
+    code('plot-work','''fig,ax = plt.subplots(figsize=(7.4,3.7),dpi=125,layout="constrained")
+x = list(range(101))
+ax.plot(x,[totals(p)[2]/100 for p in x],color=ink,lw=2)
+ax.vlines(chance,0,extra/100,color=accent,ls="--")
+ax.scatter([chance],[extra/100],s=90,color=accent,zorder=3)
+ax.set(xlabel="Prior chance of success (%)",ylabel="Maximum fee (points)",ylim=(-0.5,8))
+plt.show()
+plt.close(fig)''')
+    md("exercise", "藝術節合約的分數、評語可靠度和費用都不同。重建四個政策，找出哪些成功率會改變是否試演的決定。",
+       "The arts festival contract changes returns, review reliability and the fee. Rebuild all four policies and find where the preview decision changes.",
+       "## 6　改寫合約 · Change the contract")
+    code('trial-work','''def festival_policy(prior, contract, reviews, fee):
+    pass''')
+    fit_report(md, code, "G5-9.4-J-04", "9.4", "交雙語報告、兩種時序的樹、費用臨界點及可重跑核查。",
+               "Submit a bilingual report, trees for both decision orders, fee thresholds and reproducible checks.")
+
+
 LABS = {
+    "G5-9.3-P-01": ("11.2", "收下這張，還是再抽？", "Keep this card or draw again?", stopcard),
+    "G5-9.3-P-07": ("11.2", "紅燈之後，分母是誰？", "After a red light, which group counts?", lampfilter),
+    "G5-9.3-P-11": ("11.2", "預報最多值多少？", "What is the most a forecast is worth?", signalworth),
+    "G5-9.4-P-04": ("11.1", "樂觀程度會改變選擇嗎？", "Does optimism change the choice?", rulechoice),
+    "G5-9.4-P-07": ("11.1", "備貨少了，最多後悔多少？", "What is the worst regret from understocking?", stockregret),
+    "G5-9.4-J-04": ("11.1", "替試演費找出上限", "Set a ceiling on the preview fee", previewfee),
     "G5-9.2-P-01": ("11.2", "雨天概率怎樣改變選擇？", "When does rain change the decision?", fairvenue),
     "G5-9.2-P-06": ("11.2", "最後一份值得預備嗎？", "Should we prepare one more?", freshstock),
     "G5-9.2-P-08": ("11.2", "兩種估計能否同時成立？", "Can both forecasts be true?", coherence),

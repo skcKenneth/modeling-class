@@ -14,6 +14,7 @@ const unit=available[pos],ch=chapters[unit.chapter-1],all=tasks(l),n=l.concepts.
 const links=legacyItems(id),readings=refs.filter(r=>r.unit===id)
 const lessonKey=keyFor(id)
 const docs=handouts(id)
+const roomView=({'7.1':'days','11.1':'venue','11.2':'forecast'})[id]
 const routes=Object.fromEntries([...lessons.map(x=>[x.id,link(x.id)]), ...available.map(x=>[keyFor(x.id),unitPath(x.id)])])
 const labels=['模型與假設 · Model & assumptions','初稿或預測 · First draft or prediction','同儕回饋與證據 · Peer feedback & evidence','修訂稿與限制 · Revision & limitations']
 ---
@@ -26,6 +27,14 @@ const labels=['模型與假設 · Model & assumptions','初稿或預測 · First
  <span>{doc.label[0]} <small lang="en">{doc.label[1]}</small></span>
  <span>{doc.ext}{doc.pages?' · '+doc.pages+' pp.':''} ↓</span></a>)}
 </nav>}
+{roomView&&<nav class="room-entry" aria-label="決策教室 · Decision classroom">
+ <a href={url('core/decisions.html')+'#'+roomView} target="_blank" rel="noopener">決策教室 · Five decision demos ↗</a>
+ <a href={url('core/decisions.html')} download="Decision-classroom.html">離線教室 · Save offline ↓</a>
+</nav>}
+<style>
+ .room-entry{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.55em 1.1em;margin:1em 0}
+ .room-entry a{color:inherit;font-size:.94rem;font-weight:650;text-underline-offset:.22em}
+</style>
 <nav class="tabs" aria-label="學習模式 Study mode">{[['read','電子教科書','Read'],['present','課堂投影','Present'],['lab','實驗室','Lab']].map(([mode,z,e],i)=><button data-mode={mode} aria-pressed={i===0?'true':'false'}>{z}<small lang="en">{e}</small></button>)}</nav>
 <section id="read" class="panel">
 <Pair pair={l.lead}/>

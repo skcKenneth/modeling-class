@@ -89,8 +89,8 @@
     "unit": "11.2",
     "type": "practice",
     "prompt": [
-      "模擬校園創意賽可放棄得零，或先付 2 點報名。入圍概率是 0.65，落選無其他收支。只有入圍後才選展品。A 付製作費 18 點，按 0.40、0.35、0.25 的概率分別獲得 84、48、8 點毛回報。B 付 10 點，按 0.35、0.45、0.20 的概率分別獲得 61、40、17 點毛回報。由末端倒推，決定是否報名及入圍後怎樣選。入圍概率降到多少才會與放棄平手？",
-      "In a simulated school design challenge, skip for zero or pay 2 points to enter. Qualification has probability 0.65. Rejection brings no further cash flow. Choose an exhibit only after qualifying. A costs 18 to build and returns 84, 48 or 8 gross points with probabilities 0.40, 0.35, 0.25. B costs 10 and returns 61, 40 or 17 with probabilities 0.35, 0.45, 0.20. Work backwards to decide whether to enter and what to build if qualified. At what lower qualification probability does entry tie with skipping?"
+      "模擬校園創意賽可放棄得零，或先付 2 點報名。入圍概率是 0.65，落選無其他收支。只有入圍後才選展品。A 付製作費 18 點，按 0.40、0.35、0.25 的概率分別獲得 84、48、8 點毛回報。B 付 10 點，按 0.35、0.45、0.20 的概率分別獲得 61、40、17 點毛回報。先畫出完整決策樹，再由末端倒推，決定是否報名及入圍後怎樣選。入圍概率降到多少才會與放棄平手？",
+      "In a simulated school design challenge, skip for zero or pay 2 points to enter. Qualification has probability 0.65. Rejection brings no further cash flow. Choose an exhibit only after qualifying. A costs 18 to build and returns 84, 48 or 8 gross points with probabilities 0.40, 0.35, 0.25. B costs 10 and returns 61, 40 or 17 with probabilities 0.35, 0.45, 0.20. Draw a complete decision tree. Work backwards to decide whether to enter and what to build if qualified. At what lower qualification probability does entry tie with skipping?"
     ],
     "hint": [
       "逐步寫下在哪一刻交哪一筆費用。若未能入圍，還有哪些費用要扣？",

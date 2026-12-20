@@ -1,0 +1,226 @@
+[
+  {
+    "id": "G5-9.3-P-01",
+    "parent": null,
+    "unit": "11.2",
+    "type": "practice",
+    "prompt": [
+      "機械人每輪在模擬場地讀取一張獎勵卡。每次獨立，分數 0、3、6、10 的概率依次是 0.2、0.4、0.2、0.2。看完可停下取當次分數，或放棄當次再讀，最多三次，第三次必停。求使平均得分最高的逐次決定、每輪期望得分及玩 100 輪的預期總分。若每輪要付入場分，何時期望淨得分為正？",
+      "A robot reads reward cards on a simulated course. Independent draws give 0, 3, 6 or 10 points with probabilities 0.2, 0.4, 0.2 and 0.2 respectively. Keep the current score and stop, or discard it and draw again. The third draw is final. Find the decisions that maximise the mean, the expected score per round and the expected total for 100 rounds. What entry fees per round leave a positive expected net score?"
+    ],
+    "hint": [
+      "想像只餘最後一次機會，先算再抽一張的價值。",
+      "With one draw left, find the value of trying once more."
+    ]
+  },
+  {
+    "id": "G5-9.3-P-02",
+    "parent": null,
+    "unit": "11.2",
+    "type": "practice",
+    "prompt": [
+      "另一組模擬卡片每次獨立抽到 2、5、8、14 分的概率依次為 0.2、0.4、0.3、0.1。只取停下當次的分數，最多三次，第三次必停。先預測第一次抽到 8 分是否應停。用倒推求完整策略和期望得分，再用所有三次結果核對。若把規則改成保留歷來最高分，原來的策略還適用嗎？",
+      "A second simulated deck gives 2, 5, 8 and 14 points independently with probabilities 0.2, 0.4, 0.3 and 0.1. Take only the score when you stop. You must stop by draw three. Predict whether to stop on an initial 8. Solve for the entire policy and expected score by working backwards and check all triples of outcomes. Would that policy survive a change to keeping the best score seen?"
+    ],
+    "hint": [
+      "分清下一次必須接受的平均分，和下一次仍可再選的平均分。",
+      "Distinguish the mean of a compulsory draw from the value of drawing with another choice left."
+    ]
+  },
+  {
+    "id": "G5-9.3-P-03",
+    "parent": null,
+    "unit": "11.2",
+    "type": "open",
+    "prompt": [
+      "學校模擬展覽可花 36 點安裝投影幕，成功可收回 80 點，失敗收回 0，不裝得 0。舊表估計成功率 0.42。可先付 4 點做調查再決定。調查只提供資訊，出現好消息的概率是 0.60，好消息後成功率是 0.80，壞消息後是 0.20。這些數字可以同時成立嗎？先保留調查數據，再改為保留舊成功率、好消息後成功率和壞消息後成功率，分別只改一個數字使樹一致。兩種修正下各比較直接安裝、放棄及先調查的期望淨值。",
+      "A simulated exhibit screen costs 36 points to install. Success returns 80 and failure returns zero. Skipping it pays zero. An old table gives a success probability of 0.42. A survey costs 4 before the choice and only provides information. Good news occurs with probability 0.60. Success has probability 0.80 after good news and 0.20 after bad. Can these figures coexist? Repair one number at a time. First keep all survey figures, then instead keep the old success rate and both conditional success rates. Compare the expected net values of installing now, skipping and surveying in each repair."
+    ],
+    "hint": [
+      "寫出兩種消息和成功相交的概率，再把兩項相加。",
+      "Write the joint probability of each signal with success, then add the two terms."
+    ]
+  },
+  {
+    "id": "G5-9.3-P-04",
+    "parent": null,
+    "unit": "11.2",
+    "type": "open",
+    "prompt": [
+      "校園模型展的模擬結餘為 100 點。不推廣則全數保留。普通推廣花 24，成功概率 0.70，成功收回 100，失敗收回 0。加強推廣另加 18，費用一開始付清。加強推廣有六成機會得到正面評語。評語正面或負面時，達到高回報的概率分別是 0.85 和 0.10。高回報收回 120，否則收回 60。畫樹求最大期望結餘。若加強推廣未達高回報時收回 0，決定會否改變？評語在付款後才有，不可中途取消。",
+      "A model exhibition has a simulated balance of 100 points. No publicity preserves it. A standard campaign costs 24 and returns 100 with probability 0.70 or zero otherwise. The enhanced campaign costs an extra 18, all paid up front. It receives favourable feedback with probability 0.60. The chance of a high return is 0.85 after favourable feedback and 0.10 after unfavourable feedback. A high return pays 120, otherwise the return is 60. Draw a tree maximising expected closing balance. What changes if the enhanced fallback pays zero? Feedback comes after payment and cannot trigger cancellation."
+    ],
+    "hint": [
+      "把每個終點的結餘寫成初始點數減成本再加回報。",
+      "At each leaf start with the opening balance, subtract costs and add the return."
+    ]
+  },
+  {
+    "id": "G5-9.3-P-05",
+    "parent": null,
+    "unit": "11.2",
+    "type": "open",
+    "prompt": [
+      "兩塊模擬賽場中，B 一定花 20 點。A 有 0.30 機會遇上場租衝突，屆時總共花 32 點轉用 B，否則花 12 點。亦可先付 1 點查詢。若真的有衝突，報警概率為 0.90。紀錄寫着「無衝突組 80%（欄名遺失）」，但兩位組員分別讀成無衝突時報警概率 0.80，或無衝突時不報警概率 0.80。兩個讀法都畫條件樹，報警及不報警各選哪塊場？為了使期望開支最低，應先查詢嗎？請改寫原句避免誤讀。",
+      "In a simulated competition venue choice, B always costs 20 points. At A a booking conflict occurs with probability 0.30. Switching to B then costs 32 in total. Without conflict A costs 12. A preliminary enquiry costs 1. The alert rate with a conflict is 0.90. Two students read “No conflict group 80% (column heading missing)” as either an alert rate of 0.80 without conflict or a no-alert rate of 0.80 without conflict. Draw both conditional trees. Choose a site after each message. Should you pay for the enquiry to minimise expected cost? Rewrite the ambiguous statement."
+    ],
+    "hint": [
+      "用 1000 次模擬預約畫兩張表。在無衝突的一行分別填入報警和不報警數。",
+      "Draw two tables for 1,000 bookings. Fill in both alerts and non-alerts in the no-conflict row."
+    ]
+  },
+  {
+    "id": "G5-9.3-P-06",
+    "parent": null,
+    "unit": "11.2",
+    "type": "practice",
+    "prompt": [
+      "校園藝術節的影音社考慮演出。過去模擬節目中 25% 受歡迎。演出受歡迎賺 90 點，否則蝕 30 點，不演出得 0。可先花 9 點試映，真正受歡迎的節目有 90% 獲推薦，不受歡迎的有 80% 不獲推薦。試映不改變受歡迎程度。比較直接演出、不演和先試映再決定的長期期望淨值，求試映費的平手點。",
+      "An audiovisual club at a school arts festival is considering a performance. In simulated records 25% are popular. Staging earns 90 points if popular and loses 30 otherwise. Skipping pays zero. A preview costs 9 and recommends 90% of truly popular shows while rejecting 80% of unpopular ones. It does not change popularity. Compare the long-run expected net values of staging immediately, skipping and previewing before deciding. Find the break-even preview fee."
+    ],
+    "hint": [
+      "先把節目分為受歡迎和不受歡迎，再按是否獲推薦重新分組。",
+      "First group shows by popularity, then regroup by recommendation."
+    ]
+  },
+  {
+    "id": "G5-9.3-P-07",
+    "parent": null,
+    "unit": "11.2",
+    "type": "open",
+    "prompt": [
+      "課堂模擬 650 個機械人計時器。真正有偏差的 40 個中，36 個亮紅燈、4 個亮綠燈。正常的 610 個中，24 個亮紅燈、586 個亮綠燈。用樹和表同時表示，分別求紅燈及綠燈後有偏差、正常的四個概率。紅燈便永久停用有何風險？另提一個做法，說明需要哪些資料才能比較。",
+      "A class simulates 650 robot timers. Of 40 faulty timers, 36 show red and 4 green. Of 610 sound timers, 24 show red and 586 green. Represent these counts with a tree and table. Given each colour, find the probabilities of fault and of normal operation, four probabilities in all. What risk comes with retiring every red timer permanently? Propose another policy and say what evidence a comparison requires."
+    ],
+    "hint": [
+      "從同一種燈色出發，找出該組總數才選分母。",
+      "Start from a single colour and find the size of that group before choosing a denominator."
+    ]
+  },
+  {
+    "id": "G5-9.3-P-08",
+    "parent": null,
+    "unit": "11.2",
+    "type": "practice",
+    "prompt": [
+      "沿用 650 個模擬計時器。有偏差的紅、綠數為 36、4，正常的紅、綠數為 24、586。全檢時每個付檢查費 1 點及中斷費 1 點，紅燈停用，綠燈保留。不檢時全部保留且不收費。停用有偏差的得 28 點，誤停正常的扣 16 點，保留有偏差的扣 15 點，保留正常的得 0。用決策樹比較兩政策的總淨分及平均淨分。",
+      "Use the simulated 650 timers. Faulty counts by red and green are 36 and 4, sound counts 24 and 586. Checking all costs 1 point per timer for inspection and 1 for interruption. Retire red and keep green. Without inspection keep all and pay no fees. Retiring a faulty unit earns 28. Retiring a sound one costs 16. Keeping a faulty one costs 15. Keeping a sound one pays zero. Compare total and mean net scores by decision tree."
+    ],
+    "hint": [
+      "兩個政策都要計算保留有偏差計時器的代價。",
+      "Charge the cost of keeping faulty timers under both policies."
+    ]
+  },
+  {
+    "id": "G5-9.3-P-09",
+    "parent": null,
+    "unit": "11.2",
+    "type": "practice",
+    "prompt": [
+      "把第 8 題的每次初檢費固定為 1，中斷費仍為每件 1。仍用有偏差的紅、綠 36、4 及正常的紅、綠 24、586。比較全檢並停用紅燈，和不檢且全部保留。正常且保留得 0。以下每組數字依次表示誤停費、漏掉偏差的代價和正確停用的收益。",
+      "Keep the initial check fee of 1 and interruption fee of 1 per unit from Problem 8. Red and green counts are 36 and 4 for faulty timers, 24 and 586 for sound ones. Compare checking all timers and retiring red against keeping all without checks. A sound unit kept scores zero. The triples below give the cost of false retirement, cost of missing a fault and benefit of correct retirement, in order."
+    ],
+    "hint": [
+      "先寫通用的兩政策分差，再換數字。",
+      "Write a general difference in policy scores before substituting."
+    ]
+  },
+  {
+    "id": "G5-9.3-P-09-a",
+    "parent": "G5-9.3-P-09",
+    "unit": "11.2",
+    "type": "practice",
+    "prompt": [
+      "若三個數均為 1，列出兩政策的總淨分。哪些計時器令兩政策的得分不同？",
+      "If all three numbers are 1, compute both total scores. Which timers contribute to a difference between policies?"
+    ],
+    "hint": [
+      "把收費與停用決定分兩欄記錄。",
+      "Record fees and retirement decisions in separate columns."
+    ]
+  },
+  {
+    "id": "G5-9.3-P-09-b",
+    "parent": "G5-9.3-P-09",
+    "unit": "11.2",
+    "type": "practice",
+    "prompt": [
+      "改用 18、14、46。重算兩種政策。若只改正確停用收益，在哪個數值會平手？",
+      "Use 18, 14 and 46. Recompute both policy scores. If only the reward for correct retirement changes, what value gives a tie?"
+    ],
+    "hint": [
+      "先數有幾個正確停用。",
+      "Count correct retirements first."
+    ]
+  },
+  {
+    "id": "G5-9.3-P-10",
+    "parent": null,
+    "unit": "11.2",
+    "type": "practice",
+    "prompt": [
+      "改用一張新的模擬表，共 900 個計時器，不與舊表合併。有偏差的紅、綠數是 25、5，正常的紅、綠數是 75、795。重畫第 7 題的樹，求兩種燈色下各兩個後驗，與舊表比較。沿用第 8 題，全檢費每件共 2 點，紅燈一律停用，正確停用得 28，誤停扣 16，漏掉偏差扣 15，其餘得 0。比較全檢和不檢全部保留。",
+      "Use a replacement simulated table of 900 timers. Do not combine it with the old one. Red and green counts are 25 and 5 for faulty timers, 75 and 795 for sound ones. Redraw the tree from Problem 7. Compute both posteriors for each colour and compare them with the old table. As in Problem 8, inspection costs 2 per unit and all red timers are retired. Scores are 28 for a correct retirement, −16 for a false one, −15 for keeping a fault and zero otherwise. Compare full inspection with keeping all untested."
+    ],
+    "hint": [
+      "先重算紅燈總數，注意整體偏差比例也變了。",
+      "Recompute all red cases. Notice that the overall fault rate has also changed."
+    ]
+  },
+  {
+    "id": "G5-9.3-P-11",
+    "parent": null,
+    "unit": "11.2",
+    "type": "practice",
+    "prompt": [
+      "重訪 9.2 節第 5 題的校園藝術節小冊子。模擬高需求 H 的概率為 0.40，低需求 L 為 0.60。大量 A、中量 B、少量 C 的淨分按 H、L 順序為 (36,−8)、(22,6)、(9,12)。印前可花 2 點調查。好消息在 H 時出現的概率是 0.80，在 L 時是 0.20，否則為壞消息。畫樹比較直接印刷和先調查再選印量，並找出可接受的最高調查費。",
+      "Revisit the school arts festival booklet from Section 9.2 Problem 5. Simulated high demand H has probability 0.40 and low demand L has 0.60. Net points for large A, medium B and small C runs in H and L respectively are (36,−8), (22,6) and (9,12). A preprint survey costs 2. Good news occurs with probability 0.80 under H and 0.20 under L. Otherwise news is bad. Draw a tree comparing direct printing with choosing a print run after the survey. Find the highest acceptable survey fee."
+    ],
+    "hint": [
+      "先按需求分行及消息分欄，把每格改寫成聯合概率。",
+      "Use rows for demand and columns for signals. Fill each cell with its joint probability."
+    ]
+  },
+  {
+    "id": "G5-9.3-J-01",
+    "parent": null,
+    "unit": "11.2",
+    "type": "comprehensive",
+    "prompt": [
+      "替機械人賽會寫一篇雙語建模報告。使用 650 個計時器的模擬資料。有偏差的紅、綠數為 36、4，正常的紅、綠數為 24、586。初檢全體時每件付 1 點及中斷費 1 點，不檢則免費保留全部。正確停用的收益 B 初值為 28，誤停扣 16，漏掉偏差扣 15，保留正常件得 0。用兩種模型核對並提供可重跑的 Python 程式、分支表及一項令建議失效的情境。每個決定都以淨分最高為目標。",
+      "Write a bilingual modelling report for a robot competition with 650 simulated timers. Red and green counts are 36 and 4 for faulty timers and 24 and 586 for sound ones. Initial checking of everyone costs 1 per unit plus 1 for interruption. No checks means keeping all at no fee. The reward B for correctly retiring a fault starts at 28. False retirement costs 16, keeping a fault costs 15 and keeping a sound unit scores zero. Use two models and supply rerunnable Python, branch tables and a scenario that defeats the recommendation. Maximise net points at every policy choice."
+    ],
+    "hint": [
+      "先鎖定同一張表和同一組權重，再比較初檢、複檢和不檢。",
+      "Fix a common table and common weights before comparing initial checks, retests and no checks."
+    ]
+  },
+  {
+    "id": "G5-9.3-J-01-a",
+    "parent": "G5-9.3-J-01",
+    "unit": "11.2",
+    "type": "comprehensive",
+    "prompt": [
+      "單檢政策一律停用紅燈、保留綠燈。哪些 B 會令全檢至少與不檢一樣好？再只改誤停費，求 B 固定為 28 時的平手點。",
+      "A single inspection retires all red timers and keeps all green ones. For what B is full inspection at least as good as no checks? Then fix B at 28 and vary only the false retirement cost. Find the tie."
+    ],
+    "hint": [
+      "正確停用也避免了漏掉一件偏差。",
+      "A correct retirement also prevents a missed fault."
+    ]
+  },
+  {
+    "id": "G5-9.3-J-01-b",
+    "parent": "G5-9.3-J-01",
+    "unit": "11.2",
+    "type": "comprehensive",
+    "prompt": [
+      "回到初始數值。紅燈才複檢，每次多付 1 點，無第二次中斷費，兩次紅燈才停用。以原表按真實狀態計算紅燈率。先假設給定真實狀態後兩次獨立且紅燈率相同，再假設第二次必定重複第一次的顏色。比較兩種假設下的不檢、全體單檢及全體初檢後複檢。怎樣收集資料才可驗證複檢假設？",
+      "Return to the initial scores. Retest only red timers for 1 extra point each with no additional interruption charge. Retire only after two red results. Estimate red rates by true state from the table. First assume equal rates and independence conditional on true state, then assume the second result always repeats the first colour. Compare no checks, one check for everyone and retesting after universal initial checks under both assumptions. What data could verify the retest assumptions?"
+    ],
+    "hint": [
+      "在有偏差和正常兩組中分別畫出由紅到紅及由紅到綠的支路。",
+      "Draw red-to-red and red-to-green branches separately for faulty and sound units."
+    ]
+  }
+]

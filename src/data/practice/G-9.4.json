@@ -1,0 +1,562 @@
+[
+  {
+    "id": "G5-9.4-P-01",
+    "parent": null,
+    "unit": "11.1",
+    "type": "practice",
+    "prompt": [
+      "運動會只可選一種補水站配置。四個互斥的模擬天氣代碼依次為炎熱、晴朗、多雲、下雨，概率為 (0.40,0.30,0.20,0.10)。扣除人手成本後，三個方案在四種天氣的服務淨分為 A(28,15,7,0)、B(18,21,13,8)、C(8,12,16,21)。分數越大越好。逐步列出各方案的數值及所有平手。",
+      "Choose one water station layout for sports day. The four mutually exclusive simulated weather codes hot, sunny, cloudy and rainy have probabilities (0.40,0.30,0.20,0.10). After staffing costs, net service scores are A(28,15,7,0), B(18,21,13,8) and C(8,12,16,21) in that order. Higher is better. Show each calculation and keep all ties."
+    ],
+    "hint": [
+      "把每種天氣放在獨立一欄，確定每一欄對應的概率。",
+      "Use a separate column for each state with the corresponding probability."
+    ]
+  },
+  {
+    "id": "G5-9.4-P-01-a",
+    "parent": "G5-9.4-P-01",
+    "unit": "11.1",
+    "type": "practice",
+    "prompt": [
+      "若按期望淨分最大選擇，會採用哪個配置？先算精確值，最後才四捨五入。",
+      "Which layout maximises expected net score? Work with exact values before rounding."
+    ],
+    "hint": [
+      "同一欄的三個分數都用同一個權重。",
+      "Use the same weight for all three scores in a column."
+    ]
+  },
+  {
+    "id": "G5-9.4-P-01-b",
+    "parent": "G5-9.4-P-01",
+    "unit": "11.1",
+    "type": "practice",
+    "prompt": [
+      "假設事後能看到當天天氣。逐欄求當天最佳淨分，製作後悔值表，再算各配置的期望後悔值。哪個最小？與前題有何關係？",
+      "Imagine observing the weather afterwards. Find the best score in each column, construct a regret table and calculate each layout's expected regret. Which is smallest? Relate this to the previous part."
+    ],
+    "hint": [
+      "在同一天比較兩種配置。列出知道當天天氣才選擇時的假想得分。",
+      "Compare layouts on the same day. Record the hypothetical score if the decision could wait until weather was known."
+    ]
+  },
+  {
+    "id": "G5-9.4-P-02",
+    "parent": null,
+    "unit": "11.1",
+    "type": "practice",
+    "prompt": [
+      "機械隊要選一套展示程序。模擬場地有平地、斜坡和碎石三種，沒有可信概率。按此欄序，淨得分為 A(5,9,13)、B(1,18,5)、C(10,8,6)。每次只用一套，分數越高越好。下列各準則都要列出三個數值和所有最佳選擇。",
+      "A robotics team must choose a single routine. Its simulated terrain may be level, sloped or gravel, with no reliable probabilities. In that order the net points are A(5,9,13), B(1,18,5) and C(10,8,6). Higher is better. Give three values and every optimal choice for each rule below."
+    ],
+    "hint": [
+      "在每行圈起最高分，框起最低分。後悔值另用一張表。",
+      "Circle the maximum and box the minimum of each row. Use another table for regret."
+    ]
+  },
+  {
+    "id": "G5-9.4-P-02-a",
+    "parent": "G5-9.4-P-02",
+    "unit": "11.1",
+    "type": "practice",
+    "prompt": [
+      "用拉普拉斯準則，暫把三種場地等權，選平均得分最高的程序。",
+      "Use the Laplace rule. Give the terrains equal weight and choose the routine with the largest average."
+    ],
+    "hint": [
+      "先計每行三項總和，再除以場地種類數。",
+      "Start with the row sum and divide by the number of terrains."
+    ]
+  },
+  {
+    "id": "G5-9.4-P-02-b",
+    "parent": "G5-9.4-P-02",
+    "unit": "11.1",
+    "type": "practice",
+    "prompt": [
+      "若要保障最低得分，用最大最小值準則選哪套程序？",
+      "Which routine gives the strongest score guarantee under maximin?"
+    ],
+    "hint": [
+      "先假設每套程序都遇到最不利的地面。",
+      "Give each routine its least favourable surface first."
+    ]
+  },
+  {
+    "id": "G5-9.4-P-02-c",
+    "parent": "G5-9.4-P-02",
+    "unit": "11.1",
+    "type": "practice",
+    "prompt": [
+      "若只追求可能的最高分，用最大最大值準則選哪套？",
+      "Which routine would maximax select for the highest possible score?"
+    ],
+    "hint": [
+      "把每套程序在最合適場地的得分寫在一起。",
+      "List what each routine can score on its best terrain."
+    ]
+  },
+  {
+    "id": "G5-9.4-P-02-d",
+    "parent": "G5-9.4-P-02",
+    "unit": "11.1",
+    "type": "practice",
+    "prompt": [
+      "樂觀係數取 0.65，即把 0.65 給每行最高分，其餘權重給最低分。應選哪套？",
+      "Use optimism 0.65. Give that weight to the row maximum and the remaining weight to its minimum. Which routine wins?"
+    ],
+    "hint": [
+      "同一套程序的兩個端點才可以配成一對。",
+      "Combine the two endpoints of the same routine."
+    ]
+  },
+  {
+    "id": "G5-9.4-P-02-e",
+    "parent": "G5-9.4-P-02",
+    "unit": "11.1",
+    "type": "practice",
+    "prompt": [
+      "列出完整後悔值表，找出最大後悔值最小的程序。它和保障得分的選擇是否相同？",
+      "Build the full regret table and minimise the largest regret. Does this select the same routine as protecting the score floor?"
+    ],
+    "hint": [
+      "逐欄找最佳表現，然後逐行找最大的落差。",
+      "Find the benchmark in each column and the largest gap in each row."
+    ]
+  },
+  {
+    "id": "G5-9.4-P-03",
+    "parent": null,
+    "unit": "11.1",
+    "type": "practice",
+    "prompt": [
+      "學校音樂會只能租一套音響。觀眾多或少時，模擬淨得分依次為大型 A(28,−12) 及小型 B(14,2)。分數越高越好。主辦方要在得知出席率之前作決定。",
+      "A school concert must rent one sound system before attendance is known. Simulated net points for large and small audiences respectively are A(28,−12) for the large system and B(14,2) for the small one. Higher is better."
+    ],
+    "hint": [
+      "出席率是未知狀態，音響才是可以選擇的方案。",
+      "Attendance is the uncertain state. The system is the decision."
+    ]
+  },
+  {
+    "id": "G5-9.4-P-03-a",
+    "parent": "G5-9.4-P-03",
+    "unit": "11.1",
+    "type": "practice",
+    "prompt": [
+      "若人多的概率為 0.70、人少為 0.30，兩套音響的期望淨分是多少？按期望選哪一套？",
+      "At probabilities 0.70 for a large and 0.30 for a small audience, find both expected scores and choose by expectation."
+    ],
+    "hint": [
+      "人少時的負數會扣減總分。",
+      "A negative score for low attendance reduces the total."
+    ]
+  },
+  {
+    "id": "G5-9.4-P-03-b",
+    "parent": "G5-9.4-P-03",
+    "unit": "11.1",
+    "type": "practice",
+    "prompt": [
+      "把人多的概率改為 $p$。哪一對概率使期望淨分相同？在平手點左右，各選哪套？",
+      "Let $p$ be the probability of a large audience. Which probability pair makes expected scores equal? Choose on either side of the tie."
+    ],
+    "hint": [
+      "兩個概率相加等於一。把兩條期望線畫在同一組坐標軸上。",
+      "The probabilities sum to one. Plot both expectation lines on the same axes."
+    ]
+  },
+  {
+    "id": "G5-9.4-P-03-c",
+    "parent": "G5-9.4-P-03",
+    "unit": "11.1",
+    "type": "open",
+    "prompt": [
+      "若主辦方只能承受最多 5 分損失，你會採用甚麼準則？再提出另一種可辯護的準則，算出兩者的建議並解釋分歧。",
+      "Organisers can tolerate a loss of at most 5 points. Which rule would you use? Give another defensible rule, calculate both recommendations and explain any differences."
+    ],
+    "hint": [
+      "先說清楚損失上限是硬限制，還是可以用其他好處補償的偏好。",
+      "State whether the loss limit is binding or a preference that other benefits can offset."
+    ]
+  },
+  {
+    "id": "G5-9.4-P-04",
+    "parent": null,
+    "unit": "11.1",
+    "type": "practice",
+    "prompt": [
+      "三個科學工作坊在初學者多、程度平均、熟手多三種模擬班別下，各得 A(8,19,3)、B(7,14,9)、C(9,9,9) 點學習淨分。班別概率未知，只可開一班。分數越高越好。每小題列出所有分值、最佳選擇及平手。",
+      "Three science workshops score A(8,19,3), B(7,14,9) and C(9,9,9) net learning points for simulated groups of mainly beginners, mixed levels and mainly experienced pupils. Class probabilities are unknown. Offer one workshop. Higher is better. Give all scores, winners and ties."
+    ],
+    "hint": [
+      "留意同一方案在不同班別下的波動，也要檢查不同方案會否同分。",
+      "Track variation across groups and check for tied scores between workshops."
+    ]
+  },
+  {
+    "id": "G5-9.4-P-04-a",
+    "parent": "G5-9.4-P-04",
+    "unit": "11.1",
+    "type": "practice",
+    "prompt": [
+      "用拉普拉斯準則求等權平均並選擇。",
+      "Compute the equally weighted Laplace averages and choose."
+    ],
+    "hint": [
+      "不要把先列出的方案自動當作平手勝者。",
+      "Do not use list order to break a tie."
+    ]
+  },
+  {
+    "id": "G5-9.4-P-04-b",
+    "parent": "G5-9.4-P-04",
+    "unit": "11.1",
+    "type": "practice",
+    "prompt": [
+      "用最大最小值準則選出底線最高的工作坊。",
+      "Choose the workshop with the highest floor by maximin."
+    ],
+    "hint": [
+      "檢查每行能否在三種班別都達到同一底線。",
+      "Can each row sustain the same floor across all groups?"
+    ]
+  },
+  {
+    "id": "G5-9.4-P-04-c",
+    "parent": "G5-9.4-P-04",
+    "unit": "11.1",
+    "type": "practice",
+    "prompt": [
+      "若用最大最大值準則，哪個工作坊的最高可能分數最大？",
+      "Under maximax, which workshop has the greatest attainable score?"
+    ],
+    "hint": [
+      "只在這一小題忽略同一行其餘分數。",
+      "For this part retain only the largest score per row."
+    ]
+  },
+  {
+    "id": "G5-9.4-P-04-d",
+    "parent": "G5-9.4-P-04",
+    "unit": "11.1",
+    "type": "practice",
+    "prompt": [
+      "把權重 0.55 給行內最高分、0.45 給最低分。按這個樂觀係數應選誰？",
+      "Give 0.55 to the row maximum and 0.45 to its minimum. Choose under this optimism coefficient."
+    ],
+    "hint": [
+      "用固定分數那一行檢查權重有否加錯。",
+      "Use the constant row to check your weights."
+    ]
+  },
+  {
+    "id": "G5-9.4-P-04-e",
+    "parent": "G5-9.4-P-04",
+    "unit": "11.1",
+    "type": "practice",
+    "prompt": [
+      "把每種班別各自最佳的得分列出，建後悔值表，再按最小最大後悔值準則選擇。",
+      "List the best score for each group, construct the regret table and choose by minimax regret."
+    ],
+    "hint": [
+      "每個班別至少要出現一個零後悔值。",
+      "Each group must contain at least one zero regret."
+    ]
+  },
+  {
+    "id": "G5-9.4-P-05",
+    "parent": null,
+    "unit": "11.1",
+    "type": "practice",
+    "prompt": [
+      "校慶義賣只能保留一個攤位。巴士臨時站可能離攤位近、中等或遠，未有概率。按此順序，模擬淨分為 A 冷飲 (32,12,−10)、B 雨具 (6,15,−14)、C 書籤 (7,8,8)。分數越高越好。為每一準則交各攤分值及全部最佳決定。",
+      "Keep one fundraiser stall. The temporary bus stop may be near, at an intermediate distance or far away, with unknown probabilities. In order the simulated net scores are A drinks (32,12,−10), B rain gear (6,15,−14) and C bookmarks (7,8,8). Higher is better. Give each score and all winners for every rule."
+    ],
+    "hint": [
+      "把兩個虧損抄成帶負號的數，再檢查有沒有一個較穩定的攤位。",
+      "Keep the signs on the two losses. Check whether one stall is more stable."
+    ]
+  },
+  {
+    "id": "G5-9.4-P-05-a",
+    "parent": "G5-9.4-P-05",
+    "unit": "11.1",
+    "type": "practice",
+    "prompt": [
+      "用拉普拉斯準則比較各攤的等權平均淨分。",
+      "Compare the stalls by the Laplace equally weighted average."
+    ],
+    "hint": [
+      "先保留分數形式，避免過早四捨五入。",
+      "Keep fractions until the final comparison."
+    ]
+  },
+  {
+    "id": "G5-9.4-P-05-b",
+    "parent": "G5-9.4-P-05",
+    "unit": "11.1",
+    "type": "practice",
+    "prompt": [
+      "用最大最小值準則，想保住最差一天的分數，應留哪攤？",
+      "Use maximin. Which stall best protects the score on the worst day?"
+    ],
+    "hint": [
+      "數線上位置越靠右，淨分越高。",
+      "Farther right on the number line means a better score."
+    ]
+  },
+  {
+    "id": "G5-9.4-P-05-c",
+    "parent": "G5-9.4-P-05",
+    "unit": "11.1",
+    "type": "practice",
+    "prompt": [
+      "若只看最高可得淨分，按最大最大值準則應留哪攤？",
+      "Using maximax, choose by the highest attainable net score."
+    ],
+    "hint": [
+      "比較三攤各自最有利的位置，不必是同一位置。",
+      "Compare each stall at its best distance. The distances may differ."
+    ]
+  },
+  {
+    "id": "G5-9.4-P-05-d",
+    "parent": "G5-9.4-P-05",
+    "unit": "11.1",
+    "type": "practice",
+    "prompt": [
+      "樂觀係數為 0.45，把 0.45 給最高分、0.55 給最低分。列出加權式及選擇。",
+      "Use optimism 0.45, with 0.45 on the maximum and 0.55 on the minimum. Show each weighted sum and choose."
+    ],
+    "hint": [
+      "負分乘正權重仍是負分。",
+      "A positive weight preserves a negative sign."
+    ]
+  },
+  {
+    "id": "G5-9.4-P-05-e",
+    "parent": "G5-9.4-P-05",
+    "unit": "11.1",
+    "type": "practice",
+    "prompt": [
+      "列完整後悔值表，最小化最大後悔值。解釋有虧損的攤位在這個準則下是否必定落選。",
+      "Tabulate regrets, minimise the maximum regret and explain whether a stall with a loss must be rejected by this criterion."
+    ],
+    "hint": [
+      "一欄有正有負，計算落差時先加括號。",
+      "Use parentheses for differences in a column with mixed signs."
+    ]
+  },
+  {
+    "id": "G5-9.4-P-06",
+    "parent": null,
+    "unit": "11.1",
+    "type": "open",
+    "prompt": [
+      "校園電台只直播一場辯論。各場的兩隊、僅一隊或沒有隊伍曾入四強時，按此順序，三場的模擬預測收聽人數以百人計，分別為 A(12.5,8,6.5)、B(12,10,5)、C(15.5,7.5,3)。概率未知。先對每場分別按三項準則列數值及全部最佳者。最後選定一場給台長，說明想保障甚麼，並舉例解釋何種目標會改變推薦。",
+      "The school station will broadcast one debate. For each debate either two, one or neither team has reached a semifinal before. In that order synthetic audience forecasts in hundreds are A(12.5,8,6.5), B(12,10,5) and C(15.5,7.5,3). Probabilities are unknown. Score each debate and list all winners under each of three rules. Recommend one debate to the director, name the goal it protects and explain what change of goal could reverse your choice."
+    ],
+    "hint": [
+      "保持百人這個單位，最後才換算成人。若同分，說明下一個可採用的判斷條件。",
+      "Keep hundreds as the unit until the end. State a secondary rule in case of a tie."
+    ]
+  },
+  {
+    "id": "G5-9.4-P-06-a",
+    "parent": "G5-9.4-P-06",
+    "unit": "11.1",
+    "type": "practice",
+    "prompt": [
+      "拉普拉斯準則把三種入圍情況視作等權。最大平均收聽量是多少？誰達到？",
+      "Treat the three semifinal situations as equally weighted under Laplace. What is the largest average audience and who attains it?"
+    ],
+    "hint": [
+      "比較總和可以在除法前找出平手。",
+      "Use row totals to detect ties before dividing."
+    ]
+  },
+  {
+    "id": "G5-9.4-P-06-b",
+    "parent": "G5-9.4-P-06",
+    "unit": "11.1",
+    "type": "practice",
+    "prompt": [
+      "按最大最小值準則，哪場最差時仍可吸引最多人？",
+      "Using maximin, which debate keeps the most listeners in its worst case?"
+    ],
+    "hint": [
+      "每場節目先保留預測下限。",
+      "Start with the lower forecast for each debate."
+    ]
+  },
+  {
+    "id": "G5-9.4-P-06-c",
+    "parent": "G5-9.4-P-06",
+    "unit": "11.1",
+    "type": "practice",
+    "prompt": [
+      "按最大最大值準則，哪場有最大的收聽潛力？",
+      "Which debate has the largest potential audience under maximax?"
+    ],
+    "hint": [
+      "找每一場最高的預測，檢查單位。",
+      "Find each peak forecast and check its units."
+    ]
+  },
+  {
+    "id": "G5-9.4-P-07",
+    "parent": null,
+    "unit": "11.1",
+    "type": "practice",
+    "prompt": [
+      "校慶限量襟章每枚售 20 點。一次只可選一張訂單，訂 4、8、12、16、20 枚，按整張訂單每枚分別收 17、16、15、14、13 點。模擬需求為 6、10、14、18 枚，概率依次為 0.20、0.35、0.30、0.15。每枚餘貨回收 7 點，每少供應一枚扣 3 點，不補貨。先列出五乘四淨分表，越高越好。各題列五個數值和所有最佳訂量。",
+      "Festival pins sell for 20 credits each. Choose one order of 4, 8, 12, 16 or 20 pins. The corresponding cost per pin applies to the entire order and equals 17, 16, 15, 14 or 13 credits. Simulated demand is 6, 10, 14 or 18 with probabilities 0.20, 0.35, 0.30 and 0.15. Recover 7 per leftover pin and lose 3 per unit of unmet demand. No restocking is possible. First construct the five-by-four net score table. Higher is better. Give five values and all optimal quantities for each part."
+    ],
+    "hint": [
+      "畫一個貨架，先填已售數，再數剩餘位置及等不到貨的人。成本按訂量計。",
+      "Sketch a shelf. Fill it with sold units, then count leftovers and unmet requests. Pay for the quantity ordered."
+    ]
+  },
+  {
+    "id": "G5-9.4-P-07-a",
+    "parent": "G5-9.4-P-07",
+    "unit": "11.1",
+    "type": "practice",
+    "prompt": [
+      "用題給概率求各訂量的期望淨分並選擇。手算一格缺貨、一格剩貨，再用 Python 核查全表。",
+      "Use the stated probabilities to compare expected net scores. Calculate a shortage cell and a surplus cell by hand and check the entire table with Python."
+    ],
+    "hint": [
+      "把每個訂量的四格與同一組需求概率配對。",
+      "Pair the four entries of every order with the same demand probabilities."
+    ]
+  },
+  {
+    "id": "G5-9.4-P-07-b",
+    "parent": "G5-9.4-P-07",
+    "unit": "11.1",
+    "type": "practice",
+    "prompt": [
+      "改用拉普拉斯準則，把四種需求等權，結果有沒有變？",
+      "Switch to Laplace with four equal weights. Does the choice change?"
+    ],
+    "hint": [
+      "保留原來的淨分表，只改權重。",
+      "Change only the weights and keep the score table."
+    ]
+  },
+  {
+    "id": "G5-9.4-P-07-c",
+    "parent": "G5-9.4-P-07",
+    "unit": "11.1",
+    "type": "practice",
+    "prompt": [
+      "最大最小值準則能保障的最高底線是多少？選哪個訂量？",
+      "What is the highest guaranteed floor under maximin and which orders achieve it?"
+    ],
+    "hint": [
+      "逐行找最小值，留意正負。",
+      "Find the minimum per row, keeping signs."
+    ]
+  },
+  {
+    "id": "G5-9.4-P-07-d",
+    "parent": "G5-9.4-P-07",
+    "unit": "11.1",
+    "type": "practice",
+    "prompt": [
+      "按最大最大值準則，最高可能淨分是多少？哪種訂量可達到？",
+      "What is the best possible score under maximax and which orders reach it?"
+    ],
+    "hint": [
+      "最高銷量不一定對應最高淨分，要扣全單成本。",
+      "Deduct the full purchase cost. More sales alone need not give a better score."
+    ]
+  },
+  {
+    "id": "G5-9.4-P-07-e",
+    "parent": "G5-9.4-P-07",
+    "unit": "11.1",
+    "type": "practice",
+    "prompt": [
+      "列出各需求下的最高淨分及後悔值表，再按最小最大後悔值決定訂量。",
+      "Show the best score for each demand and the regret matrix. Decide by minimax regret."
+    ],
+    "hint": [
+      "把後悔值表每一欄最少有一格為零當作自查。",
+      "Check that each regret column contains at least one zero."
+    ]
+  },
+  {
+    "id": "G5-9.4-J-01",
+    "parent": null,
+    "unit": "11.1",
+    "type": "comprehensive",
+    "prompt": [
+      "拼圖展的作品有 5% 暗藏拼合錯位。模擬掃描對錯位件報警的概率為 0.90，對合格件不報警的概率也是 0.90。報警便退件。誤退一件損失 $c_1$，放過一件錯位作品損失 $c_2$，掃描一件合格作品另有設計曝光成本 $c_3$，三者非負。無其他費用。不掃一律收件。何時應全掃？建成本模型並和限額抽掃比較。以 (2,9,0.2) 點為基準，在平均每件曝光成本不超過 0.10 點時，求與作品無關的最佳掃描概率。比較錯位率改變及平手，交雙語報告和可重跑的核查。",
+      "In a simulated puzzle show 5% of entries have a hidden alignment flaw. The scanner flags a flawed entry with probability 0.90 and clears a sound entry with probability 0.90. Reject flagged items. A false rejection costs $c_1$, a missed flaw costs $c_2$ and scanning a sound entry adds a design exposure cost $c_3$. Costs are nonnegative. There are no other fees. An unscanned entry passes. When should all be scanned? Compare a cost model with capped random screening. At (2,9,0.2) credits and a mean exposure cost of at most 0.10 per entry, find the best scan probability independent of the entry. Examine other flaw rates and ties. Supply a bilingual report and rerunnable checks."
+    ],
+    "hint": [
+      "從 200 件作品的機率表開始。檢查曝光成本應落在哪些格子，包括沒有報警的情況。",
+      "Start with a probability table scaled to 200 entries. Locate every cell incurring exposure, including cases without alerts."
+    ]
+  },
+  {
+    "id": "G5-9.4-J-02",
+    "parent": null,
+    "unit": "11.1",
+    "type": "comprehensive",
+    "prompt": [
+      "校園樂團成員轉任校友導師後，哪種安排較能支持他們繼續排練？個人儲備與共享保障可按比例混合。連續三年，每年年末有 10 節練習室時數可供分配，固定比例 $x$ 存入個人戶，餘額交入互助池。每年入帳前，個人舊結餘按同一年度增幅 0 或 10% 增加，兩個三年情境等可能。轉任後不再增值。互助池每年發 $8(1-x)$ 節，不可結轉，個人儲備可補足每年 10 節需求，未用者期末失效。導師任期 3、4、5 年的模擬概率為 (0.2,0.4,0.4)，與增幅獨立。可分割時數。比較全個人與全互助，求最大期望服務總時數的比例，再加入任何情境三年內至少能使用 28 節的要求。列出制度限制，交雙語報告及重跑資料。",
+      "How can a school orchestra support alumni after they become mentors? Blend individual reserves and pooled benefits. At each of three year ends split 10 rehearsal slots, depositing a fixed fraction $x$ individually and pooling the rest. Before each deposit the existing individual balance grows at the same rate for all three years, either 0 or 10% with equal probability. Growth stops when mentoring begins. Each mentoring year the pool grants $8(1-x)$ slots without carryover. Individual reserves top up annual demand of 10 slots. Any balance expires after mentoring. Simulated durations of 3, 4 and 5 years have probabilities (0.2,0.4,0.4) independent of growth. Slots are divisible. Compare both pure systems and maximise expected total slots used. Then require at least 28 slots in the first three mentoring years in every case. Discuss system limitations and submit a bilingual report with rerunnable data."
+    ],
+    "hint": [
+      "先用一條時間線分開累積與使用兩個階段。把最短任期畫在最前面，看看甚麼時候有剩餘時數。",
+      "Separate accumulation and use on a timeline. Draw the shortest duration first and look for expiring slots."
+    ]
+  },
+  {
+    "id": "G5-9.4-J-03",
+    "parent": null,
+    "unit": "11.1",
+    "type": "comprehensive",
+    "prompt": [
+      "校際聯會每年有 110 點模擬開支，平年收入 102，低年收入 92，低年概率 0.30。沒有期初結餘。全年方案須先決定。減少一次工作坊、展覽或包裝服務可分別節省 4、7、3 點，並損失 6、12、2 點服務分。多辦一輪義賣可淨增收入 5 點，消耗 7 點服務分。四項次數各可取 0、1 或 2。列關鍵變量，先使期望收支不虧，再比較每年都不虧的方案。兩者均先令服務損失最小，同分再令籌得及省下的總點數最少。試改低年收入或概率。連續兩年低年會怎樣？交雙語政策建議、數據及核查程式。",
+      "A simulated student federation spends 110 credits annually. Receipts are 102 in a regular year and 92 in a lean year, with lean probability 0.30 and no opening balance. Decide before revenue is known. Cutting one workshop, exhibition or packing service saves 4, 7 or 3 credits and loses 6, 12 or 2 service points respectively. One extra fair brings in 5 net credits and consumes 7 service points. Choose 0, 1 or 2 of each of the four actions. Name key variables. Compare balancing the budget in expectation with balancing in every year. In each model minimise service loss, then minimise total credits raised or saved among ties. Vary lean receipts or probability. What would two consecutive lean years imply? Submit bilingual policy advice, data and checking code."
+    ],
+    "hint": [
+      "把預算點和服務分放在不同欄。用同一組決定代入兩個年份，檢查赤字能否為正。",
+      "Keep budget credits separate from service points. Evaluate the same decisions under both states and check for a positive deficit."
+    ]
+  },
+  {
+    "id": "G5-9.4-J-04",
+    "parent": null,
+    "unit": "11.1",
+    "type": "comprehensive",
+    "prompt": [
+      "重訪第 9.3 節第 6 題校園藝術節的影音社。這次換了舞台合約，模擬演出受歡迎的概率仍是 0.25，演出成功得 80 點，失敗損失 20 點，不演得 0 點。試演費 8 點，不論公演與否都不退。成功時收到好評的概率為 0.90，失敗時收到差評的概率為 0.80。試演只帶來資訊。比較立即決定與先試演再決定，求長期平均淨分最大的完整策略、最高可付試演費和成功率改變時的選擇。交雙語報告和可重跑的樹及核查。",
+      "Revisit the audiovisual club at a school arts festival from Section 9.3 Problem 6. Under a new simulated stage contract, success still has probability 0.25. Staging earns 80 points for success or loses 20 for failure. Cancelling earns zero. A preview costs 8 points even if the show is cancelled. A success receives a good review with probability 0.90. A failure receives a poor review with probability 0.80. The preview supplies information only. Compare immediate commitment with a preview followed by a decision. Find a complete policy maximising long-run mean net points, the most worth paying for a preview and changes with the prior. Submit a bilingual report with a reproducible tree and checks."
+    ],
+    "hint": [
+      "分清「成功時有好評」和「有好評時會成功」。先在四個聯合格子放概率，再考慮收費時點。",
+      "Distinguish good reviews given success from success given good reviews. Fill four joint cells first and locate the fee in time."
+    ]
+  },
+  {
+    "id": "G5-9.4-J-05",
+    "parent": null,
+    "unit": "11.1",
+    "type": "comprehensive",
+    "prompt": [
+      "虛構的校際作品交流平台邀請美術社參加。可不加入 A、只讀 B 或上載 C。按此順序，模擬每週用時為 (0,1,3) 小時，私隱負擔 (0,1,4) 點。互動多時每週學習收益為 (0,6,14)，互動少時為 (0,3,2)，互動多的估計概率為 0.70。用時每小時扣 1 點，每點私隱負擔扣 $w$ 點，先取 $w=1$。列出判斷條件及變量，比較期望淨分與最壞情況建議，再檢查私隱負擔上限為 2 的影響。找出權重或概率改變時的選擇界線，提出可能遺漏的因素。交雙語報告及可重跑資料，不使用真實帳戶。",
+      "A fictional interschool portfolio network invites the art club. Choose A stay out, B read only or C upload. In order the simulated weekly hours are (0,1,3) and privacy burdens (0,1,4) points. Weekly learning gains are (0,6,14) with high engagement and (0,3,2) otherwise. The probability of high engagement is estimated at 0.70. Subtract one point per hour and $w$ points per privacy unit, starting at $w=1$. List criteria and variables. Compare expected net score and the worst-case recommendation. Test a hard cap of 2 privacy units. Find decision boundaries as weights or probabilities change and identify omitted factors. Submit a bilingual report with rerunnable data. Use no real accounts."
+    ],
+    "hint": [
+      "先列出哪一項是收益、哪一項是成本，再決定哪些限制不能靠高分抵銷。",
+      "Identify benefits and costs. Then decide which restrictions cannot be offset by high scores."
+    ]
+  }
+]
