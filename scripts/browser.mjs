@@ -38,7 +38,24 @@ const page=await browser.newPage({viewport:{width:1366,height:870}})
 page.setDefaultTimeout(12000)
 page.on('pageerror',e=>{console.error('Page:',String(e));process.exitCode=1})
 page.on('console',m=>{if(m.type()==='error')console.log(m.text().slice(0,200))})
-const go=async u=>{const r=await page.goto(origin+u);assert(r.ok(),String(r.status())+u)}
+// A temporary error document can overflow on mobile. Check HTTP status before
+// measuring the lesson, and only retry transient responses on the live site.
+const loadPage=async (url,request=()=>page.goto(url))=>{
+ for(let attempt=0;;attempt++){
+  const r=await request()
+  if(r?.ok())return r
+  const code=r?.status()
+  if(!process.env.PUBLIC_URL||attempt>=3||![429,502,503,504].includes(code))
+   assert.fail('HTTP '+code+' for '+url)
+  const after=r.headers()['retry-after']
+  const wait=Number(after)||Math.ceil((Date.parse(after)-Date.now())/1000)||0
+  const seconds=Math.max(3*2**attempt,wait)
+  console.warn('HTTP',code,url,'retry in',seconds,'s')
+  await new Promise(resolve=>setTimeout(resolve,1000*seconds))
+ }
+}
+const go=u=>loadPage(origin+u)
+const getPublicFile=url=>loadPage(url,()=>page.request.get(url))
 const snap=async name=>{if(out)await page.screenshot({path:out+'/'+name+'.png'})}
 const check=async()=>assert(await page.evaluate(()=>document.body.scrollWidth<=innerWidth+1),page.url())
 const tab=m=>page.click('[data-mode='+m+']')
@@ -173,7 +190,7 @@ if(process.env.FULL){
    }
   }
  }
- const release=await (await page.request.get(origin+'release.json')).json()
+ const release=await (await getPublicFile(origin+'release.json')).json()
  const units=release.lessons.filter(x=>x.id.startsWith('foundation-'))
  assert(units.length>0)
  const labs=new Map()
@@ -248,7 +265,7 @@ if(process.env.FULL){
  const covered=new Set()
  for(const link of sections){
   const prefix=new URL(link).searchParams.get('q')
-  await page.goto(link)
+  await loadPage(link)
   await page.waitForSelector('.item:visible')
   const got=await page.locator('.item:visible').evaluateAll(links=>links.map(a=>a.href))
   assert(got.length>0&&got.every(u=>u.includes('/practice/'+prefix)),link)
@@ -289,7 +306,8 @@ if(process.env.FULL){
    ...Object.fromEntries(Object.entries(heldPairs).map(([key,pairs])=>[key,pairs.length]))}
  const remaining=new Set(Object.keys(heldCounts))
  for(const href of paths){
-  await page.goto(href)
+  await loadPage(href)
+  assert.equal(await page.locator('#bank').count(),1,href)
   const key=new URL(href).pathname.split('/').at(-2)
   if(key==='G5-2.3-J-04'){
    const nested=key+'-a.ii'
@@ -367,7 +385,7 @@ if(process.env.FULL){
    const btn=page.locator('[data-practice-notebook][download]')
    const target=await btn.evaluate(el=>el.href)
    assert.equal(target,origin+'foundation/practice/'+key+'.ipynb')
-   const data=await page.request.get(target)
+   const data=await getPublicFile(target)
    assert(data.ok())
    const doc=await data.json()
    assert.equal(doc.metadata.modeling.exercise,key)
