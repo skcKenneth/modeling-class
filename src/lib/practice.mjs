@@ -39,6 +39,30 @@ const reservedRows={
  'G5-3.2-P-02':[0,3,2]
 }
 function splitObservations(t){
+ if(t.id==='G5-6.3-J-01'){
+   // Cases 3–5 reserve different numbers of readings. Keep the explanatory inputs.
+   const held=[]
+   const prompt=t.prompt.map((line,i)=>{
+     const sep=i?', ':'、'
+     const replaceTail=(values,n)=>{
+       const original=values.join(sep)
+       if(line.split(original).length!==2)throw Error('Check regression readings '+t.id)
+       line=line.replace(original,values.slice(0,-n).concat(Array(n).fill('?')).join(sep))
+       return values.slice(-n)
+     }
+     const [rate]=replaceTail([120,79,68,60,58],1)
+     const [wax6,wax7]=replaceTail([1,3,6,13,21,35],2)
+     const [crew]=replaceTail(['(298,300,302)','(275,277,279)','(253,255,257)','(235,239,240)'],1)
+     held.push(['③ M=125 → '+rate+' / min','④ 6 cm → '+wax6+' × 10 cm³','④ 7 cm → '+wax7+' × 10 cm³','⑤ n=8 → '+crew+' s'])
+     return line
+   })
+   if(held[0].join()!==held[1].join())throw Error('Inconsistent test sets '+t.id)
+   const checkObservation=[
+     '先寫下兩個模型對每案的預測。蠟模數值要乘 10 換成立方厘米，划艇用三次時間的中位數。每案分開比較平均絕對誤差。',
+     'Record predictions from both models first. Multiply wax yields by ten for cubic centimetres and take the median of the three rowing times. Compare mean absolute errors within each case.'
+   ]
+   return {...t,prompt,holdout:held[0],checkObservation}
+ }
  if(t.id==='J-10.T-Q01'){
    // Each round records the beam action followed by the screen action.
    const round=/[WN][CS]/g

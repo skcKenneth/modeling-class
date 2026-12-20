@@ -303,7 +303,7 @@ if(process.env.FULL){
    'G5-4.4-J-02':['(2024,36)','(2025,38)','(2026,39)']
  }
  const heldCounts={'G5-2.1-P-12':1,'G5-2.1-P-17':3,'G5-2.3-P-07':2,'G5-2.3-P-09':4,'G5-2.4-P-02':3,'G5-2.5-J-01':2,'G5-3.1-P-05':2,'G5-3.2-P-02':3,'J-10.T-Q01':4,
-   ...Object.fromEntries(Object.entries(heldPairs).map(([key,pairs])=>[key,pairs.length]))}
+   'G5-6.3-J-01':4,...Object.fromEntries(Object.entries(heldPairs).map(([key,pairs])=>[key,pairs.length]))}
  const remaining=new Set(Object.keys(heldCounts))
  for(const href of paths){
   await loadPage(href)
@@ -349,6 +349,12 @@ if(process.env.FULL){
      assert(!/[WN][CS]/.test(visible))
      assert((await held.textContent()).includes('Count action matches and score matches separately'))
    }
+    if(key==='G5-6.3-J-01'){
+      assert.deepEqual(actual.split('　'),['③ M=125 → 58 / min','④ 6 cm → 21 × 10 cm³','④ 7 cm → 35 × 10 cm³','⑤ n=8 → (235,239,240) s'])
+      for(const text of ['68、60、?','68, 60, ?','6、13、?、?','6, 13, ?, ?','(253,255,257)、?','(253,255,257), ?'])assert(visible.includes(text),text)
+      for(const text of ['60、58','60, 58','21、35','21, 35','(235,239,240)'])assert(!visible.includes(text),text)
+      assert((await held.textContent()).includes('within each case'))
+    }
    if(key==='G5-3.2-P-02'){
      assert.equal(actual,'(5,16.8)　(40,5.105)　(2.25,7.84)')
      for(const mark of ['(5,?)','(40,?)','(2.25,?)','(7,19)','(75,9.23)','(4,11.5)']){

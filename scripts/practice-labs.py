@@ -75,7 +75,7 @@ def build(uid, unit, heading, title, write_lesson):
 
     write_lesson(md, code)
     # Keep the independent task usable after extracting the notebook by itself.
-    if uid.startswith('G5-5.'):
+    if uid.startswith(('G5-5.', 'G5-6.')):
         section = uid.split('-')[1]
         bank = ROOT / 'src/data/practice' / f'G-{section}.json'
         rows = json.loads(bank.read_text(encoding='utf-8'))
@@ -3697,7 +3697,179 @@ def compare_plans(weights,fee,seed):
                "Submit three search ranges, the full comparison, ties and the effect of grouping assumptions. Include code, plots and a paper.")
 
 
+def twozones(md, code):
+    md("intro", "午膳時，兩個活動室的人可以互相轉房。甲有 60 人，乙有 20 人。兩位老師同時按自己房內的人數安排轉房，結果和先後計算一樣嗎？",
+       "At lunch, pupils can switch between two rooms. A begins with 60 and B with 20. Both teachers decide on transfers at the same instant. Is that the same as updating one room first?")
+    md("hook", "每輪甲有一半人轉到乙，乙有四分之一轉到甲。先在紙上寫出兩條箭嘴的人數，再預測下一輪各房人數。",
+       "Half of A and a quarter of B switch each round. Write a number beside each arrow and predict both next counts.",
+       "## 1　在箭嘴填數 · Label each flow")
+    code('prediction','''my_guess = ""''')
+    md("explore", "back 是由乙轉到甲的百分比，試 25、0、50。把比例看作每人轉房的概率，所以下面追蹤平均人數，結果可以有小數。",
+       "Try 25, 0 and 50 for back, the percentage returning from B to A. Interpret each rate as an individual switching probability. We track expected counts, so fractional values are possible.",
+       "## 2　用舊數計算 · Use the old counts")
+    code('inputs','''back = 25
+if not 0 <= back <= 100:
+    raise ValueError("百分比須在 0 至 100 之間。Use a percentage from 0 to 100.")
+a,b = 60,20
+p,q = 0.5,back/100
+ab,ba = p*a,q*b
+print(ab,ba)
+print(a-ab+ba,b-ba+ab)''')
+    md("theory", "先從舊狀態計算兩條流量，再同時更新。每輪結束後，append 把新數對加在紀錄最後。",
+       "Compute both flows from the old state, then update together. At the end of each round append adds the new pair to the log.",
+       "## 3　追蹤八輪 · Trace eight rounds")
+    code('model','''pairs = [(a,b)]
+for k in range(8):
+    ab,ba = p*a,q*b
+    a,b = a-ab+ba,b-ba+ab
+    pairs.append((a,b))
+print(pairs[:3])''')
+    md("proof", "甲流走的人剛好是乙收到的人，兩式相加就會抵消。若兩條箭嘴同樣粗，便有 $pa=qb$。代入 $b=80-a$ 可求平衡位置。",
+       "Every departure from one room is an arrival at the other. Adding the updates cancels both flows. At balance $pa=qb$. Substitute $b=80-a$ to find the equilibrium.",
+       "## 4　轉房與守恆 · Balance and conservation")
+    code('check','''assert all(abs(x+y-80)<1e-9 for x,y in pairs)
+balance = 80*q/(p+q)
+print(balance,pairs[-1][0])''')
+    md("example", "橫虛線表示甲的平衡人數。比較「兩房人數相同」和「兩條流量相同」。哪些設定讓兩句同時成立？",
+       "The dotted line marks equilibrium for A. Compare equal room counts with equal flows. Which settings make both true at equilibrium?",
+       "## 5　人數和流量 · Counts and flows")
+    code('plot-work','''fig,ax = plt.subplots(figsize=(7.4,3.7),dpi=125,layout="constrained")
+ax.plot([x for x,y in pairs],"o-",color=ink,label="Room A")
+ax.plot([y for x,y in pairs],"s--",color=accent,label="Room B")
+ax.axhline(balance,color="0.4",ls=":",label="A at balance")
+ax.set(xlabel="Round",ylabel="Expected pupils",xticks=range(9),ylim=(-4,84))
+ax.legend(frameon=False,loc="upper left",bbox_to_anchor=(1,1))
+plt.show()
+plt.close(fig)''')
+    md("exercise", "換成兩個水箱。標記每種顏色的來源，分開更新，再把各色加起來。檢查只改一條回流比例的情況。",
+       "Move to two tanks. Track each original colour separately before combining totals. Examine the effect of changing only the return rate.",
+       "## 6　兩色示蹤 · Trace two colours")
+    code('trial-work','''def next_pair(amounts,forward,reverse):
+    pass
+def track_colours(initial,minutes):
+    pass''')
+    fit_report(md, code, "G5-6.1-J-01", "6.1", "交兩個更新式、分鐘表和圖。逐色核對守恆，解釋長時間後顏色與總量的關係。",
+               "Supply both updates, a time table and a plot. Check conservation by colour and explain the long-run totals.")
+
+
+def twopaths(md, code):
+    md("intro", "校慶的字句燈箱有兩條獨立訊號線，但兩條線都要由同一個開關啟動。若把同一個開關畫兩遍，會改變成功機會嗎？",
+       "A sign has two independent signal lines. Both need the same switch. What goes wrong if we draw that switch twice?")
+    md("hook", "開關有八成機會正常。即使兩線永遠正常，整個系統有沒有可能九成時間成功？先寫上限。",
+       "The switch works with probability 0.8 per show. Even with perfect lines, can nine shows in ten succeed in expectation? Write an upper bound.",
+       "## 1　共同條件 · A shared component")
+    code('prediction','''my_guess = ""''')
+    md("explore", "shared 是十張開關票中代表正常的張數，試 8、6、10。兩條線各有七張正常票。各部分獨立抽取，product 列出所有有序三元組。",
+       "For the switch, try 8, 6 and 10 working tickets among ten. Each line has seven working tickets in ten. Draw independently for the three parts. product lists all ordered triples.",
+       "## 2　列出等可能結果 · Enumerate outcomes")
+    code('inputs','''shared = 8
+if type(shared) is not int or not 0 <= shared <= 10:
+    raise ValueError("正常票數須為 0 至 10 的整數。Use an integer between 0 and 10.")
+from itertools import product
+trials = list(product(range(10),repeat=3))
+single = sum(c<shared and a<7 for c,a,b in trials)
+double = sum(c<shared and (a<7 or b<7) for c,a,b in trials)
+print(single,double,len(trials))''')
+    md("theory", "兩線至少一條可用，反面就是兩條都失效。開關只抽一次。將這個模型和兩套各有獨立開關的完整裝置比較。",
+       "At least one line works unless both fail. Draw the shared switch only once. Compare this with two complete signs that have separate independent switches.",
+       "## 3　對照兩張接線圖 · Compare two wirings")
+    code('model','''p = shared/10
+one = p*0.7
+same = p*(1-0.3**2)
+separate = 1-(1-p*0.7)**2
+print(round(one,4),round(same,4),round(separate,4))''')
+    md("proof", "同一開關故障時，兩線都不能亮。因此成功概率最多為 p。兩套獨立裝置都失敗時才會全暗，這次可以把兩套的失敗概率相乘。展開兩式相減，獨立兩套的優勢為 $0.7^2p(1-p)$。用這個乘積計算，開關一定正常時差距正好為零。",
+       "With a shared switch, its failure stops both lines. Success is bounded by p. For separate independent signs darkness requires two complete failures, so their failure probabilities multiply. Expanding the difference gives an advantage of $0.7^2p(1-p)$ for separate signs. This product gives exactly zero for a perfect switch.",
+       "## 4　上限與乘法 · Bound and product")
+    code('check','''assert abs(one-single/1000)<1e-10
+assert abs(same-double/1000)<1e-10
+assert same <= p
+gap = 0.7**2*p*(1-p)
+assert abs((separate-same)-gap)<1e-10
+print(round(gap,4))''')
+    md("example", "橫虛線是共用開關的上限。改變票數，說明最後一柱何時能超過虛線。",
+       "The dashed line is the shared-switch bound. Vary the ticket counts and explain when the last bar can exceed it.",
+       "## 5　哪個上限適用？ · Which bound applies?")
+    code('plot-work','''fig,ax = plt.subplots(figsize=(7.4,3.7),dpi=125,layout="constrained")
+ax.bar(['One line','Shared switch','Two signs'],[one,same,separate],color=[ink,accent,ink],width=.6)
+ax.axhline(p,ls='--',color='0.25')
+ax.set(ylabel='Probability of success',ylim=(0,1.06))
+plt.show()
+plt.close(fig)''')
+    md("exercise", "換成兩個來源、兩塊屏幕和控制器。先畫線，指出哪些組內至少一件正常便夠，哪些組都不能缺。",
+       "For a controller, two sources and two screens, draw the connections. Identify the groups requiring at least one working member, and the groups needed together.",
+       "## 6　雙屏詩句 · Two poetry screens")
+    code('trial-work','''def show_ok(controller,sources,screens):
+    pass''')
+    fit_report(md, code, "G5-6.2-P-01", "6.2", "交接線圖、成功與失敗概率及獨立假設。檢查同時失效的說法能否和給定數據並存。",
+               "Submit wiring, success and failure probabilities and assumptions. Check whether simultaneous failures agree with the stated data.")
+
+
+def bendfit(md, code):
+    md("intro", "紙帶每多印一格，所需墨量可能增加。工房想用直線估計每批所需的墨，即使中間幾格的預測總是偏高。",
+       "Each extra printed square may need more ink. A workshop wants a straight line for ink use even if the middle sizes are always overestimated.")
+    md("hook", "把橫座標畫成 1 至 5。若兩端的真值都在直線上面，兩端的殘差應該是正還是負？",
+       "Mark 1 to 5 on a horizontal axis. If both end readings lie above the fitted line, what signs should their residuals have?",
+       "## 1　先定正負 · Predict the sign")
+    code('prediction','''my_guess = ""''')
+    md("explore", "bend 是離開中間格後的彎曲程度。試 2、0、`-1`。雙星號表示次方。先保留完整數值。",
+       "Try 2, 0 and `-1` for bend, which controls curvature away from the middle. A double asterisk denotes a power. Keep full precision.",
+       "## 2　建立模擬表 · Construct a table")
+    code('inputs','''bend = 2
+x = [1,2,3,4,5]
+y = [10+3*t+bend*(t-3)**2 for t in x]
+print(y)''')
+    md("theory", "先扣除各自平均，斜率是兩列離均差乘積的和除以橫座標離均差平方和。截距讓直線穿過平均點。逐點用觀測值減預測值。",
+       "Centre both lists. The slope divides the sum of products of centred values by the sum of squared centred inputs. The intercept puts the line through the means. Subtract each prediction from its reading.",
+       "## 3　估計直線 · Fit the line")
+    code('model','''mx,my = sum(x)/len(x),sum(y)/len(y)
+b = sum((t-mx)*(v-my) for t,v in zip(x,y))/sum((t-mx)**2 for t in x)
+a = my-b*mx
+fit = [a+b*t for t in x]
+errors = [v-w for v,w in zip(y,fit)]
+print(a,b)
+print(errors)''')
+    md("proof", "把 $y-\\bar y$ 寫成殘差和 $\\hat y-\\bar y$ 的和。平方會有交叉項。因為帶截距的最小二乘直線令殘差和與殘差乘 x 的和都為零，交叉項加起來也為零。",
+       "Split $y-\\bar y$ into the residual and $\\hat y-\\bar y$. Squaring produces a cross term. With an intercept, least squares makes both the residual sum and the sum of residuals times x vanish. The cross terms therefore sum to zero.",
+       "## 4　平方和如何拆開？ · Split the sums of squares")
+    code('check','''SSE = sum(e**2 for e in errors)
+SSR = sum((v-my)**2 for v in fit)
+SST = sum((v-my)**2 for v in y)
+assert abs(sum(errors))<1e-8
+assert abs(sum(t*e for t,e in zip(x,errors)))<1e-8
+assert abs(SST-SSE-SSR)<1e-8
+print(SSE,SSR,SST,SSR/SST)''')
+    md("example", "觀察兩端和中間。改動彎曲方向後，斜率有沒有變化？哪一張圖能揭露只看斜率看不到的規律？",
+       "Compare the middle and endpoints. Does reversing the bend change the slope? Which plot reveals a pattern the slope misses?",
+       "## 5　對照殘差 · Read the residuals")
+    code('plot-work','''fig,ax = plt.subplots(figsize=(7.4,3.7),dpi=125,layout="constrained")
+fig.set_size_inches(8,3.7)
+fig.clear()
+left,right = fig.subplots(1,2)
+left.scatter(x,y,color=ink,label='Ink')
+left.plot(x,fit,color=accent,label='Fitted')
+left.set(xlabel='Squares',ylabel='Ink (mL)',xticks=x)
+left.legend(frameon=False)
+right.axhline(0,ls=':',color='0.4')
+right.scatter(x,errors,color=ink)
+right.set(xlabel='Squares',ylabel='Residual (mL)',xticks=x)
+plt.show()
+plt.close(fig)''')
+    md("exercise", "改以塔高和塔高的立方作兩個候選橫座標。只更換輸入，不改質量。計算時保留截距，畫圖時標出新單位。",
+       "Fit using height, then cubed height. Keep the same masses and retain an intercept. Label the changed horizontal units.",
+       "## 6　塔高與質量 · Towers and mass")
+    code('trial-work','''height = [2,3,4,5,6,7,8,9]
+mass = [7,9,12,17,27,40,55,79]
+def fit_table(inputs,measurements):
+    pass''')
+    fit_report(md, code, "G5-6.3-P-02", "6.3", "交兩個模型的係數、平方和、決定係數和殘差圖。討論外推至 15 cm 的限制。",
+               "Submit coefficients, sums of squares, coefficients of determination and residual plots. Discuss the limits of extrapolation to 15 cm.")
+
+
 LABS = {
+    "G5-6.1-J-01": ("4.3", "兩邊都有人走，總數會變嗎？", "Both sides move. Does the total change?", twozones),
+    "G5-6.2-P-01": ("7.3", "多一條路徑，系統一定更可靠嗎？", "Does a second path always improve reliability?", twopaths),
+    "G5-6.3-P-02": ("8.2", "擬合直線後，殘差為何呈弧形？", "Why do the residuals of a straight line curve?", bendfit),
     "G5-5.5-P-03": ("7.4", "隊長圖下的面積量度甚麼？", "What does the area under a queue measure?", repairline),
     "G5-5.5-J-04": ("7.4", "多租一部值不值得？", "Should we reserve one more device?", booking),
     "G5-5.3-P-01": ("7.2", "相同機會，連續失訊也一樣嗎？", "Same chance, same runs of outages?", skytrace),

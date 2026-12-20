@@ -1,0 +1,58 @@
+[
+  {
+    "id": "G5-6.2-P-01",
+    "parent": null,
+    "unit": "7.3",
+    "type": "practice",
+    "prompt": [
+      "校園詩展每場十分鐘。控制器必須正常，兩個詩句來源至少一個正常，兩塊屏幕至少一塊正常。任一來源可接任一屏幕。模擬的全場可靠度依次為控制器 0.94、兩個來源 0.80 和 0.90、兩屏 0.85 和 0.80。先假設五件互相獨立，畫出連接關係，求全場成功及失敗的概率。列明其他假設。若兩個來源總是同時失效，還能保留這兩個來源的可靠度嗎？",
+      "A school poetry exhibit runs for ten minutes. It needs the controller, at least one of two poem sources and at least one of two screens. Each source can feed either screen. Simulated full-session reliabilities are 0.94 for the controller, 0.80 and 0.90 for the sources, and 0.85 and 0.80 for the screens. Assume mutual independence first. Sketch the connections and find the probabilities of session success and failure. State other assumptions. Could both source reliabilities stay as given if the two sources always failed together?"
+    ],
+    "hint": [
+      "在紙上圈出每組可以互相代替的部件。逐組說出整組失效需要發生甚麼，再看有多少個控制器。",
+      "Circle parts that can replace one another. For each circle describe what makes the entire group fail. Count the controllers."
+    ]
+  },
+  {
+    "id": "G5-6.2-P-02",
+    "parent": null,
+    "unit": "7.3",
+    "type": "practice",
+    "prompt": [
+      "校園集章卡印製站每場示範十分鐘。讀卡器和編排器都不可缺。還須有可用的按鍵、圖庫和印頭，每組各一個就夠。各組之間可任意配搭。模擬的全場可靠度為讀卡器 0.96、編排器 0.95、兩個按鍵 0.80 和 0.75、三個圖庫 0.70、0.80 和 0.90、兩個印頭 0.85 和 0.90。先設九件互相獨立。逐組算出可靠度，再求整站成功概率。列出假設。若只改善圖庫，即使圖庫永遠可用，整站能達到 90% 嗎？",
+      "A school stamp-card station demonstrates for ten minutes. It needs both a card reader and a layout unit. It also needs one working button, one image library and one print head. All combinations are compatible. Simulated session reliabilities are 0.96 for the reader, 0.95 for the layout unit, 0.80 and 0.75 for two buttons, 0.70, 0.80 and 0.90 for three libraries, and 0.85 and 0.90 for two heads. Assume all nine parts are mutually independent. Find each group reliability and overall success probability. State the assumptions. Could improving only the library group to perfect availability bring the station to 90%?"
+    ],
+    "hint": [
+      "用五格表示必經的五關。三個圖庫都不可用才失去圖像。最後的測試只改一格。",
+      "Draw five boxes for the five required stages. Images are lost only if all three libraries fail. Change just one box for the final test."
+    ]
+  },
+  {
+    "id": "G5-6.2-P-03",
+    "parent": null,
+    "unit": "7.3",
+    "type": "open",
+    "prompt": [
+      "校園攝影展的兩區各有一塊屏幕。一次十分鐘展示必須有正常的總開關和解碼器，還須有一個能供應兩區的相簿副本。模擬全場可靠度為總開關 0.97、解碼器 0.94、四個可替換副本 0.80、0.75、0.70、0.90，兩屏各 0.85。先設八件互相獨立。策展人接受一區能看，導賞員要求兩區同時能看。畫出兩套判準，分別求成功率及相差多少個百分點。哪個判準適合自由參觀，哪個適合分組導賞？指出假設和可以用來檢查假設的紀錄。",
+      "Each of two zones at a school photo show has a screen. A ten-minute session needs the master switch, decoder and one album copy that can serve both zones. Simulated session reliabilities are 0.97 for the switch, 0.94 for the decoder, 0.80, 0.75, 0.70 and 0.90 for four interchangeable copies, and 0.85 for each screen. Initially assume all eight parts are mutually independent. The curator accepts viewing in either zone. The guide needs both zones at once. Sketch both tests, calculate both success probabilities and their difference in percentage points. Which test fits drop-in visits and which fits split tours? State assumptions and suggest records for checking them."
+    ],
+    "hint": [
+      "先試左屏正常、右屏失效的情況。兩位負責人會否同樣記作成功？把這個情況和左右對調的情況留作驗算。",
+      "Try a working left screen with a failed right one. Would both organisers record a success? Save this case and its mirror image for a check."
+    ]
+  },
+  {
+    "id": "G5-6.2-J-01",
+    "parent": null,
+    "unit": "7.3",
+    "type": "comprehensive",
+    "prompt": [
+      "書展要選一部書籤派發機。以十分鐘內全程可派發同款書籤為成功，成本相同。兩款都要依次通過啟動、選圖、排版、送紙、出卡五關。以下全是模擬的全場可靠度。啟動器 A 款 0.94，B 款 0.96。兩款都用兩個選圖鍵（0.80、0.90）任一個和一個必需的送紙器（0.95）。排版件 X、Y、Z 依次為 0.90、0.80、0.90。A 要 X 和 Y 合作或 Z 單獨完成，B 只需三者任一個。出卡件 1 至 4 各為 0.90。A 要 1 和 2 合作或 3 和 4 合作，B 只需四者任一個。各關可任意配搭。先設所有部件互相獨立。再設只有 B 另用共用範本，有獨立概率 q 令整場無法出卡。比較 q 為 0 和 0.10，求兩款打和的 q，並在兩側驗算。提交有連接圖、分步計算、假設合理性、檢查方法及有條件建議的短論文。",
+      "A school book fair needs one bookmark dispenser. Success means serving the same bookmark design throughout ten minutes. Costs are equal. Both designs require five stages in order, startup, image selection, layout, paper feed and output. All session reliabilities are simulated. Starter reliability is 0.94 for A and 0.96 for B. Both need either of two selection keys (0.80, 0.90) and one mandatory feeder (0.95). Layout parts X, Y, Z have reliabilities 0.90, 0.80, 0.90. A needs X and Y together or Z alone. B needs any one. Output parts 1 to 4 each have reliability 0.90. A needs 1 and 2 together or 3 and 4 together. B needs any one of the four. All stage combinations work. First assume mutual independence of all parts. Then suppose only B also uses a shared template with an independent probability q of blocking all output for the session. Compare q of 0 and 0.10, find the tie value and check both sides. Write a short paper with connection diagrams, calculations, an assessment of assumptions, checks and a conditional recommendation."
+    ],
+    "hint": [
+      "在紙上把必須合作的部件連成一條路，再圈起可以互相替代的整條路。試想只有 1 和 3 正常時哪款可以出卡。想想範本要檢查幾次。",
+      "Join parts that must work together into paths. Circle whole paths that can replace each other. If only 1 and 3 work, which output stage succeeds? Decide how many times to check the template."
+    ]
+  }
+]

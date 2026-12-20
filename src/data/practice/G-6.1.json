@@ -1,0 +1,72 @@
+[
+  {
+    "id": "G5-6.1-P-01",
+    "parent": null,
+    "unit": "4.3",
+    "type": "practice",
+    "prompt": [
+      "每週自修，120 名同學各選 A 或 B 室，沒有新加入或退出。模擬中，A 室同學下週留在原室的概率為 70%，B 室為 85%。每週只按本週所在房間分配概率。起初兩室各有 90、30 人。畫出所有去向，寫出同步更新的式子，求下一週的期望人數、兩室的長期比例及相應的期望人數。解釋每個起點會否走向同一比例。能否按期望人數剛好擺足座椅？",
+      "Each week 120 pupils choose study room A or B. Nobody enters or leaves the cohort. In this simulation the chance of staying is 70% in A and 85% in B. Each week only the current room affects the transition probabilities. Start with 90 and 30 pupils respectively. Draw all destinations, write simultaneous updates and find next week's expected counts. Find both long-run shares and expected counts. Explain whether all starting splits approach those shares. Can the expected counts alone tell us exactly how many chairs will suffice?"
+    ],
+    "hint": [
+      "先想像 100 人都從 B 出發，分別有多少人會去兩室？把這兩個期望數各除以 100，寫成矩陣第二直欄。平衡時，雙向轉房的人數平均相等。",
+      "Imagine 100 people starting in B. Divide the expected numbers reaching A and B by 100 to get the second column. At equilibrium the expected numbers crossing in opposite directions match."
+    ]
+  },
+  {
+    "id": "G5-6.1-P-02",
+    "parent": null,
+    "unit": "4.3",
+    "type": "practice",
+    "prompt": [
+      "自修另開 C 室。用新的模擬規則，120 人每週各選一室，去向只取決於本週所在房間。依下週 A、B、C 的次序，從 A 出發的概率為 (60%,20%,20%)，從 B 為 (20%,60%,20%)，從 C 為 (10%,20%,70%)。開放前有 90、30、0 人。把資料排成以出發地為直欄的矩陣。計算一週後及長期的三室期望人數和比例，說明為何趨近平衡。與兩室方案比較 B 室的長期需求。",
+      "Room C opens for study. Under a new simulated rule the 120 pupils choose one room each week based only on their current room. In next-week order A, B, C, the probabilities from A are (60%,20%,20%), from B (20%,60%,20%) and from C (10%,20%,70%). Start with 90, 30 and 0 pupils. Make a matrix with origins in columns. Calculate all three expected counts and shares after one week and in the long run. Explain convergence. Compare long-run demand in B with the two-room plan."
+    ],
+    "hint": [
+      "先圈出到 B 的三個概率。從 A 和 C 到 B 的概率一樣，可把這兩組合計。再找出到 C 的相同之處。",
+      "Circle the three probabilities of reaching B. The chances from A and C agree, so combine those groups. Look for a similar shortcut for C."
+    ]
+  },
+  {
+    "id": "G5-6.1-P-03",
+    "parent": null,
+    "unit": "4.3",
+    "type": "open",
+    "prompt": [
+      "攝影社有 84 支腳架，每週末各歸還到東站或西站。按模擬規則，從東站借出的有 20% 概率回東站，從西站借出的有 40% 概率回西站。每支每週借還一次，只看借出站。試全在東、全在西、平分和自選一種起點。列出第 0、1、2、6 週的期望分布，解釋有沒有越過平衡值，判斷能否精確達到平衡及最後的分布。另建一個西站歸還率提高的模型，對相同起點重做比較。若希望長期東站平均至少有 30 支，如何選？",
+      "The camera club has 84 tripods. Each is borrowed and returned once a week. In the simulation a tripod borrowed in the east has a 20% chance of returning there, and one borrowed in the west has a 40% chance of returning there. Only the lending station matters. Start with all east, all west, an even split and one split of your choice. Give the expected distributions in weeks 0, 1, 2 and 6. Explain any crossings of equilibrium, whether it is reached exactly and the eventual split. Build a second model with a higher west retention probability. Repeat on the same starts. Which would you choose for a long-run mean of at least 30 in the east?"
+    ],
+    "hint": [
+      "列一欄東站數量，西站由總數補回。把更新式減去平衡值，看看相差多少及正負號怎樣變。修改西站那一欄時，兩個概率仍要合計為 1。",
+      "Track the east count and recover the west by subtraction. Subtract equilibrium from the update. Inspect both the size and sign of the gap. The edited west column must still sum to one."
+    ]
+  },
+  {
+    "id": "G5-6.1-P-04",
+    "parent": null,
+    "unit": "4.3",
+    "type": "practice",
+    "prompt": [
+      "機械人社 60 人每月重選設計 A、製作 B、測試 C 三組之一。模擬中只按當前組別轉組，按下月 A、B、C 排列，從 A、B、C 出發的概率分別為 (60%,20%,20%)、(10%,70%,20%)、(30%,30%,40%)。從平均分組及全員集中在各組的四種起點，列出第 1、2、8 月期望人數。求各起點的長期比例。用式子判斷會否在有限步後精確平衡。所有起點到了第 8 月，每組期望人數是否都已距離平衡值少於 0.2 人？",
+      "Every month the 60 members of a robotics club choose one team from design A, building B and testing C. Simulated moves depend only on the present team. In next-month order A, B, C the probabilities from A, B and C respectively are (60%,20%,20%), (10%,70%,20%) and (30%,30%,40%). Start evenly and then with everyone on each of the three teams in turn. List expected counts in months 1, 2 and 8 for all four starts. Find the long-run shares for each. Use equations to decide whether equilibrium is reached exactly in finite time. By month 8 is every team within strictly 0.2 person of equilibrium for all four starts?"
+    ],
+    "hint": [
+      "先用總人數消去 B，求 C 的平衡數及偏差。若 A 的偏差還受 C 影響，可試把兩者的偏差按固定倍數相加，找出每月減半的量。",
+      "Eliminate B using the total. Find C's equilibrium and its error. If the error in A still depends on C, try adding a fixed multiple of C's error to it to find a quantity that halves every month."
+    ]
+  },
+  {
+    "id": "G5-6.1-J-01",
+    "parent": null,
+    "unit": "4.3",
+    "type": "comprehensive",
+    "prompt": [
+      "科學社用兩個相連的模擬水槽展示混合。起初 A 有 90 毫克紅色示蹤劑，B 有 30 毫克藍色示蹤劑，顏色標記來源。每分鐘按開始時的存量同步轉移，A 中每色有 40% 去 B，B 中每色有 10% 回 A。餘下原地保留，沒有損失。另一方案只把回流改成 20%。用馬爾可夫鏈畫出轉移，建立並解出兩槽總量及各來源的差分方程。比較第 0、1、2、6、7 分鐘及長期結果。在哪個最早的整分鐘可以拍攝？要求 B 至少有 95 毫克，且兩槽各自的紅色質量百分比與整體紅色百分比相差不超過 1 個百分點。分別找只看顏色及兩項同時達標的時間，說明不可能的情況。探討回流率容許範圍，交附圖表、核對方法和限制的建模論文。全部數據為教學模擬。",
+      "A science club models two connected tanks. Initially A holds 90 mg of red tracer and B holds 30 mg of blue. Colour labels the source. Each minute 40% of each colour in A moves to B and 10% of each colour in B returns to A, simultaneously using opening amounts. The rest stays. No mass is lost. A second plan changes only the return fraction to 20%. Draw the Markov transitions and build and solve difference equations for both tank totals and each origin. Compare minutes 0, 1, 2, 6 and 7 and the long run. Find the first whole minute suitable for filming. B must hold at least 95 mg and each tank's red mass percentage must be within one percentage point of the overall red percentage. For each plan find the first time meeting the colour test alone and both tests together. Explain any impossibility. Explore the allowable range of return fractions. Submit a modelling paper with a figure, tables, checks and limitations. All data are simulated for teaching."
+    ],
+    "hint": [
+      "先把每色各寫一張表，再把同一水槽的兩色加起來。算紅色百分比時，分母用該槽內兩色合計。可先把回流率限制在 0 至 60% 看哪些方案能在有限時間達標，然後檢查更高回流率。",
+      "Keep a table for each colour, then add the two colours within each tank. For a red percentage the denominator is the mass of both colours in that tank. First vary the return fraction from 0 to 60% for finite-time feasibility, then check higher values."
+    ]
+  }
+]

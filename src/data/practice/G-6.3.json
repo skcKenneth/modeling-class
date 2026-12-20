@@ -1,0 +1,44 @@
+[
+  {
+    "id": "G5-6.3-P-01",
+    "parent": null,
+    "unit": "8.2",
+    "type": "practice",
+    "prompt": [
+      "美術工房有八座陶瓷小塔。以下為模擬資料，塔高 h 依次為 2、3、4、5、6、7、8、9 cm，質量 y 依次為 7、9、12、17、27、40、55、79 g。用全部八對資料，取 x=h，以最小二乘法求有截距的直線 ŷ=a+bx。列出逐塔預測與殘差 y−ŷ，算出 SSE、SSR、SST、R²，畫殘差對 x 的散點圖。哪些高度會被高估？用圖和數字說明這條線適不適合估算質量。",
+      "An art workshop has eight miniature ceramic towers. Simulated heights h are 2, 3, 4, 5, 6, 7, 8, 9 cm and corresponding masses y are 7, 9, 12, 17, 27, 40, 55, 79 g. Use all eight pairs with x=h to fit ŷ=a+bx by least squares with an intercept. List each prediction and residual y−ŷ. Find SSE, SSR, SST and R². Plot residuals against x. Which heights lead to overestimates? Use the plot and numbers to assess the line for predicting mass."
+    ],
+    "hint": [
+      "先在兩欄各減去該欄平均。求斜率時，將兩欄偏差的乘積加總，再除以 x 欄偏差的平方和。畫圖時先畫殘差為零的水平線。",
+      "Subtract the mean of each column. For the slope, sum the products of the two deviations and divide by the sum of squared x deviations. Mark a horizontal line at residual zero."
+    ]
+  },
+  {
+    "id": "G5-6.3-P-02",
+    "parent": null,
+    "unit": "8.2",
+    "type": "practice",
+    "prompt": [
+      "工房想試用塔高的立方估計質量。仍用模擬塔高 h 為 2、3、4、5、6、7、8、9 cm 及對應質量 y 為 7、9、12、17、27、40、55、79 g。令 x=h³，用全部八對資料以最小二乘法求 ŷ=a+bx，保留截距。列出逐塔預測及殘差 y−ŷ，求 SSE、SSR、SST、R²，畫殘差對 x 的散點圖。解釋斜率單位，與直接用 h 的直線比較，並說明能否由此保證 15 cm 高小塔的預測準確。",
+      "The workshop proposes using cubed height to estimate mass. Reuse the simulated heights h of 2, 3, 4, 5, 6, 7, 8, 9 cm and corresponding masses y of 7, 9, 12, 17, 27, 40, 55, 79 g. Set x=h³. Fit ŷ=a+bx to all eight pairs by least squares, retaining the intercept. List predictions and residuals y−ŷ. Find SSE, SSR, SST and R² and plot residuals against x. Explain the slope unit, compare with a line in h and discuss whether accuracy is guaranteed for a tower 15 cm tall."
+    ],
+    "hint": [
+      "先把每個高度各自立方，再求新欄的平均。畫圖要依新數值的實際間距標點。兩題中哪一欄保持不變？",
+      "Cube each height before averaging that new column. Space the points by their new numerical values. Which column stays unchanged between the two tasks?"
+    ]
+  },
+  {
+    "id": "G5-6.3-J-01",
+    "parent": null,
+    "unit": "8.2",
+    "type": "comprehensive",
+    "prompt": [
+      "用線性迴歸重做校本第 2.3 節首五個專題。以下全是模擬值。每案列出兩個模型的輸入變換、假設、係數、訓練 SSE 及殘差圖。有保留資料時先遮住，最後用原單位的平均絕對誤差選擇。交一篇包括五案、圖表、可重跑程式、限制及補測建議的短論文。① 機械人 A 至 D 質量 M 為 16、35、72、133 格，負載為 60、132、245、374 格。負載隨承力截面改變。分別按整機及扣去 8 格底座後的相似體擬合有截距直線。比較負載除以預測的排名，C 的負載改為 239 或 251 時重新擬合。② 相似燈塔質量指數 M 為 1、8、27、64，頻率為每分鐘 120、62、39、29 至 31 次。每分鐘補回的光點正比於表面積，最小塔補 120 點。比較每次送 M 點及每次 1 點所導出的輸入，各用末項中點擬合有截距直線，固定預測後檢查整個區間及其餘各塔能否相差最多 3 次。③ 新塔 M 為 1、8、27、64、125，頻率為每分鐘 120、79、68、60、58 次，每次送 M 點。比較只有表面損耗和另有體積損耗的迴歸，保留末塔。④ 圓柱蠟模直徑為 2 至 7 cm 的整數，回收量為 1、3、6、13、21、35 單位，每單位 10 cm³。回收比例固定，分別假設等高或高度正比於直徑，擬合有截距直線。保留末兩筆，以 cm³ 比較。⑤ 600 m 划艇賽的 1、2、4、8 人艇用時依次為 (298,300,302)、(275,277,279)、(253,255,257)、(235,239,240) 秒。取各組中位數，保留 8 人艇。浸水部分相似，排水量正比於人數，穩速阻力正比於濕面積乘速率平方。功率等於力乘速率。總推力或總功率正比於人數時，用兩條過原點的迴歸線比較。",
+      "Revisit the first five school projects in Section 2.3 with linear regression. All values are simulated. For each case give two input rules, assumptions, coefficients, training SSE and residual plots. Cover reserved outcomes before fitting and choose by mean absolute error in original units where available. Submit one short paper with all five cases, figures, tables, runnable code, limitations and proposed measurements. (1) Robots A–D have masses M of 16, 35, 72, 133 blocks and lift 60, 132, 245, 374 blocks. Capacity scales with supporting area. Fit lines with intercepts for similar solids using the whole robot or removing an eight-block base. Rank by load divided by prediction. Refit when C lifts 239 or 251. (2) Similar beacons of mass index M equal to 1, 8, 27, 64 flash 120, 62, 39, 29 to 31 times per minute. Points replaced per minute scale with surface area, starting at 120 for the smallest beacon. Derive inputs for M points or one point per flash. Fit each line with an intercept using the last midpoint. Freeze predictions and test a tolerance of three flashes per minute on every beacon and the full interval. (3) New beacons of M equal to 1, 8, 27, 64, 125 flash 120, 79, 68, 60, 58 times per minute and receive M points per flash. Compare regressions for surface loss alone and with added volume loss. Reserve the last beacon. (4) Cylindrical wax moulds have integer diameters from 2 to 7 cm and yield 1, 3, 6, 13, 21, 35 units of 10 cm³ each. For a common recovery fraction fit lines with intercepts under equal heights and heights proportional to diameter. Reserve the last two and compare in cm³. (5) Over 600 m, crews of 1, 2, 4, 8 take (298,300,302), (275,277,279), (253,255,257), (235,239,240) seconds. Use medians, reserving the crew of eight. Submerged shapes are similar, displacement scales with crew size and steady drag scales with wetted area times speed squared. Power is force times speed. Compare through-origin regressions when total thrust or total power scales with crew size."
+    ],
+    "hint": [
+      "先用一張紙寫出一案。相似體的長度、面積及體積倍率分別是 s、s²、s³。找出哪一個量放在橫軸才會得到直線。通過原點時用原數值求乘積和及平方和，含截距時才先減平均。",
+      "Work one case on paper first. Similar solids scale in length, area and volume by s, s² and s³. Which horizontal input would give a straight line? Use raw products and squares for a line through zero. Centre the columns for a free intercept."
+    ]
+  }
+]
