@@ -29,6 +29,10 @@ const labels=['模型與假設 · Model & assumptions','初稿或預測 · First
  <span>{doc.label[0]} <small lang="en">{doc.label[1]}</small></span>
  <span>{doc.ext}{doc.pages?' · '+doc.pages+' pp.':''} ↓</span></a>)}
 </nav>}
+{id==='10.3'&&<nav class="room-entry" data-sketch-links aria-label="先畫再驗 · Sketch and test">
+ <a href={url('core/sketch.html')} target="_blank" rel="noopener">先畫再驗 · Sketch and test ↗</a>
+ <a href={url('core/sketch.html')} download="Sketch-and-test-11.7.html">七個實驗離線版 · Save seven experiments ↓</a>
+</nav>}
 {dynamicView&&<nav class="room-entry" data-dynamics-links aria-label="連續變化 · Dynamics">
  <a href={url('core/dynamics.html')+'#'+dynamicView} target="_blank" rel="noopener">連續變化 · Dynamics ↗</a>
  <a href={url('core/dynamics.html')} download="Dynamics.html">離線示範 · Save offline ↓</a>
@@ -89,6 +93,7 @@ const labels=['模型與假設 · Model & assumptions','初稿或預測 · First
   {tactics&&<button data-strategy>互動示範　純策略、混合與風險 · Explore strategies and risk</button>}
   {dynamicView&&<button data-dynamics>互動示範　由割線到方向場 · From secants to slope fields</button>}
   {id==='10.3'&&<button data-dynamics="pulse">週期補光、延遲與分離變數 · Pulses, delays and separation</button>}
+  {id==='10.3'&&<p><a href={url('core/sketch.html')} target="_blank" rel="noopener">先畫預測，再疊加三條曲線 · Sketch a prediction and overlay three curves ↗</a></p>}
   {id==='10.4'&&<button data-dynamics="steps">定格比較三種算法 · Compare three methods</button>}
   {['11.4','11.5'].includes(id)&&<button data-coop>互動示範　承諾、相約與談判 · Promises, meetings and bargaining</button>}
   {id==='11.4'&&<p><a href={url('core/bounds.html')} target="_blank" rel="noopener">試改分數，核對兩方概率 · Test new payoffs on both graphs ↗</a></p>}

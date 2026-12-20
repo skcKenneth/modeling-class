@@ -7609,7 +7609,383 @@ plt.close(fig)''')
                "Find the maximal interval containing the initial point. Identify exclusions from the original equation.")
 
 
+def curvedweight(md, code):
+    md("intro", "展板的模擬讀數滿足 y′ + t y = 2t，從 t = 0 開始。目標讀數是 2。",
+       "A simulated display follows y′ + t y = 2t from t = 0. Its target reading is 2.")
+    md("hook", "三條曲線剛開始時斜率都是零，它們會一直重合嗎？",
+       "Three starting slopes are zero. Must the paths stay together?",
+       "## 1　先預測 · Predict")
+    code('prediction','''my_prediction = ""''')
+    md("explore", "把 start 改成 0、2、5。weight(t) 回傳一個隨時間改變的倍率。",
+       "Try starts of 0, 2 and 5. The function weight(t) returns a time-dependent multiplier.",
+       "## 2　探索 · Explore")
+    code('inputs','''start = 0
+if start not in (0, 2, 5):
+    raise ValueError("使用建議數值。Try 0, 2, 5.")
+import math
+def weight(t):
+    return math.exp(t*t/2)
+print(weight(0), weight(1))''')
+    md("theory", "把 y−2 視為偏差。由於 μ = exp(t²/2) 滿足 μ′ = tμ，乘法法則讓 μ(y−2) 的導數變成零。",
+       "The deviation is y−2. With μ = exp(t²/2), we have μ′ = tμ. The product rule makes the derivative of μ(y−2) zero.",
+       "## 3　模型 · Model")
+    code('model','''def state(t):
+    return 2 + (start - 2)/weight(t)
+print(state(0), state(1), state(2))''')
+    md("proof", "由初值決定常數，逐點乘回倍率檢查。再用鄰近兩點估計斜率。",
+       "Fix the constant using the initial condition. Multiply back at several times and check a slope using nearby points.",
+       "## 4　簡證 · Justify")
+    code('check','''for t in [0, 0.5, 1, 2]:
+    assert abs(weight(t)*(state(t)-2) - (start-2)) < 1e-10
+eps = 1e-5
+slope = (state(1+eps) - state(1-eps))/(2*eps)
+assert abs(slope + state(1) - 2) < 1e-8
+print(weight(1)*(state(1)-2))''')
+    md("plot", "用虛線標出目標。哪條軌跡恆定？另兩條的偏差在哪個時刻縮至原本的一半？",
+       "The dashed line is the target. Which path stays constant? When do the other two halve their initial deviations?",
+       "## 5　讀圖 · Read the plot")
+    code('plot-work','''fig, ax = plt.subplots(figsize=(7.4, 3.7), dpi=125, layout="constrained")
+time = [j/50 for j in range(151)]
+ax.axhline(2, color=accent, ls="--", label="Target")
+ax.plot(time, [state(t) for t in time], color=ink, label="Display")
+ax.scatter([0], [start], color=ink)
+ax.set(xlabel="Time", ylabel="Reading", ylim=(-0.2,5.3))
+ax.legend(frameon=False)
+plt.show()
+plt.close(fig)''')
+    md("exercise", "改用獨立題中的係數，先找常數解再找積分因子。",
+       "Use the task coefficients. Find a constant solution, then determine the integrating factor.",
+       "## 6　獨立練習 · Apply")
+    code('trial-work','''def solve_linear(t, coefficient, target, initial):
+    pass''')
+    fit_report(md, code, "G5-11.7-P-01", "11.7", "解釋初始斜率相同是否足以決定整條曲線。列出回代誤差。",
+               "Discuss whether the initial slope identifies the whole path. Include a substitution check.")
+
+
+def brokenaxis(md, code):
+    md("intro", "研究 x² y′ + 2xy = x²。先在零點兩邊各自求解，再看能否把兩段接起來。",
+       "Study x² y′ + 2xy = x². Start on each side of zero. Can the two solutions be joined?")
+    md("hook", "若把積分常數改為零，就能讓解連續穿過零點嗎？",
+       "Will choosing a zero constant let the path pass continuously through zero?",
+       "## 1　先預測 · Predict")
+    code('prediction','''my_prediction = ""''')
+    md("explore", "constant 是積分常數，試 −1、0、1。Python 遇到零分母前先用 if 檢查。",
+       "Try constants −1, 0 and 1. Use if before attempting to divide by zero.",
+       "## 2　探索 · Explore")
+    code('inputs','''constant = -1
+if constant not in (-1, 0, 1):
+    raise ValueError("使用建議數值。Try -1, 0, 1.")
+def state(x):
+    if x == 0:
+        if constant == 0:
+            return 0
+        raise ValueError("無有限延拓 · No finite extension")
+    return x/3 + constant/x**2
+print(state(1))''')
+    md("theory", "左側是 x²y 的導數。積分後 x²y = x³/3 + C。兩邊可各選常數，本圖先用同一個。",
+       "The left side is the derivative of x²y. Thus x²y = x³/3 + C. Each side permits a separate constant. Here we try the same one on both.",
+       "## 3　模型 · Model")
+    code('model','''left = [-j/100 for j in range(200, 19, -1)]
+right = [j/100 for j in range(20, 201)]
+if constant == 0:
+    left.append(0)
+    right.insert(0, 0)
+print(state(-0.25), state(0.25))''')
+    md("proof", "若解在零點連續，必有 x²y → 0，兩邊的 C 都要是 0。這時令 y(0)=0，整條直線 y=x/3 代回原式仍成立。",
+       "Continuity at zero requires x²y → 0, so both constants must vanish. Set y(0)=0. The line y=x/3 satisfies the original equation everywhere.",
+       "## 4　簡證 · Justify")
+    code('check','''for t in [-1, -0.25, 0.25, 1]:
+    assert abs(t*t*state(t) - t**3/3 - constant) < 1e-10
+if constant == 0:
+    assert state(0) == 0
+    assert abs((state(0.01)-state(-0.01))/0.02 - 1/3) < 1e-10
+print(0.01**2 * state(0.01))''')
+    md("plot", "只在可延拓時補上原點。其餘情況，若把兩組資料直接串連，會憑空加出哪一段？",
+       "Include the origin only for a valid extension. Otherwise, what false segment would a single polyline introduce?",
+       "## 5　讀圖 · Read the plot")
+    code('plot-work','''fig, ax = plt.subplots(figsize=(7.4, 3.7), dpi=125, layout="constrained")
+ax.plot(left, [state(x) for x in left], color=ink, label="Left")
+ax.plot(right, [state(x) for x in right], color=accent, label="Right")
+ax.axvline(0, color="#384250", ls=":")
+if constant == 0:
+    ax.scatter([0], [0], color=ink, label="Extension", zorder=4)
+ax.set(xlabel="x", ylabel="y")
+ax.legend(frameon=False)
+plt.show()
+plt.close(fig)''')
+    md("exercise", "回到新題，逐項展開右端，再檢查能否同時消去所有負次方。",
+       "Expand the new right side. Check whether any constant removes every negative power.",
+       "## 6　獨立練習 · Apply")
+    code('trial-work','''def split_curve(x, left_constant, right_constant):
+    pass''')
+    fit_report(md, code, "G5-11.7-P-11", "11.7", "寫出兩段有效區間，以極限和原式分開檢查延拓。",
+               "Give both intervals. Use limits and the original equation as separate checks on extension.")
+
+
+def swapaxes(md, code):
+    md("intro", "已知 x 隨負值 y 改變，滿足 y dx/dy + 2x = 3y。指定 x(−1) = a。",
+       "Here x depends on a negative y and y dx/dy + 2x = 3y. Set x(−1) = a.")
+    md("hook", "同樣一對字母，橫軸和斜率單位應如何改寫？",
+       "With the roles reversed, what belongs on the horizontal axis and in the slope?",
+       "## 1　先預測 · Predict")
+    code('prediction','''my_prediction = ""''')
+    md("explore", "anchor 是 a。用 1、2、3 試驗。函數 position 必須接收負值 y。",
+       "Try 1, 2 and 3 for anchor. The input to position must be negative y.",
+       "## 2　探索 · Explore")
+    code('inputs','''anchor = 1
+if anchor not in (1, 2, 3):
+    raise ValueError("使用建議數值。Try 1, 2, 3.")
+def position(y):
+    if y >= 0:
+        raise ValueError("只取負分支 · Negative branch only")
+    return y + (anchor + 1)/y**2
+print(position(-1))''')
+    md("theory", "全式乘 y，左端成為 y²x 的導數。積分得到 y²x = y³ + C，以 x(−1) 定出 C。",
+       "Multiply by y. The left side becomes the derivative of y²x. Integrate to y²x = y³ + C and evaluate C using x(−1).",
+       "## 3　模型 · Model")
+    code('model','''grid = [-j/100 for j in range(200, 29, -1)]
+print(position(-2), position(-0.5))''')
+    md("proof", "代回初值，再用兩個相近的 y 計算 dx/dy。把差商代入原式核對。",
+       "Check the initial condition and estimate dx/dy with two nearby y values. Substitute the quotient into the original equation.",
+       "## 4　簡證 · Justify")
+    code('check','''assert position(-1) == anchor
+y = -1.5
+eps = 1e-5
+slope = (position(y+eps)-position(y-eps))/(2*eps)
+assert abs(y*slope + 2*position(y)-3*y) < 1e-7
+print(slope)''')
+    md("plot", "橫軸是 y。看曲線靠近零左側時如何變化，並檢查座標點 (−1,a)。",
+       "Read y horizontally. Inspect the curve as y approaches zero from the left. Locate (−1,a).",
+       "## 5　讀圖 · Read the plot")
+    code('plot-work','''fig, ax = plt.subplots(figsize=(7.4, 3.7), dpi=125, layout="constrained")
+ax.plot(grid, [position(y) for y in grid], color=ink)
+ax.scatter([-1], [anchor], color=accent, label="Initial point")
+ax.set(xlabel="Independent y", ylabel="Dependent x")
+ax.legend(frameon=False)
+plt.show()
+plt.close(fig)''')
+    md("exercise", "新題的係數含常數項及 1/y 項。寫出相應積分因子，保留 y 的負值區間。",
+       "The task uses a constant and a 1/y term. Derive the multiplier and keep the negative interval for y.",
+       "## 6　獨立練習 · Apply")
+    code('trial-work','''def position_on_branch(y, given_x):
+    pass''')
+    fit_report(md, code, "G5-11.7-P-20", "11.7", "註明自變量及初值的次序。分開檢查圖形、方程和有效區間。",
+               "Identify the independent variable and ordering of the initial data. Verify the diagram, equation and interval.")
+
+
+def tankturnover(md, code):
+    md("intro", "一個染色槽開始時染料佔 10%。流入液含 60%，同量流出。假設即時混合，槽內體積不變。",
+       "A dye tank starts at 10%. The feed is 60% and an equal volume leaves. Mixing is instantaneous and volume stays fixed.")
+    md("hook", "流入總量等於原有體積時，槽內比例是否已經等於 60%？",
+       "After one tank volume enters, must the fraction equal 60%?",
+       "## 1　先預測 · Predict")
+    code('prediction','''my_prediction = ""''')
+    md("explore", "volume 是容量，試 4、6、8 升。v 是累計流入量，兩者不能互換。",
+       "Try capacities of 4, 6 and 8 litres. The variable v records cumulative inflow, a different quantity.",
+       "## 2　探索 · Explore")
+    code('inputs','''volume = 4
+if volume not in (4, 6, 8):
+    raise ValueError("使用建議數值。Try 4, 6, 8.")
+import math
+def advance(c, v):
+    return 0.6 + (c - 0.6)*math.exp(-v/volume)
+print(advance(0.1, 0))''')
+    md("theory", "每多流入一升，染料的淨增加率是 0.6−c。除以容量得到 dc/dv = (0.6−c)/V。",
+       "Per litre fed, the net dye gain is 0.6−c. Divide by capacity to get dc/dv = (0.6−c)/V.",
+       "## 3　模型 · Model")
+    code('model','''def fraction(v):
+    return advance(0.1, v)
+print(fraction(6), fraction(volume))''')
+    md("proof", "把 c 與輸入比例相減，差額按 exp(−v/V) 衰減。用連續兩次半缸流量核對整缸。第二次沿用第一次的終值。",
+       "The difference from the feed decays as exp(−v/V). Check two consecutive half-volume passages against one full passage. Carry the first final value into the second passage.",
+       "## 4　簡證 · Justify")
+    code('check','''half = fraction(volume/2)
+assert abs(advance(half, volume/2) - fraction(volume)) < 1e-12
+print((0.6 - fraction(volume))/0.5)''')
+    md("plot", "先比較固定流入 6 升的數值，再比較流入整個槽容量時的數值。",
+       "Compare readings after exactly six litres and then after one full tank volume.",
+       "## 5　讀圖 · Read the plot")
+    code('plot-work','''fig, ax = plt.subplots(figsize=(7.4, 3.7), dpi=125, layout="constrained")
+v = [i/10 for i in range(201)]
+ax.plot(v, [100*fraction(x) for x in v], color=ink, label="Mixed liquid")
+ax.axhline(60, color=accent, ls="--", label="Feed")
+ax.scatter([volume], [100*fraction(volume)], color=ink)
+ax.set(xlabel="Cumulative inflow (L)", ylabel="Dye (%)", ylim=(0,65))
+ax.legend(frameon=False, loc="lower right")
+plt.show()
+plt.close(fig)''')
+    md("exercise", "新題的容量、初值及流入比例不同，請換用題目條件另建函數，檢查界限。",
+       "Use the task capacity, initial fraction and feed to build your own function and check its bounds.",
+       "## 6　獨立練習 · Apply")
+    code('trial-work','''def mixed(initial, feed, capacity, passed):
+    pass''')
+    fit_report(md, code, "G5-11.7-P-21", "11.7", "報告比例及百分數，解釋它們與單次置換的差異。",
+               "Report both fractions and percentages and explain the difference from a one-off replacement.")
+
+
+def twostreams(md, code):
+    md("intro", "一個 60 升展缸先有 2% 顏料。每分鐘流入 3 升含 2% 的液體，另有若干小管，每管每分鐘 250 毫升、濃度 20%。流出量等於總流入量。假設即時完全混合，顏料只會隨液體排出。",
+       "A 60 L gallery tank starts at 2%. It receives 3 L/min at 2% plus small tubes carrying 250 mL/min each at 20%. Outflow matches total inflow. Assume instant uniform mixing and no dye loss except through the outlet.")
+    md("hook", "兩種補充液，穩態比例是否必然等於兩個百分數的平均？",
+       "For two feed types, is the limiting percentage necessarily their arithmetic mean?",
+       "## 1　先預測 · Predict")
+    code('prediction','''my_prediction = ""''')
+    md("explore", "ports 表示小管數量，試 2、4、8。把每分鐘毫升轉成每分鐘升，再計算顏料流量。",
+       "Set ports to 2, 4 or 8. Convert millilitres to litres per minute before computing the dye flow.",
+       "## 2　探索 · Explore")
+    code('inputs','''ports = 2
+if ports not in (2, 4, 8):
+    raise ValueError("使用建議數值。Try 2, 4, 8.")
+import math
+slow = 250 * ports / 1000
+flow = 3 + slow
+incoming = 3*0.02 + slow*0.20
+print(slow, incoming)''')
+    md("theory", "以 c 表示缸內顏料比例。每分鐘顏料淨增量滿足 60 c′ = incoming − flow × c。把兩個顏料輸入率相加，除以總流量得到等效比例。與該比例的差按總流量與容量之比衰減。",
+       "Write c for the tank dye fraction. Each minute the dye balance gives 60 c′ = incoming − flow × c. Add the dye inflow rates and divide by total flow to obtain the effective fraction. The gap decays at total flow divided by capacity.",
+       "## 3　模型 · Model")
+    code('model','''limit = incoming / flow
+def mix(t):
+    return limit + (0.02-limit)*math.exp(-flow*t/60)
+print(limit, mix(10))''')
+    md("proof", "到達平衡時流入和流出的顏料一樣多。代入極限比例驗算守恆。",
+       "At equilibrium, dye inflow and outflow coincide. Check conservation at the limiting fraction.",
+       "## 4　簡證 · Justify")
+    code('check','''assert abs(limit*flow - incoming) < 1e-12
+assert 0.02 < mix(10) < limit < 0.2
+print(60/flow)''')
+    md("plot", "兩種設定即使穩態接近，到達穩態的速度也可能不同。看看十分鐘讀數。",
+       "Similar equilibrium levels need not imply similar speeds. Compare the ten-minute readings.",
+       "## 5　讀圖 · Read the plot")
+    code('plot-work','''fig, ax = plt.subplots(figsize=(7.4, 3.7), dpi=125, layout="constrained")
+time = list(range(61))
+ax.plot(time, [100*mix(t) for t in time], color=ink, label="Dye")
+ax.axhline(100*limit, color=accent, ls="--", label="Balance")
+ax.set(xlabel="Minutes", ylabel="Fraction (%)", ylim=(0,10))
+ax.legend(frameon=False, loc="lower right")
+plt.show()
+plt.close(fig)''')
+    md("exercise", "仔細統一新題的流量單位。自行寫出總流入及流出，再計算指定時刻。",
+       "Use consistent units in the independent task. Write both flows and evaluate the specified time.",
+       "## 6　獨立練習 · Apply")
+    code('trial-work','''def combine(feeds, capacity, initial, time):
+    pass''')
+    fit_report(md, code, "G5-11.7-P-22", "11.7", "分清比例與顏料量，逐項列出單位及平衡檢查。",
+               "Distinguish fraction from quantity. List the units and check the balance.")
+
+
+def lowerlimit(md, code):
+    md("intro", "研究 y′ + y = 1+t，並指定起始時刻 a 的讀數為 4。觀察同一個常數要如何貫穿整條曲線。",
+       "Study y′ + y = 1+t with value 4 at initial time a. Track one constant through the entire path.")
+    md("hook", "如果每換一個 t 都重新決定積分常數，還能保證滿足方程嗎？",
+       "If we change the integration constant at each t, will the equation still hold?",
+       "## 1　先預測 · Predict")
+    code('prediction','''my_prediction = ""''')
+    md("explore", "origin 是初始時刻，試 0、1、2。F(s) 是固定選定的原函數，s 只是輸入名稱。",
+       "Set origin to 0, 1 or 2. F(s) is a single chosen primitive. The letter s names its argument.",
+       "## 2　探索 · Explore")
+    code('inputs','''origin = 0
+if origin not in (0, 1, 2):
+    raise ValueError("使用建議數值。Try 0, 1, 2.")
+import math
+def F(s):
+    return s*math.exp(s)
+C = 4*math.exp(origin) - F(origin)
+print(C)''')
+    md("theory", "乘 exp(t) 後，整體導數等於 (1+t)exp(t)。取 F(t)=t exp(t)。由起點至 t 的累積量為 F(t)−F(a)。若改用 μ(t)=exp(t−a)，令 μ(a)=1，F 及 C 同乘 exp(−a)，所得 y 不變。",
+       "After multiplication by exp(t), the product derivative is (1+t)exp(t). Choose F(t)=t exp(t). The accumulation is F(t)−F(a). With μ(t)=exp(t−a), we get μ(a)=1. Scale both F and C by exp(−a) to leave y unchanged.",
+       "## 3　模型 · Model")
+    code('model','''def state(t):
+    return (F(t) + C) / math.exp(t)
+print(state(origin), state(origin + 1))''')
+    md("proof", "固定 C = 4 exp(a)−F(a)，把數個時刻的 exp(t)y(t)−F(t) 列出。若值在變動，請回查積分的上下限。",
+       "Fix C = 4 exp(a)−F(a). List exp(t)y(t)−F(t) at several times. If it varies, check the integration limits.",
+       "## 4　簡證 · Justify")
+    code('check','''assert abs(state(origin)-4) < 1e-10
+eps = 1e-5
+for t in [origin, origin+1, origin+2]:
+    value = math.exp(t)*state(t)-F(t)
+    print(t, value)
+    assert abs(value-C) < 1e-10
+    slope = (state(t+eps)-state(t-eps))/(2*eps)
+    assert abs(slope+state(t)-(1+t)) < 1e-8''')
+    md("plot", "圖中直線 y=t 也是解。觀察另一條解與它的距離如何改變。",
+       "The straight line y=t is also a solution. Observe how the distance from it changes.",
+       "## 5　讀圖 · Read the plot")
+    code('plot-work','''fig, ax = plt.subplots(figsize=(7.4, 3.7), dpi=125, layout="constrained")
+time = [origin+j/30 for j in range(91)]
+ax.plot(time, [state(t) for t in time], color=ink, label="Given state")
+ax.plot(time, time, color=accent, ls="--", label="Reference")
+ax.set(xlabel="Time", ylabel="Reading")
+ax.legend(frameon=False)
+plt.show()
+plt.close(fig)''')
+    md("exercise", "在獨立題保留積分變量和端點的不同名稱，檢查宣稱為常數的部分是否仍依賴自變量。",
+       "Use distinct names for the integration variable and endpoints. Test whether a proposed constant still depends on the independent variable.",
+       "## 6　獨立練習 · Apply")
+    code('trial-work','''def determine_constant(start, initial, mu, primitive):
+    pass''')
+    fit_report(md, code, "G5-11.7-P-23", "11.7", "列出固定原函數、初始點和確定常數的代入步驟，再用微分核對。",
+               "State a fixed primitive and the initial point. Determine the constant and check by differentiation.")
+
+
+def gaplaw(md, code):
+    md("intro", "兩條曲線都遵從 y′ + k y = k t + 1，起點分別為 3、7。",
+       "Two paths follow y′ + k y = k t + 1 and start at 3 and 7.")
+    md("hook", "即使兩條軌跡最後都上升，差距也會縮小嗎？",
+       "Can the gap shrink even when both paths eventually rise?",
+       "## 1　先預測 · Predict")
+    code('prediction','''my_prediction = ""''')
+    md("explore", "strength 是 k。試 0.5、1、2。把同一個函數呼叫兩次，只改初值。",
+       "Try strength 0.5, 1 and 2. Call one function twice, changing only its start.",
+       "## 2　探索 · Explore")
+    code('inputs','''strength = 0.5
+if strength not in (0.5, 1, 2):
+    raise ValueError("使用建議數值。Try 0.5, 1, 2.")
+import math
+def path(t, start):
+    return t + start*math.exp(-strength*t)
+print(path(0, 3), path(0, 7))''')
+    md("theory", "先試 y=t。其餘部分滿足沒有外力的方程，故初始偏差乘 exp(−kt)。",
+       "Try y=t first. The remaining term solves the unforced equation. The initial offset is multiplied by exp(−kt).",
+       "## 3　模型 · Model")
+    code('model','''def gap(t):
+    return path(t, 7) - path(t, 3)
+print(gap(1), gap(2))''')
+    md("proof", "兩式相減後共同的外力消失。用指數倍率乘回差距，檢查是否仍為初始差距。",
+       "The common forcing cancels when subtracting. Multiply the gap by the exponential weight and compare with the initial gap.",
+       "## 4　簡證 · Justify")
+    code('check','''for t in [0, 0.5, 1, 2]:
+    assert abs(gap(t)*math.exp(strength*t) - 4) < 1e-10
+print(gap(2)/gap(1))''')
+    md("plot", "每隔一個時間單位記下差距。差量固定還是比值固定？",
+       "Record gaps one time unit apart. Is the difference or ratio constant?",
+       "## 5　讀圖 · Read the plot")
+    code('plot-work','''fig, ax = plt.subplots(figsize=(7.4, 3.7), dpi=125, layout="constrained")
+time = [j/50 for j in range(151)]
+ax.plot(time, [path(t, 3) for t in time], color=ink, label="Start 3")
+ax.plot(time, [path(t, 7) for t in time], color=accent, ls="--", label="Start 7")
+ax.set(xlabel="Time", ylabel="State")
+ax.legend(frameon=False)
+plt.show()
+plt.close(fig)''')
+    md("exercise", "換成題目的連續係數，再以積分因子檢查解的差及適用區間。本圖只試正的常數 k。若 k 為負，差距會放大。證明同一起點的解唯一時，是否需要差距縮小？",
+       "Use the continuous coefficient in the task. Test the difference and interval using an integrating factor. The plot only tests positive constants. A negative k makes the gap grow. Does uniqueness for identical starts require contraction?",
+       "## 6　獨立練習 · Apply")
+    code('trial-work','''def weighted_gap(t, mu, first, second):
+    pass''')
+    fit_report(md, code, "G5-11.7-P-24", "11.7", "解釋兩條解能否在同一區間相交，分開考慮初值相同及不同。",
+               "Discuss intersections on one interval for matching and distinct initial data.")
+
+
 LABS = {
+    "G5-11.7-P-01": ("10.3", "先乘上甚麼才看得見整體？", "Which multiplier reveals the product?", curvedweight),
+    "G5-11.7-P-11": ("10.3", "消去因子能補回缺口嗎？", "Can cancellation repair a missing point?", brokenaxis),
+    "G5-11.7-P-20": ("10.3", "把 y 放在橫軸", "Putting y on the horizontal axis", swapaxes),
+    "G5-11.7-P-21": ("10.3", "流過一缸水就完全換掉了嗎？", "Does one tank volume replace every drop?", tankturnover),
+    "G5-11.7-P-22": ("10.3", "兩個入口能直接平均嗎？", "Can we average the two inputs?", twostreams),
+    "G5-11.7-P-23": ("10.3", "積分上限是變量，還是常數？", "A variable limit or a constant?", lowerlimit),
+    "G5-11.7-P-24": ("10.3", "兩個起點，相同的外力", "Two starts under one forcing", gaplaw),
     "G5-11.2-P-03": ("10.3", "為何剛剛相等還要多等一輪？", "When equality needs one more cycle", afterpulse),
     "G5-11.2-P-07": ("10.3", "四次按掣與一個延遲波峰", "Four presses and a delayed peak", delaycurve),
     "G5-11.2-P-08": ("10.3", "把非線性讀數拉成直線", "Turning a nonlinear reading into a line", darkstop),

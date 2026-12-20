@@ -1,0 +1,408 @@
+[
+  {
+    "id": "G5-11.7-P-01",
+    "parent": null,
+    "unit": "10.3",
+    "type": "practice",
+    "prompt": [
+      "對 $y'+4xy=12x$，比較起點為 $y(0)=1$ 和 $y(0)=5$ 的兩條曲線。向右走時會相遇嗎？ 求通解，列明有效區間並代回驗算。",
+      "For $y'+4xy=12x$, compare paths starting at $y(0)=1$ and $y(0)=5$. Can they meet as we move right? Find the general solution, state the intervals of validity and check by substitution."
+    ],
+    "hint": [
+      "留意右邊是左邊係數的固定倍數。先猜常數解。",
+      "The forcing is a fixed multiple of the coefficient of the state. Try a constant first."
+    ]
+  },
+  {
+    "id": "G5-11.7-P-02",
+    "parent": null,
+    "unit": "10.3",
+    "type": "practice",
+    "prompt": [
+      "在 $y'-2y=3e^{-x}$ 中挑出向右保持有界的解，並說明觀測初值有微小誤差的後果。 求通解，列明有效區間並代回驗算。",
+      "For $y'-2y=3e^{-x}$, identify the solution bounded to the right and predict the effect of a small error in the initial measurement. Find the general solution, state the intervals of validity and check by substitution."
+    ],
+    "hint": [
+      "將右邊的指數與積分因子合併再積分。",
+      "Combine the exponential on the right with the integrating factor before integrating."
+    ]
+  },
+  {
+    "id": "G5-11.7-P-03",
+    "parent": null,
+    "unit": "10.3",
+    "type": "practice",
+    "prompt": [
+      "對 $3y'-6y=6xe^{2x}$，找出使得曲線在原點通過水平切線的常數。 求通解，列明有效區間並代回驗算。",
+      "For $3y'-6y=6xe^{2x}$, choose the constant giving a horizontal tangent at the origin. Find the general solution, state the intervals of validity and check by substitution."
+    ],
+    "hint": [
+      "先把最高階導數的係數化為一。",
+      "Make the coefficient of the derivative one first."
+    ]
+  },
+  {
+    "id": "G5-11.7-P-04",
+    "parent": null,
+    "unit": "10.3",
+    "type": "practice",
+    "prompt": [
+      "以弧度解 $y'/2+y=e^{-x}\\cos x$。能否單靠觀察很久以後的讀數，準確決定初值？ 求通解，列明有效區間並代回驗算。",
+      "Use radians for $y'/2+y=e^{-x}\\cos x$. Could a late measurement alone recover the initial value reliably? Find the general solution, state the intervals of validity and check by substitution."
+    ],
+    "hint": [
+      "猜 $e^x(a\\cos x+b\\sin x)$ 的導數，再比較係數。",
+      "Differentiate $e^x(a\\cos x+b\\sin x)$ and compare coefficients."
+    ]
+  },
+  {
+    "id": "G5-11.7-P-05",
+    "parent": null,
+    "unit": "10.3",
+    "type": "practice",
+    "prompt": [
+      "對 $xy'+3y=6-4/x$，負半軸的單次觀測能否固定正半軸的曲線？ 求通解，列明有效區間並代回驗算。",
+      "For $xy'+3y=6-4/x$, does a single observation on the negative half-line fix the positive branch? Find the general solution, state the intervals of validity and check by substitution."
+    ],
+    "hint": [
+      "先排除使原式無意義的位置。積分因子乘以非零常數仍可用。",
+      "Exclude undefined inputs first. A nonzero constant multiple of a factor works too."
+    ]
+  },
+  {
+    "id": "G5-11.7-P-06",
+    "parent": null,
+    "unit": "10.3",
+    "type": "practice",
+    "prompt": [
+      "對 $xy'-2y=6x^2\\ln x$，找出正規化讀數 $y/x^2$ 最小的位置。 求通解，列明有效區間並代回驗算。",
+      "For $xy'-2y=6x^2\\ln x$, find where the scaled reading $y/x^2$ reaches its minimum. Find the general solution, state the intervals of validity and check by substitution."
+    ],
+    "hint": [
+      "先求正規化讀數的導數。",
+      "First differentiate the scaled reading."
+    ]
+  },
+  {
+    "id": "G5-11.7-P-07",
+    "parent": null,
+    "unit": "10.3",
+    "type": "practice",
+    "prompt": [
+      "對 $y'=2y-4e^{3x}$，哪些常數會使曲線先升後跌？ 求通解，列明有效區間並代回驗算。",
+      "For $y'=2y-4e^{3x}$, which constants make the curve rise and then fall? Find the general solution, state the intervals of validity and check by substitution."
+    ],
+    "hint": [
+      "先將含狀態量的項移到同一邊，再研究導數符號。",
+      "Move the state term to the left before studying the sign of the derivative."
+    ]
+  },
+  {
+    "id": "G5-11.7-P-08",
+    "parent": null,
+    "unit": "10.3",
+    "type": "practice",
+    "prompt": [
+      "對 $y'=3y/x+x^4e^x-2$，即使解在零有有限極限，能否在該點使用原方程？ 求通解，列明有效區間並代回驗算。",
+      "For $y'=3y/x+x^4e^x-2$, can the original equation be used at zero if the solution has a finite limit there? Find the general solution, state the intervals of validity and check by substitution."
+    ],
+    "hint": [
+      "把方程除以合適的冪，試微分 $(x-1)e^x$。",
+      "Divide by a suitable power and differentiate $(x-1)e^x$."
+    ]
+  },
+  {
+    "id": "G5-11.7-P-09",
+    "parent": null,
+    "unit": "10.3",
+    "type": "practice",
+    "prompt": [
+      "對 $x^2y'+xy=5$，能否令 $y$ 在零附近保持有界？ 求通解，列明有效區間並代回驗算。",
+      "For $x^2y'+xy=5$, can $y$ stay bounded near zero? Find the general solution, state the intervals of validity and check by substitution."
+    ],
+    "hint": [
+      "除掉一個 $x$，找一個乘積的導數。",
+      "Divide by a single $x$ and find a product derivative."
+    ]
+  },
+  {
+    "id": "G5-11.7-P-10",
+    "parent": null,
+    "unit": "10.3",
+    "type": "practice",
+    "prompt": [
+      "在 $x>0$ 解 $(x+2)y'+y=3\\sqrt{x}$。另考慮補上端點 $(0,1)$ 是否有右導數。 求通解，列明有效區間並代回驗算。",
+      "Solve $(x+2)y'+y=3\\sqrt{x}$ on $x>0$. Can the solution extended to $(0,1)$ have a right derivative there? Find the general solution, state the intervals of validity and check by substitution."
+    ],
+    "hint": [
+      "先將左邊寫成乘積的導數。",
+      "First express the left side as a product derivative."
+    ]
+  },
+  {
+    "id": "G5-11.7-P-11",
+    "parent": null,
+    "unit": "10.3",
+    "type": "practice",
+    "prompt": [
+      "對 $x^2\\,dy+2xy\\,dx=(x+1)^2\\,dx$，可否藉選擇常數讓曲線連續穿過 $x=0$？再將 $2xy$ 改為 $xy$，其餘不變。重新求解，指出哪一項產生對數，並比較兩次的接合判斷。 求通解，列明有效區間並代回驗算。",
+      "For $x^2\\,dy+2xy\\,dx=(x+1)^2\\,dx$, can a choice of constant let the curve pass continuously through $x=0$? Now replace $2xy$ by $xy$ only. Solve again, identify the term producing a logarithm and compare the two conclusions about continuity. Find the general solution, state the intervals of validity and check by substitution."
+    ],
+    "hint": [
+      "先找乘積，再比較分子的最低次項和分母的次數。",
+      "Find the product, then compare the lowest surviving numerator power with the denominator."
+    ]
+  },
+  {
+    "id": "G5-11.7-P-12",
+    "parent": null,
+    "unit": "10.3",
+    "type": "practice",
+    "prompt": [
+      "解 $(2+e^x)\\,dy+(ye^x+3e^{-x})\\,dx=0$。當 $x$ 趨向正無窮，初值的影響會留下嗎？ 求通解，列明有效區間並代回驗算。",
+      "Solve $(2+e^x)\\,dy+(ye^x+3e^{-x})\\,dx=0$. Does the influence of the start persist as $x$ tends to positive infinity? Find the general solution, state the intervals of validity and check by substitution."
+    ],
+    "hint": [
+      "把含 $y$ 和 $dy$ 的兩項放在一起。",
+      "Group the terms containing $y$ and $dy$."
+    ]
+  },
+  {
+    "id": "G5-11.7-P-13",
+    "parent": null,
+    "unit": "10.3",
+    "type": "practice",
+    "prompt": [
+      "解 $e^{-2y}\\,dx+(2xe^{-2y}-y)\\,dy=0$。圖上 $x$ 的水平間距會如何隨 $y$ 增大而改變？ 求通解，列明有效區間並代回驗算。",
+      "Solve $e^{-2y}\\,dx+(2xe^{-2y}-y)\\,dy=0$. How does the horizontal spacing of two solutions change as $y$ increases? Find the general solution, state the intervals of validity and check by substitution."
+    ],
+    "hint": [
+      "讓 $x$ 隨 $y$ 改變，標清楚撇號對哪個變量求導。",
+      "Let $x$ depend on $y$ and label the differentiation variable."
+    ]
+  },
+  {
+    "id": "G5-11.7-P-14",
+    "parent": null,
+    "unit": "10.3",
+    "type": "practice",
+    "prompt": [
+      "以 $y$ 為自變量解 $(x+6y^2)\\,dy+y\\,dx=0$，並檢查哪些解可微地穿過 $y=0$。 求通解，列明有效區間並代回驗算。",
+      "Solve $(x+6y^2)\\,dy+y\\,dx=0$ with $y$ independent. Which solutions extend differentiably through $y=0$? Find the general solution, state the intervals of validity and check by substitution."
+    ],
+    "hint": [
+      "檢查端點時代回未除以 $y$ 的式子。",
+      "At the join use the equation before division by $y$."
+    ]
+  },
+  {
+    "id": "G5-11.7-P-15",
+    "parent": null,
+    "unit": "10.3",
+    "type": "practice",
+    "prompt": [
+      "以 $y>0$ 為自變量解 $y\\,dx+(4x-y^{-3}\\sin y)\\,dy=0$，並判斷 $x$ 的極限和 $y^4x$ 的極限是否都存在於正無窮。 求通解，列明有效區間並代回驗算。",
+      "With $y>0$ independent solve $y\\,dx+(4x-y^{-3}\\sin y)\\,dy=0$. Do both $x$ and $y^4x$ have limits at positive infinity? Find the general solution, state the intervals of validity and check by substitution."
+    ],
+    "hint": [
+      "先找能消去負冪並形成乘積的乘數。",
+      "Seek a multiplier that clears negative powers and produces a product."
+    ]
+  },
+  {
+    "id": "G5-11.7-P-16",
+    "parent": null,
+    "unit": "10.3",
+    "type": "practice",
+    "prompt": [
+      "解 $y'+3y=12$，$y(0)=1$。向右過多久，曲線與平衡值的距離首次減半？ 列明包含起點的標準形區間，驗算初值並代回方程。",
+      "Solve $y'+3y=12$ with $y(0)=1$. Moving right, how long until the gap from equilibrium first halves? Give the standard form interval containing the start, check the initial value and substitute into the equation."
+    ],
+    "hint": [
+      "先求導數為零的常數解，再追蹤實際值與它的差。",
+      "Find a constant solution with zero derivative. Track the difference from it."
+    ]
+  },
+  {
+    "id": "G5-11.7-P-17",
+    "parent": null,
+    "unit": "10.3",
+    "type": "practice",
+    "prompt": [
+      "解 $y'+6x^2y=12x^2$，$y(0)=-1$。初始斜率為零，讀數會一直不變嗎？ 列明包含起點的標準形區間，驗算初值並代回方程。",
+      "Solve $y'+6x^2y=12x^2$ with $y(0)=-1$. Does the zero initial slope mean the reading will stay fixed? Give the standard form interval containing the start, check the initial value and substitute into the equation."
+    ],
+    "hint": [
+      "將右邊看成積分因子導數的倍數，勿除以 $x^2$。",
+      "After weighting, look for a multiple of the derivative of the factor. Avoid dividing by $x^2$."
+    ]
+  },
+  {
+    "id": "G5-11.7-P-18",
+    "parent": null,
+    "unit": "10.3",
+    "type": "practice",
+    "prompt": [
+      "解 $x\\,dy+(y-3\\cos(3x))\\,dx=0$，$y(\\pi/2)=0$。往零回推有何限制？ 列明包含起點的標準形區間，驗算初值並代回方程。",
+      "Solve $x\\,dy+(y-3\\cos(3x))\\,dx=0$ with $y(\\pi/2)=0$. What limits a backward calculation toward zero? Give the standard form interval containing the start, check the initial value and substitute into the equation."
+    ],
+    "hint": [
+      "將 $xy$ 當作要累積的量。",
+      "Use $xy$ as the quantity being accumulated."
+    ]
+  },
+  {
+    "id": "G5-11.7-P-19",
+    "parent": null,
+    "unit": "10.3",
+    "type": "practice",
+    "prompt": [
+      "解 $xy'+(2x-3)y=4x^4e^{-2x}$，$y(1)=0$。標準形的有效區間在哪裏？未除以 $x$ 的原式能否唯一決定另一側？ 列明包含起點的標準形區間，驗算初值並代回方程。",
+      "Solve $xy'+(2x-3)y=4x^4e^{-2x}$ with $y(1)=0$. Give the standard form interval. Does the original equation before division by $x$ uniquely fix the opposite side? Give the standard form interval containing the start, check the initial value and substitute into the equation."
+    ],
+    "hint": [
+      "在左側另設積分常數，再檢查接點的函數值和導數。",
+      "Use a separate constant on the left and check both value and derivative at the join."
+    ]
+  },
+  {
+    "id": "G5-11.7-P-20",
+    "parent": null,
+    "unit": "10.3",
+    "type": "practice",
+    "prompt": [
+      "曲線 $y\\,dx+[(2-2y)x+3]\\,dy=0$ 通過 $(2,-1)$。以 $y$ 為自變量求 $x(-1)=2$ 的解，並判斷能否連續通過零。 列明包含起點的標準形區間，驗算初值並代回方程。",
+      "The curve $y\\,dx+[(2-2y)x+3]\\,dy=0$ passes through $(2,-1)$. Take $y$ as independent and solve with $x(-1)=2$. Can the curve pass continuously through zero? Give the standard form interval containing the start, check the initial value and substitute into the equation."
+    ],
+    "hint": [
+      "先標出起點位於零的哪一側。求對數原函數時保留絕對值。",
+      "Locate the start relative to zero. Keep the absolute value when finding the logarithmic primitive."
+    ]
+  },
+  {
+    "id": "G5-11.7-P-21",
+    "parent": null,
+    "unit": "10.3",
+    "type": "practice",
+    "prompt": [
+      "一個 $3$ L 的展示缸最初含 $20\\%$ 染液。持續注入 $80\\%$ 染液，等量排走已充分混合的液體。體積可相加且染料無損耗。累計注入 $6$ L 後，缸內染液佔總體積的百分比是多少？推導並檢查合理範圍。",
+      "A $3$ L display tank begins with $20\\%$ dye. Feed a solution containing $80\\%$ dye and drain an equal volume of well-mixed liquid continuously. Volumes add and dye is conserved. What percentage of the tank volume is dye after a total input of $6$ L? Derive and check a plausible range."
+    ],
+    "hint": [
+      "用累計流入量當自變量。每排出一小份，染液佔比取決於缸內當刻的狀態。",
+      "Use cumulative inflow as the independent variable. Each small discharge carries the current tank fraction."
+    ]
+  },
+  {
+    "id": "G5-11.7-P-22",
+    "parent": null,
+    "unit": "10.3",
+    "type": "practice",
+    "prompt": [
+      "一個充分混合的 $120$ L 缸起初含 $1\\%$ 染液。主流每分鐘注入 $6$ L 的 $1\\%$ 染液，另有 $5$ 個補色口各每分鐘注入 $200$ mL 的 $15\\%$ 染液。體積可相加，等量排走且染料無損耗。求 $30$ 分鐘後和長期的百分比，驗算流量及結果。",
+      "A well-mixed $120$ L tank initially contains $1\\%$ dye. The main feed adds $6$ L per minute at $1\\%$ dye and $5$ ports each add $200$ mL per minute at $15\\%$ dye. Volumes add, outflow matches total inflow and dye is conserved. Find the percentage at $30$ minutes and in the long run. Check flows and results."
+    ],
+    "hint": [
+      "先統一體積單位。分別列出混合液流量和純染液流量。",
+      "Use a common volume unit. List fluid and pure dye rates separately."
+    ]
+  },
+  {
+    "id": "G5-11.7-P-23",
+    "parent": null,
+    "unit": "10.3",
+    "type": "practice",
+    "prompt": [
+      "設 $P,Q$ 在開區間 $I$ 連續，$x_0\\in I$，$y_0$ 為實數。記 $\\mu(x)=\\exp(\\int_{x_0}^x P(t)\\,dt)$，固定 $F'=\\mu Q$ 的一個原函數 $F$。構造 $y'+Py=Q$ 且 $y(x_0)=y_0$ 的解，再以 $P(x)=2x,Q(x)=4x,x_0=0,y_0=5$ 檢驗。",
+      "Let $P,Q$ be continuous on an open interval $I$, with $x_0\\in I$ and $y_0$ real. Put $\\mu(x)=\\exp(\\int_{x_0}^x P(t)\\,dt)$ and fix one primitive $F$ with $F'=\\mu Q$. Construct a solution of $y'+Py=Q$ with $y(x_0)=y_0$. Test it with $P(x)=2x,Q(x)=4x,x_0=0,y_0=5$."
+    ],
+    "hint": [
+      "先想像只知道曲線的斜率。哪些資料可以補回縱向位置？",
+      "If only the slope of a curve is known, what information can restore its vertical position?"
+    ]
+  },
+  {
+    "id": "G5-11.7-P-23-a",
+    "parent": "G5-11.7-P-23",
+    "unit": "10.3",
+    "type": "practice",
+    "prompt": [
+      "沿用母題假設。對每個實常數 $C$，證明 $y=(F+C)/\\mu$ 在整個 $I$ 可微且滿足微分方程。哪個條件容許最後的除法？",
+      "Under the parent assumptions, prove that for every real constant $C$, $y=(F+C)/\\mu$ is differentiable on all of $I$ and satisfies the equation. Which property permits the final division?"
+    ],
+    "hint": [
+      "先乘去分母，再對等式兩邊求導。",
+      "Clear the denominator before differentiating both sides."
+    ]
+  },
+  {
+    "id": "G5-11.7-P-23-b",
+    "parent": "G5-11.7-P-23",
+    "unit": "10.3",
+    "type": "practice",
+    "prompt": [
+      "當 $F$ 固定，求符合初值的 $C$。有人建議每次改用 $C(x)=\\mu(x_0)y_0-F(x)$。以 $P=0,Q=1,F(x)=x,x_0=0,y_0=2$ 檢驗，指出問題。",
+      "With $F$ fixed, find $C$ to fit the start. Someone proposes replacing it at each step by $C(x)=\\mu(x_0)y_0-F(x)$. Test this with $P=0,Q=1,F(x)=x,x_0=0,y_0=2$ and diagnose the issue."
+    ],
+    "hint": [
+      "分開檢查起點與起點以外的導數。",
+      "Test the start and the derivative away from it separately."
+    ]
+  },
+  {
+    "id": "G5-11.7-P-24",
+    "parent": null,
+    "unit": "10.3",
+    "type": "practice",
+    "prompt": [
+      "設 $P,Q$ 在開區間 $I$ 連續，$x_0\\in I$，$y_0$ 為實數。兩個可微函數 $y_1,y_2$ 在 $I$ 均滿足 $y'+Py=Q$ 且 $y(x_0)=y_0$。證明在整個 $I$ 只能有一條這樣的曲線。再解釋為何這不排除退化方程在分隔點的多種接法。",
+      "Let $P,Q$ be continuous on an open interval $I$ with $x_0\\in I$ and $y_0$ real. Differentiable functions $y_1,y_2$ on $I$ both solve $y'+Py=Q$ and $y(x_0)=y_0$. Prove that there is at most one such curve throughout $I$. Explain why a degenerate equation might still allow different joins at a separating point."
+    ],
+    "hint": [
+      "觀察差距乘以一個因子後能否保持不變。",
+      "Ask if a weighted gap can remain unchanged."
+    ]
+  },
+  {
+    "id": "G5-11.7-P-24-a",
+    "parent": "G5-11.7-P-24",
+    "unit": "10.3",
+    "type": "practice",
+    "prompt": [
+      "沿用母題條件。令 $w=y_1-y_2$，列出它的完整初值問題。若兩起點相差 $\\delta$，哪一部分改變？",
+      "Under the parent assumptions let $w=y_1-y_2$. Give its full initial value problem. What changes if the starting values differ by $\\delta$?"
+    ],
+    "hint": [
+      "兩條方程須在同一個自變量位置相減。",
+      "Subtract the two equations at the same input."
+    ]
+  },
+  {
+    "id": "G5-11.7-P-24-b",
+    "parent": "G5-11.7-P-24",
+    "unit": "10.3",
+    "type": "practice",
+    "prompt": [
+      "沿用母題條件，記 $w=y_1-y_2$，$\\mu(x)=\\exp(\\int_{x_0}^x P(t)\\,dt)$。證明 $\\mu w$ 為常數，並說明為何整個區間都用同一常數。",
+      "Under the parent assumptions set $w=y_1-y_2$, $\\mu(x)=\\exp(\\int_{x_0}^x P(t)\\,dt)$. Prove that $\\mu w$ is constant and explain why the same constant serves the entire interval."
+    ],
+    "hint": [
+      "取區間內任意兩個不同位置，考慮連接它們的割線斜率。",
+      "Take any two distinct points in the interval. Consider the slope of their secant."
+    ]
+  },
+  {
+    "id": "G5-11.7-P-24-c",
+    "parent": "G5-11.7-P-24",
+    "unit": "10.3",
+    "type": "practice",
+    "prompt": [
+      "沿用母題條件，已知 $\\mu(y_1-y_2)$ 為常數，$\\mu(x)=\\exp(\\int_{x_0}^x P(t)\\,dt)$。完成唯一性證明。若起點差為 $\\delta$ 而非零，有限位置仍可相遇嗎？",
+      "Under the parent assumptions $\\mu(y_1-y_2)$ is constant with $\\mu(x)=\\exp(\\int_{x_0}^x P(t)\\,dt)$. Finish the uniqueness proof. If the initial difference is a nonzero $\\delta$, can the curves meet at a finite point?"
+    ],
+    "hint": [
+      "指數函數即使非常小，也要分清它與零的區別。",
+      "Distinguish a very small exponential from zero."
+    ]
+  }
+]

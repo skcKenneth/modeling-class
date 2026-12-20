@@ -12,6 +12,11 @@ const {t}=Astro.props
 const entries=[t,...t.parts]
 const lesson=byUnit[t.unit]
 const dynamics=/^G5-11\./.test(t.id)
+const linear=t.id.startsWith('G5-11.7-P-')
+const demo=linear?(t.notebook?t.id:'G5-11.7-P-'+({
+ '02':'24','03':'01','04':'24','05':'11','06':'11','07':'01','08':'11','09':'11',
+ '10':'11','12':'24','13':'20','14':'20','15':'20','16':'01','17':'01','18':'11','19':'11'
+}[t.id.slice(-2)]??'01')):null
 const activity=t.id.startsWith('G5-11.2-')?({'P-07':'lag','P-08':'floor','J-04':'flow','J-03':'field','J-05':'lag'}[t.id.slice(-4)]??'pulse'):
  t.id.startsWith('G5-11.5-')?(t.id.endsWith('J-03')||t.id.endsWith('J-04')?'steps':'euler'):
  t.id.startsWith('G5-11.6-')?(Number(t.id.slice(-2))<=24?'area':'branch'):
@@ -38,7 +43,8 @@ const umap={
 <div class="eyebrow">{t.id.startsWith('G')?'GIORDANO':'姜 · JIANG'}　/　{kinds[t.type]}
 {(dynamics||t.id.startsWith('G5-8.')||t.id.startsWith('G5-9.')||t.id.startsWith('G5-10.'))&&(/^(?:G5-8\.5-|G5-10\.[245]-|G5-11\.2-)/.test(t.id)?'　/　延伸 · Extension':'　/　必修 · Core')}</div>
 <h1>{t.id}<small><a href={unitPath(t.unit)}>{t.unit}　{lesson.title.join(' · ')} ↗</a></small></h1>
-{dynamics&&<p><a href={url('core/dynamics.html')+'#'+activity} target="_blank" rel="noopener">連續變化互動示範 · Explore a related model ↗</a></p>}
+{demo&&<p><a data-sketch href={url('core/sketch.html')+'?lab='+demo} target="_blank" rel="noopener">{t.notebook?'先畫再驗 · Sketch and test':'試一個相關例子 · Try a related example'}　{demo} ↗</a></p>}
+{dynamics&&!demo&&<p><a href={url('core/dynamics.html')+'#'+activity} target="_blank" rel="noopener">連續變化互動示範 · Explore a related model ↗</a></p>}
 {t.id==='G5-11.2-J-01'&&<p><a href="https://doi.org/10.1080/0020739810120607" target="_blank" rel="noopener">原書延伸閱讀 · Further reading ↗</a><br/>本題另用模擬展板資料。<br/><span lang="en">The new project uses simulated display data.</span></p>}
 {umap&&<p><a target="_blank" rel="noopener" href={umap[1]}>UMAP {umap[0]}　{umap[2]} ↗</a><br/>
   此處為自編專題，請按下列題目及資料提交。<br/><span lang="en">This project uses a new scenario. Follow the instructions and data below.</span></p>}

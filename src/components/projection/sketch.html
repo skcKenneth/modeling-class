@@ -1,0 +1,359 @@
+<!doctype html>
+<html lang="zh-Hant"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>先畫再驗 · Sketch and test</title>
+<style>
+:root{--ink:#213343;--plum:#713955;--sea:#215968;--soft:#eddce4;--rule:#b7ccd4;--base:#faf8f7;--white:#fff;--font:system-ui,"Microsoft JhengHei",sans-serif}
+*{box-sizing:border-box}body{margin:0;background:var(--base);color:var(--ink);font:17px/1.43 var(--font)}
+button,select,input,textarea,a{color:inherit;font:inherit}button,select,a{border:1px solid var(--rule);background:white;border-radius:6px;padding:8px 12px;cursor:pointer;line-height:1.35;min-height:41px;font-weight:600;font-size:.92rem;text-decoration:none}
+button:hover,a:hover,select:hover{border-color:var(--plum)}button:disabled{opacity:.5;cursor:default}
+button[aria-pressed=true],button.hot,a.hot{color:white;background:var(--plum);border-color:var(--plum)}
+:focus-visible{outline:3px solid #ad5710;outline-offset:3px}
+header{border-top:5px solid var(--plum);background:#fff;border-bottom:1px solid var(--rule)}
+header>div,main{width:min(1460px,96%);margin:auto}
+header>div,.row{display:flex;align-items:center;gap:.5rem;flex-wrap:wrap}
+header>div{padding:.65rem 0}header b{font-size:1.13rem;letter-spacing:.02em;color:var(--plum);margin-right:auto}
+select{width:clamp(15rem,33vw,33rem);text-overflow:ellipsis;max-width:100%;min-width:0}header button{padding:6px 11px}
+#tabs{display:grid;grid-template-columns:repeat(6,1fr);gap:0;margin:1rem 0}
+#tabs button{border:0;border-radius:0;background:transparent;color:var(--ink);text-align:left;border-bottom:4px solid var(--soft);padding:.4rem;min-width:0;overflow-wrap:anywhere}
+#tabs button[aria-pressed=true]{border-color:var(--plum);background:var(--soft);color:var(--plum)}
+#tabs button:hover{background:white}#tabs small{margin-left:6px;font-weight:500}
+section{display:grid;gap:clamp(.8rem,2vw,2rem);grid-template-columns:minmax(275px,30%) minmax(0,1fr)}
+article{min-width:0}h1{font-size:clamp(1.35rem,2vw,2.1rem);margin:.55rem 0 .85rem;line-height:1.23}
+.en{display:block;color:#41576a;font-family:Georgia,serif;font-size:1em;margin-top:.3em}
+h1 .en{font-size:.8em;font-weight:500;font-style:italic;color:var(--plum)}
+#question{padding:.85rem .9rem;background:#f0e2e9;border-left:4px solid #9c7188;margin:1rem 0;font-weight:600}
+#question .en{font-weight:400}#intro{margin-bottom:.8em}
+#chapter{color:var(--sea);font-size:.88rem;letter-spacing:.04em;font-weight:700}
+#sheet{background:white;border:1px solid var(--rule);border-radius:10px;min-width:0;padding:.85rem}
+#chart{display:block;width:100%;height:clamp(265px,42vh,520px);outline-offset:2px;touch-action:none;cursor:crosshair}
+#chart text{fill:var(--ink);font:15px var(--font);font-variant-numeric:tabular-nums}
+#numbers{font-variant-numeric:tabular-nums;display:grid;grid-template-columns:repeat(4,1fr);background:#f4f6f7;border-radius:6px;margin:.3rem 0 0}
+#numbers>div{border-left:1px solid white;padding:.3rem .7rem;min-width:0;color:#395568;font-size:.87rem}
+#numbers b{display:block;font-size:clamp(1.1rem,1.5vw,1.6rem);color:var(--plum);overflow-wrap:anywhere}
+#levels>span{color:var(--sea);font:600 1.05rem Consolas,monospace}#levels button{min-width:44px}
+#compare{margin-left:auto}#cursor{display:flex;gap:.6rem;align-items:center;margin:.4rem 0;flex-wrap:wrap}
+input[type=range]{flex:1;min-width:105px;accent-color:var(--plum);height:30px}
+#hint,#key,#labels,#status,summary,.note{font-size:.93rem}#labels{justify-content:space-between;margin-top:.6rem;font-weight:600}
+#key{padding:.38rem 0;color:var(--sea);min-height:2rem}#hint{margin:.35rem 0 .6rem}
+#value{min-width:4rem;width:7.5rem;border:1px solid var(--rule);border-radius:6px;padding:.5rem}
+#status{font-weight:600;color:var(--sea);margin:.6rem 0}
+#move{margin-top:1rem}#move button{flex:1}
+textarea{width:100%;min-height:75px;resize:vertical;border:1px solid var(--rule);background:#fff;padding:.6rem;border-radius:5px;margin-top:.4rem}
+summary{cursor:pointer;font-weight:600;color:var(--sea);padding:.6rem 0}details{margin-top:1rem;border-top:1px solid var(--rule)}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:.9rem;background:#203947;color:#fcf7fa;border-radius:.3rem;padding:1rem}
+footer{margin:1rem 0 2rem;color:#3a5262;font-size:.9rem}#bottom{display:flex;gap:.55rem;flex-wrap:wrap;margin:.65rem 0}
+[hidden]{display:none!important}
+@media(max-width:1000px){header b{width:100%}#tabs small{display:block;margin-left:0}#tabs button{font-size:.85rem}section{grid-template-columns:minmax(238px,32%) minmax(0,1fr)}#numbers{grid-template-columns:repeat(2,1fr)}#compare{margin-left:0}}
+@media(max-width:780px){body{font-size:16px}header>div,main{width:94%}#tabs{grid-template-columns:repeat(3,1fr);margin:.5rem 0}#tabs button{padding:.32rem}.en{margin-top:.12rem}
+section{display:flex;flex-direction:column;gap:.7rem}h1{margin:.25rem 0 .5rem}#intro{margin:.35rem 0}#question{margin:.6rem 0;padding:.6rem}
+#sheet{padding:.52rem}#chart{height:285px}#levels{gap:.32rem}button,select,a{font-size:.87rem;padding:.45rem .6rem}select{flex:1;width:100%}#full{display:none}#levels>span{font-size:.92rem}#numbers>div{padding:.24rem .4rem}
+#numbers b{font-size:1.1rem}#hint,#key,#labels{font-size:.86rem}#move{margin-top:.5rem}#chart text{font-size:12px}}
+@media(max-width:780px){header>div{display:grid;grid-template-columns:auto 1fr auto;gap:.36rem}header b{grid-area:1/1/2/3;font-size:.94rem}#save{grid-area:1/3/2/4;min-height:34px;font-size:.8rem}#prev{grid-area:2/1/3/2}#next{grid-area:2/3/3/4;justify-self:end}#lesson{grid-area:2/2/3/4;width:calc(100% - 44px);font-size:.88rem}#chart{touch-action:pan-y}#hint{margin:.5rem 0}}
+@media(max-width:360px){header b{font-size:.83rem}#save{padding:.3rem;font-size:.75rem}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+</style>
+</head><body>
+<header><div><b>先畫再驗　·　Sketch and test</b><button id="prev" aria-label="上一題 · Previous lab">←</button>
+<select id="lesson" aria-label="選實驗 · Choose a lab"></select><button id="next" aria-label="下一題 · Next lab">→</button>
+<button id="full">全屏 · Full</button><button id="save">匯出紀錄 · Export</button></div></header>
+<main>
+<nav id="tabs" aria-label="教學步驟 · Lesson steps"></nav>
+<section><article>
+<div id="chapter"></div><h1 id="title"></h1><div id="intro"></div><div id="question"></div>
+<div id="apply" hidden>下載下方的 .ipynb，找到「獨立練習」，在空白函數內完成新題。<span class="en" lang="en">Download the notebook below. Find “Independent task” and complete the starter function.</span></div>
+<div class="row" id="move"><button id="back">上一步 · Back</button><button id="forward" class="hot">下一步 · Next</button></div>
+</article>
+<div id="sheet">
+<div class="row" id="levels"><span id="name"></span><button id="compare" aria-pressed="false">疊圖 · Overlay</button></div>
+<div id="labels" class="row"><span id="ylabel"></span><span id="xlabel"></span></div>
+<svg xmlns="http://www.w3.org/2000/svg" id="chart" role="img" aria-labelledby="ylabel xlabel" aria-describedby="hint"></svg>
+<div class="row" id="key"></div>
+<div id="numbers" aria-live="off"></div>
+<div id="cursor"><label for="scrub">橫軸 · Input</label><input id="scrub" type="range" min="0" step="1">
+<button class="hot" id="reveal">揭圖 · Reveal</button><button id="play">播放 · Play</button></div>
+<div id="predict" class="row"><label for="value">估值 · Guess</label><input id="value" type="number" step="any" inputmode="decimal"><button id="add">落點 · Mark</button><button id="undo">復原 · Undo</button></div>
+<p id="hint"></p><div id="status" role="status"></div>
+</div></section>
+<div id="bottom"><a id="download" class="hot">下載實驗簿 · Download .ipynb</a><button id="copydata">下載數據 · Data CSV</button></div>
+<label for="notes" class="note">寫低一個發現，再提出一項檢驗方法。<span lang="en">Record an observation and a way to test it.</span></label>
+<textarea id="notes" maxlength="6000"></textarea>
+<div class="row">
+ <button id="backup">儲存進度 · Back up JSON</button>
+ <button id="restore">讀取進度 · Restore JSON</button>
+ <input type="file" hidden id="file" accept=".json,application/json">
+ <span class="note" role="status" id="notice"></span>
+</div>
+<details id="python"><summary>查看本次示範的 Python 程式 · Inspect this demonstration in Python</summary><pre id="program"></pre></details>
+<footer>共同基礎 10.3　·　Giordano, Fox &amp; Horton §11.7　·　自編模型，每個實驗逐點展示三組 Python 試算。關頁前可匯出文字紀錄，或儲存 JSON，稍後在空白頁接續。作答只暫存於本頁。
+<span lang="en" class="en">Original models drawn from three precomputed Python runs per lab. Export a text record or save JSON to resume in a fresh copy. Your entries stay in this tab until you close it.</span></footer>
+</main>
+<script type="application/json" id="samples">__DATA__</script>
+<script>
+'use strict'
+const el=id=>document.getElementById(id), labs=JSON.parse(el('samples').textContent), NS='http://www.w3.org/2000/svg'
+const pref=matchMedia('(prefers-reduced-motion: reduce)')
+const turns=['引入','探索','理論','簡證','讀圖','練習'],names=['Predict','Explore','Model','Justify','Read','Apply']
+const historyRows=labs.map(lab=>({level:0,index:0,seen:false,overlay:false,notes:'',step:0,dots:[[],[],[]]}))
+let lab,row,which=0,playing=0,geom
+const format=n=>n===null||n===undefined?'—':Number(n.toFixed(5)).toString().replace('-','−')
+const pair=(id,zh,en)=>{const node=el(id),span=document.createElement('span');span.className='en';span.lang='en';span.textContent=en;node.replaceChildren(zh,span)}
+const msg=s=>el('status').textContent=s
+function stop(){cancelAnimationFrame(playing);playing=0;el('play').textContent='播放 · Play'}
+function first(){return lab.y[row.level].findIndex(v=>v!=null)}
+function last(){return lab.y[row.level].findLastIndex(v=>v!=null)}
+function changeStep(i,selecting=true){
+ stop();row.step=i;pair('question',...lab.stages[i].slice(1))
+ Array.from(el('tabs').children).forEach((b,j)=>b.setAttribute('aria-pressed',i===j))
+ el('back').disabled=!i;el('forward').disabled=i===5
+ el('apply').hidden=i!==5
+ if(selecting&&i>=2&&!row.seen){row.seen=true;row.index=last()}
+ refresh()
+}
+function openLab(i){
+ if(i<0||i>=labs.length)return
+ stop();which=i;lab=labs[i];row=historyRows[i];el('lesson').value=i
+ el('prev').disabled=!i;el('next').disabled=i===labs.length-1
+ el('chapter').textContent='0'+(i+1)+' / 07　·　'+lab.id
+ pair('title',...lab.title);pair('intro',...lab.intro)
+ el('xlabel').textContent='→ '+lab.xlabel;el('ylabel').textContent='↑ '+lab.ylabel
+ el('name').textContent=lab.name+' ='
+ el('notes').value=row.notes;el('scrub').max=lab.x.length-1;el('python').open=false
+ el('value').value='';msg('')
+ el('download').href='data:application/x-ipynb+json;base64,'+lab.ipynb;el('download').download=lab.id+'.ipynb'
+ const ys=lab.yticks;el('value').min=ys[0];el('value').max=ys.at(-1)
+ changeStep(row.step,false)
+}
+function split(points){return new Map(points.map(p=>[p[0],p[1]]))}
+function numbers(){
+ const k=row.index,actual=row.seen?lab.y[row.level][k]:null,pred=split(row.dots[row.level]).get(k)
+ const err=actual!=null&&pred!=null?Math.abs(pred-actual):null
+ const reason=lab.code==='brokenaxis'?'無有限值 · No finite value':'範圍外 · Outside window'
+ const data=[['橫軸 · Input',lab.x[k]],['預測 · Guess',pred],['模型 · Model',actual],['絕對誤差 · Error',err]]
+ el('numbers').innerHTML=data.map(([k,v])=>'<div>'+k+'<b>'+format(v)+'</b></div>').join('')
+ if(row.seen&&actual==null)el('numbers').children[2].append(reason)
+ el('scrub').value=k;el('scrub').setAttribute('aria-valuetext',data.map(([k,v])=>k+' '+format(v)).join(', '))
+}
+function axes(){
+ const svg=el('chart'),W=svg.clientWidth,H=svg.clientHeight,L=W<470?43:56,R=W-20,T=17,B=H-36
+ const xx=lab.xticks,yy=lab.yticks, X=x=>L+(x-xx[0])/(xx.at(-1)-xx[0])*(R-L),Y=y=>B-(y-yy[0])/(yy.at(-1)-yy[0])*(B-T)
+ svg.setAttribute('viewBox','0 0 '+W+' '+H)
+ let str=''
+ for(const x of xx){
+   let a=X(x);str+='<path d="M'+a+' '+T+'V'+B+'" stroke="'+(x===0?'#7f9ea8':'#dce5e9')+'"/><text text-anchor="middle" x="'+a+'" y="'+(B+26)+'">'+format(x)+'</text>'
+ }
+ for(const y of yy){
+   let b=Y(y);str+='<path d="M'+L+' '+b+'H'+R+'" stroke="'+(y===0?'#7f9ea8':'#dce5e9')+'"/><text text-anchor="end" x="'+(L-9)+'" y="'+(b+5)+'">'+format(y)+'</text>'
+ }
+ svg.innerHTML=str+'<g id="paths"></g>'
+ geom={W,H,L,R,T,B,X,Y}
+}
+function draw(){
+ const {X,Y,T,B}=geom,idx=row.index
+ const k=x=>X(x).toFixed(2),m=y=>Y(y).toFixed(2)
+ const color=['#743656','#17576d','#665392']
+ let s='<path d="M'+k(lab.x[idx])+' '+T+'V'+B+'" stroke="#405460" stroke-dasharray="3 5"/>'
+ const path=(v,col,w,dash,last)=>{
+   let d='',move=true
+   for(let j=0;j<=last;j++){
+     if(v[j]==null){move=true;continue}
+     d+=(move?'M':'L')+k(lab.x[j])+' '+m(v[j]);move=false
+   }
+   if(d)s+='<path d="'+d+'" fill="none" stroke="'+col+'" stroke-linecap="round" stroke-linejoin="round" stroke-width="'+w+'" stroke-dasharray="'+dash+'"/>'
+ }
+ if(row.seen){
+   if(lab.ref)path(lab.ref,'#576d78',1.8,'5 4',lab.x.length-1)
+   for(const h of [(row.level+1)%3,(row.level+2)%3,row.level]){
+     const current=h===row.level
+     if(!current&&!row.overlay)continue
+     const v=lab.y[h]
+     path(v,color[h],current?3.8:2.35,current?'none':h===(row.level+1)%3?'10 5':'2 5',idx)
+     if(v[idx]!=null)s+='<circle cx="'+k(lab.x[idx])+'" cy="'+m(v[idx])+'" r="'+(current?6.5:4)+'" stroke="#fff" fill="'+color[h]+'"/>'
+   }
+ }
+ for(const [i,v] of split(row.dots[row.level])){
+   const a=k(lab.x[i]),b=m(v),value=lab.y[row.level][i]
+   if(row.seen&&i<=idx&&value!=null)s+='<path d="M'+a+' '+b+'V'+m(value)+'" stroke="#a45823" stroke-width="2" stroke-dasharray="4 3"/>'
+   s+='<circle cx="'+a+'" cy="'+b+'" r="'+(i===idx?6.3:4.5)+'" fill="#fff" stroke="#994810" stroke-width="2.4"/>'
+ }
+ el('paths').innerHTML=s;numbers()
+}
+function refresh(){
+ const h=row.level
+ el('reveal').textContent=row.seen?'再預測 · Hide':'揭圖 · Reveal'
+ el('compare').setAttribute('aria-pressed',row.overlay&&row.seen)
+ el('compare').disabled=!row.seen
+ for(let i=0;i<3;i++){
+  el('pick'+i).textContent=lab.levels[i];el('pick'+i).setAttribute('aria-pressed',i===h)
+ }
+ el('program').textContent=lab.example[h]
+ el('python').hidden=!row.seen;el('copydata').disabled=!row.seen
+ el('predict').hidden=row.seen
+ el('undo').disabled=!row.dots[h].length
+ let info=row.seen?'拖動橫軸或在圖上移動，對照實線和預測點。 · Scrub or drag across the plot to check your marks.':'在圖上點選，或用滑桿配合數字輸入。 · Tap the graph, or use the slider and a number.'
+ if(lab.code==='brokenaxis')info+='　0 與 ±0.2 之間只連可延拓的示例。 · Across the central gap only the extendible case joins.'
+ if(lab.code==='lowerlimit')info+='　只顯示各起點起計三個時間單位。 · Each run shows three time units from its start.'
+ if(lab.code==='gaplaw')info+='　縱軸量度兩解相距多遠。 · The height measures the gap between the paths.'
+ if(lab.code==='tankturnover'||lab.code==='twostreams')info+='　縱軸與 CSV 採用 100c，輸入 5 代表 5%。 · Chart and CSV use 100c. Enter 5 for 5%.'
+ el('hint').textContent=info
+ const keys=['○ 預測點 · Marks × '+split(row.dots[h]).size]
+ if(row.seen){
+   keys.push('━ '+lab.name+' = '+lab.levels[h])
+   if(row.overlay)keys.push('╍ '+lab.levels[(h+1)%3],'··· '+lab.levels[(h+2)%3])
+   if(lab.ref)keys.push('╌ '+lab.refLabel)
+ }
+ el('key').replaceChildren(...keys.map(text=>{const span=document.createElement('span');span.style.whiteSpace='nowrap';span.style.marginRight='.55rem';span.textContent=text;return span}))
+ axes();draw()
+}
+function seek(index){
+ stop();row.index=Math.max(0,Math.min(lab.x.length-1,index));draw()
+}
+function mark(y){
+ stop()
+ if(!Number.isFinite(y)||y<lab.yticks[0]||y>lab.yticks.at(-1)){
+  msg('請填入圖內數值 · Choose a value within the vertical axis');return
+ }
+ row.dots[row.level].push([row.index,y]);refresh()
+ msg('已記下 · Recorded    ('+format(lab.x[row.index])+', '+format(y)+')')
+}
+let dragging=false
+function touch(e,down){
+ const r=el('chart').getBoundingClientRect(),g=geom,a=e.clientX-r.left,b=e.clientY-r.top
+ if(a<g.L-7||a>g.R+7||b<g.T-8||b>g.B+8)return
+ const pos=g.L+Math.max(0,Math.min(g.R-g.L,a-g.L))
+ let index=0
+ for(let i=1;i<lab.x.length;i++)if(Math.abs(g.X(lab.x[i])-pos)<Math.abs(g.X(lab.x[index])-pos))index=i
+ seek(index)
+ if(down&&!row.seen){
+   const y=lab.yticks[0]+(lab.yticks.at(-1)-lab.yticks[0])*Math.max(0,Math.min(1,(g.B-b)/(g.B-g.T)))
+   el('value').value=Number(y.toFixed(lab.precision))
+   mark(el('value').valueAsNumber)
+ }
+}
+el('chart').onpointerdown=e=>{
+ if(e.isPrimary&&e.button===0){dragging=row.seen;el('chart').setPointerCapture(e.pointerId);touch(e,true)}
+}
+el('chart').onpointermove=e=>{if(e.isPrimary&&dragging&&e.buttons)touch(e,false)}
+el('chart').onlostpointercapture=()=>{dragging=false}
+el('add').onclick=()=>mark(el('value').valueAsNumber)
+el('value').onkeydown=e=>{if(e.key==='Enter')el('add').click()}
+el('undo').onclick=()=>{row.dots[row.level].pop();msg('已復原 · Last mark undone');refresh()}
+el('scrub').oninput=e=>seek(Number(e.target.value))
+el('notes').oninput=e=>row.notes=e.target.value
+el('reveal').onclick=()=>{
+ stop();msg('');row.seen=!row.seen
+ if(row.seen)row.index=last()
+ refresh()
+}
+el('play').onclick=()=>{
+ if(playing){stop();return}
+ msg('');const end=last()
+ if(pref.matches){
+   row.seen=true
+   row.index=row.index>=end||row.index<first()?first():Math.min(end,row.index+Math.max(1,Math.round((end-first())/12)))
+   refresh();msg('減少動態模式，每按一次前進一段。 · Reduced motion. Advance one segment per click.');return
+ }
+ if(!row.seen||row.index>=end||row.index<first()) row.index=first()
+ row.seen=true;refresh()
+ const t0=performance.now(),start=row.index
+ el('play').textContent='暫停 · Pause'
+ function frame(now){
+   const i=Math.min(end,start+Math.floor((end-first())*(now-t0)/6500))
+   if(i!==row.index){row.index=i;draw()}
+   if(row.index<end)playing=requestAnimationFrame(frame)
+   else stop()
+ }
+ playing=requestAnimationFrame(frame)
+}
+el('compare').onclick=()=>{row.overlay=!row.overlay;refresh()}
+el('full').hidden=!document.fullscreenEnabled
+el('full').onclick=async()=>{
+ try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}
+ catch{msg('請用瀏覽器全屏 · Use browser fullscreen')}
+}
+document.onfullscreenchange=()=>el('full').textContent=document.fullscreenElement?'離開 · Exit':'全屏 · Full'
+document.onvisibilitychange=()=>{if(document.hidden)stop()}
+pref.onchange=()=>stop()
+function saveText(name,data,type){
+ const a=document.createElement('a'),url=URL.createObjectURL(new Blob(['\uFEFF',data],{type}))
+ a.href=url;a.download=name;document.body.append(a);a.click();a.remove()
+ setTimeout(()=>URL.revokeObjectURL(url),30000)
+}
+el('copydata').onclick=()=>{
+ const grid=[[lab.xlabel,...lab.levels.map(n=>lab.name+'='+n+' '+lab.ylabel),'reference '+lab.ylabel]]
+ lab.x.forEach((x,i)=>grid.push([x,...lab.y.map(column=>column[i]),lab.ref?.[i]??'']))
+ saveText(lab.id+'-demo.csv',grid.map(r=>r.join(',')).join('\r\n'),'text/csv;charset=utf-8')
+}
+el('save').onclick=()=>{
+ const out=['先畫再驗 · Sketch and test　11.7','每個位置保留最後一次預測。 · Last prediction at each position.']
+ labs.forEach((l,k)=>{
+   const r=historyRows[k]
+   out.push('',l.id+'　'+l.title.join(' · '),l.xlabel+' / '+l.ylabel)
+   r.dots.forEach((dots,h)=>{
+    if(!dots.length)return
+    out.push(l.name+' = '+l.levels[h],'位置 · Input\t預測 · Guess\t模型 · Model\t絕對誤差 · Error')
+    for(const [i,p] of Array.from(split(dots)).sort((a,b)=>a[0]-b[0])){
+     const y=r.seen?l.y[h][i]:null
+     out.push([l.x[i],p,y,y==null?null:Math.abs(p-y)].map(format).join('\t'))
+    }
+   })
+   out.push('筆記 · Notes',r.notes)
+ })
+ saveText('Sketch-and-test-11.7.txt',out.join('\r\n'),'text/plain;charset=utf-8')
+}
+for(let i=0;i<3;i++){
+ const b=document.createElement('button')
+ b.id='pick'+i;b.onclick=()=>{stop();row.level=i;if(row.seen)row.index=Math.max(first(),Math.min(last(),row.index));el('value').value='';msg('');refresh()}
+ el('levels').insertBefore(b,el('compare'))
+}
+for(let i=0;i<turns.length;i++){
+ const b=document.createElement('button')
+ b.innerHTML='0'+(i+1)+' '+turns[i]+' <small lang="en">'+names[i]+'</small>'
+ b.onclick=()=>changeStep(i);el('tabs').append(b)
+}
+labs.forEach((l,i)=>el('lesson').add(new Option('0'+(i+1)+'　'+l.title.join(' · '),i)))
+el('lesson').onchange=e=>openLab(Number(e.target.value))
+el('prev').onclick=()=>openLab(which-1);el('next').onclick=()=>openLab(which+1)
+el('back').onclick=()=>changeStep(row.step-1);el('forward').onclick=()=>changeStep(row.step+1)
+// Load a specific exercise without navigating away from unsaved predictions.
+const backupTag='sketch-11.7-v1'
+const feedback=text=>el('notice').textContent=text
+const bounded=(n,min,max)=>Number.isInteger(n)&&n>=min&&n<=max
+el('backup').onclick=()=>{
+ const payload={kind:backupTag,ids:labs.map(l=>l.id),which,rows:historyRows}
+ saveText('Sketch-11.7.json',JSON.stringify(payload),'application/json;charset=utf-8')
+ feedback('已匯出七個實驗的進度。 · Seven lab states exported.')
+}
+el('restore').onclick=()=>el('file').click()
+el('file').onchange=async e=>{
+ const f=e.target.files[0]
+ if(!f)return
+ e.target.value=''
+ try{
+  const state=JSON.parse((await f.text()).replace(/^\uFEFF/,''))
+  if(state.kind!==backupTag||!bounded(state.which,0,labs.length-1)||
+    !Array.isArray(state.rows)||state.rows.length!==labs.length||
+    JSON.stringify(state.ids)!==JSON.stringify(labs.map(l=>l.id)))throw Error()
+  const proposed=state.rows.map(({level,index,step,seen,overlay,notes,dots},i)=>{
+   const l=labs[i]
+   if(!bounded(level,0,2)||!bounded(step,0,5)||!bounded(index,0,l.x.length-1)||
+     typeof seen!=='boolean'||typeof overlay!=='boolean'||typeof notes!=='string'||notes.length>6000||
+     !Array.isArray(dots)||dots.length!==3||!dots.every(a=>Array.isArray(a)&&a.every(p=>
+      Array.isArray(p)&&p.length===2&&bounded(p[0],0,l.x.length-1)&&Number.isFinite(p[1])&&
+      p[1]>=l.yticks[0]&&p[1]<=l.yticks.at(-1))))throw Error()
+   return {level,index,step,seen,overlay,notes,dots}
+  })
+  if(historyRows.some(r=>r.notes||r.dots.some(a=>a.length))){
+    feedback('保留現有作答。請另開空白實驗頁讀取。 · Drafts kept. Restore in a fresh tab.');return
+  }
+  historyRows.splice(0,historyRows.length,...proposed)
+  openLab(state.which)
+  feedback('進度已還原。 · Progress restored.')
+ }catch{feedback('檔案不符。作答已保留。 · File mismatch. Drafts kept.')}
+}
+const linked=labs.findIndex(l=>l.id===new URLSearchParams(location.search).get('lab'))
+openLab(Math.max(0,linked))
+new ResizeObserver(()=>{axes();draw()}).observe(el('chart'))
+</script>
+</body></html>
