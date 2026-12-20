@@ -1,0 +1,86 @@
+[
+  {
+    "id": "G5-8.4-P-01",
+    "parent": null,
+    "unit": "9.4",
+    "type": "practice",
+    "prompt": [
+      "從校門 A 送借書證到圖書館 J。以下是全部雙向通道，AB2 表示 A 與 B 之間走 2 分鐘。AB2、AC5、AD9、BC2、BD6、BE7、CE2、CF4、DE2、DG3、EF3、EG2、EH6、FH3、GI2、GJ8、HI2、HJ4、IJ3。用 Dijkstra 法找最短路，逐次記錄定案的點、時間及前一點。同時到達按字母順序定案，等長時保留原前一點。EG 雙向封閉後要多走多久？",
+      "Carry a library card from gate A to library J. Here are all two-way passages. AB2 means two minutes between A and B. AB2, AC5, AD9, BC2, BD6, BE7, CE2, CF4, DE2, DG3, EF3, EG2, EH6, FH3, GI2, GJ8, HI2, HJ4, IJ3. Find a shortest route by Dijkstra’s algorithm. Record each settled point, time and predecessor. Settle ties alphabetically and keep the previous predecessor on equal times. How much extra time is needed if EG closes both ways?"
+    ],
+    "hint": [
+      "用便條記錄各點暫時最早到達的時間。每次選最早的未定案點，再沿通道嘗試縮短鄰點的時間。",
+      "Write a tentative earliest arrival on each sticky note. Take the earliest unsettled point and try improving its neighbours along each passage."
+    ]
+  },
+  {
+    "id": "G5-8.4-P-02",
+    "parent": null,
+    "unit": "9.4",
+    "type": "open",
+    "prompt": [
+      "校慶連續六天每天恰需一隊音響員。每份報價須整段接受，首尾日都計，費用為整段點數。A(1–2,14)、B(1–3,19)、C(1,9)、D(2–4,14)、E(3–4,9)、F(4–6,12)、G(5–6,7)、H(3–6,20)、I(1–6,34)、J(4,6)。用 Dijkstra 法找全部最便宜排法，再設計一個按天核對的選約模型。列出兩者成立的假設。若 G 撤回，或若 F、G、H、I 同時撤回，各會怎樣？",
+      "A six-day school festival needs exactly one sound crew each day. Take each quote in full. Day ranges include both ends and prices are total credits. A(1–2,14), B(1–3,19), C(1,9), D(2–4,14), E(3–4,9), F(4–6,12), G(5–6,7), H(3–6,20), I(1–6,34), J(4,6). Use Dijkstra’s algorithm to find all cheapest schedules. Design a second selection model checking each day. State the assumptions for both. What changes if G withdraws, or if F, G, H and I all withdraw together?"
+    ],
+    "hint": [
+      "把點理解為「已完成多少天」。若某段從第 2 天開始，它的起點應該是哪張便條？遇到同價，要保留哪些紀錄？",
+      "Let a point mean how many days are already complete. On which note should a job starting on day 2 begin? What records must survive a tie?"
+    ]
+  },
+  {
+    "id": "G5-8.4-P-03",
+    "parent": null,
+    "unit": "9.4",
+    "type": "practice",
+    "prompt": [
+      "四人 A、B、C、D 各可帶一個活動，每個活動只需一人。資格為 A(1,3,4,5)、B(2,6)、C(1,2)、D(1,2)。由源點 s 到各人、各活動到匯點 t 的容量均為 1。由人指向合資格活動的容量無上限。從已安排 A 帶 1、B 帶 2 開始，沿剩餘網絡逐次增流，先嘗試 C 再嘗試 D。列出每條增流路、可增加的量和最後安排，以切割網絡證明最大值。",
+      "Each of A, B, C and D can lead one activity. Each activity needs at most one leader. Eligibility is A(1,3,4,5), B(2,6), C(1,2), D(1,2). Arcs from source s to people and from activities to sink t each have capacity 1. Eligible person-to-activity arcs are unbounded. Begin with A on 1 and B on 2. Augment through the residual network, trying C then D. Give each augmenting path, its possible increase and the final assignment. Prove maximality with a cut."
+    ],
+    "hint": [
+      "已派人的活動也可進入搜尋。沿已用邊的反向走一步，想想哪一個舊安排會被取消。",
+      "An occupied activity can still be searched. Take one step backwards along a used arc. Which old assignment would it cancel?"
+    ]
+  },
+  {
+    "id": "G5-8.4-P-04",
+    "parent": null,
+    "unit": "9.4",
+    "type": "open",
+    "prompt": [
+      "為學生與活動的任何有限資格表設計兩種求最多配對的方法。每人每活動最多用一次，未配對也可以。解釋何謂二分圖，證明為何最大流能給出最大配對的大小及實際名單，並以逐邊選取的整數模型交叉核對。若電腦傳回分數流量，應如何處理？若三人互相都能組成二人隊，原來的分層建圖還可直接使用嗎？用例子說明。",
+      "Design two ways to find the most pairs in any finite student–activity eligibility table. Use each person and activity at most once. Unmatched vertices are allowed. Define a bipartite graph. Prove how maximum flow yields both the size and the actual list of a maximum matching, and cross-check with an integer model selecting edges. What if the computer returns fractional flows? If any two of three people can form a team, can the same layered construction be used directly? Illustrate your decision."
+    ],
+    "hint": [
+      "先把一對人和活動變成一條流量為一的路，然後倒過來讀。若把同一人放在兩層，誰負責限制他只能參與一次？",
+      "First turn one person–activity pair into a unit path, then read in reverse. If the same person appears in both layers, what enforces a single use overall?"
+    ]
+  },
+  {
+    "id": "G5-8.4-P-05",
+    "parent": null,
+    "unit": "9.4",
+    "type": "practice",
+    "prompt": [
+      "攝影隊從 O 出發，A、B、C、D 各拍一次後回到 O。只用表中直達路段。列出發地的順序和每行目的地順序均為 O、A、B、C、D。五行分鐘數為 O(–,10,14,12,15)、A(11,–,12,9,8)、B(15,11,–,8,12)、C(14,9,10,–,6)、D(10,12,14,15,–)。用排列逐一驗證最快巡迴，與每步去最近未訪點的做法比較，再檢查最快巡迴倒轉方向需時多少。",
+      "A camera crew starts at O, visits A, B, C and D exactly once each and returns to O. Use only direct legs from the table. Origin rows and destination columns both follow O, A, B, C, D. Times in minutes are O(–,10,14,12,15), A(11,–,12,9,8), B(15,11,–,8,12), C(14,9,10,–,6), D(10,12,14,15,–). Verify the fastest tour by enumerating permutations. Compare with visiting the nearest unvisited point each time and check the time of the fastest tour in reverse."
+    ],
+    "hint": [
+      "固定兩端為 O，把四張地點卡排在中間。每一段先找出發地那一行，最後一段也要記帳。",
+      "Fix O at both ends and permute four cards in between. Use the departure row for each leg, including the return."
+    ]
+  },
+  {
+    "id": "G5-8.4-P-06",
+    "parent": null,
+    "unit": "9.4",
+    "type": "practice",
+    "prompt": [
+      "校內闖關由 A 到 D，耗點為正，獎勵記負。只有 A→B 2、A→C 4、C→B −5、B→D 1、C→D 4。試用每個點只定案一次、D 定案即停止的 Dijkstra 法，再逐條路驗算。解釋兩者是否一致、哪一步的保證失效及如何在這張無環圖修正。若另加 B→C 4 且可重複走同一段並重複得獎，最小總耗點還存在嗎？",
+      "A school challenge runs from A to D. Spending is positive and rewards negative. The only arcs are A→B 2, A→C 4, C→B −5, B→D 1, C→D 4. Try Dijkstra’s algorithm settling each point once and stopping when D settles. Check every route. Explain whether the results agree, which guarantee fails and how to fix the calculation on this acyclic graph. If B→C 4 is added and legs and rewards can repeat, is there still a minimum total cost?"
+    ],
+    "hint": [
+      "定案時比較的是暫時耗點。試把 C 放在它能影響的點之前處理。新圖中繞一圈的淨耗點是多少？",
+      "Settlement compares tentative costs. Try processing C before points it can affect. What does one lap cost in the new graph?"
+    ]
+  }
+]

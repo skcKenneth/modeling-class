@@ -4593,7 +4593,289 @@ plt.close(fig)''')
                "Give pair lists under both rules, checks by person and a counterexample to an incorrect criterion.")
 
 
+def bendcost(md, code):
+    md("intro", "感應器在第 0、1、2 分鐘讀出 1、4、3 格。圖必須通過首尾，可選擇是否在中間讀數轉折。每畫一段付 fee 點，每一格誤差的平方另付一點。",
+       "A sensor reads 1, 4 and 3 at minutes 0, 1 and 2. Pass through both endpoints. You may bend at the middle reading. Pay fee points per segment plus one point per unit of squared error.")
+    md("hook", "把折線畫得完全貼合讀數，需要多付多少？先畫出兩種候選線。",
+       "What extra fee would an exact fit cost? Sketch both options first.",
+       "## 1　先猜轉折價值 · Predict the value of a bend")
+    code('prediction','''my_guess = ""''')
+    md("explore", "直線從 1 到 3，用兩分鐘。中途預測為兩端平均。試三種收費，看中途誤差有沒有隨之改變。",
+       "The straight line rises from 1 to 3 over two minutes. Its midpoint is the mean. Try three fees. Does the middle error change?",
+       "## 2　分開量度與定價 · Separate measurement and price")
+    code('inputs','''fee = 3
+if fee not in (3,4,8):
+    raise ValueError("試 3、4 或 8。Try 3, 4 or 8.")
+values = [1,4,3]
+half = (values[0]+values[-1])/2
+loss = (values[1]-half)**2
+print(half,loss)''')
+    md("theory", "直線付一次固定費和一個殘差平方。折線付兩次固定費，殘差為零。找出最低成本時保留所有平手情況。",
+       "The straight fit pays one fee plus a squared residual. Two segments cost two fees and leave zero residual. Keep every tied minimum.",
+       "## 3　比較總費用 · Compare total cost")
+    code('model','''cost = {"straight":fee+loss,"bend":2*fee}
+winners = [k for k in cost if cost[k]==min(cost.values())]
+print(list(cost.values()))
+print(winners)''')
+    md("proof", "折線費用減去直線費用等於固定費減去省下的誤差費。兩者相等時就有兩個最省方案。把 fee 另改成 4 驗證平手。",
+       "Subtracting straight cost from bent cost leaves the fee less the saved error charge. Equal charges give a tie. Check fee 4 separately here.",
+       "## 4　找出臨界值 · Find the break-even point")
+    code('check','''assert cost["bend"]-cost["straight"] == fee-loss
+assert 4+loss == 2*4
+print(fee-loss)''')
+    md("example", "中間虛線的長度是殘差。計費時要取平方，收費愈高，愈要留意每次新增一段能省多少。",
+       "The dashed vertical shows the residual. Square it to get the penalty. As fees rise, compare that saving with each extra segment.",
+       "## 5　圖上量出代價 · Read the penalty from the graph")
+    code('plot-work','''fig,ax = plt.subplots(figsize=(7.4,3.7),dpi=125,layout="constrained")
+ax.plot([0,2],[1,3],color=ink,label=f"Straight cost {fee+loss:g}")
+ax.plot([0,1,2],values,"o-",color=accent,markeredgecolor=ink,label=f"Split cost {2*fee:g}")
+ax.plot([1,1],[half,4],"--",color="0.3",label="Residual")
+ax.set(xlabel="Time (min)",ylabel="Reading",xticks=[0,1,2],ylim=(0,5))
+ax.legend(frameon=False,bbox_to_anchor=(1,1))
+plt.show()
+plt.close(fig)''')
+    md("exercise", "換回模型車。用紀錄編號表示轉折，逐段只算兩端之間的點。若時間間距不相等，預測仍是兩端平均嗎？",
+       "Return to the model car. Index the bends and count interior observations once per segment. For unequal time gaps, is prediction still the mean of the two ends?",
+       "## 6　選擇轉折 · Select bends")
+    code('trial-work','''def segment_cost(records, left, right, fee):
+    pass''')
+    fit_report(md, code, "G5-8.3-P-06", "8.3", "交所有候選費用表、最省分段函數及兩個基準。",
+               "Submit the full cost table, the cheapest piecewise function and both baselines.")
+
+
+def gridmargins(md, code):
+    md("intro", "兩組同學分擔早、午、晚三次當值。第一組負責兩次，第二組一次。每組每節最多一席，一節可以有兩組同場。",
+       "Two groups cover morning, noon and evening. Group A takes two slots and B one. Each group takes at most one place per slot. Both may serve together.")
+    md("hook", "若早上要兩組人，另外兩節還能各有一組嗎？先比較需要的總席數。",
+       "If the morning takes two groups, can each other slot still have one? First compare totals.",
+       "## 1　檢查總額 · Check totals")
+    code('prediction','''my_guess = ""''')
+    md("explore", "早上、午間、晚間分別需要 quota、1、2 減 quota 組。保留 quota 等於 3 這個故意放入的錯誤，觀察總數檢查會否發現它。",
+       "Require quota, 1 and 2 minus quota groups. Keep the deliberate error at quota 3. Will a totals check catch it?",
+       "## 2　建立欄限制 · Set column requirements")
+    code('inputs','''quota = 1
+if quota not in (1,2,3):
+    raise ValueError("選 1、2 或 3。Choose 1, 2 or 3.")
+rows = [2,1]
+cols = [quota,1,2-quota]
+print(sum(rows),sum(cols),all(0<=c<=2 for c in cols))''')
+    md("theory", "每行用三個 0 或 1 表示。先留下行和正確的安排，再把兩行逐欄相加。試用 print 查看第一行有哪些候選。",
+       "Encode a row with three bits. Keep candidates with correct row sums. Add two rows column by column. Print the first row candidates if needed.",
+       "## 3　先行後列 · Rows then columns")
+    code('model','''from itertools import product
+bits = list(product([0,1],repeat=3))
+options = [[b for b in bits if sum(b)==r] for r in rows]
+tables = []
+for a,b in product(*options):
+    if [x+y for x,y in zip(a,b)]==cols:
+        tables.append((a,b))
+print(len(tables))''')
+    md("proof", "每格都在一行和一列各計一次，所以兩邊總數相等。但每欄只得兩格，欄和必在 0 到 2。用另一種方法核查所有六格。",
+       "Every cell is counted once by row and once by column, so totals agree. A column has only two cells, forcing a sum between 0 and 2. Check all six cells independently.",
+       "## 4　由格數得上限 · Bound the sums by size")
+    code('check','''direct = 0
+for z in product([0,1],repeat=6):
+    if [sum(z[:3]),sum(z[3:])]==rows and [sum(z[j::3]) for j in range(3)]==cols:
+        direct += 1
+assert direct==len(tables)
+print(direct)''')
+    md("example", "陰影帶顯示各欄的容許範圍。即使每欄都在帶內，仍要填出實際安排才有可行證據。",
+       "The band shows the allowed column range. Even inside the band, produce an actual schedule to establish feasibility.",
+       "## 5　指出錯在哪裏 · Identify the obstruction")
+    code('plot-work','''fig,ax = plt.subplots(figsize=(7.4,3.7),dpi=125,layout="constrained")
+ax.axhspan(0,2,color=accent,alpha=.45,label="Allowed range")
+ax.scatter(["Morning","Noon","Evening"],cols,s=85,color=ink,label="Required")
+ax.set(ylabel="Groups",yticks=range(-1,4),ylim=(-1.5,3.5))
+ax.legend(frameon=False,bbox_to_anchor=(1,1))
+plt.show()
+plt.close(fig)''')
+    md("exercise", "換回班刊投稿。保留作者組別標籤，調換兩行後重算行和、列和，判斷是否得到另一張表。",
+       "Return to the magazine. Preserve team labels. Swap two rows, compute both margins again and decide whether the table changed.",
+       "## 6　保留標籤 · Keep the labels")
+    code('trial-work','''def inspect_margins(table, rows, cols):
+    pass''')
+    fit_report(md, code, "G5-8.3-P-12", "8.3", "交可行表或不可行證明，另交核查程式和換行的結論。",
+               "Submit a feasible table or obstruction, a checker and your conclusion on swapping rows.")
+
+
+def walktime(md, code):
+    md("intro", "快遞員從 P 出發。雙向路 PQ、PR、QR、QS、RS 分別需 2、6、detour、7、2 分鐘。所有車程固定且非負。",
+       "A courier starts at P. Two-way roads PQ, PR, QR, QS and RS take 2, 6, detour, 7 and 2 minutes. Travel times are fixed and nonnegative.")
+    md("hook", "剛從 P 出發，直達 R 要 6 分鐘。先去 Q 再去 R 有沒有可能更快？",
+       "The direct time from P to R is 6 minutes. Could a route through Q beat that?",
+       "## 1　直達或繞路 · Direct or via Q")
+    code('prediction','''my_guess = ""''')
+    md("explore", "改動 QR 的時間。先只看通往 R 的兩個候選，再用完整圖求解。",
+       "Change the time on QR. Compare two ways to R before solving the full network.",
+       "## 2　試三種時間 · Try three travel times")
+    code('inputs','''detour = 1
+if detour not in (1,4,7):
+    raise ValueError("試 1、4 或 7。Try 1, 4 or 7.")
+roads = {"PQ":2,"PR":6,"QR":detour,"QS":7,"RS":2}
+print(roads["PR"],roads["PQ"]+roads["QR"])''')
+    md("theory", "Dijkstra 法每輪選暫定時間最小的未定站，平手按字母排序。只在路程嚴格縮短時更改前一站。字典 best 記錄由起點到各站的最短已知時間。",
+       "Dijkstra’s algorithm settles the unvisited stop with the smallest tentative time, using alphabetical ties. Change its predecessor only for a strict improvement. The dictionary best stores the shortest known times from the start.",
+       "## 3　逐站定案 · Settle one stop at a time")
+    code('model','''best = dict.fromkeys("PQRS",float("inf"))
+best["P"] = 0
+previous = {}
+order = []
+while len(order)<4:
+    u = min((k for k in best if k not in order),key=lambda k:(best[k],k))
+    order.append(u)
+    for pair,t in roads.items():
+        if u not in pair:
+            continue
+        v = pair.replace(u,"")
+        if best[u]+t < best[v]:
+            best[v] = best[u]+t
+            previous[v] = u
+print(order)
+print(list(best.values()))
+print(previous["R"])''')
+    md("proof", "每條路兩端的時間差都不超過該段車程。沿任何 P 到 S 的路把這些不等式相加，得到到達 S 的時間下界。由前一站倒推的路若剛好達到下界，便證明最短。",
+       "Across each road the difference in labels cannot exceed its travel time. Summing along any route from P to S bounds the journey below. A path traced through predecessors that attains the bound certifies optimality.",
+       "## 4　核對下界和路線 · Check a bound and a route")
+    code('check','''assert all(abs(best[u]-best[v])<=t for (u,v),t in roads.items())
+route = "S"
+while route[0]!="P":
+    route = previous[route[0]]+route
+total = sum(roads["".join(sorted([u,v]))] for u,v in zip(route,route[1:]))
+assert total == best["S"]
+print(route,total)''')
+    md("example", "依確認次序畫出時間。QR 用 4 分鐘時，R 的時間有兩個來源，為何保留 P？",
+       "Plot settled times in order. With a four-minute QR, two routes to R tie. Why retain P?",
+       "## 5　處理平手 · Resolve a tie")
+    code('plot-work','''fig,ax = plt.subplots(figsize=(7.4,3.7),dpi=125,layout="constrained")
+ax.plot(order,[best[u] for u in order],"-o",color=ink,markerfacecolor=accent,markersize=9,label="Settled time")
+ax.scatter(["R"],[roads["PQ"]+detour],s=160,facecolors="none",edgecolors="0.25",marker="s",label="R via Q",zorder=5)
+ax.set(xlabel="Settled stop in order",ylabel="Time from P (min)",ylim=(-.5,10))
+ax.legend(frameon=False,bbox_to_anchor=(1,1))
+plt.show()
+plt.close(fig)''')
+    md("exercise", "換到校門送證圖。記錄每次確認的站和當時的時間。封路時兩方向都要刪去，再由頭求解。",
+       "Use the library network. Record each settled stop with its time. Remove a closed road in both directions and solve again.",
+       "## 6　封路後重算 · Recompute after closure")
+    code('trial-work','''def shortest_times(edges, start):
+    pass''')
+    fit_report(md, code, "G5-8.4-P-01", "8.4", "交兩份定案表、由終點倒推的路線和路程下界驗算。",
+               "Submit two settlement logs, routes traced from the end and independent lower-bound checks.")
+
+
+def coverweight(md, code):
+    md("intro", "公園有三條步道，分別連接中心 H 和三個出口 X、Y、Z。每條步道最少有一端放方向牌。中心一塊收 price 點，每個出口一塊收 1 點。",
+       "Three park paths connect hub H to exits X, Y and Z. Cover each path with a sign at one or both ends. A sign costs price credits at H and one at each exit.")
+    md("hook", "用一塊牌就可以覆蓋所有路。這個方案會否比用三塊牌更貴？",
+       "One sign can cover every path. Could that cost more than three signs?",
+       "## 1　分清目標 · Identify the objective")
+    code('prediction','''my_guess = ""''')
+    md("explore", "試不同的中心價格，先預測哪個位置最合算。把每一條路寫成兩個端點。",
+       "Try different hub prices. Predict the best locations. Represent each path by its endpoints.",
+       "## 2　給每點定價 · Set vertex costs")
+    code('inputs','''price = 6
+if price not in (2,4,6):
+    raise ValueError("試 2、4 或 6。Try 2, 4 or 6.")
+cost = {"H":price,"X":1,"Y":1,"Z":1}
+edges = ["HX","HY","HZ"]
+print(price,sum(cost[k] for k in "XYZ"))''')
+    md("theory", "用四個 0 或 1 控制放牌位置。集合與每條路的端點至少共有一點，才算覆蓋。先檢查可行性，然後用總收費比較。",
+       "Four bits control sign placement. The chosen set must intersect the endpoints of every path. Check feasibility before comparing total costs.",
+       "## 3　逐一檢查覆蓋 · Check every path")
+    code('model','''from itertools import product
+plans = {}
+for bits in product([0,1],repeat=4):
+    selected = "".join(k for k,b in zip(cost,bits) if b)
+    if all(set(selected)&set(edge) for edge in edges):
+        plans[selected] = sum(cost[k] for k in selected)
+best = min(plans.values())
+print(len(plans))
+print([k for k in plans if plans[k]==best])''')
+    md("proof", "若選中心，花費最少是中心價。若不選，三個出口全都要放牌。兩種下界都可單獨達到，所以兩者之小就是最優值。",
+       "If H is selected, pay at least its price. Without H all exits need signs. Each bound is attainable in its case, so their minimum is optimal.",
+       "## 4　分兩類證明 · Prove by cases")
+    code('check','''assert best==min(price,3)
+print(best)''')
+    md("example", "相同牌數的方案可能有不同開支。試找出成本相同但位置不同的方案。",
+       "Layouts with the same count can cost different amounts. Find layouts that tie in cost despite different locations.",
+       "## 5　比較可行方案 · Compare feasible layouts")
+    code('plot-work','''fig,ax = plt.subplots(figsize=(7.4,3.7),dpi=125,layout="constrained")
+ax.bar(range(len(plans)),list(plans.values()),color=[ink if v==best else accent for v in plans.values()])
+ax.set_xticks(range(len(plans)),list(plans),rotation=30)
+ax.set(xlabel="Selected vertices",ylabel="Cost (credits)")
+ax.set_ylim(0,max(plans.values())+1)
+plt.show()
+plt.close(fig)''')
+    md("exercise", "換到展覽場地。先照原編號計分，保留零價格的櫃台。若加一塊牌不增加費用，應怎樣報告平手？",
+       "Switch to the exhibition. Keep the original numbering and include zero-price counters. If another sign costs nothing, how will you report ties?",
+       "## 6　檢查零價格 · Check zero prices")
+    code('trial-work','''def feasible_covers(edges, weights):
+    pass''')
+    fit_report(md, code, "G5-8.5-P-02", "8.5", "分開交代最低成本、達到它的放牌位置和所有限制式。",
+               "Report the minimum cost, placement choices attaining it and all constraints separately.")
+
+
+def dispatchflow(md, code):
+    md("intro", "沿用 9.4 投影的模擬速遞網絡。A 出發，F 收貨。每天 AB、AC 分別最多 4、5 箱，BD、BE、CD、CE 分別 4、1、3、4 箱，DF、EF 分別 5、4 箱。只有沿箭頭走的四條路，中途不能存貨。",
+       "Use the simulated delivery network from projection 9.4. Ship from A to F. Daily quotas in crates are 4 and 5 on AB and AC, 4, 1, 3 and 4 on BD, BE, CD and CE, and 5 and 4 on DF and EF. Use the four forward routes with no storage.")
+    md("hook", "先在投影試走 ACDF、ACEF、ABEF、ABDF，每次按「盡量運」。記錄送達量。還有哪一段閒置卻用不上？",
+       "In the projection, try ACDF, ACEF, ABEF and ABDF in that order, using Fill each time. Record deliveries. Which unused capacity cannot be exploited?",
+       "## 1　先做投影實驗 · Run the projection first")
+    code('prediction','''my_guess = ""''')
+    md("explore", "只調低通往 F 的 DF 額度，其他路不變。入 F 與出 A 分別給出上界。先預測容量損失能否由另一路彌補。",
+       "Reduce only DF. The edges entering F and leaving A give upper bounds. Predict whether another route could absorb the loss.",
+       "## 2　找兩道切割 · Find two cuts")
+    code('inputs','''trunk = 5
+if trunk not in (5,4,3):
+    raise ValueError("試 5、4 或 3。Try 5, 4 or 3.")
+limits = dict(AB=4,AC=5,BD=4,BE=1,CD=3,CE=4,DF=trunk,EF=4)
+bound = min(limits["AB"]+limits["AC"],limits["DF"]+limits["EF"])
+print(bound)''')
+    md("theory", "四個整數依次表示 ABDF、ABEF、ACDF、ACEF 的箱數。每條路都經過一段中層通道，因此可用該段額度限制枚舉範圍。再淘汰共用出入口時超額的計劃。",
+       "Four integers give crates on ABDF, ABEF, ACDF and ACEF in order. Each uses one middle lane. Its quota bounds the search. Exclude combinations exceeding a shared entry or exit quota.",
+       "## 3　枚舉整箱方案 · Enumerate whole-crate plans")
+    code('model','''from itertools import product
+ranges = [range(limits[k]+1) for k in ("BD","BE","CD","CE")]
+plans = []
+for a,b,c,d in product(*ranges):
+    if a+b<=4 and c+d<=5 and a+c<=trunk and b+d<=4:
+        plans.append((a,b,c,d))
+best = max(map(sum,plans))
+winners = [p for p in plans if sum(p)==best]
+print(len(plans),best,len(winners))
+print(winners[0])''')
+    md("proof", "每箱必經 A 的出口和 F 的入口。若整箱方案已達較小的上界，即使容許分箱也不能做得更好。沿每條路重新加總用量，獨立核對。",
+       "Every crate crosses the exits of A and the entrances of F. If a whole-crate plan attains the smaller bound, even fractional flow cannot improve it. Sum usage along each route as an independent check.",
+       "## 4　由可行到最優 · Certify optimality")
+    code('check','''routes = ["ABDF","ABEF","ACDF","ACEF"]
+usage = {k:sum(n for n,r in zip(winners[0],routes) if k in r) for k in limits}
+assert all(usage[k]<=limits[k] for k in limits)
+assert best==bound==usage["DF"]+usage["EF"]
+print(best)''')
+    md("example", "深色代表一個最優方案的使用量。找出仍有餘額的路，再解釋為何多一箱也送不到。留意投影顯示餘額，這張圖顯示用量。",
+       "Dark bars show one optimal allocation. Find roads with spare capacity and explain why another crate is impossible. The projection shows remaining quota and the chart shows usage.",
+       "## 5　核對容量及用量 · Check quotas and use")
+    code('plot-work','''fig,ax = plt.subplots(figsize=(7.4,3.7),dpi=125,layout="constrained")
+ax.bar(list(limits),list(limits.values()),width=.8,color=accent,label="Quota")
+ax.bar(list(usage),list(usage.values()),width=.45,color=ink,label="Used")
+ax.set(xlabel="Directed lane",ylabel="Crates per day",ylim=(0,6))
+ax.legend(frameon=False,bbox_to_anchor=(1,1))
+plt.show()
+plt.close(fig)''')
+    md("exercise", "轉到展板網絡。按每條箭頭設流率變量，不能假定只有四條路或只限整數。反轉一條邊時重寫兩端的守恆式。",
+       "Move to the exhibit network. Assign a flow rate to each arrow. Do not assume four routes or integer rates. Reversing one edge changes the balance equations at its two ends.",
+       "## 6　改用邊變量 · Use edge variables")
+    code('trial-work','''def check_flow(edges, flow, source, sink):
+    pass''')
+    fit_report(md, code, "G5-8.5-P-04", "8.5", "交兩個方向設定的線性規劃、逐站驗算及達到同一數值的流與切割。",
+               "For each orientation give a linear programme, node checks and matching flow and cut values.")
+
+
 LABS = {
+    "G5-8.3-P-06": ("9.4", "多一段值得嗎？", "Is another segment worth it?", bendcost),
+    "G5-8.3-P-12": ("9.4", "一樣的總數，幾張表？", "Same totals, how many tables?", gridmargins),
+    "G5-8.4-P-01": ("9.4", "最近的站一定先到嗎？", "Which stop is settled first?", walktime),
+    "G5-8.5-P-02": ("9.4", "最少牌還是最低成本？", "Fewest signs or lowest cost?", coverweight),
+    "G5-8.5-P-04": ("9.4", "從送貨動畫驗證最大流", "Verify the flow from the delivery animation", dispatchflow),
     "G5-8.1-P-01": ("9.4", "先到先得會漏掉誰？", "Who loses out under first come, first served?", staffing),
     "G5-8.1-J-01": ("9.4", "巡查需要折返多遠？", "How far must the inspector backtrack?", postwalk),
     "G5-8.2-P-01": ("9.4", "交叉點能否轉線？", "Can we change at a crossing?", crossstop),

@@ -1,0 +1,282 @@
+[
+  {
+    "id": "G5-8.3-P-01",
+    "parent": null,
+    "unit": "9.4",
+    "type": "open",
+    "prompt": [
+      "校報把每位作者畫成一點，合寫過至少一篇就連無向邊。模擬舊表只有 AB、BC、CD、DE，A 是固定起點。分別加入 CE，或改為只保留 AB、BC、CE、DE。比較 D 到 A 的最少邊數。若舊表只增不減，距離可以怎樣變？給出一條新邊使它縮短，另用「只計最近一年」解釋距離能否上升或消失。",
+      "A school magazine uses an undirected link for any two writers who have shared a byline. A is the fixed starting author. The simulated old list contains only AB, BC, CD and DE. Either add CE, or instead keep only AB, BC, CE and DE. Compare the least number of links from D to A. How can distance change if the old list only grows? Supply a single link that shortens it, then test increases or lost contact when only the most recent year counts."
+    ],
+    "hint": [
+      "把原來的最短路用鉛筆描出。改表後先查那條路還在不在。",
+      "Trace the old shortest route. Check whether that route survives each update."
+    ]
+  },
+  {
+    "id": "G5-8.3-P-02",
+    "parent": null,
+    "unit": "9.4",
+    "type": "open",
+    "prompt": [
+      "在可靠的公開網上資料查考 Paul Erdős 的研究及 Erdős 數。自選一名數學教授，另選一位其他學者作示範。逐篇核實合著、列出作者和出處、記下查閱日期，畫出只計已核實文章的圖，計算兩人各自到 Erdős 的最短距離。再與公開研究記錄比較。何時只能報上界或「未找到」？若找到數值不同的說法，解釋收錄規則有何影響。",
+      "Use reliable online sources to investigate Paul Erdős, his work and the Erdős number. Choose a mathematics professor and another scholar for comparison. Verify joint papers, cite authors and sources with access dates and draw a graph restricted to the papers checked. Calculate each person's distance to Erdős in it. Compare with published research records. When should you report only an upper bound or “no path found”? Explain how inclusion rules could affect conflicting reports."
+    ],
+    "hint": [
+      "先核對作者身分。一篇獨著文章提到某人能否證明二人合寫過？",
+      "Check author identities first. Does a mention in a single-author paper establish joint authorship?"
+    ]
+  },
+  {
+    "id": "G5-8.3-P-03",
+    "parent": null,
+    "unit": "9.4",
+    "type": "open",
+    "prompt": [
+      "模擬科展中，甲乙做過展板，乙丙做過模型，丙丁做過影片。器材借出紀錄依次是乙給甲、乙給丙、丁給丙。以 A、B、C、D 代表四人。設計兩種量度「接近」的關係，一種無向，一種有向。各自列點、邊、A 到 D 的距離，再算 B 能沿邊到達的其他人數。另提出校園中一種新關係和查證方法。",
+      "In a simulated fair AB shared a display, BC a model, CD a film. Equipment went from B to A, B to C and D to C. Design two measures of closeness among A, B, C and D, one undirected and one directed. Give vertices, edges, distance from A to D and the number of others reachable from B in each. Suggest a new school relation and how to check it."
+    ],
+    "hint": [
+      "借出和收到可否交換？先寫清一條箭頭代表甚麼。",
+      "Can lending and receiving be exchanged? Define a single arrow first."
+    ]
+  },
+  {
+    "id": "G5-8.3-P-04",
+    "parent": null,
+    "unit": "9.4",
+    "type": "practice",
+    "prompt": [
+      "舞台燈模擬紀錄按時間列為 (0,2)、(1,5)、(3,3)、(5,5)、(6,9)、(8,10)、(9,9)，每點是（分鐘，亮度分），從 1 編號。每條線段穿過兩端數據點，收 8 點，再加上該段所有中間點的垂直偏差平方和，偏差是一條直線的預測減紀錄。畫圖並逐筆檢查第 3 點至 7 點和第 4 點至 7 點的費用為何相同。可否推論兩條完整擬合路徑也同價？",
+      "A simulated stage log records (minute, light score) pairs (0,2), (1,5), (3,3), (5,5), (6,9), (8,10), (9,9), numbered from 1. Join observed endpoints by a straight line. Each segment costs 8 credits plus the sum of squared vertical errors at interior data points, with error equal to prediction minus observation. Plot and compute why segments from 3 to 7 and 4 to 7 cost the same. Must whole fits using them cost the same?"
+    ],
+    "hint": [
+      "比較兩條直線的斜率和其中一個端點。較長一段多計了哪一點？",
+      "Compare slopes and one shared endpoint. Which extra observation is counted on the longer segment?"
+    ]
+  },
+  {
+    "id": "G5-8.3-P-05",
+    "parent": null,
+    "unit": "9.4",
+    "type": "practice",
+    "prompt": [
+      "沿用第 4 題的舞台燈模擬紀錄 (0,2)、(1,5)、(3,3)、(5,5)、(6,9)、(8,10)、(9,9)。每段固定費改為 2，另付中間點垂直偏差平方和的 1 倍。第 1 點起、第 7 點止，只能向右連接觀測點。重算所有 $i<j$ 的段價，填上三角表，示範一個非整數格的算法，求最低總價和斷點。",
+      "Use the simulated light records (0,2), (1,5), (3,3), (5,5), (6,9), (8,10), (9,9) from Problem 4. Change the fixed cost per segment to 2 and charge 1 per squared vertical error at interior points. Start at point 1, end at 7 and join observed points only to the right. Recompute the upper triangular cost table for every $i<j$. Show one fractional entry and find the cheapest total and knots."
+    ],
+    "hint": [
+      "先填相鄰兩點。到一個點的最佳費用可按最後一段的起點分類。",
+      "Fill adjacent pairs first. Classify arrivals by the start of the last segment."
+    ]
+  },
+  {
+    "id": "G5-8.3-P-06",
+    "parent": null,
+    "unit": "9.4",
+    "type": "practice",
+    "prompt": [
+      "模型車測試的五筆模擬紀錄是（秒，位置分）(0,1)、(2,6)、(4,5)、(6,8)、(8,16)。第一和最後一點必選，中途只能在紀錄點轉折。每段固定費 5，加 1 倍該段中間點的垂直誤差平方和。列所有可行折線的費用，找最省折線並寫出各段函數。與一條直線及逐點相連比較。",
+      "Five simulated model-car readings are (second, position score) pairs (0,1), (2,6), (4,5), (6,8), (8,16). Keep the first and last points. Turn only at observations. Charge 5 per segment plus 1 times its sum of squared vertical errors at intermediate observations. List the cost of every possible fit, find the cheapest and state each piece of its function. Compare with one line and with joining all points."
+    ],
+    "hint": [
+      "在三個內點各填一次選或不選。線段越少，是否一定越省？",
+      "Mark keep or skip at each of the three interior points. Do fewer segments always cost less?"
+    ]
+  },
+  {
+    "id": "G5-8.3-P-07",
+    "parent": null,
+    "unit": "9.4",
+    "type": "open",
+    "prompt": [
+      "替社團寫一個 Python 程式，輸入至少兩個橫坐標嚴格遞增的有理數點及非負有理數 $a,b$。首尾必選，線段在觀測點之間向右連接。費用是每段固定費 $a$ 加 $b$ 倍中間點的垂直誤差平方和。回傳最低總價、一條最佳路和分段函數，同價時選點號字典序最小的路。用全列舉及逐點記錄最低價兩種算法。測試 (0,1)、(2,6)、(4,5)、(6,8)、(8,16) 配 (5,1)，再測三個共線點配 (0,1) 及重複橫坐標。指出計算量差別。",
+      "Write a Python program for a club. Input at least two rational points with strictly increasing first coordinates and nonnegative rational costs $a,b$. Join observed knots from first to last, moving right. Each segment costs $a$ plus $b$ times its squared vertical error sum on interior points. Return the minimum cost, one winning route and the piecewise function. Break ties by the lexicographically first list of point numbers. Implement exhaustive search and a least-cost table by endpoint. Test (0,1), (2,6), (4,5), (6,8), (8,16) with (5,1), three collinear points with (0,1) and repeated first coordinates. Compare effort."
+    ],
+    "hint": [
+      "先寫一個只收起點和終點的計費函數，再決定如何組合。字典序是由左至右比較第一個不同點號。",
+      "Write a cost function for one pair of indices first. Lexicographic order compares the first different indices from the left."
+    ]
+  },
+  {
+    "id": "G5-8.3-P-08",
+    "parent": null,
+    "unit": "9.4",
+    "type": "practice",
+    "prompt": [
+      "左邊是學生，右邊是器材，兩邊沒有重疊。只在學生獲准借用某器材時連線，每位學生和每件器材最多用一次。為甚麼任何配對的邊數都不超過兩邊點數中較小者？用三位學生和四件器材自造一個達界例和一個達不到的例子。",
+      "Students and devices form disjoint sides. Join each student to each device they may borrow. Use any person or device at most once. Why is the number of matched edges bounded by the smaller side? Give one example attaining the bound and one falling short with three students and four devices."
+    ],
+    "hint": [
+      "每選一條邊，在兩邊各劃去哪個名字？",
+      "Which name on each side is removed by selecting one edge?"
+    ]
+  },
+  {
+    "id": "G5-8.3-P-09",
+    "parent": null,
+    "unit": "9.4",
+    "type": "practice",
+    "prompt": [
+      "十名同學為校慶兩人一組。模擬相容圖中 ABC、DEF、GHI 各自組內任何兩人都能合作，J 只可與 A、D 或 G 合作，原來沒有別的邊。畫圖找最大配對並證明無法更多。若 B 與 E 也可合作，能多組幾隊？比較這張圖與學生配器材的圖。",
+      "Ten pupils form pairs for a fair. Within each of ABC, DEF and GHI every pair is compatible. J can work with A, D or G only. There are no other initial edges. Draw the simulated graph, find a maximum matching and prove it cannot be larger. How many extra pairs become possible if B and E can also work together? Contrast this graph with student-device matching."
+    ],
+    "hint": [
+      "先考慮有一隊包含 J 的情況。有幾個三人組仍完全在組內配對？",
+      "First suppose J joins a pair. How many trios are still limited to internal matches?"
+    ]
+  },
+  {
+    "id": "G5-8.3-P-10",
+    "parent": null,
+    "unit": "9.4",
+    "type": "practice",
+    "prompt": [
+      "八位同學 A 至 H 各最多負責一個攝影崗。五崗 1 至 5 各需一人。模擬資格表依序為 A(1,2)、B(1)、C(2)、D(3,4,5)、E(1,2)、F(2)、G(4,5)、H(2,3)。畫出資格圖和可行名單。倘 H 失去第 3 崗資格，最多能填幾崗？以名單和瓶頸作證。",
+      "Each of A to H may staff at most one camera post. Each of posts 1 through 5 needs one pupil. Simulated qualifications are A(1,2), B(1), C(2), D(3,4,5), E(1,2), F(2), G(4,5), H(2,3). Draw the eligibility graph and give a full roster. How many posts can be covered if H loses eligibility for 3? Give a roster and identify a bottleneck."
+    ],
+    "hint": [
+      "把三個最難填的崗位圈起來，逐一寫出合資格人士的聯集。",
+      "Circle a group of three hard-to-fill posts. List the union of eligible people."
+    ]
+  },
+  {
+    "id": "G5-8.3-P-11",
+    "parent": null,
+    "unit": "9.4",
+    "type": "practice",
+    "prompt": [
+      "只按資格表在「人」和「任務」之間連邊。人和任務可能都有編號 1，也可能有空白行。怎樣建立點，才能保證任何這類表都得到二分圖？證明你的說法。若另連兩名合資格做同一任務的同學，舉例說明會否失去這個性質。",
+      "Join people to tasks only by eligibility. A person and task might both have ID 1, and some rows might be empty. How should vertices be created so every such table yields a bipartite graph? Prove it. If two people eligible for the same task also receive a link, show by example whether the property can fail."
+    ],
+    "hint": [
+      "把「人 1」和「任務 1」寫在不同顏色的卡紙上。空行要保留哪張卡？",
+      "Write person 1 and task 1 on different coloured cards. Which card represents an empty row?"
+    ]
+  },
+  {
+    "id": "G5-8.3-P-12",
+    "parent": null,
+    "unit": "9.4",
+    "type": "practice",
+    "prompt": [
+      "模擬班刊有三隊和六個欄目。每隊對每欄最多投稿一次。在三行六列的表中以 1 表示投稿、0 表示沒有。各行合計須為 (4,4,2)，各列合計須為 (2,3,1,0,2,2)。能否完成？如可行，寫出全表，從兩方向覆核數目。若把首兩隊互換還有別的表嗎？",
+      "Three teams submit to six columns of a simulated magazine, at most once per team per column. Write 1 for a submission and 0 otherwise in a three-row, six-column matrix. Row totals must be (4,4,2) and column totals (2,3,1,0,2,2). Is this possible? If so give the entire matrix and check both margins. Can swapping the first two teams give a distinct matrix?"
+    ],
+    "hint": [
+      "哪兩列不用猜？餘下每格最多再填多少？",
+      "Which two columns are forced? What can each remaining cell hold?"
+    ]
+  },
+  {
+    "id": "G5-8.3-P-13",
+    "parent": null,
+    "unit": "9.4",
+    "type": "practice",
+    "prompt": [
+      "另一份班刊有三隊和五欄，每隊對每欄最多投稿一次。三行總數為 (4,4,2)，五列總數為 (3,3,3,1,0)。只用 0 和 1 可以填成嗎？先核對兩邊總和，再給矩陣或不可能的證明。若所有總數只當上限，最多可填多少個 1？給可行表作證。",
+      "A second magazine has three teams and five columns with at most one submission per team per column. The row totals are (4,4,2) and the column totals (3,3,3,1,0). Can a binary grid meet them? Check the two totals, then give a matrix or a proof of impossibility. If every total becomes an upper limit, how many ones can fit at most? Supply a grid as evidence."
+    ],
+    "hint": [
+      "頭兩隊合計想交多少篇？把每欄能接納這兩隊的篇數加起來。",
+      "What do the first two teams need together? Add the slots they could use in each column."
+    ]
+  },
+  {
+    "id": "G5-8.3-P-14",
+    "parent": null,
+    "unit": "9.4",
+    "type": "practice",
+    "prompt": [
+      "給定 m 行、n 列的非負整數目標。說明如何用最大流找 0–1 表。把一篇投稿看作一單位流，畫出起點、兩層點、終點及每種箭頭容量。說明總數不等時怎樣做，總數相等時證明兩個方向，並解釋怎樣避免半篇投稿。最後把第 13 題的 (4,4,2) 和 (3,3,3,1,0) 畫成例子，找出一條限制流量的切割線。",
+      "Given nonnegative integer targets for m rows and n columns, explain how maximum flow can recover a binary matrix. Regard a submission as a unit of flow. Draw the source, two layers, sink and capacities of all arrow types. Handle unequal totals. For equal totals prove both implications and explain how to avoid half a submission. Draw the case (4,4,2) and (3,3,3,1,0) from Problem 13 and give a cut limiting its flow."
+    ],
+    "hint": [
+      "在每個中間點記入量和出量。哪些箭頭必須全部用盡才可達到總數？",
+      "Record incoming and outgoing amounts at each inner vertex. Which edges must fill to attain the target total?"
+    ]
+  },
+  {
+    "id": "G5-8.3-P-15",
+    "parent": null,
+    "unit": "9.4",
+    "type": "practice",
+    "prompt": [
+      "一排展櫃編號 1 到 n，相鄰兩櫃之間各有一條走道。在展櫃裝燈可照亮所有與它相接的走道。求 5 櫃及 6 櫃的最少燈數和裝法，再求所有正整數 n 的答案。如何同時證明一種裝法足夠和更少必定不足？",
+      "Number display cases 1 to n with an aisle between each consecutive pair. A lamp on a case lights every aisle touching it. Find the minimum and locations for 5 and 6 cases, then the minimum for every positive integer n. How can you show that a placement works and that fewer lamps cannot?"
+    ],
+    "hint": [
+      "挑出一組兩兩不共用展櫃的走道。每條至少要佔用幾盞燈？",
+      "Choose aisles sharing no endpoints. How many lamps must each claim?"
+    ]
+  },
+  {
+    "id": "G5-8.3-P-16",
+    "parent": null,
+    "unit": "9.4",
+    "type": "practice",
+    "prompt": [
+      "舞台有四條線槽，站 5 各連到 1、2、3、4，其他站互不相連。在一站裝感測器便照顧其所有線槽。每站最多裝一個，在站 i 費用為 $3(i-1)^2+2$ 點。求覆蓋所有線槽的最低費用和全部最優裝法。若只把站 5 費用加一點或減一點，選擇有何變化？比較只想少裝幾個的目標。",
+      "A stage has four cable runs from station 5 to stations 1, 2, 3 and 4 with no other connections. One sensor covers all runs touching its station. At most one is allowed per station. The cost at i is $3(i-1)^2+2$ credits. Find the minimum cost to cover all runs and all optimal placements. How does raising or lowering only station 5's price by one credit change the choice? Compare with minimising the number installed."
+    ],
+    "hint": [
+      "先把方案分成在中心裝和不裝兩類。正費用能排除甚麼？",
+      "Separate plans by whether the centre is chosen. What does positivity rule out?"
+    ]
+  },
+  {
+    "id": "G5-8.3-J-01",
+    "parent": null,
+    "unit": "9.4",
+    "type": "comprehensive",
+    "prompt": [
+      "自選一個感興趣的社交網絡，以虛構資料研究，並完成這個同伴教學模擬作對照。第 1 至 6 天每天只有一次示範，依次為 B→C、A→B、C→D、B→E、E→F、D→F。開始時只有 A 會用製圖工具，當天示範者事前會用才可教會對方，學會後保留。把曾合作視為無向連接，再按時間和方向追蹤，兩法判斷能接觸誰？若可在第 2 和 3 天之間補一次 B→C，或只在第 6 天後補一次，分別如何？以報告界定點、邊、指標、新方法、限制和建議。",
+      "Choose a social network that interests you, using invented data. Include this peer-learning simulation for comparison. Days 1 through 6 have one demonstration each in order B→C, A→B, C→D, B→E, E→F, D→F. Initially only A knows a plotting tool. Each presenter can teach it only if already skilled. Learning persists. Compare who can be reached by treating contact as undirected and by tracking time and direction. What if one extra B→C session is possible either between days 2 and 3 or only after day 6? Report vertices, edges, measures, new methods, limits and advice."
+    ],
+    "hint": [
+      "先用紙卡標出每天開始時能教的人。比較圖上有路與當天能完成示範。",
+      "Mark who can teach at the start of each day. Compare the existence of a path with the ability to use a demonstration in order."
+    ]
+  },
+  {
+    "id": "G5-8.3-J-02",
+    "parent": null,
+    "unit": "9.4",
+    "type": "comprehensive",
+    "prompt": [
+      "編寫 Python 程式讀入正整數 m、n 和兩列整數行列目標，構造 m 行 n 列 0–1 表或給出無解原因。另報格式錯誤。用逐行試填和整數流兩法，以 (4,4,2) 搭配 (2,3,1,0,2,2) 或 (3,3,3,1,0) 作測試。另試零目標、總數不等、超限、重複行目標及輸入長度出錯。報告演算法、正確性、計算量、反例和限制，附可重跑的例子。",
+      "Write a Python program taking positive integers m and n and integer row and column targets. Construct an m-by-n binary matrix or explain impossibility. Report malformed input separately. Implement row-by-row search and integer flow. Test (4,4,2) with (2,3,1,0,2,2) and with (3,3,3,1,0). Also test zero targets, unequal totals, excessive demand, repeated row targets and wrong lengths. Report algorithms, correctness, cost, a counterexample and limitations with rerunnable examples."
+    ],
+    "hint": [
+      "先為輸出寫一個獨立驗表函數。若送不滿，從起點沿仍可調整的箭頭能走到哪裏？",
+      "Write an independent checker for any proposed matrix. If demand remains, what can you reach from the source along adjustable arcs?"
+    ]
+  },
+  {
+    "id": "G5-8.3-J-03",
+    "parent": null,
+    "unit": "9.4",
+    "type": "comprehensive",
+    "prompt": [
+      "小組要在若干交叉點放標誌，令每條路至少一端有標誌。從空集合開始，每次揀目前接最多剩餘道路的一點，放標誌後刪去該點及相接道路，重新計數，直至沒有路。這是否在每個有限簡單無向圖都用最少標誌？先試路徑 1–2–3–4–5，列所有同分選法的結果。再自行設計首步沒有同分的檢驗，與精確方法比較。報告須有一般證明或反例及最小數的證明，並給可重跑實驗。",
+      "Place signs at intersections so every road has a sign at one or both ends. Start empty and repeatedly choose a vertex incident to the most remaining roads, place a sign and remove it and those roads. Recount and stop once no road remains. Is this always optimal on finite simple undirected graphs? Test path 1–2–3–4–5, considering every tie choice. Design another test with a unique first choice. Compare with an exact method. Report a general proof or a counterexample with proof of its minimum and a reproducible experiment."
+    ],
+    "hint": [
+      "把每次剩下的道路重畫。想一想，某一步新覆蓋很多道路，會否令餘下的路變得零散？",
+      "Redraw the surviving roads after each choice. Can covering many now leave scattered roads?"
+    ]
+  },
+  {
+    "id": "G5-8.3-J-04",
+    "parent": null,
+    "unit": "9.4",
+    "type": "comprehensive",
+    "prompt": [
+      "沿用第 8.1 節第 1 題開放日。模擬義工 A 至 O 每人最多一崗，崗位 1 至 11 各需一人。資格按意願由高至低為 A(1,2,3)、B(2,3,5)、C(1,4)、D(2,4,5)、E(5,6,10)、F(6,7)、G(7,8)、H(6,8,11)、I(9,10)、J(10,11)、K(7,11)、L(6,9)、M(8,9)、N()、O(10,11)。改表時只有 E 改為 (6,10)。兩表都要先填最多崗，再分別以現時首選人數、按現時排名得 3、2、0 分的總分為次目標，未獲派者 0 分。各找一份最優名單，點算同分方案及比較兩種標準。報告怎樣由可行改為最優，列出新算法、檢查和限制。",
+      "Return to the open day in Section 8.1 Problem 1. Simulated volunteers A through O may each take at most one post. Posts 1 through 11 each need one person. Eligible posts in preference order are A(1,2,3), B(2,3,5), C(1,4), D(2,4,5), E(5,6,10), F(6,7), G(7,8), H(6,8,11), I(9,10), J(10,11), K(7,11), L(6,9), M(8,9), N(), O(10,11). Only E changes, to (6,10). In each list maximise filled posts first. Compare two secondary goals, the number receiving a current first choice and total points for current ranks using 3, 2, 0 with unassigned people scoring 0. Give an optimal roster for each, count ties and compare criteria. Report how feasibility becomes optimisation, new algorithms, checks and limits."
+    ],
+    "hint": [
+      "按義工逐人處理。若兩份半成品佔用了完全相同的崗位，以後可用的崗位有分別嗎？計數時記得同分名單。",
+      "Process volunteers in order. If partial rosters occupy the same posts, do future options differ? Remember ties when counting."
+    ]
+  }
+]

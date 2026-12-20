@@ -1,0 +1,184 @@
+[
+  {
+    "id": "G5-8.5-P-01",
+    "parent": null,
+    "unit": "9.4",
+    "type": "practice",
+    "prompt": [
+      "學校展覽有五個櫃台，編號 1 至 5。相連的走廊為 1–2、2–3、2–4、3–4、4–5。每條走廊至少一端要有指示牌，一塊牌可照顧同一櫃台連接的全部走廊。以最少牌數為目標，完成手算、建模、電腦核對三步。",
+      "A school exhibition has counters 1 to 5. Corridors join 1–2, 2–3, 2–4, 3–4 and 4–5. Each corridor needs a sign at one or both ends. One sign serves all corridors touching that counter. Minimise the number of signs by hand, by modelling and by computer verification."
+    ],
+    "hint": [
+      "用五張卡代表櫃台，在相連兩卡之間畫線。放牌時只標記與該櫃台相接的線。",
+      "Use five cards as counters. Draw lines between linked cards. A sign marks only lines touching that counter."
+    ]
+  },
+  {
+    "id": "G5-8.5-P-01-a",
+    "parent": "G5-8.5-P-01",
+    "unit": "9.4",
+    "type": "practice",
+    "prompt": [
+      "不用程式，找出所有用最少牌的選法，並說明再少一塊為何行不通。",
+      "Find every minimum-sign choice by hand and explain why one fewer sign cannot work."
+    ],
+    "hint": [
+      "先找沒有共用櫃台的走廊，再處理其餘走廊。",
+      "Look for corridors without a shared counter, then handle the others."
+    ]
+  },
+  {
+    "id": "G5-8.5-P-01-b",
+    "parent": "G5-8.5-P-01",
+    "unit": "9.4",
+    "type": "practice",
+    "prompt": [
+      "為每個櫃台定義一個只可取 0 或 1 的變數。寫出完整整數規劃，並解釋若把「至少一端」改作「恰好一端」會出現甚麼問題。",
+      "Define a zero-or-one variable for each counter. Write the complete integer programme. What goes wrong if at least one end is replaced by exactly one end?"
+    ],
+    "hint": [
+      "挑選一條走廊，把兩端有沒有牌的四種組合逐一試入限制。",
+      "Take one corridor and test all four sign combinations against its constraint."
+    ]
+  },
+  {
+    "id": "G5-8.5-P-01-c",
+    "parent": "G5-8.5-P-01",
+    "unit": "9.4",
+    "type": "practice",
+    "prompt": [
+      "用 Python 或其他軟件求解上一小題的整數規劃。報告檢查了多少組開關、多少組可行及所有最優解。逐條走廊對回手算結果。",
+      "Solve the preceding integer programme using Python or other software. Report how many switch patterns were tested, how many were feasible and every optimum. Compare with your hand result corridor by corridor."
+    ],
+    "hint": [
+      "可用 itertools.product((0,1), repeat=5) 產生五個開關的全部組合。Python 列表的第一格編號是 0。",
+      "Try itertools.product((0,1), repeat=5) to generate all five-switch patterns. Python starts list positions at 0."
+    ]
+  },
+  {
+    "id": "G5-8.5-P-02",
+    "parent": null,
+    "unit": "9.4",
+    "type": "practice",
+    "prompt": [
+      "同一展覽仍有走廊 1–2、2–3、2–4、3–4、4–5。現在在櫃台 $i$ 放牌要付 $w_i=2[(i-1)(5-i)]^3$ 點，編號固定為 1 至 5。只要求總點數最少。重做手算、整數規劃和電腦求解。",
+      "Keep the same exhibition corridors 1–2, 2–3, 2–4, 3–4 and 4–5. A sign at counter $i$ now costs $w_i=2[(i-1)(5-i)]^3$ credits with fixed labels 1 to 5. Minimise only total credits. Repeat the manual, integer programming and software steps."
+    ],
+    "hint": [
+      "先算括號內的乘積，再立方，最後乘 2。試想添牌是否必定加價。",
+      "Evaluate the product in brackets, cube it, then multiply by 2. Must an extra sign always increase cost?"
+    ]
+  },
+  {
+    "id": "G5-8.5-P-02-a",
+    "parent": "G5-8.5-P-02",
+    "unit": "9.4",
+    "type": "practice",
+    "prompt": [
+      "列出五項費用，用手算找出全部最便宜安排，並證明不存在更便宜的安排。",
+      "List all five costs. Find every cheapest arrangement by hand and prove none can cost less."
+    ],
+    "hint": [
+      "只看中間三個櫃台之間的走廊，能先限制必須支付多少嗎？",
+      "Can the corridors among the middle three counters alone force a minimum payment?"
+    ]
+  },
+  {
+    "id": "G5-8.5-P-02-b",
+    "parent": "G5-8.5-P-02",
+    "unit": "9.4",
+    "type": "practice",
+    "prompt": [
+      "寫出完整加權整數規劃，指出哪些部分可從上題沿用。費用為零的變數可直接刪除嗎？",
+      "Write the full weighted integer programme and identify what carries over. Can a zero-cost variable simply be deleted?"
+    ],
+    "hint": [
+      "區分「沒有費用」和「不影響走廊是否有牌」。",
+      "Distinguish costing nothing from having no effect on corridor coverage."
+    ]
+  },
+  {
+    "id": "G5-8.5-P-02-c",
+    "parent": "G5-8.5-P-02",
+    "unit": "9.4",
+    "type": "practice",
+    "prompt": [
+      "用程式重解加權模型，列出最低費用、每個同價安排及其牌數。若其後才要求同價中用最少牌，結果會有甚麼改變？",
+      "Solve the weighted model by computer. Report the minimum cost, each tied arrangement and its sign count. What changes if a tie is then broken by the fewest signs?"
+    ],
+    "hint": [
+      "先保留每個最低費用解，再按牌數比較。只儲存第一個最低值會漏掉甚麼？",
+      "Keep all choices at the lowest cost before comparing counts. What might be lost by storing only the first minimum?"
+    ]
+  },
+  {
+    "id": "G5-8.5-P-03",
+    "parent": null,
+    "unit": "9.4",
+    "type": "practice",
+    "prompt": [
+      "若把展覽擴至 100 個櫃台，每個櫃台只有放牌或不放牌兩種決定。某程式逐一檢查全部安排，即使找到好安排也不早停。假設舊電腦每秒檢查 2,000,000 組，一年按 365 天計。分析時間和提速的效果。",
+      "Expand to 100 counters, each with or without a sign. A programme tests every pattern without stopping early. An old computer is assumed to test 2,000,000 patterns per second. Use 365 days per year. Analyse runtime and the effect of a faster machine."
+    ],
+    "hint": [
+      "先為兩個櫃台畫出選擇樹，觀察每加一個櫃台會增加多少分支。",
+      "Draw the choice tree for two counters. Watch what happens to the branches with each extra counter."
+    ]
+  },
+  {
+    "id": "G5-8.5-P-03-a",
+    "parent": "G5-8.5-P-03",
+    "unit": "9.4",
+    "type": "practice",
+    "prompt": [
+      "舊電腦需要檢查多少組？需多少秒、多少年？用科學記數法列出時間，保留三位有效數字。",
+      "How many patterns must the old computer test? How many seconds and years are required? Give times to three significant figures in scientific notation."
+    ],
+    "hint": [
+      "先列出「組數 ÷ 每秒組數」的單位，再把每天秒數乘 365。",
+      "Track units in patterns divided by patterns per second. Multiply seconds per day by 365."
+    ]
+  },
+  {
+    "id": "G5-8.5-P-03-b",
+    "parent": "G5-8.5-P-03",
+    "unit": "9.4",
+    "type": "practice",
+    "prompt": [
+      "新電腦速度是舊機的 1,000 倍。重算秒數和年數。以一學年內能完成為目標，這樣提速夠嗎？若給兩機同樣長的時間，舊機剛好完成 100 個櫃台，新機最多能多處理多少個？",
+      "A new machine is 1,000 times as fast. Recompute seconds and years. Is this sufficient for completion within one school year? In the time the old machine just finishes 100 counters, how many additional counters at most can the new one handle?"
+    ],
+    "hint": [
+      "把 1,000 與連續兩個 2 的冪比較，留意新增櫃台數須為整數。",
+      "Bracket 1,000 between consecutive powers of two. The number of extra counters is an integer."
+    ]
+  },
+  {
+    "id": "G5-8.5-P-04",
+    "parent": null,
+    "unit": "9.4",
+    "type": "practice",
+    "prompt": [
+      "校內展板傳送網每分鐘可傳送以下數量的材料包，只限箭頭方向。s→a 5、s→b 6、a→b 2、a→c 7、b→c 3、b→d 4、c→d 2、c→t 4、d→t 6。各中轉站不積存。寫出由 s 到 t 最大穩定傳送率的線性規劃，流率可取非負實數。舉出可行最優流，以一道切割證明上限，再說明誤把 c→d 倒轉有何影響。",
+      "An exhibition network passes material packets at the following capacities per minute, only along the arrows. s→a 5, s→b 6, a→b 2, a→c 7, b→c 3, b→d 4, c→d 2, c→t 4, d→t 6. No relay stores packets. Write a linear programme maximising the steady rate from s to t with nonnegative real flows. Exhibit an optimum and a cut proving its upper bound. What changes if c→d is accidentally reversed?"
+    ],
+    "hint": [
+      "逐站用兩欄記錄流入和流出。檢查 d 的來貨能否支撐它的出貨。",
+      "List arrivals and departures in two columns at each relay. Can arrivals at d sustain its departures?"
+    ]
+  },
+  {
+    "id": "G5-8.5-J-01",
+    "parent": null,
+    "unit": "9.4",
+    "type": "comprehensive",
+    "prompt": [
+      "重訪開放日排班。15 位義工 A 至 O 各帶最多一站，11 個站各需一人，未列站點不可選。按現時意願排序的資格為 A(1,2,3)、B(2,3,5)、C(1,4)、D(2,4,5)、E(5,6,10)、F(6,7)、G(7,8)、H(6,8,11)、I(9,10)、J(10,11)、K(7,11)、L(6,9)、M(8,9)、N()、O(10,11)。新版本只有 E 改為 (6,10)，首選亦隨之改變。用電腦解整數規劃，先求最多開站數，再在不減開站數下求最多首選。兩版本各交一張最優表、兩層最優排法數量及上界理由。若新版本只可訓練 N 負責一站，請列出所有可恢復全開並令首選最多的並列最優訓練崗位。訓練所得的唯一一站亦計作 N 的首選。交模型比較、覆核方法、限制和給統籌員的建議。",
+      "Revisit open day. Each of 15 volunteers A to O may staff at most one station. Each of 11 stations needs one person. Only listed stations are eligible, in current preference order. A(1,2,3), B(2,3,5), C(1,4), D(2,4,5), E(5,6,10), F(6,7), G(7,8), H(6,8,11), I(9,10), J(10,11), K(7,11), L(6,9), M(8,9), N(), O(10,11). In a revision only E changes to (6,10), also changing the first choice. Solve an integer programme by computer, first maximising stations staffed and then first choices without losing coverage. For each version give an optimal roster, counts of rosters optimal at each level and reasons for the bounds. If N can train for just one station in the revision, list every training station that restores full coverage and maximises first choices, including all ties. N’s sole trained station counts as a first choice. Compare models, check results, discuss limits and advise the coordinator."
+    ],
+    "hint": [
+      "每個合資格的人站組合可設一個開關。先畫出前五站能用的人，再決定哪些計數可合併。只交換空閒人員的書寫次序不算新排法。",
+      "Use one switch per eligible person–station pair. Draw the candidate pool for the first five stations before deciding what to count together. Reordering idle names does not create another roster."
+    ]
+  }
+]

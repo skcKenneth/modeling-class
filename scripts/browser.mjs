@@ -428,7 +428,23 @@ if(process.env.FULL){
    assert.equal(await page.locator('[data-field="first"]').first().inputValue(),'Frozen prediction')
    assert.equal(await page.locator('details.observations[open]').count(),0)
   }
-  if(labs.has(key)){
+   if(key==='G5-8.2-P-01'){
+    const third=page.locator('.shuttles input[value="ACBD"]')
+    await third.uncheck()
+    assert(!await page.locator('.line-ACBD').isVisible())
+    assert(await page.locator('.line-ADCF').isVisible())
+    await third.check()
+    assert(await page.locator('.line-ACBD').isVisible())
+   }
+   if(key==='G5-8.3-P-06'){
+    const box=page.locator('.bend-demo')
+    assert.match(await box.locator('.verdict').textContent(),/Split saves 1/)
+    await box.locator('[data-tie]').click()
+    assert.equal(await box.locator('[data-price]').textContent(),'4')
+    assert.match(await box.locator('.verdict').textContent(),/Equal cost/)
+    await box.locator('[data-start]').click()
+   }
+   if(labs.has(key)){
    const btn=page.locator('[data-practice-notebook][download]')
    const target=await btn.evaluate(el=>el.href)
    assert.equal(target,origin+'foundation/practice/'+key+'.ipynb')
