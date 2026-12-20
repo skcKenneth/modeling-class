@@ -64,8 +64,8 @@
         "Can mass m times speed v represent the force in a turn? Which exponent can radius r help correct?"
       ],
       [
-        "按 +1 逐個加入 m、v、r。再拖動 a、b、c。實心點表示已累積的指數，空心圈是目標。",
-        "Use +1 to add m, v and r in turn. Drag a, b and c. Solid dots show accumulated powers and hollow circles mark targets."
+        "先按「起點」，再按三次 +1，逐個加入 m、v、r。再拖動 a、b、c。實心點表示已累積的指數，空心圈是目標。",
+        "Press Start, then +1 three times to add m, v and r in turn. Drag a, b and c. Solid dots show accumulated powers and hollow circles mark targets."
       ],
       [
         "M、L、T 分別代表質量、長度、時間。負指數表示放在分母，零次方表示這一項消失。",
@@ -252,8 +252,8 @@
         "At n = 4 choose a = 0.5. The gravity group matches. Viscosity gives 0.125 and surface tension 0.0625. Try the other two matches."
       ],
       [
-        "改 n = 2。先預測排序，再逐一點選目標。若只能匹配一組，你會收集甚麼證據來支持取捨？",
-        "Set n = 2. Predict the order before tapping each target. If only one group can match, what evidence would justify your choice?"
+        "改 n = 2。先預測排序，再逐一試配。滑桿每格 0.001，為何有些讀數接近 1？你會根據甚麼證據選擇配對組別？",
+        "Set n = 2. Predict the order, then try each target. With slider steps of 0.001, why do some ratios approach 1? What evidence would guide your choice?"
       ]
     ]
   ]

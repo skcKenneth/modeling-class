@@ -14,6 +14,37 @@ const marker=(x,y,c=ink,r=4,h=false)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" f
 const box=(x,y,c=alt,r=4)=>'<rect x="'+(x-r)+'" y="'+(y-r)+'" width="'+(2*r)+'" height="'+(2*r)+'" fill="'+c+'"/>'
 const writePair=(node,zh,en)=>{const second=document.createElement('span');second.lang='en';second.className='en';second.textContent=en;node.replaceChildren(zh,second)}
 let index,scene,S,M,anim=0,moveA,moveB
+const shortNames=['雙尺 · Rulers','配平 · Balance','單擺 · Swing','阻力 · Drag','圓管 · Pipe','明渠 · Channel']
+const narrow=matchMedia('(max-width:1199px)')
+function nameOptions(){
+ examples.forEach(([,unit,zh,en],i)=>{
+   const el=$('scene').options[i]
+   el.text=unit+'　'+(narrow.matches?shortNames[i]:zh+' · '+en)
+   el.title=zh+' · '+en
+ })
+}
+const setting=level=>scene[0]==='balance'?scene[6][level]+' · '+['Force','Energy','Time'][level]:scene[6][level]
+const describe=s=>[scene[5]+' = '+setting(s.level),...knobs[scene[0]].map(([k],i)=>k+' = '+fmt(s.values[i]))].join('　')
+let reference
+function showReference(){
+ const pinned=S.pin
+ $('backToPin').disabled=$('unpin').disabled=$('delta').hidden=!pinned
+ reference=pinned?experiment(scene,pinned).at(pinned.pos):null
+ if(pinned&&scene[0]==='units')reference.push(100*scene[6][pinned.level])
+ $('baseline').textContent=pinned?'已固定 · Pinned　'+describe(pinned):'先定格，再拖動圖或滑桿。 · Pin the current reading, then drag a plot or slider.'
+}
+$('pin').onclick=()=>{
+ stop()
+ S.pin={level:S.level,values:S.values.slice(),pos:S.pos}
+ showReference();render()
+}
+$('backToPin').onclick=()=>{
+ if(!S.pin)return
+ S.level=S.pin.level;S.pos=S.pin.pos;S.values=S.pin.values.slice()
+ update()
+}
+$('unpin').onclick=()=>{delete S.pin;showReference();render()}
+$('compare').ontoggle=()=>{if($('compare').open)render()}
 function graph(id,x1,x2,y1,y2,xt,yt,xlabel,ylabel,square=false){
  const svg=$(id),W=svg.clientWidth,H=svg.clientHeight
  const size=Math.min(W-76,H-66)
@@ -40,7 +71,15 @@ function graph(id,x1,x2,y1,y2,xt,yt,xlabel,ylabel,square=false){
 const sup=x=>String(x).split('').map(c=>'⁰¹²³⁴⁵⁶⁷⁸⁹⁻'['0123456789-'.indexOf(c)]).join('')
 const patch=(x,y,w,h,col,r=0)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+r+'" fill="'+col+'"/>'
 const round=(v,n=4)=>Number(v.toFixed(n))
-const readout=(values,labels)=>{$('readings').innerHTML=labels.map((l,i)=>'<span><b>'+l+'</b>　<output>'+fmt(values[i],4)+'</output></span>').join('')}
+const readout=(values,labels)=>{
+ $('readings').innerHTML=labels.map((l,i)=>'<span><b>'+l+'</b>　<output>'+fmt(values[i],4)+'</output></span>').join('')
+ if(reference&&$('compare').open){
+   $('differences').innerHTML=labels.map((l,i)=>{
+     const diff=round(values[i]-reference[i])
+     return '<tr><th scope="row">'+l+'</th><td>'+fmt(reference[i],4)+'</td><td>'+fmt(values[i],4)+'</td><td>'+(diff>0?'+':'')+fmt(diff,4)+'</td></tr>'
+   }).join('')
+ }
+}
 const pair=(h,k,u,v)=>{
  $('aLabel').textContent=h;$('aKey').textContent=k
  $('bLabel').textContent=u;$('bKey').textContent=v
@@ -178,7 +217,7 @@ function render(){
      note=['依次配對所需的速度比約為 '+roots.map(v=>fmt(v)).join('、')+'。只有 n = 1 時三者相同。','Matching speed ratios are approximately '+roots.map(v=>fmt(v)).join(', ')+'. They agree only for n = 1.']
      readout(vals,['a','Fr²ₘ/Fr²','Reₘ/Re','Weₘ/We'])
    }
-   pair(pipe?'流體微粒 · Tracers':'明渠側視 · Side view','同一速度尺，橫向截取 · Same speed scale, cropped view',pipe?'流動與壓降 · Flow and drop':'三個目標 · Three targets',pipe?'實線為 Re 比，虛線為壓降比 · Re, dashed pressure':'圓點為現值，點圓圈配對 · Dot for a, tap a ring to match')
+   pair(pipe?'流體微粒 · Tracers':'明渠側視 · Side view','同一速度尺，橫向截取 · Same speed scale, cropped view',pipe?'流動與壓降 · Flow and drop':'三個目標 · Three targets',pipe?'實線為 Re 比，虛線為壓降比 · Re, dashed pressure':'圓點為現值，點圓圈試配 · Dot for a, tap a ring to try')
  }
  svg.innerHTML=pic
  writePair($('explain'),...note);$('explain').hidden=!show
@@ -202,6 +241,23 @@ function setArg(j,v){
  if(M.key==='swing'||M.key==='drag')S.pos=0
  update()
 }
+const aims=['fr','re','we']
+aims.forEach((id,j)=>$(id).onclick=()=>setArg(0,matches(M.key,M.q)[j]))
+function matchFeedback(){
+ $('match').hidden=M.key!=='channel'
+ if($('match').hidden)return
+ const [a]=S.values,roots=matches(M.key,M.q)
+ const j=roots.findIndex(v=>Math.abs(v-a)<.0005)
+ if(j<0){
+   writePair($('residual'),'選一組比較，或拖動圖上的圓點。','Choose a group or drag the dot in the plot.')
+ }else if(roots[j]===a){
+   writePair($('residual'),M.q===1?'三組都剛好等於 1。':'此組剛好等於 1。',M.q===1?'All three ratios equal 1.':'This ratio equals 1 exactly.')
+ }else{
+   const value=ratios('channel',M.q,a)[j]
+   const info='a ≈ '+fmt(roots[j],7)+' → '+fmt(a)+'　'+$(aims[j]).textContent+' ≈ '+fmt(value,7)
+   writePair($('residual'),info+'。滑桿每格 0.001，倍率相差約 '+fmt(Math.abs(1-value)*100,4)+'%。','The slider rounds a to the nearest 0.001. The ratio differs from 1 by about '+fmt(Math.abs(1-value)*100,4)+'%.')
+ }
+}
 function update(){
  stop()
  M=experiment(scene,S)
@@ -217,10 +273,10 @@ function update(){
    $(c+'v').textContent=fmt(S.values[j])
  }
  scene[6].forEach((v,j)=>{
-   $('q'+j).textContent=v
+   $('q'+j).textContent=setting(j)
    $('q'+j).setAttribute('aria-pressed',S.level===j)
  })
- seek(S.pos)
+ matchFeedback();seek(S.pos)
 }
 function cue(i){
  S.stage=i
@@ -235,9 +291,10 @@ function activate(i){
  $('notes').value=S.notes
  $('message').textContent=''
  $('help').textContent='拖圖或移動滑桿。聚焦滑桿後可按方向鍵。 · Drag a plot or use arrow keys on a slider.'
- cue(S.stage);update()
+ writePair($('title'),scene[2],scene[3]);showReference();cue(S.stage);update()
 }
 examples.forEach(([key,unit,zh,en])=>$('scene').add(new Option(unit+'　'+zh+' · '+en,key)))
+nameOptions();narrow.addEventListener('change',nameOptions)
 labels.forEach((name,i)=>{
  const button=document.createElement('button')
  button.textContent=name
@@ -314,8 +371,8 @@ $('upload').onchange=async e=>{
    const data=JSON.parse(await file.text())
    const within=(x,max)=>Number.isInteger(x)&&x>=0&&x<=max
    if(data.format!==format||!within(data.index,5)||JSON.stringify(data.keys)!==JSON.stringify(keys)||!Array.isArray(data.states)||data.states.length!==6)throw Error()
-   const next=data.states.map(({level,values,pos,stage,shown,notes},i)=>{
-     if(!within(level,2)||!within(stage,5)||typeof shown!=='boolean'||typeof notes!=='string'||notes.length>5600)throw Error()
+   const position=({level,values,pos},i)=>{
+     if(!within(level,2))throw Error()
      const limits=knobs[keys[i]]
      if(!Array.isArray(values)||values.length!==limits.length)throw Error()
      values.forEach((v,k)=>{
@@ -323,7 +380,12 @@ $('upload').onchange=async e=>{
        if(!Number.isFinite(v)||v<lo||v>hi||Math.abs((v-lo)/step-Math.round((v-lo)/step))>1e-7)throw Error()
      })
      if(!within(pos,experiment(examples[i],{level,values}).last))throw Error()
-     return {level,values,pos,stage,shown,notes}
+     return {level,values,pos}
+   }
+   const next=data.states.map((state,i)=>{
+     const {stage,shown,notes,pin}=state
+     if(!within(stage,5)||typeof shown!=='boolean'||typeof notes!=='string'||notes.length>5600)throw Error()
+     return {...position(state,i),stage,shown,notes,pin:pin===undefined?undefined:position(pin,i)}
    })
    if(states.some((s,i)=>s.notes&&s.notes!==next[i].notes)&&!confirm('取代本頁現有筆記？ · Replace your current notes?'))return
    states.splice(0,6,...next);activate(data.index)

@@ -50,8 +50,23 @@ small{font-size:.88em}
 #readings b{font-weight:600}
 @media(min-width:991px) and (max-height:800px){.focus{font-size:.97em}header{padding:.35em 0}#cue{min-height:0}nav{margin-bottom:.35em}.pair{gap:.6em}figure{padding:.35em .65em}#readings{margin:.35em 0}}
 @media(max-width:740px){#readings span{flex-basis:40%}#params button{min-width:0}}
+#title{display:none;color:var(--ink);order:4;flex:1 1 100%;font-weight:600}
+@media(max-width:1199px){#title{display:block}header #scene{flex:1 1 100%;order:3;max-width:none}}
+@media print{#title{display:block}}
+#match{padding:.55em 0}
+#match button{font-weight:600}
+#residual{flex:1 1 28em;font-size:.91em}
+#compare{border-top:1px solid var(--rule);padding:.65em 0;margin-top:.7em}
+#compare summary{font-weight:bold;cursor:pointer;color:var(--ink)}
+#compare p{font-size:.92em;margin:.4em 0}
+#capture{margin-top:.6em}
+#delta{font-variant-numeric:tabular-nums;width:100%;border-collapse:collapse;table-layout:fixed;margin-top:.5em}
+#delta th,#delta td{text-align:right;border-bottom:1px solid var(--rule);padding:.3em .45em;overflow-wrap:anywhere}
+#delta th:first-child{width:29%;text-align:left}
+#delta td:last-child{background:var(--pale);color:var(--ink);font-weight:600}
+@media(max-width:520px){#delta{font-size:.84em}#delta th,#delta td{padding:.3em .1em}#match button{flex:auto}#params button{padding-inline:.38em}}
 </style></head><body>
-<header><h1>尺度與相似 · Scaling lab</h1><select id="scene" aria-label="情境 · Scenario"></select><button id="reset">重設 · Reset</button><button id="full">全屏 · Full</button></header>
+<header><h1>尺度與相似 · Scaling lab</h1><select id="scene" aria-label="情境 · Scenario"></select><button id="reset">重設 · Reset</button><button id="full">全屏 · Full</button><p id="title"></p></header>
 <main>
 <nav id="tabs" aria-label="教學步驟 · Teaching stages"></nav>
 <div class="focus"><div id="equation"></div><p id="cue" aria-live="polite" aria-atomic="true"></p></div>
@@ -66,8 +81,16 @@ small{font-size:.88em}
 <label id="xRow" class="row flex" hidden><b id="xl"></b><input type="range" id="xs"><output id="xv"></output></label>
 <label id="yRow" class="row flex" hidden><b id="yl"></b><input type="range" id="ys"><output id="yv"></output></label>
 <label id="zRow" class="row flex" hidden><b id="zl"></b><input type="range" id="zs"><output id="zv"></output></label></div>
+<div class="row" id="match" hidden><b>試配 · Try</b><button id="fr">Fr²</button><button id="re">Re</button><button id="we">We</button><div id="residual" role="status"></div></div>
 <div id="explain" hidden></div>
 <small id="help"></small>
+<details id="compare">
+<summary>固定一次讀數，再改一個條件 · Pin a reading and change one condition</summary>
+<div class="row" id="capture"><button id="pin">固定讀數 · Pin</button><button id="backToPin">返回該刻 · Return</button><button id="unpin">清除 · Clear</button></div>
+<p id="baseline" role="status"></p>
+<table id="delta" hidden><thead><tr><th scope="col">量<br>Quantity</th><th scope="col">固定<br>Pinned</th><th scope="col">現在<br>Now</th><th scope="col">變化<br>Change</th></tr></thead><tbody id="differences"></tbody></table>
+<p>先用原始數值相減，再四捨五入至最多四位小數。每個情境可保留一次讀數，隨進度一起儲存。<span class="en" lang="en">Changes use unrounded values. Readings round to four decimal places. One pin per scene is saved with your progress.</span></p>
+</details>
 <section id="noteArea"><label for="notes">預測、證據與修正 · Prediction, evidence and revision</label>
 <textarea id="notes" maxlength="5600" rows="3"></textarea>
 <div class="row"><button id="csv">匯出數據 · CSV</button><button id="save">儲存六組進度 · Save all</button><label class="restore">還原 · Restore<input type="file" id="upload" accept=".json"></label></div>
