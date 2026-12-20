@@ -1,0 +1,226 @@
+[
+  {
+    "id": "G5-13.1-P-01",
+    "parent": null,
+    "unit": "5.3",
+    "type": "practice",
+    "prompt": [
+      "校刊工房每次開機付 $108$ 點，每日印 $60$ 冊，同時每日交付 $20$ 冊。每冊每日保管費為 $0.2$ 點。先提一個比固定速度更切合實際的生產子模型，再以固定速度作基準。每輪由零存量開機 $P$ 日，停機後繼續交付，剛好用完就重開。畫出一輪，列明假設，求使日均相關成本最低的 $P$。延長或縮短 $20\\%$ 各會多花多少？",
+      "The school print shop pays $108$ credits per start. It produces $60$ copies per day while supplying $20$ per day. Holding one copy for a day costs $0.2$ credits. Suggest a more realistic production submodel, then use the constant rate as a baseline. From zero stock run for $P$ days, keep supplying after stopping, and restart as the stock runs out. Draw one cycle, state assumptions and minimize average relevant cost per day over $P$. What does lengthening or shortening the run by $20\\%$ cost?"
+    ],
+    "hint": [
+      "把生產時間和整輪時間分開。圖下方面積的單位是冊日。",
+      "Distinguish run time from cycle time. The area under the graph is measured in copy-days."
+    ]
+  },
+  {
+    "id": "G5-13.1-P-02",
+    "parent": null,
+    "unit": "5.3",
+    "type": "practice",
+    "prompt": [
+      "徽章社每日接 $18$ 個新訂單。一次瞬間補貨收 $36$ 點。每枚存貨每日付 $1.5$ 點，每枚欠單每日補償 $3$ 點。假設顧客都願意稍候，以連續量表示。補貨量 $Q$ 先清還最多 $B$ 枚欠單，餘額入庫。求兩個量的最優組合，與不容欠單的最優方案比較。說明補償率怎樣估計、何時不宜讓人等候，以及把補償率調高的影響。",
+      "A badge club receives $18$ orders daily. An instantaneous delivery costs $36$ credits. Each badge costs $1.5$ per day in storage or $3$ per day in waiting compensation. Assume everyone waits and use continuous quantities. A delivery of $Q$ first clears a peak backlog $B$ and stores the rest. Optimize the pair, compare with the best no-wait rule and explain how to estimate the penalty, when waiting is unsuitable and what a larger penalty changes."
+    ],
+    "hint": [
+      "把零線上方與下方視作兩個三角形。先固定批量，嘗試移動零線。",
+      "Treat the areas above and below zero as two triangles. Fix the batch size first and try moving the zero line."
+    ]
+  },
+  {
+    "id": "G5-13.1-P-03",
+    "parent": null,
+    "unit": "5.3",
+    "type": "practice",
+    "prompt": [
+      "一間模型工場每日穩定用去 $36$ 套零件，一批用完立即整批到貨，不缺貨。每套每日保管費 $0.4$ 點。每批整數 $1\\le q\\le100$，運費在 $q\\le60$ 時為 $20$ 點，其他為 $45$ 點。原單價 $3$ 點，買滿 $80$ 套整批改收每套 $2.6$ 點。找出日均總成本最低的批量，並求整批優惠價的轉折門檻。若只對第 $80$ 套起的部分減價，答案相同嗎？",
+      "A workshop consumes $36$ kits daily. Entire batches arrive as stocks run out, with no shortages. Holding costs $0.4$ credits per kit per day. For an integer lot $1\\le q\\le100$, shipping when $q\\le60$ costs $20$ credits and otherwise $45$. The regular price is $3$ credits. At $80$ kits the entire order qualifies for a unit price of $2.6$ credits. Minimize average daily total cost, find the switching discount price and repeat if only kits from number $80$ onward receive the discount."
+    ],
+    "hint": [
+      "對每段列出適用的最小和最大整數。先算購貨總額，再換算每日支出。",
+      "List the first and last integers in each tier. Work out the invoice before converting it to daily expenditure."
+    ]
+  },
+  {
+    "id": "G5-13.1-P-04",
+    "parent": null,
+    "unit": "5.3",
+    "type": "practice",
+    "prompt": [
+      "甲站每輪開始補滿紙張，往後每日結束一刻才取走 $5$ 份，每隔整數 $n\\ge1$ 日補一次。乙站每輪以連續量消耗紙漿，每次補足後重新計時。輪齡 $t=0,2,4$ 日的合成日耗率分別為 $16,11.5,7$，另留 $t=3$ 的 $9.25$ 驗證。乙輪長 $0<T\\le4$。兩站每次補給均花 $20$ 點，每單位每日存放費 $1$ 點，輪末剛好清空。解釋圖形與假設，為乙比較固定與線性耗率，再按較合適的模型分別求兩站最優補給量。",
+      "Station A replenishes paper at the start of each cycle. It removes $5$ packs only at each day end and orders every integer $n\\ge1$ days. Station B uses a continuous quantity of pulp and resets the clock at each refill. Synthetic daily rates at ages $t=0,2,4$ days are $16,11.5,7$. Reserve the reading at $t=3$ of $9.25$ for validation. Its cycle lasts $0<T\\le4$ days. Both incur $20$ credits per refill and $1$ per unit-day in stock, ending each cycle empty. Explain the shapes and assumptions, compare constant and linear rates for B and find each station's optimal lot under the better-supported assumptions."
+    ],
+    "hint": [
+      "甲站要數每一天實際擺放多少。乙站可先計算各時刻消耗的那一小份已存放了多久。",
+      "Count what actually sits on A's shelf each day. For B ask how long each small portion has been stored by the instant it is used."
+    ]
+  },
+  {
+    "id": "G5-13.1-P-05",
+    "parent": null,
+    "unit": "5.3",
+    "type": "practice",
+    "prompt": [
+      "模擬輸送帶上每輛玩具車長 $8$ 厘米，速度 $v$ 為每秒厘米，$0\\le v\\le40$。模型設定兩車淨空隙為 $d(v)=0.5v+0.02v^2$ 厘米。由通過同一位置的時間差推導每分鐘流量，求最優速度及空隙，並核對速度上落 $10\\%$ 的損失。提出可執行的模擬控制規則和檢查方法。",
+      "Each toy car on a simulated belt is $8$ cm long. Speed $v$ is measured in cm per second with $0\\le v\\le40$. The modeled clear gap is $d(v)=0.5v+0.02v^2$ cm. Derive throughput per minute from the time between cars passing a mark. Optimize speed and gap, check the losses for $10\\%$ deviations on either side, and propose an enforceable simulation rule with a test."
+    ],
+    "hint": [
+      "想像在每輛車的車頭貼一張標籤。相鄰兩張標籤的距離是多少？",
+      "Imagine putting a sticker at the front of every car. How far apart are neighbouring stickers?"
+    ]
+  },
+  {
+    "id": "G5-13.1-P-06",
+    "parent": null,
+    "unit": "5.3",
+    "type": "practice",
+    "prompt": [
+      "一個動畫球從高 $1.8$ 格處以初速 $u$ 格每秒、仰角 $0\\le\\theta<90^\\circ$ 飛出。假設水平速度不變，向下加速度為每平方秒 $10$ 格。推導落到地面前的水平距離。固定 $u=8$ 求最遠角。若只能在 $30^\\circ$ 達到速度 $9$，比較兩種動作，再求用該角度打和原紀錄所需的速度。說明模型還漏了甚麼。",
+      "An animated ball starts $1.8$ grid units up at speed $u$ units per second and angle $0\\le\\theta<90^\\circ$. Assume constant horizontal speed and downward acceleration $10$ units per second squared. Derive horizontal distance until landing. Optimize the angle for $u=8$. If only $30^\\circ$ permits speed $9$, compare the two moves and find the speed at that angle needed to tie the old record. Identify omissions."
+    ],
+    "hint": [
+      "先消去時間，將落點方程看成關於角度正切的二次式。剛好可到的最遠點有多少個角度？",
+      "Eliminate time and treat the landing equation as a quadratic in the angle tangent. How many angles reach the furthest possible point?"
+    ]
+  },
+  {
+    "id": "G5-13.1-P-07",
+    "parent": null,
+    "unit": "5.3",
+    "type": "practice",
+    "prompt": [
+      "一台投影機的淨購置費是 $1910$ 點。使用 $t>0$ 年的累計保養費為 $106+100t(t+1)$ 點。假設每次更新條件相同，無殘值、停機損失或折現。以長期年均支出最低為目標，依次完成以下五步。",
+      "A projector costs $1910$ credits net. Cumulative upkeep after $t>0$ years is $106+100t(t+1)$ credits. Each replacement faces identical conditions. Ignore resale value, downtime and discounting. Complete the five steps to minimize long-run annual expense."
+    ],
+    "hint": [
+      "畫時間線，分開每輪只付一次的費用與已經累計的費用。",
+      "Draw a timeline. Separate once-per-cycle charges from costs already accumulated."
+    ]
+  },
+  {
+    "id": "G5-13.1-P-07-a",
+    "parent": "G5-13.1-P-07",
+    "unit": "5.3",
+    "type": "practice",
+    "prompt": [
+      "列出一輪總支出 $E(t)$ 及單位。",
+      "Give cycle expenditure $E(t)$ and its units."
+    ],
+    "hint": [
+      "保養費公式已涵蓋整段年期。",
+      "Upkeep already covers the whole service period."
+    ]
+  },
+  {
+    "id": "G5-13.1-P-07-b",
+    "parent": "G5-13.1-P-07",
+    "unit": "5.3",
+    "type": "practice",
+    "prompt": [
+      "寫出年均支出 $A(t)$，解釋為何不能只比較總額。",
+      "Find annual expense $A(t)$ and explain why totals alone cannot be compared."
+    ],
+    "hint": [
+      "兩台機器使用年數不同，應換成相同的時間基準。",
+      "Compare the two service lifetimes on the same time basis."
+    ]
+  },
+  {
+    "id": "G5-13.1-P-07-c",
+    "parent": "G5-13.1-P-07",
+    "unit": "5.3",
+    "type": "practice",
+    "prompt": [
+      "繪年均支出對年期的圖，解釋兩端及彎曲方向。",
+      "Plot annual expense against lifetime and explain both ends and curvature."
+    ],
+    "hint": [
+      "分別想像極快重購與使用多年。",
+      "Imagine replacing almost immediately or after many years."
+    ]
+  },
+  {
+    "id": "G5-13.1-P-07-d",
+    "parent": "G5-13.1-P-07",
+    "unit": "5.3",
+    "type": "practice",
+    "prompt": [
+      "解析求出允許任意正年期的最優解。",
+      "Find the exact optimum over positive real lifetimes."
+    ],
+    "hint": [
+      "先求斜率為零的位置，再解釋何以是全局最小。",
+      "Locate a zero slope, then justify global minimality."
+    ]
+  },
+  {
+    "id": "G5-13.1-P-07-e",
+    "parent": "G5-13.1-P-07",
+    "unit": "5.3",
+    "type": "practice",
+    "prompt": [
+      "只能在整年更換時該選哪一年？對一般成本 $a/t+b+ct$，其中 $a,c>0$，推導取上整、下整或平手的判準，包括連續解不足一年時。",
+      "Which year should be used for whole-year replacement? For general cost $a/t+b+ct$ with $a,c>0$, derive criteria for rounding up, down or tying, including a continuous optimum below a year."
+    ],
+    "hint": [
+      "把相鄰整年的年均成本相減。",
+      "Subtract the average costs for consecutive years."
+    ]
+  },
+  {
+    "id": "G5-13.1-P-08",
+    "parent": null,
+    "unit": "5.3",
+    "type": "practice",
+    "prompt": [
+      "工作坊現有 $200$ 份無法分批出售的套件，每週再做好 $24$ 份。每份現價 $4$ 點，每日降 $0.02$ 點。每週維持製作另花 $14$ 點，最多等 $12$ 週。建立等待收益模型，求允許連續時間及只可在整週出售時的最優決策，再與即日出售比較。",
+      "A workshop has $200$ kits that must all be sold together and completes another $24$ each week. Each kit now sells for $4$ credits and loses $0.02$ credits per day. Continuing costs $14$ credits per week and the maximum wait is $12$ weeks. Model net receipts and optimize over continuous and whole weeks. Compare with selling today."
+    ],
+    "hint": [
+      "先寫等一週時的數量、價格和額外支出。",
+      "List quantity, price and extra expenditure after one week."
+    ]
+  },
+  {
+    "id": "G5-13.1-J-01",
+    "parent": null,
+    "unit": "5.3",
+    "type": "comprehensive",
+    "prompt": [
+      "模擬投影燈的開口半徑佔滿開半徑的比例 $x$ 可調至 $0.4,0.5,\\ldots,0.9$。通光面積正比於 $x^2$。控制器按關閉的半徑比例或關閉的面積比例增強光源。亮度為通光面積與增強量之積乘一個待估正係數。 在 $x=0.5$ 的合成讀數為 $18.75$ 點。只用這點估各係數。在 $x=0.6,0.8$ 的獨立合成讀數均為 $23$。以平均絕對誤差選模型，求連續最優點及各刻度的預測。 實際比例可偏離設定最多 $0.03$，但限於 $[0.4,0.9]$。要求所有允許偏差下至少 $24$ 點。在選定模型及兩模型均可能時分別判斷，提出一項新測試，交附程式和圖的報告。",
+      "A simulated lamp has fractional aperture radius $x$ with dial settings $0.4,0.5,\\ldots,0.9$. Transmitting area scales as $x^2$. The controller boosts the source in proportion to either the closed radius fraction or the closed area fraction. Brightness is transmitting area times boost times an unknown positive coefficient. The synthetic reading at $x=0.5$ is $18.75$ points. Estimate each coefficient from this alone. Separate synthetic readings at $x=0.6,0.8$ both equal $23$. Select a model by mean absolute error. Find continuous optima and predictions at each mark. The actual fraction can differ from the setting by up to $0.03$ within $[0.4,0.9]$. Require at least $24$ points at every allowed error. Decide under the selected model and again if either model might hold. Propose a new test and submit a report with code and a graph."
+    ],
+    "hint": [
+      "先在連續區間找斜率變號點。決定能否保證門檻時，要找最差的一端。",
+      "Find slope changes on the continuous interval first. To certify the target find the worse endpoint."
+    ]
+  },
+  {
+    "id": "G5-13.1-J-02",
+    "parent": null,
+    "unit": "5.3",
+    "type": "comprehensive",
+    "prompt": [
+      "虛構義賣的兩攤各自準備 $x,y\\in[0,15]$ 個可分割的大批次。每批售價 $p=120-4(x+y)$ 點，全數售出。兩攤每批成本同為 $12$ 點，沒有固定成本。比較同時各自決策、合計利潤最大後平分產量、甲先承諾而乙後決定三種時序。 推導兩條最佳回應並畫圖，給出各時序的產量、價格、兩攤利潤及單方面改量的誘因。先公布 $x=4,9,14$ 的三次合成測試中，乙各選 $11.4,9.1,6.6$。比較最佳回應與照抄甲的平均絕對誤差。 主辦方只考慮無法強制平分時仍能實現、兩攤各賺至少 $180$ 點的制度，再在合格者中選總產量最高者。若共同成本增至每批 $24$ 點，重做判斷。提交有程式、限制和驗證設計的報告。",
+      "At a fictional fair two stalls prepare divisible quantities $x,y\\in[0,15]$ in large batches. Each batch sells for $p=120-4(x+y)$ credits and all are sold. Both stalls pay $12$ credits per batch and no fixed charge. Compare simultaneous independent choices, equal division of the output maximizing combined profit, and a commitment by A followed by B. Derive and draw the two best responses. Give quantities, price, profits and incentives to change output unilaterally under each rule. After advance announcements $x=4,9,14$, B chose $11.4,9.1,6.6$ in three synthetic trials. Compare mean absolute errors for best response and copying A. The organizer considers only rules that can operate without enforcing equal division and yield each stall at least $180$ credits. Among qualifying rules maximize total output. Repeat if both costs rise to $24$ per batch. Submit code, limitations and a validation design."
+    ],
+    "hint": [
+      "輪到一攤行動時，先寫清楚它認為另一攤會做甚麼。",
+      "At each turn write what the acting stall expects its rival to do."
+    ]
+  },
+  {
+    "id": "G5-13.1-J-03",
+    "parent": null,
+    "unit": "5.3",
+    "type": "comprehensive",
+    "prompt": [
+      "模擬科學展要為五個獨立展位各選一個尺寸或數量。甲的固定與儲存成本為 $144/x+4x$，$3\\le x\\le12$。乙賣 $q\\in[0,24]$ 件，每件售價 $42-q$、成本 $6$，必付固定費 $50$。丙的光線由 $(0,3)$ 經界面 $(u,0)$ 到 $(7,-4)$，上下速度分別為 $1,2$，$0\\le u\\le7$。 丁用封閉正六角柱，體積 $54\\sqrt3$，底邊 $1\\le s\\le5$，按體積調高。戊由 $(0,0)$ 沿水平主線到 $(z,0)$ 再直達 $(10,3)$，$0\\le z\\le10$，兩段每單位成本為 $4,5$。各展位用自訂的一致單位。求最低成本、最大利潤、最短時間、最小總面積和最低佈線費。 模型 A 容許連續量，模型 B 各決策量只准整數。只有一站能改為半格。以相對連續最佳值的絕對損失率減幅最大為準，該選哪站？另試戊的主線費上調 $20\\%$，說明邊界影響，附程式及圖表。",
+      "Five independent science exhibits each need one size or quantity. A has combined setup and storage cost $144/x+4x$ with $3\\le x\\le12$. B sells $q\\in[0,24]$ units at unit price $42-q$ and unit cost $6$, paying a mandatory fixed fee $50$. At C a ray goes from $(0,3)$ via interface point $(u,0)$ to $(7,-4)$ with upper and lower speeds $1,2$, where $0\\le u\\le7$. D uses a closed regular hexagonal prism of volume $54\\sqrt3$ and base side $1\\le s\\le5$, adjusting height to keep volume. E follows a trunk from $(0,0)$ to $(z,0)$ then runs directly to $(10,3)$, with $0\\le z\\le10$ and segment costs $4,5$ per unit. Use consistent local units at each exhibit. Minimize cost, maximize profit, minimize travel time, minimize total surface area and minimize cable cost respectively. Model A allows continuous decisions. Model B permits only integers. Just one exhibit can switch to half units. Which yields the largest decrease in absolute loss relative to the continuous optimum? Raise the trunk price at E by $20\\%$, explain the boundary effect and include code and graphics."
+    ],
+    "hint": [
+      "為每站畫出可行區間。損失率要先分站計算，改善量才可公平比較。",
+      "Draw each feasible interval. Compute a separate relative loss for each exhibit before comparing improvements."
+    ]
+  }
+]

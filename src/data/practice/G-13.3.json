@@ -1,0 +1,142 @@
+[
+  {
+    "id": "G5-13.3-P-01",
+    "parent": null,
+    "unit": "5.5",
+    "type": "practice",
+    "prompt": [
+      "展館的兩款摺疊展板可按面積分割。每週儲量為 $x,y>0$ 個標準單位，每單位分別佔 $1,2$ 格。總成本分數為 $C=36/x+x/4+32/y+y/2$。規定填滿 $T$ 格。用乘子法在 $T=14$ 求最小值，以乘子預測多一格的成本，再直接解 $T=15$。比較預測和實值，交代符號。",
+      "A gallery stores two divisible types of display panel. Weekly quantities $x,y>0$ are in standard units occupying $1,2$ slots per unit respectively. Total cost is $C=36/x+x/4+32/y+y/2$ points. Exactly $T$ slots must be used. Use a multiplier to minimize cost at $T=14$, predict the effect of one extra slot and solve again at $T=15$. Compare predicted and actual costs and explain the sign."
+    ],
+    "hint": [
+      "先選定拉格朗日函數的正負號。從微分條件消去乘子後，代回容量式。可用一個自變量核對兩端。",
+      "Choose a sign convention for the Lagrangian. Eliminate the multiplier from the derivative conditions and return to the capacity equation. Check both ends with one free variable."
+    ]
+  },
+  {
+    "id": "G5-13.3-P-02",
+    "parent": null,
+    "unit": "5.5",
+    "type": "practice",
+    "prompt": [
+      "一件模型展品由同軸圓柱及頂部直圓錐組成，半徑固定為 $3$ 厘米。只包覆兩塊曲面，用盡 $54\\pi$ 平方厘米，圓柱高為 $h$，錐高為 $k$，兩者非負。求最大內部體積、對包覆面積的局部變化率，並討論若另外要包底面而面積總額不變時，答案會怎樣改變。",
+      "An exhibit model combines a cylinder with a coaxial right cone above it. Radius is fixed at $3$ cm. The two curved surfaces alone use exactly $54\\pi$ square centimetres. Cylinder height $h$ and cone height $k$ are nonnegative. Find maximum internal volume and its local rate of change with wrap area. How does the optimum change if the base must also be wrapped within the same allowance?"
+    ],
+    "hint": [
+      "先畫直角三角形找斜高。用面積式消去一個高度，將兩種退化外形也列為候選。",
+      "Sketch the triangle for the slant height. Use area to eliminate one height and include both degenerate shapes among the candidates."
+    ]
+  },
+  {
+    "id": "G5-13.3-P-03",
+    "parent": null,
+    "unit": "5.5",
+    "type": "practice",
+    "prompt": [
+      "虛構展廳的曲面標記滿足 $x^2+y^2-z^2=9$，三個坐標以米計。用拉格朗日乘子法求離原點最近的距離和所有取到此距離的點。另說明最遠點是否存在。",
+      "The markers on a virtual gallery surface satisfy $x^2+y^2-z^2=9$ in metre coordinates. Use Lagrange multipliers to find the least distance to the origin and every point attaining it. Does a farthest point exist?"
+    ],
+    "hint": [
+      "可先最小化距離平方。若想約去某坐標，先列出它為零的情形。",
+      "Minimize squared distance first. Before cancelling a coordinate, treat its zero case."
+    ]
+  },
+  {
+    "id": "G5-13.3-P-04",
+    "parent": null,
+    "unit": "5.5",
+    "type": "practice",
+    "prompt": [
+      "三段渲染的負荷為非負實數 $x,y,z$，總量為 $22$。以 $E=x^2+2y^2+3z^2$ 評估延誤。用拉格朗日乘子求最佳分配，再與平均分配比較。若三段成本權重都改為 $1$，說明答案的變化。",
+      "Three rendering loads are nonnegative reals $x,y,z$ totalling $22$. Delay is scored by $E=x^2+2y^2+3z^2$. Use Lagrange multipliers to optimize the allocation and compare it with equal shares. What changes if every cost weight becomes $1$?"
+    ],
+    "hint": [
+      "相同負荷與相同邊際代價有甚麼分別？可把候選解平移至原點，看看差額是否一定非負。",
+      "How do equal loads differ from equal marginal costs? Shift the proposed allocation to the origin and check whether the gap must be nonnegative."
+    ]
+  },
+  {
+    "id": "G5-13.3-P-05",
+    "parent": null,
+    "unit": "5.5",
+    "type": "practice",
+    "prompt": [
+      "無量綱坐標下，展廳的亮度分數為 $T=90+2x^2+4yz-4z$。先用乘子法求整個橢球面 $x^2+4y^2+z^2=16$ 上的所有最亮點。再規定相機只沿平面 $z=0$ 所截橢圓行走，重新計算。說明哪一個條件改變答案。",
+      "In dimensionless gallery coordinates the brightness score is $T=90+2x^2+4yz-4z$. First use multipliers to find every brightest point on the whole ellipsoid $x^2+4y^2+z^2=16$. Then restrict the camera to the ellipse cut by the plane $z=0$ and solve again. Explain which condition changes the answer."
+    ],
+    "hint": [
+      "把中間的坐標縮放成球面坐標。若從一條方程消去乘子，記得檢查首坐標為零的分支。可把另外兩個坐標的式子配方。",
+      "Rescale the middle coordinate to obtain a sphere. When eliminating a multiplier, check the branch with first coordinate zero. Consider completing squares in the other two coordinates."
+    ]
+  },
+  {
+    "id": "G5-13.3-P-06",
+    "parent": null,
+    "unit": "5.5",
+    "type": "practice",
+    "prompt": [
+      "四個位置的標準化資料 $(x,y,z)$ 為 $(0,0,3),(2,0,7),(0,1,4),(2,1,10)$。平面讀數為 $Ax+By+C$。先檢查能否完全吻合，再以四個帶符號的垂直殘差為未知數，用拉格朗日乘子求平方誤差和最小的平面。用正規方程核對。",
+      "Four standardized measurements $(x,y,z)$ are $(0,0,3),(2,0,7),(0,1,4),(2,1,10)$. A planar reading is $Ax+By+C$. Test for an exact fit, then use the four signed vertical residuals as variables and Lagrange multipliers to minimize their sum of squares. Check with the normal equations."
+    ],
+    "hint": [
+      "矩形對角上的兩個預測值之和有甚麼關係？為殘差選定一致的方向，並說明該關係是否足夠還原平面。",
+      "Compare the sums of fitted values at opposite corners of a rectangle. Fix a residual sign and explain whether the relation suffices to recover a plane."
+    ]
+  },
+  {
+    "id": "G5-13.3-P-07",
+    "parent": null,
+    "unit": "5.5",
+    "type": "practice",
+    "prompt": [
+      "重用第 $1$ 題展板成本，兩個區各可存 $14,18$ 格，兩種展板可任意混放。令 $x_1,x_2,y_1,y_2$ 為兩種展板在各區的非負儲量，成本只取決於正總量 $x=x_1+x_2,\\ y=y_1+y_2$。先允許留空，再規定兩區都填滿。比較最小成本，並給出每種政策下所有最優分配的條件和一個實例。",
+      "Reuse the cost from problem $1$. Two stores hold $14,18$ slots respectively and may mix both panel types freely. Let $x_1,x_2,y_1,y_2$ be nonnegative quantities in each store. Cost depends only on the positive totals $x=x_1+x_2,\\ y=y_1+y_2$. Allow unused space first, then require both stores full. Compare minimum costs, characterize all optimal splits and exhibit one under each policy."
+    ],
+    "hint": [
+      "先問一對總量何時可以按比例分到兩區，再想想沒有容量限制時成本本身的最低點。",
+      "When can a pair of totals be split proportionally between the stores? First locate the unconstrained cost minimum."
+    ]
+  },
+  {
+    "id": "G5-13.3-J-01",
+    "parent": null,
+    "unit": "5.5",
+    "type": "comprehensive",
+    "prompt": [
+      "製作無量綱動畫。小車在無外力的直線上從靜止出發。每段把小珠以相對車速 $1$ 向後連續放出。該段珠子和外殼合計質量為 $w$，其中 $r=0.2$ 為外殼的質量比例。珠子用盡後，外殼與接環以車身當時的速度分離。最後車身質量為 $1$。 若分離後的質量為 $q$，接環質量為 $(a-1)q$。模型 A 取 $a=1$，模型 B 取 $a=1.05$。由動量守恆推導每段的速度增量，對任意可行段數以乘子法分配增量，使初始質量最小。 在 $1$ 至 $6$ 段之中，先以目標速度 $1.2$ 比較，再試 $0.8,1.4$，以及接環因子 $1.02,1.10$。找出以原目標維持三段最優的因子範圍，檢查終速和質量帳目，交一份有圖表和重跑資料的建模論文。",
+      "Create a dimensionless animation. A cart starts from rest on a line without external forces. Each stage continuously releases beads backwards at speed $1$ relative to the cart. Its beads and shell have combined mass $w$, with shell fraction $r=0.2$. Once the beads are spent, the shell and coupling detach at the current cart velocity. Final cart mass is $1$. For mass $q$ after separation, coupling mass is $(a-1)q$. Use $a=1$ in model A and $a=1.05$ in model B. Derive the velocity gain per stage from momentum balance. For any feasible stage count use multipliers to allocate gains and minimize initial mass. Compare $1$ to $6$ stages for target speed $1.2$, then test $0.8,1.4$ and coupling factors $1.02,1.10$. Find the factor range keeping three stages optimal at the original target, verify speed and the mass ledger, and submit a modeling paper with figures and rerunnable data."
+    ],
+    "hint": [
+      "分別記下每段放珠前、放珠後和分離後的質量。先把相鄰質量的比值相乘，再取對數。",
+      "Record masses before release, after release and after separation. Multiply adjacent mass ratios, then take logs."
+    ]
+  },
+  {
+    "id": "G5-13.3-J-02",
+    "parent": null,
+    "unit": "5.5",
+    "type": "comprehensive",
+    "prompt": [
+      "社團可用 $B$ 點換取正的排練時數 $x$ 及錄音時數 $y$，可以分割。成本為 $2x+y$。比較兩個事先指定的效用模型 $U=\\ln x+2\\ln y$ 和 $W=\\sqrt x+2\\sqrt y$。以乘子法推導最優需求、邊際效用及達到指定效用的最低成本。 合成留出紀錄 $(B,x)$ 為 $(18,3.1),(24,3.8),(30,5.1),(36,6.2)$。用排練時數的平均絕對誤差比較兩模型，另在 $B=24$ 比較加一點的預測和實際效用增幅。 再讓兩個社團分享 $12,24$ 小時的兩種資源。甲採用 $U$，乙的效用為 $2\\ln x+\\ln y$，兩者都要有兩種資源。求內部帕累托有效分配，檢查甲取 $(4,16)$，並檢查甲的初始份額為 $(5,14)$ 或 $(5,17)$ 時，雙方能否接受此交換。若有一方不接受，另提一個雙方得益的有效分配。提交有圖表和重跑資料的論文。",
+      "A club spends $B$ credits on positive rehearsal hours $x$ and recording hours $y$. Hours are divisible and cost $2x+y$. Compare two prespecified utility models $U=\\ln x+2\\ln y$ and $W=\\sqrt x+2\\sqrt y$. Use multipliers to derive optimal demands, marginal value and the minimum cost of reaching a target utility. Synthetic holdout observations $(B,x)$ are $(18,3.1),(24,3.8),(30,5.1),(36,6.2)$. Compare mean absolute errors in rehearsal hours. At $B=24$ compare the predicted utility gain from one more credit with the actual model change. Two clubs then share totals of $12,24$ hours of the respective resources. A uses $U$ and B uses $2\\ln x+\\ln y$ in its own quantities. Each must receive some of both. Find the interior Pareto-efficient allocations, check the share $(4,16)$ for A and test acceptance by both clubs from initial A shares $(5,14)$ or $(5,17)$. If one party declines, propose an efficient allocation that improves both clubs. Submit a paper with plots and rerunnable data."
+    ],
+    "hint": [
+      "預算問題可先比較每點換得的邊際效用。交換問題可保持乙的效用下限再使甲最好。兩種效用量尺未必相同。",
+      "Compare marginal utility per credit. For exchange maximize A's utility subject to a floor for the other club. The two utility scales need not coincide."
+    ]
+  },
+  {
+    "id": "G5-13.3-J-03",
+    "parent": null,
+    "unit": "5.5",
+    "type": "comprehensive",
+    "prompt": [
+      "調查光滑等式限制下乘子法的一階必要條件、二階必要條件與嚴格充分條件，註明來源、可微性與秩假設。準備 $10$ 分鐘匯報，並交一份雙語模型比較報告、可重跑數據和講稿提綱。 一個畫面標記沿 $y=x^2$ 移動，評分為 $f_c=y-cx^2+x^4$，試 $c=0,1,2$。在原點比較只用乘子方程、檢查切向二階量、直接消元三種判準。另找出全域最低分和位置。 再把同一限制改寫成 $(y-x^2)^2=0$，討論所得判斷。提出一個正則限制下乘子方程有解卻沒有局部極值的例子。以小步長正負擾動驗證，另說明哪些結論不能靠取樣證明。",
+      "Investigate first-order necessity, second-order necessity and a strict sufficient condition for smooth equality constraints. Cite sources and specify differentiability and rank assumptions. Prepare a $10$ minute talk with a bilingual model comparison, rerunnable data and a speaking outline. A screen marker follows $y=x^2$ with score $f_c=y-cx^2+x^4$ for $c=0,1,2$. At the origin compare the multiplier equations alone, a second-order tangent test and direct elimination. Also find the global minima and their locations. Recode the same constraint as $(y-x^2)^2=0$ and discuss the result. Give a regular example where the multiplier equations hold but no local extremum exists. Check using small positive and negative steps and identify conclusions sampling cannot prove."
+    ],
+    "hint": [
+      "只在曲線上比較分數。計算二階導數前，問自己正在微分目標、拉格朗日函數還是消元後的函數。",
+      "Compare scores only on the curve. Before taking second derivatives identify the objective, the Lagrangian and the reduced function."
+    ]
+  }
+]

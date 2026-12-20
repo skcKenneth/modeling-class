@@ -1,0 +1,198 @@
+[
+  {
+    "id": "G5-13.2-P-01",
+    "parent": null,
+    "unit": "5.4",
+    "type": "practice",
+    "prompt": [
+      "兩個轉鈕的有符號偏移 $x,y$ 可取任意實數。模擬清晰度為 $S=7+6x+2y-2x^2+2xy-3y^2$。找出局部最高分及其位置。若有人提出遠處還有更高分，怎樣回答？",
+      "The signed offsets $x,y$ of two dials may be any real numbers. The simulated clarity score is $S=7+6x+2y-2x^2+2xy-3y^2$. Locate and evaluate its local maximum. How would you answer a claim that a higher score exists farther away?"
+    ],
+    "hint": [
+      "把另一個轉鈕固定，分別求兩個斜率。把坐標移到候選點後，找出分數損失的平方和表示。",
+      "Hold each dial fixed in turn to find both slopes. Shift to the candidate and express the loss as a sum of squares."
+    ]
+  },
+  {
+    "id": "G5-13.2-P-02",
+    "parent": null,
+    "unit": "5.4",
+    "type": "practice",
+    "prompt": [
+      "兩項有符號校準量 $x,y$ 的合成誤差分數為 $E=2x^2+4xy+3y^2+4x+8y+9$，定義在整個平面。求局部最小值及取值點，並說明能否把分數調至零。",
+      "Two signed calibration settings $x,y$ give the synthetic error score $E=2x^2+4xy+3y^2+4x+8y+9$ on the whole plane. Find its local minimum and the settings attaining it. Can the score reach zero?"
+    ],
+    "hint": [
+      "先把二次項寫成一個和的平方加餘項，再處理一次項。",
+      "First group the quadratic terms into the square of a sum plus a remainder. Then handle the linear terms."
+    ]
+  },
+  {
+    "id": "G5-13.2-P-03",
+    "parent": null,
+    "unit": "5.4",
+    "type": "practice",
+    "prompt": [
+      "在平面上，若兩個偏斜率都為零，而任意小圓盤內都有高於及低於中心的值，便稱中心為鞍點。為以下兩幅曲面列出所有駐點，分辨鞍點和其他駐點，用穿過候選的切線方向或代數式核對。",
+      "On the plane, a saddle has zero partial slopes and values both above and below its level in every small disk. List every stationary point of the two surfaces below, distinguish saddles from the other points and check using straight cuts or algebra."
+    ],
+    "hint": [
+      "若一條穿過該點的路徑已在兩側取正負變化，便已足夠。仍要排除其他駐點。",
+      "One path giving changes of both signs suffices. Still rule out the other stationary points."
+    ]
+  },
+  {
+    "id": "G5-13.2-P-03-a",
+    "parent": "G5-13.2-P-03",
+    "unit": "5.4",
+    "type": "practice",
+    "prompt": [
+      "先考慮 $A=x^3+8y^3-6xy+2$。",
+      "Start with $A=x^3+8y^3-6xy+2$."
+    ],
+    "hint": [
+      "用第一個斜率消去一個變量。檢查某條坐標軸上是否仍有三次項。",
+      "Eliminate one variable using the first slope. Look for a cubic term along a coordinate axis."
+    ]
+  },
+  {
+    "id": "G5-13.2-P-03-b",
+    "parent": "G5-13.2-P-03",
+    "unit": "5.4",
+    "type": "practice",
+    "prompt": [
+      "再考慮 $B=x^3-3x^2+(x+2y)^2+5$。",
+      "Now consider $B=x^3-3x^2+(x+2y)^2+5$."
+    ],
+    "hint": [
+      "一條線令平方項消失，另一條線令三次項消失。",
+      "One line cancels the square. Another cancels the cubic term."
+    ]
+  },
+  {
+    "id": "G5-13.2-P-04",
+    "parent": null,
+    "unit": "5.4",
+    "type": "practice",
+    "prompt": [
+      "兩條亮度控制軸各在 $[0,2]$。合成效果指數為 $F=12xy-6x^3-6y^2$。求絕對最大和最小值及所有取值位置。若每軸只測整數點，能否找全？",
+      "Two brightness controls each range over $[0,2]$. The synthetic effect score is $F=12xy-6x^3-6y^2$. Find the absolute maximum and minimum and every point attaining them. Would testing only integer settings recover both?"
+    ],
+    "hint": [
+      "先固定一個坐標作配方，再分別找出另一軸的最好與最差位置。",
+      "Complete a square with one coordinate fixed. Locate both the best and the worst settings of the other control."
+    ]
+  },
+  {
+    "id": "G5-13.2-P-05",
+    "parent": null,
+    "unit": "5.4",
+    "type": "practice",
+    "prompt": [
+      "模擬工作室每日製作海報和卡片各 $x,y$ 批，兩者各在 $[0,10]$。淨收益為 $P=30x+19y-4x^2+6xy-8y^2-44$ 元。先允許分批，再要求整批。比較兩個最佳計劃，並檢查分別四捨五入是否可靠。",
+      "A simulated studio prepares $x,y$ daily batches of posters and cards respectively, each in $[0,10]$. Net return in currency units is $P=30x+19y-4x^2+6xy-8y^2-44$. First allow fractions, then require whole batches. Compare the two optimal plans and check independent rounding."
+    ],
+    "hint": [
+      "交叉項使改動其中一個數量也改變另一個數量的邊際收益。整批情況可固定一軸再列候選。",
+      "The mixed term changes one marginal return when the other volume changes. Fix one coordinate at a time to generate integer candidates."
+    ]
+  },
+  {
+    "id": "G5-13.2-P-06",
+    "parent": null,
+    "unit": "5.4",
+    "type": "practice",
+    "prompt": [
+      "設 $x$ 是排版時數，$y$ 是設備時數，範圍為 $0\\le x\\le9,0\\le y\\le6$。一個虛構工坊的日產出指數是 $Q=x^2(9-x)+y^2(6-y)$。找最佳投入與所有駐點。從原點開始按斜率增加投入，會有甚麼問題？",
+      "Let $x$ denote layout hours and $y$ equipment hours, with $0\\le x\\le9,0\\le y\\le6$. A fictional workshop has daily output index $Q=x^2(9-x)+y^2(6-y)$. Find the best inputs and all stationary points. What can go wrong if we increase inputs according to the slopes starting at the origin?"
+    ],
+    "hint": [
+      "兩個變量各自影響一個加項。對每項比較兩端及導數為零的點。",
+      "Each variable affects just one term. Compare its endpoints and all zeros of its derivative."
+    ]
+  },
+  {
+    "id": "G5-13.2-P-07",
+    "parent": null,
+    "unit": "5.4",
+    "type": "practice",
+    "prompt": [
+      "每張普通券及套票的成本分別為 $2,3$ 元。定價 $x\\ge2,y\\ge3$ 元時，模擬每日需求為 $A=42-6x+2y,\\ B=41+x-5y$ 張，只在兩項需求均非負時採用。寫出每日利潤函數，求使它最高的價格、銷量及利潤。",
+      "A regular ticket and a package cost $2,3$ per ticket respectively. At prices $x\\ge2,y\\ge3$, simulated daily demands in tickets are $A=42-6x+2y,\\ B=41+x-5y$. Use the equations only where both demands are nonnegative. Model daily profit and find the best prices, volumes and return."
+    ],
+    "hint": [
+      "每種票都用單位毛利乘銷量。調普通券價時，兩種票的銷量都會變。",
+      "Multiply each unit margin by its volume. Changing the regular price shifts both demands."
+    ]
+  },
+  {
+    "id": "G5-13.2-P-08",
+    "parent": null,
+    "unit": "5.4",
+    "type": "practice",
+    "prompt": [
+      "一所模擬媒體中心供應錄音室時段，每日固定成本 $40$ 元，每小時成本 $2$ 元。學生及訪客每日分別購買 $x,y$ 小時時，可收取每小時 $p=22-2x,q=18-y$ 元。兩類數量與價格均非負。求最高日利潤及兩種定價。若兩組改用不高於 $18$ 元的單一非負價格，採用最佳統一價格時會損失多少利潤？",
+      "A simulated media centre supplies studio hours. Daily fixed cost is $40$ and hourly cost is $2$. If students and visitors buy $x,y$ hours per day, their respective hourly rates are $p=22-2x,q=18-y$. Prices and quantities must be nonnegative. Find the best daily profit and the two prices. If a common nonnegative rate cannot exceed $18$, how much profit is forgone at the best uniform rate?"
+    ],
+    "hint": [
+      "第一種政策以數量作變量。統一價格時，先反解兩條數量式。",
+      "Use quantities for the first policy. For a common price invert both demand equations."
+    ]
+  },
+  {
+    "id": "G5-13.2-P-09",
+    "parent": null,
+    "unit": "5.4",
+    "type": "practice",
+    "prompt": [
+      "以畫面層數 $x$ 解釋模擬輸出秒數 $y$。資料按列為 $(2,5),(3,8),(3,7),(4,12),(4,11)$，$(6,17),(6,21),(8,26),(8,29)$，$(10,36),(10,38),(12,45),(15,62),(15,59)$。擬合 $y=ax^b$，其中 $a>0,0\\le b\\le2$。每次觀測同權，在原尺度最小化殘差平方和。報告參數、平方和、資料與曲線疊圖、殘差對擬合值圖，以及重複觀測告訴你的限制。",
+      "Use the number of layers $x$ to explain a simulated rendering time $y$ in seconds. The rows are $(2,5),(3,8),(3,7),(4,12),(4,11)$, $(6,17),(6,21),(8,26),(8,29)$ and $(10,36),(10,38),(12,45),(15,62),(15,59)$. Fit $y=ax^b$ with $a>0,0\\le b\\le2$. Give each observation equal weight and minimise the original-scale sum of squared residuals. Report parameters, sum of squares, an overlay of data and curve, residuals against fitted values and a limitation revealed by repeated observations."
+    ],
+    "hint": [
+      "先固定指數。把各次預測改寫為同一未知量乘一個已知數，再作一維搜尋。",
+      "Fix the exponent first. Each prediction is now a known number times one unknown. Then run a one-dimensional search."
+    ]
+  },
+  {
+    "id": "G5-13.2-P-10",
+    "parent": null,
+    "unit": "5.4",
+    "type": "practice",
+    "prompt": [
+      "展覽預告上線後的天數依次為 $1,2,3,4,5,7,9,11,13,15,17,19,21,23,25$，模擬關注指數依次為 $8.9,7.7,6.6,6.2,5.4,4.2,3.6,2.7,2.1,1.8,1.3,1.2,0.91,0.79,0.62$。比較 $ax^b$ 與 $ae^{-cx}$，其中 $a>0,-2\\le b\\le0,0\\le c\\le1$。先只用前 $12$ 點原尺度等權最小二乘，預測末 $3$ 點並比較平均絕對誤差。再用全表重擬兩個模型，比較平方和、曲線及殘差。你會採用哪個模型作短期預測？",
+      "Days after an exhibition announcement are $1,2,3,4,5,7,9,11,13,15,17,19,21,23,25$. The corresponding synthetic attention indices are $8.9,7.7,6.6,6.2,5.4,4.2,3.6,2.7,2.1,1.8,1.3,1.2,0.91,0.79,0.62$. Compare $ax^b$ with $ae^{-cx}$ subject to $a>0,-2\\le b\\le0,0\\le c\\le1$. Fit by equally weighted least squares on the original scale using just the first $12$ observations. Predict the final $3$ observations and compare mean absolute errors. Refit on all observations and compare sums of squares, curves and residuals. Which model would you choose for the near future?"
+    ],
+    "hint": [
+      "兩模型都可用上一題的消元法。分開記錄訓練及留出時段，避免把未來資料帶回較早的擬合。",
+      "Both models allow the preceding elimination. Keep separate records for training and later evaluation so future readings cannot enter the early fit."
+    ]
+  },
+  {
+    "id": "G5-13.2-J-01",
+    "parent": null,
+    "unit": "5.4",
+    "type": "comprehensive",
+    "prompt": [
+      "學校工具組要選一個上升程式。以本節第 $1,5,6,7$ 題的連續模型為合成測例，起點依次為 $(0,0),(1,1),(4,3),(3,4)$。用 Python 寫出沿梯度方向的更新，初始步長 $1/64$。比較固定步長及每次以剛接受步長的 $1.2$ 倍試下一步。 乘數法若越界或未嚴格改善，就把試步減半再試。固定法遇此情況須記錄失敗。梯度長度不超過 $10^{-5}$ 或接受 $300$ 步就停止，分清原因。保存軌跡、拒絕次數、收益及解析誤差，試乘數 $1.05,1.5$ 和第六題的零起點。 第五題另建一個沒有共同準備收益的模型，刪除交互項。若只能選一個整批計劃，令它相對兩個模型各自最佳整批收益的最大損失最小。交含模型、驗證、失效情況和建議的完整報告。",
+      "A school team needs an ascent program. Use the continuous models of problems $1,5,6,7$ in this section as synthetic cases, starting respectively at $(0,0),(1,1),(4,3),(3,4)$. Implement gradient updates in Python with initial step $1/64$. Compare a fixed step with a method that tries $1.2$ times the last accepted step. In the multiplier method halve infeasible or nonimproving trials until they strictly improve. Record a failure if the fixed rule encounters such a trial. Stop at gradient length at most $10^{-5}$ or after $300$ accepted steps, recording which occurred. Save paths, rejection counts, returns and errors against analytic answers. Try multipliers $1.05,1.5$ and the zero start on the sixth case. In the fifth case remove the interaction for an alternative model with no shared preparation gain. Choose one whole-batch plan minimising the worst loss against the two respective whole-batch optima. Submit a full report with models, validation, failures and recommendations."
+    ],
+    "hint": [
+      "試步與接受步是不同的記錄。兩個梯度分量必須在同一舊點計算。比較模型時，先就每個模型求各自的整批上界。",
+      "Distinguish trials from accepted updates. Compute both components at the same old point. Establish each model's integer benchmark separately."
+    ]
+  },
+  {
+    "id": "G5-13.2-J-02",
+    "parent": null,
+    "unit": "5.4",
+    "type": "comprehensive",
+    "prompt": [
+      "沿用第 $6,7$ 題的連續模型，分別從 $(4,3),(3,4)$ 起步。用 Python 實作最陡上升。在每個舊點 $z$，以黃金分割搜尋 $g(t)=f(z+t\\nabla f(z))$ 的最大值，再同時更新兩個坐標。第六題搜尋時另限 $x\\ge3,y\\ge2$。說明這個限制會否排除原最佳解。 每步從 $0\\le t\\le1$ 裁出可行區間，說明單峰條件。內層區間寬度不超過 $10^{-9}$，最後比較縮小後中點與原來兩端。外層沿用上個專題的停止規則，另試梯度門檻 $10^{-3}$。與上個專題的乘數法比較接受步數、函數計算次數和解析差距。 票價另試不含交叉反應的需求 $A=50-6x,B=44-5y$，價格下限與需求非負條件照舊。管理員只准兩組各自最佳價格或兩者的逐項平均。按兩模型中較大的利潤損失選一組價格，交含代碼、圖表、限制與驗證的完整報告。",
+      "Use the continuous models in problems $6,7$ with respective starts $(4,3),(3,4)$. Implement steepest ascent in Python. At each old point $z$ use golden section search to maximise $g(t)=f(z+t\\nabla f(z))$. Update both coordinates together. In the sixth case also impose $x\\ge3,y\\ge2$ during the search. Explain whether this restriction excludes the original optimum. Clip $0\\le t\\le1$ to each feasible ray interval and justify unimodality. Reduce the inner bracket to width at most $10^{-9}$, then compare its midpoint with the original endpoints. Use the previous project's outer stopping rule and also try a gradient threshold of $10^{-3}$. Compare accepted steps, function calls and analytic gaps against its multiplier method. Also try independent demands $A=50-6x,B=44-5y$ for tickets, retaining price floors and nonnegative volumes. Management allows either model's optimal prices or their componentwise average. Choose among these by minimising the larger profit loss across models. Submit a full report including code, graphics, limitations and validation."
+    ],
+    "hint": [
+      "把每個限制寫成非負的餘量。代入搜尋直線後，每項餘量都隨步長作線性變化。算函數次數時別忘記兩端及重複核對。",
+      "Write each constraint as a nonnegative slack. Each slack varies linearly with distance along the ray. Count endpoint evaluations and repeated checks."
+    ]
+  }
+]

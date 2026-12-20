@@ -1,0 +1,266 @@
+[
+  [
+    "batch",
+    "5.3",
+    "整批還是連續量？",
+    "Whole batches or fractions?",
+    "C(x) = x + a/x　　1 ≤ x ≤ 12",
+    "a",
+    [
+      18,
+      30,
+      48
+    ],
+    1,
+    [
+      3,
+      0
+    ],
+    [
+      [
+        "一次排好大量節目，換場少了，等候卻長了。每批可安排 x 個節目。你會先試哪個整數？",
+        "Larger batches save setup time but add waiting. With x acts per batch, which whole number would you test first?"
+      ],
+      [
+        "拖動圓點找出最低位置。再看右圖的整數成本。改 a，觀察左右兩個相鄰整數的差距。",
+        "Move the circle to find the lowest point. Compare integer costs on the right. Change a and watch the gap between neighboring integers."
+      ],
+      [
+        "把平均等候成本寫成 x 分，換場成本寫成 a/x 分。右圖的每個點都是可行批量。左圖容許分數，提供可行成本的下界。",
+        "Assign x points to waiting and a/x to setup. Each dot on the right is a feasible batch. Allowing fractions on the left gives a lower bound on achievable cost."
+      ],
+      [
+        "令 r = √a。因為 x 是正數，C(x) − 2r = (x − r)²/x ≥ 0。連續最低點是 r。相鄰差 C(n+1) − C(n) = 1 − a/[n(n+1)] 由負轉正。",
+        "Write r = √a. For positive x, C(x) − 2r = (x − r)²/x ≥ 0. The continuous minimum is at r. The difference C(n+1) − C(n) = 1 − a/[n(n+1)] changes from negative to positive."
+      ],
+      [
+        "選 a = 30。連續最低點約 5.477。分別點 5 和 6，兩個整數成本都是 11。若每批最多五個節目，還可以用哪個？",
+        "Set a = 30. The continuous minimum is near 5.477. Tap 5 and 6. Both integer costs are 11. Which survives a five-act capacity limit?"
+      ],
+      [
+        "改 a = 48，先寫下最好的整數和理由，再比較其左右鄰居。如果只可選偶數，你會否改決定？",
+        "Set a = 48. Record your best integer and reasoning before checking both neighbors. Would a restriction to even counts change the decision?"
+      ]
+    ]
+  ],
+  [
+    "jump",
+    "5.3",
+    "折扣從哪裏開始？",
+    "Where does the discount start?",
+    "C(x) = (x − 4)² + 12　　x ≥ 7 時減 d · subtract d at x ≥ 7",
+    "d",
+    [
+      6,
+      9,
+      12
+    ],
+    0,
+    [
+      6.9,
+      0
+    ],
+    [
+      [
+        "租用錄音室滿七小時即減 d 點。只找平滑曲線的最低點，會漏掉哪個候選？",
+        "A studio applies a d-point discount at seven hours. Which candidate could a smooth-curve search miss?"
+      ],
+      [
+        "用方向鍵從 6.9 走到 7，再走到 7.1。空心圓是左側的極限值，實心方塊才是七小時帳單。",
+        "Use the arrow key to step from 6.9 to 7 and 7.1. The open circle is a left limit. The filled square is the actual seven-hour bill."
+      ],
+      [
+        "以 0 至 12 小時為定義域。少於 7 小時用原式，滿 7 小時整張帳單減 d。分段點必須按合約歸入正確的一邊。",
+        "Use a domain of 0 to 12 hours. Below 7 use the base cost. From 7 onward deduct d from the whole bill. Assign the threshold to the side specified in the contract."
+      ],
+      [
+        "第一段的平方項在 4 小時為零。第二段在 7 小時以後嚴格增加。比較 12 與 21 − d 即可，不能在跳躍位置套用導數為零。",
+        "The first squared term vanishes at 4. The second piece increases strictly from 7. Compare 12 and 21 − d. A zero derivative test does not apply at a jump."
+      ],
+      [
+        "選 d = 9。點一下右圖兩個候選，成本相同。若場地嚴格要求超過 7 小時才減價，哪一項會失去資格？",
+        "Select d = 9. Tap the two candidates on the right. Their costs tie. Which one loses eligibility if the discount requires strictly more than 7 hours?"
+      ],
+      [
+        "改 d = 12。若必須超過七小時才減價，而且可選任何實數時長，最低成本能否取得？另試以十分一小時為單位的規則。",
+        "Set d = 12. If the rule requires strictly more than seven hours and any real duration is allowed, is a minimum attained? Compare billing in tenths of an hour."
+      ]
+    ]
+  ],
+  [
+    "descent",
+    "5.4",
+    "走多遠才會下降？",
+    "How far should we step?",
+    "F = (x − 6)² + 2(y − 5)²　　z₊ = z − h ∇F",
+    "h",
+    [
+      0.15,
+      0.35,
+      0.5
+    ],
+    1,
+    [
+      1,
+      1
+    ],
+    [
+      [
+        "兩個旋鈕同時改變校準誤差。沿着最陡方向走一步，步子加倍會更快到達中心嗎？",
+        "Two dials affect calibration error. If you step downhill, will doubling the step always bring you to the center faster?"
+      ],
+      [
+        "拖動起點，按「一步」。實線連接每次更新，右圖按步數記錄誤差。試用同一起點比較三種 h。",
+        "Drag the start and take one step. Segments join successive updates. The right graph records error by step. Test all three h values from one start."
+      ],
+      [
+        "同一條橢圓上的誤差相同。兩個方向的瞬時斜率合成梯度 ∇F = (2(x−6), 4(y−5))。負梯度指向局部下降方向，每一步都用舊的一對讀數。",
+        "Each ellipse has constant error. Combine the two coordinate slopes to get ∇F = (2(x−6), 4(y−5)). Its negative points downhill locally. Both updates use the old pair."
+      ],
+      [
+        "更新後兩個偏差各乘 1−2h 及 1−4h。兩個乘數的絕對值都小於 1 時，偏差逐步縮小。如果 h = 0.5，第二個偏差只會變號。",
+        "The two offsets are multiplied by 1−2h and 1−4h. If both magnitudes are below 1, both offsets shrink. At h = 0.5 the second offset only changes sign."
+      ],
+      [
+        "重設至 (1, 1)，選 h = 0.35。梯度是 (−10, −16)，第一步到 (4.5, 6.6)。即使越過 y = 5，總誤差仍由 57 降至 7.37。",
+        "Reset to (1, 1) and choose h = 0.35. The gradient is (−10, −16). Step one reaches (4.5, 6.6). Despite crossing y = 5, error drops from 57 to 7.37."
+      ],
+      [
+        "用 h = 0.5 試兩個起點，一個在 y = 5 上，另一個在直線外。為甚麼相同的停止規則可能誤判？",
+        "With h = 0.5 test one start on y = 5 and one away from it. Why might the same stopping rule misclassify a run?"
+      ]
+    ]
+  ],
+  [
+    "saddle",
+    "5.4",
+    "左右與上下的判斷",
+    "Two directions, two verdicts",
+    "F = (x − 5)² − k(y − 5)²　　0 ≤ x, y ≤ 10",
+    "k",
+    [
+      0.5,
+      1,
+      2
+    ],
+    1,
+    [
+      5,
+      5
+    ],
+    [
+      [
+        "在中心，左右和上下兩個方向的瞬時斜率都等於零。有人即時宣佈找到最低點，怎樣反駁？",
+        "Both coordinate slopes vanish at the center. A classmate declares a minimum. How could you challenge that claim?"
+      ],
+      [
+        "拖動十字線。右圖實線固定 y 改 x，虛線固定 x 改 y。把起點放回中心，比較距中心一步的讀數。",
+        "Drag the crosshair. The right plot varies x at fixed y on the solid curve and y at fixed x on the dashed curve. Recenter and compare one-unit moves."
+      ],
+      [
+        "偏導數就是固定另一個量時的斜率。此處兩個分量是 2(x−5) 和 −2k(y−5)。它們都等於零只表示這是駐點。",
+        "A partial derivative is the slope with the other input fixed. Here the components are 2(x−5) and −2k(y−5). Vanishing slopes identify a stationary point."
+      ],
+      [
+        "從中心沿水平方向移動 s 得 s²，沿垂直方向移動 s 得 −ks²。只要 k > 0，任意小的非零移動已提供一高一低兩個反例，故中心是鞍點。",
+        "Move s horizontally from the center to get s², or vertically to get −ks². For k > 0 arbitrarily small nonzero moves provide higher and lower values. The center is a saddle."
+      ],
+      [
+        "取 k = 1，中心值是 0。在 (6, 5) 得 1，在 (5, 6) 得 −1。沿 y = x 走卻一直讀到 0，單看這條線會漏掉甚麼？",
+        "With k = 1 the center gives 0. At (6, 5) the value is 1 and at (5, 6) it is −1. Along y = x it stays zero. What does that line miss?"
+      ],
+      [
+        "試 k = 2。在整個方形上找出全部最高及最低點。先給上下界，再用圖上的點檢查能否達到。",
+        "For k = 2 find all maxima and minima on the square. Give bounds first, then use the graph to test attainment."
+      ]
+    ]
+  ],
+  [
+    "budget",
+    "5.5",
+    "沿限制線尋找最低點",
+    "Minimize along a constraint",
+    "F = (x − 8)² + 2(y − 6)²　　x + y = B",
+    "B",
+    [
+      6,
+      9,
+      12
+    ],
+    1,
+    [
+      3,
+      6
+    ],
+    [
+      [
+        "錄音與剪接共用 B 小時。兩項工作分別希望有 8 和 6 小時。若總時數不足，應平均分配短缺嗎？",
+        "Recording and editing share B hours. They would like 8 and 6 hours respectively. Should they share the shortfall equally?"
+      ],
+      [
+        "在圖上拖動。橫坐標決定錄音時間，剪接自動補足 B。右圖只畫可行點。把時間增加一小時，另一項須怎樣調整？",
+        "Drag in the plot. Horizontal position sets recording time and editing fills the remaining budget. The right plot uses feasible points only. If one gets an extra hour, what must the other give up?"
+      ],
+      [
+        "以平方懲罰偏差，剪接的權重為 2。代入 y = B − x 後只餘一個變量，且 0 ≤ x ≤ B。等高線中心 (8, 6) 在三種預算下都不可行。",
+        "Use squared deviations with double weight for editing. Substitute y = B − x, leaving 0 ≤ x ≤ B. The contour center (8, 6) is infeasible under all three budgets."
+      ],
+      [
+        "配方得到 F = 3[x − (2B−4)/3]² + 2(14−B)²/3。當候選在區間內，平方為零即給唯一最小值。否則比較兩端。",
+        "Completing the square gives F = 3[x − (2B−4)/3]² + 2(14−B)²/3. An interior zero of the square gives the unique minimum. Otherwise check the endpoints."
+      ],
+      [
+        "取 B = 9。理想分配是 (14/3, 13/3)，誤差 50/3。滑桿以十分一小時移動，試比較 4.6 和 4.7 的成本。",
+        "At B = 9 the ideal allocation is (14/3, 13/3) and cost 50/3. The slider moves by tenths of an hour. Compare costs at 4.6 and 4.7."
+      ],
+      [
+        "取 B = 12。預算再增加少量時，最低成本變化率是多少？把局部估計與整整多一小時的實際降幅分開。",
+        "Take B = 12. What is the local rate of change of minimum cost with the budget? Compare the local estimate with the exact reduction for one extra hour."
+      ]
+    ]
+  ],
+  [
+    "stock",
+    "12.3",
+    "門檻、供應與盈餘",
+    "Entry, supply and surplus",
+    "g = x(60 − x)/180　　π = g(6 − τ − 90/x)",
+    "τ",
+    [
+      0,
+      1.5,
+      3
+    ],
+    1,
+    [
+      24,
+      0
+    ],
+    [
+      [
+        "這是另一個模擬市場。自由入場、最多持續供應和最高月盈餘，會要求同一個庫存嗎？",
+        "Consider a different simulated market. Do free entry, maximum sustainable supply and highest monthly surplus require the same stock?"
+      ],
+      [
+        "點按任一圖選擇庫存 x，再改每批收費 τ。看成本交點、拋物線頂點與盈餘最高點各自移向哪裏。",
+        "Pick stock x on either plot, then vary the fee τ per batch. Track the cost crossing, the peak of the supply curve and the maximum surplus."
+      ],
+      [
+        "以 10 至 60 之間的庫存為例。單價為 7，單位成本為 1+90/x，持續供應量為 g。每批扣除收費及成本後乘交付量，得到月盈餘 π。",
+        "Use stocks from 10 to 60. Price is 7, cost per batch is 1+90/x and sustainable supply is g. Multiply the margin after fees and cost by deliveries to get monthly surplus π."
+      ],
+      [
+        "成本等於淨單價時 x = 90/(6−τ)。供應拋物線在 30 達峰。月盈餘可化成 (60−x)[(6−τ)x−90]/180，兩根中點才是它的頂點。",
+        "Cost equals net price at x = 90/(6−τ). Supply peaks at 30. Monthly surplus becomes (60−x)[(6−τ)x−90]/180. Its vertex lies halfway between its roots."
+      ],
+      [
+        "選 τ = 1.5。淨單價 5.5 與成本在 20 相交。供應最多在 30，盈餘最高在 40。虛線及實線在右圖分開使用不同量綱，只比較橫坐標。",
+        "With τ = 1.5 net price 5.5 meets cost at 20. Supply peaks at 30 and surplus at 40. The curves have different units. Compare horizontal locations only."
+      ],
+      [
+        "改一項假設，例如改為固定月費。先寫下新盈餘式，再預測哪個位置可能移動。用一個反例提醒同學檢查收費的單位。",
+        "Change one assumption, such as using a monthly fee. Write the new surplus first and predict which locations might change. Give a counterexample that illustrates why fee units matter."
+      ]
+    ]
+  ]
+]

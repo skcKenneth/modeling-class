@@ -1,0 +1,128 @@
+[
+  {
+    "id": "G5-13.4-P-01",
+    "parent": null,
+    "unit": "12.3",
+    "type": "open",
+    "prompt": [
+      "校園設計庫以百張為庫存單位，庫存 $x$ 可視作連續量。舊設計啟發新投稿，審核能力有限。每月自然淨增加量為 $g_K(x)=0.25x(1-x/K)$。平常容量 $K=100$，停機月只餘 $70$。比較起始庫存 $36,56,84$ 在兩種情境的每單位淨增率與總增量。若停機時仍要保留至少兩成容量，每月另交付 $3$ 單位而不減庫存，建議選哪個水平？用另一個可量度的服務指標覆核，討論假設。",
+      "A school catalogue measures stock $x$ in hundreds of designs and treats it as continuous. Published designs prompt submissions but review capacity is limited. Monthly natural net additions are $g_K(x)=0.25x(1-x/K)$. Normal capacity is $K=100$ and falls to $70$ in an outage. Compare net additions per unit and in total at starts $36,56,84$ in both regimes. Keep at least one fifth of capacity spare during an outage and release $3$ units per month without reducing stock. Which start would you choose? Check another measurable service indicator and discuss assumptions."
+    ],
+    "hint": [
+      "分開計算一張設計平均帶來的淨增量與全庫總量。交付後另做一次收支表。",
+      "Separate the average contribution of a design from total additions. Make a separate balance after releases."
+    ]
+  },
+  {
+    "id": "G5-13.4-P-02",
+    "parent": null,
+    "unit": "12.3",
+    "type": "open",
+    "prompt": [
+      "另一個作品庫有 $96$ 單位在展，容量只有 $80$。每月淨增量為 $g(x)=0.25x(1-x/80)$，可用審核工時為 $192$ 小時。比較立即封存 $0,12,24$ 單位的影響。要求封存後每單位至少獲 $2.5$ 小時，而且月底自然更新後不超容量。用存量與工時兩種模型解釋臨時措施，另提保留作品權益的做法。",
+      "A second catalogue displays $96$ units with capacity $80$. Monthly net additions are $g(x)=0.25x(1-x/80)$ and reviewers have $192$ hours available. Compare immediately archiving $0,12,24$ units. Require at least $2.5$ hours per remaining unit and a stock within capacity after one month of natural change. Use a stock model and an hours model to explain the temporary measure. Propose a way to protect creators."
+    ],
+    "hint": [
+      "封存是期初的一次變動。餘下的庫存才決定這個月的自然增量。",
+      "Archiving happens once at the beginning. Use the remaining stock to compute natural change."
+    ]
+  },
+  {
+    "id": "G5-13.4-P-03",
+    "parent": null,
+    "unit": "12.3",
+    "type": "practice",
+    "prompt": [
+      "延續第 1 題。假定作品太少會失去投稿動力。提出兩個類似例子，建立最簡三次淨增量函數，使零、$20$ 及容量 $K$ 都是平衡點，且 $K=80$ 時有 $g(40)=8$。分析各區間方向，畫圖比較停機令容量降至 $50$ 的情況。用本月起點 $18,35,55$ 重做第 1 題的容量及交付判斷。比較沒有低存量門檻的模型。",
+      "Continue Problem 1. Too few works may discourage submissions. Give two analogous examples and build a minimal cubic with equilibria at zero, $20$ and capacity $K$. When $K=80$ require $g(40)=8$. Classify directions and graph an outage reducing capacity to $50$. With starts $18,35,55$ repeat the reserve and release tests of Problem 1. Compare a model without a lower threshold."
+    ],
+    "hint": [
+      "先畫數線，逐段標出增長或收縮，再決定三個一次因子的排列和符號。",
+      "Mark growth and decline on a number line before choosing the order and signs of three linear factors."
+    ]
+  },
+  {
+    "id": "G5-13.4-P-04",
+    "parent": null,
+    "unit": "12.3",
+    "type": "open",
+    "prompt": [
+      "工作坊把一批設計製成展板。可用存量 $0<x\\leq80$，每次交付收入 $4$ 點，平均製作成本 $c(x)=3+120/x$ 點。解釋單位收支平衡所需存量大於容量的含義。舉兩個類似例子。比較原設備及把搜尋成本係數降至 $60$、每月另付 $2$ 點維護的設備。假定每月只能交付自然淨增量 $g(x)=x(80-x)/320$ 批，是否值得更換？",
+      "A workshop makes displays from a design library with stock $0<x\\leq80$. Each delivery earns $4$ credits and costs $c(x)=3+120/x$ credits on average. Explain the meaning of a unit break-even stock above capacity. Give two similar examples. Compare the old equipment with new equipment reducing the search coefficient to $60$ but charging $2$ credits per month in maintenance. If monthly deliveries are limited to natural net additions $g(x)=x(80-x)/320$ batches, is replacement worthwhile?"
+    ],
+    "hint": [
+      "先研究每批的收支，再計整月。即使每批有盈餘，也要有足夠的批數。",
+      "Check the margin per batch, then the whole month. A positive unit margin needs enough volume."
+    ]
+  },
+  {
+    "id": "G5-13.4-P-05",
+    "parent": null,
+    "unit": "12.3",
+    "type": "open",
+    "prompt": [
+      "作品庫的記錄顯示期初存量在 $[42,54]$。兩套月淨增模型為 $g_A(x)=0.25x(1-x/80)$ 及 $g_B(x)=0.2x(1-x/75)$。若本月存量不能下跌，按整單位設定交付上限。比較中點估計與最壞情境。設計抽查、每日登記和停止規則，說明報數延誤、逐月變額與各社團利益的影響。若月底只交付 $2$ 單位而存量不變，該如何處理？",
+      "Recorded opening stock lies in $[42,54]$. Two models of monthly net additions are $g_A(x)=0.25x(1-x/80)$ and $g_B(x)=0.2x(1-x/75)$. With no stock decline allowed this month, choose an integer cap on releases. Compare midpoint and worst-case estimates. Design a sampling audit, daily ledger and stopping rule. Discuss delays, changes in monthly quotas and competing interests. If releases total only $2$ units and stock stays level, what should happen next?"
+    ],
+    "hint": [
+      "畫出一個月的帳目。把模型選擇和存量測量的兩種不確定性分開。",
+      "Draw the monthly balance. Separate uncertainty in the model from uncertainty in the measured stock."
+    ]
+  },
+  {
+    "id": "G5-13.4-P-06",
+    "parent": null,
+    "unit": "12.3",
+    "type": "open",
+    "prompt": [
+      "展板年配額 $120$ 批。每個同型工位每月最多做 $5$ 批，現有 $10$ 個，每個每年維護費 $18$ 點。可把配額集中做完，亦可把工位分散在全年使用。比較至少兩項容量管理方案，要求在 $10$ 個月內完成。若有一個工位整段停用，結論如何改變？分析發牌、工位升級及公平問題。",
+      "A display service has an annual quota of $120$ batches. Each identical station can finish $5$ batches per month. There are $10$ stations costing $18$ credits each per year. Production can be concentrated or spread over the year. Compare at least two ways to control capacity while meeting a deadline of $10$ months. What changes if one station is unavailable throughout? Discuss permits, upgrades and fairness."
+    ],
+    "hint": [
+      "先把年度需求換算為工位月。分別計算最早完成時間及一整年的閒置量。",
+      "Convert annual work into station-months. Separate earliest completion from annual idle capacity."
+    ]
+  },
+  {
+    "id": "G5-13.4-P-07",
+    "parent": null,
+    "unit": "12.3",
+    "type": "open",
+    "prompt": [
+      "設計庫的可用存量 $0<x\\leq80$。每批收入 $p=8$ 點，單位成本 $c(x)=2+120/x$。每批另收 $\\tau$ 點，負數表示補貼。當淨單價等於成本便達到自由進入的收支門檻。試 $\\tau=-2,0,3,5$，求門檻並畫圖。若另有一類昂貴作品，最低安全存量是 $25$，應如何設收費？比較每批收費與按月收取定額，交代兩者的行為假設。",
+      "A catalogue has usable stock $0<x\\leq80$. A batch earns $p=8$ credits at cost $c(x)=2+120/x$. A levy of $\\tau$ per batch may be negative for a subsidy. The open-entry break-even threshold occurs where net price equals cost. Try $\\tau=-2,0,3,5$, calculate and plot the thresholds. For a premium class with a safety floor of $25$, how should the charge be set? Compare a per-batch levy with a monthly flat fee and state behavioral assumptions."
+    ],
+    "hint": [
+      "標出每條淨單價水平線與成本曲線相交的位置。先檢查相交點是否在指定範圍。",
+      "Mark intersections of net price lines with the cost curve. Check whether each intersection lies within the stipulated range."
+    ]
+  },
+  {
+    "id": "G5-13.4-P-08",
+    "parent": null,
+    "unit": "12.3",
+    "type": "practice",
+    "prompt": [
+      "沿用第 7 題的 $0<x\\leq80,\\ p=8,\\ c(x)=2+120/x$。每月自然淨增量 $g(x)=x(80-x)/320$，持續交付量恰等於淨增量。分別定義自由進入門檻 $x_L$、最大持續交付點 $x_B$ 和月盈餘 $\\Pi=(p-\\tau-c(x))g(x)$ 的最大點 $x_P$。能否用常數單批收費令三者重合？先作一般推導，再用數值和端點驗算。提出另一種制度並說明代價。",
+      "Use the data of Problem 7, $0<x\\leq80,\\ p=8,\\ c(x)=2+120/x$. Monthly natural additions are $g(x)=x(80-x)/320$ and ongoing releases equal these additions. Define the open-entry threshold $x_L$, maximum sustainable release stock $x_B$ and maximizer of monthly surplus $\\Pi=(p-\\tau-c(x))g(x)$ denoted by $x_P$. Can a constant levy per batch make all three coincide? Derive a general condition and check numerically including endpoints. Suggest another arrangement and its cost."
+    ],
+    "hint": [
+      "先區分單位收支為零與總盈餘變化率為零。寫出乘積微分，或把兩個因子相乘再配方。",
+      "Separate zero unit margin from zero slope of total surplus. Differentiate the product or multiply it out and complete the square."
+    ]
+  },
+  {
+    "id": "G5-13.4-P-09",
+    "parent": null,
+    "unit": "12.3",
+    "type": "open",
+    "prompt": [
+      "沿用第 8 題的存量、淨增量和成本。兩個試行情境有同一對觀察 $(q,p)=(2,8.6),(5,8)$，其中 $q$ 為每月批數。舉兩種不適合常價的展示服務，擬合線性反需求及另一條遞減曲線。若持續交付，為目標存量 $60$ 設定自由進入單位費，並比較由一家機構選擇交付量時的邊際條件。哪些額外資料才可區分模型？",
+      "Use the stock, net additions and cost of Problem 8. Both pilot scenarios share the observations $(q,p)=(2,8.6),(5,8)$, where $q$ is monthly batches. Give two display services for which a fixed price is doubtful. Fit linear inverse demand and another decreasing curve. Under sustainable releases set a per-batch charge for open entry at stock $60$ and compare marginal conditions if one organization chooses volume. What further evidence could distinguish the models?"
+    ],
+    "hint": [
+      "先從目標存量推算每月交付量。市場上每批收到的價格與額外一批帶來的收入未必相同。",
+      "First infer monthly volume at the target stock. Price per batch may differ from the revenue added by another batch."
+    ]
+  }
+]

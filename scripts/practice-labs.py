@@ -19,7 +19,8 @@ PALETTES = {
     '8': ('靛紫冰橙 × 勃艮第灰', ['indigo_orange', 'burgundy_gray'], ['#C0895D', '#713E50']),
     '9': ('薄荷淺海藍', ['mint_sea'], ['#7C9B8F', '#7E98AB']),
     '10': ('月白莓霧', ['moonberry_mist'], ['#9C7188', '#7B9AA3']),
-    '11': ('霧藍青瓷 × 紫煙薄荷', ['mist_porcelain', 'violet_mint'], ['#6B9B8F', '#8F80AE'])
+    '11': ('霧藍青瓷 × 紫煙薄荷', ['mist_porcelain', 'violet_mint'], ['#6B9B8F', '#8F80AE']),
+    '12': ('紫煙薄荷', ['violet_mint'], ['#8F80AE', '#729D94'])
 }
 
 
@@ -9030,7 +9031,876 @@ plt.close(fig)''')
                "Draw the transfer directions and give the peak and its time for each trial. Distinguish a sampled maximum from a continuous peak.")
 
 
+def entryfloor(md, code):
+    md("intro", "校園合唱團用 x 表示參與規模，範圍為 0 至 36。練習室最多支援 30 人。入團與退出的淨變化率由人數和最低開班人數決定。所有數值均為模擬。",
+       "A school choir has participation level x between 0 and 36 and rehearsal capacity 30. Net change depends on participation and the minimum needed to run a class. All values are simulated.")
+    md("hook", "若只有 10 人出席，擴大排練室一定能避免人數繼續下降嗎？",
+       "With 10 present, will a larger room always prevent a decline?",
+       "## 1　先預測 · Predict")
+    code('prediction','''my_prediction = ""''')
+    md("explore", "改 minimum，閱讀 x 等於 10 時兩個模型的讀數，記下正負號。",
+       "Change minimum and record the signs of both predictions at x equal to 10.",
+       "## 2　探索 · Explore")
+    code('inputs','''minimum = 12
+if minimum not in (12, 6, 18):
+    raise ValueError("使用建議數值。Try 12, 6, 18.")
+levels = list(range(37))
+def reference(x):
+    return x*(30-x)/150
+print(reference(10))''')
+    md("theory", "基準模型用 x(30−x)/150。門檻模型加入 (x−minimum)/10 這個因子。負值表示退出多於加入。",
+       "Use x(30−x)/150 as a baseline. Multiply it by (x−minimum)/10 in the threshold model. Negative change means departures exceed arrivals.",
+       "## 3　模型 · Model")
+    code('model','''def rate(x):
+    return reference(x)*(x-minimum)/10
+print(rate(10))''')
+    md("proof", "在 0 與 30 之間，基準值為正。新增因子在門檻兩邊變號。分別檢查三個零點及門檻左右一格。",
+       "Between 0 and 30 the baseline is positive. The extra factor changes sign across the threshold. Check the three zeros and one step to each side of the threshold.",
+       "## 4　簡證 · Justify")
+    code('check','''assert all(rate(x) == 0 for x in (0,minimum,30))
+assert rate(minimum-1) < 0 < rate(minimum+1)
+print(rate(minimum-1), rate(minimum+1))''')
+    md("plot", "先沿橫軸找零點，再比較兩個模型在 10 人時的方向。",
+       "Find the zeros along the horizontal axis, then compare directions at 10 members.",
+       "## 5　讀圖 · Read the plot")
+    code('plot-work','''fig, ax = plt.subplots(figsize=(7.4, 3.7), dpi=125, layout="constrained")
+ax.plot(levels, [reference(x) for x in levels], "--", color=accent, label="Baseline")
+ax.plot(levels, [rate(x) for x in levels], color=ink, label="With threshold")
+ax.axhline(0, color="0.4", lw=0.9)
+ax.scatter([minimum,10],[0,rate(10)],color=ink,zorder=4)
+ax.set(xlabel="Participation (members)", ylabel="Net change (members/week)")
+ax.legend(frameon=False)
+plt.show()
+plt.close(fig)''')
+    md("exercise", "另建一條符合新情境的三次曲線。用指定觀察定出比例因子，並驗算數量和方向。",
+       "Build a fresh cubic for the new setting. Calibrate its scale from the observation and check both magnitude and direction.",
+       "## 6　獨立練習 · Apply")
+    code('trial-work','''def threshold_law(stock, floor, capacity):
+    pass''')
+    fit_report(md, code, "G5-13.4-P-03", "13.4", "標出零點、方向和已知的模型限制。",
+               "Show zeros, directions and known limitations.")
+
+
+def bufferstock(md, code):
+    md("intro", "戲劇社的道具庫約有 20 套可用道具。實際數量在 20 左右，radius 是誤差上限。兩個維修組對每週修復能力的預測不同。",
+       "A drama group has about 20 usable prop sets. The parameter radius bounds the counting error. Two teams predict different weekly repair capacity.")
+    md("hook", "兩隊各自報出中間值，取較小的整數就足夠嗎？",
+       "Does taking the smaller whole number at the central estimate suffice?",
+       "## 1　先預測 · Predict")
+    code('prediction','''my_prediction = ""''')
+    md("explore", "用 range 列出所有可能整數。右端要加 1，因為 Python 的停止值不包括在內。",
+       "List possible counts with range. Add 1 at the right because Python excludes the stop value.",
+       "## 2　探索 · Explore")
+    code('inputs','''radius = 4
+if radius not in (4, 2, 6):
+    raise ValueError("使用建議數值。Try 4, 2, 6.")
+import math
+xs = list(range(20-radius,21+radius))
+print(xs[0],xs[-1])''')
+    md("theory", "兩組每週修復量為 A = 9−(x−20)²/8 與 B = 8+(x−20)/4。承諾不可超過任何允許情境的容量。",
+       "Weekly capacities are A = 9−(x−20)²/8 and B = 8+(x−20)/4. A promise must not exceed capacity in any allowed scenario.",
+       "## 3　模型 · Model")
+    code('model','''a = [9-(x-20)**2/8 for x in xs]
+b = [8+(x-20)/4 for x in xs]
+cap = math.floor(min(a+b))
+print(min(a),min(b),cap)''')
+    md("proof", "A 隨偏差平方增加而減少，B 在最左邊最小。兩個端點足以獨立驗證枚舉結果。",
+       "A falls with squared deviation. B is smallest at the left. The two endpoints suffice to verify enumeration independently.",
+       "## 4　簡證 · Justify")
+    code('check','''assert cap == math.floor(min(9-radius**2/8,8-radius/4))
+assert all(v >= cap for v in a+b)
+assert any(v < cap+1 for v in a+b)
+print(min(a+b)-cap)''')
+    md("plot", "看水平線與兩條曲線的距離。把承諾增加一套，哪個場景會首先無法達標？",
+       "Look at gaps above the horizontal line. If one extra set is promised, which scenario fails first?",
+       "## 5　讀圖 · Read the plot")
+    code('plot-work','''fig, ax = plt.subplots(figsize=(7.4, 3.7), dpi=125, layout="constrained")
+ax.plot(xs,a,"o-",color=ink,label="A")
+ax.plot(xs,b,"x--",color=accent,label="B")
+ax.axhline(cap,ls=":",color="0.3",label="Promise")
+ax.set(xlabel="Usable sets",ylabel="Sets per week")
+ax.set_ylim(min(cap,min(a+b))-.5,max(a+b)+1.4)
+ax.legend(ncol=3,frameon=False)
+plt.show()
+plt.close(fig)''')
+    md("exercise", "回到作品庫，逐個模型查可行範圍，再加入登記延誤及分配規則。",
+       "For the catalogue check each model across the feasible range, then address reporting delays and allocation rules.",
+       "## 6　獨立練習 · Apply")
+    code('trial-work','''def safe_release(lower, upper, models):
+    pass''')
+    fit_report(md, code, "G5-13.4-P-05", "13.4", "列出最壞情境和限制失效的證據。",
+               "Name the worst case and evidence of a failed bound.")
+
+
+def stallcharge(md, code):
+    md("intro", "模擬校慶攤位每位訪客帶來 10 點收入，變動成本 4 點，租用設備另需 72 點。場地按每位訪客收 ticket 點。",
+       "In a simulated school fair, a stall earns 10 credits per visitor. Variable cost is 4 credits, equipment rental is 72 and the venue takes ticket credits per visitor.")
+    md("hook", "若入場人數增加一倍，場地費總額與每月固定費會怎樣變化？",
+       "If attendance doubles, what happens to total per-visitor charges and to a fixed fee?",
+       "## 1　先預測 · Predict")
+    code('prediction','''my_prediction = ""''')
+    md("explore", "把 ticket 從 2 改為 0 或 4。先求每多一人留下多少點，再估要多少人才能支付設備租金。",
+       "Change ticket from 2 to 0 or 4. Work out how many credits each additional person contributes, then estimate the attendance needed for rental.",
+       "## 2　探索 · Explore")
+    code('inputs','''ticket = 2
+if ticket not in (2, 0, 4):
+    raise ValueError("使用建議數值。Try 2, 0, 4.")
+import math
+contribution = 10-4-ticket
+print(contribution)''')
+    md("theory", "n 人的盈餘為 (10−4−ticket)n−72。另一種做法是收固定 36 點，不再逐人收費。兩種做法都要付設備租金。",
+       "Surplus at attendance n is (10−4−ticket)n−72. The alternative is a flat charge of 36 credits with no per-person levy. Both pay equipment rental.",
+       "## 3　模型 · Model")
+    code('model','''def variable(n):
+    return contribution*n-72
+def flat(n):
+    return 6*n-72-36
+first = math.ceil(72/contribution)
+fixed_first = math.ceil((72+36)/6)
+print(first,fixed_first)''')
+    md("proof", "每人貢獻為正時，盈餘嚴格增加。檢查第一個非負整數人數，並驗證少一人仍為負值。",
+       "With a positive contribution the surplus strictly increases. Check the first nonnegative outcome and verify that one fewer visitor still gives a loss.",
+       "## 4　簡證 · Justify")
+    code('check','''for f,n in [(variable,first),(flat,fixed_first)]:
+    assert f(n-1) < 0 <= f(n)
+print(variable(24), flat(24))''')
+    md("plot", "讀取兩條線與零線的交點。兩個門檻相同是否表示整條直線重疊？",
+       "Read both zero crossings. Do identical break-even counts imply identical lines?",
+       "## 5　讀圖 · Read the plot")
+    code('plot-work','''fig, ax = plt.subplots(figsize=(7.4, 3.7), dpi=125, layout="constrained")
+counts = list(range(43))
+ax.plot(counts,[variable(n) for n in counts],color=ink,label="Per visitor")
+ax.plot(counts,[flat(n) for n in counts],"--",color=accent,label="Flat")
+ax.axhline(0,color="0.3",lw=.9)
+ax.scatter([first,fixed_first],[0,0],s=34,color=ink,zorder=4)
+ax.set(xlabel="Visitors",ylabel="Surplus (credits)")
+ax.legend(frameon=False)
+plt.show()
+plt.close(fig)''')
+    md("exercise", "新題中的存量與交付量不同。分開寫單位成本及收費，再檢查收支門檻是否可達。",
+       "Stock and deliveries are different in the new task. Express unit cost and charge separately, then check if break-even is attainable.",
+       "## 6　獨立練習 · Apply")
+    code('trial-work','''def feasible_threshold(price, charge, capacity):
+    pass''')
+    fit_report(md, code, "G5-13.4-P-07", "13.4", "分清平均費用和邊際費用，註明可行範圍。",
+               "Separate average and marginal fees and state the feasible range.")
+
+
+def mixslope(md, code):
+    md("intro", "音效師把 T 秒片段分給兩個聲道，長度 u、v 可連續調整，非負且 u+v = T。失真分數是 u²+4v²。已知 T = 10，想預計加長片段後的最低分。",
+       "A sound designer splits a clip of T seconds between two channels. Durations u and v are nonnegative, continuously adjustable and satisfy u+v = T. Distortion is scored as u²+4v². Starting at T = 10, predict the lowest score after extending the clip.")
+    md("hook", "先在原來的最佳配置上加時，還是重新分配兩段時間？用原來的斜率預測新最低分會偏高還是偏低？",
+       "Would you extend one channel at the old optimum or reallocate both durations? Will the old slope overestimate or underestimate the new minimum?",
+       "## 1　先預測 · Predict")
+    code('prediction','''my_prediction = ""''')
+    md("explore", "把 extra 依次改成 0.5、1、2 秒。觀察把新增時間全部撥給第一或第二聲道時的兩個分數。",
+       "Set extra to 0.5, 1 and 2 seconds in turn. Compare scores when the entire increase goes to the first channel or the second.",
+       "## 2　探索 · Explore")
+    code('inputs','''extra = 0.5
+if extra not in (0.5, 1, 2):
+    raise ValueError("使用建議數值。Try 0.5, 1, 2.")
+base = 10
+def score(u, v):
+    return u**2 + 4*v**2
+print(score(8+extra, 2), score(8, 2+extra))''')
+    md("theory", "用 L = u²+4v²−m(u+v−T)。兩個偏導為零給出 2u = 8v = m。代回時間限制，先計算最優分配，再用舊的 m 乘增加的秒數，預測分數變化。",
+       "Use L = u²+4v²−m(u+v−T). Setting both partial derivatives to zero gives 2u = 8v = m. Substitute into the time constraint, find the best allocation and multiply the old m by the extra seconds to predict the score change.",
+       "## 3　模型 · Model")
+    code('model','''def allocate(t):
+    v = t/5
+    u = t-v
+    return u, v, score(u,v)
+u0, v0, initial = allocate(base)
+slope = 2*u0
+prediction = initial + slope*extra
+u, v, exact = allocate(base+extra)
+print(u, v, slope, prediction, exact)''')
+    md("proof", "代入 v = T−u，配方得 5(u−4T/5)²+4T²/5。最小值的導數為 8T/5。用這條公式核對程式的 m 和預測誤差。",
+       "Substituting v = T−u and completing the square gives 5(u−4T/5)²+4T²/5. The derivative of the minimum value is 8T/5. Check the computed m and prediction error against this formula.",
+       "## 4　簡證 · Justify")
+    code('check','''gap = exact-prediction
+assert abs(u+v-base-extra) < 1e-9
+assert abs(slope-8*base/5) < 1e-9
+assert abs(gap-4*extra**2/5) < 1e-9
+assert exact < min(score(8+extra,2), score(8,2+extra))
+print(gap, gap/extra**2)''')
+    md("plot", "實線每一點都重新分配過。虛線保留起點斜率。找出同一秒數的兩個標記，對照圖中垂直距離和程式輸出的差。",
+       "Each point on the solid curve uses a new allocation. The dashed line keeps the initial slope. At a shared duration compare the vertical distance between markers with the printed gap.",
+       "## 5　讀圖 · Read the plot")
+    code('plot-work','''fig, ax = plt.subplots(figsize=(7.4, 3.7), dpi=125, layout="constrained")
+grid = [base+extra*j/100 for j in range(111)]
+ax.plot(grid, [allocate(t)[2] for t in grid], color=ink, label="Minimum")
+ax.plot(grid, [initial+slope*(t-base) for t in grid], "--", color=accent, label="Tangent")
+ax.plot(base+extra, exact, "o", color=ink, fillstyle="none")
+ax.plot(base+extra, prediction, "x", color=accent)
+ax.set(xlabel="Total duration (s)", ylabel="Distortion score")
+ax.legend(frameon=False)
+plt.show()
+plt.close(fig)''')
+    md("exercise", "新題改用儲量和不同佔位。先寫明每增加一格的費用單位和正負號，再將乘子預測與重新求解並排。",
+       "The independent problem uses stocks with different space requirements. State the cost units and sign per extra slot. Compare a multiplier prediction with a fresh optimization.",
+       "## 6　獨立練習 · Apply")
+    code('trial-work','''def compare_storage_costs(capacity, change):
+    pass''')
+    fit_report(md, code, "G5-13.3-P-01", "13.3", "列出新增容量、兩次最佳分配與兩個成本比較，清楚交代乘子符號和預測誤差的方向。",
+               "Give the capacity change, both optimal allocations and the cost comparison. Explain the sign of the multiplier and the direction of prediction error.")
+
+
+def ringlimit(md, code):
+    md("intro", "舞台燈沿半徑 5 米的圓軌道移動，x²+y² = 25。方向分數為 3x+4y，越高越好。因為上方封閉，只能使用 y ≤ ceiling 的位置。",
+       "A stage lamp moves around a circular track of radius 5 metres with x²+y² = 25. Higher directional scores 3x+4y are better. An overhead closure permits only positions with y ≤ ceiling.")
+    md("hook", "封閉上方軌道後，原來全圓的最佳位置仍可到達嗎？最佳位置有沒有可能落在開放路段的端點？",
+       "Can we still reach the best point on the full circle after closing the upper section? Could an endpoint of the open track be optimal?",
+       "## 1　先預測 · Predict")
+    code('prediction','''my_prediction = ""''')
+    md("explore", "把 ceiling 設為 0、2、3 米。先固定高度，算出同一水平線上左右兩點的分數。",
+       "Set ceiling to 0, 2 and 3 metres. Hold height fixed and compute the scores of the left and right points on that horizontal line.",
+       "## 2　探索 · Explore")
+    code('inputs','''ceiling = 0
+if ceiling not in (0, 2, 3):
+    raise ValueError("使用建議數值。Try 0, 2, 3.")
+import math
+def score(x,y):
+    return 3*x + 4*y
+edge = math.sqrt(25-ceiling**2)
+print(score(-edge,ceiling), score(edge,ceiling))''')
+    md("theory", "固定 y 後較大的 x 得分較高。在右半圓每隔 0.01 米取一個高度，用 max 找到得分最大的樣本。比較完整和受限軌道。",
+       "For a fixed y the larger x scores higher. Sample the right semicircle at height intervals of 0.01 metres and use max to locate the highest sample score. Compare the full and restricted tracks.",
+       "## 3　模型 · Model")
+    code('model','''def sample(top):
+    points = []
+    for j in range(-500, 100*top+1):
+        y = j/100
+        x = math.sqrt(25-y*y)
+        points.append((score(x,y),x,y))
+    return points
+full = sample(5)
+open_arc = sample(ceiling)
+best, x0, y0 = max(full)
+allowed, x1, y1 = max(open_arc)
+print(best, x0, y0, allowed, x1, y1)''')
+    md("proof", "由 (3x+4y)²+(4x−3y)² = 25(x²+y²) 可檢查全圓上界。右半圓得分對 y 的導數為 4−3y/√(25−y²)，在 −5 < y < 4 為正。結合端點的連續性，判斷取樣有否錯過更高分。",
+       "Use (3x+4y)²+(4x−3y)² = 25(x²+y²) to check a bound on the full circle. On the right semicircle the score derivative with respect to y is 4−3y/√(25−y²), positive for −5 < y < 4. Use continuity at endpoints to decide whether a better score escaped sampling.",
+       "## 4　簡證 · Justify")
+    code('check','''assert abs(best-25)<1e-9
+assert abs(4*x0-3*y0)<1e-9
+assert y1 == ceiling
+assert all(abs(x*x+y*y-25)<1e-9 and y<=ceiling for s,x,y in open_arc)
+print(best-allowed, score(-x1,y1))''')
+    md("plot", "灰色虛線是全圓，實線是仍可使用的軌道。叉號是全圓的得分最高點，圓點只考慮可用軌道。試用等分線的方向解釋兩點的距離。",
+       "The grey dashed circle is the full track and the solid arc remains open. The cross maximizes score on the full circle. The dot uses only open track. Use the orientation of the constant-score line to explain the separation.",
+       "## 5　讀圖 · Read the plot")
+    code('plot-work','''fig, ax = plt.subplots(figsize=(8, 6.2), dpi=125, layout="constrained")
+for sign in [-1,1]:
+    for points,style,c in [(full,"--","0.55"),(open_arc,"-",ink)]:
+        ax.plot([sign*x for s,x,y in points],[y for s,x,y in points],style,color=c)
+xx = [-5,5]
+ax.plot(xx,[(allowed-3*x)/4 for x in xx],":",color=accent,label="Equal score")
+ax.plot(x0,y0,"x",color="0.2",label="Full track")
+ax.plot(x1,y1,"o",color=ink,label="Open track")
+ax.set(xlabel="Position x (m)",ylabel="Height y (m)",xlim=(-5.6,5.6),ylim=(-5.6,5.6),aspect="equal")
+ax.legend(frameon=False,loc="center left",bbox_to_anchor=(1,0.5))
+plt.show()
+plt.close(fig)''')
+    md("exercise", "新題有三個坐標。分別列出整個曲面及截線的限制，核查所有候選點是否可達、哪些位置並列最高。",
+       "The new problem has three coordinates. List constraints separately for the whole surface and its section. Check every candidate for feasibility and all ties for the highest score.",
+       "## 6　獨立練習 · Apply")
+    code('trial-work','''def compare_surface_and_section(candidates):
+    pass''')
+    fit_report(md, code, "G5-13.3-P-05", "13.3", "提交兩組限制、所有最高分位置及核對方法，指出有沒有候選點被附加限制排除。",
+               "Give both constraint sets, every maximizing location and the checks you used. Identify any candidates excluded by the added constraint.")
+
+
+def pinerror(md, code):
+    md("intro", "三支標尺相對中心的水平位置是 −1、0、1 米，讀數原為 2、4、6 厘米。只把中心標尺的讀數改動 offset 厘米。用直線估計讀數，令垂直殘差的平方和最小。",
+       "Three gauges at horizontal offsets of −1, 0 and 1 metres originally read 2, 4 and 6 centimetres. Change only the middle reading by offset centimetres. Fit a line by minimizing the sum of squared vertical residuals.")
+    md("hook", "中心讀數上移或下移時，最貼近三個讀數的直線會轉動，還是只會平移？",
+       "When the centre reading moves up or down, does the line closest to all three readings rotate or just translate?",
+       "## 1　先預測 · Predict")
+    code('prediction','''my_prediction = ""''')
+    md("explore", "將 offset 設為 −3、1、3。固定殘差等於擬合值減讀數，先量度原直線在各點的殘差。",
+       "Set offset to −3, 1 and 3. Define residual as fitted value minus reading and first measure the residuals of the original line.",
+       "## 2　探索 · Explore")
+    code('inputs','''offset = -3
+if offset not in (-3, 1, 3):
+    raise ValueError("使用建議數值。Try -3, 1, 3.")
+positions = [-1,0,1]
+readings = [2,4+offset,6]
+def residuals(m,b):
+    return [m*x+b-y for x,y in zip(positions,readings)]
+print(*residuals(2,4))''')
+    md("theory", "用 mx+b 作預測。位置 x 的總和是零，於是令殘差總和為零可直接找到 b。再令 x 乘殘差的總和為零求 m。zip 把每個位置配對相應讀數。",
+       "Predict with mx+b. The positions x sum to zero, so setting the residual sum to zero gives b directly. Set the sum of x times each residual to zero to obtain m. The zip function pairs each position with its reading.",
+       "## 3　模型 · Model")
+    code('model','''b = sum(readings)/len(readings)
+m = sum(x*y for x,y in zip(positions,readings))/sum(x*x for x in positions)
+errors = residuals(m,b)
+def loss(m,b):
+    return sum(e*e for e in residuals(m,b))
+print(m, b, *errors, loss(m,b))''')
+    md("proof", "若斜率和截距再改動 a 和 c，平方和的增量為 Σ(ax+c)²，因為兩個交叉項都為零。只要兩個改動有一個非零，這個和就大於零。試用另一條直線驗算。",
+       "Changing slope and intercept by a and c increases the squared error by Σ(ax+c)² since both cross terms vanish. With any nonzero change the sum is positive. Test this with another line.",
+       "## 4　簡證 · Justify")
+    code('check','''assert abs(sum(errors)) < 1e-9
+assert abs(sum(x*e for x,e in zip(positions, errors))) < 1e-9
+a, c = 1, -0.5
+increase = loss(m+a,b+c)-loss(m,b)
+assert abs(increase-sum((a*x+c)**2 for x in positions)) < 1e-9
+print(increase, loss(2,4)-loss(m,b))''')
+    md("plot", "空心圓是讀數，直線是擬合結果，虛線段是垂直距離。試從圖上讀出三個殘差的正負，核對程式輸出。",
+       "Open circles show readings, the line shows the fit and dashed segments show vertical distances. Read the three residual signs from the plot and compare with the output.",
+       "## 5　讀圖 · Read the plot")
+    code('plot-work','''fig, ax = plt.subplots(figsize=(7.4, 3.7), dpi=125, layout="constrained")
+ax.plot(positions,[m*x+b for x in positions],color=ink,label="Fit")
+for x,y in zip(positions,readings):
+    ax.plot([x,x],[y,m*x+b],"--",color=accent)
+ax.plot(positions,readings,"o",color=accent,fillstyle="none",markersize=9,label="Gauges")
+ax.set(xlabel="Horizontal position (m)",ylabel="Reading (cm)",xticks=positions,xlim=(-1.2,1.2),ylim=(0,8))
+ax.legend(frameon=False,loc="upper left")
+plt.show()
+plt.close(fig)''')
+    md("exercise", "新題改為平面。列出每個讀數的帶符號垂直殘差，找出限制關係，再用另一條路徑驗算平方和。",
+       "The independent task uses a plane. Write a signed vertical residual for every reading, find the constraint relation and verify the squared error by a different method.",
+       "## 6　獨立練習 · Apply")
+    code('trial-work','''def plane_residuals(points, coefficients):
+    pass''')
+    fit_report(md, code, "G5-13.3-P-06", "13.3", "寫明殘差方向和單位，交代能否精確擬合，並附帶原始讀數、擬合值和兩種最小平方檢查。",
+               "State the residual direction and units. Discuss exact fit and include original readings, fitted values and two checks on the least-squares result.")
+
+
+def dialbend(md, code):
+    md("intro", "轉盤上的標記在單位圓上，位置是 (cos t, sin t)，角度 t 用弧度。水平位移量 d = 1−cos t，得分 F(t) = d²+bias×d。研究 t = 0 附近轉動少許會令分數怎樣改變。",
+       "A dial marker lies at (cos t, sin t) on the unit circle with t in radians. Its horizontal displacement is d = 1−cos t and its score is F(t) = d²+bias×d. Examine how a small rotation near t = 0 changes the score.")
+    md("hook", "三個設定在零角度都有水平切線。只用這條切線能預測轉動後分數升跌嗎？",
+       "All three settings have a horizontal tangent at zero angle. Can that tangent alone predict whether a turn raises or lowers the score?",
+       "## 1　先預測 · Predict")
+    code('prediction','''my_prediction = ""''')
+    md("explore", "把 bias 設為 −0.2、0、0.2。先預測左右各轉 0.4 弧度的分數，再核對對稱性。",
+       "Set bias to −0.2, 0 and 0.2. First predict the scores after turning 0.4 radians either way, then check symmetry.",
+       "## 2　探索 · Explore")
+    code('inputs','''bias = -0.2
+if bias not in (-0.2, 0, 0.2):
+    raise ValueError("使用建議數值。Try -0.2, 0, 0.2.")
+import math
+def score(t):
+    d = 1-math.cos(t)
+    return d*d + bias*d
+print(score(-0.4), score(0.0), score(0.4))''')
+    md("theory", "二階差分把兩邊分數相加，減去兩倍中心分數，再除以步長的平方。比較步長 0.4、0.2、0.1 的結果，觀察數值是否趨近某個值。",
+       "The second difference adds both side scores, subtracts twice the centre score and divides by the squared step size. Compare steps of 0.4, 0.2 and 0.1 and look for a limiting value.",
+       "## 3　模型 · Model")
+    code('model','''steps = [0.4,0.2,0.1]
+def second(h):
+    return (score(h)-2*score(0)+score(-h))/(h*h)
+estimates = [second(h) for h in steps]
+print(*estimates)''')
+    md("proof", "用 1−cos t = 2 sin²(t/2)，配合 sin u / u 在 u 趨向零時趨向 1，可得 d/t² 趨向 1/2。故二階差分趨向 bias。當它趨向零時，回到原始得分檢查正負。",
+       "Using 1−cos t = 2 sin²(t/2) and sin u / u tending to 1 as u tends to zero gives d/t² tending to 1/2. Thus the second difference tends to bias. When its limit vanishes, return to the original score to check signs.",
+       "## 4　簡證 · Justify")
+    code('check','''errors = [abs(value-bias) for value in estimates]
+for h in steps:
+    assert abs(score(h)-score(-h)) < 1e-10
+    assert abs(score(h)-(4*math.sin(h/2)**4+2*bias*math.sin(h/2)**2)) < 1e-10
+assert errors[2] < errors[1] < errors[0]
+print(*errors)''')
+    md("plot", "實線是完整得分，虛線是局部二次近似。由零向外讀圖，找出兩者分歧最明顯的位置，解釋只看近似的限制。",
+       "The solid curve is the full score and the dashed one is its local quadratic approximation. Read outwards from zero to find where they diverge most and explain the limits of using only the approximation.",
+       "## 5　讀圖 · Read the plot")
+    code('plot-work','''fig, ax = plt.subplots(figsize=(7.4, 3.7), dpi=125, layout="constrained")
+angles = [j/100 for j in range(-80,81)]
+ax.plot(angles,[score(t) for t in angles],color=ink,label="Score")
+ax.plot(angles,[bias*t*t/2 for t in angles],"--",color=accent,label="Local quadratic")
+for h in steps:
+    ax.plot([-h,h],[score(-h),score(h)],"o",color=ink,fillstyle="none")
+ax.set(xlabel="Rotation (rad)",ylabel="Score")
+ax.legend(frameon=False,loc="upper center")
+plt.show()
+plt.close(fig)''')
+    md("exercise", "另題請自行界定可行路徑和比較範圍，查閱條件的假設。把解析結論和擾動觀察分開，準備一個可供聽眾判斷的反例。",
+       "For the separate project define the feasible path and comparison range and look up the assumptions of each test. Separate analytic conclusions from perturbation observations and prepare a counterexample for the audience to assess.",
+       "## 6　獨立練習 · Apply")
+    code('trial-work','''def compare_path_tests(score, path, steps):
+    pass''')
+    fit_report(md, code, "G5-13.3-J-03", "13.3", "寫出每個判準能支持的最強結論和失效條件，附上雙向擾動表及匯報中用來引導聽眾的問題。",
+               "Give the strongest conclusion supported by each test and the conditions under which it fails. Include a two-sided perturbation table and guiding questions for the talk.")
+
+
+def tankcycle(md, code):
+    md("intro", "模擬噴泉每分鐘耗水 4 公升。水箱由空開始，開泵時每分鐘補水 10 公升。每次開泵花 12 點，每公升每分鐘儲存費 0.1 點。泵停後繼續噴水，箱空再開。",
+       "A simulated fountain uses 4 litres per minute. Start with an empty tank. The pump delivers 10 litres per minute when on. Each start costs 12 credits and storage costs 0.1 credit per litre per minute. Keep spraying after shutdown and restart when empty.")
+    md("hook", "開泵由 4 分鐘增至 8 分鐘，平均每分鐘的總費用會減半嗎？",
+       "If the pump runs for 8 minutes instead of 4, does the total cost per minute halve?",
+       "## 1　先預測 · Predict")
+    code('prediction','''my_prediction = ""''')
+    md("explore", "把 minutes 設為 2、4 或 8。先算停泵時的積水量，再預測還可噴多久。",
+       "Set minutes to 2, 4 or 8. Find the stock at shutdown and predict how long spraying can continue.",
+       "## 2　探索 · Explore")
+    code('inputs','''minutes = 2
+if minutes not in (2, 4, 8):
+    raise ValueError("使用建議數值。Try 2, 4, 8.")
+peak = (10-4)*minutes
+idle = peak/4
+cycle = minutes + idle
+print(peak, idle, cycle)''')
+    md("theory", "開泵時每分鐘淨增 6 公升，停泵後每分鐘減 4 公升。週期包括兩段，開泵費要分攤至整個週期。",
+       "Stock rises by 6 litres per minute while pumping and falls by 4 afterwards. Spread the start fee over the entire cycle, including both intervals.",
+       "## 3　模型 · Model")
+    code('model','''average = peak/2
+startup = 12/cycle
+holding = 0.1*average
+cost = startup + holding
+print(average, startup, holding, cost)''')
+    md("proof", "把存量圖下的三角形面積除以週期，得到平均存量。再每隔半分鐘取區間中點讀數，核對兩種算法。",
+       "Divide the triangular area under the stock plot by cycle duration to obtain mean stock. Check against readings at the midpoints of successive half-minute intervals.",
+       "## 4　簡證 · Justify")
+    code('check','''def tank(t):
+    if t <= minutes:
+        return 6*t
+    return peak - 4*(t-minutes)
+samples = [tank(0.5*j+0.25) for j in range(int(2*cycle))]
+sample_mean = sum(samples)/len(samples)
+assert 10*minutes == 4*cycle
+assert abs(sample_mean-average) < 1e-9
+print(tank(cycle), sample_mean)''')
+    md("plot", "實線的轉角代表甚麼？比較這一點與水平虛線的高度，再看開泵費和儲存費哪項較高。",
+       "What happens at the corner of the solid line? Compare its height with the horizontal dashed line. Then compare startup and storage charges per minute.",
+       "## 5　讀圖 · Read the plot")
+    code('plot-work','''fig, ax = plt.subplots(figsize=(7.4, 3.7), dpi=125, layout="constrained")
+ax.plot([0,minutes,cycle],[0,peak,0],"o-",color=ink,label="Stock")
+ax.axhline(average, color=accent, ls="--", label="Mean stock")
+ax.fill_between([0,minutes,cycle],[0,peak,0],alpha=0.12,color=ink)
+ax.set(xlabel="Minutes since start",ylabel="Water (litres)")
+ax.legend(frameon=False,loc="upper right")
+plt.show()
+plt.close(fig)''')
+    md("exercise", "換到新情境，先畫出一個週期並註明每段斜率。自行推導成本，逐一測試較長和較短的運作時間。",
+       "For the new setting draw one cycle and label each slope. Derive the cost independently and test both longer and shorter runs.",
+       "## 6　獨立練習 · Apply")
+    code('trial-work','''def run_cycle(run_length, supply_rate, demand_rate, start_fee, storage_rate):
+    pass''')
+    fit_report(md, code, "G5-13.1-P-01", "13.1", "提交一張有單位的週期圖和一張敏感度表，並指出一個會破壞三角形假設的現象。",
+               "Submit a cycle plot with units and a sensitivity table. Name one observation that would invalidate the triangular shape.")
+
+
+def labeltier(md, code):
+    md("intro", "模擬包裝線每日勻速用去 10 張標籤，每批 12 至 48 張，剩餘量降至零即整批補足。保管每張每日 0.4 點。每批不超過 24 張運費 8 點，其餘 18 點。原單價 2 點，滿 32 張有折扣。",
+       "A simulated packing line uses 10 labels per day at a steady rate. Order 12 to 48 labels and replenish instantly when empty. Storage costs 0.4 credit per label per day. Delivery costs 8 credits for up to 24 labels and 18 otherwise. The list price is 2 credits per label, with a discount at 32.")
+    md("hook", "若優惠單價為 1.6 點，買滿 32 張就一定比較省嗎？",
+       "At a discounted unit price of 1.6 credits, is it always cheaper to buy at least 32?",
+       "## 1　先預測 · Predict")
+    code('prediction','''my_prediction = ""''')
+    md("explore", "把 offer 改為 1.8、1.6 或 1.4。整批折扣會調低每張單價，累進折扣只調低第 32 張起的單價。先比較同買 32 張時的兩張發票。",
+       "Try offer values 1.8, 1.6 and 1.4. An all-units discount lowers every price. A marginal discount lowers prices only from label 32 onward. Compare both invoices at 32 labels.",
+       "## 2　探索 · Explore")
+    code('inputs','''offer = 1.8
+if offer not in (1.8, 1.6, 1.4):
+    raise ValueError("使用建議數值。Try 1.8, 1.6, 1.4.")
+quantities = list(range(12,49))
+def invoice(q, all_units):
+    if q < 32:
+        return 2*q
+    if all_units:
+        return offer*q
+    return 31*2 + (q-31)*offer
+print(invoice(32,True), invoice(32,False))''')
+    md("theory", "把運費連發票總額除以一批可用的日數，再加平均存量的每日保管費。程式把每日費用放在數量前面，方便 min 先比較費用。",
+       "Divide delivery plus invoice by days per batch and add daily storage for the mean stock. The code puts daily cost before quantity so min compares costs first.",
+       "## 3　模型 · Model")
+    code('model','''def daily(q, all_units):
+    delivery = 8 if q <= 24 else 18
+    days = q/10
+    return (delivery + invoice(q,all_units))/days + 0.4*q/2
+for rule in [True,False]:
+    best = min((daily(q,rule),q) for q in quantities)
+    print(*best, daily(32,rule))''')
+    md("proof", "當折扣只適用於新增標籤，前 31 張仍按原價計費。兩種條款的每日差額，等於這部分的價差乘每日補貨次數。",
+       "With a marginal discount the first 31 labels keep their list price. The daily cost difference equals their price difference times orders per day.",
+       "## 4　簡證 · Justify")
+    code('check','''for q in quantities:
+    difference = daily(q,False)-daily(q,True)
+    expected = 0 if q < 32 else 31*(2-offer)*10/q
+    assert abs(difference-expected) < 1e-9
+print(daily(32,True)-daily(20,True))''')
+    md("plot", "兩個折點左、右的圓點與叉號如何移動？把 20 張和 32 張的日均費逐項比較，小數點後應保留幾位才看得出差異？",
+       "How do circles and crosses move on either side of the two changes? Compare daily cost components at 20 and 32. How many decimals do you need to see a difference?",
+       "## 5　讀圖 · Read the plot")
+    code('plot-work','''fig, ax = plt.subplots(figsize=(7.4, 3.7), dpi=125, layout="constrained")
+ax.plot(quantities,[daily(q,True) for q in quantities],"o",fillstyle="none",color=ink,label="All units")
+ax.plot(quantities,[daily(q,False) for q in quantities],"x",color=accent,label="Marginal")
+for boundary in [24.5,31.5]:
+    ax.axvline(boundary,ls=":",color="0.5")
+ax.set(xlabel="Labels per delivery",ylabel="Daily cost (credits)")
+ax.legend(frameon=False,loc="upper left")
+plt.show()
+plt.close(fig)''')
+    md("exercise", "為另一張價目表列出所有有效整數，分清運費和折扣門檻，找出何時兩個候選批量會平手。",
+       "List all valid integers for another price schedule. Separate delivery and discount thresholds and find when two candidate quantities tie.",
+       "## 6　獨立練習 · Apply")
+    code('trial-work','''def price_schedule(quantity, discount_price, all_units):
+    pass''')
+    fit_report(md, code, "G5-13.1-P-03", "13.1", "交一張門檻前後的成本表，分列運費、購貨與保管，並解釋甚麼條款改動會影響建議。",
+               "Show delivery, purchases and storage separately around each threshold. Explain which change to the terms affects the recommendation.")
+
+
+def ribbonicons(md, code):
+    md("intro", "模擬跑馬燈把同寬圖示從右向左移動。速度 v 為每秒 0 至 30 像素的整數。顯示器為免圖示混在一起，要求淨間距為 0.25v + 0.04v² 像素。以長時間平均通過中央線的圖示數評估效果。",
+       "A simulated ticker moves equal-width icons from right to left at integer speeds v from 0 to 30 pixels per second. The display requires a clear gap of 0.25v + 0.04v² pixels to separate icons. Measure the long-run average number crossing the centre line.")
+    md("hook", "由每秒 15 像素加到 30，通過中央線的圖示數量會加倍嗎？",
+       "If speed doubles from 15 to 30 pixels per second, will twice as many icons cross the centre line?",
+       "## 1　先預測 · Predict")
+    code('prediction','''my_prediction = ""''')
+    md("explore", "把 width 改為 4、9 或 25 像素。先畫兩個圖示，從一個左邊緣量至下一個左邊緣。",
+       "Set width to 4, 9 or 25 pixels. Sketch two icons and measure between successive left edges.",
+       "## 2　探索 · Explore")
+    code('inputs','''width = 4
+if width not in (4, 9, 25):
+    raise ValueError("使用建議數值。Try 4, 9, 25.")
+def pitch(v):
+    return width + 0.25*v + 0.04*v*v
+print(pitch(15),pitch(30))''')
+    md("theory", "速度為正時，把對應邊緣之間的距離除以速度，就得到兩次通過之間的秒數。靜止時另行處理。",
+       "At positive speed divide the distance between matching edges by speed to find seconds between crossings. Treat zero speed separately.",
+       "## 3　模型 · Model")
+    code('model','''def rate(v):
+    if v == 0:
+        return 0
+    seconds = pitch(v)/v
+    return 1/seconds
+speeds = list(range(31))
+winner = max(speeds,key=rate)
+print(winner,rate(winner),rate(15),rate(30))''')
+    md("proof", "每秒通過數乘以每個圖示佔用的總長，必須等於速度。再把兩次通過的時間差寫成 width/v + 0.25 + 0.04v，觀察兩項如何互相抵銷。",
+       "Crossings per second times the full length per icon must equal speed. Rewrite time between crossings as width/v + 0.25 + 0.04v and see how two terms trade off.",
+       "## 4　簡證 · Justify")
+    code('check','''for v in speeds:
+    assert abs(rate(v)*pitch(v)-v) < 1e-9
+pause = width/winner + 0.25 + 0.04*winner
+assert abs(pause*rate(winner)-1) < 1e-9
+print(pause,rate(30)/rate(15))''')
+    md("plot", "空心點標出所有合法速度，實心點標出最佳速度。固定速度下增大圖示寬度，最高點為甚麼向右下移？",
+       "Open circles mark allowed speeds and a solid dot marks the best. How does increasing width affect the rate at each fixed positive speed, and why does the peak move down and right?",
+       "## 5　讀圖 · Read the plot")
+    code('plot-work','''fig, ax = plt.subplots(figsize=(7.4, 3.7), dpi=125, layout="constrained")
+ax.plot(speeds,[rate(v) for v in speeds],"o",fillstyle="none",color=ink,label="Allowed")
+ax.scatter([winner],[rate(winner)],s=70,color=accent,zorder=4,label="Highest rate")
+ax.set(xlabel="Scroll speed (pixels/s)",ylabel="Icons per second")
+ax.legend(frameon=False,loc="lower right")
+plt.show()
+plt.close(fig)''')
+    md("exercise", "面對另一種移動物件，先說清如何量距。提出控制規則，並以偏離目標的兩次試驗檢查規則是否穩健。",
+       "For a different moving object, specify how to measure spacing. Propose a control rule and test robustness with two departures from target.",
+       "## 6　獨立練習 · Apply")
+    code('trial-work','''def crossing_rate(speed, object_length, clear_gap):
+    pass''')
+    fit_report(md, code, "G5-13.1-P-05", "13.1", "提供最佳速度附近的比較表、量綱檢查和一個令規則失效的實例。",
+               "Give a table near the best speed, a units check and an example where the rule fails.")
+
+
+def displaylease(md, code):
+    md("intro", "模擬展廊每次換展支付一次佈置費。新展第 1 個月維護費 12 點，其後每月比上月多 12 點。每次展期限 1 至 9 個整月，結束後以相同條件重新開始。",
+       "A simulated gallery pays one setup fee at every change. Maintenance costs 12 credits in the first month and rises by 12 each month. Each exhibition lasts 1 to 9 whole months and restarts under identical conditions.")
+    md("hook", "若佈置費是 72 點，延長展期由 3 個月到 4 個月會令平均月費上升嗎？",
+       "With a setup fee of 72 credits, does extending a show from 3 to 4 months raise its average monthly cost?",
+       "## 1　先預測 · Predict")
+    code('prediction','''my_prediction = ""''')
+    md("explore", "把 fee 改為 60、72 或 90。逐張抄下首 4 個月的維護費，分清單月帳單和至今累計帳單。",
+       "Set fee to 60, 72 or 90. Write down four monthly maintenance bills. Distinguish a monthly bill from the running total.",
+       "## 2　探索 · Explore")
+    code('inputs','''fee = 60
+if fee not in (60, 72, 90):
+    raise ValueError("使用建議數值。Try 60, 72, 90.")
+months = list(range(1,10))
+bills = [12*m for m in months]
+print(*bills[:4])''')
+    md("theory", "把佈置費和逐月維護費相加，再除以展期。相同展期重複多次，總支出與總月數會乘以同一倍數。",
+       "Add setup and the monthly bills, then divide by duration. Repeating an identical schedule multiplies total expense and months by the same factor.",
+       "## 3　模型 · Model")
+    code('model','''def average(n):
+    return (fee + sum(bills[:n]))/n
+best = min(average(n) for n in months)
+winners = [n for n in months if abs(average(n)-best) < 1e-9]
+print(best,*winners)''')
+    md("proof", "若新增一個月的開支等於目前的平均月費，延長後的平均值不變。比較新帳單與原平均值，檢查圖上相鄰兩點的高低。",
+       "If the next month costs exactly the current monthly average, extending leaves the average unchanged. Compare a new bill with the old mean to check neighbouring points.",
+       "## 4　簡證 · Justify")
+    code('check','''for n in months[:-1]:
+    extra = bills[n]
+    change = average(n+1)-average(n)
+    assert abs((n+1)*change-(extra-average(n))) < 1e-9
+print(average(3),bills[3],average(4))''')
+    md("plot", "實心點標出全部最低月費。若只用一次 min 找最早最低點，會漏報甚麼？",
+       "Solid dots mark every lowest monthly cost. What might a single min returning the earliest minimum omit?",
+       "## 5　讀圖 · Read the plot")
+    code('plot-work','''fig, ax = plt.subplots(figsize=(7.4, 3.7), dpi=125, layout="constrained")
+ax.plot(months,[average(n) for n in months],"o",color=ink,fillstyle="none",label="Schedule")
+ax.scatter(winners,[best]*len(winners),s=70,color=accent,zorder=4,label="All minima")
+ax.set_xticks(months)
+ax.set(xlabel="Duration (months)",ylabel="Mean cost (credits/month)")
+ax.legend(frameon=False,loc="upper right")
+plt.show()
+plt.close(fig)''')
+    md("exercise", "換到另一項設備，先處理累計費用，再比較連續最優點與相鄰整數選項。列明資產可使用多久。",
+       "For a different asset account for cumulative expenses, then compare the continuous optimum and neighbouring integers. State the feasible service life.",
+       "## 6　獨立練習 · Apply")
+    code('trial-work','''def average_expense(lifetime, purchase, cumulative_expense):
+    pass''')
+    fit_report(md, code, "G5-13.1-P-07", "13.1", "列出連續和整數方案的費用差異，並用補多一期的開支核對結論。",
+               "Report the cost difference between continuous and integer schedules. Check it with the expense of an extra period.")
+
+
+def saddlecuts(md, code):
+    md("intro", "在模擬舞台上，兩個控制鈕的偏移 x 和 y 可正可負。得分 H = 10 + x² + y² − kxy。k 決定兩個旋鈕相互影響的程度。中心是原點。",
+       "Two stage controls have signed offsets x and y. Their simulated score is H = 10 + x² + y² − kxy. The coefficient k sets how strongly the controls interact. The centre is the origin.")
+    md("hook", "由中心只轉一個鈕，得分一定上升。這足以證明中心是局部最低點嗎？",
+       "Turning either dial alone from the centre always increases the score. Does that prove a local minimum?",
+       "## 1　先預測 · Predict")
+    code('prediction','''my_prediction = ""''')
+    md("explore", "把 coupling 設為 4、2 或 0。先使 x 增加 0.25，讓 y 保持原值。再從中心把兩者都增加 0.25。比較兩次得分和中心分數。",
+       "Set coupling to 4, 2 or 0. Add 0.25 to x with y fixed. Then start over and add 0.25 to both. Compare the two scores with the centre.",
+       "## 2　探索 · Explore")
+    code('inputs','''coupling = 4
+if coupling not in (4, 2, 0):
+    raise ValueError("使用建議數值。Try 4, 2, 0.")
+def score(x, y):
+    return 10 + x*x + y*y - coupling*x*y
+base = score(0, 0)
+print(base, score(0.25, 0), score(0.25, 0.25))''')
+    md("theory", "沿 x 軸取 (t,0)，再沿對角線取 (t,t)。程式列出 t = 0.25、0.125、0.0625 時的高度差。這裏 t 代表 x 的變化量，兩條路走過的距離不同。",
+       "Use (t,0) along the x axis and (t,t) along the diagonal. The code lists height changes for t = 0.25, 0.125, 0.0625. Here t is the change in x. The two paths have different lengths.",
+       "## 3　模型 · Model")
+    code('model','''def change(t, slope):
+    return score(t, slope*t) - base
+for t in [0.25, 0.125, 0.0625]:
+    print(t, change(t, 0), change(t, 1))''')
+    md("proof", "中心的兩個偏導數都是零。展開核對 4(H−10) = (2−k)(x+y)² + (2+k)(x−y)²。觀察兩個係數的正負。哪些 k 使所有位置都不低於中心？",
+       "Both partial derivatives vanish at the centre. Expand to check 4(H−10) = (2−k)(x+y)² + (2+k)(x−y)². Inspect the coefficient signs. Which values of k keep every score at or above the centre?",
+       "## 4　簡證 · Justify")
+    code('check','''for x, y in [(0, 1), (-1, 1), (2, -3), (0.25, 0.25)]:
+    total = (2-coupling)*(x+y)**2 + (2+coupling)*(x-y)**2
+    assert abs(4*(score(x, y)-base) - total) < 1e-10
+print(2-coupling, 2+coupling)''')
+    md("plot", "實線沿 x 軸，虛線沿對角線。比較兩條線和零水平線的位置。若虛線和零線重疊，能找出任意接近中心的另一個同分點嗎？",
+       "The solid curve follows the x axis and the dashed curve the diagonal. Compare both with zero. When the dashed curve lies on zero, can you find another equally good point arbitrarily close to the centre?",
+       "## 5　讀圖 · Read the plot")
+    code('plot-work','''fig, ax = plt.subplots(figsize=(7.4, 3.7), dpi=125, layout="constrained")
+grid = [j/100 for j in range(-100, 101)]
+ax.axhline(0, color="0.7", linewidth=1)
+ax.plot(grid, [change(t, 0) for t in grid], color=ink, label="One dial")
+ax.plot(grid, [change(t, 1) for t in grid], "--", color=accent, label="Both dials")
+ax.plot(0, 0, "o", color=ink)
+ax.set(xlabel="Change in x", ylabel="Score minus centre score", ylim=(-2.2, 2.3))
+ax.legend(frameon=False, loc="upper center", ncol=2)
+plt.show()
+plt.close(fig)''')
+    md("exercise", "回到新曲面，先找出所有駐點。每個駐點都要重新選擇方向。若觀察到的方向全部上升，請找適用於整個鄰域的代數理由。",
+       "For each new surface find every stationary point. Choose directions afresh at each point. If all sampled directions rise, seek an algebraic argument covering a whole neighbourhood.",
+       "## 6　獨立練習 · Apply")
+    code('trial-work','''def compare_directions(score, centre, directions, step):
+    pass''')
+    fit_report(md, code, "G5-13.2-P-03", "13.2", "逐點列出駐點條件、選取的路徑和高度差。解釋哪些結果只屬觀察，哪些足以證明分類。",
+               "Give the stationarity conditions, chosen paths and height changes at each point. Explain which results are observations and which justify a classification.")
+
+
+def edgetest(md, code):
+    md("intro", "聚光燈中心在 (a,1.5)。方形展台上每個位置 (x,y) 都有模擬亮度 L = 30 − (x−a)² − (y−1.5)²，兩個坐標均由 0 至 4，單位是米。",
+       "A spotlight is centred at (a,1.5). A point (x,y) on a square display has simulated intensity L = 30 − (x−a)² − (y−1.5)². Both coordinates run from 0 to 4 metres.")
+    md("hook", "若聚光燈中心移到展台外，只比較四個角能找到最亮點嗎？",
+       "If the spotlight centre moves outside the display, will checking the four corners locate the brightest point?",
+       "## 1　先預測 · Predict")
+    code('prediction','''my_prediction = ""''')
+    md("explore", "將 target 設為 2、4 或 5，代表 a。先算出四個角的亮度，依次從左下、左上、右下到右上。找出有沒有並列最暗的角。",
+       "Set target to 2, 4 or 5 for a. Compute corner intensities in the order bottom left, top left, bottom right, top right. Look for ties at the low end.",
+       "## 2　探索 · Explore")
+    code('inputs','''target = 2
+if target not in (2, 4, 5):
+    raise ValueError("使用建議數值。Try 2, 4, 5.")
+def light(x, y):
+    return 30 - (x-target)**2 - (y-1.5)**2
+ends = [0, 4]
+corners = [light(x, y) for x in ends for y in ends]
+print(*corners)''')
+    md("theory", "固定 x 後，y 越接近 1.5 越亮。把 a 限在可行區間，得到最接近燈心的 x。程式列出最亮點坐標、最大與最小亮度、最暗角的數目。",
+       "For fixed x, brightness increases as y approaches 1.5. Clamp a to the permitted interval to get the nearest x. The program prints the brightest coordinates, maximum and minimum intensities and the number of darkest corners.",
+       "## 3　模型 · Model")
+    code('model','''near_x = min(4, max(0, target))
+near_y = 1.5
+peak = light(near_x, near_y)
+dark = min(corners)
+print(near_x, near_y, peak, dark, corners.count(dark))''')
+    md("proof", "損失是兩個平方之和，兩項可各自最大化。每一軸離燈心最遠的位置必在端點。再只查整米格點，量度最高亮度的低估量。",
+       "The loss is a sum of two squares that can be maximised separately. The farthest choice on each axis is an endpoint. Now sample only whole metres and measure how much that grid understates the peak.",
+       "## 4　簡證 · Justify")
+    code('check','''whole = [max(light(x, y) for y in range(5)) for x in range(5)]
+worst = min(light(x, y) for x in range(5) for y in range(5))
+assert worst == dark and max(whole) <= peak
+print(max(whole), peak-max(whole), worst)''')
+    md("plot", "對每個 x，實線和虛線分別畫出最高和最低亮度。空心圓是該列整米格點的最高值，加號是全台最亮點。當最亮點落在右邊界時，它和右上角相差多少？",
+       "For each x the solid and dashed curves bound the intensity above and below. Open circles mark the best whole-metre readings in each column. A plus marks the peak across the display. When the brightest point is on the right edge, how much brighter is it than the top right corner?",
+       "## 5　讀圖 · Read the plot")
+    code('plot-work','''fig, ax = plt.subplots(figsize=(7.4, 3.7), dpi=125, layout="constrained")
+xs = [j/50 for j in range(201)]
+ax.plot(xs, [light(x, near_y) for x in xs], color=ink, label="Upper bound")
+ax.plot(xs, [min(light(x, y) for y in ends) for x in xs], "--", color=accent, label="Lower bound")
+ax.plot(range(5), whole, "o", color=ink, fillstyle="none", label="Best on grid")
+ax.plot(near_x, peak, "+", markersize=13, markeredgewidth=2, color=accent)
+ax.set(xlabel="Horizontal position (m)", ylabel="Intensity", ylim=(-3, 38))
+ax.legend(frameon=False, loc="upper center", ncol=3)
+plt.show()
+plt.close(fig)''')
+    md("exercise", "另題的兩個坐標會相互影響。自行找出內點候選，檢查每條邊及所有角，再以粗網格比較，保留並列位置。",
+       "The two coordinates interact in the new problem. Identify interior candidates, check every edge and corner and compare with a coarse grid. Keep all ties.",
+       "## 6　獨立練習 · Apply")
+    code('trial-work','''def boundary_scores(score, x_limits, y_limits):
+    pass''')
+    fit_report(md, code, "G5-13.2-P-04", "13.2", "引述每條邊的取值範圍，列出所有最優和最差位置。用一個實際數值解釋網格比較的局限。",
+               "Give the range along each edge and all locations of the extrema. Use a numerical example to explain the limits of the grid comparison.")
+
+
+def fitcompare(md, code):
+    md("intro", "每隔一分鐘讀一次模擬舞台燈的亮度指數。第 1 至 4 分鐘讀數是 12、6、4、3。只用這四點估計曲線高度，餘下兩點用來測試預測。",
+       "A simulated stage light is read once a minute. Intensity readings at minutes 1 through 4 are 12, 6, 4 and 3. Use only these four to estimate the curve scale and reserve the other two for checking forecasts.")
+    md("hook", "若某條曲線穿過全部四個擬合點，它在後兩分鐘的預測一定較好嗎？",
+       "If a curve passes through all four training points, must it give better forecasts over the next two minutes?",
+       "## 1　先預測 · Predict")
+    code('prediction','''my_prediction = ""''')
+    md("explore", "將 fifth 設為 1、2 或 3。第 6 分鐘讀數為第 5 分鐘的 0.8 倍。每次只改這兩個測試點。留意兩條曲線會否跟著移動。",
+       "Set fifth to 1, 2 or 3. For minute 6 multiply the reading at minute 5 by 0.8. Change only these two test points. Watch whether the fitted curves move.",
+       "## 2　探索 · Explore")
+    code('inputs','''fifth = 1
+if fifth not in (1, 2, 3):
+    raise ValueError("使用建議數值。Try 1, 2, 3.")
+train = [12, 6, 4, 3]
+test = [fifth, 0.8*fifth]
+minutes = range(1, 7)
+print(*train, *test)''')
+    md("theory", "假設第 t 分鐘的亮度是 a 乘以已知形狀 q。比較 q = 1/t 與 q = 0.5 的 t−1 次方。每一行按次序列出 a、擬合殘差平方和、兩個預測及首個留出殘差（讀數減預測）。",
+       "Let the intensity at minute t equal a times a known shape q. Compare q = 1/t with q = 0.5 raised to the power t−1. Each row gives a, the training sum of squared residuals, both forecasts and the first held-out residual (reading minus forecast).",
+       "## 3　模型 · Model")
+    code('model','''def scale_curve(q):
+    A = sum(v*v for v in q[:4])
+    B = sum(y*v for y,v in zip(train, q[:4]))
+    scale = B/A
+    fitted = [scale*v for v in q]
+    squared = sum((y-v)**2 for y,v in zip(train, fitted[:4]))
+    print(scale, squared, *fitted[4:], test[0]-fitted[4])
+    return fitted
+inverse = scale_curve([1/t for t in minutes])
+halving = scale_curve([0.5**(t-1) for t in minutes])''')
+    md("proof", "令 A 是各 q 的平方和，B 是各讀數與 q 乘積之和。展開殘差平方和得到 Aa²−2Ba 加常數。因 A 為正，最低點在 a = B/A。再分別計算兩條曲線在後兩點的平均絕對誤差。",
+       "Let A sum the squared q values and B sum the products of readings and q. The squared error sum expands to Aa²−2Ba plus a constant. Since A is positive the minimum occurs at a = B/A. Compute the mean absolute forecast error on the last two points for each curve.",
+       "## 4　簡證 · Justify")
+    code('check','''def forecast_error(values):
+    errors = [abs(y-v) for y,v in zip(test, values[4:])]
+    return sum(errors)/len(errors)
+assert len(train) == 4 and len(test) == 2
+print(forecast_error(inverse), forecast_error(halving))''')
+    md("plot", "圓點用於擬合，叉號留作檢驗。畫面以垂直點線分開兩段。哪一次換了讀數後，測試結果推翻了擬合階段的排序？",
+       "Circles are training data and crosses are held out. The vertical dotted line separates them. For which reading does the test ranking reverse the training ranking?",
+       "## 5　讀圖 · Read the plot")
+    code('plot-work','''fig, ax = plt.subplots(figsize=(7.4, 3.7), dpi=125, layout="constrained")
+ax.axvline(4.5, color="0.5", linestyle=":")
+ax.plot(minutes, inverse, color=ink, label="Inverse")
+ax.plot(minutes, halving, "--", color=accent, label="Halving")
+ax.plot(range(1, 5), train, "o", color="0.15", fillstyle="none", label="Training")
+ax.plot([5, 6], test, "x", markersize=9, markeredgewidth=2, color="0.15", label="Test")
+ax.set(xlabel="Time (min)", ylabel="Intensity index", xticks=list(minutes), ylim=(0, 13))
+ax.legend(frameon=False, loc="upper center", bbox_to_anchor=(0.46, 1), ncol=2)
+plt.show()
+plt.close(fig)''')
+    md("exercise", "在新資料中，形狀參數也要估計。先劃分時間段，再逐一試形狀，每次都要重算高度。記錄何時才用到後段讀數。",
+       "The new data also require estimating the shape. Split the series by time before trying shapes, recomputing the scale each time. Record when the later observations first enter your calculation.",
+       "## 6　獨立練習 · Apply")
+    code('trial-work','''def train_then_test(times, values, split, shapes):
+    pass''')
+    fit_report(md, code, "G5-13.2-P-10", "13.2", "列明用來估計參數的時間範圍。分開呈交擬合平方和及留出平均絕對誤差，說明哪個指標最適合你的決策。",
+               "Specify the time window used for estimation. Report the training sum of squares and held-out mean absolute error separately. Explain which measure fits your decision.")
+
+
+def goldray(md, code):
+    md("intro", "展覽組有兩種可分割的布置工時 x 和 y，均非負。總時數不能超過 budget。模擬得分為 F = 20 − (x−3)² − 2(y−2)²。今天只研究從 (1,1) 出發的一步。",
+       "An exhibition uses two divisible blocks of setup time x and y. Both must be nonnegative and their sum cannot exceed budget. The simulated score is F = 20 − (x−3)² − 2(y−2)². Study a single step from (1,1).")
+    md("hook", "兩種工時都沿梯度增加。若這條路上的最佳點用盡總工時，重新分配工時還能提升分數嗎？",
+       "Both times increase along the gradient. If the best point on this ray exhausts the budget, could reallocating the hours improve the score?",
+       "## 1　先預測 · Predict")
+    code('prediction','''my_prediction = ""''')
+    md("explore", "將 budget 設為 4、6 或 10。起點的偏導數都是 4。令 x = y = 1 + 4t，只考慮 0 至 1 的 t。算出可走到的最遠步長，並比較起點和盡頭分數。",
+       "Set budget to 4, 6 or 10. Both partial derivatives at the start equal 4. Let x = y = 1 + 4t for t between 0 and 1. Find the largest feasible step and compare the start and end scores.",
+       "## 2　探索 · Explore")
+    code('inputs','''budget = 4
+if budget not in (4, 6, 10):
+    raise ValueError("使用建議數值。Try 4, 6, 10.")
+import math
+def score(x, y):
+    return 20 - (x-3)**2 - 2*(y-2)**2
+def ray(t):
+    return score(1+4*t, 1+4*t)
+cap = min(1, (budget-2)/8)
+print(cap, ray(0), ray(cap))''')
+    md("theory", "將可行段按黃金比例放兩個試點。若左點較低，從左側縮小區間，否則從右側縮小。只保留可能含有峰值的區間。程式列出步長、得分及縮小次數。",
+       "Place two trial points in the feasible interval using the golden ratio. Shrink from the left if the left score is lower and from the right otherwise. Keep a bracket containing a possible peak. The program gives the step, score and number of reductions.",
+       "## 3　模型 · Model")
+    code('model','''left, right = 0, cap
+ratio = (math.sqrt(5)-1)/2
+rounds = 0
+while right-left > 1e-7:
+    c = right - ratio*(right-left)
+    d = left + ratio*(right-left)
+    if ray(c) < ray(d):
+        left = c
+    else:
+        right = d
+    rounds += 1
+chosen = max([0, cap, (left+right)/2], key=ray)
+print(chosen, ray(chosen), rounds)''')
+    md("proof", "代入得 F = 14 + 32t − 48t²。這條拋物線先升後降，頂點可能超過預算。將頂點限制在可行段內，與搜尋結果核對，再列出所用工時和剩餘時間。",
+       "Substitution gives F = 14 + 32t − 48t². This parabola rises and then falls. Its vertex can exceed the budget. Clamp the vertex to the feasible interval and compare with the search, then list the hours used and the time left.",
+       "## 4　簡證 · Justify")
+    code('check','''vertex = 32/96
+predicted = min(vertex, cap)
+assert abs(chosen-predicted) < 1e-7
+hours = 1+4*chosen
+slack = budget-2*hours
+assert slack >= -1e-10
+print(predicted, hours, hours, slack)''')
+    md("plot", "實線是可行部分。若 t = 1 超出預算，就以虛線標出超支部分。圓點標出選擇。預算較大時，為何走得更遠反而較差？",
+       "The solid line is feasible. If t = 1 exceeds the budget, dashes mark the excess segment. The circle marks the choice. With a larger budget, why can moving farther reduce the score?",
+       "## 5　讀圖 · Read the plot")
+    code('plot-work','''fig, ax = plt.subplots(figsize=(7.4, 3.7), dpi=125, layout="constrained")
+all_t = [j/200 for j in range(201)]
+feasible = [cap*j/200 for j in range(201)]
+ax.plot(all_t, [ray(t) for t in all_t], "--", color="0.6", label="Full ray to 1")
+ax.plot(feasible, [ray(t) for t in feasible], color=ink, label="Feasible")
+ax.axvline(cap, color=accent, linestyle=":")
+ax.plot(chosen, ray(chosen), "o", color=accent, label="Chosen step")
+ax.set(xlabel="Step parameter t", ylabel="Score", ylim=(-3, 22))
+ax.legend(frameon=False, loc="lower left")
+plt.show()
+plt.close(fig)''')
+    md("exercise", "在新模型每走一步便重算方向和限制。分開統計搜尋步數與目標函數計算次數，並說明連續多步後如何判斷可否停止。",
+       "For the new models recompute directions and constraints after every move. Count steps and objective calls separately. Explain how to decide when to stop after repeated moves.",
+       "## 6　獨立練習 · Apply")
+    code('trial-work','''def clipped_search(point, direction, limits, score):
+    pass''')
+    fit_report(md, code, "G5-13.2-J-02", "13.2", "列明起點、方向、限制步長的條件和停止規則。至少手算一次沿線結果，再比較兩種方法的成本。",
+               "Give the start, direction, bounds on step length and stopping rule. Check at least one line search by hand and compare the costs of two methods.")
+
+
 LABS = {
+    "G5-13.2-P-03": ("5.4", "兩條軸都向上，斜走呢？", "Up along both axes. What about a diagonal?", saddlecuts),
+    "G5-13.2-P-04": ("5.4", "聚光燈照得到哪裏？", "Where can the spotlight reach?", edgetest),
+    "G5-13.2-P-10": ("5.4", "前四次都吻合，下一次呢？", "Four perfect readings. What comes next?", fitcompare),
+    "G5-13.2-J-02": ("5.4", "直線盡頭就是最佳位置？", "Does the best point lie at the end of the ray?", goldray),
+    "G5-13.1-P-01": ("5.3", "水箱補水要開多久？", "How long should the pump run?", tankcycle),
+    "G5-13.1-P-03": ("5.3", "第 32 張標籤會改變哪一筆帳？", "Which bill changes at label 32?", labeltier),
+    "G5-13.1-P-05": ("5.3", "跑馬燈加速後，圖示反而更少？", "Can a faster ticker show fewer icons?", ribbonicons),
+    "G5-13.1-P-07": ("5.3", "換展月份能否有兩個最佳答案？", "Can two exhibit schedules tie?", displaylease),
+    "G5-13.3-P-01": ("5.5", "增加一秒要付多少分？", "What does one extra second cost?", mixslope),
+    "G5-13.3-P-05": ("5.5", "軌道上少了一段", "When part of a track is closed", ringlimit),
+    "G5-13.3-P-06": ("5.5", "中間一個讀數變了", "One middle reading changes", pinerror),
+    "G5-13.3-J-03": ("5.5", "轉盤上的平坦位置", "A flat spot on a dial", dialbend),
+    "G5-13.4-P-03": ("12.3", "維持社團要多少人？", "How many members sustain a club?", entryfloor),
+    "G5-13.4-P-05": ("12.3", "保守承諾與估計範圍", "Commitments under uncertain counts", bufferstock),
+    "G5-13.4-P-07": ("12.3", "場地費點樣改變參與門檻？", "How does a venue fee affect entry?", stallcharge),
     "G5-12.5-P-01": ("10.5", "兩個時鐘，同一個時刻", "Two clocks, one comparison time", pairclock),
     "G5-12.5-P-05": ("10.5", "負讀數從哪一步出現？", "When does a negative reading appear?", gridflip),
     "G5-12.5-J-01": ("10.5", "一圈後，半徑還一樣嗎？", "Does the radius survive one turn?", orbitdrift),
