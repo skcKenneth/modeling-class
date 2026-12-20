@@ -24,6 +24,7 @@ jobs:
       - run: npm ci
       - run: npm run build
       - run: python scripts/check-handouts.py
+      - run: python scripts/check-notebook-bundle.py
       - run: python -m pip install nbclient nbformat ipykernel matplotlib
       - run: python scripts/check-labs.py
       - run: node node_modules/playwright-core/cli.js install --with-deps chromium

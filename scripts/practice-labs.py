@@ -2793,7 +2793,348 @@ def compare_sign_models(rows, targets):
        'Submit the scatter and curves, fold calculations, frozen predictions, final checks and a bilingual short paper. The tolerance is 3 g per sign. Discuss the sizes suitable for a trial and the claims needing more observations.')
 
 
+def tilegap(md, code):
+    md('intro','舞台組按邊長訂造方形踏板。有人說面積的第二次差一定相同。若工場跳過一種尺寸，這句話還成立嗎？',
+       'The stage crew orders square platforms. Someone claims the second differences of area must be equal. What if the workshop skips a size?')
+    md('hook','先計邊長為 1、2、5、6 米的面積。把相鄰兩次增加量再相減，預測兩個結果會否相等。',
+       'Find the areas for sides of 1, 2, 5 and 6 m. Subtract consecutive increases. Predict whether the two results agree.',
+       '## 1　跳過了甚麼？ · What was skipped?')
+    code('prediction','my_guess = ""')
+    md('explore','gap 是第二段的寬度。先試 3，再試 1 和 2。方括號包住一列數，zip 把相鄰兩列對起來。先只看面積差。',
+       'The second gap is adjustable. Try 3, then 1 and 2. Brackets hold a list. zip pairs each reading with the next. Start with area differences alone.',
+       '## 2　先相減 · Subtract first')
+    code('inputs','''gap = 3
+x = [1,2,2+gap,3+gap]
+area = [t**2 for t in x]
+change = [b-a for a,b in zip(area,area[1:])]
+print(x,area)
+print([b-a for a,b in zip(change,change[1:])])''')
+    md('theory','先用面積差除以相隔多少米。再把相鄰斜率相減，除以三點首尾的距離。i 從 0 開始，i+2 是同一組的第三個點。',
+       'Divide an area change by the side length change. Then divide the difference of two slopes by the entire three-point span. Index i starts at zero and i+2 selects the third point.',
+       '## 3　除以跨度 · Divide by the span')
+    code('divided','''slopes = [change[i]/(x[i+1]-x[i]) for i in range(3)]
+second = [(slopes[i+1]-slopes[i])/(x[i+2]-x[i]) for i in range(2)]
+print(slopes)
+print(second)''')
+    md('proof',r'邊長由 $a$ 至 $b$，平均斜率為 $(b^2-a^2)/(b-a)=a+b$。下一段為 $b+c$。兩者相減剩 $c-a$，正是第二階的除數。',
+       r'From $a$ to $b$ the slope is $(b^2-a^2)/(b-a)=a+b$. The next slope is $b+c$. Their difference is $c-a$, precisely the denominator of the second divided difference.',
+       '## 4　消去中間點 · Cancel the middle point')
+    code('identity','''for i in range(2):
+    assert slopes[i+1]-slopes[i] == x[i+2]-x[i]''')
+    md('example','每段割線比較的是不同寬度。指着圖說出哪兩個斜率用來算第一個二階差商。',
+       'Each secant uses its own width. Point out the two slopes forming the first second-order divided difference.',
+       '## 5　讀割線 · Read the secants')
+    code('plot-work','''fig,ax = plt.subplots(figsize=(7,3.5),dpi=125,layout="constrained")
+grid = [1+(x[-1]-1)*i/100 for i in range(101)]
+ax.plot(grid,[t*t for t in grid],color=accent,lw=2,label="Square area")
+ax.plot(x,area,"o--",color=ink,lw=2.3,label="Secants")
+ax.set(xlabel="Side (m)",ylabel="Area (square metres)",xticks=x)
+ax.legend(frameon=False)
+plt.show()
+plt.close(fig)''')
+    md('exercise','裝飾隊還有邊飾。把下列每一階的差商都保留下來，從表找出最低可用次數，再求係數。把普通二次差分另列一行。',
+       'The decorations include a border. Save every order of divided differences. Use the table to choose the lowest degree, find its coefficients and list ordinary second differences separately.',
+       '## 6　有邊飾的紙片 · Include the border')
+    code('trial-work','''tiles = [(0,8),(2,22),(4,52),(6,98),(8,160),(10,238),(12,332),(14,442)]
+def all_orders(rows):
+    pass''')
+    fit_report(md,code,'G5-4.3-P-03','4.3','交完整表、公式及兩個端點的回代。為何更改間距會影響其中一種差？',
+       'Submit the full table, rule and both endpoint checks. Why does spacing matter for one kind of difference?')
+
+
+def rackend(md, code):
+    md('intro','借用部有十二把摺椅。前三次盤點都增加，最後一小時卻有人歸還。畫出最後一點之前，你會信哪種預測？',
+       'The lending desk has twelve folding chairs. The first three checks show a rise, then people return chairs. Which forecast would you trust before plotting the last point?')
+    md('hook','第 0、1、2 小時分別借出 2、5、10 把。下一次有可能多出七把嗎？寫下你認為合理的範圍。',
+       'At hours 0, 1 and 2 the counts out are 2, 5 and 10. Could the next increase be seven? Write down a feasible range.',
+       '## 1　還有多少把？ · How many remain?')
+    code('prediction','my_range = ""')
+    md('explore','returns 表示有多少把歸還。最後一小時另有兩把借出，先試 5，再試 0 和 9。先把最後一筆留在測試列。',
+       'Two more chairs go out during the last hour. Set the number returned to 5, then 0 and 9. Keep the last observation in a separate test row.',
+       '## 2　保留最後一筆 · Reserve the last reading')
+    code('inputs','''returns = 5
+early = [2,5,10]
+capacity = 12
+test = early[-1]+2-returns
+print(early,capacity)''')
+    md('theory',r'先試兩條規則。甲沿用最後一次數量。乙用 $p(t)=2+2t+t^2$。把 0、1、2 代入乙，檢查是否每次吻合。用觀察減預測計殘差。',
+       r'Try two rules. A carries the latest count forward. B uses $p(t)=2+2t+t^2$. Check 0, 1 and 2 under B. Define a residual as observed minus predicted.',
+       '## 3　先記錄兩個預測 · Record two forecasts')
+    code('forecast','''def curve(t):
+    return 2+2*t+t*t
+assert [curve(t) for t in range(3)] == early
+predictions = [early[-1],curve(3)]
+print(predictions)''')
+    md('proof','同一時間外借的椅子來自十二把，每把最多借給一人，所以外借數不可超過十二。即使尚未揭曉實測，這個限制已經能淘汰某些預測。',
+       'Each of twelve chairs can be with at most one borrower. The count cannot exceed twelve. Use this constraint before seeing the test result.',
+       '## 4　先驗可行性 · Check feasibility first')
+    code('limit','''print([0<=p<=capacity for p in predictions])''')
+    md('example','現在揭曉盤點，圈出實測與過去趨勢分開的地方。若最後一筆可信，應先查資料抄錯，還是借用流程改變？如何分辨？',
+       'Now reveal the count. Circle where observations depart from the trend. How could you distinguish a recording error from a change in borrowing behaviour?',
+       '## 5　歸還發生後 · After returns')
+    code('reveal','''print(test, [test-p for p in predictions])''')
+    code('plot-work','''fig,ax = plt.subplots(figsize=(7,3.6),dpi=125,layout="constrained")
+grid = [i/30 for i in range(91)]
+ax.plot(grid,[curve(t) for t in grid],color=ink,lw=2.3,label="Quadratic")
+ax.plot([2,3],predictions[:1]*2,"--",color=accent,lw=2.4,label="Carry forward")
+ax.axhline(capacity,color="#21363F",ls=":",label="Capacity")
+ax.scatter(range(4),early+[test],color="#21363F",zorder=3,s=46,label="Observed")
+ax.set(xlabel="Hour",ylabel="Chairs out",xticks=range(4),ylim=(0,19))
+ax.legend(frameon=False,ncol=2,loc="upper left",fontsize=9)
+plt.show()
+plt.close(fig)''')
+    md('exercise','校園租車站有 100 架單車。先用首五筆分別以二次及三次式最小化平方誤差和，寫下第 10 小時的兩個預測並檢查容量。',
+       'A campus station has 100 bikes. Fit quadratic and cubic models to the first five points by minimising the sum of squared residuals. Write both hour-ten forecasts and check the capacity.',
+       '## 6　單車站 · Bike station')
+    code('trial-work','''loans = [(0,6),(2,15),(4,35),(6,62),(8,99)]
+def forecast_loans(rows, degree):
+    pass''')
+    md('observed-rows','第 10 小時盤點為 79 架仍然外借。','At hour 10 there were 79 bikes still out.')
+    fit_report(md,code,'G5-4.3-P-09','4.3','揭曉後重算，交差商、曲線、殘差、均方根與最大絕對誤差，另查第 8 至 10 小時。交代是否保留末筆及理由。',
+       'Refit after the reveal. Submit divided differences, curves, residuals, root mean square and worst absolute errors. Check hours 8 through 10. Defend keeping or dropping the last row.')
+
+
+
+def lightjoin(md, code):
+    md('intro','佈景燈每隔一秒讀一次亮度。軟件把點平滑地連起，會不會畫出一盞比全黑更暗的燈？',
+       'A stage lamp is measured once per second. Could a smooth drawing suggest a light darker than total darkness?')
+    md('hook','三次讀數為 1、2、20。先畫兩段直線。再試畫一條不帶尖角的線，猜半秒時的亮度。',
+       'The readings are 1, 2 and 20. Join them with two lines. Try a smooth sketch and guess the value at half a second.',
+       '## 1　先畫草圖 · Sketch first')
+    code('prediction','my_half_second = ""')
+    md('explore','把末次讀數 last 設為 20、4、16。每段長一秒，兩個斜率就是兩次增加量。先算出折線半秒時的高度。',
+       'Try last readings of 20, 4 and 16. Each interval lasts a second, so each slope equals its increase. Find the halfway height on the line.',
+       '## 2　兩段斜率 · Two slopes')
+    code('inputs','''last = 20
+left, right = 1, last-2
+print(left,right,(1+2)/2)''')
+    md('theory',r'先學一個等距三點的特例。每段都用自己的秒數 $u$，由 0 至 1。直線加上 $k(u^3-u)$ 仍通過原來兩端。右段把修正反轉，用 $1-u$ 代替 $u$。這樣兩端外側的二階導數（斜率的變化率）都是零，接點兩側的二階導數同為 $6k$。',
+       r'Start with three equally spaced points. Local time $u$ runs from 0 to 1 on each piece. Adding $k(u^3-u)$ to a line preserves both ends. Reflect the correction on the right by using $1-u$. Both outside second derivatives (rates of slope change) are zero and the two inner ones are $6k$.',
+       '## 3　用一個彎曲量 · Use one bend parameter')
+    code('pieces','''def bend(u):
+    return u**3-u
+
+def line(t):
+    return 1+t if t<=1 else 2+right*(t-1)
+
+def lamp(t,k):
+    return line(t)+k*bend(t if t<=1 else 2-t)''')
+    md('proof',r'展開 $[(1+h)^3-(1+h)]/h=2+3h+h^2$。當步長接近零，修正項在接點左邊加 $2k$ 的斜率，右邊則減 $2k$。令 $left+2k=right-2k$，解出 k。',
+       r'Expand $[(1+h)^3-(1+h)]/h=2+3h+h^2$. For a vanishing step the correction adds $2k$ to the left slope at the join and subtracts $2k$ on the right. Solve $left+2k=right-2k$.',
+       '## 4　接合兩條切線 · Match the slopes')
+    code('join','''k = (right-left)/4
+assert left+2*k == right-2*k
+print(k,lamp(0.5,k))''')
+    md('example','左圖看全程，右圖只看第一秒。粗略抽幾點可能漏看谷底。找出至少一個反例，或者說明還要檢查甚麼。',
+       'Compare the full trace with the first second. Sparse sampling might miss a dip. Give a counterexample or explain what remains to check.',
+       '## 5　放大第一秒 · Zoom into the first second')
+    code('plot-work','''fig,axes = plt.subplots(1,2,figsize=(9,3.7),dpi=125,layout="constrained")
+for ax,end in zip(axes,[2,1]):
+    grid = [end*i/200 for i in range(201)]
+    ax.axhline(0,color="#21363F",ls=":")
+    ax.plot(grid,[line(t) for t in grid],"--",color=accent,lw=2.4,label="Segments")
+    ax.plot(grid,[lamp(t,k) for t in grid],color=ink,lw=2.4,label="Spline")
+    ax.set(xlabel="Time (s)",ylabel="Brightness")
+axes[0].legend(frameon=False,loc="upper left")
+axes[1].set_title("First second")
+plt.show()
+plt.close(fig)''')
+    md('exercise','題庫有四組亮度測試，首兩組間距不同。先將每段換成本地時間，重新列出接合條件。不要把上面的等距公式直接搬過去。',
+       'Try the four tests in the exercise. The first two have unequal spacing. Use local time and rebuild the join conditions before deciding how to adapt the equal-spacing formula.',
+       '## 6　間距也會變 · Change the spacing')
+    code('trial-work','''tests = [[(0,1),(1,3),(3,5)], [(0,2),(2,3),(5,9)],
+         [(0,0),(1,1),(2,4)], [(0,1),(2,2),(4,23)]]
+def join_two_segments(rows):
+    pass''')
+    fit_report(md,code,'G5-4.4-P-01','4.4','交四套方程和係數、接點檢查、兩類圖和第一段中點。哪些條件保證亮度非負？',
+       'Give four systems and coefficient lists, join checks, both graphs and the first midpoint. Which conditions guarantee nonnegative brightness?')
+
+
+def lamparea(md, code):
+    md('intro','一盞小燈的功率在一秒內由 2 瓦增至 5 瓦。要估計能量，可以直接把兩個讀數平均嗎？',
+       'A lamp rises from 2 W to 5 W in one second. Can averaging those readings tell us the energy used?')
+    md('hook','用常數 2、常數 5 及兩者的平均分別估算。瓦乘秒等於焦耳。先給出合理範圍。',
+       'Estimate with a constant 2, a constant 5 and their average. A watt times a second gives a joule. Predict a range first.',
+       '## 1　估個範圍 · Bound the total')
+    code('prediction','my_energy_range = ""')
+    md('explore',r'試用 $P(t)=2+3t^2$。把一秒切成 strips 小段。每段取左端高度乘闊度。試 4、1、12 段。range 從 0 開始，在終點之前停止。',
+       r'Try $P(t)=2+3t^2$. Split the second into strips. Multiply the left height by each width. Try 4, 1 and 12 strips. range starts at zero and stops before its upper bound.',
+       '## 2　把面積切小 · Slice the area')
+    code('inputs','''strips = 4
+width = 1/strips
+def power(t):
+    return 2+3*t*t
+
+times = [j*width for j in range(strips)]
+low = sum(power(t)*width for t in times)
+high = sum(power(t+width)*width for t in times)
+print(low,high)''')
+    md('theory',r'功率是能量增加的快慢。若到 t 秒累積 $E(t)=2t+t^3$，由 t 到 $t+h$ 的平均功率就是能量差除以 h。步長變小時，觀察這個值怎樣靠近瞬時功率。',
+       r'Power measures how quickly energy accumulates. If energy at time t is $E(t)=2t+t^3$, the average power from t to $t+h$ is the energy difference divided by h. Reduce h to see how it approaches instantaneous power.',
+       '## 3　由累積量找速率 · From totals to rates')
+    code('rates','''def energy(t):
+    return 2*t+t**3
+
+for h in [0.1,0.01,0.001]:
+    print((energy(0.5+h)-energy(0.5))/h)
+print(power(0.5))''')
+    md('proof',r'展開能量差再除以 h，得到 $2+3t^2+3th+h^2$。最後兩項趨向零，剛好回到 $P(t)$。因為起始能量是零，$E(1)$ 給出一秒的總量。右端和左端面積相減，中間高度逐項抵消。',
+       r'Expand the energy difference and divide by h to obtain $2+3t^2+3th+h^2$. The last two terms tend to zero, leaving $P(t)$. With zero starting energy, $E(1)$ gives the total. Subtracting the two area estimates cancels every interior height.',
+       '## 4　相減會剩甚麼？ · What survives cancellation?')
+    code('gap','''import math
+assert math.isclose(high-low,(power(1)-power(0))*width)
+print(energy(1),high-low)''')
+    md('example','左圖和右圖共用同一條功率曲線。比較兩邊多出或缺少的面積。增加段數後，哪一個數值應該保持不變？',
+       'The panels use the same power curve. Compare the extra or missing area. Which quantity should remain unchanged as the count increases?',
+       '## 5　左右端比較 · Compare endpoints')
+    code('plot-work','''fig,axes = plt.subplots(1,2,figsize=(9,3.5),dpi=125,layout="constrained")
+grid = [j/100 for j in range(101)]
+for ax,shift,tag in zip(axes,[0,width],["Left","Right"]):
+    heights = [power(t+shift) for t in times]
+    ax.bar(times,heights,width=width,align="edge",color=accent,alpha=0.35,edgecolor=ink)
+    ax.plot(grid,[power(t) for t in grid],color=ink,lw=2.5)
+    ax.set(xlabel="Time (s)",ylabel="Power (W)",ylim=(0,5.5),title=tag+" endpoints")
+plt.show()
+plt.close(fig)''')
+    md('exercise',r'改用十筆燈光讀數。先求分段樣條係數。每段由左起計，若功率為 $a+bu+cu^2+du^3$，累積量是 $au+bu^2/2+cu^3/3+du^4/4$。每到新的節點要重設 u。',
+       r'Use the ten lamp readings to find the spline pieces. On each piece, power $a+bu+cu^2+du^3$ accumulates $au+bu^2/2+cu^3/3+du^4/4$. Reset u at every new knot.',
+       '## 6　由讀數重建 · Rebuild from readings')
+    code('trial-work','''watts = [2.00,2.44,2.98,3.64,4.45,5.44,6.64,8.11,9.91,12.10]
+sample_times = [i/5 for i in range(10)]
+def rate_and_energy(times, readings):
+    pass''')
+    fit_report(md,code,'G5-4.4-P-02','4.4','估計第 0.9 秒的功率變化率和第 0.6 至 1.2 秒的能量。與割線、梯形及題目所給參考式比較，註明單位。',
+       'Estimate the instantaneous rate of change of power at 0.9 s and energy from 0.6 to 1.2 s. Compare with the secant, trapezoids and the exercise references. State units.')
+
+
+
+def nextquote(md, code):
+    md('intro','影印部每月更新單張費用。有人建議用最後一個月的漲幅來推算下月，另一人想沿用現價。你會怎樣公平比較？',
+       'The copy desk updates the price per sheet monthly. One student wants to repeat the latest increase. Another wants to carry the price forward. How could you compare them fairly?')
+    md('hook','最近三次為 6、7、8 點。先記下兩個規則給下一次的預測。預測時看得到第幾個月？',
+       'The first observations are 6, 7 and 8 credits. Predict the next quote under both rules. Which months are visible at prediction time?',
+       '## 1　遮住後面的報價 · Cover future quotes')
+    code('prediction','my_two_quotes = ""')
+    md('explore','jump 是臨時調整，先試 4，再試 0 和 −3。quotes[:3] 只給前三筆。索引 −1 是所見的最後一筆，−2 是前一筆。',
+       'The temporary change is jump. Try 4, 0 and −3. The slice quotes[:3] keeps only the first three observations. Index −1 means the last visible value and −2 the previous one.',
+       '## 2　只用已知部分 · Use a prefix')
+    code('inputs','''jump = 4
+quotes = [6,7,8,9+jump,10,11,12]
+def forecast(past):
+    last = past[-1]
+    return last, last+(last-past[-2])
+
+print(forecast(quotes[:3]))''')
+    md('theory','看完前 i 筆後停下。用 i 筆已知數據預測下一筆才揭開它。Python 從 0 編號，所以 quotes[i] 就是那筆新報價。',
+       'Stop after i visible observations. Predict the next one and then reveal it. Python counts from zero, so quotes[i] is that new observation.',
+       '## 3　逐筆前推 · Walk forward')
+    code('forward','''tests = []
+for i in range(3,len(quotes)):
+    carry, repeat = forecast(quotes[:i])
+    actual = quotes[i]
+    tests.append((actual,carry,repeat))
+
+print(tests)''')
+    md('proof',r'若每月增加相同的 $d$，則最新兩個月相減剛好給出 $d$。延續增量會預測正確。若只有一期多收 $j$，該期及它之後兩次的誤差如何改變？',
+       r'If the monthly increase is always $d$, subtracting the latest two prices recovers $d$ and repeating it predicts correctly. If one month alone adds $j$, which errors change in that month and the following two?',
+       '## 4　短期調整的影響 · Track a temporary change')
+    code('errors','''for row in tests:
+    print([row[0]-v for v in row[1:]])''')
+    md('example','一條預測線每個點用到的資料都不同。比較兩種方法的平均絕對誤差及最差一次，解釋為何一次調整會影響其後的預測。',
+       'Each plotted forecast uses a different history. Compare mean and maximum absolute error. Explain how a single adjustment affects later forecasts.',
+       '## 5　哪條線跟得上？ · Which rule keeps up?')
+    code('scores','''for col in [1,2]:
+    loss = [abs(row[0]-row[col]) for row in tests]
+    print(sum(loss)/len(loss),max(loss))''')
+    code('plot-work','''fig,ax = plt.subplots(figsize=(7.5,3.7),dpi=125,layout="constrained")
+ax.plot(range(1,8),quotes,"o-",color="#21363F",label="Recorded")
+for col,style,tone,name in [(1,"s--",accent,"Carry"),(2,"^:",ink,"Repeat change")]:
+    ax.plot(range(4,8),[row[col] for row in tests],style,color=tone,lw=2.3,label=name)
+ax.set(xlabel="Month",ylabel="Credits per sheet")
+ax.legend(frameon=False,loc="upper left",ncol=3,fontsize=9)
+ax.margins(y=.23)
+plt.show()
+plt.close(fig)''')
+    md('exercise','校刊報價的時間間隔不固定。改用實際年份擬合直線、二次式，再與沿用法比較。每輪重建，先按六次平均絕對誤差選擇，再記下第 20 年預測。',
+       'Magazine quotes are irregularly spaced. Use actual years to fit a line and a quadratic and compare with the carry rule. Refit each time. Select by mean absolute error over the six tests and record year 20 forecasts.',
+       '## 6　按實際年份預測 · Use the actual dates')
+    code('trial-work','''years = [0,2,3,4,6,8,9,11,12,14,16,18]
+prices = [20,24,20,22,23,28,28,33,31,36,38,42]
+def compare_quotes(years, prices, initial=6):
+    pass''')
+    md('observed-rows','第 20 年的報價為每份 43 點。','The year 20 quote is 43 credits per copy.')
+    fit_report(md,code,'G5-4.4-P-05','4.4','交時間表、預測誤差、歷史圖及首次達到 50 點的整數年。比較保留及省略第 2 年。另交短論文說明預算可以承諾到甚麼程度。',
+       'Report the time splits, errors, historical curves and first integer year reaching 50 credits. Compare keeping and omitting year 2. Explain the limits of a price promise in a short paper.')
+
+
+def pennant(md, code):
+    md('intro','校慶拱門的草圖只畫了幾個定位點。多量幾點能否令描圖更準？哪一個折角反而應該保留？',
+       'An arch for the school fair has only a few marked points. Could more samples improve the tracing? Which sharp corner should stay?')
+    md('hook','拱頂由左至右闊四格，高兩格。估計只用兩條直線拼成的拱頂，哪裏與真實輪廓相差最多。',
+       'The arch is four squares wide and two high. Guess where a trace with only two straight pieces misses it most.',
+       '## 1　先圈出空隙 · Circle the gaps')
+    code('prediction','my_largest_gap = ""')
+    md('explore',r'拱頂高度為 $x(4-x)/2$。steps 是把四格均分的段數，試 4、2 和 8。列出取樣位置和高度。',
+       r'The arch has height $x(4-x)/2$. Divide the four squares into equal pieces. Try 4, 2 and 8 for steps. Print the sample coordinates.',
+       '## 2　沿輪廓取樣 · Sample the outline')
+    code('inputs','''steps = 4
+def arch(x):
+    return x*(4-x)/2
+
+nodes = [4*j/steps for j in range(steps+1)]
+print([(x,arch(x)) for x in nodes])''')
+    md('theory','每段的中點高度若用直線估計，就是兩端高度的平均。zip 把每個位置和它右邊的位置配成一段。',
+       'A straight segment estimates its midpoint by averaging the endpoint heights. zip pairs each position with the next to form an interval.',
+       '## 3　檢查中點 · Check each midpoint')
+    code('gaps','''gaps = []
+for a,b in zip(nodes,nodes[1:]):
+    estimate = (arch(a)+arch(b))/2
+    gaps.append(arch((a+b)/2)-estimate)
+print(gaps)''')
+    md('proof',r'把 $x=a+u$ 代入拱頂公式，減去從 a 至 $a+h$ 的直線，餘下 $u(h-u)/2$。配方得到 $h^2/8-(u-h/2)^2/2$。所以中點最差，段長減半時最大誤差只餘四分之一。',
+       r'Insert $x=a+u$ in the arch formula and subtract the chord from a to $a+h$. This leaves $u(h-u)/2$, or $h^2/8-(u-h/2)^2/2$ after completing the square. The midpoint has the largest error. Halving the gap quarters that error.',
+       '## 4　為何中點最差？ · Why the midpoint?')
+    code('bound','''h = 4/steps
+assert max(gaps) == h*h/8
+print(h,max(gaps))''')
+    md('example','拱腳接垂直柱。橫軸和縱軸每格同樣長。比較真實拱頂和折線，指出哪些地方要分段另畫。',
+       'The arch meets vertical posts. Each square has equal width and height. Compare the curve and its trace. Which parts should be drawn separately?',
+       '## 5　保留折角 · Preserve the corners')
+    code('plot-work','''fig,(ax,err) = plt.subplots(1,2,figsize=(9.2,4.1),dpi=125,layout="constrained")
+grid = [j/50 for j in range(201)]
+ax.plot(grid,[arch(x) for x in grid],lw=2.6,color=ink,label="Arch")
+ax.plot(nodes,[arch(x) for x in nodes],"o--",lw=2.1,color=accent,label="Trace")
+for x in [0,4]:
+    ax.plot([x,x],[0,-1],color="#21363F",lw=2.6)
+ax.set_aspect("equal")
+ax.set(xlabel="Grid x",ylabel="Grid y",xticks=range(5),yticks=range(-1,3))
+ax.grid(alpha=.25)
+ax.legend(frameon=False,loc="lower center",ncol=2)
+mid = [(a+b)/2 for a,b in zip(nodes,nodes[1:])]
+err.bar(mid,gaps,width=0.75*h,color=ink)
+err.set(xlabel="Midpoint x",ylabel="Vertical gap (squares)",xlim=(0,4),ylim=(0,.56))
+plt.show()
+plt.close(fig)''')
+    md('exercise',r'題庫的雙浪旗上沿 $U(x)=8+3/(1+(x-6)^2)$，下沿 $12-U(x)$，左端封口，右端各用直線連到 (10,6)。先分開每一條平滑邊，試兩種取點密度。拱門的誤差公式可否直接用在這裏？',
+       r'The pennant has upper edge $U(x)=8+3/(1+(x-6)^2)$ and lower edge $12-U(x)$. Close the left end and draw lines to (10,6) on the right. Trace each smooth edge separately at two sampling densities. Does the arch error formula still apply?',
+       '## 6　重描雙浪旗 · Trace the pennant')
+    code('trial-work','''sparse = [0,2,4,6,8]
+extra = [5,5.5,6.5,7]
+checks = [1,3,4.5,5.25,5.75,6.25,6.75,7.5]
+def trace_edge(samples, checks):
+    pass''')
+    fit_report(md,code,'G5-4.4-J-09','4.4','按原題交係數、接合檢查、等比例圖與兩方法的最大誤差。試連到尖端，討論折角，附上自創圖案與雙語短論文。',
+       'Follow the exercise for coefficients, join checks, equal-scale plots and worst errors for both methods. Test a trace joined to the tip, discuss the corner and include your own design and bilingual paper.')
+
+
+
 LABS = {
+    "G5-4.3-P-03": ("6.3", "格距改了，規律會變嗎？", "Do unequal gaps change the rule?", tilegap),
+    "G5-4.3-P-09": ("6.3", "最後一筆該刪掉嗎？", "Should the last reading go?", rackend),
+    "G5-4.4-P-01": ("6.3", "三個亮度都正，途中會變負嗎？", "Can positive readings hide a negative dip?", lightjoin),
+    "G5-4.4-P-02": ("6.3", "讀數之間用了多少能量？", "How much energy lies between readings?", lamparea),
+    "G5-4.4-P-05": ("6.3", "報價改了，預算應怎樣調整？", "How should a new quote change a budget?", nextquote),
+    "G5-4.4-J-09": ("6.3", "重描曲線，哪裏要加點？", "Where should a tracing gain points?", pennant),
     "G5-4.1-P-07": ("6.2", "重測一次，直線應該移動嗎？", "Should a repeat move the line?", flashfit),
     "G5-4.2-P-01": ("6.3", "每個時刻都準，指針會倒退嗎？", "Can a curve reverse between correct readings?", scrollfit),
     "G5-4.2-P-04": ("6.3", "過了全部校準點，還要測甚麼？", "What remains to test after a perfect fit?", boardfit),

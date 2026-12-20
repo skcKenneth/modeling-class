@@ -103,6 +103,13 @@ if(process.env.FULL){
 if(process.env.FULL){
  await page.setViewportSize({width:1366,height:850})
  await go('core/');await snap('foundation-index');await check()
+ assert.equal(await page.locator('#archive + .listing > a').count(),8)
+ const bundle=page.locator('#download-notebooks')
+ const [download]=await Promise.all([page.waitForEvent('download'),bundle.click()])
+ const bytes=await readFile(await download.path())
+ assert(bytes.equals(await readFile(root+'public/foundation/modeling-notebooks.zip')))
+ await page.locator('#archive a[href="#foundations"]').click()
+ assert.equal(new URL(page.url()).hash,'#foundations')
  await page.fill('#unit-filter','姜不存在xyz')
  assert.equal(await page.locator('.unit-row:visible').count(),0)
  await page.fill('#unit-filter','')
@@ -269,7 +276,14 @@ if(process.env.FULL){
    'G5-3.4-P-04':['(5,55)','(6,61)'],
    'G5-4.1-P-11':['(19,247)','(20,260)'],
    'G5-4.1-J-01':['(72,10)','(180,13)','(720,17)'],
-   'G5-4.2-P-04':['(12,58)','(19,145)','(29,335)']
+   'G5-4.2-P-04':['(12,58)','(19,145)','(29,335)'],
+   'G5-4.3-P-04':['(7,10935)'],
+   'G5-4.3-P-09':['(10,79)'],
+   'G5-4.3-P-12':['(15,28,40,68)','(24,51,53,104)','(32,56,72,128)'],
+   'G5-4.4-P-04':['(25,34)','(45,71)','(75,139)'],
+   'G5-4.4-P-05':['(20,43)'],
+   'G5-4.4-J-01':['(0.5,2.1)','(2,5.4)','(3.5,2.3)'],
+   'G5-4.4-J-02':['(2024,36)','(2025,38)','(2026,39)']
  }
  const heldCounts={'G5-2.1-P-12':1,'G5-2.1-P-17':3,'G5-2.3-P-07':2,'G5-2.3-P-09':4,'G5-2.4-P-02':3,'G5-2.5-J-01':2,'G5-3.1-P-05':2,'G5-3.2-P-02':3,'J-10.T-Q01':4,
    ...Object.fromEntries(Object.entries(heldPairs).map(([key,pairs])=>[key,pairs.length]))}
@@ -307,7 +321,7 @@ if(process.env.FULL){
       assert.deepEqual(actual.split('　'),heldPairs[key])
       for(const pair of heldPairs[key]){
         assert(!visible.includes(pair))
-        const question=pair.slice(0,pair.indexOf(',')+1)+'?)'
+        const question=pair.slice(0,pair.indexOf(',')+1)+(key==='G5-4.3-P-12'?'?,?,?)':'?)')
         assert.equal(visible.split(question).length-1,2,key+' '+question)
       }
     }

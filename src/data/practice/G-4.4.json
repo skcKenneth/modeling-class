@@ -1,0 +1,310 @@
+[
+  {
+    "id": "G5-4.4-P-01",
+    "parent": null,
+    "unit": "6.3",
+    "type": "practice",
+    "prompt": [
+      "展板亮度每隔若干秒量一次。以下四組模擬讀數均按（秒，亮度單位）排列。每組用兩段三次式，左端起計的局部時間為 $u$，亮度為 $a+bu+cu^2+du^3$。寫出自然樣條方程，接點須連接數值、斜率與二階導數，兩外端的二階導數為零。用 Python 求係數，畫樣條和折線，檢查第一段中點。請勿先把負數裁掉。",
+      "Four simulated display tests give (seconds, brightness units). In each test fit two cubics $a+bu+cu^2+du^3$ using time $u$ from each left endpoint. Set up natural spline equations with matching values, slopes and second derivatives at the join and zero second derivatives at both outside ends. Solve in Python, plot the spline and broken line, and check the first interval midpoint. Keep any negative values visible."
+    ],
+    "hint": [
+      "先畫散點。把三個節點的二階導數記作 0、M、0，用斜率相等求 M。",
+      "Sketch the points. Label the second derivatives 0, M and 0. Match the two slopes to find M."
+    ]
+  },
+  {
+    "id": "G5-4.4-P-01-a",
+    "parent": "G5-4.4-P-01",
+    "unit": "6.3",
+    "type": "practice",
+    "prompt": [
+      "A 組 (0,1) (1,3) (3,5)。兩段有不同長度，接點的斜率是多少？",
+      "Test A (0,1) (1,3) (3,5). The intervals have different lengths. What is the slope at their join?"
+    ],
+    "hint": [
+      "用兩邊各算一次接點斜率。",
+      "Compute the join slope from each side."
+    ]
+  },
+  {
+    "id": "G5-4.4-P-01-b",
+    "parent": "G5-4.4-P-01",
+    "unit": "6.3",
+    "type": "practice",
+    "prompt": [
+      "B 組 (0,2) (2,3) (5,9)。把第一段的中點值與直線估計相減。",
+      "Test B (0,2) (2,3) (5,9). Subtract the linear estimate from the first spline midpoint."
+    ],
+    "hint": [
+      "先把第一段的時間跨度寫出來。",
+      "Write down the duration of the first interval first."
+    ]
+  },
+  {
+    "id": "G5-4.4-P-01-c",
+    "parent": "G5-4.4-P-01",
+    "unit": "6.3",
+    "type": "practice",
+    "prompt": [
+      "C 組 (0,0) (1,1) (2,4)。與同樣經過三點的 $t^2$ 比較第一段的中點，解釋差距。",
+      "Test C (0,0) (1,1) (2,4). Compare the first midpoint with $t^2$, which passes through the same three points. Explain the difference."
+    ],
+    "hint": [
+      "檢查 $t^2$ 的兩端是否符合自然條件。",
+      "Check the natural end conditions for $t^2$."
+    ]
+  },
+  {
+    "id": "G5-4.4-P-01-d",
+    "parent": "G5-4.4-P-01",
+    "unit": "6.3",
+    "type": "practice",
+    "prompt": [
+      "D 組 (0,1) (2,2) (4,23)。讀數全正且遞增，是否足以保證自然樣條有同樣性質？提出一個可行替代方案。",
+      "Test D (0,1) (2,2) (4,23). Do positive increasing readings guarantee both properties for the natural spline? Give a feasible alternative."
+    ],
+    "hint": [
+      "一個違反條件的位置就足以推翻保證。",
+      "One violating point can disprove a guarantee."
+    ]
+  },
+  {
+    "id": "G5-4.4-P-02",
+    "parent": null,
+    "unit": "6.3",
+    "type": "practice",
+    "prompt": [
+      "劇場燈的模擬功率為 $P(t)=2e^t$ 瓦，$t$ 是以秒計的時間數值。從 0 起每隔 0.2 秒記錄至 1.8 秒，讀數依次為 2.00、2.44、2.98、3.64、4.45、5.44、6.64、8.11、9.91、12.10 瓦。只用這十筆取整至小數兩位的讀數求自然三次樣條，列出各段係數。完成兩項估算後才用原式核對。",
+      "A simulated stage light draws $P(t)=2e^t$ watts with $t$ the numerical time in seconds. From 0 to 1.8 s in 0.2 s steps the readings are 2.00, 2.44, 2.98, 3.64, 4.45, 5.44, 6.64, 8.11, 9.91 and 12.10 W. Fit a natural cubic spline solely to those ten readings rounded to two places. Tabulate its local coefficients. Use the original law to check only after both estimates."
+    ],
+    "hint": [
+      "局部三次式的斜率為 $b+2cu+3du^2$。從左端至 $u$ 的面積為 $au+bu^2/2+cu^3/3+du^4/4$。",
+      "The local slope is $b+2cu+3du^2$. Area from the left end to $u$ is $au+bu^2/2+cu^3/3+du^4/4$."
+    ]
+  },
+  {
+    "id": "G5-4.4-P-02-a",
+    "parent": "G5-4.4-P-02",
+    "unit": "6.3",
+    "type": "practice",
+    "prompt": [
+      "估計 0.9 秒時功率的瞬時變化率。與相鄰兩點的割線斜率及參考值 $2e^{0.9}$ 比較，報告單位和兩項估計誤差。",
+      "Estimate the instantaneous rate of change at 0.9 s. Compare with the neighbouring secant and the reference $2e^{0.9}$. Give units and both errors."
+    ],
+    "hint": [
+      "0.9 是全局時間，要先換成本段時間。",
+      "Convert 0.9 from global time to time since this segment began."
+    ]
+  },
+  {
+    "id": "G5-4.4-P-02-b",
+    "parent": "G5-4.4-P-02",
+    "unit": "6.3",
+    "type": "practice",
+    "prompt": [
+      "由 0.6 至 1.2 秒用去多少能量？比較逐段樣條面積、梯形面積與 $2(e^{1.2}-e^{0.6})$ 焦耳，解釋誤差方向。",
+      "How much energy is used from 0.6 to 1.2 s? Compare the integrated spline, trapezoids and $2(e^{1.2}-e^{0.6})$ joules. Interpret the signs of the errors."
+    ],
+    "hint": [
+      "每到新節點，局部時間重設為零。",
+      "Reset the local clock to zero at each new knot."
+    ]
+  },
+  {
+    "id": "G5-4.4-P-03",
+    "parent": null,
+    "unit": "6.3",
+    "type": "practice",
+    "prompt": [
+      "一段模擬光脈衝在第 0 至 6 秒每秒量一次，依次是 0、1.50、2.60、3.00、2.60、1.50、0 個亮度單位。求通過七點的自然三次樣條並繪圖。求第 1.5 和 4.5 秒的值，用對稱性解釋，再與折線及參考式 $3\\sin(\\pi t/6)$ 比較。",
+      "A simulated light pulse measured each second from 0 to 6 s gives 0, 1.50, 2.60, 3.00, 2.60, 1.50, 0 brightness units. Find and plot the natural cubic spline through all seven points. Evaluate it at 1.5 and 4.5 s, explain the symmetry and compare with linear interpolation and $3\\sin(\\pi t/6)$."
+    ],
+    "hint": [
+      "嘗試把 $t$ 換成 $6-t$。用弧度算正弦。",
+      "Try replacing $t$ by $6-t$. Use radians for the sine."
+    ]
+  },
+  {
+    "id": "G5-4.4-P-04",
+    "parent": null,
+    "unit": "6.3",
+    "type": "open",
+    "prompt": [
+      "重用偶戲捲軸的模擬資料（讀數，累計秒數）(10,12) (20,26) (30,42) (40,60) (50,84) (60,102) (70,126) (80,152)。令 $x$ 為讀數除以 10。比較自然樣條、相鄰折線、七次插值和二次最小平方。先排除在整段範圍內會倒退的曲線，餘下以三次新量測的最大絕對誤差選模，同分看均方根誤差。逐個寫下預測才揭開 (25,34) (45,71) (75,139)。給出各模型的誤差和採用範圍。",
+      "Reuse simulated puppet scroll data (reading, elapsed seconds) (10,12) (20,26) (30,42) (40,60) (50,84) (60,102) (70,126) (80,152). Set $x$ equal to the reading divided by 10. Compare natural splines, adjacent lines, degree-seven interpolation and quadratic least squares. First exclude any curve reversing anywhere in range. Rank the rest by largest absolute error on three new observations, breaking ties by root mean square error. Record predictions before revealing (25,34) (45,71) (75,139). Report errors and the usable range."
+    ],
+    "hint": [
+      "樣條每段的斜率都是至多二次式。檢查兩端和段內的頂點。另試讀數 78.75。",
+      "Each spline slope is at most quadratic. Check both ends and any interior vertex. Also try reading 78.75."
+    ]
+  },
+  {
+    "id": "G5-4.4-P-05",
+    "parent": null,
+    "unit": "6.3",
+    "type": "comprehensive",
+    "prompt": [
+      "校刊的模擬印刷報價（自開辦起年數，每份點數）(0,20) (2,24) (3,20) (4,22) (6,23) (8,28) (9,28) (11,33) (12,31) (14,36) (16,38) (18,42)。第 2 年有臨時附費。畫階梯、自然樣條及最小平方直線和二次式。樣條只作區間內描述。以沿用上次報價、直線及二次式預測，每次用前六筆起的全部已知資料估計下一筆，逐步加至十一筆。按六次的平均絕對誤差選模，亦列最大誤差。重建三法，預測第 20 年，估計第 19 至 40 年中首次達 50 點的整數年。比較不計臨時附費該筆時的結果，記下預測才揭開 (20,43)。交可重跑程式和短論文，說明會否按預測承諾定價。",
+      "Simulated school magazine printing quotes (years since launch, credits per copy) are (0,20) (2,24) (3,20) (4,22) (6,23) (8,28) (9,28) (11,33) (12,31) (14,36) (16,38) (18,42). Year 2 carried a temporary surcharge. Plot a staircase, a natural spline, and least squares lines and quadratics. Use the spline only for description within range. Forecast the next quote by carrying the last quote forward, linear regression and quadratic regression, using all available observations starting with six and expanding to eleven. Select by mean absolute error on the six forecasts and report worst errors too. Refit all three, predict year 20 and find the first integer year from 19 through 40 reaching 50 credits. Compare with omitting the surcharge observation. Record forecasts before revealing (20,43). Submit runnable code and a short paper on whether to promise a price."
+    ],
+    "hint": [
+      "按報價日期留出下一筆，留意年距並非固定。先決定刪除資料的理由。",
+      "Hold out the next quote in time. The gaps vary. Decide why a row might be omitted before seeing the test result."
+    ]
+  },
+  {
+    "id": "G5-4.4-J-01",
+    "parent": null,
+    "unit": "6.3",
+    "type": "comprehensive",
+    "prompt": [
+      "投影幕上緣四個模擬校準點（距左邊 x 米，向下偏移 y 毫米）為 (0,0) (1,4) (3,4) (4,0)。用 Python 寫一個能處理任意兩個或以上嚴格遞增節點的自然三次樣條程式。每段由左端起量 u，輸出 $a+bu+cu^2+du^3$ 的四個係數。將多項式平移到接點，要求兩邊的常數、一次、二次項相同，整條曲線兩端的局部二次項為零。推導計算法，解釋為何有唯一解。測試兩點、重複、逆序和查詢越界。畫樣條和相鄰折線，用未捨入的最大絕對誤差及 0.25 毫米容差決定能否試用。先記預測才揭開三個檢查點 (0.5,2.1) (2,5.4) (3.5,2.3)。交可重跑程式、分段表、圖和中英文短論文。",
+      "Four simulated points on a projection screen give (distance x from the left in metres, downward offset y in mm) (0,0) (1,4) (3,4) (4,0). Write a Python natural cubic spline routine for any two or more strictly increasing knots. Measure u from each left endpoint and return the four coefficients of $a+bu+cu^2+du^3$. Translate the polynomials to each join. Match the constant, linear and quadratic terms there and set the local quadratic term to zero at both outer ends. Derive the computation and explain uniqueness. Test two points, repeats, reversed order and outside queries. Plot the spline and adjacent segments. Use unrounded maximum absolute error with a 0.25 mm tolerance to decide on a trial. Record predictions before opening the checks (0.5,2.1) (2,5.4) (3.5,2.3). Submit runnable code, a segment table, a plot and a short paper in Chinese and English."
+    ],
+    "hint": [
+      "先把 $u=h+v$ 代入一段，h 為段長。記每個節點的二次項係數的兩倍，再看需要同時解幾個未知數。",
+      "Substitute $u=h+v$ in one segment of width h. Track twice the local quadratic coefficient at each knot. How many unknowns must be found together?"
+    ]
+  },
+  {
+    "id": "G5-4.4-J-02",
+    "parent": null,
+    "unit": "6.3",
+    "type": "comprehensive",
+    "prompt": [
+      "錄音室按公告先後記錄每小時所需點數，同一年最後一筆才是年終標準。模擬記錄（年，點數）為 (1988,4) (2001,10) (2003,11) (2005,9) (2005,12) (2007,14) (2009,16) (2010,17) (2011,15) (2011,18) (2012,18) (2014,21) (2015,23) (2016,24) (2017,25) (2018,26) (2019,28) (2020,28) (2021,27) (2021,29) (2021,30) (2022,31) (2023,35)。保留原始散點，以專題 1 的自然樣條和相鄰折線連接年終值。用 2023 年終值為起點，分別按最近一年和五年的平均每年增量向前預測，固定斜率。先記錄三年預測，再開啟模擬年終值 (2024,36) (2025,38) (2026,39)。按平均絕對誤差選規則，再用截至 2026 年的全部資料重算兩種斜率和插值曲線，估計 1994 及 2013 年終值。回答兩小題，交完整程式、係數表、圖及中英文短論文。",
+      "A studio lists the credits needed for one hour in announcement order. The last entry in each year sets its closing rate. Simulated (year, credits) records are (1988,4) (2001,10) (2003,11) (2005,9) (2005,12) (2007,14) (2009,16) (2010,17) (2011,15) (2011,18) (2012,18) (2014,21) (2015,23) (2016,24) (2017,25) (2018,26) (2019,28) (2020,28) (2021,27) (2021,29) (2021,30) (2022,31) (2023,35). Keep the raw scatter. Connect closing values with the Project 1 natural spline and adjacent segments. From the 2023 close, project at a constant annual gain measured over the last one or five years. Record three forecasts per rule before opening the simulated closes (2024,36) (2025,38) (2026,39). Choose by mean absolute error. Refit both rates and interpolation curves with all data through 2026. Estimate the 1994 and 2013 closes. Answer both parts and submit runnable code, coefficients, plots and a short paper in Chinese and English."
+    ],
+    "hint": [
+      "同一個 x 只可有一個函數值。留意公告排列、相隔的年數和折線終點。把插值與預報畫在不同區域。",
+      "Each x can have only one function value. Track announcement order, elapsed years and the end of the line segments. Plot interpolation and forecasts separately."
+    ]
+  },
+  {
+    "id": "G5-4.4-J-02-a",
+    "parent": "G5-4.4-J-02",
+    "unit": "6.3",
+    "type": "open",
+    "prompt": [
+      "從 2026 年終向前，兩種規則各在首個哪一年年終達到或超過 49 點？列出前一年作檢查。若每年改用該年公告的算術平均，兩個年份怎樣改變？",
+      "Starting from the 2026 close, at which first year-end does each rule reach or exceed 49 credits? Check the preceding year. How do both dates change if each year is represented by the arithmetic mean of its announcements?"
+    ],
+    "hint": [
+      "先解連續年數的不等式，再找滿足它的最小整數年數。平均公告點數時仍要按年分組。",
+      "Solve for elapsed time, then find the smallest integer that satisfies the inequality. Group by year before averaging."
+    ]
+  },
+  {
+    "id": "G5-4.4-J-02-b",
+    "parent": "G5-4.4-J-02",
+    "unit": "6.3",
+    "type": "open",
+    "prompt": [
+      "兩種規則各預計 2031 年終要多少點？若改用年內平均公告點數又如何？把年終樣條最後一段硬延長至 2031 年，檢查結果。你會怎樣向籌辦人說明分歧？",
+      "What 2031 closing rate does each rule imply? Repeat for the mean announcement rate. As a stress test, extend the final closing-rate cubic to 2031. How would you explain the disagreement to the organiser?"
+    ],
+    "hint": [
+      "最後一段的起點與最後一個節點相差一年。計算 u 時要先清楚原點在哪裏。",
+      "The last piece starts a year before the final knot. Check which origin defines u."
+    ]
+  },
+  {
+    "id": "G5-4.4-J-03",
+    "parent": null,
+    "unit": "6.3",
+    "type": "comprehensive",
+    "prompt": [
+      "校園展覽的光牆有 600 格，亮起後保持不滅。從第 0 至 18 秒每秒記一次，模擬累計亮格數依次為 4、8、15、23、41、69、112、177、251、335、414、477、523、553、573、585、591、595、597。只用偶數秒，重用專題 1 的自然樣條程式，另作相鄰折線。對九個奇數秒列出觀測減預測的殘差，規定最大絕對誤差不超過 3 格，檢查前不捨入。兩種曲線在整段時間都要不下降且在 0 與 600 之間。說明怎樣核對兩項限制。恢復全部讀數後重建兩模型及再檢查，估計第 0.5、8.5、16.5 秒的數量。交完整程式、係數表、圖及中英文短論文，說明能否隔秒取樣。",
+      "A school light wall has 600 tiles. Each tile stays on once lit. Simulated counts at seconds 0 through 18 are 4, 8, 15, 23, 41, 69, 112, 177, 251, 335, 414, 477, 523, 553, 573, 585, 591, 595, 597. Use only the even seconds in the Project 1 natural spline routine and in adjacent line segments. List observed minus predicted at all nine odd seconds. Maximum absolute error may not exceed 3 tiles. Test before rounding. Both curves must be nondecreasing and stay between 0 and 600 throughout. Explain how to check both conditions. Restore all observations, refit and recheck both methods, then estimate counts at 0.5, 8.5 and 16.5 seconds. Submit runnable code, a coefficient table, plots and a short paper in Chinese and English. Can the wall be sampled every other second?"
+    ],
+    "hint": [
+      "偶數秒的節點間距是 2。可把每段的局部座標除以段長，改寫成幾個在 0 至 1 上遞增的函數之和。多畫幾個點可幫助找反例。",
+      "Even knots are two seconds apart. Divide the local coordinate by the segment width and try writing each piece as a sum of increasing functions on 0 to 1. Extra plotted points can help locate counterexamples."
+    ]
+  },
+  {
+    "id": "G5-4.4-J-04",
+    "parent": null,
+    "unit": "6.3",
+    "type": "comprehensive",
+    "prompt": [
+      "校史檔案每週末的模擬累計掃描頁數從第 0 到第 21 週依次為 48、75、111、167、224、318、422、536、680、828、1000、1186、1386、1619、1844、2106、2390、2690、3004、3338、3688、4060。第 0 週已包括之前掃描的頁數。先把第 8 至 11 週同時遮起，以專題 1 的自然樣條和相鄰折線補回。每週容差 20 頁，按未捨入數值判斷。另從完整表分別遮起第 3 至 6 週和第 13 至 16 週重做。列出殘差、平均絕對誤差和最大絕對誤差。恢復全表重建兩種插值，估計第 9.5、10.5、20.5 週時的累計值。數量不能倒退。可否把四週缺口的估計直接填入正式紀錄？交程式、係數表、圖及中英文短論文。",
+      "Simulated cumulative pages scanned for a school archive at weekly checkpoints 0 through 21 are 48, 75, 111, 167, 224, 318, 422, 536, 680, 828, 1000, 1186, 1386, 1619, 1844, 2106, 2390, 2690, 3004, 3338, 3688, 4060. Week 0 includes previous work. Hide weeks 8 through 11 together. Reconstruct them with the Project 1 natural spline and adjacent segments. Apply a 20-page tolerance each week before rounding. Restart from the full table for each further gap, weeks 3 through 6 and weeks 13 through 16. List residuals, mean absolute error and maximum absolute error. Restore all data and refit both interpolants. Estimate cumulative totals at 9.5, 10.5 and 20.5 weeks. Totals cannot decrease. Can estimates fill a four-week gap in the official record? Submit code, a coefficient table, plots and a short paper in Chinese and English."
+    ],
+    "hint": [
+      "畫一條時間軸，數清楚缺口兩邊已知點相隔幾段。逐週留一點和一次移去四點會得到不同的可用資料。",
+      "Draw a timeline and count the intervals between the known ends of a gap. Omitting one week at a time leaves different information from omitting four together."
+    ]
+  },
+  {
+    "id": "G5-4.4-J-05",
+    "parent": null,
+    "unit": "6.3",
+    "type": "comprehensive",
+    "prompt": [
+      "校園租車站有 100 架單車。六次模擬盤點記下（開站後小時，當時外借架數）(0,6) (2,15) (4,35) (6,62) (8,99) (10,79)。外借數可以下降。沿用第 1 專題的程式，求每段自然三次樣條的係數，檢查接點高度、斜率、二階導數及自然端條件，畫圖與相鄰折線比較。兩式在第 7、8.25、9 小時各估多少？若未取整的估值達 99.5 就提示查庫，哪一式在 8.25 會提示？用代數檢查整天有否突破 100。逐次遮去一個內部盤點，重建後比較四次平均及最大絕對誤差。兩種損失會否選同一式？提交可重跑程式、圖表和中英雙語短論文，分清預警與實際可借架數。",
+      "A campus rental station has 100 bikes. Six simulated snapshots give (hours after opening, bikes currently on loan) (0,6) (2,15) (4,35) (6,62) (8,99) (10,79). Loans outstanding can fall. Use your Project 1 program to obtain every natural cubic coefficient. Check heights, slopes, second derivatives and natural end conditions. Plot the spline against adjacent segments. Estimate at hours 7, 8.25 and 9. Which rule triggers an inventory check at 8.25 if unrounded estimates of at least 99.5 trigger a check? Test algebraically for a breach of 100 anywhere in the day. Omit one interior count at a time, refit and compare mean and maximum absolute error over the four omissions. Do both losses select the same model? Submit runnable code, plots, tables and a bilingual Chinese–English short paper distinguishing an alert from actual availability."
+    ],
+    "hint": [
+      "末段把時刻減 8。在前後兩個一小時區間分別為三次項找上界，試把剩下的二次式配方。遮點後要重新算段寬。",
+      "Subtract 8 from time on the final piece. Bound its cubic term separately on each hour and try completing the square for the resulting quadratic. Recompute widths after each omission."
+    ]
+  },
+  {
+    "id": "G5-4.4-J-06",
+    "parent": null,
+    "unit": "6.3",
+    "type": "comprehensive",
+    "prompt": [
+      "沿用校園展覽 15 場模擬記錄（預約人數 P，每分鐘平均派發名牌數 V）(20,6) (24,7) (32,8) (48,7) (60,9) (80,9) (96,11) (128,10) (150,12) (200,14) (240,13) (320,16) (480,15) (600,18) (800,19)。用第 1 專題程式求自然三次樣條係數，核對各點、接縫斜率與二階導數、自然端點，畫全圖及小型場次放大圖。與相鄰折線比較 70、180、350、700 人時的速率。只把 60 人時的速率提高 0.1，四個估值各改多少？回到原表，輪流遮去一個內點重建，以十三次平均絕對誤差選方法，另報最差一次。若 700 人同時到場、速率固定，37 分鐘能否派完？可否用同一式承諾 900 人場次？交可重跑程式、圖表及中英雙語短論文。",
+      "Reuse 15 simulated exhibition events (bookings P, mean badges issued per minute V) (20,6) (24,7) (32,8) (48,7) (60,9) (80,9) (96,11) (128,10) (150,12) (200,14) (240,13) (320,16) (480,15) (600,18) (800,19). Use the Project 1 program to compute natural cubic coefficients. Check every value, join slope and second derivative, and both natural ends. Draw the whole fit and enlarge the small events. Compare with adjacent lines at 70, 180, 350 and 700 bookings. Increase only the rate at 60 by 0.1. How much do the four estimates change? Restore the original rates. Refit after omitting each interior point, select by mean absolute error across thirteen omissions and report the worst case. If 700 arrive together and the rate stays constant, can everyone receive a badge in 37 minutes? Can this rule justify a promise for 900? Submit runnable code, figures, tables and a bilingual Chinese–English short paper."
+    ],
+    "hint": [
+      "先計算每分鐘至少要派多少張。把改動前後的兩條曲線相減，留意折線哪幾段會變。記下每次用來選模的場次。",
+      "Calculate the required issue rate first. Subtract the two versions of each curve and note which straight segments can change. Record each event used for selection."
+    ]
+  },
+  {
+    "id": "G5-4.4-J-07",
+    "parent": null,
+    "unit": "6.3",
+    "type": "comprehensive",
+    "prompt": [
+      "模型船工場希望同系列船的估計質量不隨船長增加而下降。六筆模擬記錄（厘米，克）(8,26) (8.5,28) (9.75,48) (10,49) (11.5,69) (12,90)。用第 1 專題程式求自然三次樣條係數，檢查各點、接縫的一階和二階導數、自然端條件，畫圖與相鄰折線比較。估算長 10.5 厘米的質量，逐次遮去一個內點重建，按四次最大絕對誤差選方法。再檢查原表兩條曲線在整段有否下降。若 10 厘米那筆改為 48 克，其餘不變，重算 9.875 及 10.5 厘米處的估值，放大最短一段。新表仍按長度非遞減，曲線也如此嗎？交可重跑程式、圖表及中英雙語短論文，說明改值後應否改選。",
+      "A model boat workshop wants estimated mass within a series to be nondecreasing with length. Six simulated (cm,g) observations are (8,26) (8.5,28) (9.75,48) (10,49) (11.5,69) (12,90). Use the Project 1 program to obtain natural cubic coefficients. Check every value, both derivative matches and natural ends. Plot against adjacent lines. Estimate mass at 10.5 cm. Omit each interior point in turn, refit and select by the largest of four absolute errors. Check both original curves for a decrease anywhere. If only the mass at 10 cm is revised to 48 g, recompute estimates at 9.875 and 10.5 cm and enlarge the shortest interval. The revised observations are still nondecreasing. Are the curves? Submit runnable code, figures, tables and a bilingual Chinese–English short paper explaining whether to change your choice."
+    ],
+    "hint": [
+      "一段三次式的斜率是二次式。檢查兩端，若開口向上且頂點在段內也要檢查頂點。兩端相等時，想想中間可容許哪些數值。",
+      "The slope of a cubic piece is a quadratic. Check both ends and any interior vertex of an upward-opening parabola. Which values are allowed between equal endpoints?"
+    ]
+  },
+  {
+    "id": "G5-4.4-J-08",
+    "parent": null,
+    "unit": "6.3",
+    "type": "comprehensive",
+    "prompt": [
+      "校際機械人賽模擬各組冠軍的（機身寬度上限厘米，導航 A 分，分類 B 分，公布總分 T）(12,22,32,54) (14,27,37,64) (16,31,42,73) (19,37,50,87) (22,44,54,98) (25,47,62,109) (28,52,65,117) (34,57,71,128)。用第 1 專題程式分別求三列的自然三次樣條，交係數，驗接點高度、一階和二階導數及自然端條件，畫圖比較相鄰折線。估算上限 20、23、30 時三項分數。試證兩方法是否各自始終滿足 $T=A+B$。每次遮去同一整行內點重建，以六次總分平均絕對誤差選方法，並解釋分項誤差會否抵消。若只把 22 厘米組公布總分改為 97.9，各方法在三個位置的差額 $T-A-B$ 如何變？交可重跑程式、圖表及中英雙語短論文，說明如何處理公告與能否預測單台機械人。",
+      "Simulated robotics contest winners are listed by (width limit in cm, navigation A points, sorting B points, posted total T) (12,22,32,54) (14,27,37,64) (16,31,42,73) (19,37,50,87) (22,44,54,98) (25,47,62,109) (28,52,65,117) (34,57,71,128). Use your Project 1 program to compute separate natural cubic coefficients for the three columns. Check values, both derivative matches and natural ends. Plot against adjacent lines. Estimate the three scores at limits 20, 23 and 30. Does each method preserve $T=A+B$ throughout? Prove your answer. Omit one whole interior row at a time, refit and select by mean absolute error of the six total predictions. Can component errors cancel? If only the 22 cm posted total changes to 97.9, what is the new discrepancy $T-A-B$ at the three targets under each rule? Submit runnable code, plots, tables and a bilingual Chinese–English short paper addressing the notice and prediction for an individual robot."
+    ],
+    "hint": [
+      "先逐行核對加法。把兩條樣條逐段相加，檢查所得曲線滿足哪一列的端點和接縫條件。留出時三列用相同橫座標。",
+      "Audit row sums first. Add two splines piece by piece and determine which column’s endpoint and join conditions the sum satisfies. Use common knots in every omission."
+    ]
+  },
+  {
+    "id": "G5-4.4-J-09",
+    "parent": null,
+    "unit": "6.3",
+    "type": "comprehensive",
+    "prompt": [
+      "設計社要把「雙浪旗」底稿畫進方格紙再用電腦重描。格長為 1。上沿 $U(x)=8+3/(1+(x-6)^2)$，下沿 $12-U(x)$，兩者從 0 至 8。在左端用直線封口，右端各以直線連到尖端 (10,6)。先畫底稿並在兩沿抄下橫格 0、2、4、6、8 的座標，再於浪峰附近加入 5、5.5、6.5、7。用第 1 專題程式對每條平滑邊分開求自然三次樣條，交係數，檢查接點高度、斜率、二階導數及自然端點，等比例繪出疏密兩版和相鄰折線。用 1、3、4.5、5.25、5.75、6.25、6.75、7.5 八個橫格比較最大垂直誤差，容許 0.05 格。若密版上沿一路接到尖端才停止，橫格 8 的折角和 9 的高度有何變化？交可重跑程式、圖表和中英雙語短論文。另選一個自創圖案，在方格上標出要加密和斷開的位置並重描，附上作品。",
+      "The design club wants a digital trace of its Twin-wave pennant. On a unit grid draw upper edge $U(x)=8+3/(1+(x-6)^2)$ and lower edge $12-U(x)$ from 0 to 8. Close the left edge with a straight line. Join both right ends by straight lines to the tip (10,6). Mark both edges first at horizontal coordinates 0, 2, 4, 6, 8 and then add 5, 5.5, 6.5, 7 near the crest. Use your Project 1 program to fit natural cubic splines separately on each smooth edge. Report coefficients. Check values, slopes, second derivatives at joins and natural ends. Plot both densities and adjacent segments with equal axis scales. Test maximum vertical error at 1, 3, 4.5, 5.25, 5.75, 6.25, 6.75, 7.5 against a tolerance of 0.05 squares. What happens to the corner at 8 and height at 9 if one dense upper spline runs all the way to the tip? Submit runnable code, plots, tables and a bilingual Chinese–English short paper. Also draw an original design of your choice on a grid, mark denser samples and breaks and include its digital trace."
+    ],
+    "hint": [
+      "同一橫格有上下兩點，垂直邊也有多個高度。先把輪廓分成幾段，每段選一個只向前走的座標。保留八個檢驗位置，不拿來決定係數。",
+      "One horizontal position has two heights and a vertical edge has many. Break the outline into runs, choosing a coordinate that advances along each. Reserve the eight checks when fitting."
+    ]
+  }
+]

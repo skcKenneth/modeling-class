@@ -3,11 +3,23 @@ import Shell from '../../components/Shell.astro'
 import List from '../../components/List.astro'
 import CoreDirectory from '../../components/CoreDirectory.astro'
 import {collections,url,opt} from '../../lib/course.mjs'
+import {available} from '../../lib/foundation.mjs'
+import {groups} from '../../lib/practice.mjs'
+const notebookCount=1+available.length+groups.filter(t=>t.notebook).length
 ---
-<Shell title="共同課程 · Core"><CoreDirectory/>
-<h2 id="archive">原有八課與草稿 <small>Previous lessons and drafts</small></h2>
-<p>沿用原課號開啟舊稿。原課的備份仍可在相應課堂匯入。<small>Use the original lesson to reopen or import a draft saved in this browser.</small></p>
+<Shell title="共同課程 · Core">
+<div class="heading" id="archive">
+<div class="eyebrow">01　 /　 CORE</div>
+<h1>建模基礎<small lang="en">Modeling basics</small></h1>
+<p>原有八課可繼續練習及匯入舊稿。新版由零開始學 Python，附雙語講義、投影片和實驗。
+<small lang="en">Continue with the original eight lessons and your saved drafts, or learn Python from scratch with bilingual notes, slides and labs.</small></p>
+<div class="actions">
+ <a class="btn" href="#foundations">新版 {available.length} 課 · New course ↓</a>
+ <a id="download-notebooks" download="modeling-notebooks.zip" href={url('foundation/modeling-notebooks.zip')}>下載 {notebookCount} 份實驗 · Jupyter ZIP ↓</a>
+</div>
+</div>
 <List items={collections.core}/>
+<CoreDirectory/>
 <section class="aside"><h2>整理參賽作品 <small>Build your portfolio</small></h2>
 <p>個人保留模型圖、假設表、手算核對、程式與圖表、修改前後的結論。團隊另交完整論文、來源清單、分工與重跑記錄。<small>Keep your model sketch, assumptions, hand check, code, plot and two drafts. Teams add a paper, sources, responsibilities and a rerun log.</small></p>
 <a class="btn" href={url(opt)}>最優化 · Optimization →</a></section></Shell>

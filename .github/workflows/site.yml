@@ -24,6 +24,7 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run build
+      - run: python scripts/check-notebook-bundle.py
       - run: python scripts/legacy-check.py --tree dist
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3

@@ -23,7 +23,7 @@ for(const t of tasks){
 export function descendants(t){return (parts.get(t.id)||[]).flatMap(child=>[child,...descendants(child)])}
 // Hide only the measured outcomes during prediction. Keep all inputs visible.
 // The measurements are student data, independent of hints and teacher solutions.
-// [calibration rows, test rows, columns]. The outcome is the final column.
+// [calibration rows, test rows, columns, predicted columns at the right].
 const reservedRows={
  'G5-2.1-P-12':[3,1], 'G5-2.1-P-17':[4,3],
  'G5-2.3-P-07':[3,2], 'G5-2.3-P-09':[3,4],
@@ -32,6 +32,9 @@ const reservedRows={
  'G5-3.4-P-04':[4,2,2],
  'G5-4.1-P-11':[10,2,2], 'G5-4.1-J-01':[15,3,2],
  'G5-4.2-P-04':[14,3,2],
+ 'G5-4.3-P-04':[7,1,2], 'G5-4.3-P-09':[5,1,2], 'G5-4.3-P-12':[8,3,4,3],
+ 'G5-4.4-P-04':[8,3,2], 'G5-4.4-P-05':[12,1,2],
+ 'G5-4.4-J-01':[4,3,2], 'G5-4.4-J-02':[23,3,2],
  // The three independent calibration tables live in parts a, b and c.
  'G5-3.2-P-02':[0,3,2]
 }
@@ -49,7 +52,7 @@ function splitObservations(t){
    return {...t,prompt,holdout,checkObservation}
  }
  if(!reservedRows[t.id])return t
- const [train,n,columns=3]=reservedRows[t.id]
+ const [train,n,columns=3,targets=1]=reservedRows[t.id]
  const value=String.raw`\d+(?:\.\d+)?`
  const row=new RegExp('\\('+Array(columns).fill(value).join(',')+'\\)','g')
  const all=t.prompt.map(s=>s.match(row)||[])
@@ -57,7 +60,11 @@ function splitObservations(t){
  const holdout=all[0].slice(-n)
  const prompt=t.prompt.map(s=>{
    let index=0
-   return s.replace(row,full=>++index>train?full.slice(0,full.lastIndexOf(',')+1)+'?)':full)
+   return s.replace(row,full=>{
+     if(++index<=train)return full
+     const fields=full.slice(1,-1).split(',')
+     return '('+fields.fill('?',columns-targets).join(',')+')'
+   })
  })
  const checkObservation=t.unit.startsWith('6.')
    ? ['逐列以實際值減預測值求殘差。保留原來的預測，在修訂欄解釋偏差。','Subtract the prediction from the observation in each row. Keep the original forecasts and explain the residuals in your revision.']

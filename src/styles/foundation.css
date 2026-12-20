@@ -1,7 +1,8 @@
 .course-intro,.course-section{display:grid;gap:clamp(2rem,7vw,6rem)}
 .course-intro{grid-template-columns:1.2fr 1fr;align-items:center;padding:3.5rem 0 2rem}
-.course-intro h1{margin-top:.35em}
-.course-intro h1 small{font-size:.52em}
+.course-intro h2{margin-top:.35em}
+.course-intro h2 small{font-size:.62em}
+#foundations{scroll-margin-top:1.25rem}
 .stage-chart{display:grid;gap:0;align-content:start}
 .stage-chart a{display:grid;align-items:center;grid-template-columns:2.75rem 1fr 2rem;gap:.9rem;border-top:1px solid var(--tone);padding:1rem 0;font-size:1.13rem}
 .stage-chart b,.course-section h3 b{font:italic 1.72rem Georgia,serif}

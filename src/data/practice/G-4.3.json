@@ -1,0 +1,170 @@
+[
+  {
+    "id": "G5-4.3-P-01",
+    "parent": null,
+    "unit": "6.3",
+    "type": "practice",
+    "prompt": [
+      "積木工房為每種邊長 x（格）備料，模擬記錄（x，積木總塊數）為 (1,10) (2,19) (4,79) (5,142) (6,235) (7,364) (9,754) (10,1027)。列完整差商表。每階都將相鄰兩數之差除以所跨的橫軸距離。數據顯示甚麼趨勢？一至三次的多項式中，有沒有適合的？指出最低次數或解釋拒絕理由。如能精確配對，寫出規則並用最大尺寸驗算。",
+      "A block workshop packs kits for designs of side x grid units. Simulated pairs of side and total blocks are (1,10) (2,19) (4,79) (5,142) (6,235) (7,364) (9,754) (10,1027). Form the full divided difference table. At each step divide the change between neighbouring entries by the full input span. Describe the trend. Would any degree from one to three work? Give the lowest suitable degree or explain rejection. If a rule fits exactly, write it down and check the largest size."
+    ],
+    "hint": [
+      "先算由 1 到 2 及由 2 到 4 每多一格要多幾塊，再以 4 減 1 作下一階的分母。",
+      "Find blocks per extra grid unit over 1 to 2 and over 2 to 4. The next denominator is 4 minus 1."
+    ]
+  },
+  {
+    "id": "G5-4.3-P-02",
+    "parent": null,
+    "unit": "6.3",
+    "type": "practice",
+    "prompt": [
+      "美術室每批印一套海報。模擬記錄（張數，該批耗用的紙張面積，單位為平方分米）為 (2,17) (4,25) (7,37) (9,45) (11,53) (14,65) (17,77) (20,89)。列完整差商表。每階都將相鄰兩數之差除以所跨的橫軸距離。數據顯示甚麼趨勢？一至三次的多項式中，有沒有適合的？指出最低次數或解釋拒絕理由。若採用直線，請解釋每多一張的用量和截距，並討論零張的情形。",
+      "An art room prints posters in batches. Simulated pairs of poster count and paper used per batch in square decimetres are (2,17) (4,25) (7,37) (9,45) (11,53) (14,65) (17,77) (20,89). Form the full divided difference table. At each step divide the change between neighbouring entries by the full input span. Describe the trend. Would any degree from one to three work? Give the lowest suitable degree or explain rejection. If you use a line, explain the increment per poster, the intercept and the case of zero posters."
+    ],
+    "hint": [
+      "比較兩張與三張的增量時，先換成每一張。想想有沒有開機試印。",
+      "Convert changes over two or three posters into a change per poster. Consider test prints at setup."
+    ]
+  },
+  {
+    "id": "G5-4.3-P-03",
+    "parent": null,
+    "unit": "6.3",
+    "type": "practice",
+    "prompt": [
+      "裝飾隊擴大方形圖案。模擬資料（邊長 x 格，連邊飾在內的紙片數）為 (0,8) (2,22) (4,52) (6,98) (8,160) (10,238) (12,332) (14,442)。列完整差商表。每階都將相鄰兩數之差除以所跨的橫軸距離。數據顯示甚麼趨勢？一至三次的多項式中，有沒有適合的？指出最低次數或解釋拒絕理由。如可精確擬合，求係數，並分辨普通二次差分和二階差商。",
+      "A design team enlarges a square motif. Simulated pairs of side x in grid units and paper pieces including trim are (0,8) (2,22) (4,52) (6,98) (8,160) (10,238) (12,332) (14,442). Form the full divided difference table. At each step divide the change between neighbouring entries by the full input span. Describe the trend. Would any degree from one to three work? Give the lowest suitable degree or explain rejection. If there is an exact fit, find the coefficients. Distinguish plain second differences from second divided differences."
+    ],
+    "hint": [
+      "先把每兩格增加的片數寫成一列。再考慮每一階的左右端點相距多少格。",
+      "List the increments per two grid units. Measure the full distance between the endpoints at each order."
+    ]
+  },
+  {
+    "id": "G5-4.3-P-04",
+    "parent": null,
+    "unit": "6.3",
+    "type": "practice",
+    "prompt": [
+      "把圖樣依次展開。模擬記錄（展開輪數，螢幕上的小圖數）為 (0,5) (1,15) (2,45) (3,135) (4,405) (5,1215) (6,3645) (7,10935)。列完整差商表。每階都將相鄰兩數之差除以所跨的橫軸距離。數據顯示甚麼趨勢？一至三次的多項式中，有沒有適合的？指出最低次數或解釋拒絕理由。若不採用低次式，試一個按倍數變化的規則。以首七筆建議規則，再看第八筆。能保證再下一輪仍成立嗎？",
+      "A drawing expands in stages. Simulated pairs of stage and icon count are (0,5) (1,15) (2,45) (3,135) (4,405) (5,1215) (6,3645) (7,10935). Form the full divided difference table. At each step divide the change between neighbouring entries by the full input span. Describe the trend. Would any degree from one to three work? Give the lowest suitable degree or explain rejection. If you reject a low degree, try a multiplicative rule. Propose it on the first seven pairs, then check the eighth. Is another stage guaranteed?"
+    ],
+    "hint": [
+      "比較相鄰兩次的增加量和比值。留意差商表最後一欄有幾個數。",
+      "Compare consecutive increments and ratios. Count the entries in the final column."
+    ]
+  },
+  {
+    "id": "G5-4.3-P-05",
+    "parent": null,
+    "unit": "6.3",
+    "type": "open",
+    "prompt": [
+      "光牆共有 600 格。開始計時前已有格子亮起，其後只亮不熄。模擬資料（秒，已亮格數）為 (0,4) (1,8) (2,15) (3,23) (4,41) (5,69) (6,112) (7,177) (8,251) (9,335) (10,414) (11,477) (12,523) (13,553) (14,573) (15,585) (16,591) (17,595) (18,597)。畫散點，先檢查記錄是否合理，再做完整差商表。以同一誤差準則擬合含截距的二次、三次式，解釋準則，畫出兩條曲線及各自的殘差（觀測減預測）。比較均方根誤差和最大絕對誤差，檢查起點、終點及其附近。哪個能作整段計數器？",
+      "A light wall has 600 tiles. Some are on before timing begins. Lit tiles stay on. Simulated pairs of seconds and lit count are (0,4) (1,8) (2,15) (3,23) (4,41) (5,69) (6,112) (7,177) (8,251) (9,335) (10,414) (11,477) (12,523) (13,553) (14,573) (15,585) (16,591) (17,595) (18,597). Plot the scatter and check the records for plausibility. Construct the full divided difference table. Fit a quadratic and a cubic with intercepts by one common error rule. Explain it and plot both curves and their residuals (observed minus fitted). Compare root mean square and worst absolute errors. Check both ends and nearby times. Which would work as a counter throughout?"
+    ],
+    "hint": [
+      "先圈出每秒新增量由升轉跌的位置。除了比較平方和，檢查相鄰兩次預測的次序及上下限。",
+      "Locate the switch from increasing to decreasing additions per second. Alongside squared errors, check successive predictions and bounds."
+    ]
+  },
+  {
+    "id": "G5-4.3-P-06",
+    "parent": null,
+    "unit": "6.3",
+    "type": "open",
+    "prompt": [
+      "沿用閃光計數器每種轉速的一筆模擬記錄（每分鐘轉數，一分鐘內閃光次數）(20,42) (23,49) (26,59) (27,57) (29,64) (31,70) (32,76) (33,74) (34,81) (35,79) (36,87) (37,89) (38,94) (39,97) (41,100) (43,108) (45,111) (47,120) (50,121)。畫散點，說明趨勢及哪些點值得覆核。列差商表，每階以相鄰差值除以整段橫軸跨度。用最小二乘擬合兩式，令殘差（觀測減預測）的平方和最小。畫出數據、兩式及殘差圖。比較均方根誤差和最大絕對誤差，判斷是否宜用低次式平滑。比較直線和二次式。若兩者每筆相差都不超過 5 次，選較簡單者。估計轉速 21 和 49 時的次數，建議在哪裏覆測。",
+      "Use one simulated record per speed from the flash counter (rpm, flashes in one minute) (20,42) (23,49) (26,59) (27,57) (29,64) (31,70) (32,76) (33,74) (34,81) (35,79) (36,87) (37,89) (38,94) (39,97) (41,100) (43,108) (45,111) (47,120) (50,121). Plot the scatter, describe the trend and flag any suspect points. Tabulate divided differences using the full input span at each order. Fit both models by least squares, minimising the sum of squared residuals (observed minus fitted). Plot data, fits and residuals. Compare root mean square and worst absolute errors and judge low-degree smoothing. Compare a line and a quadratic. Prefer the simpler rule if each model misses every reading by at most five flashes. Estimate at 21 and 49 rpm and suggest where to repeat a measurement."
+    ],
+    "hint": [
+      "每一分鐘是獨立的一段。看轉速只相差一轉時，少記幾次對斜率有多大影響。",
+      "Each minute is a separate interval. For speeds one unit apart, see how a few missed counts affect a slope."
+    ]
+  },
+  {
+    "id": "G5-4.3-P-07",
+    "parent": null,
+    "unit": "6.3",
+    "type": "open",
+    "prompt": [
+      "同材同厚圓形展示板的模擬資料（直徑厘米，質量克）為 (10,41) (11,48) (13,67) (14,79) (16,104) (17,114) (18,130) (20,159) (21,177) (23,212) (24,229) (25,251) (27,291) (30,361)。畫散點，說明趨勢及哪些點值得覆核。列差商表，每階以相鄰差值除以整段橫軸跨度。用最小二乘擬合兩式，令殘差（觀測減預測）的平方和最小。畫出數據、兩式及殘差圖。比較均方根誤差和最大絕對誤差，判斷是否宜用低次式平滑。直線和二次式均容許截距。檢查哪些模型通過全表每件相差不超過 3 克的要求。比較在 19 和 29 厘米的估計，並討論零直徑。",
+      "Simulated circular signs of uniform material and thickness give (diameter in cm, mass in g) (10,41) (11,48) (13,67) (14,79) (16,104) (17,114) (18,130) (20,159) (21,177) (23,212) (24,229) (25,251) (27,291) (30,361). Plot the scatter, describe the trend and flag any suspect points. Tabulate divided differences using the full input span at each order. Fit both models by least squares, minimising the sum of squared residuals (observed minus fitted). Plot data, fits and residuals. Compare root mean square and worst absolute errors and judge low-degree smoothing. Allow an intercept in both a line and a quadratic. Which fits meet a 3 g tolerance at every listed sign? Compare estimates at 19 and 29 cm and discuss diameter zero."
+    ],
+    "hint": [
+      "看直線兩端和中間的殘差符號。把直徑加倍時，幾何上面積會怎樣變？",
+      "Compare signs of line residuals near the ends and centre. What happens to area when diameter doubles?"
+    ]
+  },
+  {
+    "id": "G5-4.3-P-08",
+    "parent": null,
+    "unit": "6.3",
+    "type": "open",
+    "prompt": [
+      "校史檔案數碼化計劃以開始記錄當天為第 0 週。模擬資料（週數，累計已掃描頁數）為 (0,48) (1,75) (2,111) (3,167) (4,224) (5,318) (6,422) (7,536) (8,680) (9,828) (10,1000) (11,1186) (12,1386) (13,1619) (14,1844) (15,2106) (16,2390) (17,2690) (18,3004) (19,3338) (20,3688) (21,4060)。先只用第 0 至 17 週擬合直線和二次式，一次預測餘下四週。每週相差不超過 50 頁才通過。列出四個有正負號的誤差。最後才用全表重新擬合。畫散點，說明趨勢及哪些點值得覆核。列差商表，每階以相鄰差值除以整段橫軸跨度。用最小二乘擬合兩式，令殘差（觀測減預測）的平方和最小。畫出數據、兩式及殘差圖。比較均方根誤差和最大絕對誤差，判斷是否宜用低次式平滑。說明能否長期沿用。",
+      "A school archive calls its first recording date week zero. Simulated pairs of week and cumulative pages scanned are (0,48) (1,75) (2,111) (3,167) (4,224) (5,318) (6,422) (7,536) (8,680) (9,828) (10,1000) (11,1186) (12,1386) (13,1619) (14,1844) (15,2106) (16,2390) (17,2690) (18,3004) (19,3338) (20,3688) (21,4060). First fit a line and a quadratic to weeks 0 through 17 only. Forecast the four later weeks in one batch. All four errors must be within 50 pages. Give the signed errors. Only then refit to all weeks. Plot the scatter, describe the trend and flag any suspect points. Tabulate divided differences using the full input span at each order. Fit both models by least squares, minimising the sum of squared residuals (observed minus fitted). Plot data, fits and residuals. Compare root mean square and worst absolute errors and judge low-degree smoothing. Discuss long-term use."
+    ],
+    "hint": [
+      "把最後四欄蓋住。分開記錄預測誤差和重算全表後的殘差。每週新增頁數可以跌，累計值呢？",
+      "Cover the last four observations. Keep forecast errors separate from residuals after refitting. Weekly additions can fall. Can the cumulative count?"
+    ]
+  },
+  {
+    "id": "G5-4.3-P-09",
+    "parent": null,
+    "unit": "6.3",
+    "type": "open",
+    "prompt": [
+      "校園租車站有 100 輛車。以下模擬記錄是（開站後小時，仍外借的車數）(0,6) (2,15) (4,35) (6,62) (8,99) (10,79)。先只用頭五筆擬合二次和三次式，估第 10 小時並檢查容量。揭開末筆後重算全表。畫散點，說明趨勢及哪些點值得覆核。列差商表，每階以相鄰差值除以整段橫軸跨度。用最小二乘擬合兩式，令殘差（觀測減預測）的平方和最小。畫出數據、兩式及殘差圖。比較均方根誤差和最大絕對誤差，判斷是否宜用低次式平滑。比較重算後第 8、9、10 小時的估值。末筆應否刪去？",
+      "A campus rental station has 100 bicycles. Simulated pairs of hours since opening and bikes still on loan are (0,6) (2,15) (4,35) (6,62) (8,99) (10,79). First fit a quadratic and a cubic to just the first five pairs. Forecast hour 10 and check capacity. Then reveal the last count and refit to all six. Plot the scatter, describe the trend and flag any suspect points. Tabulate divided differences using the full input span at each order. Fit both models by least squares, minimising the sum of squared residuals (observed minus fitted). Plot data, fits and residuals. Compare root mean square and worst absolute errors and judge low-degree smoothing. Compare refitted estimates at hours 8, 9 and 10. Should the last record be removed?"
+    ],
+    "hint": [
+      "外借車數同時受借出和歸還影響。把負的末段斜率換成兩小時的淨變化。",
+      "Both loans and returns affect the count. Convert a negative final slope into a two-hour net change."
+    ]
+  },
+  {
+    "id": "G5-4.3-P-10",
+    "parent": null,
+    "unit": "6.3",
+    "type": "open",
+    "prompt": [
+      "校園展覽的模擬記錄（預約人數，每分鐘平均派發名牌數）為 (20,6) (24,7) (32,8) (48,7) (60,9) (80,9) (96,11) (128,10) (150,12) (200,14) (240,13) (320,16) (480,15) (600,18) (800,19)。畫散點，說明趨勢及哪些點值得覆核。列差商表，每階以相鄰差值除以整段橫軸跨度。用最小二乘擬合兩式，令殘差（觀測減預測）的平方和最小。畫出數據、兩式及殘差圖。比較均方根誤差和最大絕對誤差，判斷是否宜用低次式平滑。比較直線和二次式在 180、700、800、900 人時的結果。若安排人手時要求預測速率隨預約量不減，哪條曲線符合？標出外推。",
+      "Simulated exhibition records give (bookings, mean badges issued per minute) (20,6) (24,7) (32,8) (48,7) (60,9) (80,9) (96,11) (128,10) (150,12) (200,14) (240,13) (320,16) (480,15) (600,18) (800,19). Plot the scatter, describe the trend and flag any suspect points. Tabulate divided differences using the full input span at each order. Fit both models by least squares, minimising the sum of squared residuals (observed minus fitted). Plot data, fits and residuals. Compare root mean square and worst absolute errors and judge low-degree smoothing. Compare line and quadratic estimates at 180, 700, 800 and 900 bookings. A staffing rule requires predicted rate never to fall as bookings rise. Which curve meets that condition? Identify extrapolation."
+    ],
+    "hint": [
+      "先算相鄰記錄的橫向距離。若有兩個依次增加的人數使預測下降，就已足夠否定不減。",
+      "Measure the gaps between successive booking counts. Two ordered inputs with decreasing estimates suffice to disprove nondecrease."
+    ]
+  },
+  {
+    "id": "G5-4.3-P-11",
+    "parent": null,
+    "unit": "6.3",
+    "type": "open",
+    "prompt": [
+      "六艘模型船的模擬記錄（長度厘米，質量克）為 (8,26) (8.5,28) (9.75,48) (10,49) (11.5,69) (12,90)。畫散點，說明趨勢及哪些點值得覆核。列差商表，每階以相鄰差值除以整段橫軸跨度。用最小二乘擬合兩式，令殘差（觀測減預測）的平方和最小。畫出數據、兩式及殘差圖。比較均方根誤差和最大絕對誤差，判斷是否宜用低次式平滑。比較直線和二次式。輪流遮住一艘，只用其餘五艘重算。按六次預測的均方根誤差選擇，並檢查最大誤差能否控制在 10 克。最後用全表估長 10.5 厘米的質量。",
+      "Simulated pairs of model boat length in cm and mass in g are (8,26) (8.5,28) (9.75,48) (10,49) (11.5,69) (12,90). Plot the scatter, describe the trend and flag any suspect points. Tabulate divided differences using the full input span at each order. Fit both models by least squares, minimising the sum of squared residuals (observed minus fitted). Plot data, fits and residuals. Compare root mean square and worst absolute errors and judge low-degree smoothing. Compare a line and a quadratic. Hide one boat at a time and refit to the other five. Choose by root mean square error over the six predictions, then check a worst-error limit of 10 g. Finally use the full table to estimate mass at 10.5 cm."
+    ],
+    "hint": [
+      "遮住最短或最長的船，與遮住中間一艘的差別在哪裏？計算斜率時把四分之一厘米寫成分數。",
+      "How is omitting an end boat different from omitting an interior one? Use fractions for quarter-centimetre gaps."
+    ]
+  },
+  {
+    "id": "G5-4.3-P-12",
+    "parent": null,
+    "unit": "6.3",
+    "type": "comprehensive",
+    "prompt": [
+      "校際機械人賽想為新組別預估冠軍分數。模擬記錄（組別寬度上限厘米，導航 A 分，分類 B 分，總分 T）為 (12,22,32,54) (14,27,37,64) (16,31,42,73) (19,37,50,87) (22,44,54,98) (25,47,62,109) (28,52,65,117) (34,57,71,128)。先核對加總，對三欄各自完成以下工作。畫散點，說明趨勢及哪些點值得覆核。列差商表，每階以相鄰差值除以整段橫軸跨度。用最小二乘擬合兩式，令殘差（觀測減預測）的平方和最小。畫出數據、兩式及殘差圖。比較均方根誤差和最大絕對誤差，判斷是否宜用低次式平滑。各擬合直線及二次式。每次遮住一個組別，另七組重算。以八次總分最大絕對誤差較小者決定三欄共用的次數，同分選低次。固定後用全表重算，先寫下三欄預測才揭開模擬新賽果 (15,28,40,68) (24,51,53,104) (32,56,72,128)。分項及總分各容許相差 3 分。能否只根據總分過關就批准所有預估？交重算程式、圖表及中英文論文，建議適用範圍及再測辦法。",
+      "An interschool robotics contest wants to estimate winning scores in new classes. Simulated records give (class width limit in cm, navigation points A, sorting points B, total T) (12,22,32,54) (14,27,37,64) (16,31,42,73) (19,37,50,87) (22,44,54,98) (25,47,62,109) (28,52,65,117) (34,57,71,128). Check the sums. For each score column do the following. Plot the scatter, describe the trend and flag any suspect points. Tabulate divided differences using the full input span at each order. Fit both models by least squares, minimising the sum of squared residuals (observed minus fitted). Plot data, fits and residuals. Compare root mean square and worst absolute errors and judge low-degree smoothing. Fit a line and a quadratic separately. Omit each class once and refit on seven. Choose one degree for all columns by the smaller worst absolute error across eight omitted totals, breaking ties toward the lower degree. Freeze it, refit to all eight, then record all predictions before revealing the simulated new results (15,28,40,68) (24,51,53,104) (32,56,72,128). Each component and the total have a tolerance of 3 points. Would passing on totals warrant approval for every estimate? Submit reproducible code, plots and papers in Chinese and English. Propose a range of use and a retest."
+    ],
+    "hint": [
+      "每次遮住整行。用同一組別、同一次數和相同權重，檢查兩個分項殘差加起來是否等於總分殘差。",
+      "Hide the entire row each time. With the same classes, degree and weights, test whether the two component residuals sum to the total residual."
+    ]
+  }
+]

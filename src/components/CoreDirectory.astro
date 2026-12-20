@@ -1,14 +1,16 @@
 ---
 import {palette,url} from '../lib/course.mjs'
 import {available,chapters,stages,byUnit,unitPath,refs,legacyItems} from '../lib/foundation.mjs'
+import {groups} from '../lib/practice.mjs'
 import '../styles/foundation.css'
 ---
-<section class="foundation">
+<section class="foundation" id="foundations">
 <div class="course-intro">
  <div><div class="eyebrow">01　/　FOUNDATIONS</div>
- <h1>建模共同基礎<small lang="en">Foundations of mathematical modeling</small></h1>
+ <h2>建模共同基礎<small lang="en">Foundations of mathematical modeling</small></h2>
  <p>從校園裡的一個決定出發，學會選模型、寫程式及核對假設，最後合寫一篇競賽論文。無需微積分或程式基礎。
  <small lang="en">Start with a decision at school. Choose a model, write code, check assumptions and work towards a team paper. No calculus or coding experience needed.</small></p>
+ <p>課本題庫持續增補，現有 {groups.length} 組改編題。<small lang="en">The practice bank has {groups.length} adapted problems so far. More sections are in progress.</small></p>
  <div class="actions">{available[0]&&<a href={unitPath(available[0].id)} class="btn">從頭開始 · Start →</a>}
  <a href={url('foundation/start/guided-start.ipynb')} download="guided-start.ipynb">第一次用 Jupyter · First notebook ↓</a>
  <a href={url('core/books/')}>按原書找課 · Book index ↗</a>
@@ -21,7 +23,7 @@ import '../styles/foundation.css'
  </nav>
 </div>
 <div class="filters"><label class="search">⌕ <input type="search" id="unit-filter" aria-label="搜尋課程 Search units" placeholder="課名、主題或節號 · Search units"/></label>
-<a href="#archive">重開舊課與草稿 · Previous lessons ↓</a></div>
+<a href="#archive">重開舊課與草稿 · Previous lessons ↑</a></div>
 <output aria-live="polite" id="unit-status">{available.length} / 58 個單元可閱讀 · Units available</output>
 {stages.map(([zh,en,out,goal],i)=><section class="stage-block" id={'stage-'+(i+1)}>
  <h2><span class="eyebrow">STAGE　0{i+1}</span>{zh} <small lang="en">{en}</small></h2>
