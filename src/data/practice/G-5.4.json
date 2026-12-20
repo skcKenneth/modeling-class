@@ -1,0 +1,128 @@
+[
+  {
+    "id": "G5-5.4-P-01",
+    "parent": null,
+    "unit": "7.4",
+    "type": "practice",
+    "prompt": [
+      "校園印務室供應一次用完的襟章材料包。期初為零，第 1、4、7 天早上各收 8 包，容量足夠。八天中午的模擬需求依次為 3、5、2、1、2、1、6、4 包。缺貨就流失，下午仍開門。每次收貨付 4 點，每晚每包存貨付 0.20 點。寫一個可更換需求表的逐日算法，列出每日銷量、未滿足需求及結餘。計算總流失量、曾空架的日數、有流失的日數及日均費用。若每天的需求由抽籤決定，在哪一步抽？",
+      "A school print shop issues single-use badge kits. It starts empty and receives 8 kits each morning of days 1, 4 and 7 with ample space. Simulated noon demands are 3, 5, 2, 1, 2, 1, 6, 4 kits. Unfilled requests are lost. The shop stays open all afternoon. Charge 4 credits per receipt and 0.20 per kit each night. Write a daily algorithm that takes any demand list. Show sales, unmet requests and closing stock each day. Find total lost units, days empty during opening hours, days losing sales and mean daily cost. Where would you draw random demand?"
+    ],
+    "hint": [
+      "先開箱再開門。最後一包剛好售出時，分別問「下午架上還有貨嗎」和「有誰買不到」。",
+      "Unpack before opening. When the last kit sells, ask separately what remains that afternoon and who missed out."
+    ]
+  },
+  {
+    "id": "G5-5.4-P-02",
+    "parent": null,
+    "unit": "7.4",
+    "type": "open",
+    "prompt": [
+      "改用小櫃，最多放 10 包。仍由零開始，第 1、4、7 天早上原定各送 8 包，中午模擬需求改為 1、1、1、1、1、2、5、5。每次實際收貨付 4 點，每晚每包 0.20 點。比較按原單送而拒收超額、預先把每批縮至可收數量、空位不足 8 就整批跳過三種做法。寫更新規則和八天紀錄。若每流失一包另計 p 點，哪些代價會改變選擇？解釋為何連續幾天少人購買值得留意。",
+      "A smaller cabinet holds 10 kits. Start empty and plan 8 kits on the mornings of days 1, 4 and 7. Simulated noon demands are now 1, 1, 1, 1, 1, 2, 5, 5. Each actual receipt costs 4 credits and storage costs 0.20 per kit nightly. Compare refusing overflow at the door, reducing each shipment in advance to what fits, and skipping a whole batch whenever fewer than 8 slots are free. Give update rules and eight-day records. Which values of a penalty p per lost unit change the choice? Why do several slow days matter?"
+    ],
+    "hint": [
+      "把「送到門口」、「進櫃」和「賣出」分成三欄。若沒有收貨，就沒有這次的收貨費。",
+      "Use separate columns for kits reaching the door, kits entering the cabinet and kits sold. A skipped receipt has no fee."
+    ]
+  },
+  {
+    "id": "G5-5.4-P-03",
+    "parent": null,
+    "unit": "7.4",
+    "type": "practice",
+    "prompt": [
+      "120 張模擬送貨單中，由第 d 天收市訂貨到第 d+L 天早上收貨，L 為 1 至 6 天的次數依次是 24、36、30、18、9、3。假設運作穩定，畫出從等機會整數到日數的對照表。每次放回，抽 1000 次，用各類次數和期望次數檢查模型。查兩個分界及最後一籤。比較平均交貨日數，解釋誤差。",
+      "For 120 simulated shipments, orders placed at closing on day d arrive on the morning of d+L. Counts for L of 1 through 6 days are 24, 36, 30, 18, 9, 3. Assume stable operations. Map equally likely integers to days. Draw 1000 times with replacement and check each count against its expectation. Test two cutoffs and the last ticket. Compare mean lead times and explain discrepancies."
+    ],
+    "hint": [
+      "由 0 起編籤號，把每一類的次數化成一段連續籤號。先檢查所有籤剛好分完。",
+      "Number tickets from 0 and turn each count into a consecutive block. Check that every ticket has exactly one owner."
+    ]
+  },
+  {
+    "id": "G5-5.4-P-04",
+    "parent": null,
+    "unit": "7.4",
+    "type": "open",
+    "prompt": [
+      "印務室開學時有 12 包，沒有在途訂單。每天先收貨再銷售，不等貨。模擬需求 1 至 5 包的概率依次為 0.10、0.25、0.35、0.20、0.10。交貨日數沿用第 3 題，兩種抽籤逐日獨立。收市存量不多於 r 且沒有在途貨才訂 Q 包。另一做法把在途也加入存量比較 r，每晚最多一單，容許多單在途。每批到貨付 4 點，每晚每包 0.20 點。最後一晚停訂。為兩種策略寫算法。用 r=9、Q=8 手試八天，需求 4、5、5、3、3、2、4、3，按日期預抽的交貨日數 3、1、1、2、4、1、2、3。如何同時選 r 和 Q，兼顧供應與費用？",
+      "The shop starts term with 12 kits and no shipments due. Receive before selling each day. Unfilled demand is lost. Simulated demand of 1 to 5 kits has probabilities 0.10, 0.25, 0.35, 0.20, 0.10. Use the lead times from Problem 3. Both draws are independent across dates and of each other. Order Q kits when closing stock is at most r and nothing is on the way. Alternatively compare stock plus all outstanding units with r, allowing multiple shipments in transit and at most one order per evening. Each batch received costs 4 credits and each kit left costs 0.20 per night. Stop ordering on the last evening. Write both algorithms. Trace r=9 and Q=8 with demands 4, 5, 5, 3, 3, 2, 4, 3 and lead draws by calendar day 3, 1, 1, 2, 4, 1, 2, 3. How would you select r and Q together, balancing supply and cost?"
+    ],
+    "hint": [
+      "每天下單前先圈出所有尚未收貨的日期。即使沒有下單，當日預抽的日數也會作廢。",
+      "Circle every outstanding due date before deciding. An unused lead draw expires at the end of its calendar day."
+    ]
+  },
+  {
+    "id": "G5-5.4-P-05",
+    "parent": null,
+    "unit": "7.4",
+    "type": "open",
+    "prompt": [
+      "印務室可為每位買不到一包材料的同學留單。另舉兩個可留單的例子。160 位模擬顧客願等 0 至 6 天的次數依次是 32、40、32、24、16、12、4。0 代表即走，正數 w 表示第 d 天缺貨後最遲可在第 d+w 天早上領取，屆時仍無貨才取消。完成兩小題，分清願等多久、實際取消及期末仍在等候的人。",
+      "The shop can record one back order per student missing a kit. Give two other examples where back orders make sense. Among 160 simulated customers, patience of 0 through 6 days has counts 32, 40, 32, 24, 16, 12, 4. Zero means immediate departure. A positive w allows collection through the morning of day d+w after a shortage on day d. Cancel only if still unfilled then. Complete both parts, separating stated patience, actual cancellations and customers still waiting at the end."
+    ],
+    "hint": [
+      "每張留單記下加入日和最後可領取的早上。用同一組新需求比較留單與即走。",
+      "Give each ticket an entry date and last eligible morning. Use the same new requests for reservations and immediate loss."
+    ]
+  },
+  {
+    "id": "G5-5.4-P-05-a",
+    "parent": "G5-5.4-P-05",
+    "unit": "7.4",
+    "type": "practice",
+    "prompt": [
+      "建立耐性抽籤表，做 1000 次有放回抽樣。逐類比較次數與預期，指出若一直沒有補貨，各類會何時離開。若中途到貨，還可把抽籤次數當作取消次數嗎？",
+      "Make a patience sampler and draw 1000 times with replacement. Compare counts to expectations and say when each group leaves if supply never resumes. If stock arrives, can these draws still count as cancellations?"
+    ],
+    "hint": [
+      "先算即走者的比例。再問一張還有兩天才到期的單，明早到貨時會怎樣。",
+      "Find the share leaving immediately. Consider a ticket with two days left when stock arrives tomorrow morning."
+    ]
+  },
+  {
+    "id": "G5-5.4-P-05-b",
+    "parent": "G5-5.4-P-05",
+    "unit": "7.4",
+    "type": "open",
+    "prompt": [
+      "沿用第 1 題的開局、收貨和費用，把八天中午新需求改為 3、7、2、1、2、1、6、6。早上先按先到先得處理舊單，才查到期。當天未即時買到者依次取預抽耐性 1、2、0、1、1、3。比較即走和留單。每人即走或取消計 3 點，每張未完成的單每晚計 0.40 點。列出逐日流程、總分和期末狀態。這樣處罰合理嗎？若把未決訂單也計作流失會怎樣？",
+      "Keep the opening stock, deliveries and charges from Problem 1. New noon requests are now 3, 7, 2, 1, 2, 1, 6, 6. Each morning serve old tickets in arrival order before expiring any. In the reservation model use patience draws 1, 2, 0, 1, 1, 3 in order of immediate shortage. Compare immediate departure with reservations. Charge 3 credits per walkout or cancellation and 0.40 per pending ticket nightly. Give a daily trace, total scores and final states. Is this penalty justified? What if unresolved tickets also count as losses?"
+    ],
+    "hint": [
+      "每天收市核對新舊需求去了哪裏。到期、即走和留到明天要分欄。",
+      "At closing, account for all old and new requests. Separate expiry, immediate departure and carryover."
+    ]
+  },
+  {
+    "id": "G5-5.4-J-01",
+    "parent": null,
+    "unit": "7.4",
+    "type": "comprehensive",
+    "prompt": [
+      "校園攝影站有兩部機。模擬到達服從每小時 6 人的泊松過程，各機服務時間獨立且服從平均 12 分鐘的指數分佈，與到達獨立。比較滿機即走、只設一個等候位、無限等候位，均先到先得。求十分鐘內來 0、1、至少 2 人及相隔逾十分鐘的概率。分析排隊累積、流失率、獲接待者的平均等待及等逾十分鐘的概率。用 Erlang B、C 及有限容量模型，再以同批到達和服務時間模擬檢查。希望流失不多於 15%，平均等待不多於 3 分鐘。改為每小時 9 人再試。提交論文和十分鐘課堂簡報。",
+      "A school photo station has two booths. Simulate Poisson arrivals at 6 per hour and independent exponential service times averaging 12 minutes per booth, independent of arrivals. Compare immediate loss when both booths are busy, one waiting space and unlimited waiting in arrival order. Find probabilities of 0, 1 and at least 2 arrivals in ten minutes and of a gap exceeding ten minutes. Study queue buildup, loss, mean wait among admitted visitors and their chance of waiting over ten minutes. Use Erlang B and C and a finite-capacity model, then check on shared simulated arrival and service times. Aim for loss at most 15% and mean wait at most 3 minutes. Repeat at 9 arrivals per hour. Submit a paper and a ten-minute class presentation."
+    ],
+    "hint": [
+      "給到達率 λ 和小時 t，先算 $p_0=e^{-\\lambda t}$，再用 $p_{k+1}=p_k\\lambda t/(k+1)$。由系統人數 0 的權重 1 開始，第 n 格是上一格乘 $\\lambda/(5\\min(n,2))$，到容量就停。把權重除以總和。無上限時找等比尾。用 0 到 1 間的均勻數 u，以 $-60\\ln(1-u)/\\lambda$ 抽相隔分鐘，服務則把 λ 換成 5。手試到達分鐘 (0,1,2,3,6) 和服務分鐘 (6,6,4,3,2)，同時先離後到。",
+      "For rate λ and hours t, start with $p_0=e^{-\\lambda t}$ and use $p_{k+1}=p_k\\lambda t/(k+1)$. Start at population 0 with weight 1. Weight n equals the prior weight times $\\lambda/(5\\min(n,2))$. Stop at capacity. Divide by total weight. For unlimited space find a geometric tail. For uniform u between 0 and 1 use $-60\\ln(1-u)/\\lambda$ for gaps in minutes and replace λ with 5 for service. Try arrivals (0,1,2,3,6) and durations (6,6,4,3,2) in minutes. Process departures before tied arrivals."
+    ]
+  },
+  {
+    "id": "G5-5.4-J-02",
+    "parent": null,
+    "unit": "7.4",
+    "type": "comprehensive",
+    "prompt": [
+      "為第 4 題兩種補貨規則寫可執行程式。沿用第 4 題的開局 12 包和需求分佈，以及第 3 題的交貨分佈，每批到貨付 4 點，每晚每包付 0.20 點。逐一測試訂貨點 r 為 5、9、13 和批量 Q 為 8、12、16 的全部配對。每次 60 天，做 128 次，在相同日期共用抽籤。總供應量除以總需求量至少 95% 才入選，再取日均成本最低者，同分優先只准一單在途。另抽 128 次複查，再在複查的每日需求各加一包。報告有流失日的比例、每次流失量的第 90 百分位、成本波動和期末在途貨的影響。交程式、結果表、圖及附建議的論文。",
+      "Code both restocking rules in Problem 4. Retain the 12 opening kits and demand law from Problem 4 and the lead-time law from Problem 3. Pay 4 credits per arriving batch and 0.20 per kit nightly. Test every pair of reorder points r in 5, 9, 13 and lot sizes Q in 8, 12, 16. Use 128 runs of 60 days, sharing draws by date. Require total units served divided by total demand of at least 95%. Minimise mean daily cost among eligible policies, preferring one outstanding order on ties. Check on 128 fresh runs, then add one kit to each test day's demand. Report the share of days losing sales, 90th percentile of lost units per run, cost variability and the impact of outstanding orders at closing. Submit code, tables, a figure and a paper with recommendations."
+    ],
+    "hint": [
+      "先用第 4 題八天表測試程式。每次先抽足 60 天需求和 60 個交貨日數，再把這兩列交給每種策略。把每次流失量由小排到大，取首個累計比例達九成的位置。",
+      "Test code on the eight-day trace from Problem 4. First draw 60 demands and 60 lead times per run, then give both lists to each policy. Sort run losses and use the first rank reaching a cumulative 90%."
+    ]
+  }
+]

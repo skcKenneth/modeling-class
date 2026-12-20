@@ -1,0 +1,184 @@
+[
+  {
+    "id": "G5-5.3-P-01",
+    "parent": null,
+    "unit": "7.2",
+    "type": "open",
+    "prompt": [
+      "天文營模擬六晚觀測。首晚望遠鏡有一半機會失去訊號。模型 A 每晚獨立，失訊機會相同。模型 B 每晚有四分之三機會延續上一晚的狀態，否則轉換。兩模型各模擬 4800 次營期，估計期內至少連續三晚失訊的概率。用六晚的全部排列核對。只知道每晚失訊機會是一半，足夠安排後備觀測嗎？記下種子及抽數次序。",
+      "A simulated astronomy camp runs for six nights. Signal loss on the first night has probability one half. Model A uses independent nights with that same probability. In B each night repeats the previous state with probability three quarters and otherwise changes. Simulate 4800 camps per model. Estimate the probability of at least three consecutive nights of signal loss anywhere in the camp. Check all six-night sequences. Is a nightly loss probability of one half enough to plan backup observations? Record the seed and draw order."
+    ],
+    "hint": [
+      "以一整期為一行。連續四晚失訊時，想想應在幾行加一。模型 B 的排列要按轉換次數加權。",
+      "Use one row per camp. If loss lasts four nights, how many rows should get a mark? Weight sequences in B by their number of changes."
+    ]
+  },
+  {
+    "id": "G5-5.3-P-02",
+    "parent": null,
+    "unit": "7.2",
+    "type": "practice",
+    "prompt": [
+      "科學展的模擬電路有六個脈衝，每次獨立，有一半機會閃燈。重做 4800 組，估計每組恰好閃四次的概率。再用選擇不閃的位置核對，說明若改成至少四次要怎樣改計數。記下種子及抽數次序。",
+      "A simulated science exhibit sends six pulses. Each independently lights an LED half of the time. Repeat 4800 groups and estimate the probability of exactly four flashes per group. Check by choosing dark positions. Explain how the count changes for at least four. Record the seed and draw order."
+    ],
+    "hint": [
+      "先把一組六格填完才判斷。選哪兩格不亮時，交換兩格的次序會得到新排列嗎？",
+      "Complete six boxes before judging a group. Does swapping the order of the two dark positions give a new pattern?"
+    ]
+  },
+  {
+    "id": "G5-5.3-P-03",
+    "parent": null,
+    "unit": "7.2",
+    "type": "practice",
+    "prompt": [
+      "校刊印刷模擬 80 份工作。每份依次製版及印刷，各需 1、2、3 或 4 分鐘，四種時間等可能。各次用時相互獨立。記每份的兩段時間與和，列歷時分布，再求逐份做完全部工作的總時間及平均。以有序數對和期望總時間核對。記下種子及抽數次序。",
+      "Simulate 80 school magazine jobs. Each goes through plate preparation then printing. Each stage takes 1, 2, 3 or 4 minutes with equal probabilities. All durations are independent. Log both times and their sum for each job. Tabulate the distribution of durations. Find total and mean time processing jobs one by one. Check with ordered pairs and expected total time. Record the seed and draw order."
+    ],
+    "hint": [
+      "畫四行四列，列出每格的和。想想 2 和 5 分鐘可以各怎樣出現。",
+      "Draw four rows and four columns with a sum in each cell. How can 2 and 5 minutes arise?"
+    ]
+  },
+  {
+    "id": "G5-5.3-P-04",
+    "parent": null,
+    "unit": "7.2",
+    "type": "practice",
+    "prompt": [
+      "再模擬校刊印刷 240 份。兩段用時仍是 1、2、3、4 分鐘，製版的相對權重依次為 4、3、2、1，印刷為 1、2、3、4。所有用時相互獨立，逐份處理。寫出兩套抽數區間，保存每份兩段時間及和，求分布、總時間與平均。用權重乘積核對。比較兩段都等可能時的平均及恰好 5 分鐘的概率。記下種子及抽數次序。",
+      "Simulate 240 school magazine jobs in sequence. For durations of 1, 2, 3 and 4 minutes, plate preparation has relative weights 4, 3, 2, 1 and printing has weights 1, 2, 3, 4. All durations are independent. Give the two draw intervals for each duration, save both times and their sum for each job, then find the distribution, total and mean. Check with products of weights. Compare the mean and probability of exactly 5 minutes with two uniform stages. Record the seed and draw order."
+    ],
+    "hint": [
+      "分開畫兩條有十格的紙帶，從零開始編號。每段用新的格號。把和相同的格對收在一起。",
+      "Draw two strips with ten cells numbered from zero. Use a fresh cell number for each stage. Group cell pairs with equal sums."
+    ]
+  },
+  {
+    "id": "G5-5.3-P-05",
+    "parent": null,
+    "unit": "7.2",
+    "type": "open",
+    "prompt": [
+      "四部校園相機各連一個集線器。甲乙各可接兩部。設計兩套分配規則，令每部相機各有一半機會去甲。第一套用四個獨立公平抽數，第二套讓部分決定互相配合。把「任何一邊超額」定為事件，配對模擬 4800 次及列舉核對。選一套並解釋公平與超額有何關係。若連線不能協調，怎樣修改建議？記下種子及抽數次序。",
+      "Four campus cameras each connect to one of two hubs with two sockets apiece. Design two rules that give each camera a half chance of using hub A. The first uses four independent fair draws. Coordinate some decisions in the second. Simulate 4800 paired allocations and check by enumeration for the event that either hub overflows. Recommend a rule and explain fairness versus overload. Revise the advice if the connections cannot coordinate. Record the seed and draw order."
+    ],
+    "hint": [
+      "先列甲有多少部時兩邊都容得下。試用一個公平抽數控制兩部相機，再逐部查去甲的機會。",
+      "List the counts at A that allow both hubs to cope. Try controlling two cameras with a single fair draw and check each camera’s chance of A."
+    ]
+  },
+  {
+    "id": "G5-5.3-J-01",
+    "parent": null,
+    "unit": "7.2",
+    "type": "comprehensive",
+    "prompt": [
+      "校園感測器模擬傳送八批紀錄。每批長度 2、3、5 格各四筆，獨立洗勻後依序讀完，各批首尾相接。每包從零開始，不預看下一筆。原長總和首次達到門檻 5 或 7 就封包，最後餘包也封。包可跨批，記入封包所在批。容量 9，超出則整包遺失。另試封包時若超出且包內有 5，將其中一筆 5 壓成 2 再查容量。每包成本 1，壓縮另加 1，遺失每格原長另加 2。四個方案用同一序列。列各批及全程成本、包數、遺失與壓縮次數，判斷哪些方案保證無損並提出建議。交可重跑的程式、種子、圖表及中英文建模論文，說明假設、核對、建議和限制。",
+      "A campus sensor sends eight simulated batches. Each contains four records each of lengths 2, 3 and 5 cells. Shuffle each independently, read without replacement and join batches. Start a packet at zero. Without looking ahead, close it as soon as raw length reaches a threshold of 5 or 7. Close any remainder at the end. Packets can cross batches and count where closed. Above capacity 9 the entire packet is lost. Also test compressing one 5 to 2 on overflow if present, then recheck. Charge 1 per packet, 1 extra per compression and 2 per lost raw cell. Share the stream across all four plans. Report costs, packets, loss and compressions per batch and overall. Which plans guarantee no loss? Recommend a plan. Submit runnable code, seeds, plots and modelling papers in Chinese and English. Explain assumptions, checks, recommendations and limits."
+    ],
+    "hint": [
+      "把封包前一刻的長度和最後一筆分開。兩批之間保存未封的內容，記錄整個序列的原長去向。",
+      "Separate the length just before closure from the last record. Carry unfinished packets across batches and account for every raw cell."
+    ]
+  },
+  {
+    "id": "G5-5.3-J-02",
+    "parent": null,
+    "unit": "7.2",
+    "type": "comprehensive",
+    "prompt": [
+      "光學社模擬半徑 10 厘米的圓形集光板。由內到外四區的外半徑為 2、4、7、10 厘米，單點讀數為 12、8、4、1 單位。內部分界線歸外側。每組有四個獨立光點，全落在板上。分別假設面積均勻和半徑均勻，兩者角度皆獨立均勻。各模擬 1200 組，估計每組總讀數的平均與標準誤，找出每點平均貢獻最大的區。推導理論值，再提議怎樣用新觀察區分兩種照明。交可重跑的程式、種子、圖表及中英文建模論文，說明假設、核對、建議和限制。",
+      "An optics club simulates a circular collector of radius 10 cm. From centre out, outer radii are 2, 4, 7 and 10 cm and readings per spot are 12, 8, 4 and 1 units. Internal boundaries belong to the outer zone. Each group has four independent spots on the plate. Compare uniform area and uniform radius, both with independent uniform angle. Simulate 1200 groups per model. Estimate the mean group total and its standard error. Identify the zone with greatest mean contribution per spot. Derive theoretical values and propose a new observation to distinguish the illumination models. Submit runnable code, seeds, plots and modelling papers in Chinese and English. Explain assumptions, checks, recommendations and limits."
+    ],
+    "hint": [
+      "若把半徑減半，面積變成多少？先算每個點屬於哪一區的機會，再把該區的讀數乘進去。",
+      "When radius halves, what happens to area? Compute each zone probability for a single spot before multiplying by its reading."
+    ]
+  },
+  {
+    "id": "G5-5.3-J-03",
+    "parent": null,
+    "unit": "7.2",
+    "type": "comprehensive",
+    "prompt": [
+      "校園實驗室模擬分流。每次把兩個獨立等可能的 0、1、2 相加取得代碼，各次獨立。首碼 0 要重檢 X，1 送 A，2 送 B，三者立即結束。若首碼為 3 或 4，記住它並繼續讀。再見記住的碼送 A，見 2 送 B，其餘略過。另一流程只改等待時見 0 也送 B。兩流程共用每件樣本的碼流。累計至 240、2400、24000 件時報三類頻率，推算各自長期概率，解釋流程何以會結束。若只能為一條路線 A 或 B 多配人手且每件工時相同，該選哪條？交可重跑的程式、種子、圖表及中英文建模論文，說明假設、核對、建議和限制。",
+      "A simulated school lab adds two independent uniform readings from 0, 1, 2 for each fresh code. Codes are independent. First codes 0, 1, 2 end immediately in recheck X, route A and route B respectively. For a first 3 or 4, remember it. Continue until that code recurs for A or a 2 appears for B. Ignore all other codes. A second procedure also sends a waiting sample to B on 0. Share each sample’s code stream. Report cumulative frequencies at 240, 2400 and 24000 samples. Derive long-run probabilities and explain termination. Which of A or B merits extra staffing for equal processing times? Submit runnable code, seeds, plots and modelling papers in Chinese and English. Explain assumptions, checks, recommendations and limits."
+    ],
+    "hint": [
+      "先畫九格代碼表。等待時把足以令流程結束的格圈出，再數其中屬 A 的格。保留 X 的一欄。",
+      "Draw a nine-cell code chart. In a waiting state circle the cells that can end it and count how many of those go to A. Retain an X column."
+    ]
+  },
+  {
+    "id": "G5-5.3-J-04",
+    "parent": null,
+    "unit": "7.2",
+    "type": "comprehensive",
+    "prompt": [
+      "模擬校史館將 1200 張掃描工作逐一獨立分配至 A 至 F 六台設備。每張分別需 2、3、4、5、6、8 秒。先令分配機會與每秒處理量成正比，再以等機會重做。兩方案各列完整次數、期望次數、最多及最少者，並算各台總工時。若各台同時開始並各自連續工作，應如何縮短最後一台的完成時間？說明一次排序能支持甚麼結論。交可重跑的程式、種子、圖表及中英文建模論文，說明假設、核對、建議和限制。",
+      "Independently assign 1200 simulated school archive scans to machines A to F taking 2, 3, 4, 5, 6 and 8 seconds per sheet. Use probabilities proportional to throughput, then repeat with equal probabilities. For both plans give all counts and expected counts, identify the highest and lowest and compute each workload. If all machines start together and run continuously, how should the archive reduce time until the last finishes? What can one observed ranking tell us? Submit runnable code, seeds, plots and modelling papers in Chinese and English. Explain assumptions, checks, recommendations and limits."
+    ],
+    "hint": [
+      "把每台在 120 秒內能完成的張數當作紙條數。比較「最多張」與「最遲完成」時要帶上單位。",
+      "Use sheets per 120 seconds as the number of slips for each machine. Include units when comparing most sheets with latest finish."
+    ]
+  },
+  {
+    "id": "G5-5.3-J-05",
+    "parent": null,
+    "unit": "7.2",
+    "type": "comprehensive",
+    "prompt": [
+      "校園影片組模擬 1200 幀影像，每幀標籤為 0 至 15 的整數。常見濾鏡在 0 至 5 可淨省 3 秒，少見濾鏡只在 6 可淨省 23 秒，各自在未命中時多花 1 秒。先用獨立等機會標籤。再讓首幀均勻，其後每幀一半機會沿用上幀，否則重新均勻抽。每個模型內兩濾鏡看同一串標籤。算理論平均、模擬總節省、每幀平均及最長連續命中與未命中。若長串延誤會令剪輯中斷，怎樣選擇並測試？交可重跑的程式、種子、圖表及中英文建模論文，說明假設、核對、建議和限制。",
+      "A school media team simulates 1200 frames with integer tags 0 through 15. A common filter saves a net 3 seconds on 0 through 5. A rare filter saves a net 23 only on 6. Each costs an extra second on a miss. First use independent uniform tags. Next start uniformly and at each subsequent frame copy the previous tag with probability one half, otherwise draw uniformly afresh. Compare both filters on the same sequence within each model. Compute theoretical means, simulated total and mean savings and longest runs of hits and misses. Recommend and test a choice when prolonged delays interrupt editing. Submit runnable code, seeds, plots and modelling papers in Chinese and English. Explain assumptions, checks, recommendations and limits."
+    ],
+    "hint": [
+      "寫下命中和未命中各自的增減。每次狀態改變，保留舊紀錄並把新的連續長度設為一。別漏末段。",
+      "Write both changes in processing time. On a state change keep the record and start the next run at one. Include the final run."
+    ]
+  },
+  {
+    "id": "G5-5.3-J-06",
+    "parent": null,
+    "unit": "7.2",
+    "type": "comprehensive",
+    "prompt": [
+      "天文社模擬挑選影像。每次曝光獨立增加 1 至 8 格亮度，等可能。主機首筆為 x，現可停止或加一次。超過 8 就報廢。主機有效總亮度 t 公布後，兩台參考機各拍一次。若首筆低於 t，該機再加一次。報廢的參考影像不比較。主機在有效且沒有參考機嚴格較亮時獲保留，同亮也保留。再試參考機首筆等於 t 也加一次。每個 x、每套規則及每個動作模擬 4800 次，分開統計主機報廢和主機有效但被超越。列舉核對，求令保留概率最大的停止門檻，同概率選停止。交可重跑的程式、種子、圖表及中英文建模論文，說明假設、核對、建議和限制。",
+      "An astronomy club simulates image selection. Each exposure independently adds a uniform integer from 1 to 8 brightness units. After a first value x the main camera can stop or add once. Totals above 8 are invalid. After a valid main total t is announced, two reference cameras each take one exposure and add one more if their first is below t. Ignore invalid references. Retain a valid main image unless a reference is strictly brighter. Ties retain it. Then also try references adding on equality. For each x, rule and action simulate 4800 trials. Separate main overflow from a valid main image surpassed by a reference. Check by enumeration. Find the stopping threshold maximising retention, choosing stop on equal probability. Submit runnable code, seeds, plots and modelling papers in Chinese and English. Explain assumptions, checks, recommendations and limits."
+    ],
+    "hint": [
+      "先固定主機有效亮度，列出一台參考機兩次抽數的所有配對，沒用到的第二筆仍保留在表中。想想兩台都沒超越的機會。",
+      "Fix the valid main total and list all pairs of draws for one reference. Include unused second draws in the table. Consider the chance that neither reference surpasses the main camera."
+    ]
+  },
+  {
+    "id": "G5-5.3-J-07",
+    "parent": null,
+    "unit": "7.2",
+    "type": "comprehensive",
+    "prompt": [
+      "地科社模擬四份土樣，一份有標記，位置均勻。先指定第一份待驗。知道標記位置的技術員從另外三份剔除兩份無標記樣本，有多個合資格組合時均勻選。比較保留第一份與改驗剩下的另一份。再試不知位置的助手從另外三份均勻剔除兩份，只分析未剔除標記的輪次。從同一批 4800 輪模擬報告有效及剔除輪數、兩種驗法的條件命中率。用列舉解釋建議為何可能改變。交可重跑的程式、種子、圖表及中英文建模論文，說明假設、核對、建議和限制。",
+      "A school earth science club simulates four soil samples with one marker placed uniformly. Reserve sample one. A technician who knows the location removes two unmarked samples from the other three, choosing uniformly among eligible pairs. Compare keeping sample one with switching to the other survivor. Then let an uninformed assistant remove two of the other three uniformly and analyse only rounds that keep the marker. Using the same 4800 original rounds, report retained and excluded counts and conditional success rates for each choice. Explain any change in advice by enumeration. Submit runnable code, seeds, plots and modelling papers in Chinese and English. Explain assumptions, checks, recommendations and limits."
+    ],
+    "hint": [
+      "先分「第一份有標記」與「第一份沒有」兩支。若助手盲抽，這兩支各有多少成能留下來？",
+      "Split first by whether sample one is marked. Under blind removal what fraction survives within each branch?"
+    ]
+  },
+  {
+    "id": "G5-5.3-J-08",
+    "parent": null,
+    "unit": "7.2",
+    "type": "comprehensive",
+    "prompt": [
+      "美術室模擬 20 週，每週七天。週需求 0 至 4 本畫簿的模擬歷史次數為 2、4、7、5、2。獨立按比例抽每週需求。比較全在週一和每本獨立均勻分到該週七天。初存 5 本，無在途訂單。每日先收貨再供應，缺貨不補。日末若無在途且餘量不多於 r，訂 Q 本，最後一天不訂。第 d 日下單在第 d 加 L 日早上到，L 獨立等可能為 1、2、3。每單成本 150，每本日末存貨成本 2，每本缺貨成本 450。無期末回收，已訂即收費。試 r 為 1、3、5 和 Q 為 4、8 的所有組合。用 120 條共用路徑及逐日預抽的交貨期。各模式以前 60 條按平均總成本選擇，同分先取較小 r 再取較小 Q。後 60 條比較總成本、期均、日均、缺貨及配對成本差的標準誤。建議如何取捨。交可重跑的程式、種子、圖表及中英文建模論文，說明假設、核對、建議和限制。",
+      "Simulate 20 seven-day weeks of sketch pads. Simulated historical counts for weekly demand 0 through 4 are 2, 4, 7, 5, 2. Sample weeks independently in these proportions. Compare all demand on Monday with assigning each pad independently to a uniform day of its week. Start with 5 pads and no pending order. Each day receive first, then supply. Lose unmet requests. At close with no pending order and stock at most r, order Q except on the last day. Orders placed on day d arrive on morning d plus L, with independent uniform L of 1, 2 or 3 days. Charge 150 on ordering, 2 per pad at each close and 450 per lost request. No terminal credit. Try all r in 1, 3, 5 with Q in 4, 8. Share 120 paths and draw a lead time for each day in advance. Within each timing model choose lowest mean term cost on the first 60, breaking ties by smaller r then smaller Q. Use the other 60 for total, term and daily mean costs, lost demand and standard errors of paired cost differences. Advise the studio. Submit runnable code, seeds, plots and modelling papers in Chinese and English. Explain assumptions, checks, recommendations and limits."
+    ],
+    "hint": [
+      "每晚另記下次收貨日。各方案按日曆日讀同一交貨期。把兩方案在同一路徑的成本先相減，再看各路徑的差有多分散。",
+      "Record the next arrival separately. Each policy reads lead time by calendar day. Subtract two costs within each path before measuring spread across paths."
+    ]
+  }
+]

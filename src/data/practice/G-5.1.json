@@ -1,0 +1,100 @@
+[
+  {
+    "id": "G5-5.1-P-01",
+    "parent": null,
+    "unit": "7.1",
+    "type": "open",
+    "prompt": [
+      "校園尋章活動有月、星、雲三款印章。盒中有 5、3、2 張對應卡。每次均勻抽一張並記下圖案，集齊三款便停，最後一次也算。甲每次放回，乙只在下一輪開始才把所有卡放回。設計實物試驗，再各模擬 10000 輪，比較平均抽數和變動。若只能備九張抽取券，哪種規則能保證夠用？",
+      "A school stamp hunt has 5 moon, 3 star and 2 cloud cards. Draw uniformly and record the design until all three appear, counting the final draw. A replaces every card. B restores the entire box only at the next round. Design a physical trial and simulate 10000 rounds of each rule. Compare mean draws and spread. Which rule guarantees that nine draw vouchers suffice?"
+    ],
+    "hint": [
+      "先抽到月、月、星、雲，走過一次停止規則。分開記抽數和不同圖案數。",
+      "Trace moon, moon, star, cloud once. Track the draw count separately from the number of distinct designs."
+    ]
+  },
+  {
+    "id": "G5-5.1-P-02",
+    "parent": null,
+    "unit": "7.1",
+    "type": "open",
+    "prompt": [
+      "舞台每次測試兩盞燈。甲閃爍的概率為 0.1，乙為 0.2。測試之間獨立。情境一用兩個獨立的均勻數判斷。情境二共用同一個均勻數，各燈在該數小於自身概率時閃爍。重複 10000 輪，每輪在兩燈首次同時閃爍時停止。比較包含最後一次和只算之前各次的平均測試數。只知道兩個概率，能否安排測試時數？",
+      "Two stage lamps flicker with probabilities 0.1 and 0.2 per test. Tests are independent over time. In scenario one use two independent uniforms. In scenario two use one common uniform, with each lamp flickering below its own threshold. Run 10000 rounds per scenario, each stopping at the first simultaneous flicker. Compare mean test counts including and excluding the last test. Do the two probabilities alone determine the hours to schedule?"
+    ],
+    "hint": [
+      "先在單位正方形或數線上標出兩燈同時閃爍的範圍。",
+      "Mark the joint event on a unit square or number line before simulating."
+    ]
+  },
+  {
+    "id": "G5-5.1-P-03",
+    "parent": null,
+    "unit": "7.5",
+    "type": "practice",
+    "prompt": [
+      "壁畫佔 6 米乘 4 米牆板的一角。從左下角起量，塗色範圍為 $x,y\\ge0$ 且 $(x/6)^2+(y/4)^2\\le1$。寫演算法，在整塊板均勻撒點，以 200、2000、20000 個點估面積及 $\\pi$。把座標縮放後解釋公式。只數壓在線上的點會有甚麼問題？",
+      "A mural fills a corner of a 6 m by 4 m panel. From the lower left the painted region has $x,y\\ge0$ and $(x/6)^2+(y/4)^2\\le1$. Write an algorithm to sample the whole panel uniformly. Estimate the area and $\\pi$ using 200, 2000 and 20000 points. Explain the formula by rescaling. What goes wrong if you count only points exactly on the curve?"
+    ],
+    "hint": [
+      "兩軸分別除以板長和板高。比較縮放前後的面積比例。",
+      "Divide the axes by the width and height. Compare area fractions before and after scaling."
+    ]
+  },
+  {
+    "id": "G5-5.1-P-04",
+    "parent": null,
+    "unit": "7.5",
+    "type": "practice",
+    "prompt": [
+      "舞台布景在 $1\\le x\\le4$ 且 $0\\le y\\le2\\sqrt{x}$ 的地方貼布。座標數值以米計。畫出包住整塊布的最小軸向矩形，寫命中條件。用 200、2000、20000 點比較命中比例法和隨機直條平均高度法。估算所需平方米數，另用手算檢查。",
+      "Fabric covers $1\\le x\\le4$ and $0\\le y\\le2\\sqrt{x}$ in metre coordinates. Draw the smallest enclosing axis-aligned rectangle and state the hit condition. At 200, 2000 and 20000 samples compare counting hits with averaging the heights of random vertical strips. Estimate square metres and check by hand."
+    ],
+    "hint": [
+      "高度是上界減下界。只抽橫座標時，平均高度還要乘甚麼？",
+      "Height is the upper value minus the lower one. What factor converts mean height into area?"
+    ]
+  },
+  {
+    "id": "G5-5.1-P-05",
+    "parent": null,
+    "unit": "7.5",
+    "type": "open",
+    "prompt": [
+      "地貼設計稿有 $y=x^2$ 及 $y=12-x$，座標數值以米計。甲的陰影在第一象限且同時低於兩線，乙在第一象限內由 $0\\le x\\le3$ 兩線之間。畫兩圖，標交點和邊界，分別寫命中條件。各用 20000 個點估面積，再切直條算精確值。兩區合起來能否拼成一個三角形？若委託人只說「兩線圍起」，還要問甚麼？",
+      "A floor film design shows $y=x^2$ and $y=12-x$ in metre coordinates. A shades the first quadrant below both graphs. B shades the first quadrant between the graphs for $0\\le x\\le3$. Draw both, label intersections and boundaries and write hit tests. Estimate each area with 20000 points and check exactly by vertical strips. Can the regions form a triangle together? What must you clarify if the brief says only “enclosed by the curves”?"
+    ],
+    "hint": [
+      "先解交點，再沿 x 軸逐段確認上界和下界。分界線本身沒有面積。",
+      "Locate intersections and trace the upper and lower limits along x. A boundary line has zero area."
+    ]
+  },
+  {
+    "id": "G5-5.1-P-06",
+    "parent": null,
+    "unit": "7.5",
+    "type": "practice",
+    "prompt": [
+      "展覽燈罩用八分之一橢球的實心樣件校準容量。以分米計，$x,y,z\\ge0$ 且 $(x/6)^2+(y/4)^2+(z/3)^2\\le1$。設計三維均勻撒點法，估體積和相同體積的升數。用 200、2000、20000 點試算，再由單位球體積 $4\\pi/3$ 核對。為甚麼不能把整個底面每點都當成有正高度？",
+      "A solid calibration piece for a display shade occupies one octant of an ellipsoid. In decimetres $x,y,z\\ge0$ and $(x/6)^2+(y/4)^2+(z/3)^2\\le1$. Design a three-dimensional uniform sampler to estimate volume and its equivalent in litres. Try 200, 2000 and 20000 points. Check using unit ball volume $4\\pi/3$. Why can some base points have no positive height?"
+    ],
+    "hint": [
+      "把三個軸各自縮成單位長。開平方前先檢查投影位置。",
+      "Scale the three axes separately. Check the projected point before taking a square root."
+    ]
+  },
+  {
+    "id": "G5-5.1-P-07",
+    "parent": null,
+    "unit": "7.5",
+    "type": "comprehensive",
+    "prompt": [
+      "模型工場要估算兩個曲面夾住的整個內腔體積。座標數值以厘米計，下界 $z=x^2+5y^2$，上界 $z=18-x^2-3y^2$，橫向可正可負。先求投影範圍，畫切面。甲在最小軸向包圍盒均勻抽點，乙在同一底面矩形抽點並平均非負高度。用相同橫向點作配對比較，每批 3000 點，共 40 批，種子 5200 至 5239。每點順序抽三個均勻數。用幾何或積分核對，按每批絕對誤差不超過 3 立方厘米的次數選法，同分選均方根誤差較小者。交雙語短論文、程式、逐批表和圖，說明能否保證每批合格。",
+      "A workshop needs the entire cavity between $z=x^2+5y^2$ below and $z=18-x^2-3y^2$ above in centimetre coordinates. Both horizontal coordinates may have either sign. Find the projection and draw a section. A samples the tight axis-aligned box uniformly. B samples its base rectangle and averages nonnegative height. Pair the horizontal draws, with 3000 points in each of 40 batches using seeds 5200 through 5239. Draw three uniforms per point in order. Check by geometry or integration. Choose the method with more batches within 3 cubic centimetres of the target, breaking ties by lower root mean square error. Submit a bilingual short paper, code, batch table and plots. Can every batch be guaranteed to pass?"
+    ],
+    "hint": [
+      "先令上界等於下界。底面矩形內若上界更低，應記多少高度？保留每批的兩個估值。",
+      "Equate the surfaces first. What height belongs to a base point with its upper surface below the lower one? Save both estimates in each batch."
+    ]
+  }
+]

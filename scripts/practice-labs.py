@@ -74,6 +74,20 @@ def build(uid, unit, heading, title, write_lesson):
         doc.cells.append(nb.v4.new_code_cell(text.strip(), id=key))
 
     write_lesson(md, code)
+    # Keep the independent task usable after extracting the notebook by itself.
+    if uid.startswith('G5-5.'):
+        section = uid.split('-')[1]
+        bank = ROOT / 'src/data/practice' / f'G-{section}.json'
+        rows = json.loads(bank.read_text(encoding='utf-8'))
+        task = [row for row in rows if row['id'] == uid or row['id'].startswith(uid+'-')]
+        assert task and task[0]['id'] == uid and task[0]['unit'] == unit
+        index = next(i for i, c in enumerate(doc.cells) if c.id == 'trial-work')
+        content = ['### 獨立練習 · Independent task　'+uid]
+        for row in task:
+            if row['id'] != uid:
+                content.append('**'+row['id']+'**')
+            content.extend(row['prompt'])
+        doc.cells.insert(index, nb.v4.new_markdown_cell('\n\n'.join(content), id='full-task'))
     ids = {c.id for c in doc.cells}
     assert len(ids) == len(doc.cells)
     assert {'intro', 'inputs', 'plot-work', 'trial-work', 'report', 'source'} <= ids
@@ -3128,7 +3142,463 @@ def trace_edge(samples, checks):
 
 
 
+def lastbadge(md, code):
+    md("intro", "書籤盒有六張卡。你已有藍款，想再抽到橙款。只剩四次機會，你會把每次抽出的藍卡放回嗎？",
+       "A box holds six bookmarks. You have blue and need orange. With four chances left, would you put back each blue card?")
+    md("hook", "先用紙片試一輪。兩種規則各寫一個最倒霉的抽取次序。最後一抽也要算。",
+       "Try a paper round. Write a worst-case sequence under each rule and count the final draw.",
+       "## 1　手上只有四張券 · Four vouchers")
+    code('prediction','''my_guess = ""''')
+    md("explore", "rare 是橙卡數，可填 1 至 6 的整數。先試 1，再試 3、5。列表中的 1 代表橙，0 代表藍。下列抽法每輪重設盒子，pop 會移走抽中的一張。",
+       "Use an integer from 1 to 6 for rare, the orange count. Try 1, then 3 and 5. The list uses 1 for orange and 0 for blue. Reset the box each round. pop removes the selected card.",
+       "## 2　保留還是移走？ · Keep or remove?")
+    code('inputs','''rare = 1
+if type(rare) is not int or not 1 <= rare <= 6:
+    raise ValueError("橙卡數須為 1 至 6 的整數。Use an integer from 1 to 6.")
+from random import Random
+cards = [1]*rare + [0]*(6-rare)
+def play(rng, replace):
+    bag = cards.copy()
+    n = 0
+    while True:
+        n += 1
+        j = rng.randrange(len(bag))
+        result = bag[j] if replace else bag.pop(j)
+        if result == 1:
+            return n
+print(cards)''')
+    md("theory", "第 k 抽後仍然要等，表示頭 k 張全藍。用 2000 輪中超過 k 抽的比例估算。k 為零時人人仍要等。",
+       "Still waiting after k draws means all first k cards were blue. Estimate the fraction needing more than k draws from 2000 rounds. Everyone is waiting at zero.",
+       "## 3　尚未抽到的比例 · Fraction still waiting")
+    code('model','''def simulate(replace):
+    rng = Random(81)
+    counts = [play(rng,replace) for _ in range(2000)]
+    return [sum(n>k for n in counts)/len(counts) for k in range(7)]
+kept = simulate(True)
+removed = simulate(False)
+print(kept)
+print(removed)''')
+    md("proof", "每次放回，抽到藍色的機會維持在 $(6-r)/6$，其中 $r$ 是橙卡數。移走藍卡後，分子與分母各少一，最多只能連抽 $6-r$ 張藍卡。用這個界限檢查模擬。",
+       "With replacement the blue probability stays at $(6-r)/6$, where $r$ counts orange cards. Removing a blue card reduces numerator and denominator by one. At most $6-r$ blue cards can be drawn consecutively. Check this bound.",
+       "## 4　何時必定結束？ · A certain end")
+    code('check','''exact = [((6-rare)/6)**k for k in range(7)]
+assert removed[7-rare] == 0
+print(7-rare, round(exact[4],6))''')
+    md("example", "先看第 4 抽的豎線，再把橙卡改成 5 張。從輸出核對第 4 和第 6 抽的比例。哪種抽法的零可用卡數證明？哪種只是這次沒有觀察到？",
+       "Read the vertical at draw 4, then set rare to 5. Check the printed fractions at draws 4 and 6. Which zero follows from card counts and which reflects a limited sample?",
+       "## 5　預留幾張券？ · Plan the supply")
+    code('plot-work','''fig,ax = plt.subplots(figsize=(7.4,3.7),dpi=125,layout="constrained")
+ax.plot(kept,'o-',color=ink,label='Replace')
+ax.plot(removed,'s--',color=accent,label='Remove')
+ax.axvline(4,color='0.45',ls=':')
+ax.set(xlabel='Draws used',ylabel='Fraction still waiting',ylim=(-.04,1.05),xticks=range(7))
+ax.legend(frameon=False)
+plt.show()
+plt.close(fig)''')
+    md("exercise", "回到三款印章。現在開始時一款也沒有。用 set 保存見過的圖案，重複圖案只佔一格。改寫停止條件，實測兩種規則。",
+       "Return to the three stamps, starting with no designs. A set records each design once. Change the stopping rule and test both policies.",
+       "## 6　從一款到三款 · Collect all three")
+    code('trial-work','''stamps = list("AAAAABBBCC")
+def collect_all(rng, replace):
+    seen = set()
+    pass''')
+    fit_report(md, code, "G5-5.1-P-01", "5.1", "交實物試驗步驟、種子、兩個平均數和離散程度。用卡數或反例解釋九張券的判斷。",
+               "Submit the physical protocol, seeds, both means and measures of spread. Justify the nine-voucher decision with counts or a counterexample.")
+
+
+def cutheight(md, code):
+    md("intro", "把三角形紙片放在單位正方形內。你可以檢查一點是否在紙上，也可以只量一條直線覆蓋了多少。",
+       "Put a triangular sheet inside a unit square. You can check whether a point lands on it or measure how much of a vertical line it covers.")
+    md("hook", "紙片在 $0\\le y\\le 1-x$，底和高各為 1。先寫出真實面積，猜哪種方法每批的波動較小。",
+       "The sheet covers $0\\le y\\le1-x$ inside the square. Its base and height are both one. Write the true area and predict which method varies less.",
+       "## 1　落點還是長度？ · Points or lengths?")
+    code('prediction','''my_guess = ""''')
+    md("explore", "size 是每批的點數。試 60、15、600。每一對數先取橫座標，再取縱座標。第二種算法沿用同一個橫座標。",
+       "Set size to 60, 15 and 600 points per batch. Draw x before y in each pair. Give both methods the same x.",
+       "## 2　同一個橫座標 · Match horizontal draws")
+    code('inputs','''size = 60
+if type(size) is not int or size < 1:
+    raise ValueError("每批最少一點。Use a positive integer batch size.")
+from random import Random
+def batch(seed):
+    rng = Random(seed)
+    hits = 0
+    total = 0
+    for _ in range(size):
+        x,y = rng.random(),rng.random()
+        hits += y <= 1-x
+        total += 1-x
+    return hits/size,total/size
+print(batch(11))''')
+    md("theory", "True 在加法中算 1。逐批把命中比例與平均長度減去真值。平均誤差可能正負抵消，先取絕對值就可比較典型偏離。",
+       "True adds one. Subtract the target from each hit fraction and mean length. Signed errors may cancel. Take absolute values before averaging to compare typical misses.",
+       "## 3　把誤差排成對 · Pair the errors")
+    code('model','''results = [batch(seed) for seed in range(11,35)]
+err_a = [a-0.5 for a,b in results]
+err_b = [b-0.5 for a,b in results]
+def mae(errors):
+    return sum(abs(e) for e in errors)/len(errors)
+print(mae(err_a),mae(err_b))''')
+    md("proof", "固定 $x$，縱座標均勻時的命中機會恰為 $1-x$。例如 $x=0.7$，十個等距小格的中心有三個符合。直接量長度便省去縱向抽樣的波動。",
+       "For fixed $x$, a uniform vertical draw hits with probability $1-x$. At $x=0.7$ three of ten equally spaced bin centres qualify. Measuring length removes the extra variability from drawing y.",
+       "## 4　固定一條直線 · Hold x fixed")
+    code('check','''centres = [(j+0.5)/10 for j in range(10)]
+assert sum(y<=1-0.7 for y in centres) == 3
+print(len(results),sum(abs(b)<abs(a) for a,b in zip(err_a,err_b)))''')
+    md("example", "線段把同一批的兩個誤差連起來。挑一批兩者一正一負的例子，再找一批命中法較接近零的例子。若找不到，記下樣本限制。",
+       "Segments connect errors within a batch. Look for opposite signs and for a batch where hits are closer to zero. Record the sample limitation if either is absent.",
+       "## 5　哪批較接近零？ · Closer to zero")
+    code('plot-work','''fig,ax = plt.subplots(figsize=(7.4,3.7),dpi=125,layout="constrained")
+for k,(a,b) in enumerate(zip(err_a,err_b),1):
+    ax.plot([k,k],[a,b],color='0.75',lw=1.2)
+ax.axhline(0,color='0.45',ls=':')
+ax.scatter(range(1,25),err_a,color=ink,label='Hit',s=28)
+ax.scatter(range(1,25),err_b,color=accent,marker='s',label='Length',s=20)
+ax.set(xlabel='Batch',ylabel='Estimate minus area')
+ax.margins(y=0.28)
+ax.legend(frameon=False,ncol=2,loc='upper right')
+plt.show()
+plt.close(fig)''')
+    md("exercise", "換成兩曲面夾住的立體。先畫中心截線，定出底面範圍。按原題次序抽三個數，兩法仍共用橫向座標。",
+       "Move to the solid between surfaces. Draw a central section, find the base bounds and use three draws in the specified order with shared base coordinates.",
+       "## 6　推廣到內腔 · Extend to a cavity")
+    code('trial-work','''seeds = range(5200,5240)
+def cavity_trial(seed, n=3000):
+    pass''')
+    fit_report(md, code, "G5-5.1-P-07", "5.1", "交截面圖、手算基準、逐批表與選法。說明合格次數能否保證下一批合格。",
+               "Supply a section, exact reference, batch table and decision. Can pass counts guarantee the next batch?")
+
+
+def lampcycle(md, code):
+    md("intro", "操場八盞燈圍成一圈。由第 0 盞開始，每拍跳過固定距離。要讓每盞都亮過才回到起點，是否一定要逐盞走？",
+       "Eight lamps form a circle. Start at zero and advance by the same step each beat. Must we move one at a time to visit every lamp before returning?")
+    md("hook", "先在紙上寫出每次前進兩格的頭五個位置。把起點寫在第 0 拍。",
+       "Predict the first five positions for a step of two. Include the starting position at beat zero.",
+       "## 1　在紙上走一圈 · Walk on paper")
+    code('prediction','''my_guess = ""''')
+    md("explore", "jump 先取 2，再改為 1、4。百分號在 Python 取除法的餘數，位置 8 就返回 0。",
+       "Try jumps of 2, 1 and 4. The Python percent sign gives the remainder after division. Position 8 wraps to 0.",
+       "## 2　跨過第七盞 · Wrap around")
+    code('inputs','''jump = 2
+route = [0]
+for beat in range(8):
+    route.append((route[-1]+jump)%8)
+print(route)''')
+    md("theory", "list.index 找出值首次出現的位置。把起點暫時拿走，才不會在第 0 拍就宣布回到起點。",
+       "list.index locates the first occurrence. Temporarily skip the start to avoid reporting a return on beat zero.",
+       "## 3　找到回程 · Locate a return")
+    code('model','''period = 1 + route[1:].index(0)
+print(period,len(set(route)))''')
+    md("proof", "每拍前進 j 格，走 k 拍後共走 kj 格。首次回到原位的條件是 kj 首次為 8 的正倍數。",
+       "Each step covers j positions, giving kj after k beats. A first return occurs at the first positive multiple of 8 reached by kj.",
+       "## 4　走了多少格？ · Total distance")
+    code('check','''assert period*jump%8 == 0
+assert all(k*jump%8 != 0 for k in range(1,period))
+print(period*jump)''')
+    md("example", "圈出首次回來的一拍。說出圖上從未亮起的燈號。",
+       "Mark the first return and name any lamps that never light.",
+       "## 5　讀出週期 · Read the period")
+    code('plot-work','''fig,ax = plt.subplots(figsize=(7.4,3.7),dpi=125,layout="constrained")
+ax.scatter(range(9),route,s=60,color=ink)
+ax.axvline(period,ls='--',color=accent,label='First return')
+ax.set(xlabel='Beat',ylabel='Lamp number',xticks=range(9),yticks=range(8),xlim=(-.4,8.4))
+ax.legend(frameon=False,loc='upper left',bbox_to_anchor=(1,1))
+plt.show()
+plt.close(fig)''')
+    md("exercise", "換成三排舞台燈。每一步先乘再加，重複位置未必是起點。記錄每個位置第一次出現的拍數。",
+       "Move to the three stage rows. Multiply before adding. The first repeated position need not be the start. Record the first beat for every position.",
+       "## 6　換一種移動規則 · Change the rule")
+    code('trial-work','''rows = [(5,3,8,2),(1,9,10,4),(13,7,16,5)]
+def trace_row(a,b,c,s,beats):
+    pass''')
+    fit_report(md, code, "G5-5.2-P-02", "5.2", "交三張表及首兩次除法，標明首次重複的兩個拍數。",
+               "Submit three tables and the first two divisions. Mark both beats for the first repeat.")
+
+
+def pickcue(md, code):
+    md("intro", "排練時，鼓聲和鈴聲出現的目標比例為三比二。節目單交稿時，導演會逐個數。",
+       "Drums and bells should occur in a three-to-two ratio. The director will count every cue in the final programme.")
+    md("hook", "每次抽五張卡中的一張再放回，五次一定有三次鼓聲嗎？寫一個可能的次序。",
+       "Draw with replacement from five cards. Must five draws include three drums? Write one possible order.",
+       "## 1　預期與承諾 · Expectation and promise")
+    code('prediction','''my_guess = ""''')
+    md("explore", "shows 是提示次數。試 20、10、50。randrange(5) 抽出 0 至 4，首三個號碼代表鼓。",
+       "Try 20, 10 and 50 cues. randrange(5) gives 0 through 4. The first three tickets indicate drums.",
+       "## 2　獨立抽取 · Draw independently")
+    code('inputs','''shows = 20
+if type(shows) is not int or shows < 5 or shows % 5:
+    raise ValueError("總數須為 5 的正倍數。Use a positive multiple of five.")
+from random import Random
+rng = Random(31)
+free = [int(rng.randrange(5)<3) for _ in range(shows)]
+print(free)''')
+    md("theory", "另一做法先定額再洗牌。shuffle 改動原列表。為了比較中段能否停演，逐步計算累積的鼓聲數。",
+       "Alternatively fill a quota before shuffling. shuffle changes the list in place. Compute cumulative drum counts to study early stopping.",
+       "## 3　先定數量 · Fix the counts")
+    code('model','''quota = [1,1,1,0,0]*(shows//5)
+Random(31).shuffle(quota)
+def running(row):
+    return [sum(row[:k]) for k in range(len(row)+1)]
+print(sum(free),sum(quota))''')
+    md("proof", "洗牌只改次序，每個 1 仍在表中。若之前的鼓聲比預期多，剩下的配額會較少，所以下一抽會受之前結果影響。",
+       "Shuffling only changes order. Each 1 remains in the list. Extra early drums leave fewer drum tickets, so future draws depend on the past.",
+       "## 4　數量守恆 · Preserve the count")
+    code('check','''assert 5*sum(quota) == 3*shows
+print(shows-sum(quota))''')
+    md("example", "比較半場和全場兩條線到斜虛線的距離。抽籤版剛巧達標能否作為保證？",
+       "Compare the distances from the dashed target halfway and at the end. Does one exact independent run guarantee a quota?",
+       "## 5　若提早停演 · An early stop")
+    code('plot-work','''fig,ax = plt.subplots(figsize=(7.4,3.7),dpi=125,layout="constrained")
+ax.plot(running(free),color=ink,lw=2,label='Independent')
+ax.plot(running(quota),color=accent,lw=2,marker='.',label='Quota')
+ax.plot([0,shows],[0,3*shows/5],ls='--',color='0.4',label='Target')
+ax.set(xlabel='Cues played',ylabel='Drum count')
+ax.legend(frameon=False)
+plt.show()
+plt.close(fig)''')
+    md("exercise", "換成五個音效，畫出每個類別獲分配的抽籤範圍。測試每個分界兩側，再比較兩種抽法和連續重複。",
+       "Assign ticket intervals to five sounds. Test both sides of every boundary and compare quotas, independent draws and adjacent repetitions.",
+       "## 6　五個音效 · Five sounds")
+    code('trial-work','''weights = [18,24,27,20,11]
+def cue_list(seed, fixed):
+    pass''')
+    fit_report(md, code, "G5-5.2-J-04", "5.2", "按題目交十個種子的表、圖和短論文。說明驗收規則改變時的選擇。",
+               "Report ten seeds, a plot and a short paper. Explain how the acceptance rule changes your choice.")
+
+
+def skytrace(md, code):
+    md("intro", "三節直播中，每節畫面失去訊號的機會都是一半。若中斷後常常連着再斷一次，後備頻道要多開多久？",
+       "Each of three broadcasts has a one-half outage chance. If outages tend to persist, how long might a backup channel be needed?")
+    md("hook", "用 1 表示中斷，0 表示正常。寫出三節中至少有兩節相連中斷的所有序列。",
+       "Write 1 for down and 0 for up. List all three-slot paths with at least two consecutive outages.",
+       "## 1　先列路徑 · List paths")
+    code('prediction','''my_guess = ""''')
+    md("explore", "stay 是四張票中代表「保持」的張數。試 3、1、2。product 列出每個位置放 0 或 1 的全部做法。",
+       "The variable stay counts how many of four tickets keep the previous state. Try 3, 1 and 2. product lists every way to place 0 or 1 in the slots.",
+       "## 2　改變延續機會 · Vary persistence")
+    code('inputs','''stay = 3
+if type(stay) is not int or not 0 <= stay <= 4:
+    raise ValueError("保持票數須為 0 至 4 的整數。Use an integer from 0 to 4.")
+from itertools import product
+paths = list(product([0,1], repeat=3))
+def chance(path):
+    p = 0.5
+    for a,b in zip(path,path[1:]):
+        p *= stay/4 if a==b else (4-stay)/4
+    return p
+weights = [chance(path) for path in paths]
+print(weights)''')
+    md("theory", "每條路徑乘上沿途的條件概率。若一條路有兩對相連中斷，也只計它一次。any 在至少一次符合時傳回 True。",
+       "Multiply conditional probabilities along the path. A path with two adjacent outage pairs still counts once. any returns True if at least one pair qualifies.",
+       "## 3　由路徑到事件 · Combine paths")
+    code('model','''def has_pair(path):
+    return any(a==b==1 for a,b in zip(path,path[1:]))
+risk = sum(chance(path) for path in paths if has_pair(path))
+print(risk)''')
+    md("proof", "把每個 0 和 1 對調，保持與轉換的次數不變。每條路和反轉狀態的那一條等可能，所以每節失訊的總機會仍為一半。",
+       "Exchange every 0 and 1. Counts of stays and switches are unchanged. Each path and its complement have equal weight, leaving a one-half outage probability in each slot.",
+       "## 4　互補配對 · Complementary paths")
+    code('check','''assert sum(weights)==1
+margins = [sum(chance(p) for p in paths if p[k]) for k in range(3)]
+print(margins)''')
+    md("example", "深色柱代表有相鄰失訊。先指出有哪些柱要加起來，再比較三個設定。",
+       "Dark bars contain consecutive outages. Identify the bars to sum before comparing settings.",
+       "## 5　讀加權圖 · Read weighted paths")
+    code('plot-work','''fig,ax = plt.subplots(figsize=(7.4,3.7),dpi=125,layout="constrained")
+labels = [''.join(map(str,p)) for p in paths]
+ax.bar(labels,weights,color=[ink if has_pair(p) else accent for p in paths])
+ax.set(xlabel='Path (1 = down)',ylabel='Probability',ylim=(0,max(.32,max(weights)*1.1)))
+ax.set_title(f'Consecutive outage risk = {risk:.3f}',fontsize=12)
+plt.show()
+plt.close(fig)''')
+    md("exercise", "改成天文營的六晚，事件也改成至少連續三晚失訊。分開寫事件判斷和路徑生成，再做模擬與列舉。",
+       "Extend to six nights at camp and require at least three consecutive outages. Separate event detection from path generation. Simulate and enumerate.",
+       "## 6　天文營的六晚 · Six nights at camp")
+    code('trial-work','''def has_three(nights):
+    pass
+def camp(seed, repeats=4800):
+    pass''')
+    fit_report(md, code, "G5-5.3-P-01", "5.3", "交兩種模式的估值和列舉核對。記下亂數種子，解釋何時需要後備設備。",
+               "Submit estimates and enumeration checks for both models, the seed and a backup recommendation.")
+
+
+def pressclock(md, code):
+    md("intro", "學生先取號，再領書。每個步驟獨立花一至幾分鐘，每種整數時間等可能。兩步合計仍然等可能嗎？",
+       "A pupil takes a ticket and collects a book. Each independent step takes a uniform integer number of minutes. Are all totals equally likely?")
+    md("hook", "若每步最多三分鐘，兩分鐘和四分鐘各有多少種走法？先列出有次序的數對。",
+       "With a three-minute maximum per step, how many routes take two and four minutes? List ordered pairs first.",
+       "## 1　分拆總時間 · Split a total")
+    code('prediction','''my_guess = ""''')
+    md("explore", "choices 是每段可用的時間數，試 3、2、5。外層先選取號時間，內層列出同一取號時間下所有領書時間。",
+       "Try 3, 2 and 5 choices per step. The outer loop fixes ticket time. The inner loop lists all collection times for that ticket time.",
+       "## 2　排時間表 · Make the grid")
+    code('inputs','''choices = 3
+if type(choices) is not int or choices < 1:
+    raise ValueError("時間選項須為正整數。Use a positive integer.")
+times = range(1,choices+1)
+pairs = [(a,b) for a in times for b in times]
+totals = [a+b for a,b in pairs]
+print(pairs)''')
+    md("theory", "每個數對機會相同，某總時間的機會就是符合的格數除以總格數。另模擬 120 人，逐人抽兩次，再看比例。",
+       "Pairs are equally likely. Divide matching cells by all cells for each total. Simulate 120 visitors with two draws each and compare proportions.",
+       "## 3　理論和樣本 · Theory and sample")
+    code('model','''from random import Random
+rng = Random(91)
+observed = [rng.choice(times)+rng.choice(times) for _ in range(120)]
+values = list(range(2,2*choices+1))
+counts = [totals.count(t) for t in values]
+freq = [observed.count(t) for t in values]
+print(counts)
+print(freq)''')
+    md("proof", "每個時間 a 配上 $m+1-a$，前後翻轉令總和 t 變成 $2(m+1)-t$。每對都有唯一的鏡像，所以理論圖左右對稱。",
+       "Replace each time a by $m+1-a$. The sum t becomes $2(m+1)-t$. Each pair has one mirror partner, so theoretical counts are symmetric.",
+       "## 4　翻轉數對 · Mirror the grid")
+    code('check','''assert counts==counts[::-1]
+assert sum(freq)==120
+print(sum(totals)/len(totals))''')
+    md("example", "圓點是所有可能數對的比例，柱是這次模擬的比例。哪一個總時間偏離最多？",
+       "Dots use all possible pairs. Bars use this simulation. Which total shows the largest difference?",
+       "## 5　次數如何比較？ · Compare frequencies")
+    code('plot-work','''fig,ax = plt.subplots(figsize=(7.4,3.7),dpi=125,layout="constrained")
+ax.bar(values,[v/120 for v in freq],color=accent,label='120 visits')
+ax.plot(values,[n/len(pairs) for n in counts],'o-',color=ink,label='All pairs')
+ax.set(xlabel='Total time (min)',ylabel='Proportion',xticks=values)
+ax.legend(frameon=False)
+plt.show()
+plt.close(fig)''')
+    md("exercise", "校刊有製版及印刷兩步。每份保存兩次抽取，才可以從紀錄重算總工時。",
+       "For the school paper, keep setup and printing times separately for each job so a partner can reconstruct the total.",
+       "## 6　校刊排程 · Schedule jobs")
+    code('trial-work','''durations = [1,2,3,4]
+def press_jobs(seed,n=80):
+    pass''')
+    fit_report(md, code, "G5-5.3-P-03", "5.3", "交每份時間、分布、總工時及平均數。說明怎樣核對期望值。",
+               "Report times by job, distribution, total and mean. Explain how to check the expectation.")
+
+
+def emptyshelf(md, code):
+    md("intro", "書展攤位每天中午發售限量明信片。收市時剛好賣完，是否等於有人空手而回？",
+       "A book fair sells limited postcards at noon. Does a zero closing stock mean someone went away empty-handed?")
+    md("hook", "開門時有四張，若今天剛好四人各買一張，明天又有一人來，你會把流失記在哪一天？",
+       "Open with four cards. Four people buy one each today. One more comes tomorrow. Which day might record a missed sale?",
+       "## 1　哪天有人落空？ · Which day loses a sale?")
+    code('prediction','''my_guess = ""''')
+    md("explore", "batch 是第 1 和 3 日早上的收貨量。試 4、2、7。中午先按需求售賣，剩餘需求即時流失。",
+       "Set each delivery on mornings 1 and 3 to 4, 2 or 7. Sell at noon. Unmet demand is lost immediately.",
+       "## 2　先收貨再賣 · Receive before selling")
+    code('inputs','''batch = 4
+if type(batch) is not int or batch < 0:
+    raise ValueError("收貨量須為非負整數。Use a nonnegative integer.")
+delivery = [batch,0,batch,0]
+demand = [4,1,2,2]
+stock = 0
+ledger = []
+for incoming,need in zip(delivery,demand):
+    stock += incoming
+    sold = min(stock,need)
+    stock -= sold
+    ledger.append((sold,need-sold,stock))
+print(ledger)''')
+    md("theory", "每列依次是銷量、流失、結餘。逐日分開數兩種情況。條件成立算 1，否則算 0。",
+       "Each row lists sales, misses and closing stock. Count two events separately across days. A true condition counts as one.",
+       "## 3　兩個指標 · Two indicators")
+    code('model','''empty = sum(left==0 for sold,lost,left in ledger)
+miss = sum(lost>0 for sold,lost,left in ledger)
+print(empty,miss)''')
+    md("proof", "從零起步，每一張收回來的明信片最後都已售出或仍在架上。每一張需求也必定已滿足或已流失。兩個守恆式可以一齊查。",
+       "Starting from zero, every delivery is either sold or still on the shelf. Every request is either filled or lost. Check both balances.",
+       "## 4　庫存和需求守恆 · Two balances")
+    code('check','''sales = sum(row[0] for row in ledger)
+losses = sum(row[1] for row in ledger)
+assert sales+stock == sum(delivery)
+assert sales+losses == sum(demand)
+print(sales,losses,stock)''')
+    md("example", "上方圓點記結餘，柱記流失。找出圓點貼着零線而沒有柱的一天。若沒有，說明是哪個設定。",
+       "Dots show remaining cards and bars show missed sales. Look for a zero dot without a bar and note which settings have no such day.",
+       "## 5　找一個反例 · Find a counterexample")
+    code('plot-work','''fig,ax = plt.subplots(figsize=(7.4,3.7),dpi=125,layout="constrained")
+days = range(1,5)
+ax.bar(days,[r[1] for r in ledger],width=.46,color=accent,label='Lost sales')
+ax.plot(days,[r[2] for r in ledger],'o--',color=ink,label='Closing stock')
+ax.set(xlabel='Day',ylabel='Postcards',xticks=days,ylim=(-.35,1.3*max(4,max(max(r[1:]) for r in ledger))))
+ax.legend(frameon=False,ncol=2,loc='upper right')
+plt.show()
+plt.close(fig)''')
+    md("exercise", "改用襟章材料包，加入每次收貨和每晚存貨的費用。把每日需求獨立存成輸入，方便換表。",
+       "Switch to badge kits. Charge for each delivery and each night of storage. Keep demand as an input that can be replaced.",
+       "## 6　八日印務室 · Eight days in print")
+    code('trial-work','''requests = [3,5,2,1,2,1,6,4]
+def print_room(requests):
+    pass''')
+    fit_report(md, code, "G5-5.4-P-01", "5.4", "交逐日明細、兩種日數、流失總量和日均費用。指出抽取需求的步驟。",
+               "Report daily rows, both day counts, total losses and daily mean cost. Identify where demand would be drawn.")
+
+
+def deliverydays(md, code):
+    md("intro", "校刊外送有快、中、慢三種時間。從十張舊單做一盒籤，抽出的號碼怎樣代表天數？",
+       "The school journal has fast, medium and slow deliveries. With ten simulated old orders as tickets, how should a number become a delivery time?")
+    md("hook", "把十張籤由 0 編到 9。若頭三張代表一天，3 號籤算哪一組？",
+       "Number ten tickets from 0 to 9. If the first three mean one day, which group contains ticket 3?",
+       "## 1　邊界歸誰？ · Who owns the boundary?")
+    code('prediction','''my_guess = ""''')
+    md("explore", "fast 是一天送到的單數，試 3、1、5。三天送到固定有兩單，餘下是兩天。累計張數是下一組的起點。",
+       "Try 3, 1 and 5 fast one-day orders. Two orders always take three days. The rest take two. Cumulative counts mark the next group’s start.",
+       "## 2　累計張數 · Cumulative counts")
+    code('inputs','''fast = 3
+if type(fast) is not int or not 1 <= fast <= 7:
+    raise ValueError("三組都要有籤。Use an integer from 1 to 7 so each group has tickets.")
+def days(ticket):
+    if ticket < fast:
+        return 1
+    if ticket < 8:
+        return 2
+    return 3
+lookup = [days(t) for t in range(10)]
+print(lookup)''')
+    md("theory", "每抽後放回，下一張仍有十個等可能號碼。每個天數佔的格數除以十就是機會。",
+       "After replacement, each draw still has ten equally likely ticket numbers. Count a duration’s slots and divide by ten for its probability.",
+       "## 3　放回再抽 · Replace and repeat")
+    code('model','''from random import Random
+rng = Random(114)
+sample = [days(rng.randrange(10)) for _ in range(100)]
+actual = [sample.count(k) for k in [1,2,3]]
+expected = [10*lookup.count(k) for k in [1,2,3]]
+print(actual,expected)''')
+    md("proof", "每張籤只佔一格，把所有格的天數相加再除以十，等於以各組張數加權的平均。特別核對每個分界兩側。",
+       "Every ticket occupies one slot. The mean across slots equals the mean weighted by group counts. Check both sides of every cut.",
+       "## 4　逐格檢查 · Audit every slot")
+    code('check','''assert [days(t) for t in (fast-1,fast,7,8,9)] == [1,2,2,3,3]
+assert sum(lookup)==fast+2*(8-fast)+3*2
+print(sum(lookup)/10,sum(sample)/100)''')
+    md("example", "比較深色圓點與柱頂。改動一天到貨的張數時，哪個理論次數維持不變？",
+       "Compare dark dots with the bar tops. Which expected count stays fixed as the number of fast tickets changes?",
+       "## 5　送達分布 · Delivery distribution")
+    code('plot-work','''fig,ax = plt.subplots(figsize=(7.4,3.7),dpi=125,layout="constrained")
+ax.bar([1,2,3],actual,width=.55,color=accent,label='100 draws')
+ax.scatter([1,2,3],expected,color=ink,label='Expected',s=75,zorder=3)
+ax.set(xlabel='Lead time (days)',ylabel='Orders',xticks=[1,2,3],ylim=(0,95))
+ax.legend(frameon=False,ncol=2)
+plt.show()
+plt.close(fig)''')
+    md("exercise", "改用 120 張單的六種天數。先造完整對照表，再寫抽籤程式。留意 0 和 1 起算的差異。",
+       "Use six durations for the 120 orders. Make a complete lookup table before coding the draws. Distinguish zero-based and one-based numbering.",
+       "## 6　換一批訂單 · A new set of orders")
+    code('trial-work','''orders = [24,36,30,18,9,3]
+def receipt_time(ticket):
+    pass''')
+    fit_report(md, code, "G5-5.4-P-03", "5.4", "交分界測試、模擬與期望次數及平均天數。解釋抽樣誤差。",
+               "Submit boundary checks, simulated and expected counts and mean days. Explain sampling variation.")
+
+
 LABS = {
+    "G5-5.3-P-01": ("7.2", "相同機會，連續失訊也一樣嗎？", "Same chance, same runs of outages?", skytrace),
+    "G5-5.3-P-03": ("7.2", "兩道工序，哪些總時間最常見？", "Which two-stage times occur most often?", pressclock),
+    "G5-5.4-P-01": ("7.4", "空架就一定有人買不到嗎？", "Does an empty shelf mean a lost sale?", emptyshelf),
+    "G5-5.4-P-03": ("7.4", "一張籤代表幾天？", "How long does one ticket mean?", deliverydays),
+    "G5-5.1-P-01": ("7.1", "抽到新款要等多久？", "How long until a new design appears?", lastbadge),
+    "G5-5.1-P-07": ("7.5", "多抽一個座標，估值會更準嗎？", "Does sampling another coordinate improve accuracy?", cutheight),
+    "G5-5.2-P-02": ("7.2", "舞台燈何時走回原位？", "When do the lights return?", lampcycle),
+    "G5-5.2-J-04": ("7.2", "抽籤可否保證場次？", "Can a draw guarantee a quota?", pickcue),
     "G5-4.3-P-03": ("6.3", "格距改了，規律會變嗎？", "Do unequal gaps change the rule?", tilegap),
     "G5-4.3-P-09": ("6.3", "最後一筆該刪掉嗎？", "Should the last reading go?", rackend),
     "G5-4.4-P-01": ("6.3", "三個亮度都正，途中會變負嗎？", "Can positive readings hide a negative dip?", lightjoin),

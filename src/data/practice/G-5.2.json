@@ -1,0 +1,212 @@
+[
+  {
+    "id": "G5-5.2-P-01",
+    "parent": null,
+    "unit": "7.2",
+    "type": "practice",
+    "prompt": [
+      "印刷室用數字挑選圖樣。以種子作第 0 項，每次把 w 位的數平方，在左邊補零至 2w 位，取正中 w 位作下一項。列出各組指定數目的新項，保留開頭所有零和首兩步的平方。第 0 項另列，不算入新項數。",
+      "A print studio uses numbers to select patterns. The seed is term 0. Square each w-digit number, pad on the left to 2w digits and keep the central w digits for the next term. Give the requested new terms in each run with leading zeros and the first two padded squares. List term 0 separately and exclude it from the output count."
+    ],
+    "hint": [
+      "把長紙條分成左、中、右三塊。每輪兩旁剪掉相同位數，保留中段。",
+      "Divide a paper strip into left, centre and right. Trim equal numbers of digits at both ends on every turn."
+    ]
+  },
+  {
+    "id": "G5-5.2-P-01-a",
+    "parent": "G5-5.2-P-01",
+    "unit": "7.2",
+    "type": "practice",
+    "prompt": [
+      "甲組用 1149，w 為 4，取 10 項。",
+      "For A start at 1149 with w equal to 4. Make 10 updates."
+    ],
+    "hint": [
+      "數字縮短時仍要補滿八位才取中間。",
+      "Even a small square needs eight places before clipping."
+    ]
+  },
+  {
+    "id": "G5-5.2-P-01-b",
+    "parent": "G5-5.2-P-01",
+    "unit": "7.2",
+    "type": "practice",
+    "prompt": [
+      "乙組用 673487，w 為 6，取 20 項。",
+      "For B start at 673487 with w equal to 6. Make 20 updates."
+    ],
+    "hint": [
+      "把平方寫成十二位數，先在第 3、9 位之後畫線。",
+      "Write twelve places and mark the cuts after positions 3 and 9."
+    ]
+  },
+  {
+    "id": "G5-5.2-P-01-c",
+    "parent": "G5-5.2-P-01",
+    "unit": "7.2",
+    "type": "practice",
+    "prompt": [
+      "丙組用 1171，w 為 4，取 15 項。",
+      "For C start at 1171 with w equal to 4. Make 15 updates."
+    ],
+    "hint": [
+      "有重複時繼續寫完所需的項數。",
+      "Continue to the target count even after a repetition."
+    ]
+  },
+  {
+    "id": "G5-5.2-P-01-d",
+    "parent": "G5-5.2-P-01",
+    "unit": "7.2",
+    "type": "practice",
+    "prompt": [
+      "比較三組。把種子也放入核對表，找第一個重複值和它兩次出現的項號，求循環長度。若在指定範圍內未見重複，說明可否由此斷定以後不會重複。以十次內變成全零為「快速退化」，逐組判斷。",
+      "Compare the three runs. Include the seed when looking for the first repeated value. Give both indices and the cycle length, or discuss what a run with no observed repeat tells you about later values. For each run decide whether it collapses rapidly, meaning it reaches all zeros within ten updates."
+    ],
+    "hint": [
+      "若相同輸入一定給相同輸出，從同一個數出發兩次，後面的紙條會怎樣？",
+      "If equal inputs give equal outputs, what follows when you start twice from the same number?"
+    ]
+  },
+  {
+    "id": "G5-5.2-P-02",
+    "parent": null,
+    "unit": "7.2",
+    "type": "practice",
+    "prompt": [
+      "舞台燈排有 c 個位置，由 0 編到 c 減 1。從第 0 拍位置 s 出發，每拍把現在的位置乘 a 再加 b，除以 c 的餘數就是下一個位置。按各組 (a,b,c,s) 列出指定拍數的新位置，另寫首兩次除法。起點另列。",
+      "A stage has c lights numbered 0 through c minus 1. Start at s on beat 0. On each beat multiply the current position by a, add b and take the remainder on division by c. For each tuple (a,b,c,s) list the requested new positions and show the first two divisions. Record the start separately."
+    ],
+    "hint": [
+      "可把除法寫成「總數等於整圈數乘 c 加餘數」。",
+      "Write the total as a whole number of circuits times c plus the remainder."
+    ]
+  },
+  {
+    "id": "G5-5.2-P-02-a",
+    "parent": "G5-5.2-P-02",
+    "unit": "7.2",
+    "type": "practice",
+    "prompt": [
+      "甲排用 (5,3,8,2)，走 10 拍。",
+      "Use (5,3,8,2) for row A and run 10 beats."
+    ],
+    "hint": [
+      "餘數必須在 0 至 7 之間。",
+      "Keep every remainder in the range 0 to 7."
+    ]
+  },
+  {
+    "id": "G5-5.2-P-02-b",
+    "parent": "G5-5.2-P-02",
+    "unit": "7.2",
+    "type": "practice",
+    "prompt": [
+      "乙排用 (1,9,10,4)，走 15 拍。",
+      "Use (1,9,10,4) for row B and run 15 beats."
+    ],
+    "hint": [
+      "在圓圈標出 0 至 9，找較短的等效走法。",
+      "Draw 0 through 9 on a circle and look for a shorter equivalent move."
+    ]
+  },
+  {
+    "id": "G5-5.2-P-02-c",
+    "parent": "G5-5.2-P-02",
+    "unit": "7.2",
+    "type": "practice",
+    "prompt": [
+      "丙排用 (13,7,16,5)，走 20 拍。",
+      "Use (13,7,16,5) for row C and run 20 beats."
+    ],
+    "hint": [
+      "下一拍的乘數要作用在剛求得的餘數上。",
+      "Apply the multiplier to the remainder you just found."
+    ]
+  },
+  {
+    "id": "G5-5.2-P-02-d",
+    "parent": "G5-5.2-P-02",
+    "unit": "7.2",
+    "type": "practice",
+    "prompt": [
+      "三排各在哪一拍首次回到已見的位置？從第 0 拍起指出兩個相同位置的拍號、循環長度，以及每圈有沒有遺漏燈號。若每燈亮的次數相同，可否推斷相鄰兩拍互相獨立？",
+      "When does each row first revisit a position? Count from beat 0 and give the two matching beats, cycle length and any positions missing per cycle. If each light appears equally often, can you infer that adjacent beats are independent?"
+    ],
+    "hint": [
+      "圈出第一次重複的燈號。試遮住下一格，只看當前燈號能否算出它。",
+      "Circle the first repeated position. Cover the next entry and see whether the current one determines it."
+    ]
+  },
+  {
+    "id": "G5-5.2-J-01",
+    "parent": null,
+    "unit": "7.2",
+    "type": "comprehensive",
+    "prompt": [
+      "科學日有三個攤位。用等可能的 0 至 9 數字卡，每抽後放回混勻。每次試驗順序抽三張。甲、乙、丙攤分別在數字小於 2、5、8 時借一套工具。手算 146、258、037、981、415 五組。用程式模擬 10 批，每批 1,000 組，比較各自抽卡和共用首張兩種模型。兩套工具夠不夠？用短缺率不超過 5% 作準，估計平均借量及短缺率，再以列舉核對。另做兩個小實驗。重抽至甲首次借用或滿五抽，估計平均抽數及失敗率。把每個數字 d 放在刻度 d+0.5，以三張卡作 x、y、z。估計邊長 10 cm 正方形內 x+y≤10 的面積，以及同一底面在 0≤z<5 cm 的體積。與幾何值比較，試把 ≤ 改為 <。交代起始種子、抽取順序、批次波動與建議。交可重跑檔案、圖表和中英文短論文。",
+      "At a science fair draw three equally likely digits from 0 to 9 in sequence, replacing and mixing after each draw. Stalls A, B and C each borrow one kit if their respective digit is below 2, 5 or 8. Work through 146, 258, 037, 981 and 415 by hand. Simulate ten batches of 1,000 triples. Compare separate draws with sharing the first digit across stalls. Are two kits enough for a shortage rate of at most 5%? Estimate mean borrowing and shortage, then check by enumeration. Try two further experiments. Draw until A first borrows or five draws elapse. Estimate the mean number of draws and failure rate. Place each digit d at d+0.5 on a scale. Using the three draws as x, y and z, estimate the area where x+y≤10 in a square of side 10 cm and the volume over that base with 0≤z<5 cm. Compare with geometry and try < in place of ≤. Report the seed, draw order, batch variation and recommendation. Submit a reproducible file, a chart and a short paper in Chinese and English."
+    ],
+    "hint": [
+      "先把一行分成三格，借用寫 1，否則寫 0。抽到第五張時要分清剛成功或仍未成功。畫出哪些格心壓在斜邊上。",
+      "Give each stall one cell in a row. Enter 1 for borrowing and 0 otherwise. On draw five distinguish a last success from no success. Mark the cell centres on the diagonal."
+    ]
+  },
+  {
+    "id": "G5-5.2-J-02",
+    "parent": null,
+    "unit": "7.2",
+    "type": "comprehensive",
+    "prompt": [
+      "燈籠動畫以數字 0 至 9 選圖。編程產生三條各 120 項的序列。A 用 Python 的 Random(5202) 依次取 randrange(10)。B 從 4 起每次加 3 取除以 10 的餘數。C 從 1149 起用四位平方取中法，保留四位作下一輪輸入，只輸出個位。B、C 都先更新才記錄。寫一篇短報告，列出每個數字的次數、相鄰及相隔十步的相等對數。以每次獨立等可能為基準。再測兩個用途。把首尾相接以外的連續數字每兩個一組，不重疊，估計十乘十方格中 i+j<10 的格數，i 和 j 從 0 起。另用全部 120 項模擬空隊起步，每拍數字小於 5 就無人到，否則來兩人，隨後最多服務一人。比較最長及最後的隊長，以至少五個其他種子重跑 A。哪些規律會影響用途？交可重跑檔案、圖表和中英文短論文。",
+      "Lantern animations select images using digits 0 to 9. Program three runs of 120 digits each. For A call randrange(10) repeatedly on Python’s Random(5202). For B start at 4 and add 3 modulo 10. For C start at 1149, square and keep the middle four digits after padding to eight places, carrying all four into the next step but outputting only the units digit. Update B and C before recording. Write a short report with digit counts and numbers of equal pairs one and ten steps apart. Use independent uniform draws as the benchmark. Test two applications. Group consecutive digits into disjoint pairs without wrapping to estimate the count of cells with i+j<10 in a ten by ten grid indexed from zero. Also use all 120 digits for a queue starting empty. Each beat brings nobody for a digit below 5 and two people otherwise, followed by service for up to one person. Compare maximum and final queue lengths after service. Rerun A with at least five other seeds. Which patterns matter for these uses? Submit a reproducible file, a chart and a short paper in Chinese and English."
+    ],
+    "hint": [
+      "先寫 12 項。相隔十步的配對由第 1 和第 11 項開始。估格數時則先用第 1 和第 2 項。",
+      "Write twelve entries first. The first pair ten steps apart uses entries 1 and 11. The grid estimate starts with entries 1 and 2."
+    ]
+  },
+  {
+    "id": "G5-5.2-J-03",
+    "parent": null,
+    "unit": "7.2",
+    "type": "comprehensive",
+    "prompt": [
+      "道具車有 2 至 9 米的刻度。整數試車只許嚴格在 2 與 9 之間停車，但另一張工單把兩端都算入。寫一個可輸入整數 m、n、項數 N 及整數種子 Y（100000<Y<999999）的程式。令 D 為 2 的 31 次方。每次先把 Y 換成 13Y+17 除以 D 的餘數。比較 m+⌊(n−m+1)Y/D⌋ 與你為嚴格內點寫的公式。⌊ ⌋ 表示向下取整。另讓車在實數 a 至 b 間停下，兩端可達。用 m=2、n=9、a=2、b=9、Y=341267、N=6000 測試，列首六步及整數頻數，另試 Y=0 和 D−1 作映射輸入。每個整數真正等可能嗎？用 D=16 枚舉所有映射輸入，再提出修訂和無內點的處理方法。交可重跑檔案、圖表和中英文短論文。",
+      "A prop trolley runs along marks 2 to 9 metres. One order allows only integer stops strictly between 2 and 9. Another includes both ends. Write a program accepting integers m and n, count N and an integer seed Y with 100000<Y<999999. Let D be 2 raised to power 31. Before each output replace Y by the remainder of 13Y+17 divided by D. Compare m+⌊(n−m+1)Y/D⌋ with your rule for the strict order. The brackets round down. Also produce real coordinates from a to b allowing both ends. Test m=2, n=9, a=2, b=9, Y=341267 and N=6000. Give the first six steps and integer frequencies. Test 0 and D−1 separately as inputs to the mapping. Are the integers truly equally likely? Enumerate all mapping inputs with D=16, propose a correction and handle a range without interior integers. Submit a reproducible file, a chart and a short paper in Chinese and English."
+    ],
+    "hint": [
+      "先數兩張工單各有幾個可用位置，圈起最小的一個。把一排小格分給這些位置，看能否平分。",
+      "Count the allowed stops on each order and circle the smallest. Divide a row of cells among the stops and check for equal shares."
+    ]
+  },
+  {
+    "id": "G5-5.2-J-04",
+    "parent": null,
+    "unit": "7.2",
+    "type": "comprehensive",
+    "prompt": [
+      "排演有 1,000 個音效提示。音效 1 至 5 的目標比例依次為 18%、24%、27%、20%、11%。設計兩個程式。一個每次獨立按比例抽，另一個保證全場恰好達標但次序隨機。說明從甚麼區間抽取、如何歸類及如何檢查分界兩側。用種子 5204 分別演示，列出前十次、五個次數和相同音效連續出現的相鄰對數。換九個種子比較波動。若合約按全場次數驗收，你會交哪一版？若即興演出可隨時中止，結論如何？交可重跑檔案、圖表和中英文短論文。",
+      "A rehearsal needs 1,000 cues. Target shares of clips 1 to 5 are 18%, 24%, 27%, 20% and 11%. Program one independent draw per cue and a second method with exact show totals in random order. Specify the sampling interval, classification and tests on both sides of each boundary. Start each demonstration with seed 5204. Report the first ten clips, five counts and number of equal adjacent pairs. Compare variation over nine more seeds. Recommend a version for a contract on full-show counts and discuss an improvised show that can stop early. Submit a reproducible file, a chart and a short paper in Chinese and English."
+    ],
+    "hint": [
+      "在數線上逐段接起五個長度。比較每次放回一張票和先備好整場票再洗勻。",
+      "Join five lengths end to end on a number line. Compare replacing a ticket each time with mixing a complete set of show tickets."
+    ]
+  },
+  {
+    "id": "G5-5.2-J-05",
+    "parent": null,
+    "unit": "7.5",
+    "type": "comprehensive",
+    "prompt": [
+      "把五項幾何試驗寫成同一個程式或試算表。數字均按指定單位代入。A 校園壁畫在第一象限滿足 (x/6)²+(y/4)²≤1，另由面積估算圓周率。B 舞台布景在 1≤x≤4、0≤y≤2√x。C 第一象限地貼在 0≤x≤12、0≤y≤min(x²,12−x)，另比較 0≤x≤3 兩線之間的部分。A 至 C 以米計。D 展覽燈罩是 (x/6)²+(y/4)²+(z/3)²≤1 的非負八分體，長度以分米計。E 模型內腔在 x²+5y²≤z≤18−x²−3y²，x、y 可正可負，以厘米計。每項畫出包圍框，先均勻撒點數命中，再只抽底部座標、取平均厚度乘底的大小。每項用相同底部點配對比較，做 10 批各 2,000 點，報告種子、估值、單位、批次波動及獨立檢查。哪一項最怕把範圍看錯？交可重跑檔案、圖表和中英文短論文。",
+      "Build one program or spreadsheet for five geometry trials. Use numerical coordinates in the stated units. A is a first-quadrant mural with (x/6)²+(y/4)²≤1. Also estimate pi from its area. B is stage scenery with 1≤x≤4 and 0≤y≤2√x. C is first-quadrant floor film with 0≤x≤12 and 0≤y≤min(x²,12−x). Also compare the region between the curves for 0≤x≤3. A to C use metres. D is the nonnegative octant of a shade with (x/6)²+(y/4)²+(z/3)²≤1 in decimetres. E is a cavity with x²+5y²≤z≤18−x²−3y² in centimetres. Allow both signs for x and y. Draw each enclosing frame. First sample uniformly throughout and count hits. Then average thickness at sampled base coordinates and multiply by base size. Pair methods on the same base points, running ten batches of 2,000 points per case. Report seeds, estimates, units, variation between batches and independent checks. Where might misreading a domain matter most? Submit a reproducible file, a chart and a short paper in Chinese and English."
+    ],
+    "hint": [
+      "從上界減下界，看看哪些位置的厚度才是正的。平面圖形的底可以是一條線段。",
+      "Subtract lower from upper and find where thickness is positive. For a plane figure the base may be a line segment."
+    ]
+  }
+]
