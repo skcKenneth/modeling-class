@@ -1,0 +1,240 @@
+[
+  {
+    "id": "G5-5.5-P-01",
+    "parent": null,
+    "unit": "7.4",
+    "type": "practice",
+    "prompt": [
+      "科展的模型船維修台有兩組模擬紀錄。到達間距分界為 1、3、5、7、9 分鐘，各組次數 10、30、40、20。維修時間分界為 1、2、3、4、5 分鐘，各組 20、40、30、10 次。畫兩張累積圖。時間下限配概率零，前三組中點配各組累積比例，時間上限配一。寫出每段從均勻數 u 反查分鐘的直線式。用每個概率區間的中點比較反查值和相鄰時間節點的平均。",
+      "A model boat repair desk at the science fair has two simulated records. Arrival gaps have boundaries 1, 3, 5, 7, 9 minutes and counts 10, 30, 40, 20. Repair times have boundaries 1, 2, 3, 4, 5 minutes and counts 20, 40, 30, 10. Plot both cumulative series. Pair the lower time limit with zero, the first three class midpoints with their cumulative proportions and the upper limit with one. Write the inverse line for minutes from uniform u in each interval. Compare each probability midpoint prediction with the mean of the two time knots."
+    ],
+    "hint": [
+      "先累加次數再除以總數。從縱軸的一個概率出發，橫移到折線，再向下讀分鐘。",
+      "Accumulate counts before dividing by the total. Move across from a probability on the vertical axis to the line, then down to read minutes."
+    ]
+  },
+  {
+    "id": "G5-5.5-P-02",
+    "parent": null,
+    "unit": "7.4",
+    "type": "open",
+    "prompt": [
+      "重用第 1 題兩套模擬節點。間距的概率及分鐘依次為 (0,1)、(0.1,2)、(0.4,4)、(0.8,6)、(1,9)，維修為 (0,1)、(0.2,1.5)、(0.6,2.5)、(0.9,3.5)、(1,5)。各用一條平滑二次式擬合，兩端固定，中間三點的誤差平方和最小。和分段直線比較，包括最大絕對誤差、中點及全段有否倒退。哪個適合保留原節點？",
+      "Reuse two sets of simulated probability and minute knots. Gaps use (0,1), (0.1,2), (0.4,4), (0.8,6), (1,9). Repairs use (0,1), (0.2,1.5), (0.6,2.5), (0.9,3.5), (1,5). Fit one smooth quadratic to each with fixed ends and least squared error at the three interior knots. Compare with straight segments for maximum absolute error, midpoints and any reversal throughout the interval. Which preserves the knots?"
+    ],
+    "hint": [
+      "把兩端連線加上 $a u(1-u)$。先把誤差寫成 a 的一次式，再配方。",
+      "Add $a u(1-u)$ to the line through the ends. Write errors as linear functions of a and complete a square."
+    ]
+  },
+  {
+    "id": "G5-5.5-P-03",
+    "parent": null,
+    "unit": "7.4",
+    "type": "practice",
+    "prompt": [
+      "七艘模型船在第 0、1、2、3、6、8、9 分鐘送到維修台，模擬維修需 5、4、3、2、5、2、3 分鐘。單台、無限等位、先到先修，同時先完成再收新船。修改逐船算法以記錄每次到達後仍在等的船數。求最長隊伍、平均及最長等候，並用隊長乘時段長度核對總等候。",
+      "Seven model boats reach one repair desk at minutes 0, 1, 2, 3, 6, 8, 9 with simulated durations 5, 4, 3, 2, 5, 2, 3. Use unlimited waiting space and arrival order. Process completions before tied arrivals. Modify a boat-by-boat algorithm to count the queue after each arrival. Find peak queue, mean and maximum wait. Check total wait using queue length times duration."
+    ],
+    "hint": [
+      "記下每艘的開始時刻，現在已經開始的船不用再等。",
+      "Keep each start time. A boat that has started no longer waits."
+    ]
+  },
+  {
+    "id": "G5-5.5-P-04",
+    "parent": null,
+    "unit": "7.4",
+    "type": "open",
+    "prompt": [
+      "沿用單維修台模擬，到達分鐘 (0,1,2,3,6,8,9)，維修分鐘 (5,4,3,2,5,2,3)。現只可等兩艘，台上另可修一艘。無位就轉往別處。與只等一艘及無限等位比較。寫算法，標明拒收對象、獲接待者的平均和最長等待及最後完成時刻。為何只看平均等候可能誤導？",
+      "For one desk reuse simulated arrivals (0,1,2,3,6,8,9) and repairs (5,4,3,2,5,2,3) in minutes. Two boats can wait in addition to one being repaired. Divert any with no space. Compare with one waiting space and unlimited space. Give an algorithm, identify diverted boats, mean and maximum waits among accepted boats and last finish. Why can mean wait alone mislead?"
+    ],
+    "hint": [
+      "先讓到時的船開始維修，才數還在排隊的船。拒收的船不佔服務時間。",
+      "Start any due jobs before counting the remaining queue. Diverted boats use no desk time."
+    ]
+  },
+  {
+    "id": "G5-5.5-P-05",
+    "parent": null,
+    "unit": "7.4",
+    "type": "open",
+    "prompt": [
+      "加設第二個維修台，共用一隊，先到先修。若兩台都空閒先用甲，若同時可用也先用甲。模擬間距為 1 至 9 分鐘的等機會整數，維修需 1 至 5 分鐘的等機會整數，各次獨立。寫抽籤及分派算法。用指定壓力序列手試，到達 (0,1,2,3,6,8,9)、維修 (5,4,3,2,5,2,3)，比較單台與雙台的等待、逗留及閒置。",
+      "Add a second repair desk sharing one line in arrival order. Choose A whenever both are idle or first become free together. Simulated gaps are uniform integers 1 through 9 minutes. Repairs take independent uniform integers 1 through 5. Write sampling and assignment rules. Trace a fixed stress case with arrivals (0,1,2,3,6,8,9) and repairs (5,4,3,2,5,2,3). Compare waits, stays and idle capacity with one desk."
+    ],
+    "hint": [
+      "保存兩個下一次可用時刻。先查現在空閒的台，沒有才比較未來時刻。",
+      "Keep two next-free times. Check currently idle desks before comparing future times."
+    ]
+  },
+  {
+    "id": "G5-5.5-P-06",
+    "parent": null,
+    "unit": "7.4",
+    "type": "open",
+    "prompt": [
+      "班際棒球打三局，每隊每局三出局，打滿雙方，和局保留。每位打者有 20 次模擬紀錄，六位數依次為一、二、三壘打、全壘打、保送、觸身球次數，餘下出局。海豚九棒依次為 421121、320211、331021、412110、221211、520010、411120、311111、312010。飛燕為 521110、431011、311121、222110、411211、321011、421010、311120、411011。建立可重複抽籤的基本模型，保送及觸身暫計出局。再加入這兩項、盜壘及雙殺，交代跑者移動和換局。用一次滿壘及一次兩出局情況檢查。",
+      "An interclass baseball game lasts three full innings per side with three outs per half. Keep draws. Each batter has 20 simulated appearances. Digits count singles, doubles, triples, homers, walks and hit batters in order. All other cases are outs. Dolphins bat in order 421121, 320211, 331021, 412110, 221211, 520010, 411120, 311111, 312010. Swallows use 521110, 431011, 311121, 222110, 411211, 321011, 421010, 311120, 411011.Design a repeatable basic sampler counting walks and hit batters as outs. Then include them, steals and double plays. Specify base movement and inning changes. Test loaded bases and a two-out case."
+    ],
+    "hint": [
+      "以三格表示壘上有人與否。一次安打令所有人前進相同壘數。先考慮第三個出局是否發生在打者完成前。",
+      "Track three occupied or vacant bases. On a hit advance everyone equally. Check whether a third out can precede a completed appearance."
+    ]
+  },
+  {
+    "id": "G5-5.5-J-01",
+    "parent": null,
+    "unit": "7.4",
+    "type": "comprehensive",
+    "prompt": [
+      "為科展模型船維修台寫程式。比較一台、兩台及三種抽樣方式。等機會整數間距 1 至 9、維修 1 至 5 分鐘為基準。另用第 1、2 題的反向折線及二次式。每種做六批，每批 100 艘，由開門至最後修好，首艘也要抽間距。使用同組隨機數。報告等候及逗留的平均和最長、閒置百分比、峰值隊長及批次波動。把折線間距縮到六成再試。若要求平均等候不超過一分鐘，何時值得加台？提交程式、圖表及論文。",
+      "Program the fair's model boat repair desk. Compare one and two desks under three sampling methods. Use uniform integer gaps 1 to 9 and repair times 1 to 5 minutes as baseline. Also use the inverse segments and quadratics of Problems 1 and 2. Run six batches of 100 boats each from opening through the last finish, drawing the first gap too. Share random numbers. Report mean and maximum wait and stay, idle percentage, peak queue and batch variation. Repeat with segmented gaps reduced to 60%. For a mean wait target of at most one minute, when should a desk be added? Submit code, charts and a paper."
+    ],
+    "hint": [
+      "先用第 5 題手算表查分派。先累加間距，再用開始時刻減到達時刻算等待。",
+      "Check assignment against Problem 5. Accumulate gaps first. Subtract arrival from start for waiting time."
+    ]
+  },
+  {
+    "id": "G5-5.5-J-02",
+    "parent": null,
+    "unit": "7.4",
+    "type": "comprehensive",
+    "prompt": [
+      "為第 6 題的海豚和飛燕編寫三局班際賽程式，打滿兩方，和局保留。每位打者有 20 次模擬紀錄，六位數依次為一、二、三壘打、全壘打、保送、觸身球次數，餘下出局。海豚九棒依次為 421121、320211、331021、412110、221211、520010、411120、311111、312010。飛燕為 521110、431011、311121、222110、411211、321011、421010、311120、411011。基本模型把保送及觸身計出局，擴充模型容許強迫進壘。一壘有人且二壘空時，打擊前以 20% 機會盜壘，成功率 70%。一般出局時若一壘有人且不足兩出局，有 25% 機會雙殺。用配對抽籤重播 2000 場，比較得分、勝和負及不確定性。交逐次記錄、程式與論文。",
+      "Code a three-inning interclass game for the Dolphins and Swallows of Problem 6. Play both sides fully and keep draws. Each batter has 20 simulated appearances. Digits count singles, doubles, triples, homers, walks and hit batters in order. All other cases are outs. Dolphins bat in order 421121, 320211, 331021, 412110, 221211, 520010, 411120, 311111, 312010. Swallows use 521110, 431011, 311121, 222110, 411211, 321011, 421010, 311120, 411011.Basic play treats walks and hit batters as outs. Extended play includes forced advances. With first occupied and second empty, try a steal before batting with probability 20%, succeeding 70% of the time. An ordinary out with first occupied and fewer than two outs has a 25% chance of a double play. Replay 2000 paired games. Compare scores, outcomes and uncertainty. Submit a trace, code and paper."
+    ],
+    "hint": [
+      "按場、隊、局和輪次共用抽籤，兩個模型打者次序未必相同。每半局清空跑者，打序延續。",
+      "Match draws by game, team, inning and turn. Batters may diverge. Clear runners each half but continue the lineup."
+    ]
+  },
+  {
+    "id": "G5-5.5-J-03",
+    "parent": null,
+    "unit": "7.4",
+    "type": "comprehensive",
+    "prompt": [
+      "選校園模型城的十字路口。甲乙兩路各一條直行車道。每周期 24 秒，甲先綠 g 秒，全紅 2 秒，乙綠 20−g 秒，再全紅 2 秒。模擬紀錄為（與前車到達間距，通過需時），單位秒，第一筆由零起算。甲 (3,2) (7,3) (4,2) (5,2) (8,3) (4,2) (6,3) (3,2) (7,3) (5,2)，乙 (6,2) (9,2) (5,3) (8,2) (11,3) (7,2) (8,2) (5,3) (10,2) (7,2)。設計觀察表，在紙上重播並記下到達和通過時刻。比較整對抽與分開抽，各做 500 次。只接收首 120 秒內的車，之後清隊。每輛須可在綠燈結束前或恰好結束時通過。比較 g=8、10、12，盡量減少較慢一路的平均等候。報告峰值、尾部、未清車數和限制，交程式與論文。",
+      "Use the crossroads in a school model town with one through lane per approach. A has g seconds of green, then two all red. B has 20−g seconds of green, then two all red in a 24-second cycle. Simulated pairs give gap since the previous arrival and time to clear in seconds. Measure the first gap from zero. A (3,2) (7,3) (4,2) (5,2) (8,3) (4,2) (6,3) (3,2) (7,3) (5,2), B (6,2) (9,2) (5,3) (8,2) (11,3) (7,2) (8,2) (5,3) (10,2) (7,2). Design an observation sheet. Replay and record arrival and clearance times on paper. Compare resampling intact pairs and separate columns over 500 runs each. Admit arrivals strictly before 120 seconds and drain afterwards. A vehicle must finish by the end of green. Compare g=8, 10, 12, minimising the larger approach mean wait. Report queue peaks, tails, unfinished counts and limitations. Submit code and a paper."
+    ],
+    "hint": [
+      "先在時間線畫出兩次綠燈。逐車比較到達和前車離開時刻，再檢查餘下綠燈能否容納整次通過。",
+      "Draw two greens on a timeline. For each car compare arrival and previous departure. Check whether the remaining green can fit the entire crossing."
+    ]
+  },
+  {
+    "id": "G5-5.5-J-04",
+    "parent": null,
+    "unit": "7.4",
+    "type": "comprehensive",
+    "prompt": [
+      "學校按活動種類預租 S 部繪圖平板，無論使用與否每部付 p 點。當日需求 x 若超過 S，每部不足另租付 10 點。模擬需求以 1–10、11–20、直至 91–100 分十組，各組內整數等可能。美術日次數為 2、2、3、5、12、15、30、18、10、3，科技日為 1、3、4、7、13、24、28、11、7、2。為四個情境逐步縮小搜尋範圍，找出期望日費最低的整數 S。再把各組的全部需求設為該組上限，以確切期望費用比較預租建議。交程式、表、圖及論文。",
+      "A school prebooks S drawing tablets by activity type, paying p credits per tablet even if unused. If demand x exceeds S, rent each additional unit for 10 credits. Simulated demand falls in ten groups 1–10, 11–20 through 91–100 with equally likely integers within a group. Art-day counts are 2, 2, 3, 5, 12, 15, 30, 18, 10, 3. Tech-day counts are 1, 3, 4, 7, 13, 24, 28, 11, 7, 2. Narrow the search in four scenarios to minimise expected daily cost over integer S. Then use exact expected costs to compare the recommendations when all demand in each group is set to its upper end. Submit code, tables, a chart and a paper."
+    ],
+    "hint": [
+      "同一批需求交給每個 S 計費。再比較多租一部時，必付的租金和有機會省下的臨租費。",
+      "Evaluate every S on the same demands. Compare the certain extra payment for one more booking with the possible emergency saving."
+    ]
+  },
+  {
+    "id": "G5-5.5-J-04-a",
+    "parent": "G5-5.5-J-04",
+    "unit": "7.4",
+    "type": "practice",
+    "prompt": [
+      "美術日每部預租 6 點、臨租 10 點。寫出分段成本及抽取整數需求的做法。依次完成三階段，另算全部整數的期望成本核對。",
+      "On Art days a booking costs 6 credits and emergency rental 10. Give a piecewise cost and integer demand sampler. Perform all three stages and check against expected costs over all integers."
+    ],
+    "hint": [
+      "先按十組次數抽一組，再在該組十個整數中抽一個。",
+      "Draw a group according to its count, then one of its ten integers uniformly."
+    ]
+  },
+  {
+    "id": "G5-5.5-J-04-a.i",
+    "parent": "G5-5.5-J-04-a",
+    "unit": "7.4",
+    "type": "practice",
+    "prompt": [
+      "用 S=10、20、…、90 各做 500 次，列出九個日均成本。平手時取較小者作下一階段中心。",
+      "For S=10, 20, …, 90 run 500 trials each and list nine daily averages. Centre the next stage on the smaller tied winner."
+    ],
+    "hint": [
+      "先用同一列 500 個需求，改動的只有 S。",
+      "Keep one list of 500 demands and change only S."
+    ]
+  },
+  {
+    "id": "G5-5.5-J-04-a.ii",
+    "parent": "G5-5.5-J-04-a",
+    "unit": "7.4",
+    "type": "practice",
+    "prompt": [
+      "在粗搜中心左右各 9 部的範圍，從左端每隔兩部取一值，共十值，各做 1000 次，找新中心。",
+      "Use ten values two apart from nine below to nine above the coarse centre. Run 1000 trials each and find a new centre."
+    ],
+    "hint": [
+      "先核對兩端相差 18。十個點之間只有九個間隔。",
+      "Check the span is 18. Ten points have nine gaps."
+    ]
+  },
+  {
+    "id": "G5-5.5-J-04-a.iii",
+    "parent": "G5-5.5-J-04-a",
+    "unit": "7.4",
+    "type": "open",
+    "prompt": [
+      "新中心上下各三部，每隔一部取一值，共七值，各做 20000 次。報告首選、與相鄰值的差距，再用全分佈確定所有同價最小值。",
+      "Test seven integers within three of the new centre, 20000 draws per value. Report the choice and differences from neighbours. Use the full distribution to find every tied optimum."
+    ],
+    "hint": [
+      "比較 S 和 S+1 的成本差。臨租費在甚麼事件下才減少？",
+      "Consider the change from S to S+1. Which event lowers the emergency payment?"
+    ]
+  },
+  {
+    "id": "G5-5.5-J-04-b",
+    "parent": "G5-5.5-J-04",
+    "unit": "7.4",
+    "type": "open",
+    "prompt": [
+      "美術日改為預租 4 點、臨租 10 點，重做 a 的三階段和確切比較，列明所有同價選擇。",
+      "Repeat all three stages and exact checks of a for Art with booking 4 and emergency rental 10. Identify every tie at the minimum."
+    ],
+    "hint": [
+      "固定美術日抽籤，僅改每部預租費。",
+      "Keep the Art draws fixed and change only the booking charge."
+    ]
+  },
+  {
+    "id": "G5-5.5-J-04-c",
+    "parent": "G5-5.5-J-04",
+    "unit": "7.4",
+    "type": "open",
+    "prompt": [
+      "科技日預租 6 點、臨租 10 點。重做 a 的三階段和確切比較，說明換日對決定有何影響。",
+      "On Tech days booking costs 6 and emergency rental 10. Repeat all three stages and exact checks of a. Explain the effect of the activity change."
+    ],
+    "hint": [
+      "重建科技日的累積表。只改標題會沿用錯誤分佈。",
+      "Rebuild the Tech cumulative table. Changing just a label would reuse the wrong law."
+    ]
+  },
+  {
+    "id": "G5-5.5-J-04-d",
+    "parent": "G5-5.5-J-04",
+    "unit": "7.4",
+    "type": "open",
+    "prompt": [
+      "科技日改為預租 4 點、臨租 10 點。重做三階段，若模擬與確切首選不同，計算選錯的期望代價。",
+      "On Tech days lower booking to 4 and retain emergency rental 10. Repeat all stages. If simulated and exact choices differ, compute the expected cost of the discrepancy."
+    ],
+    "hint": [
+      "在確切成本表用模擬首選的費用減最低費用。",
+      "Look up the simulated winner on the exact cost table and subtract the minimum."
+    ]
+  }
+]

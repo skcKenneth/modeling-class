@@ -3590,7 +3590,116 @@ def receipt_time(ticket):
                "Submit boundary checks, simulated and expected counts and mean days. Explain sampling variation.")
 
 
+def repairline(md, code):
+    md("intro", "科展只有一個充電座，每次只能為一部收音機充電。三位同學先後到場。只記隊伍有多長，能否重算總等候？",
+       "A fair has one charging dock for radios. Three pupils arrive at different times. Can a record of the queue length recover the total waiting time?")
+    md("hook", "三位同學在第 0、1、3 分鐘到場。第一部充電四分鐘。到第三分鐘，有多少人站在隊中？正在充電的不算。",
+       "The arrivals are at minutes 0, 1 and 3. The first radio needs four minutes. How many wait at minute 3? Exclude the radio in service.",
+       "## 1　誰還在等？ · Who is waiting?")
+    code('prediction','''my_guess = ""''')
+    md("explore", "duration 只改第一部的充電時間，試 4、2、6。free 是充電座下次可用時刻。先按到場次序排好，先完成再接待同時到場者。",
+       "Try 4, 2 and 6 minutes for the first radio only. free is the next time the dock becomes available. Use arrival order and complete service before accepting simultaneous arrivals.",
+       "## 2　記下開始時刻 · Record start times")
+    code('inputs','''duration = 4
+if type(duration) is not int or duration <= 0:
+    raise ValueError("請用正整數分鐘。Use positive whole minutes.")
+arrivals = [0,1,3]
+work = [duration,2,1]
+free = 0
+starts = []
+for a,d in zip(arrivals,work):
+    start = max(a,free)
+    starts.append(start)
+    free = start + d
+print(starts)''')
+    md("theory", "從到達 a 至開始 s 之前都算等候。第 t 分鐘開始時，逐人檢查是否已有 $a\\le t<s$。整數時刻之間沒有新事件。",
+       "A pupil waits from arrival a up to start s. At the beginning of minute t, check who satisfies $a\\le t<s$. Nothing changes between integer event times.",
+       "## 3　改按分鐘數人 · Count by minute")
+    code('model','''waits = [s-a for a,s in zip(arrivals,starts)]
+line = [sum(a<=t<s for a,s in zip(arrivals,starts)) for t in range(free)]
+print(waits)
+print(line)''')
+    md("proof", "畫表時一人一行，一分鐘一列。每個等候格代表一人等了一分鐘。按行加是個別等候，按列加是每分鐘的隊長，兩者總和必定相同。",
+       "Make a grid with a row per person and a column per minute. Each marked cell is one person-minute. Row sums are individual waits, column sums are queue lengths. Both count the same cells.",
+       "## 4　兩次數同一批格 · Count twice")
+    code('check','''assert sum(waits) == sum(line)
+print(sum(waits),max(line))''')
+    md("example", "橫軸是時間，縱軸是等候人數。每條長方形柱剛好一分鐘寬。若第二位同學要等到開始充電，哪段時間是他的貢獻？",
+       "Read time horizontally and people vertically. Each rectangle is one minute wide. Trace the interval contributed by the second pupil.",
+       "## 5　讀隊長圖 · Read the queue")
+    code('plot-work','''fig,ax = plt.subplots(figsize=(7.4,3.7),dpi=125,layout="constrained")
+ax.bar(range(free),line,width=1,align='edge',color=accent,edgecolor=ink)
+ax.set(xlabel='Minute',ylabel='People waiting',ylim=(0,2.4),xlim=(0,free),yticks=[0,1,2])
+ax.set_title(f'Total waiting = {sum(line)} person-min',fontsize=12)
+plt.show()
+plt.close(fig)''')
+    md("exercise", "換成七艘模型船。除了每艘的等候，還要記好每次到達處理完畢後隊中有幾艘船。",
+       "Move to seven model boats. Record both individual waits and the number in line immediately after processing each arrival.",
+       "## 6　維修台的紀錄 · Repair desk log")
+    code('trial-work','''times = [0,1,2,3,6,8,9]
+repair = [5,4,3,2,5,2,3]
+def repair_log(times,repair):
+    pass''')
+    fit_report(md, code, "G5-5.5-P-03", "5.5", "交逐船紀錄及隊長圖。依次解釋最高點、圖下面積和平均等候的單位。",
+               "Submit the log and queue graph. Explain the units of its peak, area and mean wait.")
+
+
+def booking(md, code):
+    md("intro", "音樂會預租耳機，每部付固定費，當晚不夠再以每部十點補租。四張等機會需求卡分別寫着 1、2、2、4。",
+       "A concert reserves headphones for a fixed fee per unit. Each extra needed that night costs ten credits. Four equally likely demand cards read 1, 2, 2 and 4.")
+    md("hook", "若預租兩部，哪些卡仍要補租？若多租一部，在哪些情況可以少補一部？",
+       "If we reserve two units, which cards still need extras? When would reserving one more prevent an extra rental?",
+       "## 1　哪一張會受益？ · Which card benefits?")
+    code('prediction','''my_guess = ""''')
+    md("explore", "price 是預租一部的費用，試 5、2、8。若需求較少，補租數為零。先固定預租兩部，逐張卡算一次。",
+       "Try 5, 2 and 8 credits per reservation. If demand is lower, no extras are needed. Start with two reservations and compute each card’s cost.",
+       "## 2　拆開兩筆費用 · Split the bill")
+    code('inputs','''price = 5
+if not 0 < price < 10:
+    raise ValueError("請試 0 與 10 之間的費用。Use a price strictly between 0 and 10.")
+cards = [1,2,2,4]
+def bill(s,x):
+    return price*s + 10*max(0,x-s)
+print([bill(2,x) for x in cards])''')
+    md("theory", "四張卡各佔四分之一，需求 2 在平均中要計兩次。逐一列出預租 0 至 4 部的平均費用，保留全部同價首選。",
+       "Each card has weight one quarter. Demand 2 counts twice. List mean costs for 0 to 4 units and retain every tied minimum.",
+       "## 3　不漏同價選擇 · Keep ties")
+    code('model','''amounts = range(5)
+means = [sum(bill(s,x) for x in cards)/4 for s in amounts]
+winners = [s for s in amounts if means[s]==min(means)]
+print(means)
+print(winners)''')
+    md("proof", "多租一部一定多付預租費。只有 $x>s$ 才省下十點補租費。用這條規則獨立預測相鄰兩個平均費用的差。",
+       "Reserving one more always adds the reservation price. It saves ten credits only when $x>s$. Predict successive mean differences from that rule.",
+       "## 4　多一部的代價 · One extra unit")
+    code('check','''change = [price-10*sum(x>s for x in cards)/4 for s in range(4)]
+assert all(abs(means[s+1]-means[s]-change[s])<1e-9 for s in range(4))
+print(change)''')
+    md("example", "圈出最低點。依次改動預租單價，解釋為甚麼最低點可能留在原位，最低費用卻上升。",
+       "Circle the minimum. Change the reservation price and explain why the location can stay fixed while the minimum cost rises.",
+       "## 5　價錢變了 · Change the price")
+    code('plot-work','''fig,ax = plt.subplots(figsize=(7.4,3.7),dpi=125,layout="constrained")
+ax.plot(amounts,means,'o-',color=ink,lw=2,label='Mean cost')
+ax.scatter(winners,[means[s] for s in winners],facecolors='none',edgecolors=accent,s=210,lw=2,label='Minimum')
+ax.set(xlabel='Reserved units',ylabel='Credits per concert',xticks=list(amounts))
+ax.margins(y=.25)
+ax.legend(frameon=False,loc='upper left',bbox_to_anchor=(1,1))
+plt.show()
+plt.close(fig)''')
+    md("exercise", "轉到繪圖平板。先為每個整數需求分配權重，另寫抽樣方法，最後比較每輪搜尋和完整列舉。",
+       "Move to drawing tablets. Assign weights to every integer demand, write a separate sampler and compare each search with full enumeration.",
+       "## 6　四個活動情境 · Four scenarios")
+    code('trial-work','''art = [2,2,3,5,12,15,30,18,10,3]
+tech = [1,3,4,7,13,24,28,11,7,2]
+def compare_plans(weights,fee,seed):
+    pass''')
+    fit_report(md, code, "G5-5.5-J-04", "5.5", "交三次搜尋範圍、全數比較、並列選擇與分組假設的影響。保留程式、圖與論文。",
+               "Submit three search ranges, the full comparison, ties and the effect of grouping assumptions. Include code, plots and a paper.")
+
+
 LABS = {
+    "G5-5.5-P-03": ("7.4", "隊長圖下的面積量度甚麼？", "What does the area under a queue measure?", repairline),
+    "G5-5.5-J-04": ("7.4", "多租一部值不值得？", "Should we reserve one more device?", booking),
     "G5-5.3-P-01": ("7.2", "相同機會，連續失訊也一樣嗎？", "Same chance, same runs of outages?", skytrace),
     "G5-5.3-P-03": ("7.2", "兩道工序，哪些總時間最常見？", "Which two-stage times occur most often?", pressclock),
     "G5-5.4-P-01": ("7.4", "空架就一定有人買不到嗎？", "Does an empty shelf mean a lost sale?", emptyshelf),
