@@ -1,0 +1,260 @@
+[
+  [
+    "feedback",
+    "10.2",
+    "兩隊會愈幫愈忙嗎？",
+    "Will two teams create more work?",
+    "A′ = 3 + kB　　 B′ = 4 + vA",
+    "k",
+    [
+      0.25,
+      0.5,
+      1
+    ],
+    1,
+    [
+      0.5,
+      0
+    ],
+    [
+      [
+        "兩隊每週各需 3 和 4 小時，再根據對方上一週的工時加上協調時間。工時會一直增加嗎？",
+        "Two teams need 3 and 4 hours each week plus coordination based on the other team’s previous hours. Will their workloads keep rising?"
+      ],
+      [
+        "先按起點。兩隊同時更新。拖動週數 n，看左圖的一步如何對應右圖兩個同週讀數。",
+        "Press Start. Both teams update together. Scrub week n and match each step on the left to two readings at the same week on the right."
+      ],
+      [
+        "A′ 和 B′ 表示下週工時。兩條直線各表示一隊維持原值的條件，交點才令兩隊同時不變。",
+        "A′ and B′ mean next week’s hours. Each line describes one team keeping its value. Their intersection keeps both unchanged."
+      ],
+      [
+        "把 B = 4 + vA 代回第一式，得 (1 − kv)A = 3 + 4k。偏離交點的差每兩週乘 kv。此處 0 < kv < 1。",
+        "Substitute B = 4 + vA to get (1 − kv)A = 3 + 4k. Each deviation is multiplied by kv every two weeks. Here 0 < kv < 1."
+      ],
+      [
+        "取 k = v = 0.5，兩隊由零開始。核對首兩週 (3, 4) 和 (5, 5.5)。為何第一週 B 不是 5.5？",
+        "Choose k = v = 0.5 and start both teams at zero. Check weeks one and two at (3, 4) and (5, 5.5). Why is the first B reading not 5.5?"
+      ],
+      [
+        "在第 12 週固定讀數。改 k 或 A₀ 其中一項。哪一項改變交點？哪一項只改變到達過程？",
+        "Pin week 12 and change just k or A₀. Which moves the intersection and which changes only the path?"
+      ]
+    ]
+  ],
+  [
+    "profit",
+    "10.2",
+    "兩處斜率相等，揀哪一處？",
+    "Two equal slopes. Which output?",
+    "R = pq　　 C = F + q³/3 − 5q² + 30q",
+    "p",
+    [
+      6,
+      9,
+      14
+    ],
+    2,
+    [
+      12
+    ],
+    [
+      [
+        "工場已付場租 F，休工也不退。產量 q 介乎 0 和 10，可連續調節。邊際收入等於邊際成本就一定最好嗎？",
+        "Rent F is already paid, even when idle. Output q is continuous from 0 to 10. Does equal marginal revenue and cost always mean the best outcome?"
+      ],
+      [
+        "拖動任一圖。左圖兩段短線表示當地斜率。看兩線何時平行，再切換右圖的利潤與邊際曲線。",
+        "Drag either graph. The short segments on the left show local slopes. Find where they are parallel. Switch the right plot between profit and marginal values."
+      ],
+      [
+        "利潤 P = R − C 是帶符號的豎直差。導數表示很短區間的斜率。P 的斜率等於邊際收入 MR 減邊際成本 MC。",
+        "Profit P = R − C is a signed vertical gap. The derivative is the limiting slope over short intervals. Profit slope is marginal revenue MR minus marginal cost MC."
+      ],
+      [
+        "對 q 的微小增量展開成本式，除以增量並取極限，得 MC = (q − 5)² + 5。分別檢查兩個交點兩側及兩個端點。",
+        "Expand cost at a small increment, divide the change by the increment and take the limit. Then MC = (q − 5)² + 5. Check both sides of each crossing and both endpoints."
+      ],
+      [
+        "取 p = 14、F = 12。先計 q = 2，再計 q = 8。兩次 MR 都等於 MC。兩次利潤變化方向有甚麼不同？",
+        "With p = 14 and F = 12 try q = 2 and q = 8. Both have MR equal to MC. How does the direction of profit change differ?"
+      ],
+      [
+        "把 p 改成 9。比較右邊交點與休工的利潤。改變已付場租會否移動交點？",
+        "Set p to 9. Compare the right crossing with idling. Would changing prepaid rent move either crossing?"
+      ]
+    ]
+  ],
+  [
+    "flat",
+    "10.2",
+    "平坦的地方一定是谷底嗎？",
+    "Does flatness guarantee a minimum?",
+    "g(x) = xᵐ　　 K = [g(h) + g(−h) − 2g(0)] / h²",
+    "m",
+    [
+      2,
+      3,
+      6
+    ],
+    2,
+    [],
+    [
+      [
+        "鏡頭偏移 x，儀表讀取 g(x)。原點的切線水平。只憑這一點，能判斷兩旁的讀數都更高嗎？",
+        "A lens at offset x produces reading g(x). The tangent at zero is horizontal. Must the readings on both sides be higher?"
+      ],
+      [
+        "把 h 由 1 拖至 0.1，切換次方。比較左右兩點的正負和右圖的 K。很小的讀數可用 CSV 查看。",
+        "Drag h from 1 to 0.1 and switch powers. Compare the signs of the two readings with K on the right. Inspect tiny values in the CSV."
+      ],
+      [
+        "用左右兩段割線量度斜率的變化。將右斜率減去左斜率，再除以 h 就得到 K。",
+        "Use the two secant slopes to measure bending. Subtract the left slope from the right, then divide by h to obtain K."
+      ],
+      [
+        "偶次方時兩端相等，K = 2hᵐ⁻²。奇次方時兩端互相抵消。要判斷谷底，仍要比較原點附近的函數值。",
+        "For even powers the endpoints agree and K = 2hᵐ⁻². For odd powers they cancel. To identify a minimum, compare nearby values with the value at zero."
+      ],
+      [
+        "設 h = 0.5。平方與六次方在原點都有嚴格極小，K 卻分別為 2 和 0.125。再把 h 減半。",
+        "At h = 0.5 both the square and sixth power have strict minima at zero, yet K is 2 and 0.125 respectively. Halve h again."
+      ],
+      [
+        "比較三次方與六次方。即使 K 的極限相同，左側讀數能否幫你排除其中一個谷底？",
+        "Compare the cube with the sixth power. Even with the same limiting K, can the sign on the left rule out one minimum?"
+      ]
+    ]
+  ],
+  [
+    "batch",
+    "10.2",
+    "追加一包值得嗎？",
+    "Is an extra pack worthwhile?",
+    "N(q) = (24 − q − c)q　　 ΔN = N(q + h) − N(q)",
+    "h",
+    [
+      1,
+      3,
+      5
+    ],
+    1,
+    [
+      4
+    ],
+    [
+      [
+        "每份票券單價為 24 − q，所有票券同價，每份成本 c。已售 q 份，若全單重新計價，應否多接 h 份？",
+        "Each ticket costs the buyer 24 − q, with cost c per ticket to the seller. With q already sold, should the seller accept h more if every ticket is repriced?"
+      ],
+      [
+        "拖動左圖改原有份數，再換整包大小。比較深色曲線上的實際終點與虛線預計的終點。",
+        "Drag the left plot to change the current count and select a pack size. Compare the endpoint on the solid curve with the dashed projection."
+      ],
+      [
+        "N 是淨收入。用起點斜率乘 h 等於假設每一步的增量不變。右圖比較這個估計和整包的實際變化。",
+        "N is net revenue. Multiplying the initial slope by h assumes an unchanged increment. The right graph compares this estimate with the actual change for a pack."
+      ],
+      [
+        "展開 N(q + h)，減去 N(q)，得到 ΔN = h(24 − c − 2q) − h²。只用起點斜率會高估 h²。",
+        "Expand N(q + h) and subtract N(q). Then ΔN = h(24 − c − 2q) − h². The starting slope overestimates by h²."
+      ],
+      [
+        "取 q = 8、c = 4、h = 5。斜率推算增加 20 點。點揭示前，估計整包會賺還是會蝕。",
+        "Set q = 8, c = 4 and h = 5. The slope suggests a gain of 20 credits. Predict the sign of the pack change before revealing."
+      ],
+      [
+        "固定原有份數及成本，找兩個不同包裝令接受決策相反。若舊票保留原價，式中哪一部分要改？",
+        "Keep the starting count and cost fixed. Find two pack sizes giving opposite decisions. Which term changes if earlier tickets retain their price?"
+      ]
+    ]
+  ],
+  [
+    "levy",
+    "11.1",
+    "誰負擔每件收費？",
+    "Who bears a unit fee?",
+    "D = 20 − b(q − 8)　　 S = 20 + c(q − 8)　　 pᴮ − pˢ = τ",
+    "b",
+    [
+      1,
+      2,
+      4
+    ],
+    1,
+    [
+      2
+    ],
+    [
+      [
+        "活動每件交易收費 τ，負數代表補貼。即使由攤主過帳，買方價格會完全不變嗎？",
+        "Each transaction incurs a fee τ. A negative fee is a subsidy. If the stall transfers the payment, must the buyer price stay unchanged?"
+      ],
+      [
+        "先把 τ 放在 0，記下無政策的價格。再拖至 6，看同一成交量下兩個價格之間的距離。",
+        "Set τ to 0 and record the baseline price. Move to 6 and inspect the vertical gap between prices at the same quantity."
+      ],
+      [
+        "D 是買方願付的價，S 是賣方要求的實收。右圖用相對無收費時的每件變化比較雙方負擔，負值表示得益。",
+        "D is willingness to pay. S is the required seller receipt. The right graph compares per-unit burdens against no fee. Negative values indicate benefits."
+      ],
+      [
+        "D − S = (b + c)(8 − q) = τ。故買方負擔 bτ/(b+c)，賣方負擔 cτ/(b+c)，兩者相加等於 τ。",
+        "D − S = (b + c)(8 − q) = τ. Buyer burden is bτ/(b+c), seller burden cτ/(b+c). The two sum to τ."
+      ],
+      [
+        "取 b = 4、c = 2、τ = 6。買方付 24，賣方收 18。與原先 20 比較，各自承擔多少？",
+        "For b = 4, c = 2 and τ = 6 the buyer pays 24 and the seller receives 18. Compare both with the original 20."
+      ],
+      [
+        "固定一次收費的讀數。把 τ 改成相反數，觀察成交量和負擔。若有供應上限，這個對稱性會否保留？",
+        "Pin a fee reading. Reverse the sign of τ and compare quantity and burdens. Would a supply cap preserve this symmetry?"
+      ]
+    ]
+  ],
+  [
+    "shift",
+    "11.1",
+    "兩條曲線一起移動",
+    "When both curves move",
+    "D = 21 + tu − 2q　　 S = 6 + tv + q　　 q ≤ K",
+    "u",
+    [
+      -3,
+      0,
+      6
+    ],
+    2,
+    [
+      3,
+      6
+    ],
+    [
+      [
+        "活動人氣上升，同時場租也升。需求與供給一起改變，單看售價能推斷銷量嗎？",
+        "An event becomes more popular while venue costs rise. Demand and supply both move. Can price alone tell us what happens to sales?"
+      ],
+      [
+        "t 由 0 到 1 代表變動逐步發生。u 和 v 分別移動買方和賣方的價格線，K 是供應上限。",
+        "As t runs from 0 to 1, changes take effect. The values u and v shift buyer and seller price curves respectively. K caps supply."
+      ],
+      [
+        "無上限時令 D = S。有上限時先限制成交量，再用買方曲線找價格。價格超過邊際供應要求的差額稱為稀缺租值。",
+        "Without a cap set D = S. With a cap, restrict sales first and read price from demand. The gap above the marginal supply requirement is scarcity rent."
+      ],
+      [
+        "先得 q₀ = [15 + t(u − v)] / 3，再取 q = min(K, q₀)。供應受限時，D − S = 3(q₀ − K)。",
+        "First find q₀ = [15 + t(u − v)] / 3, then set q = min(K, q₀). When supply binds, D − S = 3(q₀ − K)."
+      ],
+      [
+        "用 u = 6、v = 0、K = 6。把 t 推到 1，無上限可成交 7，現只能成交 6。哪個價格才是買方支付的？",
+        "Use u = 6, v = 0 and K = 6. At t = 1 unconstrained sales would reach 7, but only 6 can be sold. Which price does the buyer pay?"
+      ],
+      [
+        "找出價格上升但銷量不變、上升及下降各一組。用一個額外觀察判斷是否有供應上限。",
+        "Find a price rise with unchanged, increasing and decreasing sales. Suggest one extra observation to detect a binding cap."
+      ]
+    ]
+  ]
+]

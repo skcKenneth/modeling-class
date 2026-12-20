@@ -1,0 +1,58 @@
+[
+  {
+    "id": "G5-15.3-P-01",
+    "parent": null,
+    "unit": "10.2",
+    "type": "practice",
+    "prompt": [
+      "模擬校園工場以每批 $36$ 點出售，每日產量 $0\\le q\\le10$，總成本 $C(q)=q^3-12q^2+57q+32$，休工也付固定費。把批數先視為連續。用總收入和成本之間的距離、邊際曲線、利潤曲線解釋同一決策。列出假設，再檢查只能整批時的建議。",
+      "A simulated workshop sells at $36$ credits per batch. Daily output satisfies $0\\le q\\le10$ and total cost is $C(q)=q^3-12q^2+57q+32$. The fixed fee is due even when idle. Treat batches as divisible first. Explain one decision using the gap between revenue and cost, the marginal curves and the profit graph. List assumptions and check whole batches."
+    ],
+    "hint": [
+      "圖上兩條曲線的高度相等與斜率相等是不同的事件。在每個候選點兩側各試一個產量，另記下邊界。",
+      "Equal heights and equal slopes are different events. Test an output on either side of each candidate and record the endpoints."
+    ]
+  },
+  {
+    "id": "G5-15.3-P-02",
+    "parent": null,
+    "unit": "10.2",
+    "type": "practice",
+    "prompt": [
+      "設 $P(q)=(q-3)^4+k(q-3)^2-6$，$0\\le q\\le6$。在 $k=-2,0,2$ 三種情況，判斷 $q=3$ 是否嚴格局部極小點。解釋邊際收入和邊際成本在此的關係，並判斷「邊際收入曲線斜率較大」是否必須。",
+      "Let $P(q)=(q-3)^4+k(q-3)^2-6$ for $0\\le q\\le6$. For $k=-2,0,2$ decide whether $q=3$ is a strict local minimum. Relate marginal revenue and cost there and decide whether marginal revenue must have the larger slope."
+    ],
+    "hint": [
+      "寫下偏離中心少許後的利潤差。一次檢查正負兩邊，分清斜率本身與斜率的變化。",
+      "Write the profit change a little away from the centre. Check both directions and distinguish slope from the change in slope."
+    ]
+  },
+  {
+    "id": "G5-15.3-P-03",
+    "parent": null,
+    "unit": "10.2",
+    "type": "open",
+    "prompt": [
+      "模擬補給站按批出售同一種燃料。校準紀錄為「批數，統一單價」$(2,22),(4,20),(6,18)$，另留 $(8,17)$ 作驗證，金額用點數。成本 $C=30+4q+q^2$，可售整批 $0$ 至 $10$。比較接受固定市價 $20$ 與按校準資料估計的線性反需求模型。兩者會建議多少批？用留出的紀錄檢驗，再設計能排除其他解釋的量測。",
+      "A simulated fuel outlet sells identical batches. Calibration records of quantity and uniform unit price are $(2,22),(4,20),(6,18)$. Reserve $(8,17)$ for validation. Money is in credits. Cost is $C=30+4q+q^2$ and feasible whole batches run from $0$ to $10$. Compare a fixed market price of $20$ with a linear inverse demand estimated from calibration. What quantity does each recommend? Use the held-out observation and design a measurement to rule out alternative explanations."
+    ],
+    "hint": [
+      "先把留出紀錄蓋住。把每個模型的預測價格乘以成交量，再扣同一成本。最後才檢查預測價格。",
+      "Cover the holdout. Multiply predicted price by quantity in each model, subtract the same cost and only then check the price forecast."
+    ]
+  },
+  {
+    "id": "G5-15.3-P-04",
+    "parent": null,
+    "unit": "10.2",
+    "type": "practice",
+    "prompt": [
+      "每個訂單共買 $q$ 批，$q$ 是 $0$ 至 $9$ 的整數。全單按 $p(q)=50-q^2/2$ 計同一單價。推導加一批的收入差，分開新批收入與舊批降價損失。從 $5$ 批加至 $6$ 批時，若每批額外成本為 $8$，用連續斜率代替收入差會否改變決定？",
+      "An order contains $q$ batches, where $q$ is an integer from $0$ through $9$. All batches receive the same price $p(q)=50-q^2/2$. Derive the extra revenue for one more batch, separating the new sale and the markdown on old batches. From $5$ to $6$ batches with an incremental cost of $8$ per batch, does using a continuous slope change the decision?"
+    ],
+    "hint": [
+      "把新收入寫成新批數乘新單價。對舊批同時加上又減去按新單價計算的收入。",
+      "Write the new total as new volume times new price. Add and subtract the revenue on previous batches at the new price."
+    ]
+  }
+]

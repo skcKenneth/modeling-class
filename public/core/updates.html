@@ -1,0 +1,358 @@
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'; img-src data:">
+<link rel="icon" href="data:,">
+<title>10.2　兩隊的工時表 · Two teams, one schedule</title>
+<style>
+*{box-sizing:border-box}body{margin:0;--ink:#644857;--tone:#9C7188;--slate:#305866;--pale:#EDDCE4;--sky:#dcebef;background:#fcfbfa;color:#272433;font:clamp(16px,1.26vw,23px)/1.48 system-ui,"Microsoft JhengHei",sans-serif;border-top:.32em solid var(--ink)}
+main{margin:auto;width:95%;max-width:1520px;padding:1em 0 3em}
+h1,h2,p,figure{margin:0}h1{font-size:1.45em;color:var(--ink)}h2{font-size:1.08em;color:var(--slate)}
+b,output,strong{font-variant-numeric:tabular-nums}small,[lang=en]{display:block;font:1em/1.36 Georgia,serif;color:var(--slate)}small{font-size:.89em}
+nav,.row,header{display:flex;align-items:center;gap:.5em;flex-wrap:wrap;margin:.54em 0}
+header{justify-content:space-between;margin:0 0 .8em}
+button,select{font:inherit;padding:.4em .65em;border:1px solid #ae9fa4;color:var(--ink);background:white;cursor:pointer;max-width:100%;border-radius:.29em;min-height:2.55em}
+button:hover{border-color:var(--ink)}button[aria-pressed=true],#play{color:white;background:var(--ink)}button:disabled{opacity:.5}button:focus-visible,input:focus-visible,select:focus-visible{outline:.18em solid #ab5a08;outline-offset:2px}
+nav{gap:.2em}nav button{font-size:.93em;flex:1 1 auto;border-width:0 0 .22em;border-radius:0;background:none}
+#cue{padding:.45em .8em;border-left:.28em solid var(--tone);margin:.4em 0 1em}
+.frame{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:1em}
+article,figure{min-width:0;background:white;border-block:1px solid #d6cbd1;padding:.85em}
+#history{width:100%;height:auto;display:block;touch-action:pan-y;cursor:crosshair}
+#history text{font-family:Georgia,serif;font-size:17px;fill:#333142}
+#cells{display:grid;grid-template-columns:1fr 1fr;gap:.65em;margin:.65em 0}
+#cells section{padding:.58em;border-top:.23em solid var(--tone);background:#fcf7f9;position:relative;min-width:0}
+#cells section:nth-child(even){border-color:#568091;background:#f4f9fa}
+#cells b{display:block;font:600 1.38em/1.5 Georgia,serif;color:var(--ink)}
+#cells small{overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+#cells .using{outline:2px dashed var(--ink);outline-offset:-3px}
+#cells .writing{background:var(--pale)}
+#cells .writing b{animation:arrive .48s ease-out both}
+@keyframes arrive{from{opacity:.15;transform:translateY(-.48em)}to{opacity:1;transform:none}}
+#phase{color:var(--ink);font-weight:600}#eq{margin:.35em 0;overflow-wrap:anywhere;padding:.6em;background:var(--sky);font-family:Georgia,serif;font-size:1.18em}
+#scrub{accent-color:var(--ink);flex:1 1 14em;min-height:2.3em;min-width:0}
+#week{color:var(--slate);font-weight:700}
+#controls{background:#f7eff3;padding:.5em .7em}
+label{display:flex;align-items:center;flex-wrap:wrap;gap:.4em}
+#result{border-left:.28em solid var(--slate);padding-left:.6em;margin:.7em 0;overflow-wrap:anywhere}
+#detail{color:var(--slate);font-weight:600}
+table{border-collapse:collapse;table-layout:fixed;width:100%;font-variant-numeric:tabular-nums;text-align:left}
+td,th{padding:.4em;border-bottom:1px solid #b6b6c3;overflow-wrap:anywhere}tr.chosen{background:var(--sky)}
+figcaption{font-size:.9em}footer{margin-top:1em;font-size:.9em}
+@media(max-width:840px){.frame{grid-template-columns:1fr}nav button{flex-basis:30%;font-size:.86em;padding:.33em .25em}article,figure{padding:.6em}#history text{font-size:20px}table{font-size:.89em}#week{flex-basis:100%}}
+#controls{border-top:1px solid #9c7188}
+@media(min-width:1050px) and (max-height:860px){
+ main{padding-top:.35em}header,nav,.row{margin:.25em 0}#cue{margin-bottom:.4em}
+ article,figure{padding:.52em}#cells{margin:.32em 0;gap:.4em}
+ #cells section{padding:.25em .45em}#history{height:clamp(170px,29vh,255px)}
+ #controls{padding:.24em .42em}#eq{padding:.3em}
+}
+@media(max-width:840px){
+ #controls{position:static;gap:.35em;padding:.45em}
+ #controls button{padding:.32em .48em;font-size:.9em}
+ #jumps button{flex-basis:100%}
+}
+#cells{position:relative;gap:1.1em 1.25em}
+#feed{position:absolute;inset:0;pointer-events:none}
+#scrub{margin-inline:0;touch-action:pan-y}
+#week{font-variant-numeric:tabular-nums}
+#jumps button{border-color:#568091;color:var(--slate)}
+#notebook{margin-top:1em;padding:1em;background:#f7eff3;border-top:.23em solid var(--tone)}
+#notebook label{font-weight:600;color:var(--ink);margin:.75em 0 .4em}
+#notes{font:inherit;display:block;width:100%;resize:vertical;min-height:6em;background:white;border:1px solid var(--tone);padding:.55em;color:inherit}
+#notes:focus{outline:.18em solid var(--slate);outline-offset:2px}
+#notebook .row{margin:.75em 0}
+#message{color:var(--ink);font-weight:600}
+#save,#write{background:var(--ink);color:white}
+#storage{font-size:.95em}
+#phase{scroll-margin-top:.7em}
+#controls{scroll-margin-top:2em}
+#notebook{scroll-margin-top:.7em}
+@media(max-width:520px){
+ header{gap:.2em;margin-bottom:.25em}
+ #notebook{padding:.62em}
+ #notebook button{width:100%}
+ #cells small{font-size:.85em}
+ #eq{font-size:1.04em}
+ #scrub{flex-basis:100%}
+ #controls{row-gap:0}
+ #cells b{font-size:1.22em}
+ #controls button,#tabs button{min-height:44px}
+ #scrub{min-height:44px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style></head>
+<body><main>
+<header><div><small>10.2　平衡點 · Equilibria　 /　§15.2　迭代次序 · Update order</small><h1>兩隊的工時表 · Two teams, one schedule</h1></div><div class="row"><button id="write">先寫預測 · Predict</button><button id="full">全屏 · Full</button></div></header>
+<nav id="tabs" aria-label="教學階段 · Stages"></nav><p id="cue"></p>
+<div class="row">
+<label>初值 · Start<select id="init"><option>(0, 0)</option><option>(16, 4)</option><option>(12, 8)</option></select></label>
+<label>次序 · Order<select id="mode"><option>同步 · Together</option><option>A 先 · A first</option><option>B 先 · B first</option></select></label>
+<label>小數位 · Digits<select id="digits"><option>0</option><option>2</option><option selected>4</option></select></label>
+<label>容許誤差 · Tolerance<select id="tol"><option>0.01</option><option>0.0001</option><option selected>0.000001</option></select></label>
+</div>
+<div id="controls" class="row"><button id="home">起點 · Start</button><button id="prev" aria-label="退一個動作 · Previous step">−1</button><button id="play">播放 · Play</button><button id="next" aria-label="進一個動作 · Next step">+1</button>
+<input aria-label="更新步驟 · Update step" type="range" id="scrub" min="0" max="54" step="1" value="0"><output id="week"></output></div>
+<div class="frame"><article>
+<h2 id="phase"></h2>
+<div id="cells"></div>
+<div id="eq"></div><p id="why"></p>
+</article>
+<figure>
+<h2>距離平衡還有多遠？ · How far from equilibrium?</h2>
+<svg id="history" role="img" aria-label="兩隊每週工時 · Weekly hours for A and B"></svg>
+<figcaption>實線 A 剪片，虛線 B 字幕。細橫線為平衡值。點圖可返回第 n 週。<span lang="en">Solid A edits, dashed B captions. Thin lines mark equilibrium. Tap to revisit week n.</span></figcaption>
+</figure>
+</div>
+<div id="jumps" class="row"><button id="near">首次看似相等 · First apparent match</button><button id="within">首次達標 · First within ε</button></div>
+<section aria-live="polite" id="result"><p id="detail"></p><p id="reason"></p></section>
+<h2>同一週的三份預算 · Three plans for the same week</h2>
+<table><thead><tr><th>更新次序<br>Order</th><th>A (h)</th><th>B (h)</th><th>達標首週<br>First within ε</th></tr></thead><tbody id="compare"></tbody></table>
+<section id="notebook">
+ <h2>預測與核對 · Predict and check</h2>
+ <p>先選更新次序，估計第一週 B 的工時。寫下 B 會讀哪個 A。返回控制台，從起點按三次 +1，記錄結果，再換一個次序核對。<span lang="en">Choose an order. Predict B’s hours for week one and identify the value of A that B will read. Return to the controls, press Start, take three steps with +1, record the outcome and compare another order.</span></p>
+ <label for="notes">我的預測、證據及修訂 · My prediction, evidence and revision</label>
+ <textarea id="notes" maxlength="5600" rows="6" aria-describedby="storage"></textarea>
+ <div class="row"><button id="back">返回控制台 · Back to controls</button><button id="capture">加入本週紀錄 · Append this week</button></div>
+ <p id="storage">離開前請備份。JSON 會保存筆記、階段、設定及進度，載入時請選擇之前的備份檔。CSV 只列出本次初值下三種次序的第 0 至 18 週結果。所有資料只在本機處理。<span lang="en">Save before leaving. A JSON backup holds your notes, stage, settings and position. Choose a previous backup to restore them. The CSV contains only weeks 0–18 for all three orders from this start. All processing stays on your device.</span></p>
+ <div class="row" id="files">
+  <button id="save">備份 · Save JSON</button>
+  <button id="load">載入 · Restore JSON</button>
+  <input hidden type="file" id="upload" aria-label="選擇備份 · Choose backup" accept=".json,application/json">
+  <button id="csv">匯出 · Save CSV</button>
+ </div>
+ <p id="message" role="status" aria-live="polite"></p>
+</section>
+<footer>自編教學數據。兩隊每週各自有固定工時，再加上按另一隊工時比例計算的協調時間。分數為精確結果，顯示值採用四捨五入。<span lang="en">Original teaching data. Each team budgets a fixed weekly workload plus coordination time proportional to the other team's hours. Fractions are exact. Displayed decimals round half up.</span></footer>
+</main><script>
+const $=id=>document.getElementById(id)
+const cues=[
+ ['剪片組 A 每週用 10 小時，再加字幕組 B 預算的四分之一。B 需要 2 小時，再加 A 預算的一半。兩組都從零開始，第一週 B 會報幾多小時？','A budgets 10 hours plus a quarter of B’s estimate. B budgets 2 hours plus half of A’s. Both start at zero. How many hours will B report in week one?'],
+ ['每按一次 +1 完成一個動作。觀察虛線框圈住哪個輸入，再轉換更新次序。B 讀到的是上一週的 A，還是剛更新的 A？','Step with +1. Follow the dashed input outline and change the order. Does B read last week’s A or the value just computed?'],
+ ['平衡點是代回後兩個預算都不變的一對數。代入 B = 2 + A/2，便有 A = 10 + (2 + A/2)/4。解得 A = 12，B = 8。','At equilibrium both budgets remain unchanged. Substitute B = 2 + A/2 to get A = 10 + (2 + A/2)/4. This gives A = 12 and B = 8.'],
+ ['同步時令 x = A − 12，y = B − 8。下一週變成 (y/4, x/2)，再下一週便是 (x/8, y/8)。每兩週誤差縮至八分之一。','For simultaneous updates put x = A − 12 and y = B − 8. The next pair is (y/4, x/2), followed by (x/8, y/8). Every two weeks the error shrinks by a factor of eight.'],
+ ['從 (0, 0) 同步更新，顯示四位小數。按「首次看似相等」。第 12 週讀數相同，精確最大誤差仍為 3/65536 小時。試換容許誤差。','Start at (0, 0), update together and display four places. Press First apparent match. At week 12 the largest error is still 3/65536 hour. Change the tolerance.'],
+ ['改從 (16, 4) 開始。預測哪隊的預算會跨過平衡值，再切換三個次序。哪個更新規則最符合兩隊真實交換資料的時間？','Start at (16, 4). Predict which estimate will cross its equilibrium. Compare all three orders. Which rule best describes when the teams actually share information?']
+]
+const names=['引入 · Ask','探索 · Explore','理論 · Theory','簡證 · Proof','例題 · Example','練習 · Practice']
+function pair(id,z,e){
+ const en=document.createElement('span');en.lang='en';en.textContent=e;$(id).replaceChildren(z,en)
+}
+let activeStage=0
+function stage(i){
+ activeStage=i
+ Array.from($('tabs').children).forEach((el,k)=>el.setAttribute('aria-pressed',i===k))
+ pair('cue',...cues[i])
+}
+names.forEach((t,i)=>{const b=document.createElement('button');b.textContent=t;b.onclick=()=>{stop();stage(i)};$('tabs').append(b)})
+const gcd=(a,b)=>b?gcd(b,a%b):a
+function frac(x,d){const g=gcd(x,d);return d===g?String(x/g):x/g+'/'+d/g}
+function dec(x,d,k){
+ const factor=10n**BigInt(k),m=(2n*factor*x+d)/(2n*d)
+ return String(m/factor)+(k?'.'+String(m%factor).padStart(k,'0'):'')
+}
+const abs=x=>x<0n?-x:x
+function run(init,mode){
+ let [a,b]=[[0n,0n],[16n,4n],[12n,8n]][init],d=1n
+ const out=[]
+ for(let i=0;i<=18;i++){
+  const x=abs(a-12n*d),y=abs(b-8n*d)
+  out.push({a,b,d,err:x>y?x:y})
+  const D=8n*d
+  let A=10n*D+2n*b,B=2n*D+4n*a
+  if(mode===1)B=2n*D+A/2n
+  if(mode===2)A=10n*D+B/4n
+  a=A;b=B;d=D
+ }
+ return out
+}
+const match=(p,k)=>dec(p.a,p.d,k)===dec(12n,1n,k)&&dec(p.b,p.d,k)===dec(8n,1n,k)
+const orders=['同步 · Together','A 先 · A first','B 先 · B first']
+const read=id=>$(id).selectedIndex
+function plot(rows,n){
+ const svg=$('history'),thin=innerWidth<520,W=thin?410:552,H=thin?300:278,L=42,R=W-20,T=26,B=H-38
+ const X=i=>L+i/18*(R-L),Y=v=>B-v/18*(B-T)
+ const line=(x,y,u,v,c='#d5d1d4',dash='none')=>'<path d="M'+x+' '+y+'L'+u+' '+v+'" stroke="'+c+'" stroke-dasharray="'+dash+'"/>'
+ const label=(x,y,t,side='middle')=>'<text x="'+x+'" y="'+y+'" text-anchor="'+side+'">'+t+'</text>'
+ let out=label(L-10,17,'h')+label(R-26,H-10,'n')
+ for(let j=0;j<=16;j+=4)out+=line(L,Y(j),R,Y(j))+label(L-9,Y(j)+6,j,'end')
+ for(let i=0;i<=18;i+=3)out+=line(X(i),T,X(i),B)+label(X(i),B+22,i)
+ out+=line(X(n),T,X(n),B,'#7d6572','4 3')
+ for(const [k,c,dash,target] of [['a','#713956','none',12],['b','#235f71','7 4',8]]){
+  const y=r=>Y(Number(r[k])/Number(r.d))
+  out+=line(L,Y(target),R,Y(target),c,'2 3')
+  out+='<polyline fill="none" stroke="'+c+'" stroke-width="3.2" stroke-dasharray="'+dash+'" points="'+rows.slice(0,n+1).map((r,i)=>X(i)+','+y(r)).join(' ')+'"/>'
+  const moving=!reduced.matches&&svg.dataset.run===read('init')+'-'+read('mode')&&+svg.dataset.week===n-1
+  const path=moving?'<animate attributeName="cx" from="'+X(n-1)+'" to="'+X(n)+'" dur=".38s"/><animate attributeName="cy" from="'+y(rows[n-1])+'" to="'+y(rows[n])+'" dur=".38s"/>':''
+  out+='<circle cx="'+X(n)+'" cy="'+y(rows[n])+'" r="'+(k==='a'?7:4)+'" fill="'+(k==='a'?'white':c)+'" stroke="'+c+'" stroke-width="2">'+path+'</circle>'
+ }
+ svg.dataset.run=read('init')+'-'+read('mode')
+ svg.dataset.week=n
+ svg.setAttribute('viewBox','0 0 '+W+' '+H)
+ svg.innerHTML=out
+ for(const motion of svg.querySelectorAll('animate'))motion.beginElement()
+ svg.onclick=e=>{const x=new DOMPoint(e.clientX,e.clientY).matrixTransform(svg.getScreenCTM().inverse()).x;stop();seek(Math.round((x-L)*18/(R-L))*3)}
+}
+function transfer(){
+ const cells=$('cells'),base=cells.getBoundingClientRect()
+ const source=cells.querySelector('.using').getBoundingClientRect()
+ const dest=cells.querySelector('.writing').getBoundingClientRect()
+ const across=Math.abs(source.top-dest.top)<1
+ const x=b=>(b.left+b.right)/2-base.left,y=b=>(b.top+b.bottom)/2-base.top
+ const from=source.left<dest.left?1:-1
+ const mid=(source.bottom+dest.top)/2-base.top
+ const path=across?
+  'M '+((from>0?source.right:source.left)-base.left+from)+' '+y(source)+' H '+((from>0?dest.left:dest.right)-base.left-2*from):
+  'M '+x(source)+' '+(source.bottom-base.top+1)+' V '+mid+' H '+x(dest)+' V '+(dest.top-base.top-2)
+ const motion=reduced.matches?'':'<circle r="4" fill="#9C7188" opacity="0" stroke="#fff" stroke-width="1.4"><set attributeName="opacity" to="1" dur=".56s" /><animateMotion path="'+path+'" dur=".6s" fill="remove" calcMode="paced" /></circle>'
+ cells.insertAdjacentHTML('beforeend','<svg id="feed" aria-hidden="true" width="'+base.width+'" height="'+base.height+'"><defs><marker id="tip" markerWidth="7" markerHeight="8" refX="6" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L7 4L0 8Z" fill="#305866"/></marker></defs><path d="'+path+'" stroke="#305866" fill="none" stroke-width="2.2" marker-end="url(#tip)"/>'+motion+'</svg>')
+ const animation=$('feed').querySelector('animateMotion')
+ if(animation){animation.beginElement();$('feed').querySelector('set').beginElement()}
+}
+let tick=0
+const reduced=matchMedia('(prefers-reduced-motion: reduce)')
+function stop(){clearInterval(tick);tick=0;$('play').textContent=reduced.matches?'單步 · Step':'播放 · Play'}
+function seek(v){$('scrub').value=v;render()}
+function render(){
+ const slot=+$('scrub').value,n=Math.floor(slot/3),phase=slot%3,mode=read('mode'),k=+$('digits').value
+ const batches=[0,1,2].map(m=>run(read('init'),m))
+ const rows=batches[mode],p=rows[n],q=rows[n+1]
+ const eps=[100n,10000n,1000000n][read('tol')]
+ const ok=x=>x.err*eps<=x.d
+ const order=mode===2?['b','a']:['a','b'],key=order[phase-1],input=key==='a'?'b':'a',useNext=phase===2&&mode!==0
+ const pending=order.slice(0,phase)
+ const old=r=>r===p
+ $('week').textContent='第 '+n+' 週 · Week '+n+'　'+phase+'/3'
+ $('scrub').setAttribute('aria-valuetext',$('week').textContent)
+ $('prev').disabled=slot===0;$('next').disabled=slot===54
+ $('phase').textContent=phase===0?'已確認 · Committed':'計算 '+key.toUpperCase()+' · Compute '+key.toUpperCase()
+ const entries=[]
+ for(const row of [p,q])for(const id of ['a','b']){
+  const ready=old(row)||pending.includes(id)
+  const use=phase&&id===input&&old(row)!==useNext
+  const dest=!old(row)&&id===key
+  entries.push('<section class="'+(use?'using ':'')+(dest?'writing':'')+'">'+(old(row)?'本週 · Now ':'下週 · Next ')+id.toUpperCase()+'<b>'+(ready?dec(row[id],row.d,k):'—')+'</b><small>'+(ready?frac(row[id],row.d)+' h':'　')+'</small></section>')
+ }
+ $('cells').innerHTML=entries.join('')
+ if(phase)transfer()
+ if(phase){
+  const src=useNext?q:p
+  const v=frac(src[input],src.d)
+  $('eq').textContent=(key==='a'?'A = 10 + (':'B = 2 + (')+v+(key==='a'?') / 4 = ':') / 2 = ')+frac(q[key],q.d)
+  pair('why',useNext?'讀取下週剛算出的值。':'讀取本週已確認的值。',useNext?'Read the newly computed estimate.':'Read the value committed this week.')
+ }else{
+  $('eq').textContent='A ← 10 + B/4　　 B ← 2 + A/2'
+  pair('why',n===18?'已到第 18 週。改變次序可比較同一週。':'按兩次 +1 算出兩個值，再按一次提交。',n===18?'Week 18. Change the order to compare this week.':'Use +1 twice to compute, then once to commit.')
+ }
+ plot(rows,n)
+ const digits=match(p,k),exact=p.err===0n
+ $('detail').textContent='E = max(|A − 12|, |B − 8|) = '+frac(p.err,p.d)+' h '+(ok(p)?'≤':' >')+' ε'
+ pair('reason',exact?'已精確到達平衡。':(digits?'顯示相同，仍有誤差。':'顯示仍有差異。')+(ok(p)?'已達容許精度。':'尚未達容許精度。'),exact?'Exact equilibrium.':(digits?'The display matches, but a gap remains. ':'The display still differs. ')+(ok(p)?'Within tolerance.':'Outside tolerance.'))
+ $('compare').innerHTML=batches.map((rr,j)=>'<tr class="'+(mode===j?'chosen':'')+'"><th scope="row">'+orders[j]+'</th><td>'+dec(rr[n].a,rr[n].d,k)+'</td><td>'+dec(rr[n].b,rr[n].d,k)+'</td><td>'+rr.findIndex(ok)+'</td></tr>').join('')
+ $('within').onclick=()=>{stop();seek(3*rows.findIndex(ok))}
+ $('near').onclick=()=>{stop();seek(3*rows.findIndex(r=>match(r,k)))}
+}
+const slot=()=>+$('scrub').value
+$('home').onclick=()=>{stop();seek(0)}
+$('prev').onclick=()=>{stop();seek(slot()-1)}
+$('next').onclick=()=>{stop();seek(slot()+1)}
+$('scrub').oninput=()=>{stop();render()}
+$('play').onclick=()=>{
+ if(tick){stop();return}
+ if(slot()===54)seek(0)
+ if(reduced.matches){seek(slot()+1);return}
+ $('play').textContent='暫停 · Pause'
+ tick=setInterval(()=>{seek(slot()+1);if(slot()===54)stop()},1050)
+}
+for(const id of ['init','mode','digits','tol'])$(id).onchange=()=>{stop();render()}
+$('full').onclick=async()=>{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}
+if(!document.fullscreenEnabled)$('full').hidden=true
+const schema='modeling-class/updates/v1',notes=$('notes'),controls=['init','mode','digits','tol']
+function snapshot(){
+ const state={schema,stage:activeStage,step:slot(),notes:notes.value}
+ for(const key of controls)state[key]=read(key)
+ return state
+}
+function validate(value){
+ const keys=Object.keys(snapshot())
+ const index=(n,max)=>Number.isInteger(n)&&n>=0&&n<=max
+ return value!==null&&typeof value==='object'&&!Array.isArray(value)&&
+   Object.keys(value).length===keys.length&&keys.every(k=>Object.hasOwn(value,k))&&
+   value.schema===schema&&typeof value.notes==='string'&&value.notes.length<=notes.maxLength&&
+   !value.notes.includes('\r')&&index(value.stage,names.length-1)&&
+   index(value.step,54)&&controls.every(k=>index(value[k],$(k).options.length-1))
+}
+function download(text,type,filename){
+ const blob=new Blob([text],{type:type+';charset=utf-8'})
+ const a=document.createElement('a')
+ a.href=URL.createObjectURL(blob);a.download=filename
+ document.body.append(a);a.click();a.remove()
+ setTimeout(()=>URL.revokeObjectURL(a.href),10000)
+}
+function tell(z,e){pair('message',z,e)}
+$('write').onclick=()=>{
+ stop();notes.focus({preventScroll:true})
+ $('notebook').scrollIntoView({block:'start'})
+}
+$('back').onclick=()=>{
+ stop();$('next').disabled?$('prev').focus({preventScroll:true}):$('next').focus({preventScroll:true})
+ $('controls').scrollIntoView({block:'start'})
+}
+$('capture').onclick=()=>{
+ stop()
+ const n=Math.floor(slot()/3),p=run(read('init'),read('mode'))[n]
+ const line=[$('init').value,orders[read('mode')],'第 '+n+' 週 / Committed week '+n,'A = '+frac(p.a,p.d)+' h','B = '+frac(p.b,p.d)+' h','E = '+frac(p.err,p.d)+' h','ε = '+$('tol').value].join(' · ')
+ const joined=notes.value+(notes.value&&!notes.value.endsWith('\n')?'\n':'')+line+'\n'
+ if(joined.length>notes.maxLength)return tell('空間不足，請先備份及縮短筆記。','Not enough space. Save a backup and shorten the notes.')
+ notes.value=joined
+ notes.scrollTop=notes.scrollHeight
+ tell('已附加第 '+n+' 週的確認值。','Appended the committed values for week '+n+'.')
+}
+$('save').onclick=()=>{
+ stop()
+ download(JSON.stringify(snapshot(),null,2)+'\n','application/json','updates-v1.json')
+ tell('已要求下載備份。','Backup download requested.')
+}
+$('load').onclick=()=>{stop();$('upload').click()}
+$('upload').onchange=async()=>{
+ stop()
+ const file=$('upload').files[0]
+ $('upload').value=''
+ if(!file)return
+ let state
+ try{
+  if(file.size>65536)throw Error()
+  state=JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(await file.arrayBuffer()))
+  if(!validate(state))throw Error()
+ }catch{
+  tell('備份無效或版本不符。原有筆記及設定已保留。','Invalid backup or incompatible version. Your notes and settings are unchanged.')
+  return
+ }
+ if(notes.value.length&&notes.value!==state.notes&&!confirm('載入會取代目前筆記，確定繼續？\nRestore this backup and replace your current notes?')){
+  tell('已取消載入。筆記及設定已保留。','Restore cancelled. Notes and settings are unchanged.')
+  return
+ }
+ stop()
+ for(const key of controls)$(key).selectedIndex=state[key]
+ notes.value=state.notes
+ stage(state.stage);seek(state.step)
+ tell('已還原筆記及設定。'+$('week').textContent.split(' · ')[0]+'，可返回控制台繼續。','Restored your notes and settings. Return to the controls to continue in week '+Math.floor(state.step/3)+'.')
+}
+$('csv').onclick=()=>{
+ stop()
+ const k=+$('digits').value,epsilon=[100n,10000n,1000000n][read('tol')]
+ const csv=['initial_A_h,initial_B_h,order,week,A_h_num,A_h_den,B_h_num,B_h_den,E_h_num,E_h_den,digits,A_display_h,B_display_h,epsilon_h,display_match,within_epsilon,exact']
+ const rational=(x,d)=>{const g=gcd(x,d);return [x/g,d/g]}
+ for(const [m,name] of ['together','A_first','B_first'].entries()){
+  const rows=run(read('init'),m)
+  rows.forEach(({a,b,d,err},n)=>{
+   csv.push([rows[0].a,rows[0].b,name,n,...rational(a,d),...rational(b,d),...rational(err,d),k,dec(a,d,k),dec(b,d,k),$('tol').value,+match(rows[n],k),+(err*epsilon<=d),+(err===0n)].join(','))
+  })
+ }
+ download(csv.join('\r\n')+'\r\n','text/csv','updates-weeks.csv')
+ tell('已要求匯出 57 列。num 是分子，den 是分母。大整數請用文字格式開啟。','Requested 57 rows. Each num and den pair gives a numerator and denominator. Open large integers as text.')
+}
+window.addEventListener('resize',render)
+reduced.addEventListener('change',()=>{stop();render()})
+document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()})
+stage(0);stop();render()
+</script></body></html>

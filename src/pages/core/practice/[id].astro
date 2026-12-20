@@ -37,7 +37,20 @@ const scaleView=t.id.startsWith('G5-14.1-')?(/-(?:J-01|P-01)$/.test(t.id)?'units
  t.id.startsWith('G5-14.3-')?(t.id.endsWith('P-03')?'swing':'drag'):
  t.id.startsWith('G5-14.4-')?(t.id.endsWith('J-01')?'units':'balance'):
  t.id.startsWith('G5-14.5-')?(t.id.endsWith('P-04')?'channel':'pipe'):''
+const marketView=/^G5-15\.[12]-/.test(t.id)?'feedback':
+ t.id.startsWith('G5-15.3-')?(t.id.endsWith('P-02')?'flat':t.id.endsWith('P-04')?'batch':'profit'):
+ t.id.startsWith('G5-15.4-')?'levy':
+ t.id.startsWith('G5-15.5-')?(t.id.endsWith('J-04')?'feedback':t.id.endsWith('J-01')?'profit':'shift'):''
+const updatesView=/^G5-15\.2-(P-0[12]|J-04)$/.test(t.id)
 const umap={
+ 'G5-15.2-J-01':['60–62','https://www.comap.org/membership/free-student-resources/item/distribution-of-resources-umap','簡介 · Overview'],
+ 'G5-15.2-J-02':['327','https://files.eric.ed.gov/fulltext/ED218107.pdf#page=3','書目 · Bibliography'],
+ 'G5-15.2-J-03':['311','https://comap.org/membership/member-resources/item/the-geometry-of-an-arms-race-umap','簡介 · Overview'],
+ 'G5-15.2-J-04':['308','https://www.comap.org/membership/member-resources/item/the-richardson-arms-race-model-umap','簡介 · Overview'],
+ 'G5-15.5-J-01':['376','https://www.comap.org/membership/member-resources/item/differentiation-curve-sketching-and-cost-functions-umap','簡介 · Overview'],
+ 'G5-15.5-J-02':['294','https://www.comap.org/membership/member-resources/item/price-discrimination-and-consumer-surplus-umap','簡介 · Overview'],
+ 'G5-15.5-J-03':['208','https://www.comap.org/membership/member-resources/item/economic-equilibrium-simple-linear-models-umap','簡介 · Overview'],
+ 'G5-15.5-J-04':['539','https://www.comap.org/membership/member-resources/item/i-will-if-you-will-a-critical-mass-model-umap','簡介 · Overview'],
  'G5-14.1-J-01':['564','https://math.k-state.edu/newsletter/pdf_archive/newsletter_1982-1.pdf#page=1','書目 · Bibliography'],
  'G5-14.4-J-01':['292–293','https://www.comap.org/membership/member-resources/item/listening-to-the-earth-controlled-source-seismology-umap','簡介 · Overview'],
  'G5-13.1-J-01':['211','https://comap.org/membership/member-resources/item/the-human-cough-umap','簡介 · Overview'],
@@ -69,12 +82,16 @@ const umap={
 <div class="crumb"><a href={url('core/practice/')}>← 課本改編題 · Textbook practice</a>
 <a href={practiceUnit(t.unit)}>{t.unit}　同課練習 · Related problems</a></div>
 <div class="eyebrow">{t.id.startsWith('G')?'GIORDANO':'姜 · JIANG'}　/　{kinds[t.type]}
-{(/^G5-(?:[89]|10|11|12|13|14)\./.test(t.id))&&(/^G5-(?:8\.5|10\.[245]|11\.2|12\.[24]|13\.4|14\.[34])-/.test(t.id)?'　/　延伸 · Extension':'　/　必修 · Core')}</div>
+{(/^G5-(?:[89]|10|11|12|13|14|15)\./.test(t.id))&&(/^G5-(?:8\.5|10\.[245]|11\.2|12\.[24]|13\.4|14\.[34]|15\.[1245])-/.test(t.id)?'　/　延伸 · Extension':'　/　必修 · Core')}</div>
 <h1>{t.id}<small><a href={unitPath(t.unit)}>{t.unit}　{lesson.title.join(' · ')} ↗</a></small></h1>
 {demo&&<p><a data-sketch href={url('core/sketch.html')+'?lab='+demo} target="_blank" rel="noopener">{t.notebook?'先畫再驗 · Sketch and test':'試一個相關例子 · Try a related example'}　{demo} ↗</a></p>}
 {t.id.startsWith('G5-12.5-')&&<p><a data-steps href={url('core/steps.html')} target="_blank" rel="noopener">比較歐拉法與 Heun 法 · Compare Euler and Heun ↗</a><br/>
 先在旋轉指針示範中固定終點時間，比較兩種步長。回到本題，你會用甚麼量檢查誤差？<br/>
 <span lang="en">Compare two step sizes at a fixed final time in the pointer demo. Which quantity could you use to check the error in this problem?</span></p>}
+{marketView&&<p><a data-market href={url('core/market.html')+'?scene='+marketView} target="_blank" rel="noopener">用獨立例子作比較 · Try a separate experiment ↗</a><br/>
+先預測，再固定一次讀數，只改一個條件。回到本題，說明哪一個假設需要修訂。<br/>
+<span lang="en">Predict, pin one reading and change a single condition. Return to this problem and explain which assumption needs revising.</span></p>}
+{updatesView&&<p><a data-updates href={url('core/updates.html')} target="_blank" rel="noopener">動畫拆解兩隊的更新次序 · Trace the order of updates ↗</a></p>}
 {scaleView&&<p><a data-scale href={url('core/scale.html')+'?scene='+scaleView} target="_blank" rel="noopener">先用另一個例子試尺度 · Explore scaling with a separate example ↗</a><br/>
 只改一項輸入。記錄哪些數字改變了，哪些比值保持不變。回到本題，再列出適用的假設。<br/>
 <span lang="en">Change one input. Record which numbers change and which ratios stay fixed. Return to this problem and list the assumptions you can use.</span></p>}

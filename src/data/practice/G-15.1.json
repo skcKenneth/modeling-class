@@ -1,0 +1,156 @@
+[
+  {
+    "id": "G5-15.1-P-01",
+    "parent": null,
+    "unit": "10.2",
+    "type": "practice",
+    "prompt": [
+      "雙語校刊每期的甲、乙兩組校對總工時為 $x,y$。初校要 $A,B$ 小時。乙組每工作一小時，甲組平均須花 $p$ 小時回應，反向係數為 $q$。兩組總工時同時符合各自規則便達到平衡。基準 $(A,B,p,q)=(6,5,1/2,1/4)$。列方程，用圖線交點和代入法找平衡。以下每項均由基準單獨改動。判斷兩組工時相對基準的方向及大小，寫程式把估值代回兩式核對。",
+      "In a bilingual bulletin, teams A and B spend $x,y$ hours on proofreading each issue. Initial checks take $A,B$ hours. A needs $p$ hours of follow-up per hour of B’s work, and $q$ is the reverse coefficient. At equilibrium both totals obey their respective rules. Start from $(A,B,p,q)=(6,5,1/2,1/4)$. Write the two equations. Find the intersection graphically and by substitution. For each independent change below, find the direction and size of each change from baseline. Write code to check your estimates in both equations."
+    ],
+    "hint": [
+      "先把甲組總時間拆成初校和回應。畫圖時始終用甲組作橫軸。",
+      "Split A’s total into initial and follow-up work. Keep A on the horizontal axis throughout."
+    ]
+  },
+  {
+    "id": "G5-15.1-P-01-a",
+    "parent": "G5-15.1-P-01",
+    "unit": "10.2",
+    "type": "practice",
+    "prompt": [
+      "甲組自動合併重複批註，使 $p$ 降至 $1/4$。乙組沒有直接改動，總時間會怎樣變？",
+      "A merges repeated comments automatically, reducing $p$ to $1/4$. B makes no direct change. What happens to both totals?"
+    ],
+    "hint": [
+      "在相同的乙組工作量下，甲組會少花多少時間？再想乙組的回應。",
+      "At fixed B workload, how much time does A save? Then consider B’s response."
+    ]
+  },
+  {
+    "id": "G5-15.1-P-01-b",
+    "parent": "G5-15.1-P-01",
+    "unit": "10.2",
+    "type": "practice",
+    "prompt": [
+      "甲組改用新格式，令乙組的回應係數 $q$ 增至 $1/2$。甲組本身的初校工時不變。",
+      "A uses a new format that raises B’s response coefficient $q$ to $1/2$. A’s initial workload is unchanged."
+    ],
+    "hint": [
+      "先找哪條線在縱軸的截距不變，但斜率改變。",
+      "Which line keeps its vertical intercept but changes slope?"
+    ]
+  },
+  {
+    "id": "G5-15.1-P-01-c",
+    "parent": "G5-15.1-P-01",
+    "unit": "10.2",
+    "type": "practice",
+    "prompt": [
+      "甲組先用額外 $1$ 小時整理批註，令 $p=1/4$。這項準備值得嗎？最多可額外花多少小時而不使兩組的工時超過各自基準？",
+      "A spends $1$ extra hour organising comments, giving $p=1/4$. Is the preparation worthwhile? How many extra hours can A spend before either team exceeds its baseline?"
+    ],
+    "hint": [
+      "先固定乙組在基準交點的工作量，估算甲組收支相抵的準備時間。",
+      "Hold B at its baseline workload and find the preparation time that would exactly offset A’s saving."
+    ]
+  },
+  {
+    "id": "G5-15.1-P-01-d",
+    "parent": "G5-15.1-P-01",
+    "unit": "10.2",
+    "type": "practice",
+    "prompt": [
+      "校外志願者替乙完成相當於 $2$ 小時的初校，且不用甲乙覆核。如何分開報告兩組節省和全體節省？假設志願者也工作兩小時。",
+      "A volunteer covers $2$ hours of B’s initial work with no additional checks. How would you report savings for the teams and for everyone? Assume the volunteer also works two hours."
+    ],
+    "hint": [
+      "重畫乙線，再檢查總計有沒有漏掉志願者。",
+      "Redraw B’s line and check that the overall total includes the volunteer."
+    ]
+  },
+  {
+    "id": "G5-15.1-P-01-e",
+    "parent": "G5-15.1-P-01",
+    "unit": "10.2",
+    "type": "practice",
+    "prompt": [
+      "乙組多花 $1$ 小時編速查表，可令 $q$ 降至 $1/8$。只看首輪工作會誤判嗎？",
+      "B spends $1$ extra hour on a reference sheet, reducing $q$ to $1/8$. Would looking only at the initial work mislead?"
+    ],
+    "hint": [
+      "乙線一個參數上升，另一個下降。兩線在哪個甲組工時相交？",
+      "One parameter of B’s line rises and another falls. At what A workload do the old and new B lines meet?"
+    ]
+  },
+  {
+    "id": "G5-15.1-P-01-f",
+    "parent": "G5-15.1-P-01",
+    "unit": "10.2",
+    "type": "practice",
+    "prompt": [
+      "甲組篩選批註後 $p=1/4$，但乙組要處理其餘批註，$1/4\\le q\\le3/4$。哪一組一定節省時間？求另一組由節省變為增加的分界及改變範圍。",
+      "After A filters comments, $p=1/4$. B handles the remainder and $1/4\\le q\\le3/4$. Which team is certain to save time? Find the threshold at which the other team switches from saving to adding time and the range of changes."
+    ],
+    "hint": [
+      "先看分母在區間內會怎樣變，再把乙組總時間設成基準值。",
+      "Track the denominator across the interval, then set B’s total equal to its baseline."
+    ]
+  },
+  {
+    "id": "G5-15.1-P-02",
+    "parent": null,
+    "unit": "10.2",
+    "type": "open",
+    "prompt": [
+      "兩組每期各有 $3$ 小時必做校對。此外每組會重看對方部分工作，重看本身也屬於對方可重看的工時。重看比例由各組的 $3/4$ 同時降至 $1/4$，再降至零。建立無上限和每組最多重看 $3$ 小時的兩個模型。檢查假設、比較平衡、討論能否取消所有額外工作和所有工時。設計一次能區分兩個模型的觀察。",
+      "Each team must proofread for $3$ hours per issue. Each also rechecks a fraction of the other team’s total work, including rechecks. Both fractions fall from $3/4$ to $1/4$ and then to zero. Compare unlimited rechecks with a cap of $3$ hours of rechecks per team. Examine assumptions and equilibria. Could all extra work disappear? Could all work disappear? Design an observation to distinguish the models."
+    ],
+    "hint": [
+      "先把「必做」和「重看」分欄。若兩組並不相等，嘗試把較大的一方代入另一方的規則。",
+      "Separate mandatory hours from rechecks. If totals differ, try feeding the larger total into the other team’s rule."
+    ]
+  },
+  {
+    "id": "G5-15.1-P-03",
+    "parent": null,
+    "unit": "10.2",
+    "type": "open",
+    "prompt": [
+      "甲乙兩社在各自展板投放 $x,y$ 小時的宣傳畫面，每社至少播 $1$ 小時。甲的每小時曝光權重為 $w$，乙為 $1$，總曝光為 $wx+y$。兩社各希望佔總曝光的 $60\\%$ 或以上。每社把對方時數視為給定，選擇達標的最短時間。若受上限限制而無法達標，則播到上限。比較沒有上限和每社上限 $8$ 小時的反應圖。當 $w$ 由 $1$ 增至 $2$ 時，交點、雙方實際份額和總時數怎樣變化？",
+      "Two clubs display posters on separate panels for $x,y$ hours, each for at least $1$ hour. A’s exposure weight per hour is $w$ and B’s is $1$. Total exposure is $wx+y$. Both want at least $60\\%$ of the total. Each treats the other’s hours as given and takes the shortest time meeting its goal. If constrained, it uses the entire allowance when its goal is unreachable. Graph responses without a cap and with a cap of $8$ hours per club. When $w$ rises from $1$ to $2$, how do intersections, actual shares and total hours change?"
+    ],
+    "hint": [
+      "由曝光份額的不等式開始。留意甲的圖線是給定縱坐標尋找橫坐標，乙則相反。",
+      "Start from exposure inequalities. A’s graph gives the horizontal coordinate for a given vertical one. B’s does the reverse."
+    ]
+  },
+  {
+    "id": "G5-15.1-P-04",
+    "parent": null,
+    "unit": "10.2",
+    "type": "open",
+    "prompt": [
+      "校刊想用本週收到的修改頁數 $u$ 預測回應總時數 $v$。以下是按週排列的模擬資料。首三週 $(2,3),(4,5),(6,7)$ 供校準。其後兩週 $(8,9),(10,13)$ 只作檢驗。用平均時數、過原點的比例線及帶截距的直線三個模型作預測。校準以平方誤差和最小為準。預先規定留出兩週的平均絕對誤差不得超過 $1$ 小時。比較結果並提出實際驗證計劃，說明哪些資料拿得到，哪些難以取得。",
+      "A bulletin uses the number of revised pages $u$ received this week to forecast follow-up hours $v$. In time order, simulated observations for the first three weeks are $(2,3),(4,5),(6,7)$ for calibration. Reserve the next two weeks $(8,9),(10,13)$ for testing only. Compare a constant mean, a proportional line through the origin and a line with an intercept. Minimise the sum of squared calibration errors. Decide in advance that mean absolute error on the two held-out weeks must be at most $1$ hour. Compare forecasts and propose a practical validation plan. What records are accessible or hard to obtain?"
+    ],
+    "hint": [
+      "先把後兩列遮住。對比例線，展開平方和，把含斜率的二次式配方。",
+      "Cover the last two rows first. Expand the sum of squares for the proportional line and complete the square in its slope."
+    ]
+  },
+  {
+    "id": "G5-15.1-P-05",
+    "parent": null,
+    "unit": "10.2",
+    "type": "practice",
+    "prompt": [
+      "設計社用 $y\\exp(-kx/y)=b$ 畫校徽曲線，其中 $x\\ge0,y>0$ 以厘米計，$k>0$ 是純數，$b>0$ 以厘米計。代入 $x=r\\cos\\theta,y=r\\sin\\theta$，指出有效角度，證明固定方向時把 $b$ 加倍便把 $r$ 加倍。再比較相同 $x$ 下曲線高度與切線斜率的變化，分清端點和內點。對同一條曲線，向右走時斜率又怎樣？最後取 $k=1,x=3$，寫程式比較 $b=2,4$ 的高度和斜率。",
+      "A design club draws an emblem using $y\\exp(-kx/y)=b$, with $x\\ge0,y>0$ in centimetres, dimensionless $k>0$ and $b>0$ in centimetres. Substitute $x=r\\cos\\theta,y=r\\sin\\theta$, state the allowed angles, and prove that at fixed direction doubling $b$ doubles $r$. Compare height and tangent slope at the same $x$, treating the endpoint separately. How does the slope change moving right along one curve? Finally set $k=1,x=3$ and write code to compare heights and slopes for $b=2,4$."
+    ],
+    "hint": [
+      "取自然對數。可用 $d(\\ln y)/dx=y'/y$ 和乘法求導。把斜率寫成只含 $k,x,y$ 的形式，再分清哪些量固定。",
+      "Take natural logarithms. You may use $d(\\ln y)/dx=y'/y$ and the product rule. Express the slope using only $k,x,y$ and keep track of which quantities are fixed."
+    ]
+  }
+]

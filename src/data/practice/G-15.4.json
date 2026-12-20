@@ -1,0 +1,58 @@
+[
+  {
+    "id": "G5-15.4-P-01",
+    "parent": null,
+    "unit": "11.1",
+    "type": "practice",
+    "prompt": [
+      "校園市集的教學模擬以數量 $q$ 為橫軸，單價為縱軸。買方願付 $D(q)=30-b(q-10)$，賣方要求 $S(q)=30+c(q-10)$，$b,c>0$。每件收費 $6$ 點，賣方代繳。先假設有正的內部均衡。推導成交量、買方價和賣方實收，再用 $(b,c)=(1,5),(5,1),(5,5)$ 比較兩側很陡或接近水平的情形。",
+      "In a simulated campus market put quantity $q$ on the horizontal axis and unit price on the vertical. Buyers offer $D(q)=30-b(q-10)$ and sellers require $S(q)=30+c(q-10)$ with $b,c>0$. The seller remits a fee of $6$ credits per unit. Assume a positive interior equilibrium. Derive quantity, buyer price and seller receipt. Use $(b,c)=(1,5),(5,1),(5,5)$ to discuss steep and nearly horizontal curves on either side."
+    ],
+    "hint": [
+      "成交量相同，兩個價格可能不同。畫出同一條豎線的兩個端點，再標示收費前的成交價。",
+      "Both sides trade the same quantity but may face different prices. Mark two ends of a vertical segment and the original clearing price."
+    ]
+  },
+  {
+    "id": "G5-15.4-P-02",
+    "parent": null,
+    "unit": "11.1",
+    "type": "open",
+    "prompt": [
+      "模擬車隊觀察燃料價格 $10,11,12$ 點時的每週用量。未能改路線時用量為 $60,58,56$，可以共乘及轉車後為 $60,52,44$。留起價格 $13$ 時的用量 $55,39$ 作驗證。比較反需求的局部陡度，提出第二種能表示基本用量的模型，並解釋資料能否證明差異由替代選項造成。",
+      "A fleet simulation records weekly fuel use at prices $10,11,12$ credits. Before routes can change the volumes are $60,58,56$. With pooling and transfers available the volumes are $60,52,44$. Reserve price $13$ with volumes $55,39$ for validation. Compare local inverse demand slopes, propose a second model with baseline use and assess whether the data establish substitution as the cause."
+    ],
+    "hint": [
+      "先說明斜率分子是哪個量。用相同的橫縱軸，再把基本需求當成一個可受資料挑戰的假設。",
+      "Name the numerator of the slope. Use common axes and treat baseline demand as a testable assumption."
+    ]
+  },
+  {
+    "id": "G5-15.4-P-03",
+    "parent": null,
+    "unit": "11.1",
+    "type": "open",
+    "prompt": [
+      "有人說收費推高價格，購買量減少就必然把價格壓回原位。校園餐攤的模擬逆需求為 $48-2q$，逆供給為 $12+q$。每碗收費 $6$ 點。先找原有及新均衡。另設買方張貼價 $p$ 按超額需求的倍數 $g$ 逐輪修正，由原價開始，把每輪需求及供給當作連續的期望數量。比較 $g=1$ 和 $g=4/3$。指出原說法漏了哪個條件。",
+      "A claim says a fee raises price and the smaller purchase volume must drive it all the way back. A simulated soup stall has inverse demand $48-2q$ and inverse supply $12+q$. Charge $6$ credits per bowl. Find both equilibria. Then update the displayed buyer price $p$ each round by adding $g$ times excess demand, starting at the original price. Treat both quantities each round as continuous expectations. Compare $g=1$ and $g=4/3$. What condition does the claim omit?"
+    ],
+    "hint": [
+      "同一條需求曲線上的移動與整條線移位有甚麼分別？修正價格時，先把兩條線都改寫成價格的函數。",
+      "Distinguish moving along demand from shifting the curve. For price adjustment first express both quantities as functions of price."
+    ]
+  },
+  {
+    "id": "G5-15.4-P-04",
+    "parent": null,
+    "unit": "11.1",
+    "type": "practice",
+    "prompt": [
+      "沿用首題市場 $D=30-b(q-10),S=30+c(q-10)$。撤去收費，改由主辦方就每件向賣方補貼 $6$ 點。以沒有收費或補貼的市場為基準，推導買方每件少付的金額、賣方每件多收的金額與成交量。以 $(b,c)=(4,2)$ 驗算，再把供應量限制在 $10.5$ 個可分割單位，檢查原有分攤比例是否仍成立。",
+      "Return to the first market $D=30-b(q-10),S=30+c(q-10)$. Remove the fee and pay sellers a subsidy of $6$ credits per unit instead. Relative to a market with no fee or subsidy, derive buyer savings and additional seller receipts per unit, and the traded volume. Test $(b,c)=(4,2)$. Then cap supply at $10.5$ divisible units and see whether the original split survives."
+    ],
+    "hint": [
+      "將買方付款和賣方收到的總額分開畫。對容量受限的情況，先找哪條曲線決定成交量，再核對賣方是否願意供貨。",
+      "Draw buyer payment and total seller receipt separately. With a cap, decide what fixes quantity before checking the seller’s willingness to supply."
+    ]
+  }
+]

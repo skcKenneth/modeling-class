@@ -1,0 +1,100 @@
+[
+  {
+    "id": "G5-15.5-P-01",
+    "parent": null,
+    "unit": "11.1",
+    "type": "practice",
+    "prompt": [
+      "校園列印站恢復供應。$q$ 是每天百張印件數，$p$ 是每百張的點數。停機期間，願付價為 $24-2q$，供應要價為 $6+q$。重開後兩者分別是 $24-u-2q$ 和 $2+q$，其中 $u=2,4,7$ 模擬學生改用電子講義的程度。先畫在同一組坐標上，找出各次成交均衡，再問「價格下降是否必然少印？」推導一般分界，並分辨需求曲線左移和成交量改變。",
+      "A campus print kiosk resumes full service. Let $q$ count hundreds of sheets per day and $p$ be tokens per hundred sheets. During disruption the willingness to pay was $24-2q$ and the asking price was $6+q$. After reopening these become $24-u-2q$ and $2+q$ respectively, with $u=2,4,7$ modelling a move to digital notes. Sketch the curves on common axes and find each clearing point. Must a lower price mean fewer printed sheets? Derive a general boundary and distinguish a leftward demand shift from a change in sales."
+    ],
+    "hint": [
+      "在舊成交量畫垂線。比較兩條新曲線在這條線上的高度。",
+      "Draw a vertical line at the old sales volume. Compare the heights of the two new curves there."
+    ]
+  },
+  {
+    "id": "G5-15.5-P-02",
+    "parent": null,
+    "unit": "11.1",
+    "type": "practice",
+    "prompt": [
+      "劇社模擬投影機租借。$q$ 是每日借用小時，$p$ 是每小時的點數。各班的願付價是 $12-b(q-4)$，其中 $b>0$。供應要價由 $8+q$ 降到 $4+q$。固定同一條需求線作前後比較，再改用 $b=1/4,1,4$。找出降價與增量何時最大、最小。說明斜率趨向兩端時的情況，以及為何比較時要固定原交點。",
+      "A drama club simulates projector hire. Let $q$ be hours hired per day and $p$ tokens per hour. The willingness to pay is $12-b(q-4)$ with $b>0$. The asking price falls from $8+q$ to $4+q$. Keep the demand line fixed within each before-and-after comparison, then repeat for $b=1/4,1,4$. When are the price drop and quantity gain largest and smallest? Explain the limiting cases and why the initial intersection should be held fixed."
+    ],
+    "hint": [
+      "令 $x$ 為比原成交量多出的時數。把供應下降的幅度分成兩段。",
+      "Let $x$ be the extra hours hired. Split the downward supply shift into two parts."
+    ]
+  },
+  {
+    "id": "G5-15.5-P-03",
+    "parent": null,
+    "unit": "11.1",
+    "type": "open",
+    "prompt": [
+      "虛構島上燃料站的日需求是 $46-2p$，平日供應是 $6+2p$，數量以百升計，$p$ 是每百升的點數。短缺使每日可到貨量最多為 $18$。先算價格可自由調整且無存貨時的正常與短缺均衡。再檢視站方定價 $10$、首日開站前存貨 $9$、每天開站時到貨 $15,18,18,12,17,16$、每天最多售出 $22$ 的情境。每天有新需求，另有上一天關站時未滿足需求的一固定比例返回。首日沒有舊單。模擬關站時未滿足量為 $4,8,12,20,19,20$。只用首兩日估計返回比例，與全數返回假設比較，按餘下日子的平均絕對誤差評估。批判靜態圖，提出能區分解釋的新紀錄。",
+      "At a fictional island fuel station daily demand is $46-2p$ and ordinary supply is $6+2p$ in hundreds of litres, with $p$ tokens per hundred litres. Deliveries during a shortage cannot exceed $18$ per day. Find both ordinary and shortage equilibria with flexible prices and no stocks. Then study a posted price of $10$, an initial stock of $9$ before the first delivery, opening deliveries $15,18,18,12,17,16$ and a daily sales limit of $22$. Each day brings fresh demand plus a fixed fraction of yesterday’s unfilled volume. There are no old orders on the first day. Simulated closing backlogs are $4,8,12,20,19,20$. Estimate the returning fraction using only the first two days. Compare it with full return by mean absolute error over the remaining days. Critique the static graph and propose new records to distinguish explanations."
+    ],
+    "hint": [
+      "分開記錄燃料與訂單。今天賣出一個單位，會同時從哪兩個總量扣除？",
+      "Keep separate records of fuel and orders. Which two totals both lose one unit when a unit sells?"
+    ]
+  },
+  {
+    "id": "G5-15.5-J-01",
+    "parent": null,
+    "unit": "11.1",
+    "type": "open",
+    "prompt": [
+      "校慶工場模擬製作 $0$ 至 $16$ 批襟章，只能整批。售價每批 $24-q/2$ 點，$q$ 是製作並售出的批數。含已承擔固定成本的總成本為 $C(q)=36+4q+q^2/2$。以連續曲線解釋平均與邊際成本、收益及盈餘的形狀，再找整數決策。 每開新一組最多四批另收 $K$ 點，未製作便不收。比較 $K=0,4,9$。求 $0\\le K\\le12$ 內改變選擇的界線，保留平手。核對下一批實際增量與曲線斜率，提交圖表和課堂短述。",
+      "A fair workshop simulates production from $0$ to $16$ whole batches of badges. The selling price is $24-q/2$ tokens per batch where $q$ is the number made and sold. Total cost including an unavoidable fixed cost is $C(q)=36+4q+q^2/2$. Use continuous curves to explain average and marginal costs, revenue and profit. Then choose whole batches. Starting each new group of up to four batches adds $K$ tokens. No group fee applies at zero. Compare $K=0,4,9$. Find the switching threshold on $0\\le K\\le12$ and preserve ties. Check the actual extra cost of one more batch against the slope. Submit a graph and a brief classroom summary."
+    ],
+    "hint": [
+      "先求沒有開機費的盈餘。每個已開組數下只需找一個最佳批數。",
+      "First find profit without startup fees. For each number of active groups, find the best batch count."
+    ]
+  },
+  {
+    "id": "G5-15.5-J-02",
+    "parent": null,
+    "unit": "11.1",
+    "type": "open",
+    "prompt": [
+      "模擬錄音室用每週可分割的小時數 $q$ 排序，從願付價最高的一小段時間開始。逆需求 $20-q$，邊際供應成本 $4+q$，單位為每小時點數。找競爭均衡與雙方剩餘，將每小段按最高願付價收費作比較。 保留均衡供應量，先向排名最前的 $r$ 小時收該段末端的願付價，其餘按競爭價。假定資格可核對，不能轉售或轉入低價段。找使收益最高的切分及剩餘變化。若高價時段有四分之一拒付而空置，低價銷量不變，再找最佳切分。圖示並作課堂短述，評估公平與可行性。",
+      "In a simulated studio, rank divisible weekly hours $q$ from the highest willingness to pay. Inverse demand is $20-q$ and marginal supply cost is $4+q$ in tokens per hour. Find competitive equilibrium and both surpluses. Compare charging each small interval its full willingness to pay. Keep the equilibrium hours on offer. Charge the top $r$ hours the willingness to pay at their cutoff and the rest the competitive price. Assume eligibility can be checked with no resale or downgrade. Maximize revenue and compare surpluses. If a quarter of high-price hours go unsold through refusals while low-price sales stay fixed, optimize the split again. Diagram the result and discuss fairness and feasibility in a brief classroom summary."
+    ],
+    "hint": [
+      "把競爭價以上的三角形分割成多收的矩形及仍由使用者保留的兩個小三角形。",
+      "Split the triangle above the competitive price into the extra receipts rectangle and two smaller triangles retained by users."
+    ]
+  },
+  {
+    "id": "G5-15.5-J-03",
+    "parent": null,
+    "unit": "11.1",
+    "type": "comprehensive",
+    "prompt": [
+      "校園模擬市場同賣散裝海報 A 與已裝框版 B。每週數量以百份計，每百份標價 $p,q$ 點。固定 $q=5$，觀察 $p=4,8$ 時 A 需求為 $16,4$，供應為 $8,12$。固定 $p=6$，在 $q=4,6$ 時 B 需求為 $8,4$，供應為 $5,7$。兩種供應各自只看本身價格。單獨提高另一款標價一點，使本款需求多一百份。假設直線在試驗附近有效。 建立忽略聯動及保留聯動兩個模型。活動令 A 在各價格下的需求增加 $h$ 百份，負值表示下降。先預測，封存後才用留出情境 $h=-5.5,2.2,5.5$ 的觀察價對 $(4.6,4.5),(6.6,5.3),(7.4,5.5)$ 比較平均絕對誤差。推廣至多款，說明何時有唯一且可行的均衡。 另取 $h=4.4$，在聯動模型把 A 的額外供應分別設為 $\\max(0,p-6)^2$，或 $p\\ge7$ 才整批增加 $3$ 百份。檢查交點，若無法清市，試改規則。交完整雙語報告、圖表、程式及課堂短述，說明誤差與限制。",
+      "A simulated school market offers loose posters A and framed copies B. Count hundreds of copies per week. Prices are $p,q$ tokens per hundred. Holding $q=5$, observe at $p=4,8$ that A demands are $16,4$ and supplies $8,12$. Holding $p=6$, at $q=4,6$ B demands are $8,4$ and supplies $5,7$. Each supply depends only on its own price. Raising the other price alone by one token adds one hundred copies to demand. Assume linear responses locally. Build independent and linked models. An event adds $h$ hundreds to demand for A at every price, with negative values indicating declines. Freeze predictions before testing the held-out settings $h=-5.5,2.2,5.5$ against price pairs $(4.6,4.5),(6.6,5.3),(7.4,5.5)$ by mean absolute error. Generalize to many products. Explain when a unique feasible equilibrium exists. Separately at $h=4.4$, add extra A supply to the linked model either as $\\max(0,p-6)^2$ or, once $p\\ge7$, as a block of $3$ hundreds. Test for clearing and revise the rule if needed. Submit a full bilingual report, figures, code and classroom summary, including errors and limitations."
+    ],
+    "hint": [
+      "先固定另一款價格，從兩筆觀察估算本款的直線。再把另一款偏離固定價的部分加回去。跳變前後須各自求根及檢查區間。",
+      "First estimate each line from its two observations with the other price fixed. Add back the other price deviation. Solve and check both sides of the jump separately."
+    ]
+  },
+  {
+    "id": "G5-15.5-J-04",
+    "parent": null,
+    "unit": "11.1",
+    "type": "comprehensive",
+    "prompt": [
+      "模擬班內 $20$ 人都偏好集體使用自備杯，卻有人不願單獨開始。每人選擇取決於較早活動公布的參與人數，達到個人門檻便參與。門檻 $0,2,5,8,11,14,17$ 對應人數 $2,2,3,5,3,3,2$。比較只看最近一場，和要求最近兩場都達標的規則。畫出累計人數與對角線，找恆定狀態及轉變界線。 只用門檻表定模型。四次獨立模擬中，由舊至新的公開人數對為 $(4,8),(8,8),(8,12),(12,15)$，下一次觀察值依次是 $4,11,12,15$。用平均絕對誤差比較。從低位歷史 $(4,4)$ 出發，可用一次或連續兩次動員活動，實際達到相同的指定人數。找能引起持續全員參與的最低動員規模，動員結束後沒有強制參與。 若原來門檻為 $8$ 的其中四人改為 $9$，重做建議，並解釋個人意願與群體結果的分歧。交完整雙語報告、圖表、程式及課堂短述。辨別真實參與和虛報人數的分別。",
+      "All $20$ members of a simulated class prefer collective reusable cup use, yet some hesitate to start alone. Each person joins if a published attendance count from an earlier event reaches their threshold. Thresholds $0,2,5,8,11,14,17$ have counts $2,2,3,5,3,3,2$ respectively. Compare using the last event alone with requiring both previous events to qualify. Graph cumulative attendance against the diagonal. Find constant states and transition boundaries. Set the models using only the threshold table. Four independent simulations publish successive counts from older to newer $(4,8),(8,8),(8,12),(12,15)$, with next observations $4,11,12,15$ respectively. Compare mean absolute errors. Start from the low history $(4,4)$. One launch or two consecutive launches can actually achieve the same chosen count at each launch. Find the lowest launch attendance that yields sustained full participation after organizers stop intervening. If four people with threshold $8$ raise it to $9$, revise the proposal. Explain the gap between individual preference and the group outcome. Submit a full bilingual report with graphs, code and a class summary. Distinguish real participation from misreporting the count."
+    ],
+    "hint": [
+      "每一門檻用「小於或等於預期人數」測試。兩場規則須保存兩筆狀態。分開計算動員人數和結束後自願回來的人數。",
+      "Count thresholds less than or equal to the expected attendance. Keep both entries for the two-event rule. Separate launch attendance from subsequent voluntary returns."
+    ]
+  }
+]
