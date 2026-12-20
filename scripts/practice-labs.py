@@ -6974,7 +6974,654 @@ plt.close(fig)''')
                "Show why one endpoint suffices. Give the adjacent failure.")
 
 
+def afterpulse(md, code):
+    md("intro", "展板每次補光 30 格，四分鐘減半。只在下一次補光之前讀數。",
+       "A pulse adds 30 units. The display halves in four minutes. Read it just before the next pulse.")
+    md("hook", "谷值達到極限的四分之三，和嚴格超過它，要等同樣久嗎？",
+       "Will reaching three quarters of the limiting low take as many cycles as strictly exceeding it?",
+       "## 1　先預測 · Predict")
+    code('prediction','''my_prediction = ""''')
+    md("explore", "gap 是兩次補光相隔的分鐘數。試 2、4、8。列表 lows 從第零輪開始，append 在末端記下一次結果。",
+       "Set gap to 2, 4 and 8 minutes. The list lows starts at cycle zero. append adds the next reading.",
+       "## 2　探索 · Explore")
+    code('inputs','''gap = 2
+if gap not in (2, 4, 8):
+    raise ValueError("使用建議數值。Try 2, 4, 8.")
+r = 2 ** (-gap / 4)
+lows = [0.0]
+for cycle in range(1, 9):
+    lows.append(r * (lows[-1] + 30))
+print(lows[:3])''')
+    md("theory", "先加 30 再乘保留率 r。若谷值不再改變，它必須滿足 L = r(L + 30)。",
+       "Add 30 before multiplying by retention r. An unchanging low satisfies L = r(L + 30).",
+       "## 3　模型 · Model")
+    code('model','''limit = 30 * r / (1 - r)
+fraction = [v / limit for v in lows]
+first = next(n for n in range(9) if fraction[n] > 0.75 + 1e-12)
+print(limit, first)''')
+    md("proof", "以 L 減去更新式，每輪餘差乘 r。用 1−rⁿ 檢查累積比例。接近相等時用小容差避免將捨入當成越界。",
+       "Subtract the update from L. Each gap shrinks by r. Check the fraction with 1−rⁿ. Use a small tolerance to protect equality against rounding.",
+       "## 4　簡證 · Justify")
+    code('check','''for n, f in enumerate(fraction):
+    assert abs(f - (1 - r**n)) < 1e-12
+print(fraction[first - 1], fraction[first])''')
+    md("plot", "橫軸是輪數。哪一個點剛好在虛線上？改用分鐘時，要把橫座標乘甚麼？",
+       "The horizontal axis counts cycles. Which point lands on the dashed line? How do you convert cycles to minutes?",
+       "## 5　讀圖 · Read the plot")
+    code('plot-work','''fig, ax = plt.subplots(figsize=(7.4, 3.7), dpi=125, layout="constrained")
+ax.plot(range(9), fraction, "o-", color=ink, label="Pre-pulse fraction")
+ax.axhline(0.75, color=accent, ls="--", label="Target")
+ax.set(xlabel="Cycle", ylabel="Fraction of limiting low", ylim=(-0.05,1.08))
+ax.legend(frameon=False, loc="lower right")
+plt.show()
+plt.close(fig)''')
+    md("exercise", "把設定換成獨立題的條件。列出首次越界與前一輪的比例。",
+       "Use the separate exercise settings. Show the first crossing and the preceding fraction.",
+       "## 6　獨立練習 · Apply")
+    code('trial-work','''def crossing(interval, half_life, fraction):
+    pass''')
+    fit_report(md, code, "G5-11.2-P-03", "11.2", "用嚴格不等式和相鄰兩輪的讀數，說明何時首次越界。",
+               "Justify the first crossing with a strict inequality and two neighbouring readings.")
+
+
+def delaycurve(md, code):
+    md("intro", "每次按掣後，展板由暗轉亮，三分鐘後達到 10 格，再慢慢變暗。",
+       "After each press the board gradually brightens, peaks at 10 after three minutes and fades.")
+    md("hook", "最後一次按掣後，合計亮度一定再等三分鐘才達峰嗎？",
+       "Must the combined light peak exactly three minutes after the last press?",
+       "## 1　先預測 · Predict")
+    code('prediction','''my_prediction = ""''')
+    md("explore", "period 是按掣間距，試 2、4、6。函數 pulse 的 s 是按掣以後的時間。s 為負代表尚未按掣。",
+       "Try periods of 2, 4 and 6. The argument s of pulse is elapsed time since a press. Negative s means it has not happened yet.",
+       "## 2　探索 · Explore")
+    code('inputs','''period = 2
+if period not in (2, 4, 6):
+    raise ValueError("使用建議數值。Try 2, 4, 6.")
+import math
+def pulse(s):
+    return 0.0 if s < 0 else 10 * s/3 * math.exp(1 - s/3)
+print(pulse(-1), pulse(0), pulse(3))''')
+    md("theory", "假設各束光互不干擾，合計值就是四個平移後的函數相加。用 0.1 分鐘的網格搜尋最後一個峰。",
+       "Assume independent contributions. Add four shifted curves and search for the last peak on a grid spaced by 0.1 minute.",
+       "## 3　模型 · Model")
+    code('model','''def total(s):
+    return sum(pulse(s + j * period) for j in range(4))
+times = [j / 10 for j in range(81)]
+best = max(times, key=total)
+print(best, total(best))''')
+    md("proof", "在最後按掣以後，總和可寫成 exp(−s/3) 乘一次式，導數的零點決定峰位。用更細的網格核對。",
+       "After the last press the sum is exp(−s/3) times a linear function. Its derivative locates the peak. Recheck with a finer grid.",
+       "## 4　簡證 · Justify")
+    code('check','''fine = max((j / 100 for j in range(801)), key=total)
+assert total(fine) + 1e-10 >= total(best)
+print(fine, total(fine))''')
+    md("plot", "對照最後一束及總和的最高點。曲線橫軸由最後一次按掣起算。",
+       "Compare the fourth pulse with the total. Time starts at the last press.",
+       "## 5　讀圖 · Read the plot")
+    code('plot-work','''fig, ax = plt.subplots(figsize=(7.4, 3.7), dpi=125, layout="constrained")
+ax.plot(times, [total(t) for t in times], color=ink, label="Sum")
+ax.plot(times, [pulse(t) for t in times], color=accent, ls="--", label="Last pulse")
+ax.scatter([best], [total(best)], color=ink)
+ax.set(xlabel="Minutes after last press", ylabel="Light units")
+ax.legend(frameon=False)
+plt.show()
+plt.close(fig)''')
+    md("exercise", "改用題目的脈衝和觀察窗，分開報告採樣最高點和連續峰值。",
+       "Use the task pulse and window. Distinguish sampled and continuous peaks.",
+       "## 6　獨立練習 · Apply")
+    code('trial-work','''def delayed_sum(elapsed, period, peak_time):
+    pass''')
+    fit_report(md, code, "G5-11.2-P-07", "11.2", "說明線性疊加何時合理，並量度網格加密造成的改變。",
+               "Explain when superposition applies and quantify the effect of refinement.")
+
+
+def darkstop(md, code):
+    md("intro", "展板從 ln 2 開始，以 k exp(C) 的速率下降。當讀數降到零就熄滅。",
+       "A board starts at ln 2 and fades at rate k exp(C). It switches off at zero.")
+    md("hook", "如果下降速率隨亮度減小，是否永遠達不到零？",
+       "If the fading rate slows down, will the reading ever reach zero?",
+       "## 1　先預測 · Predict")
+    code('prediction','''my_prediction = ""''')
+    md("explore", "試三個 k 值 0.05、0.1、0.2。exp 和 log 分別計算自然指數及自然對數。",
+       "Try k values of 0.05, 0.1 and 0.2. exp and log compute the natural exponential and logarithm.",
+       "## 2　探索 · Explore")
+    code('inputs','''k = 0.05
+if k not in (0.05, 0.1, 0.2):
+    raise ValueError("使用建議數值。Try 0.05, 0.1, 0.2.")
+import math
+initial = math.log(2)
+z0 = math.exp(-initial)
+print(z0)''')
+    md("theory", "把讀數 C 換成 z = exp(−C)。由 z′ = −zC′ 得 z′ = k，於是 z 按直線增加。",
+       "Set z = exp(−C). Since z′ = −zC′, we have z′ = k and z increases linearly.",
+       "## 3　模型 · Model")
+    code('model','''def raw(t):
+    return -math.log(z0 + k*t)
+stop = (1 - z0) / k
+print(stop, raw(12))''')
+    md("proof", "C = 0 時 z = 1。計算抵達時刻，並驗證還原後的初值與終值。",
+       "At C = 0 we have z = 1. Find the arrival time and verify both endpoint readings.",
+       "## 4　簡證 · Justify")
+    code('check','''assert abs(raw(0) - initial) < 1e-12
+assert abs(raw(stop)) < 1e-12
+print(raw(stop/2))''')
+    md("plot", "在零點後兩條曲線分開。哪一條需要添加停止規則？",
+       "Which curve needs an additional stopping rule after the two paths diverge?",
+       "## 5　讀圖 · Read the plot")
+    code('plot-work','''fig, ax = plt.subplots(figsize=(7.4, 3.7), dpi=125, layout="constrained")
+time = [i/10 for i in range(121)]
+ax.plot(time, [raw(t) for t in time], color=accent, ls="--", label="Formula")
+ax.plot(time, [max(0, raw(t)) for t in time], color=ink, label="Board")
+ax.axvline(stop, color="#374559", ls=":")
+ax.set(xlabel="Minute", ylabel="Reading")
+ax.legend(frameon=False)
+plt.show()
+plt.close(fig)''')
+    md("exercise", "在新題中疊加重複補光。先在變換空間描述一次跳升，再寫週期末遞推。",
+       "For repeated pulses in the new task first express one jump in the transformed state. Then give the end-of-cycle recurrence.",
+       "## 6　獨立練習 · Apply")
+    code('trial-work','''def pulse_map(z, jump, duration, rate):
+    pass''')
+    fit_report(md, code, "G5-11.2-P-08", "11.2", "檢查整段過程是否符合非負約束，標明超出範圍的處理。",
+               "Check nonnegativity over the whole interval and state your boundary convention.")
+
+
+def turnsteps(md, code):
+    md("intro", "一個舞台動畫的高度滿足 y′ = 2t−1，從 y(0) = 2 出發。只記錄首 1.5 秒。",
+       "A stage animation follows y′ = 2t−1 from y(0) = 2. Watch its first 1.5 seconds.")
+    md("hook", "起初向下，甚麼時候才改向上？粗網格能準確看見轉折嗎？",
+       "When does the descending motion reverse? Can a coarse grid locate the turn?",
+       "## 1　先預測 · Predict")
+    code('prediction','''my_prediction = ""''')
+    md("explore", "試 3、6、12 步。每一格寬度 h 是總時間除以總步數。",
+       "Try 3, 6 and 12 steps. Divide the duration by the number of steps to get h.",
+       "## 2　探索 · Explore")
+    code('inputs','''n = 3
+if n not in (3, 6, 12):
+    raise ValueError("使用建議數值。Try 3, 6, 12.")
+h = 1.5 / n
+def slope(t):
+    return 2*t - 1
+print(h, slope(0))''')
+    md("theory", "用每步起點的斜率乘時間，逐次加到高度。不要把斜率本身當成高度。",
+       "Multiply the starting slope by the duration of each step and add that change to the height. A slope is not a height.",
+       "## 3　模型 · Model")
+    code('model','''times = [j*h for j in range(n + 1)]
+y = [2.0]
+for t in times[:-1]:
+    y.append(y[-1] + h*slope(t))
+print(y[-1])''')
+    md("proof", "微分 t²−t+2 可還原斜率。真實增量每步比 Euler 多 h²，總差為 nh²。",
+       "Differentiate t²−t+2 to recover the slope. Each exact increment exceeds Euler by h², giving total error nh².",
+       "## 4　簡證 · Justify")
+    code('check','''def exact(t):
+    return t*t - t + 2
+error = exact(1.5) - y[-1]
+assert abs(error - n*h*h) < 1e-12
+print(error)''')
+    md("plot", "比較曲線與折線的最低點。哪些時刻會出現水平線段？",
+       "Compare the minima. At which time does a horizontal segment appear?",
+       "## 5　讀圖 · Read the plot")
+    code('plot-work','''fig, ax = plt.subplots(figsize=(7.4, 3.7), dpi=125, layout="constrained")
+fine = [i/100 for i in range(151)]
+ax.plot(fine, [exact(t) for t in fine], color=accent, ls="--", label="Exact")
+ax.plot(times, y, "o-", color=ink, label="Euler")
+ax.set(xlabel="Seconds", ylabel="Height")
+ax.legend(frameon=False)
+plt.show()
+plt.close(fig)''')
+    md("exercise", "回到題目的非線性斜率，完整列出各步起點、斜率及終點。",
+       "Use the nonlinear slope in the task and record each start, slope and endpoint.",
+       "## 6　獨立練習 · Apply")
+    code('trial-work','''def trajectory(t0, y0, step, count):
+    pass''')
+    fit_report(md, code, "G5-11.5-P-04", "11.5", "報告前幾步，保留內部精度，另在同一終點比較半步長結果。",
+               "Report the first steps with unrounded internal values. Halve the step size at the same endpoint.")
+
+
+def compoundgrid(md, code):
+    md("intro", "模擬工具箱起初有 100 點。每年按固定比例連續增長，先研究一年的期末點數。",
+       "A simulated toolbox starts with 100 credits. Investigate one year of growth at a constant relative rate.")
+    md("hook", "每個小步獲得的增量更少，為何點數反而可能更高？",
+       "Why can smaller increments leave more credits at the end?",
+       "## 1　先預測 · Predict")
+    code('prediction','''my_prediction = ""''')
+    md("explore", "試 rate = 0.05、0.1、0.2。n 是每年的更新次數，迴圈中的每個 n 都從 100 點開始。",
+       "Try rates of 0.05, 0.1 and 0.2. Each update count n starts again at 100.",
+       "## 2　探索 · Explore")
+    code('inputs','''rate = 0.05
+if rate not in (0.05, 0.1, 0.2):
+    raise ValueError("使用建議數值。Try 0.05, 0.1, 0.2.")
+import math
+counts = [1, 2, 4, 10, 100, 1000, 10000]
+def repeated(n):
+    v = 100.0
+    for j in range(n):
+        v *= 1 + rate/n
+    return v
+print(repeated(2))''')
+    md("theory", "每次將點數乘 1 + rate/n。先重複相乘，再用 log1p 計算 ln(1+x)，避免很小的增量被捨去。",
+       "Multiply by 1 + rate/n at each update. Use log1p for ln(1+x) to retain small increments.",
+       "## 3　模型 · Model")
+    code('model','''def stable(n):
+    return 100 * math.exp(n * math.log1p(rate/n))
+target = 100 * math.exp(rate)
+gaps = [target - stable(n) for n in counts]
+print(target, stable(10))''')
+    md("proof", "ln(1+x) 小於 x，其中 x 為正。因此有限次更新的結果小於連續解。核對重複乘法與對數算法。",
+       "For positive x, ln(1+x) is smaller than x. Hence finite updates stay below continuous growth. Cross-check the logarithmic calculation.",
+       "## 4　簡證 · Justify")
+    code('check','''for n in counts:
+    assert abs(repeated(n) - stable(n)) < 1e-8
+assert min(gaps) > 0
+print(gaps[-1])''')
+    md("plot", "兩軸都以倍數顯示。更新次數增加十倍，差距約縮小多少？",
+       "Both axes are logarithmic. How does the gap change when the update count grows tenfold?",
+       "## 5　讀圖 · Read the plot")
+    code('plot-work','''fig, ax = plt.subplots(figsize=(7.4, 3.7), dpi=125, layout="constrained")
+ax.loglog(counts, gaps, "o-", color=ink)
+ax.set(xlabel="Updates per year", ylabel="Gap to continuous total")
+ax.grid(alpha=0.28, which="major")
+plt.show()
+plt.close(fig)''')
+    md("exercise", "回到獨立題，分清年增長率與每步倍率。解釋為甚麼不同算法在同一更新次數應一致。",
+       "Distinguish the annual rate from the step multiplier in the task. Explain why two implementations with the same update count should agree.",
+       "## 6　獨立練習 · Apply")
+    code('trial-work','''def credit_total(start, rate, count):
+    pass''')
+    fit_report(md, code, "G5-11.5-P-07", "11.5", "報告更新次數、差距與計算精度，指出比較時保持不變的量。",
+               "Report update counts, gaps and precision. Identify quantities kept fixed.")
+
+
+def twoslopes(md, code):
+    md("intro", "訊號滿足 y′ = −y/2，初值 8。把首六小時分成幾步，比較兩個用到終點斜率的方法。",
+       "A signal follows y′ = −y/2 from 8. Compare two methods using an endpoint slope over six hours.")
+    md("hook", "用一步預測的終點和真正解出的終點，會給出相同倍率嗎？",
+       "Will a predicted endpoint and an implicitly solved endpoint give the same multiplier?",
+       "## 1　先預測 · Predict")
+    code('prediction','''my_prediction = ""''')
+    md("explore", "設總步數 n 為 2、3、6。每步長 h，先存下 z = h/2。",
+       "Use 2, 3 or 6 steps. With spacing h, store z = h/2 first.",
+       "## 2　探索 · Explore")
+    code('inputs','''n = 2
+if n not in (2, 3, 6):
+    raise ValueError("使用建議數值。Try 2, 3, 6.")
+import math
+h = 6 / n
+z = h / 2
+print(h, z)''')
+    md("theory", "Heun 用 Euler 預測值計算第二個斜率。隱式梯形直接用未知的下一值，所以先要解方程。",
+       "Heun uses the Euler prediction to form the second slope. The implicit trapezoid uses the unknown next value itself.",
+       "## 3　模型 · Model")
+    code('model','''predictor = [8.0]
+trapezoid = [8.0]
+for j in range(n):
+    old = predictor[-1]
+    guess = old - z * old
+    predictor.append(old - z*(old + guess)/2)
+    trapezoid.append(trapezoid[-1]*(1 - z/2)/(1 + z/2))
+print(predictor[-1], trapezoid[-1])''')
+    md("proof", "設當前值 v、新值 w。把 w = v−z(v+w)/2 移項，再將計算結果代回等式檢查。",
+       "For current v and next w, rearrange w = v−z(v+w)/2. Check the equation by substitution.",
+       "## 4　簡證 · Justify")
+    code('check','''for v, w in zip(trapezoid, trapezoid[1:]):
+    assert abs(w - v + z*(v + w)/2) < 1e-12
+print(8 * math.exp(-3))''')
+    md("plot", "哪一條曲線在精確解上方？觀察第一步的差異，再看終點。",
+       "Which curve is above the exact path? Inspect the first step and the endpoint.",
+       "## 5　讀圖 · Read the plot")
+    code('plot-work','''fig, ax = plt.subplots(figsize=(7.4, 3.7), dpi=125, layout="constrained")
+time = [j*h for j in range(n+1)]
+fine = [j/20 for j in range(121)]
+ax.plot(fine, [8*math.exp(-t/2) for t in fine], color="#344554", ls=":", label="Exact")
+ax.plot(time, predictor, "s--", color=ink, label="Heun")
+ax.plot(time, trapezoid, "o-", color=accent, label="Implicit")
+ax.set(xlabel="Hours", ylabel="Signal")
+ax.legend(frameon=False)
+plt.show()
+plt.close(fig)''')
+    md("exercise", "題目改用依賴時間的係數。分別寫出步首和步尾係數，再整理未知量。",
+       "The exercise uses a time-dependent coefficient. Write both endpoint coefficients before isolating the unknown.",
+       "## 6　獨立練習 · Apply")
+    code('trial-work','''def time_step(t, y, h):
+    pass''')
+    fit_report(md, code, "G5-11.5-J-03", "11.5", "並列算法與誤差，說明哪項斜率來自預測，哪項由方程解出。",
+               "Compare errors. Identify which slope is predicted and which is solved.")
+
+
+def offgrid(md, code):
+    md("intro", "模擬儲水量滿足 y′ = (10−y)²/10，初值 2。每一分鐘更新一次，但觀察時刻在首分鐘之內。",
+       "Storage follows y′ = (10−y)²/10 from 2. Updates occur once per minute. The observation lies inside the first minute.")
+    md("hook", "縮短最後一步和沿弦插值，在哪種算法一定相同？",
+       "For which method must a shorter step agree with interpolation along the chord?",
+       "## 1　先預測 · Predict")
+    code('prediction','''my_prediction = ""''')
+    md("explore", "把 target 設成 0.25、0.5、0.75。先看 Euler 的結果。",
+       "Choose target 0.25, 0.5 or 0.75. Start with Euler.",
+       "## 2　探索 · Explore")
+    code('inputs','''target = 0.25
+if target not in (0.25, 0.5, 0.75):
+    raise ValueError("使用建議數值。Try 0.25, 0.5, 0.75.")
+def rate(y):
+    return (10 - y)**2 / 10
+def euler(h):
+    return 2 + h * rate(2)
+print(euler(target))''')
+    md("theory", "Heun 另算預測終點的斜率。比較直接走到目標與先走一整步再插值。",
+       "Heun recomputes the slope at a predicted endpoint. Compare stepping directly to the target and interpolating a full step.",
+       "## 3　模型 · Model")
+    code('model','''def heun(h):
+    return 2 + h * (rate(2) + rate(euler(h))) / 2
+def chord(h):
+    return 2 + h * (heun(1) - 2)
+print(heun(target), chord(target))''')
+    md("proof", "Euler 在整步內只用起點斜率，所以同一直線上的兩個算法相等。Heun 用到隨步長改變的預測點。",
+       "Euler uses just the starting slope across the step. The two evaluations coincide on that line. Heun changes the predicted state with the step size.",
+       "## 4　簡證 · Justify")
+    code('check','''assert abs(euler(target) - (2 + target*(euler(1)-2))) < 1e-12
+def exact(t):
+    return 10 - 1/(1/8 + t/10)
+print(exact(target))''')
+    md("plot", "比較同一時刻的兩個點。用精確值再判斷誤差，避免憑圖猜測。",
+       "Compare both points at one time and use the exact value to measure the error.",
+       "## 5　讀圖 · Read the plot")
+    code('plot-work','''fig, ax = plt.subplots(figsize=(7.4, 3.7), dpi=125, layout="constrained")
+time = [j/100 for j in range(101)]
+ax.plot(time, [exact(t) for t in time], color="#384250", ls=":", label="Exact")
+for f, label, c in [(heun, "Short step", ink), (chord, "Chord", accent)]:
+    ax.plot(time, [f(t) for t in time], color=c, label=label)
+    ax.scatter([target], [f(target)], color=c)
+ax.set(xlabel="Minute", ylabel="Storage")
+ax.legend(frameon=False)
+plt.show()
+plt.close(fig)''')
+    md("exercise", "對新題的每種方法明確記下觀察時間和取值法。若結果超過容量，先核對步長。",
+       "State the sampling convention for each method in the task. If a value overshoots capacity, check the step size.",
+       "## 6　獨立練習 · Apply")
+    code('trial-work','''def sample(t, step, method):
+    pass''')
+    fit_report(md, code, "G5-11.5-J-05", "11.5", "列明最後一步長度、插值方式及評估誤差時採用的參考值。",
+               "Give the last step, interpolation method and reference used to measure error.")
+
+
+def lostconstant(md, code):
+    md("intro", "把 y′ = (y−1)² 視為偏差指標的變化率。研究同一條規則下三條不同起點的軌跡。",
+       "Study three trajectories of a deviation index evolving by y′ = (y−1)².")
+    md("hook", "在 1 出發時，變化率為零。它能一直停留在 1 嗎？",
+       "The rate is zero at 1. Can the path stay there?",
+       "## 1　先預測 · Predict")
+    code('prediction','''my_prediction = ""''')
+    md("explore", "initial 分別取 0、1、2。Python 的 if 可以在做除法以前識別特殊情況。",
+       "Try initial values 0, 1 and 2. Use if to catch the exceptional case before dividing.",
+       "## 2　探索 · Explore")
+    code('inputs','''initial = 0
+if initial not in (0, 1, 2):
+    raise ValueError("使用建議數值。Try 0, 1, 2.")
+def rate(y):
+    return (y - 1)**2
+print(rate(initial))''')
+    md("theory", "令 u = y−1。當 u 不為零，1/u 的變化率恒為 −1。因此 1/u 從初值沿直線下降。",
+       "Let u = y−1. Where u is nonzero, 1/u has constant slope −1. The reciprocal moves on a straight line.",
+       "## 3　模型 · Model")
+    code('model','''def state(t):
+    u = initial - 1
+    if u == 0:
+        return 1.0
+    if 1 - t*u <= 0:
+        raise ValueError("越過分支 · Outside this branch")
+    return 1 + 1/(1/u - t)
+print(state(0), state(0.5))''')
+    md("proof", "微分後檢查符號。用左右鄰近的兩個讀數估算斜率，核對方程右端。",
+       "Check the sign by differentiation. Estimate the slope from nearby readings on both sides and compare it with the equation.",
+       "## 4　簡證 · Justify")
+    code('check','''eps = 1e-5
+slope = (state(0.5 + eps) - state(0.5 - eps))/(2*eps)
+assert abs(slope - rate(state(0.5))) < 1e-7
+print(rate(state(0.5)))''')
+    md("plot", "圖只畫到 0.8。將起點由 0 改成 2，曲線都上升，長期行為卻有甚麼不同？",
+       "The plot stops at 0.8. Starts at 0 and 2 both rise. How do their long-term behaviours differ?",
+       "## 5　讀圖 · Read the plot")
+    code('plot-work','''fig, ax = plt.subplots(figsize=(7.4, 3.7), dpi=125, layout="constrained")
+time = [j/100 for j in range(81)]
+ax.axhline(1, color=accent, ls="--", label="Equilibrium")
+ax.plot(time, [state(t) for t in time], color=ink, label="State")
+ax.scatter([0], [initial], color=ink)
+ax.set(xlabel="Time", ylabel="State", ylim=(-0.25, 6.5))
+ax.legend(frameon=False)
+plt.show()
+plt.close(fig)''')
+    md("exercise", "在題目中改用另一個平衡值與倍率。寫出被除去的常數解，逐一代回。",
+       "Use the new equilibrium and coefficient in the exercise. Recover any constant solution lost to division and check each case.",
+       "## 6　獨立練習 · Apply")
+    code('trial-work','''def separate(initial, centre, factor, time):
+    pass''')
+    fit_report(md, code, "G5-11.6-P-01", "11.6", "寫明所選的時間區間，說明為何分母不會等於零。",
+               "State the time interval and explain why the denominator stays nonzero.")
+
+
+def partsturn(md, code):
+    md("intro", "模擬累計得分 F 的斜率為 ln(a/x)，其中 x 為正。把 F(1) 定為零。",
+       "A cumulative score F has slope ln(a/x) for positive x. Set F(1) to zero.")
+    md("hook", "斜率在下降，分數一定也在下降嗎？",
+       "If the slope decreases, must the score decrease?",
+       "## 1　先預測 · Predict")
+    code('prediction','''my_prediction = ""''')
+    md("explore", "把 peak 設為 2、3、4。比較 rate(1) 和 rate(6) 的正負。",
+       "Set peak to 2, 3 or 4. Compare the signs of rate(1) and rate(6).",
+       "## 2　探索 · Explore")
+    code('inputs','''peak = 2
+if peak not in (2, 3, 4):
+    raise ValueError("使用建議數值。Try 2, 3, 4.")
+import math
+def rate(x):
+    return math.log(peak/x)
+print(rate(1), rate(6))''')
+    md("theory", "分部積分時令 u = ln(a/x)，dv = dx。因此 du = −dx/x，v = x。兩個負號消去，原函數是 x ln(a/x) + x。",
+       "Integrate by parts with u = ln(a/x) and dv = dx. Then du = −dx/x and v = x. The two minus signs give x ln(a/x) + x.",
+       "## 3　模型 · Model")
+    code('model','''def primitive(x):
+    return x*rate(x) + x
+def score(x):
+    return primitive(x) - primitive(1)
+print(score(peak), score(6))''')
+    md("proof", "以乘法法則微分第一項時多出 −1，恰由第二項抵消。扣除 x = 1 的值來滿足初值。",
+       "Differentiating the first term gives an extra −1, cancelled by the second. Subtract the value at x = 1 to match the initial condition.",
+       "## 4　簡證 · Justify")
+    code('check','''assert score(peak - 0.1) < score(peak) > score(peak + 0.1)
+assert score(1) == 0
+print(rate(peak))''')
+    md("plot", "虛線標出速率過零的位置。核對左右的讀數是否都比峰值小。",
+       "The dashed line marks zero slope. Compare both neighbouring scores to the peak.",
+       "## 5　讀圖 · Read the plot")
+    code('plot-work','''fig, ax = plt.subplots(figsize=(7.4, 3.7), dpi=125, layout="constrained")
+x = [j / 20 for j in range(20, 121)]
+ax.plot(x, [score(v) for v in x], color=ink)
+ax.axvline(peak, color=accent, ls="--")
+ax.scatter([peak], [score(peak)], color=accent)
+ax.set(xlabel="Input x", ylabel="Cumulative score")
+plt.show()
+plt.close(fig)''')
+    md("exercise", "題目另有因變量的指數因子。先分離，再檢查反求對數時可使用的區間。",
+       "The task adds an exponential factor in the dependent variable. Separate variables and check the interval for taking a logarithm.",
+       "## 6　獨立練習 · Apply")
+    code('trial-work','''def positive_interval(parameter, constant):
+    pass''')
+    fit_report(md, code, "G5-11.6-P-13", "11.6", "說明何時分數增加及下降，區分極值與定義域端點。",
+               "Explain where the score rises or falls. Distinguish the extremum from a domain endpoint.")
+
+
+def doublepole(md, code):
+    md("intro", "在 x 大於 1 的區間，拆解 a/[x(x−1)²]。一個因子出現了兩次。",
+       "Decompose a/[x(x−1)²] on x greater than 1. A factor occurs twice.")
+    md("hook", "只保留兩個不同根各一項，能否還原原式？",
+       "Can one term per distinct root reconstruct the expression?",
+       "## 1　先預測 · Predict")
+    code('prediction','''my_prediction = ""''')
+    md("explore", "factor 是分子，依次試 1、2、4。選取幾個不在極點的值比較。",
+       "Try numerators 1, 2 and 4. Test several points away from the poles.",
+       "## 2　探索 · Explore")
+    code('inputs','''factor = 1
+if factor not in (1, 2, 4):
+    raise ValueError("使用建議數值。Try 1, 2, 4.")
+import math
+def original(x):
+    return factor / (x*(x - 1)**2)
+print(original(2))''')
+    md("theory", "通分 A/x + B/(x−1) + C/(x−1)²。代入 0 與 1 比較分子可得 A=C=a，二次項抵消需要 B=−a。",
+       "Clear the denominators in A/x + B/(x−1) + C/(x−1)². Substitution into the numerator at 0 and 1 gives A=C=a. Cancelling the quadratic term requires B=−a.",
+       "## 3　模型 · Model")
+    code('model','''def incomplete(x):
+    return factor/x - factor/(x - 1)
+def complete(x):
+    return incomplete(x) + factor/(x - 1)**2
+print(complete(1.5), complete(2))''')
+    md("proof", "前兩項積分給對數。第三項給 −a/(x−1)，微分後檢查符號。",
+       "The first two integrals give logarithms. The third gives −a/(x−1). Differentiate it to verify the sign.",
+       "## 4　簡證 · Justify")
+    code('check','''def primitive(x):
+    return factor * (math.log(x/(x - 1)) - 1/(x - 1))
+for t in [1.25, 1.5, 2, 3]:
+    assert abs(original(t) - complete(t)) < 1e-10
+eps = 1e-5
+assert abs((primitive(2+eps)-primitive(2-eps))/(2*eps)-original(2)) < 1e-7
+print(primitive(3)-primitive(2))''')
+    md("plot", "虛線故意漏掉重根項。靠近 1 時誤差在變大還是縮小？",
+       "The dashed curve omits the repeated term on purpose. Does the error grow near 1?",
+       "## 5　讀圖 · Read the plot")
+    code('plot-work','''fig, ax = plt.subplots(figsize=(7.4, 3.7), dpi=125, layout="constrained")
+x = [j/100 for j in range(130, 401)]
+ax.plot(x, [original(t) for t in x], color=ink, label="Original")
+ax.plot(x, [incomplete(t) for t in x], color=accent, ls="--", label="Missing term")
+ax.set(xlabel="Input x", ylabel="Rate")
+ax.legend(frameon=False)
+plt.show()
+plt.close(fig)''')
+    md("exercise", "把分母改成題內的因式，自行求出三個係數，再積分及回代。",
+       "Use the task factors. Find all three coefficients, integrate and substitute back.",
+       "## 6　獨立練習 · Apply")
+    code('trial-work','''def partial_fractions(x, a, b, c):
+    pass''')
+    fit_report(md, code, "G5-11.6-P-21", "11.6", "列出不可跨越的點。驗證係數時比較分子多項式及數值。",
+               "List the excluded points. Check the numerator identity and test numerical values.")
+
+
+def logwindow(md, code):
+    md("intro", "從 exp(y) = c−sin(x²) 反求 y。今天只追蹤由零開始的第一段曲線。",
+       "Recover y from exp(y) = c−sin(x²). Follow the first continuous piece starting at zero.")
+    md("hook", "右方保持有限，是否已保證 y 存在？",
+       "Is a finite right side enough for y to exist?",
+       "## 1　先預測 · Predict")
+    code('prediction','''my_prediction = ""''')
+    md("explore", "試 offset = 0.25、0.5、1。asin 是正弦的反函數，輸出弧度。",
+       "Try offsets 0.25, 0.5 and 1. asin gives the inverse sine in radians.",
+       "## 2　探索 · Explore")
+    code('inputs','''offset = 0.25
+if offset not in (0.25, 0.5, 1):
+    raise ValueError("使用建議數值。Try 0.25, 0.5, 1.")
+import math
+def inside(x):
+    return offset - math.sin(x*x)
+print(inside(0))''')
+    md("theory", "先求最小正界點 b = √asin(c)。將 x 限於 0 ≤ x < b。先檢查 x 再計算 log。",
+       "Find the first positive boundary b = √asin(c). Restrict x to 0 ≤ x < b and check it before taking log.",
+       "## 3　模型 · Model")
+    code('model','''edge = math.sqrt(math.asin(offset))
+def state(x):
+    if not 0 <= x < edge:
+        raise ValueError("區間外 · Outside the interval")
+    return math.log(inside(x))
+print(edge, state(edge/2))''')
+    md("proof", "以指數還原右方，並用 y′ = −2x cos(x²)/exp(y) 核對。即使函數只觸及零也要排除該點。",
+       "Exponentiate to recover the right side and verify y′ = −2x cos(x²)/exp(y). Even a zero without a sign change is excluded.",
+       "## 4　簡證 · Justify")
+    code('check','''t = edge/2
+eps = 1e-5
+slope = (state(t+eps)-state(t-eps))/(2*eps)
+assert abs(math.exp(state(t))*slope + 2*t*math.cos(t*t)) < 1e-7
+print(math.exp(state(0)))''')
+    md("plot", "觀察靠近界點時的下降速度。圖中最後一點只是樣本，界點用虛線表示。",
+       "Inspect the drop near the boundary. The last sample lies before the dashed boundary.",
+       "## 5　讀圖 · Read the plot")
+    code('plot-work','''fig, ax = plt.subplots(figsize=(7.4, 3.7), dpi=125, layout="constrained")
+x = [j*edge/200 for j in range(200)]
+ax.plot(x, [state(t) for t in x], color=ink)
+ax.axvline(edge, ls="--", color=accent, label="Excluded boundary")
+ax.set(xlabel="Input x", ylabel="Recovered y", xlim=(0, 1.35))
+ax.legend(frameon=False)
+plt.show()
+plt.close(fig)''')
+    md("exercise", "題目另有線性項。分離變數後先找正值區間，才寫出顯式解。",
+       "The new task adds a linear term. Determine the positive interval after separation before writing the explicit solution.",
+       "## 6　獨立練習 · Apply")
+    code('trial-work','''def positive_piece(x, constant):
+    pass''')
+    fit_report(md, code, "G5-11.6-P-31", "11.6", "記錄區間、界點和代回誤差，分清側極限與端點值。",
+               "Report the interval, boundary and substitution error. Distinguish the one-sided limit from an endpoint value.")
+
+
+def blowclock(md, code):
+    md("intro", "簡化模型 y′ = y² 從正值出發。比較三個初值的可用時間。",
+       "The model y′ = y² starts positive. Compare its lifetime at three starting values.")
+    md("hook", "起點加倍，達到無界增長所需的時間會延長嗎？",
+       "Does doubling the initial value extend the time before blow-up?",
+       "## 1　先預測 · Predict")
+    code('prediction','''my_prediction = ""''')
+    md("explore", "把 initial 設為 1、2、4。倒數初值就是 1/initial。",
+       "Set initial to 1, 2 or 4. Its reciprocal is 1/initial.",
+       "## 2　探索 · Explore")
+    code('inputs','''initial = 1
+if initial not in (1, 2, 4):
+    raise ValueError("使用建議數值。Try 1, 2, 4.")
+deadline = 1 / initial
+print(deadline)''')
+    md("theory", "令 v = 1/y，由鏈式法則得 v′ = −1。直線 v 降至零的時刻不能再除。",
+       "Set v = 1/y. The chain rule gives v′ = −1. Division fails when that straight line reaches zero.",
+       "## 3　模型 · Model")
+    code('model','''def y(t):
+    if t >= deadline:
+        raise ValueError("到達界點 · Beyond this branch")
+    return 1/(deadline - t)
+print(y(deadline/2), y(0.9*deadline))''')
+    md("proof", "檢查 (1/y) + t 是否固定，分別取可用時間的一半和十分之九。",
+       "Check the invariant (1/y) + t halfway and nine tenths through the available time.",
+       "## 4　簡證 · Justify")
+    code('check','''for f in [0, 0.5, 0.9]:
+    t = f * deadline
+    assert abs(1/y(t) + t - 1/initial) < 1e-12
+print(y(0))''')
+    md("plot", "虛線是限制時刻，曲線在虛線以前結束。比較初值改變後橫軸如何壓縮。",
+       "The dashed line marks the limiting time. Compare the horizontal compression as the initial value changes.",
+       "## 5　讀圖 · Read the plot")
+    code('plot-work','''fig, ax = plt.subplots(figsize=(7.4, 3.7), dpi=125, layout="constrained")
+time = [j*deadline/100 for j in range(96)]
+ax.plot(time, [y(t) for t in time], color=ink, label="Finite branch")
+ax.axvline(deadline, color=accent, ls="--", label="Boundary")
+ax.set(xlabel="Time", ylabel="State", xlim=(0,1.1))
+ax.legend(frameon=False)
+plt.show()
+plt.close(fig)''')
+    md("exercise", "新題右端含時間及兩個狀態因子。列平衡解，代入初值，再找第一次分母為零的時刻。",
+       "The new rate involves time and two state factors. List equilibria, impose the initial condition and locate the first zero denominator.",
+       "## 6　獨立練習 · Apply")
+    code('trial-work','''def maximal_interval(t0, state0):
+    pass''')
+    fit_report(md, code, "G5-11.6-P-38", "11.6", "給出包含初始點的最大有效區間，指出哪些邊界來自原方程。",
+               "Find the maximal interval containing the initial point. Identify exclusions from the original equation.")
+
+
 LABS = {
+    "G5-11.2-P-03": ("10.3", "為何剛剛相等還要多等一輪？", "When equality needs one more cycle", afterpulse),
+    "G5-11.2-P-07": ("10.3", "四次按掣與一個延遲波峰", "Four presses and a delayed peak", delaycurve),
+    "G5-11.2-P-08": ("10.3", "把非線性讀數拉成直線", "Turning a nonlinear reading into a line", darkstop),
+    "G5-11.5-P-04": ("10.4", "步首斜率會錯過轉折嗎？", "Can a starting slope miss a turn?", turnsteps),
+    "G5-11.5-P-07": ("10.4", "把正增長分成更多小步", "Splitting growth into smaller steps", compoundgrid),
+    "G5-11.5-J-03": ("10.4", "平均兩個斜率之前", "Before averaging the slopes", twoslopes),
+    "G5-11.5-J-05": ("10.4", "想讀的時間不在格點上", "Reading between grid points", offgrid),
+    "G5-11.6-P-01": ("10.3", "除法前後少了哪個解？", "Which solution did division hide?", lostconstant),
+    "G5-11.6-P-13": ("10.3", "從對數斜率找到轉折", "Finding a turn from a logarithmic slope", partsturn),
+    "G5-11.6-P-21": ("10.3", "重根為何要留兩項？", "Why does a repeated root need two terms?", doublepole),
+    "G5-11.6-P-31": ("10.3", "何時不能取對數？", "Where does the logarithm stop?", logwindow),
+    "G5-11.6-P-38": ("10.3", "有限時間失去有限值", "A finite end to a solution", blowclock),
     "G5-11.1-P-04": ("10.1", "用三次觀測預測登記量", "Forecasting sign-ups from three observations", reservefit),
     "G5-11.1-P-07": ("10.1", "越過零之後怎麼辦？", "What happens at zero?", lowerbarrier),
     "G5-11.3-P-01": ("10.1", "幾時應該由原點起算？", "Should the line pass through zero?", cartfit),

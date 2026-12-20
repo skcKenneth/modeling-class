@@ -1,0 +1,548 @@
+[
+  {
+    "id": "G5-11.6-P-01",
+    "parent": null,
+    "unit": "10.3",
+    "type": "practice",
+    "prompt": [
+      "分離變量，用代換求解。 $y'=2y^2-12y+18$。一張斜率圖似乎只有向上的曲線。找出被忽略的水平線，再比較從 $x=0$ 的 2 和 4 出發的曲線。交代定義域並代回驗算。",
+      "Separate variables and solve using substitution. $y'=2y^2-12y+18$. A slope plot appears to show only rising curves. Recover the missing horizontal line and at $x=0$ compare starts 2 and 4. Give the domain and verify by substitution."
+    ],
+    "hint": [
+      "先配方，列出令右邊為零的高度，再取倒數。",
+      "Complete the square and mark the zero of the right side before taking a reciprocal."
+    ]
+  },
+  {
+    "id": "G5-11.6-P-02",
+    "parent": null,
+    "unit": "10.3",
+    "type": "practice",
+    "prompt": [
+      "分離變量，用代換求解。 $y'=4\\sqrt y\\cos^2(\\sqrt y)$。列出所有平衡。若 $y(0)=0$，能否等待兩個時間單位再離開零？交代定義域並代回驗算。",
+      "Separate variables and solve using substitution. $y'=4\\sqrt y\\cos^2(\\sqrt y)$. List all equilibria. If $y(0)=0$, can the state wait two time units before leaving zero? Give the domain and verify by substitution."
+    ],
+    "hint": [
+      "取非負平方根作新變量，另查零點和餘弦的零點。",
+      "Use the nonnegative square root as the new variable. Test zero and the zeros of cosine separately."
+    ]
+  },
+  {
+    "id": "G5-11.6-P-03",
+    "parent": null,
+    "unit": "10.3",
+    "type": "practice",
+    "prompt": [
+      "分離變量，用代換求解。 $y'=\\frac{4y(x+2)^3}{y-2}$。有人把解畫成穿過高度 2 的曲線。導出隱式關係並評核這張圖。交代定義域並代回驗算。",
+      "Separate variables and solve using substitution. $y'=\\frac{4y(x+2)^3}{y-2}$. A sketch crosses height 2. Derive an implicit relation and evaluate the sketch. Give the domain and verify by substitution."
+    ],
+    "hint": [
+      "把分離後的左邊拆為常數及倒數，右邊平移座標。",
+      "Split the left factor into a constant and a reciprocal. Shift the coordinate on the right."
+    ]
+  },
+  {
+    "id": "G5-11.6-P-04",
+    "parent": null,
+    "unit": "10.3",
+    "type": "practice",
+    "prompt": [
+      "分離變量，用代換求解。 $yy'=3\\sec(y^2+1)\\sec^2(3x)$。找一個正弦和正切的關係，說明為何不能任意延伸同一枝。交代定義域並代回驗算。",
+      "Separate variables and solve using substitution. $yy'=3\\sec(y^2+1)\\sec^2(3x)$. Find a relation between a sine and a tangent. Explain why one branch cannot be extended arbitrarily. Give the domain and verify by substitution."
+    ],
+    "hint": [
+      "比較 $y^2+1$ 及 $3x$ 各自的導數。",
+      "Compare the derivatives of $y^2+1$ and $3x$."
+    ]
+  },
+  {
+    "id": "G5-11.6-P-05",
+    "parent": null,
+    "unit": "10.3",
+    "type": "practice",
+    "prompt": [
+      "分離變量，用代換求解。 $y\\cos^2(2x)\\,dy+4\\sin(2x)\\,dx=0$。在 $y\\ne0$ 的區間比較兩種符號。指定 $x=0$、$y=2$ 後可用哪一枝？交代定義域並代回驗算。",
+      "Separate variables and solve using substitution. $y\\cos^2(2x)\\,dy+4\\sin(2x)\\,dx=0$. Compare the two signs on intervals where $y\\ne0$. At $x=0$ which branch fits $y=2$? Give the domain and verify by substitution."
+    ],
+    "hint": [
+      "對 $u=\\cos(2x)$ 求導，留意負號。",
+      "Differentiate $u=\\cos(2x)$ and track the minus sign."
+    ]
+  },
+  {
+    "id": "G5-11.6-P-06",
+    "parent": null,
+    "unit": "10.3",
+    "type": "practice",
+    "prompt": [
+      "分離變量，用代換求解。 $y'=3(y/x)^2$。在兩軸均取倒數後，斜率為何？說明轉換所漏的曲線。交代定義域並代回驗算。",
+      "Separate variables and solve using substitution. $y'=3(y/x)^2$. What is the slope after taking reciprocals of both coordinates? Identify the lost curve. Give the domain and verify by substitution."
+    ],
+    "hint": [
+      "對 $1/y$ 求導，再和 $1/x$ 的導數比較。",
+      "Differentiate $1/y$ and compare with the derivative of $1/x$."
+    ]
+  },
+  {
+    "id": "G5-11.6-P-07",
+    "parent": null,
+    "unit": "10.3",
+    "type": "practice",
+    "prompt": [
+      "分離變量，用代換求解。 $y'=2xe^y\\sqrt{x-3}$。以 $x=3$ 為開端，求解並指出阻止延伸到任意大 $x$ 的條件。交代定義域並代回驗算。",
+      "Separate variables and solve using substitution. $y'=2xe^y\\sqrt{x-3}$. Begin at $x=3$. Solve and identify what prevents extension to arbitrarily large $x$. Give the domain and verify by substitution."
+    ],
+    "hint": [
+      "設 $u=x-3$ 後，注意原來的 $x$ 也要換。",
+      "After setting $u=x-3$, replace the other factor of $x$ too."
+    ]
+  },
+  {
+    "id": "G5-11.6-P-08",
+    "parent": null,
+    "unit": "10.3",
+    "type": "practice",
+    "prompt": [
+      "分離變量，用代換求解。 $y'=6xy\\exp(3x^2)$。有人把 $x$ 和 $-x$ 的讀數互換。解曲線會否察覺這個錯誤？交代定義域並代回驗算。",
+      "Separate variables and solve using substitution. $y'=6xy\\exp(3x^2)$. Readings at $x$ and $-x$ were swapped. Would a solution curve reveal the swap? Give the domain and verify by substitution."
+    ],
+    "hint": [
+      "從相對變化率出發。讓指數成為新變量。",
+      "Begin with the relative rate. Use the exponent as the new variable."
+    ]
+  },
+  {
+    "id": "G5-11.6-P-09",
+    "parent": null,
+    "unit": "10.3",
+    "type": "practice",
+    "prompt": [
+      "分離變量，用分部積分求解。 $\\sec(2x)\\,dy+4x\\cos^2 y\\,dx=0$。找平衡和非平衡枝，並指出含 $x=0$ 的一枝最遠可走到哪裏。交代定義域並代回驗算。",
+      "Separate variables and solve using integration by parts. $\\sec(2x)\\,dy+4x\\cos^2 y\\,dx=0$. Find equilibria and varying branches. How far can a branch through $x=0$ extend? Give the domain and verify by substitution."
+    ],
+    "hint": [
+      "先辨認割線無定義的位置。分部時對 $x$ 求導。",
+      "Locate the poles of secant first. Differentiate the factor $x$ in integration by parts."
+    ]
+  },
+  {
+    "id": "G5-11.6-P-10",
+    "parent": null,
+    "unit": "10.3",
+    "type": "practice",
+    "prompt": [
+      "分離變量，用分部積分求解。 $2x^2\\,dx-3\\sqrt y\\csc(2x)\\,dy=0$。求解並把含 $x^2$ 的積分降次兩次。根號為零時有沒有常值解？交代定義域並代回驗算。",
+      "Separate variables and solve using integration by parts. $2x^2\\,dx-3\\sqrt y\\csc(2x)\\,dy=0$. Solve by reducing the degree of the $x^2$ term twice. Is zero a constant solution? Give the domain and verify by substitution."
+    ],
+    "hint": [
+      "先乘 $\\sin(2x)$，然後辨認 $y^{3/2}$ 的導數。",
+      "First multiply by $\\sin(2x)$, then identify the derivative of $y^{3/2}$."
+    ]
+  },
+  {
+    "id": "G5-11.6-P-11",
+    "parent": null,
+    "unit": "10.3",
+    "type": "practice",
+    "prompt": [
+      "分離變量，用分部積分求解。 $y'=\\frac{e^{2y}}{xy}$。找出沿曲線不變的量，解釋為何同一隱式值或會對應兩個高度。交代定義域並代回驗算。",
+      "Separate variables and solve using integration by parts. $y'=\\frac{e^{2y}}{xy}$. Find an invariant along the curve. Why might one implicit value give two heights? Give the domain and verify by substitution."
+    ],
+    "hint": [
+      "對 $ye^{-2y}$ 分部，然後檢視所得函數的單調性。",
+      "Integrate $ye^{-2y}$ by parts and inspect the monotonicity of its primitive."
+    ]
+  },
+  {
+    "id": "G5-11.6-P-12",
+    "parent": null,
+    "unit": "10.3",
+    "type": "practice",
+    "prompt": [
+      "分離變量，用分部積分求解。 $y'=x e^{2x-y}\\csc y$。左邊的積分做兩次分部後又見原積分。把它視作未知量求解。交代定義域並代回驗算。",
+      "Separate variables and solve using integration by parts. $y'=x e^{2x-y}\\csc y$. After two integrations by parts the left integral reappears. Treat it as an unknown and solve. Give the domain and verify by substitution."
+    ],
+    "hint": [
+      "對 $I=\\int e^y\\sin y\\,dy$ 連用兩次分部，暫不寫積分常數。",
+      "Apply parts twice to $I=\\int e^y\\sin y\\,dy$, suppressing constants temporarily."
+    ]
+  },
+  {
+    "id": "G5-11.6-P-13",
+    "parent": null,
+    "unit": "10.3",
+    "type": "practice",
+    "prompt": [
+      "分離變量，用分部積分求解。 $y'=e^{-y}\\ln(4/x)$。讀數在 $x=1$ 時為 0。先求通解，再預測最高點，並找出正半軸上實際可用的區間。交代定義域並代回驗算。",
+      "Separate variables and solve using integration by parts. $y'=e^{-y}\\ln(4/x)$. At $x=1$ the reading is 0. Obtain the family, predict the highest point and locate the actual interval on the positive axis. Give the domain and verify by substitution."
+    ],
+    "hint": [
+      "把對數視作乘以 1，分部時求對數的導數。",
+      "View the logarithm as multiplied by 1 and differentiate it in the product rule."
+    ]
+  },
+  {
+    "id": "G5-11.6-P-14",
+    "parent": null,
+    "unit": "10.3",
+    "type": "practice",
+    "prompt": [
+      "分離變量，用分部積分求解。 $y'=2y^2\\arctan(2x)$。求解，並解釋從 $x=0$ 的負高度出發，曲線會否在有限位置無界。交代定義域並代回驗算。",
+      "Separate variables and solve using integration by parts. $y'=2y^2\\arctan(2x)$. Solve and decide whether a negative start at $x=0$ can become unbounded at a finite coordinate. Give the domain and verify by substitution."
+    ],
+    "hint": [
+      "分部後代換 $1+4x^2$，再找右側原函數的最小值。",
+      "After parts use $1+4x^2$ and find the minimum of the resulting primitive."
+    ]
+  },
+  {
+    "id": "G5-11.6-P-15",
+    "parent": null,
+    "unit": "10.3",
+    "type": "practice",
+    "prompt": [
+      "分離變量，用分部積分求解。 $y'=2y\\arcsin(2x)$。正值曲線可以去到哪兩個端點？分部後出現的分母是否表示端點斜率無界？交代定義域並代回驗算。",
+      "Separate variables and solve using integration by parts. $y'=2y\\arcsin(2x)$. Which endpoints can a positive curve reach? Does a denominator arising in parts force infinite endpoint slopes? Give the domain and verify by substitution."
+    ],
+    "hint": [
+      "把反正弦和根式兩項一起求導，檢查可能抵消的項。",
+      "Differentiate the inverse sine term and the radical together. Look for cancellation."
+    ]
+  },
+  {
+    "id": "G5-11.6-P-16",
+    "parent": null,
+    "unit": "10.3",
+    "type": "practice",
+    "prompt": [
+      "分離變量，用分部積分求解。 $\\sec(3x-1)\\,dy+9xy^{-1}\\,dx=0$。求解並標出即使積分後看似正常、原來仍不容許的橫座標。交代定義域並代回驗算。",
+      "Separate variables and solve using integration by parts. $\\sec(3x-1)\\,dy+9xy^{-1}\\,dx=0$. Solve and mark the horizontal coordinates still forbidden even if the integrated expression looks regular. Give the domain and verify by substitution."
+    ],
+    "hint": [
+      "積分 $x\\cos(3x-1)$ 時，第一次及第二次積分都要除以 3。",
+      "When integrating $x\\cos(3x-1)$, divide by 3 at both integrations."
+    ]
+  },
+  {
+    "id": "G5-11.6-P-17",
+    "parent": null,
+    "unit": "10.3",
+    "type": "practice",
+    "prompt": [
+      "分離變量，用部分分式求解。 $(x^2-x-6)\\,dy+5y\\,dx=0$。在首項係數非零的區間求解，區分極點和可延續的零點。交代定義域並代回驗算。",
+      "Separate variables and solve using partial fractions. $(x^2-x-6)\\,dy+5y\\,dx=0$. Solve on intervals where the leading coefficient is nonzero. Distinguish a pole from a possible continuation through zero. Give the domain and verify by substitution."
+    ],
+    "hint": [
+      "先因式分解，代入每個根決定兩個分子。",
+      "Factor first and substitute each root to determine the two numerators."
+    ]
+  },
+  {
+    "id": "G5-11.6-P-18",
+    "parent": null,
+    "unit": "10.3",
+    "type": "practice",
+    "prompt": [
+      "分離變量，用部分分式求解。 $y'=(y^2-4)/x$。求通解並判斷 $x>0$ 時，從兩條平衡線之間出發的曲線走向哪一條。交代定義域並代回驗算。",
+      "Separate variables and solve using partial fractions. $y'=(y^2-4)/x$. Solve and decide which equilibrium attracts a start between the two equilibrium lines for $x>0$. Give the domain and verify by substitution."
+    ],
+    "hint": [
+      "先保留平方差的兩個根。積分後以比值的符號區分曲線。",
+      "Keep both roots of the difference of squares. After integration inspect the sign of the ratio."
+    ]
+  },
+  {
+    "id": "G5-11.6-P-19",
+    "parent": null,
+    "unit": "10.3",
+    "type": "practice",
+    "prompt": [
+      "分離變量，用部分分式求解。 $x(x-3)\\,dy-6y\\,dx=0$。先在正常區間求解。只要求解和一階導數連續時，能否在 $x=3$ 改變乘數？交代定義域並代回驗算。",
+      "Separate variables and solve using partial fractions. $x(x-3)\\,dy-6y\\,dx=0$. Solve on regular intervals. If only the function and first derivative must be continuous, may its multiplier change at $x=3$? Give the domain and verify by substitution."
+    ],
+    "hint": [
+      "考察分子在 3 的零點階數，保留未除過的方程。",
+      "Inspect the order of the zero at 3 and retain the undivided equation."
+    ]
+  },
+  {
+    "id": "G5-11.6-P-20",
+    "parent": null,
+    "unit": "10.3",
+    "type": "practice",
+    "prompt": [
+      "分離變量，用部分分式求解。 $y'=\\frac{(y+2)^2}{x^2+x-6}$。同學把左邊積分寫成對數。找錯並列出通解的限制。交代定義域並代回驗算。",
+      "Separate variables and solve using partial fractions. $y'=\\frac{(y+2)^2}{x^2+x-6}$. A student integrates the left side to a logarithm. Diagnose the mistake and state the restrictions on the family. Give the domain and verify by substitution."
+    ],
+    "hint": [
+      "區分一次倒數與二次倒數。右側有兩個不同根。",
+      "Distinguish reciprocal and reciprocal square. The right side has distinct roots."
+    ]
+  },
+  {
+    "id": "G5-11.6-P-21",
+    "parent": null,
+    "unit": "10.3",
+    "type": "practice",
+    "prompt": [
+      "分離變量，用部分分式求解。 $y'=\\frac{18y}{(x-2)^2(x+1)}$。用部分分式求解。非零枝在 2 的兩側是否同樣無界？交代定義域並代回驗算。",
+      "Separate variables and solve using partial fractions. $y'=\\frac{18y}{(x-2)^2(x+1)}$. Solve using partial fractions. Is every nonzero branch unbounded on both sides of 2? Give the domain and verify by substitution."
+    ],
+    "hint": [
+      "重因子要同時列一次及二次倒數。先清分母，再代根和比較最高次項。",
+      "Include both powers of the repeated factor. Clear denominators, evaluate at the roots and compare leading terms."
+    ]
+  },
+  {
+    "id": "G5-11.6-P-22",
+    "parent": null,
+    "unit": "10.3",
+    "type": "practice",
+    "prompt": [
+      "分離變量，用部分分式求解。 $e^{2x}\\,dy+2(y^3-y^2)\\,dx=0$。列平衡，並判斷 $0<y<1$ 的初值能否在有限時間撞上平衡。交代定義域並代回驗算。",
+      "Separate variables and solve using partial fractions. $e^{2x}\\,dy+2(y^3-y^2)\\,dx=0$. List the equilibria. Can a start with $0<y<1$ reach an equilibrium in finite time? Give the domain and verify by substitution."
+    ],
+    "hint": [
+      "先分解 $y^2(y-1)$，每個分式的分子都是常數。",
+      "Factor $y^2(y-1)$ first. Each numerator is constant."
+    ]
+  },
+  {
+    "id": "G5-11.6-P-23",
+    "parent": null,
+    "unit": "10.3",
+    "type": "practice",
+    "prompt": [
+      "分離變量，用部分分式求解。 $(x+1)(x^2-4x+5)y'=-10\\sqrt{4-y^2}$。在 $x\\ne-1$ 上用部分分式求解，解釋為何還要限制反正弦的值。交代定義域並代回驗算。",
+      "Separate variables and solve using partial fractions. $(x+1)(x^2-4x+5)y'=-10\\sqrt{4-y^2}$. Use partial fractions for $x\\ne-1$. Explain why the range of inverse sine also matters. Give the domain and verify by substitution."
+    ],
+    "hint": [
+      "以 $u=x-2$ 配方。二次因子的分子可有一次項。",
+      "Complete the square with $u=x-2$. Allow a linear numerator above the quadratic."
+    ]
+  },
+  {
+    "id": "G5-11.6-P-24",
+    "parent": null,
+    "unit": "10.3",
+    "type": "practice",
+    "prompt": [
+      "分離變量，用部分分式求解。 $(4x-x^2)\\,dy+4e^{-y}\\,dx=0$。先求通解，在 $0<x<4$ 考察曲線，再以 $y(2)=0$ 判斷哪裏先失去實數值。交代定義域並代回驗算。",
+      "Separate variables and solve using partial fractions. $(4x-x^2)\\,dy+4e^{-y}\\,dx=0$. Find the family and study it for $0<x<4$. With $y(2)=0$ find where the real branch first fails as $x$ increases. Give the domain and verify by substitution."
+    ],
+    "hint": [
+      "先解出正量 $e^y$。留意 $4-x$ 的導數為負。",
+      "Solve first for the positive quantity $e^y$. Watch the negative derivative of $4-x$."
+    ]
+  },
+  {
+    "id": "G5-11.6-P-25",
+    "parent": null,
+    "unit": "10.3",
+    "type": "practice",
+    "prompt": [
+      "選擇方法分離變量並求解。 $\\sqrt{4xy}\\,y'=2$。若把根號拆成兩個實平方根，會失去哪個象限？在兩個可行象限分別求解。交代定義域並代回驗算。",
+      "Choose a method to separate variables and solve. $\\sqrt{4xy}\\,y'=2$. Which quadrant disappears if the radical is split into two real square roots? Solve in both admissible quadrants. Give the domain and verify by substitution."
+    ],
+    "hint": [
+      "原式要求乘積嚴格為正。可先設定 $s$ 是兩個變量的共同符號。",
+      "The product must be strictly positive. Write $s$ for the common sign."
+    ]
+  },
+  {
+    "id": "G5-11.6-P-26",
+    "parent": null,
+    "unit": "10.3",
+    "type": "practice",
+    "prompt": [
+      "選擇方法分離變量並求解。 $(\\ln x)\\frac{dx}{dy}=3xy$。把 $x$ 看成 $y$ 的函數。找出能以連續導數通過 $(y,x)=(0,1)$ 的所有曲線。交代定義域並代回驗算。",
+      "Choose a method to separate variables and solve. $(\\ln x)\\frac{dx}{dy}=3xy$. Take $x$ as a function of $y$. Identify all curves passing through $(y,x)=(0,1)$ with continuous derivative. Give the domain and verify by substitution."
+    ],
+    "hint": [
+      "先除以正的 $x$，避免除以可能為零的 $\\ln x$。",
+      "Divide by the positive $x$ first. Avoid dividing by a potentially vanishing $\\ln x$."
+    ]
+  },
+  {
+    "id": "G5-11.6-P-27",
+    "parent": null,
+    "unit": "10.3",
+    "type": "practice",
+    "prompt": [
+      "選擇方法分離變量並求解。 $x^2\\,dy+y(2x-3)\\,dx=0$。先在 $x\\ne0$ 求解，再檢查右側非零曲線可否在原式中平滑接到左側零解。交代定義域並代回驗算。",
+      "Choose a method to separate variables and solve. $x^2\\,dy+y(2x-3)\\,dx=0$. Solve for $x\\ne0$. Can a nonzero branch on the right join a zero branch on the left with continuous derivative in the original equation? Give the domain and verify by substitution."
+    ],
+    "hint": [
+      "把 $y'/y$ 拆成 $1/x$ 及 $1/x^2$ 項，留意從右趨零時的指數。",
+      "Split $y'/y$ into terms in $1/x$ and $1/x^2$. Inspect the exponential as zero is approached from the right."
+    ]
+  },
+  {
+    "id": "G5-11.6-P-28",
+    "parent": null,
+    "unit": "10.3",
+    "type": "practice",
+    "prompt": [
+      "選擇方法分離變量並求解。 $y e^x\\,dy-(2e^{-y}+e^{2x-y})\\,dx=0$。求一個隱式量，找出在同一個 $x$ 可取兩個合法高度的條件。交代定義域並代回驗算。",
+      "Choose a method to separate variables and solve. $y e^x\\,dy-(2e^{-y}+e^{2x-y})\\,dx=0$. Obtain an implicit relation. Find when two valid heights are possible at the same $x$ for a fixed constant. Give the domain and verify by substitution."
+    ],
+    "hint": [
+      "先乘 $e^{y-x}$。留意左側原函數的最小值和兩端極限。",
+      "Multiply by $e^{y-x}$. Inspect the minimum and both limiting values of the left primitive."
+    ]
+  },
+  {
+    "id": "G5-11.6-P-29",
+    "parent": null,
+    "unit": "10.3",
+    "type": "practice",
+    "prompt": [
+      "選擇方法分離變量並求解。 $(x\\ln y)y'=\\left(\\frac{x+2}{y}\\right)^2$。求 $x\\ne0$、$y\\ne1$ 的正常枝。若兩側都變成零，該點是否一定有一條曲線穿過？交代定義域並代回驗算。",
+      "Choose a method to separate variables and solve. $(x\\ln y)y'=\\left(\\frac{x+2}{y}\\right)^2$. Solve on regular branches with $x\\ne0$, $y\\ne1$. If both sides vanish, must a solution cross that point? Give the domain and verify by substitution."
+    ],
+    "hint": [
+      "在 $y>0$ 把 $y^2\\ln y$ 分部。比較兩邊原函數在特殊點附近的單調性。",
+      "For $y>0$ integrate $y^2\\ln y$ by parts. Compare the local monotonicity of the two primitives at the exceptional point."
+    ]
+  },
+  {
+    "id": "G5-11.6-P-30",
+    "parent": null,
+    "unit": "10.3",
+    "type": "practice",
+    "prompt": [
+      "選擇方法分離變量並求解。 $y'=\\frac{\\arcsin(x/2)}{y\\ln y}$。求隱式解。若學生認為 $(0,1)$ 斜率為零，如何回應？交代定義域並代回驗算。",
+      "Choose a method to separate variables and solve. $y'=\\frac{\\arcsin(x/2)}{y\\ln y}$. Find an implicit solution. How would you respond to the claim that the slope at $(0,1)$ is zero? Give the domain and verify by substitution."
+    ],
+    "hint": [
+      "左右分別作分部。先查看原分母，再討論分離後的式子。",
+      "Integrate each side by parts. Check the original denominator before using the separated equation."
+    ]
+  },
+  {
+    "id": "G5-11.6-P-31",
+    "parent": null,
+    "unit": "10.3",
+    "type": "practice",
+    "prompt": [
+      "選擇方法分離變量並求解。 $y'=e^{-y}(2-2x\\cos(x^2))$。有上升的長期趨勢是否代表每一刻都上升？求解並舉一個反例時刻。交代定義域並代回驗算。",
+      "Choose a method to separate variables and solve. $y'=e^{-y}(2-2x\\cos(x^2))$. Does an upward trend imply a positive slope at every instant? Solve and give a counterexample time. Give the domain and verify by substitution."
+    ],
+    "hint": [
+      "用 $e^y$ 作狀態，再找餘弦等於 1 的位置。",
+      "Use $e^y$ as the state and locate points with cosine equal to 1."
+    ]
+  },
+  {
+    "id": "G5-11.6-P-32",
+    "parent": null,
+    "unit": "10.3",
+    "type": "practice",
+    "prompt": [
+      "選擇方法分離變量並求解。 $(1+x+xy^2+y^2)\\,dy=\\frac{2}{1-x}\\,dx$。每個合法 $x$ 和固定積分常數，會對應幾個實數 $y$？不用解三次方程。交代定義域並代回驗算。",
+      "Choose a method to separate variables and solve. $(1+x+xy^2+y^2)\\,dy=\\frac{2}{1-x}\\,dx$. For each admissible $x$ and fixed integration constant, how many real heights exist? Avoid solving the cubic. Give the domain and verify by substitution."
+    ],
+    "hint": [
+      "把四項分組，檢查左邊原函數的導數及兩端行為。",
+      "Group the four terms. Check the derivative and end behaviour of the left primitive."
+    ]
+  },
+  {
+    "id": "G5-11.6-P-33",
+    "parent": null,
+    "unit": "10.3",
+    "type": "practice",
+    "prompt": [
+      "解初值問題，核對起點。 $y^{-2}\\frac{dx}{dy}=\\frac{2e^x}{e^{2x}+1},\\quad x(1)=0$。自變量是 $y$，求 $x(y)$。把起點翻譯成通常的 $(x,y)$ 座標，解釋為何解不能跨過 $y=0$。交代定義域並代回驗算。",
+      "Solve the initial value problem and check the start. $y^{-2}\\frac{dx}{dy}=\\frac{2e^x}{e^{2x}+1},\\quad x(1)=0$. The independent variable is $y$. Find $x(y)$, translate the start into ordinary $(x,y)$ coordinates and explain why the solution cannot cross $y=0$. Give the domain and verify by substitution."
+    ],
+    "hint": [
+      "把右側取倒數移到左邊。可設 $w=e^x>0$ 解二次方程。",
+      "Move the reciprocal of the right side to the left. A quadratic in $w=e^x>0$ will invert the result."
+    ]
+  },
+  {
+    "id": "G5-11.6-P-34",
+    "parent": null,
+    "unit": "10.3",
+    "type": "practice",
+    "prompt": [
+      "解初值問題，核對起點。 $y'+2xy=6x,\\quad y(1)=5$。求解，再找所有實數橫座標，使曲線到平衡線的垂直距離等於起初一半。交代定義域並代回驗算。",
+      "Solve the initial value problem and check the start. $y'+2xy=6x,\\quad y(1)=5$. Solve and find every real coordinate at which the vertical distance to the equilibrium line is half the initial distance. Give the domain and verify by substitution."
+    ],
+    "hint": [
+      "先找常值解，把狀態平移到以它為零。",
+      "Identify the constant solution and shift the state to make that level zero."
+    ]
+  },
+  {
+    "id": "G5-11.6-P-35",
+    "parent": null,
+    "unit": "10.3",
+    "type": "practice",
+    "prompt": [
+      "解初值問題，核對起點。 $y'-3y=6,\\quad y(2)=-1$。從指定起點開始計時，求首次經過零高度的位置及當地斜率。交代定義域並代回驗算。",
+      "Solve the initial value problem and check the start. $y'-3y=6,\\quad y(2)=-1$. Measure elapsed time from the given start. Locate the first zero and the slope there. Give the domain and verify by substitution."
+    ],
+    "hint": [
+      "把 $y+2$ 作新量，指數中使用經過的時間。",
+      "Shift to $y+2$ and use elapsed time in the exponent."
+    ]
+  },
+  {
+    "id": "G5-11.6-P-36",
+    "parent": null,
+    "unit": "10.3",
+    "type": "practice",
+    "prompt": [
+      "解初值問題，核對起點。 $4(y^2-1)+\\sec x\\csc x\\,y'=0,\\quad y(\\pi/4)=0$。求初值解。若把它畫到 $x=\\pi$，整條曲線是否仍為同一個有效解？交代定義域並代回驗算。",
+      "Solve the initial value problem and check the start. $4(y^2-1)+\\sec x\\csc x\\,y'=0,\\quad y(\\pi/4)=0$. Solve the initial value problem. If drawn as far as $x=\\pi$, does the whole curve still represent one valid solution? Give the domain and verify by substitution."
+    ],
+    "hint": [
+      "在兩個平衡高度之間分解 $1/(1-y^2)$。最後再查原來的兩個三角因子。",
+      "Between the equilibrium levels decompose $1/(1-y^2)$. Check both original trigonometric factors at the end."
+    ]
+  },
+  {
+    "id": "G5-11.6-P-37",
+    "parent": null,
+    "unit": "10.3",
+    "type": "practice",
+    "prompt": [
+      "解初值問題，核對起點。 $\\frac{dP}{dt}+2P=Pt e^t,\\quad P(0)=4$。時間和指標已標準化。求解並以兩個相差 0.01 的小數夾住最低點的時刻。交代定義域並代回驗算。",
+      "Solve the initial value problem and check the start. $\\frac{dP}{dt}+2P=Pt e^t,\\quad P(0)=4$. Time and the index are normalised. Solve and bracket the time of minimum value between decimals 0.01 apart. Give the domain and verify by substitution."
+    ],
+    "hint": [
+      "先看相對變化率的零點，再用分部積分求指標。",
+      "Find a zero of the relative rate and integrate by parts to recover the index."
+    ]
+  },
+  {
+    "id": "G5-11.6-P-38",
+    "parent": null,
+    "unit": "10.3",
+    "type": "practice",
+    "prompt": [
+      "解初值問題，核對起點。 $P'=\\frac{P(P-2)}{t},\\quad P(1)=3$。一個正指標從 3 增長。有人把公式直接代入 $t=2$ 作預報。求解後評估這個做法。交代定義域並代回驗算。",
+      "Solve the initial value problem and check the start. $P'=\\frac{P(P-2)}{t},\\quad P(1)=3$. A positive index grows from 3. A forecast substitutes $t=2$ directly into the formula. Solve and evaluate that decision. Give the domain and verify by substitution."
+    ],
+    "hint": [
+      "先把 $1/[P(P-2)]$ 分解。由初值向右找第一個不能越過的位置。",
+      "Decompose $1/[P(P-2)]$. Moving right from the start, locate the first obstruction."
+    ]
+  },
+  {
+    "id": "G5-11.6-P-39",
+    "parent": null,
+    "unit": "10.3",
+    "type": "practice",
+    "prompt": [
+      "解初值問題，核對起點。 $x y'=2(y+\\sqrt y),\\quad y(1)=4$。在 $x>0$ 上向左追蹤。平方得到的公式是否處處成立？給出含接合點的完整解。交代定義域並代回驗算。",
+      "Solve the initial value problem and check the start. $x y'=2(y+\\sqrt y),\\quad y(1)=4$. Trace back on $x>0$. Does the squared formula work everywhere? Give the full solution including the join. Give the domain and verify by substitution."
+    ],
+    "hint": [
+      "令 $u=\\sqrt y$，不要忘記 $u$ 的符號。另查零解可否在斜率相同處接上。",
+      "Put $u=\\sqrt y$ and keep its sign restriction. Check whether zero can join with matching slope."
+    ]
+  }
+]

@@ -60,6 +60,21 @@ dialog#dynamics{max-width:97vw;max-height:96dvh;overflow:auto;overscroll-behavio
 #dynamics svg :is(circle,rect).berry{fill:var(--dy-plum)}
 #dynamics svg :is(circle,rect).blue{fill:var(--dy-blue)}
 #dynamics svg path.area,#dynamics svg rect.pale{fill:#ddc6d3}
+#dynamics .dy-fixed{min-width:0;padding:.7em;background:#f5edf1;align-self:stretch;border-top:4px solid var(--dy-plum)}
+#dynamics.comparing .dy-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:.75em;align-items:start}
+#dynamics.comparing .dy-figure{border-top:4px solid var(--dy-blue)}
+#dynamics .dy-caption{min-height:3em;color:var(--dy-blue);font-size:.96em;font-weight:650;padding:0 0 .45em}
+#dynamics .dy-fixed .dy-caption{color:var(--dy-plum)}
+#dynamics.comparing .dy-input{grid-column:1/-1;grid-template-columns:1fr 1fr;gap:.85em}
+#dynamics.comparing .dy-input p{display:none}
+#dynamics.comparing .dy-note{grid-column:1/-1}
+#dynamics.comparing .dy-data{align-self:center}
+#dynamics .dy-snapshot{display:flex;gap:.6em;margin-top:.55em}
+#dynamics .dy-snapshot div{flex:1;min-width:0;text-align:center;color:var(--dy-plum);font-size:.88em;overflow-wrap:anywhere}
+#dynamics .dy-snapshot b{display:block;font:700 1.4em Georgia,serif}
+#dynamics .dy-fixed svg{pointer-events:none}
+#dynamics .dy-select [data-pin-dy]{border-color:var(--dy-plum);color:var(--dy-plum)}
+#dynamics .dy-select [data-pin-dy][aria-pressed=true]{color:white}
 @media(max-width:940px){
  #dynamics nav{display:grid;grid-template-columns:repeat(3,1fr)}
  #dynamics .dy-grid{gap:.95em;grid-template-columns:1fr 1fr}
@@ -67,6 +82,12 @@ dialog#dynamics{max-width:97vw;max-height:96dvh;overflow:auto;overscroll-behavio
  #dynamics .dy-data{font-size:.92em}
 }
 @media(max-width:760px){
+ #dynamics.comparing .dy-input{grid-template-columns:minmax(0,1fr)}
+ #dynamics .dy-caption{min-height:auto}
+ #dynamics .dy-snapshot b{font-size:1.15em}
+ #dynamics .dy-figure .dy-select button{flex-basis:42%;min-width:0}
+ #dynamics header [data-collection]{flex-basis:31%}
+ #dynamics header button{font-size:.83em;padding:.45em .16em}
  #dynamics nav{grid-template-columns:repeat(2,minmax(0,1fr));padding:.55em .6em 0}
  #dynamics header{padding:.55em .6em}
  dialog#dynamics header{position:sticky;top:0;z-index:3}

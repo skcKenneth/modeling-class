@@ -1,0 +1,506 @@
+[
+  {
+    "id": "G5-11.5-P-01",
+    "parent": null,
+    "unit": "10.4",
+    "type": "practice",
+    "prompt": [
+      "一塊展板的填色比例 $y$ 隨掃描位置 $x$ 變化，$y'=x(1-y)/2,\\ y(1)=0.2$。用 Euler 法取 $h=0.25$，列起點斜率和其後三個位置的估值，最後才顯示四位小數。把步長減半走到相同終點，用 Python 比較並檢查比例範圍。",
+      "The coloured fraction $y$ varies with scan position $x$ on a board. For $y'=x(1-y)/2,\\ y(1)=0.2$ and $h=0.25$, tabulate the starting slope of each Euler step and the three resulting estimates. Round only the displayed estimates to four decimals. In Python halve the step, compare at the same endpoint and check the fraction range."
+    ],
+    "hint": [
+      "每一步先記下尚未填色的部分。",
+      "Record the uncoloured fraction before each step."
+    ]
+  },
+  {
+    "id": "G5-11.5-P-02",
+    "parent": null,
+    "unit": "10.4",
+    "type": "practice",
+    "prompt": [
+      "機械臂相對導軌的有號偏差滿足 $y'=2-y/x,\\ y(2)=-1.5$。從 $h=0.5$ 起算三步 Euler，列各步起點斜率及四位小數估值，中途不捨入。找首個跨過零的步段。用 Python 將步長減半，在原終點重算並比較。",
+      "The signed offset of an arm from its guide satisfies $y'=2-y/x,\\ y(2)=-1.5$. Take three Euler steps of $h=0.5$. Record left slopes and display the estimates to four decimals without rounding internally. Identify the first step that crosses zero. Halve the step in Python and compare at the original endpoint."
+    ],
+    "hint": [
+      "先看負偏差令初始斜率增大還是減小。",
+      "Decide whether a negative offset raises or lowers the initial slope."
+    ]
+  },
+  {
+    "id": "G5-11.5-P-03",
+    "parent": null,
+    "unit": "10.4",
+    "type": "practice",
+    "prompt": [
+      "數位拼貼的面積倍率 $y$ 隨標準化進度 $x$ 滿足 $y'=(1+x)y,\\ y(0)=2$。取 $h=0.2$，用 Euler 法列三步的起點斜率與估值。保留內部精度，結果顯示四位小數。在 Python 用半步長到原終點，解釋兩個估值的大小關係。",
+      "A digital collage has area scale $y$ at normalised progress $x$ with $y'=(1+x)y,\\ y(0)=2$. For $h=0.2$ tabulate the left slope and estimate of each of three Euler steps. Keep full internal precision and show four decimals. Halve the step in Python, finish at the original endpoint and explain the ordering of estimates."
+    ],
+    "hint": [
+      "比較一整步的乘數與連走兩個半步的乘數。",
+      "Compare the multiplier for one full step with the product for two half steps."
+    ]
+  },
+  {
+    "id": "G5-11.5-P-04",
+    "parent": null,
+    "unit": "10.4",
+    "type": "practice",
+    "prompt": [
+      "燈光模擬器用有號時間 $x$ 和無量綱增益 $y$，其中 $y'=(1+2x)y^2,\\ y(-1)=0.8$。以 $h=0.5$ 列三步 Euler 的起點斜率與四位小數估值，不在步間捨入。解釋哪一段看似水平。用 Python 將步長減半走到原終點，判斷能否可靠地報出兩位小數。",
+      "A lighting simulator uses signed time $x$ and dimensionless gain $y$ with $y'=(1+2x)y^2,\\ y(-1)=0.8$. For $h=0.5$ tabulate the starting slope and four-decimal estimate for each of three Euler steps without rounding between steps. Explain the apparently level segment. Halve the step in Python and judge whether two decimal places are reliable at the original endpoint."
+    ],
+    "hint": [
+      "找使括號消失的位置，再看右側的斜率。",
+      "Find where the bracket vanishes and inspect the slope just to its right."
+    ]
+  },
+  {
+    "id": "G5-11.5-P-05",
+    "parent": null,
+    "unit": "10.4",
+    "type": "practice",
+    "prompt": [
+      "工作室起初有 250 點創作積分，按現有餘額以名義年率 12% 累積，年內不使用，允許小數點數。建立每年等距入帳 $n$ 次及連續入帳兩種模型，列單位和假設，解釋一小段時間新增多少，並用 Python 核對每半年入帳的年末餘額。",
+      "A studio starts with 250 credits and accrues credits in proportion to its current balance at a nominal 12% per year. Fractions are allowed and none are spent. Model both $n$ equally spaced postings per year and continuous accrual. State units, assumptions and the increment over a short interval. Check the year-end balance for semiannual posting in Python."
+    ],
+    "hint": [
+      "分清每次入帳以前的餘額和年初的餘額。",
+      "Distinguish the opening balance of each posting interval from that of the year."
+    ]
+  },
+  {
+    "id": "G5-11.5-P-06",
+    "parent": null,
+    "unit": "10.4",
+    "type": "practice",
+    "prompt": [
+      "沿用 P05 的創作積分，以年計時，餘額 $Q$ 以點計。名義年率 12%，連續模型為 $Q'=0.12Q,\\ Q(0)=250$。在同一年度比較一條長切線和多條短切線。保留未捨入的中間值，用 Python 製表。",
+      "Use the studio credits in P05. Time is in years and $Q$ is the credit balance. At a nominal 12% per year the continuous model is $Q'=0.12Q,\\ Q(0)=250$. Compare one long tangent with several short ones over the same year. Tabulate in Python without rounding intermediate values."
+    ],
+    "hint": [
+      "每走一步，就用剛到達的估值重算斜率。",
+      "Recompute the slope at the new estimated state after every step."
+    ]
+  },
+  {
+    "id": "G5-11.5-P-06-a",
+    "parent": "G5-11.5-P-06",
+    "unit": "10.4",
+    "type": "practice",
+    "prompt": [
+      "算年初斜率，寫通過年初狀態的切線 $T(t)$。",
+      "Find the initial slope and the tangent $T(t)$ through the opening state."
+    ],
+    "hint": [
+      "把年初點數代入微分方程的右邊。",
+      "Substitute the opening credits into the right side of the differential equation."
+    ]
+  },
+  {
+    "id": "G5-11.5-P-06-b",
+    "parent": "G5-11.5-P-06",
+    "unit": "10.4",
+    "type": "practice",
+    "prompt": [
+      "沿初始切線估算年末點數。",
+      "Estimate the year-end credits along the initial tangent."
+    ],
+    "hint": [
+      "在切線式內填入完整年長。",
+      "Use a full year in the tangent formula."
+    ]
+  },
+  {
+    "id": "G5-11.5-P-06-c",
+    "parent": "G5-11.5-P-06",
+    "unit": "10.4",
+    "type": "practice",
+    "prompt": [
+      "取 $h=0.5$ 年，用 Euler 重新估算年末，列中途讀數。",
+      "Use Euler with $h=0.5$ years to re-estimate the year-end balance. Include the intermediate value."
+    ],
+    "hint": [
+      "半年後重定切線。",
+      "Reset the tangent after half a year."
+    ]
+  },
+  {
+    "id": "G5-11.5-P-06-d",
+    "parent": "G5-11.5-P-06",
+    "unit": "10.4",
+    "type": "practice",
+    "prompt": [
+      "取 $h=0.25$ 年重算，列完整節點。",
+      "Repeat for $h=0.25$ years and give all nodes."
+    ],
+    "hint": [
+      "每步新增量與當時餘額同時改變。",
+      "The increment changes with the current balance."
+    ]
+  },
+  {
+    "id": "G5-11.5-P-06-e",
+    "parent": "G5-11.5-P-06",
+    "unit": "10.4",
+    "type": "practice",
+    "prompt": [
+      "把三個步長 $1,0.5,0.25$ 的點數折線放在同一圖上，說明它們為何分開。",
+      "Draw the credit polygons for $1,0.5,0.25$ on common axes and explain their separation."
+    ],
+    "hint": [
+      "比較同一段時間走一整步或兩個半步。",
+      "Compare one full step with two half steps over the same interval."
+    ]
+  },
+  {
+    "id": "G5-11.5-P-07",
+    "parent": null,
+    "unit": "10.4",
+    "type": "practice",
+    "prompt": [
+      "承接 P05 創作積分模型，名義年率 12%，$Q'=0.12Q,\\ Q(0)=250$。時間以年計，餘額以點計。先分離變量求 $Q(t)$，再與 P06 用 Euler 法分別取 $h=1,0.5,0.25$ 年所得的年末估值核對。列出用來重算的 Python 表格及單位。",
+      "Retain the P05 studio model at a nominal 12% per year, $Q'=0.12Q,\\ Q(0)=250$. Measure time in years and balance in credits. Separate variables to solve for $Q(t)$ and compare with the P06 year-end Euler estimates for $h=1,0.5,0.25$ years. Provide a reproducible Python table with units."
+    ],
+    "hint": [
+      "先確定點數為正，取對數時用當期和初始點數之比。",
+      "Confirm positivity and take the logarithm of the ratio to the starting credits."
+    ]
+  },
+  {
+    "id": "G5-11.5-P-07-a",
+    "parent": "G5-11.5-P-07",
+    "unit": "10.4",
+    "type": "practice",
+    "prompt": [
+      "求連續入帳的年末點數。",
+      "Evaluate the continuous year-end balance."
+    ],
+    "hint": [
+      "保留指數函數到最後。",
+      "Retain the exponential until the last step."
+    ]
+  },
+  {
+    "id": "G5-11.5-P-07-b",
+    "parent": "G5-11.5-P-07",
+    "unit": "10.4",
+    "type": "practice",
+    "prompt": [
+      "計算 P06 各估值減去連續終值的差，說明符號。",
+      "Subtract the continuous endpoint from each P06 estimate and explain the signs."
+    ],
+    "hint": [
+      "比較指數曲線和左端切線。",
+      "Compare an exponential curve with its left tangent."
+    ]
+  },
+  {
+    "id": "G5-11.5-P-07-c",
+    "parent": "G5-11.5-P-07",
+    "unit": "10.4",
+    "type": "practice",
+    "prompt": [
+      "求連續規則下的實際年增率，以百分比表示。",
+      "Find the effective annual gain under continuous accrual as a percentage."
+    ],
+    "hint": [
+      "點數增量除以年初餘額。",
+      "Divide the credit increase by the opening balance."
+    ]
+  },
+  {
+    "id": "G5-11.5-P-07-d",
+    "parent": "G5-11.5-P-07",
+    "unit": "10.4",
+    "type": "practice",
+    "prompt": [
+      "對以下五小問分列年度倍率與淨增率，逐一和連續規則比較。",
+      "For each of the five questions distinguish the annual multiplier from the net rate and compare with continuous accrual."
+    ],
+    "hint": [
+      "記下某段時間結束時的總量和新增量。",
+      "Distinguish the ending stock from its increment."
+    ]
+  },
+  {
+    "id": "G5-11.5-P-07-d.i",
+    "parent": "G5-11.5-P-07-d",
+    "unit": "10.4",
+    "type": "practice",
+    "prompt": [
+      "按每半年入帳計算，一年共 $n=2$ 次。",
+      "Use semiannual posting with $n=2$ periods per year."
+    ],
+    "hint": [
+      "每期增幅用名義年率除以 2。",
+      "Divide the nominal annual rate by 2 for each period."
+    ]
+  },
+  {
+    "id": "G5-11.5-P-07-d.ii",
+    "parent": "G5-11.5-P-07-d",
+    "unit": "10.4",
+    "type": "practice",
+    "prompt": [
+      "按每季入帳計算，一年共 $n=4$ 次。",
+      "Use quarterly posting with $n=4$ periods per year."
+    ],
+    "hint": [
+      "每期增幅用名義年率除以 4。",
+      "Divide the nominal annual rate by 4 for each period."
+    ]
+  },
+  {
+    "id": "G5-11.5-P-07-d.iii",
+    "parent": "G5-11.5-P-07-d",
+    "unit": "10.4",
+    "type": "practice",
+    "prompt": [
+      "按每日入帳計算，一年共 $n=365$ 次。",
+      "Use daily posting with $n=365$ periods per year."
+    ],
+    "hint": [
+      "每期增幅用名義年率除以 365。",
+      "Divide the nominal annual rate by 365 for each period."
+    ]
+  },
+  {
+    "id": "G5-11.5-P-07-d.iv",
+    "parent": "G5-11.5-P-07-d",
+    "unit": "10.4",
+    "type": "practice",
+    "prompt": [
+      "計算 $n=1000,10000,100000$ 的倍率及增率，估計逼近何值。",
+      "Evaluate factors and rates for $n=1000,10000,100000$ and estimate their limit."
+    ],
+    "hint": [
+      "可用 Python 的 log1p 計算接近零的對數增量。",
+      "Python log1p handles a small increment inside a logarithm."
+    ]
+  },
+  {
+    "id": "G5-11.5-P-07-d.v",
+    "parent": "G5-11.5-P-07-d",
+    "unit": "10.4",
+    "type": "practice",
+    "prompt": [
+      "用不等式或已證明的極限，確定入帳次數趨於無窮時倍率和淨增率的極限。",
+      "Use inequalities or a known limit to determine the limiting multiplier and net gain as postings become arbitrarily frequent."
+    ],
+    "hint": [
+      "在從 0 到 $u$ 的區間內以端點值夾住 $1/(1+x)$。",
+      "Bound $1/(1+x)$ by its endpoint values from 0 to $u$."
+    ]
+  },
+  {
+    "id": "G5-11.5-J-01",
+    "parent": null,
+    "unit": "10.4",
+    "type": "comprehensive",
+    "prompt": [
+      "學校工坊每年生產工具與展品的速率為 $A,B$，以相同的百點每年計價，起初為 16、24。所有新工具都再投入，其中份額 $s$ 用於製造工具，餘下供展品線。每投入一百點工具，兩線的相應年產率分別增加 0.20 或 0.25 百點每年。比較即時生效與每年底才生效兩模型。從 $s=0.25,0.50,0.75$ 選第 4 年末 $B\\ge29.4$ 且 $Y=A+B$ 最大的方案。報兩線及總產率、變化率、相對增速與再投入比例。把工具線係數改為 0.18，再改用月作時間單位驗算。交雙語報告、圖及 Python。",
+      "A school workshop produces tools and exhibits at annual rates $A,B$ in the same hundred-credit units per year, initially 16 and 24. All tools are reinvested. Share $s$ goes to tool production and the rest to exhibits. Each hundred credits invested on a line raises that line's annual output by 0.20 or 0.25 hundred credits per year respectively. Compare instantaneous activation and year-end activation. Choose from $s=0.25,0.50,0.75$ to maximise $Y=A+B$ at the end of year 4 subject to $B\\ge29.4$. Report both rates and total output rate, their changes, relative growth and the reinvestment fraction. Change the tool coefficient to 0.18 and check conversion to months. Submit a bilingual report, plot and Python."
+    ],
+    "hint": [
+      "區分全部產出中的工具比例與工具內部的分配比例。",
+      "Distinguish tools as a fraction of output from the allocation within tools."
+    ]
+  },
+  {
+    "id": "G5-11.5-J-02",
+    "parent": null,
+    "unit": "10.4",
+    "type": "comprehensive",
+    "prompt": [
+      "每分鐘量一次展示牌的殘影亮度，從第 0 到第 7 分鐘的模擬值為 100、69、50、36、29、22、18、15。比較按全部亮度衰減和僅按超出背景 $c$ 的部分衰減兩模型，衰減常數為 $k$。從假設建方程，固定初值，先只用首 5 筆按亮度平方誤差和擬合。取每分鐘 $k=0.01,0.02,\\ldots,1$，背景取整數 0 至 20。用最後 3 筆的均方根誤差選模型，檢查敏感度並說明長期預測限制。交雙語報告、圖及 Python。",
+      "A display's simulated afterimage readings from minute 0 to minute 7 are 100, 69, 50, 36, 29, 22, 18, 15. Compare decay proportional to the full reading with decay proportional to the excess over background $c$, both with decay coefficient $k$. Derive equations from assumptions, fix the initial value and fit on only the first 5 readings by summed squared brightness errors. Use $k=0.01,0.02,\\ldots,1$ per minute and integer backgrounds from 0 to 20. Select by root mean square error on the last 3 readings, check sensitivity and discuss extrapolation. Submit a bilingual report, plot and Python."
+    ],
+    "hint": [
+      "先把初值寫進預測式。先選定每個模型的參數才揭開留起的讀數。",
+      "Build the starting reading into each prediction. Freeze each model's parameters before inspecting the held-out readings."
+    ]
+  },
+  {
+    "id": "G5-11.5-J-03",
+    "parent": null,
+    "unit": "10.4",
+    "type": "comprehensive",
+    "prompt": [
+      "動畫圖形的面積 $y$ 以平方格計，時間 $t$ 以秒計，$y'=f(t,y)=0.4ty,\\ y(0)=3$。用兩端斜率的平均更新，終點斜率須用未知的下一個面積。取 $h=1,0.5,0.1$ 走到 $t=2$。推導隱式公式，另設顯式 Heun 預測步，與 Euler 和精確曲線比較。若末值絕對誤差不超過 0.01 平方格，各種數值方法分別可選哪個最粗步長？若沒有合適步長，請說明。交雙語報告、圖、Python 及一次失效條件分析。",
+      "An animation has area $y$ in square cells at time $t$ in seconds with $y'=f(t,y)=0.4ty,\\ y(0)=3$. Update with the mean endpoint slopes, evaluating the final slope at the unknown next area. Use $h=1,0.5,0.1$ to reach $t=2$. Derive the implicit rule. Add an explicit Heun predictor and compare with Euler and the exact curve. For an absolute endpoint tolerance of 0.01 square cells, which is the coarsest acceptable step for each method? State when no tested step qualifies. Submit a bilingual report, plot, Python and a failure condition."
+    ],
+    "hint": [
+      "先把未知面積的所有項移到同一邊，再檢查其係數。",
+      "Collect all terms containing the unknown area and check its coefficient."
+    ]
+  },
+  {
+    "id": "G5-11.5-J-04",
+    "parent": null,
+    "unit": "10.4",
+    "type": "comprehensive",
+    "prompt": [
+      "對動畫面積 $y'=0.4ty,\\ y(0)=3$ 以秒和平方格計，用經典四階 Runge–Kutta 法，起點、兩次中點及終點斜率的權重為 $1,2,2,1$ 除以 6。對 $h=1,0.5,0.1$ 算到 2 秒，手算首個整秒步並用 Python 核對。與 Euler 同網格及相同總斜率次數比較，若絕對誤差不得超過 0.001 平方格，選合格且評估次數最少的設定。交雙語報告和圖。",
+      "For animated area $y'=0.4ty,\\ y(0)=3$ in seconds and square cells, use classical fourth-order Runge–Kutta with start, two midpoint and final slopes weighted by $1,2,2,1$ divided by 6. For $h=1,0.5,0.1$ advance to 2 seconds. Hand-check the first one-second step and verify in Python. Compare with Euler on matching grids and at equal total slope counts. Require absolute error at most 0.001 square cells and choose the passing setting with fewest evaluations. Submit a bilingual report and plot."
+    ],
+    "hint": [
+      "兩個中點時刻相同，但要用不同的中途面積。",
+      "The midpoints share a time but use different predicted areas."
+    ]
+  },
+  {
+    "id": "G5-11.5-J-05",
+    "parent": null,
+    "unit": "10.4",
+    "type": "comprehensive",
+    "prompt": [
+      "展覽接受預約，容量為 12 百席。以日計時，將已訂百席數 $N$ 視為連續，假設 $N'=0.15N(12-N),\\ N(0)=3$。由定性預測開始，逐一回答以下各項。交雙語完整報告、圖及可重跑的 Python，說明能否用粗步長作容量決策。",
+      "An exhibition accepts bookings up to 12 hundred seats. Measure time in days and treat booked seats $N$ in hundreds as continuous. Assume $N'=0.15N(12-N),\\ N(0)=3$. Start with a qualitative prediction and answer every part below. Submit a full bilingual report, plots and reproducible Python, explaining whether coarse steps support capacity decisions."
+    ],
+    "hint": [
+      "將斜率對狀態的圖與預約量對時間的圖分開畫。",
+      "Separate the graph of slope against state from bookings against time."
+    ]
+  },
+  {
+    "id": "G5-11.5-J-05-a",
+    "parent": "G5-11.5-J-05",
+    "unit": "10.4",
+    "type": "comprehensive",
+    "prompt": [
+      "先不用解析解，按四項要求作定性預測，標明觀察單位。",
+      "Make the four qualitative predictions without the exact solution first. Label units."
+    ],
+    "hint": [
+      "先找斜率的符號。",
+      "Start from slope signs."
+    ]
+  },
+  {
+    "id": "G5-11.5-J-05-a.i",
+    "parent": "G5-11.5-J-05-a",
+    "unit": "10.4",
+    "type": "comprehensive",
+    "prompt": [
+      "畫 $f(N)$ 對 $N$ 的圖，標出全部平衡點。",
+      "Plot $f(N)$ against $N$ and mark every equilibrium."
+    ],
+    "hint": [
+      "找兩個因子各自在何處為零。",
+      "Determine where each factor vanishes."
+    ]
+  },
+  {
+    "id": "G5-11.5-J-05-a.ii",
+    "parent": "G5-11.5-J-05-a",
+    "unit": "10.4",
+    "type": "comprehensive",
+    "prompt": [
+      "在可行範圍內找正增速最大時的預約量與增速，給出理由。",
+      "Find and justify the count and maximum positive growth rate within the feasible range."
+    ],
+    "hint": [
+      "將速率寫成常數減一個平方。",
+      "Write the rate as a constant minus a square."
+    ]
+  },
+  {
+    "id": "G5-11.5-J-05-a.iii",
+    "parent": "G5-11.5-J-05-a",
+    "unit": "10.4",
+    "type": "comprehensive",
+    "prompt": [
+      "畫初值 3、8、15 的預約量草圖。估計第一條曲線何時增長最快。辨認超容量測試並解釋限制。",
+      "Sketch time paths from 3, 8 and 15. Estimate when the first grows fastest. Identify the excess-capacity test and interpret its limits."
+    ],
+    "hint": [
+      "沿曲線觀察斜率何時由增轉減，可用短切線估時。",
+      "Look for the transition from rising to falling slope. Use short tangents to estimate time."
+    ]
+  },
+  {
+    "id": "G5-11.5-J-05-a.iv",
+    "parent": "G5-11.5-J-05-a",
+    "unit": "10.4",
+    "type": "comprehensive",
+    "prompt": [
+      "說明每個平衡點在容許方向的小擾動下是否穩定。",
+      "Classify each equilibrium under small admissible perturbations."
+    ],
+    "hint": [
+      "平衡點本身和它旁邊的初值要分開。",
+      "Distinguish starting at an equilibrium from starting nearby."
+    ]
+  },
+  {
+    "id": "G5-11.5-J-05-b",
+    "parent": "G5-11.5-J-05",
+    "unit": "10.4",
+    "type": "comprehensive",
+    "prompt": [
+      "畫時間 0 至 10 日的方向場，與先前草圖逐項對照。",
+      "Plot a slope field for days 0 to 10 and compare it with the sketches."
+    ],
+    "hint": [
+      "同一水平位置的斜率只須計算一次。",
+      "Compute a single slope per horizontal row."
+    ]
+  },
+  {
+    "id": "G5-11.5-J-05-c",
+    "parent": "G5-11.5-J-05",
+    "unit": "10.4",
+    "type": "comprehensive",
+    "prompt": [
+      "用分離變量求解，畫三個起點在 $0\\le t\\le10$ 的精確曲線，與草圖對照。",
+      "Solve by separation and plot exact paths from all three starts on $0\\le t\\le10$. Compare with the sketches."
+    ],
+    "hint": [
+      "除以變量式以前，先保留使除式為零的常數解。",
+      "Keep constant solutions before dividing by a state-dependent expression."
+    ]
+  },
+  {
+    "id": "G5-11.5-J-05-d",
+    "parent": "G5-11.5-J-05",
+    "unit": "10.4",
+    "type": "comprehensive",
+    "prompt": [
+      "初值為 3 時求正增速最大的時刻，對照草圖的估時。",
+      "With start 3, find the time of maximum positive growth and compare with the sketch estimate."
+    ],
+    "hint": [
+      "令精確解等於使斜率最大的預約量。",
+      "Set the exact solution equal to the count at maximum slope."
+    ]
+  },
+  {
+    "id": "G5-11.5-J-05-e",
+    "parent": "G5-11.5-J-05",
+    "unit": "10.4",
+    "type": "comprehensive",
+    "prompt": [
+      "從 3 出發，用 Euler 取 $h=1$ 和 $h=0.1$ 畫到第 10 日。比較 0.5、5 日的估值、真值和絕對相對誤差。若目標不在格點，另行縮短最後一步，並與線性內插對照。檢查有否越界。",
+      "From 3 use Euler with $h=1$ and $h=0.1$ through day 10. Compare estimates, exact values and absolute relative errors at days 0.5 and 5. For an off-grid target shorten the last step on a separate run and compare with linear interpolation. Check for capacity violations."
+    ],
+    "hint": [
+      "半日讀數另算，不可因此把後面的整日網格平移。",
+      "Compute the half-day target separately without shifting the full-day grid."
+    ]
+  },
+  {
+    "id": "G5-11.5-J-05-f",
+    "parent": "G5-11.5-J-05",
+    "unit": "10.4",
+    "type": "comprehensive",
+    "prompt": [
+      "以經典四階 Runge–Kutta 重做上一問，沿用相同的目標、網格、誤差和兩種非格點讀法。提出使用建議。",
+      "Repeat with classical fourth-order Runge–Kutta using the same targets, grids, errors and both off-grid rules. Recommend a method."
+    ],
+    "hint": [
+      "分別計算半步四個斜率和整步後的中點內插。",
+      "Compute the four half-step slopes separately from interpolation of the whole step."
+    ]
+  }
+]

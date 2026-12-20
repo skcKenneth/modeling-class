@@ -42,7 +42,39 @@ export function dynamicsRoom(root,stopDeck=()=>{}){
   ['先估計走 12 步與 24 步的終點誤差比，再實測。','Predict the ratio of final errors for 12 and 24 steps, then test it.'],
   ['總數和兩館人數之差，哪個會固定？哪個會衰減？','Which stays constant and which decays, the sum or the difference?']
  ]
- room.innerHTML='<header><strong>連續變化　·　Dynamics</strong>'+button('reset-dy','重設 · Reset')+button('exit-dy',standalone?'全屏 · Full':'返回 · Back')+'</header><nav aria-label="模型 · Models">'+names.map((s,i)=>'<button type="button" id="'+keys[i]+'" data-topic="'+i+'">'+s+'</button>').join('')+'</nav><div class="dy-body"><h2></h2><div class="dy-grid"><div class="dy-figure"><svg viewBox="0 0 560 344" role="img"></svg><div class="dy-legend"></div><div class="dy-select">'+button('sweep','播放 · Play')+button('focus-dy','')+'</div></div><div class="dy-input"><p></p><div class="dy-settings"></div><div class="dy-data"></div><div class="dy-note"></div></div></div><details><summary>展開推導與變式 · Derive and explore</summary><div class="dy-proof"></div></details></div>'
+ // Linked investigations for lessons 10.3 and 10.4. Times on the plots are simulated.
+ keys.push('pulse','lag','floor','steps','area','branch')
+ names.push('補光 · Pulse','延遲 · Lag','下界 · Floor','算法 · Methods','累積 · Area','分支 · Branch')
+ titles.push(
+  ['同一盞燈，每隔幾分鐘補一次光？','How long should we wait between pulses?'],
+  ['最後一次按掣，亮度馬上最高嗎？','Is the board brightest at the last press?'],
+  ['照公式繼續走，亮度會變負嗎？','Can the formula predict a negative reading?'],
+  ['起點與終點，該用哪一邊的斜率？','Should we use the starting slope or the end slope?'],
+  ['把變化率加起來，能否還原總量？','Can we recover a total from its rate of change?'],
+  ['同一條方程，哪一步會遺漏一條解？','When can an algebra step lose a solution?'])
+ intro.push(
+  ['展板從零開始，每次增加 30 格亮度，四分鐘減半。沿時間軸拖動，觀察每次補光前後的讀數。','A display starts at zero. Each pulse adds 30 units. The reading halves every four minutes. Drag along the time axis to see each jump.'],
+  ['四次按掣。每次的光由零升至 10 格，三分鐘後開始回落。對照單次曲線及其疊加。','Four presses. Each response rises from zero to 10 units in three minutes and then fades. Watch each pulse and its contribution to the sum.'],
+  ['按一下使模擬讀數由 0 升至 ln 2。假設下降速度的大小為 k exp(C)。拖到零點，決定模型何時停用。','A tap raises the reading from 0 to ln 2. Suppose the magnitude of the fading rate is k exp(C). Locate zero and decide when to stop the model.'],
+  ['模擬訊號由 8 開始，每小時的變化率是當前值的負一半。用相同步長比較三種算法。','A signal starts at 8 and loses half its current value per hour as a rate. Compare three methods on the same grid.'],
+  ['水箱每分鐘流入 2t 升水。把前三分鐘切成等長小段。矩形的高度取段首還是段尾，會有甚麼影響？','A tank receives 2t litres per minute. Split three minutes into equal slices. What changes if the height uses the left or right endpoint?'],
+  ['設偏差量 y 滿足 y′ = y²。試三種起點。先預測正負號，再拖動時間軸。只畫通過起點的連續分支。','A deviation satisfies y′ = y². Predict its sign for three initial values, then scrub time. Follow only the continuous branch through the initial point.'])
+ controls.push(
+  group('choice',['T = 2 min','T = 4 min','T = 8 min'])+range('pulseTime','時間 · min',240),
+  group('choice',['T = 2 min','T = 4 min','T = 6 min'])+range('lagTime','時間 · min',300),
+  group('choice',['k = 0.05','k = 0.1','k = 0.2'])+range('floorTime','時間 · min',120),
+  group('choice',['Euler','Heun','隱式梯形 · Trapezoid'])+range('blocks','總步數 · Steps',12,1,1)+range('clock','觀測步 · Step',2),
+  group('choice',['左 · Left','中 · Mid','右 · Right'])+range('bins','等分數 · Slices',24,1,1),
+  group('choice',['y₀ = −1','y₀ = 0','y₀ = 1'])+range('branchTime','時間 · Time',200))
+ targets.push('下次補光 · Next pulse','最後按掣 · Last press','零點 · Zero','終點 · Finish','加倍 · Double','接近 1 · Near 1')
+ prompts.push(
+  ['固定總時間。間隔加倍後，長期最低讀數也只減半嗎？','Keep the horizon fixed. Does doubling the interval halve the limiting low?'],
+  ['定格較密的四次按掣，再拉長間隔。最高讀數如何改變？','Pin the closer pulses and widen the gap. What happens to the peak?'],
+  ['若在零點後才補光，要加甚麼規則才合理？','What extra rule would let the next pulse arrive after the zero crossing?'],
+  ['將總步數加倍。比較同一小時的誤差，兩個二階方法給出相同結果嗎？','Double the number of steps. At a common time, do both second-order methods give the same value?'],
+  ['定格左端估計再改右端。比較兩者的平均和中點估計。','Pin the left estimate, then switch to the right. Compare their average with the midpoint estimate.'],
+  ['如果把起點改為 2，哪一刻會失去有限值？','With initial value 2, when would the solution cease to be finite?'])
+ room.innerHTML='<header><strong>連續變化　·　Dynamics</strong>'+button('collection','更多 · More')+button('reset-dy','重設 · Reset')+button('exit-dy',standalone?'全屏 · Full':'返回 · Back')+'</header><nav aria-label="模型 · Models">'+names.map((s,i)=>'<button type="button" id="'+keys[i]+'" data-topic="'+i+'">'+s+'</button>').join('')+'</nav><div class="dy-body"><h2></h2><div class="dy-grid"><aside class="dy-fixed" hidden></aside><div class="dy-figure"><div class="dy-caption" hidden></div><svg viewBox="0 0 560 344" role="img"></svg><div class="dy-legend"></div><div class="dy-select">'+button('sweep','播放 · Play')+button('focus-dy','')+button('pin-dy','定格 A · Pin A')+'</div></div><div class="dy-input"><p></p><div class="dy-settings"></div><div class="dy-data"></div><div class="dy-note"></div></div></div><details><summary>展開推導與變式 · Derive and explore</summary><div class="dy-proof"></div></details></div>'
  let topic=0,choice=0,raf=0,last=0
  const graph=q('svg')
  const pretty=(n,d=3)=>String(+n.toFixed(d)).replace('-','−')
@@ -198,20 +230,177 @@ export function dynamicsRoom(root,stopDeck=()=>{}){
    '相加得 (A+B)′ = 0，相減得 (A−B)′ = −(A−B)。所以總數守恆，而人數之差等於初始差乘以 exp(−t)。',
    'Adding gives (A+B)′ = 0. Subtraction gives (A−B)′ = −(A−B). The total stays fixed and the initial difference is multiplied by exp(−t).')
  }
- const primary=()=>knob(['gap','speed','elapsed','mixTime','step','hour'][topic])
- const defaults=[{gap:100},{speed:6},{initial:40,elapsed:50},{mixTime:100},{step:1},{people:80,hour:10}]
+ const meter=(label,v,top)=>{
+  const width=310*scale(v/top,0,1)
+  return txt(10,321,label,'start','axis')+rect(220,301,310,23,'pale')+rect(220,301,width,23,'berry')
+ }
+ const hourTicks=[0,4,8,12,16,20,24]
+ const time=k=>read(k,v=>pretty(v/10))/10
+ function pulse(){
+  const T=[2,4,8][choice],t=time('pulseTime'),r=2**(-T/4),low=30*r/(1-r)
+  const {X,Y,s}=axes(24,0,120,hourTicks,[0,30,60,90,120],'時間 · min','亮度 · Light')
+  let art=s+line(X(0),Y(low),X(24),Y(low),'limit'),end=0,prev=0
+  for(let start=0;start<=t;start+=T){
+   prev=end
+   const lit=prev+30,finish=Math.min(t,start+T)
+   const point=x=>[X(x),Y(lit*2**(-(x-start)/4))]
+   art+=line(X(start),Y(prev),X(start),Y(lit),'berry thin')+curve(point,'berry',start,finish,40)+dot(X(start),Y(prev),'blue',4)
+   end=lit*2**(-(finish-start)/4)
+  }
+  legend('亮度 · Light','長期谷值 · Limiting low')
+  render(art+dot(X(t),Y(end))+meter('亮度 · Light',end,120),
+   [['上次補光前 · Before',pretty(prev)],['現在 · Now',pretty(end)],['長期谷值 · Low',pretty(low)]],
+   ['每輪保留 '+pretty(r*100,2)+'%。在補光時刻，「現在」顯示補光後的值。','Each cycle retains '+pretty(r*100,2)+'%. At a pulse, Now shows the value just after the jump.'],
+   'r = 2^(−T/4)　 R₀ = 0　 Rₙ₊₁ = r(Rₙ + 30)　 R* = 30r/(1−r)',
+   '補光前讀數 R 加 30，再衰減一輪。把下一輪谷值設為同一個 R*，移項求得極限。跟極限的差每輪乘 r，因 0 < r < 1，差距逐輪縮小。',
+   'Add 30 to the pre-pulse reading R, then let it decay. Set the next low equal to the same R* and solve. The gap shrinks by the factor r each cycle since 0 < r < 1.')
+ }
+ function lag(){
+  const T=[2,4,6][choice],t=time('lagTime'),starts=[0,T,2*T,3*T]
+  const value=x=>x<0?0:10*(x/3)*Math.exp(1-x/3)
+  const sum=x=>starts.reduce((y,u)=>y+value(x-u),0)
+  const {X,Y,s}=axes(30,0,40,[0,6,12,18,24,30],[0,10,20,30,40],'時間 · min','亮度 · Light')
+  let art=s
+  for(const u of starts){
+   art+=dot(X(u),Y(0),'blue',5)
+   if(u<t)art+=curve(x=>[X(x),Y(value(x-u))],'blue fine',u,t,100)
+  }
+  for(const u of starts)if(u<t)art+=curve(x=>[X(x),Y(sum(x))],'berry',u,u===3*T?t:Math.min(t,u+T),90)
+  legend('合計 · Sum','單次 · Individual')
+  render(art+dot(X(t),Y(sum(t)))+meter('合計 · Sum',sum(t),40),
+   [['按掣次數 · Presses',starts.filter(x=>x<=t).length],['最後一束 · Fourth',pretty(value(t-3*T))],['合計 · Total',pretty(sum(t))]],
+   ['藍點標出預定時間。每次按掣時，新一束的貢獻是零。','Blue dots mark the schedule. At the instant of a press its new contribution is zero.'],
+   'p(s) = 10(s/3) exp(1−s/3)　(s ≥ 0)　 B(t) = Σ p(t−jT)　(j = 0,1,2,3)',
+   's 表示按掣後的時間，未按時 p = 0。斜率的正負取決於 1−s/3，故單次在 s = 3 達峰。假設四束光獨立相加，總和的峰值要看各束斜率的總和。',
+   'Here s is time since a press. Before it, p = 0. The slope has the sign of 1−s/3, so each pulse peaks at 3. Under linear superposition the combined peak depends on all slopes together.')
+ }
+ function floor(){
+  const k=[.05,.1,.2][choice],t=time('floorTime'),zero=.5/k,raw=x=>-Math.log(.5+k*x)
+  const {X,Y,s}=axes(12,-1.2,.8,[0,2,4,6,8,10,12],[-1,-.5,0,.5],'時間 · min','讀數 · C')
+  const art=s+line(X(zero),Y(0),X(zero),Y(.8),'help')+curve(x=>[X(x),Y(raw(x))],'blue fine',zero,12)+curve(x=>[X(x),Y(raw(x))],'berry',0,Math.min(t,zero))
+  const physical=Math.max(0,raw(t))
+  legend('截斷值 · Clipped','公式延伸 · Extension')
+  render(art+(t>zero?line(X(zero),Y(0),X(t),Y(0),'berry')+dot(X(t),Y(raw(t)),'blue'):'')+dot(X(t),Y(physical))+meter('亮度 · Light',physical,Math.log(2)),
+   [['歸零 · Zero',pretty(zero)+' min'],['公式 · Formula',pretty(raw(t))],['亮度 · Light',pretty(physical)]],
+   t>zero?['零點以後，虛線是原公式的外推。實線加入保持熄滅的規則。','After zero, the dashed extension uses the formula. The solid line imposes a new rule to remain dark.']:['由公式算一次歸零時刻，再按「零點」核對圖中的交點。','Solve for the zero time, then choose Zero and check the crossing.'],
+   'C′ = −k exp(C)　 z = exp(−C)　 z′ = k　 C(t) = −ln(0.5 + kt)',
+   '用鏈式法則得 z′ = −exp(−C)C′ = k。起點 z = 1/2，當 z = 1 時 C = 0。超過這一刻仍用原式就會違反非負條件。',
+   'The chain rule gives z′ = −exp(−C)C′ = k. From z = 1/2 we reach C = 0 at z = 1. The original equation violates nonnegativity beyond that point.')
+ }
+ function steps(){
+  const n=read('blocks'),h=6/n,input=knob('clock')
+  if(+input.max!==n){
+   const portion=+input.value/+input.max
+   input.max=n;input.value=Math.round(portion*n)
+  }
+  const i=read('clock'),z=h/2,m=[1-z,1-z+z*z/2,(1-z/2)/(1+z/2)][choice]
+  const y=8*m**i,t=i*h,actual=x=>8*Math.exp(-x/2)
+  const {X,Y,s}=axes(6,-18,24,[0,1,2,3,4,5,6],[-16,-8,0,8,16,24],'時間 · h','訊號 · Signal')
+  let art=s+line(X(0),Y(0),X(6),Y(0),'track')+curve(x=>[X(x),Y(actual(x))],'blue fine',0,6)
+  for(let j=0;j<=i;j++){
+   const node=j=>[X(j*h),Y(8*m**j)]
+   if(j)art+=path([node(j-1),node(j)],'berry')
+   art+=dot(...node(j),'berry',j===i?7:4)
+  }
+  const formulas=['m = 1−z','m = 1−z + z²/2','m = (1−z/2)/(1+z/2)']
+  legend('數值 · Computed','精確 · Exact')
+  render(art+txt(280,321,'h = '+pretty(h)+'　t = '+pretty(t)+'　m = '+pretty(m)),
+   [['步進值 · Model',pretty(y,5)],['精確值 · Exact',pretty(actual(t),5)],['絕對誤差 · Error',pretty(Math.abs(y-actual(t)),5)]],
+   [ ['只取步首斜率，粗步可令正值變負。','Use the initial slope alone. A coarse step can make the signal negative.'],
+     ['先以 Euler 預測終點，再平均起點及預測終點的斜率。','Predict with Euler, then average the initial and predicted slopes.'],
+     ['終點斜率含未知數，須解出下一個值。','The endpoint slope contains the unknown. Solve for the next value.'] ][choice],
+   'y′ = −y/2　 h = 6/N　 z = h/2　 yₙ₊₁ = m yₙ　 '+formulas[choice],
+   'Euler 以 y−zy 作下一值。Heun 把預測值代入終點斜率。隱式梯形則令新值 w 滿足 w = y−z(y+w)/2，移項得到第三個倍率。比較時先核對時間 t。',
+   'Euler takes y−zy. Heun uses that predictor for the final slope. The implicit trapezoid instead solves w = y−z(y+w)/2 for the new value w. Match the times t before comparing.')
+ }
+ function area(){
+  const n=read('bins'),h=3/n
+  const {X,Y,s}=axes(3,0,6,[0,.5,1,1.5,2,2.5,3],[0,1,2,3,4,5,6],'時間 · min','流率 · L/min')
+  let art=s,total=0
+  for(let i=0;i<n;i++){
+   const pos=(i+choice/2)*h,height=2*pos
+   total+=h*height
+   art+=rect(X(i*h),Y(height),474/n,Y(0)-Y(height),'pale')+line(X(i*h),Y(height),X((i+1)*h),Y(height),'berry thin')
+  }
+  legend('矩形 · Slices','流率 · Rate')
+  render(art+line(X(0),Y(0),X(3),Y(6),'blue')+txt(280,321,'Δt = '+pretty(h)+' min'),
+   [['估計 · Estimate',pretty(total)+' L'],['真值 · Exact','9 L'],['估計減真值 · Δ',pretty(total-9)+' L']],
+   ['矩形的寬乘高是該段的估計入水量。','The width times the height estimates the water received in one slice.'],
+   'A = 3 × 6 / 2 = 9 L　 Lₙ = 9−9/n　 Rₙ = 9+9/n',
+   '直線下方是三角形。每段左端估計漏掉一個底 h、高 2h 的小三角形，總共漏掉 n h² = 9/n。右端等量高估。只有線性流率才可直接用這個幾何理由。',
+   'The full area is a triangle. On each slice the left rule misses a triangle of base h and height 2h. The total deficit is n h² = 9/n. The right rule overcounts by as much. This argument uses a linear rate.')
+ }
+ function branch(){
+  const a=choice-1,t=read('branchTime',x=>pretty(x/100))/100,ok=a*t<1
+  const val=x=>a/(1-a*x),end=a===1?Math.min(t,.9):t
+  const {X,Y,s}=axes(2,-2,10,[0,.5,1,1.5,2],[-2,0,2,4,6,8,10],'時間 · Time','偏差 · y')
+  let art=s+line(X(0),Y(0),X(2),Y(0),'limit')
+  if(a===1)art+=line(X(1),Y(-2),X(1),Y(10),'help')+txt(X(1)+14,64,'t = 1','start')
+  art+=curve(x=>[X(x),Y(val(x))],'berry',0,end,160)+line(X(t),Y(-2),X(t),Y(10),'stroke')
+  if(ok&&val(t)<=10+1e-8)art+=dot(X(t),Y(val(t)))
+  legend('解 · Solution','零解 · Zero')
+  render(art+txt(280,321,a===1?'0 ≤ t < 1':'t ≥ 0'),[['起點 · Start',pretty(a)],['分母 · 1−y₀t',pretty(1-a*t)],['解 · y(t)',ok?pretty(val(t)):'—']],
+   !ok?['已經到達或越過這條解的終點。不能越過垂直漸近線接上另一支。','The solution cannot continue through the vertical asymptote to the other branch.']:
+    a===1&&t>.9?['讀數已超出圖框。曲線仍有有限值。','The finite value is above the plot range.']:
+    ['先代入 y = 0 檢查。除以 y² 之前必須保留這個解。','Check y = 0 first. Keep this solution before dividing by y².'],
+   'y′ = y²　 y ≠ 0 ⇒ (−1/y)′ = 1　 y(t) = y₀/(1−y₀t)',
+   '先記下常數零解。非零時，−1/y 的變化率是 1。由起點求常數，再取包含 t = 0 而分母不為零的區間。圖中只看非負時間。',
+   'Keep the constant zero solution. Otherwise −1/y has rate 1. Determine the constant at t = 0 and use the interval containing that point on which the denominator stays nonzero. We plot nonnegative times.')
+ }
+ const primary=()=>knob(['gap','speed','elapsed','mixTime','step','hour','pulseTime','lagTime','floorTime','clock','bins','branchTime'][topic])
+ const defaults=[{gap:100},{speed:6},{initial:40,elapsed:50},{mixTime:100},{step:1},{people:80,hour:10},{pulseTime:80},{lagTime:120},{floorTime:30},{blocks:2,clock:2},{bins:4},{branchTime:75}]
  const media=matchMedia('(prefers-reduced-motion: reduce)')
+ // A frozen drawing is a value snapshot. The live drawing keeps all input handlers.
+ const fixed=q('.dy-fixed'),caption=q('.dy-caption'),pin=q('[data-pin-dy]')
+ const summary=()=>{
+  const active=q('.dy-settings [aria-pressed="true"]')
+  const values=active?[(topic===4?'N = ':'')+active.textContent]:[]
+  for(const field of all('.dy-range'))values.push(field.firstChild.textContent+' = '+field.querySelector('output').value)
+  return values.join('　·　')
+ }
+ function unpin(){
+  fixed.hidden=caption.hidden=true
+  fixed.replaceChildren()
+  room.classList.remove('comparing')
+  pin.textContent='定格 A · Pin A'
+  pin.setAttribute('aria-pressed','false')
+ }
+ pin.onclick=()=>{
+  if(!fixed.hidden){unpin();return}
+  stop()
+  const head=document.createElement('div')
+  head.className='dy-caption'
+  head.textContent='A　定格 · Pinned　'+summary()
+  const snap=graph.cloneNode(true)
+  snap.classList.remove('drag')
+  const stats=q('.dy-input .dy-data').cloneNode(true)
+  stats.className='dy-snapshot'
+  fixed.replaceChildren(head,snap,stats)
+  fixed.hidden=caption.hidden=false
+  caption.textContent='B　即時 · Live　'+summary()
+  room.classList.add('comparing')
+  pin.textContent='清除 A · Clear A'
+  pin.setAttribute('aria-pressed','true')
+ }
+ let lastGroup=[0,6]
+ q('[data-collection]').onclick=()=>all('[data-topic]')[lastGroup[topic<6?1:0]].click()
  function paint(){
   mark('choice',choice)
-  ;[rate,brake,field,mix,euler,flow][topic]()
-  q('[data-focus-dy]').disabled=topic===0&&+primary().value<=1
+  ;[rate,brake,field,mix,euler,flow,pulse,lag,floor,steps,area,branch][topic]()
+  if(!fixed.hidden)caption.textContent='B　即時 · Live　'+summary()
+  q('[data-focus-dy]').disabled=(topic===0&&+primary().value<=1)||(topic===10&&+primary().value>12)||(topic===6&&+primary().value===240)
  }
  function stop(){
   cancelAnimationFrame(raf);raf=0
   q('[data-sweep]').textContent=topic===0?'靠近 · Approach':'播放 · Play'
  }
  function show(i){
-  topic=i;choice=[0,1,0,2,0,0][i]
+  unpin()
+  const section=i<6?0:1
+  lastGroup[section]=i
+  all('[data-topic]').forEach((node,j)=>node.hidden=(j<6)!==(i<6))
+  q('[data-collection]').textContent=section?'基礎 · Basics':'進階 · More'
+  topic=i;choice=[0,1,0,2,0,0,1,1,1,0,0,2][i]
   stop();mark('topic',i)
   q('h2').innerHTML=pair(...titles[i])
   q('.dy-input p').innerHTML=pair(...intro[i])
@@ -219,7 +408,7 @@ export function dynamicsRoom(root,stopDeck=()=>{}){
   q('details').open=false
   q('[data-focus-dy]').textContent=targets[i]
   q('[data-sweep]').hidden=media.matches
-  graph.classList.toggle('drag',[0,2,3,4,5].includes(i))
+  graph.classList.toggle('drag',[0,2,3,4,5,6,7,8,9,10,11].includes(i))
   for(const [k,v] of Object.entries(defaults[i]))set(k,v)
   all('[data-choice]').forEach((b,j)=>b.onclick=()=>{
    stop()
@@ -238,6 +427,15 @@ export function dynamicsRoom(root,stopDeck=()=>{}){
   if(topic===3)set('mixTime',100*Math.log(2))
   if(topic===4)set('step',counts[choice])
   if(topic===5)set('people',100-Number(knob('people').value))
+  if(topic===6){
+   const step=[20,40,80][choice]
+   set('pulseTime',step*(Math.floor(+input.value/step)+1))
+  }
+  if(topic===7)set('lagTime',[60,120,180][choice])
+  if(topic===8)set('floorTime',[100,50,25][choice])
+  if(topic===9)set('clock',knob('blocks').value)
+  if(topic===10)set('bins',2*Number(input.value))
+  if(topic===11)set('branchTime',99)
   paint()
  }
  q('[data-sweep]').onclick=()=>{
@@ -245,12 +443,12 @@ export function dynamicsRoom(root,stopDeck=()=>{}){
   const input=primary(),dir=topic===0?-1:1
   if(+input.value===(dir<0?+input.min:+input.max))input.value=dir<0?input.max:input.min
   const start=+input.value,end=dir>0?+input.max:+input.min
-  const duration=topic===4?Math.max(1100,(end-start)*480):4800
+  const duration=[4,9].includes(topic)?Math.max(1100,(end-start)*480):4800
   last=performance.now()
   function advance(now){
    const f=scale((now-last)/duration,0,1)
    const a=topic===0?Math.pow(1-f,2):1-f
-   input.value=topic===4?Math.floor(start+(end-start)*f):Math.round(start*a+end*(1-a))
+   input.value=[4,9].includes(topic)?Math.floor(start+(end-start)*f):Math.round(start*a+end*(1-a))
    paint()
    if(f>=1||+input.value===end)stop()
    else raf=requestAnimationFrame(advance)
@@ -291,7 +489,7 @@ export function dynamicsRoom(root,stopDeck=()=>{}){
   document.querySelectorAll('[data-dynamics]').forEach(b=>b.onclick=()=>{
    stopDeck()
    if(!root.contains(b))b.after(room)
-   show({'10.1':0,'10.2':2,'10.3':3,'10.4':4,'10.5':5}[root.dataset.unit]??0)
+   show(keys.includes(b.dataset.dynamics)?keys.indexOf(b.dataset.dynamics):{'10.1':0,'10.2':2,'10.3':3,'10.4':4,'10.5':5}[root.dataset.unit]??0)
    room.showModal();room.scrollTop=0
   })
  }

@@ -1,0 +1,296 @@
+[
+  {
+    "id": "G5-11.2-P-01",
+    "parent": null,
+    "unit": "10.3",
+    "type": "open",
+    "prompt": [
+      "模擬展板熄燈後，淨亮度 B（點）滿足 $B'=-kB$，時間以分鐘計。讀數含固定背景 4 點。在第 0、2、4、6 分鐘分別讀到 84、44、24、15 點。設計重測方案。只用首 3 次讀數估 k，比較按比例及等量下降，以最後讀數檢驗，再用 Python 重算。",
+      "After switch-off, the net brightness B of a simulated sign follows $B'=-kB$ in points, with time in minutes. A fixed background adds 4 points. Readings at minutes 0, 2, 4, 6 are 84, 44, 24, 15. Design repeat measurements. Estimate k from only the first 3 readings. Compare proportional and constant loss against the last reading. Check with Python."
+    ],
+    "hint": [
+      "在同一量尺上比較相鄰的比值與差值，先決定何時扣掉背景。",
+      "Compare successive ratios and differences on a common scale. Decide when to remove the background."
+    ]
+  },
+  {
+    "id": "G5-11.2-P-02",
+    "parent": null,
+    "unit": "10.3",
+    "type": "practice",
+    "prompt": [
+      "虛擬展板已進入週期狀態。每隔 T 分鐘瞬時增加 Q 點，之間按 $B'=-kB$ 衰減。每一刻都要滿足 $L\\le B\\le H$，下界為正。用數式和 Python 設計維持規則。",
+      "A virtual sign runs in periodic steady state. Each flash adds Q points every T minutes, with $B'=-kB$ in between. Brightness must satisfy $L\\le B\\le H$ at all times, with a positive lower limit. Design a maintenance rule using algebra and Python."
+    ],
+    "hint": [
+      "從補光後最高點沿曲線走到下一次補光前，先別指定絕對刻度。",
+      "Follow a curve from the post-flash peak to the next pre-flash trough before assigning an absolute scale."
+    ]
+  },
+  {
+    "id": "G5-11.2-P-02-a",
+    "parent": "G5-11.2-P-02",
+    "unit": "10.3",
+    "type": "practice",
+    "prompt": [
+      "若 $k=(\\ln 2)/3$ 每分鐘而 $H/L=4$，求最大間隔，並說明較短週期是否可行。",
+      "Given $k=(\\ln 2)/3$ per minute and $H/L=4$, find the longest interval and discuss shorter cycles."
+    ],
+    "hint": [
+      "比較高點與低點的比值，說明何時碰到兩界。",
+      "Compare peak to trough and identify when both bounds are reached."
+    ]
+  },
+  {
+    "id": "G5-11.2-P-02-b",
+    "parent": "G5-11.2-P-02",
+    "unit": "10.3",
+    "type": "practice",
+    "prompt": [
+      "最大間隔下能否唯一決定 Q？用兩組數字或證明支持判斷。",
+      "At the largest interval, is Q unique? Give two numerical designs or a proof."
+    ],
+    "hint": [
+      "試想把全條曲線的縱坐標同乘一個常數。",
+      "Multiply every vertical coordinate by the same constant."
+    ]
+  },
+  {
+    "id": "G5-11.2-P-03",
+    "parent": null,
+    "unit": "10.3",
+    "type": "practice",
+    "prompt": [
+      "展板由暗開始，$R_0=0$。第 0 分鐘和其後每隔 6 分鐘加 18 點，其間按指數衰減，半衰期為 6 分鐘。$R_n$ 是第 n 週期末、下次加光前的亮度。求極限和首次嚴格超過極限 $7/8$ 的 n。推導後用 Python 核對相鄰兩次。",
+      "A sign starts dark with $R_0=0$. At minute 0 and every 6 minutes thereafter add 18 points. Brightness decays exponentially with a half-life of 6 minutes. Let $R_n$ be the reading after cycle n just before the next flash. Derive the limit and the first n strictly above $7/8$ of it. Check adjacent cycles in Python."
+    ],
+    "hint": [
+      "畫出一次跳升與一次衰減，追蹤距離極限尚差多少。",
+      "Draw one jump and one decay. Track the gap from the limit."
+    ]
+  },
+  {
+    "id": "G5-11.2-P-04",
+    "parent": null,
+    "unit": "10.3",
+    "type": "practice",
+    "prompt": [
+      "地圖展板開幕前為暗，從開幕一刻起亮度須保持在 16 與 64 點之間，含端點。補光瞬時發生，兩次之間指數衰減，半衰期 5 分鐘。求最長固定間隔、啟動量和其後每次增量。用 Python 試一次延遲 1 分鐘的後果。",
+      "A map display starts dark. From opening onward its brightness must stay between 16 and 64 points inclusive. Flashes are instantaneous. Exponential decay has a half-life of 5 minutes. Find the longest fixed interval, initial charge and recurring increment. Simulate a delay of 1 minute in Python."
+    ],
+    "hint": [
+      "分開開幕時和首次到達下界時的補光前讀數。",
+      "Distinguish the pre-flash readings at opening and on first reaching the lower limit."
+    ]
+  },
+  {
+    "id": "G5-11.2-P-05",
+    "parent": null,
+    "unit": "10.3",
+    "type": "practice",
+    "prompt": [
+      "一次補光後，展板有 72 點亮度。按 $B'=-0.2B$ 衰減，時間以分鐘計，達到 20 點或以上才可讀。求連續可讀時間。若只在整分鐘查看，最後一次可讀在何時？用 Python 檢查交界。",
+      "A single flash gives 72 points of brightness. Decay follows $B'=-0.2B$ with time in minutes. Reading requires at least 20 points. Find the continuous readable duration and the last readable whole-minute observation. Check the crossing in Python."
+    ],
+    "hint": [
+      "先解亮度等於門檻的時刻，再判斷哪邊仍可讀。",
+      "Find equality with the threshold and determine the readable side."
+    ]
+  },
+  {
+    "id": "G5-11.2-P-06",
+    "parent": null,
+    "unit": "10.3",
+    "type": "open",
+    "prompt": [
+      "為展覽設計另一種會逐步消退並可定期補充的量，例如遊戲連擊分或虛擬墨量。建立比例損耗與定量損耗兩種規則，自訂有單位的初值、週期及增量。用 Python 提出可分辨兩者的合成觀測，再指出各自會失效的情況。",
+      "Design another fading, periodically replenished quantity for the exhibition, such as a game bonus or virtual ink. Specify initial level, interval and increment with units. Construct proportional and constant loss rules. Use Python to propose synthetic observations that distinguish them. Identify when each rule fails."
+    ],
+    "hint": [
+      "要兩個模型在同一筆資料上校準，再找新的檢查點。",
+      "Calibrate both models to a common observation and choose a new check."
+    ]
+  },
+  {
+    "id": "G5-11.2-P-07",
+    "parent": null,
+    "unit": "10.3",
+    "type": "open",
+    "prompt": [
+      "模擬展板每次補光後以分鐘計齡 s。單次響應為 $p(s)=12(s/2)\\exp(1-s/2)$ 點，負齡為零。假設可線性相加，在第 0、3、6、9 分鐘補光。用 Python 畫 0 至 15 分鐘的合成曲線，估 [9,15] 內峰時及峰高。再用 4 分鐘間隔、仍補四次，檢查 [12,18]。另設峰時和峰高相同的單次曲線，判斷結論是否依賴形狀。",
+      "Each simulated flash has age s in minutes and response $p(s)=12(s/2)\\exp(1-s/2)$ points, zero for negative age. Assume linear addition. Flash at minutes 0, 3, 6, 9. Plot the sum from 0 to 15 in Python and estimate the peak time and height on [9,15]. Repeat with 4-minute spacing and four flashes on the same starting clock, checking [12,18]. Propose a different pulse with the same individual peak time and height. Is the conclusion shape dependent?"
+    ],
+    "hint": [
+      "先沿時間軸平移每條曲線。把末次補光時刻當新原點，試試縮小搜尋步長。",
+      "Shift the curves in time. Take the last flash as the new origin and reduce the search step."
+    ]
+  },
+  {
+    "id": "G5-11.2-P-08",
+    "parent": null,
+    "unit": "10.3",
+    "type": "practice",
+    "prompt": [
+      "另一展板用無量綱狀態 C，兩次補光間滿足 $C'=-k\\exp(C)$，k 為正，時間以分鐘計。從 $R_0=0$ 開始，在時刻零及之後每隔 T 分鐘瞬加 Q，T、Q 均正。$R_n$ 為第 n 週期末補光前的狀態，若中途低於零則該方案作廢。先推導再用 $k=1/20$ 每分鐘、$Q=\\ln 2$、$T=5$ 做 Python 核對。",
+      "A display has dimensionless state C with $C'=-k\\exp(C)$ between flashes and positive k. Time is in minutes. Start at $R_0=0$ and add Q instantly at time zero and every T minutes thereafter, with T and Q positive. Let $R_n$ denote the pre-flash state after cycle n. Reject a schedule that drops below zero. Derive first, then check in Python using $k=1/20$ per minute, $Q=\\ln 2$, $T=5$."
+    ],
+    "hint": [
+      "找一個 C 的函數，使它在兩次跳升之間的變化率不變。",
+      "Look for a function of C whose derivative stays constant between jumps."
+    ]
+  },
+  {
+    "id": "G5-11.2-P-08-a",
+    "parent": "G5-11.2-P-08",
+    "unit": "10.3",
+    "type": "practice",
+    "prompt": [
+      "從剛補光到下一次補光前解方程，求 $R_1$。",
+      "Solve from the first flash to just before the next and find $R_1$."
+    ],
+    "hint": [
+      "剛補光時是 Q，先核對導數的符號。",
+      "Start from Q just after the flash. Check the sign of the derivative."
+    ]
+  },
+  {
+    "id": "G5-11.2-P-08-b",
+    "parent": "G5-11.2-P-08",
+    "unit": "10.3",
+    "type": "practice",
+    "prompt": [
+      "求 $R_2$，再寫出適用於所有週期的遞推。",
+      "Obtain $R_2$ and a recurrence for all cycles."
+    ],
+    "hint": [
+      "第二次補光會加在上個週期的殘量上。",
+      "The second flash adds to the previous residue."
+    ]
+  },
+  {
+    "id": "G5-11.2-P-08-c",
+    "parent": "G5-11.2-P-08",
+    "unit": "10.3",
+    "type": "practice",
+    "prompt": [
+      "求 $R_n$ 的極限。從暗開始，要使所有週期都有效，參數須滿足甚麼條件？",
+      "Find the limit of $R_n$. Starting dark, what condition makes every cycle admissible?"
+    ],
+    "hint": [
+      "檢查換元後的固定點及首輪可行性。",
+      "Inspect the transformed fixed point and first-cycle feasibility."
+    ]
+  },
+  {
+    "id": "G5-11.2-P-08-d",
+    "parent": "G5-11.2-P-08",
+    "unit": "10.3",
+    "type": "practice",
+    "prompt": [
+      "改用週期狀態。每週期從上界 H 走到下界 L 再補回，$0<L<H$。推導 Q 及 T，代入 $L=\\ln 2,H=\\ln 4$。若只求保持界內並容許另選 Q，T 是否仍唯一？由暗開始時要怎樣啟動？",
+      "Now use a periodic state. Each cycle runs from upper bound H to lower bound L and is replenished, with $0<L<H$. Derive Q and T and evaluate them for $L=\\ln 2,H=\\ln 4$. If the state need only stay within bounds and Q may change, is T still unique? How should a dark display start?"
+    ],
+    "hint": [
+      "區分觸及兩界與保持在區間內。",
+      "Distinguish attaining both bounds from staying in the interval."
+    ]
+  },
+  {
+    "id": "G5-11.2-J-01",
+    "parent": null,
+    "unit": "10.3",
+    "type": "comprehensive",
+    "prompt": [
+      "替校展訊息牆撰寫雙語建模報告和口頭簡報。以下為閱讀摘要的改述。Usher 與 Abercrombie（1981）的教學案例先分開建模增長和外來作用，再合併討論安排。簡述這條思路能支持甚麼。用自訂的訊息牆檢驗類比。從 80 格開始，每輪先乘 1.25，再移走當時的 25% 或最多 25 格。容許分數格作平均值，比較 6 輪後佔用量及長期穩定性。增長因子改為 1.20、1.35 時建議會否改變？附圖、Python 及限制。",
+      "Write a bilingual modelling report and oral briefing for a school message wall. Reading synopsis in paraphrase follows. Teaching cases by Usher and Abercrombie (1981) model growth and external action separately before combining them to discuss scheduling. Summarize what this approach supports. Test the analogy on an invented wall. Start with 80 tiles, multiply by 1.25 each round, then remove 25% of the new count or up to 25 tiles. Allow fractional mean counts. Compare occupancy after 6 rounds and long-run stability. Does your recommendation change for growth factors 1.20 and 1.35? Include a figure, Python and limitations."
+    ],
+    "hint": [
+      "把先增後減列成兩個更新式，先檢查兩者的初次工作量。",
+      "Write both grow-then-clear maps and check the first workloads."
+    ]
+  },
+  {
+    "id": "G5-11.2-J-02",
+    "parent": null,
+    "unit": "10.3",
+    "type": "comprehensive",
+    "prompt": [
+      "展覽動畫每輪恢復部分失色像素。輪初失色比例為 x，其中有 $x/(1+x)$ 這個比例獲修復，已修復的保持正常。由 $x_0=1/4$ 推導遞推和通項，求首次嚴格低於 0.05 的輪次。與按首輪校準的固定比例修復、以及以 $dx/dt=-x^2$ 近似作比較。把門檻改為 0.02 再試。交雙語論文、圖表、Python 和口頭摘要。",
+      "An exhibition animation restores some faded pixels each round. If x is the current faded fraction, a fraction $x/(1+x)$ of the faded pixels recover. Restored pixels stay clear. Starting with $x_0=1/4$, derive the recurrence and closed form. Find the first round strictly below 0.05. Compare fixed proportional repair calibrated to the first round and a continuous approximation $dx/dt=-x^2$. Repeat at a threshold of 0.02. Submit a bilingual paper, plot, Python and oral summary."
+    ],
+    "hint": [
+      "計算失色比例的倒數，分別追蹤連續越界點與整輪的嚴格條件。",
+      "Study reciprocal fractions. Separate the continuous boundary from strict crossing at a whole round."
+    ]
+  },
+  {
+    "id": "G5-11.2-J-03",
+    "parent": null,
+    "unit": "10.3",
+    "type": "comprehensive",
+    "prompt": [
+      "校園訊息牆把讀者分為未見 S、轉發中 A、停止轉發 D，均為比例。初值 $(0.99,0.01,0)$。每輪由 S 轉入 A 的比例量為 $0.5SA$，另有 $\\gamma A$ 由 A 轉入 D，均依輪初計算，$0\\le\\gamma\\le1$。用 Python 與替代流量 $S(1-\\exp(-0.5A))$ 比較。交雙語論文、圖、驗證及口頭摘要。",
+      "A school message wall splits readers into unseen S, forwarding A and retired D, as fractions. Start at $(0.99,0.01,0)$. Each round $0.5SA$ moves from S to A and $\\gamma A$ moves from A to D, using start-of-round states with $0\\le\\gamma\\le1$. Compare with an alternative inflow $S(1-\\exp(-0.5A))$ in Python. Submit a bilingual paper, figure, checks and oral summary."
+    ],
+    "hint": [
+      "把所有流量先計完才同步更新。注意當輪與累計是不同量。",
+      "Calculate all flows before updating together. Current and cumulative fractions differ."
+    ]
+  },
+  {
+    "id": "G5-11.2-J-03-1",
+    "parent": "G5-11.2-J-03",
+    "unit": "10.3",
+    "type": "practice",
+    "prompt": [
+      "對主模型，求令 A 從第一輪起永不增加的最小退出比例。說明等號情況，檢查各狀態非負且總量不變。",
+      "For the main model find the least retirement fraction keeping A nonincreasing from the first round. Explain equality and check nonnegativity and conservation."
+    ],
+    "hint": [
+      "比較首輪的兩個流量，再判斷 S 能否變大。",
+      "Compare the first flows. Can S grow later?"
+    ]
+  },
+  {
+    "id": "G5-11.2-J-03-2",
+    "parent": "G5-11.2-J-03",
+    "unit": "10.3",
+    "type": "practice",
+    "prompt": [
+      "令 $\\gamma$ 分別為 0.4、0.48、0.6，求兩模型在第 120 輪結束時曾看過訊息的比例和轉發比例的峰值。說明尚可能新增多少，特別討論略低於門檻的情況。",
+      "Set $\\gamma$ to 0.4, 0.48 and 0.6. For both models find the fraction ever reached after 120 rounds and the peak forwarding fraction so far. Bound possible further reach and discuss the case just below threshold."
+    ],
+    "hint": [
+      "估算餘下各輪的轉發比例最多會如何按比例遞減。",
+      "Bound the ratio by which active forwarding can decay in the remaining rounds."
+    ]
+  },
+  {
+    "id": "G5-11.2-J-04",
+    "parent": null,
+    "unit": "10.3",
+    "type": "comprehensive",
+    "prompt": [
+      "兩展館共有 200 名觀眾，以連續平均人數近似。甲館每小時按當時人數的比例率 a 轉往乙館，乙館以 b 反向轉移。第 0、1、2 小時甲館人數依次為 160、120、100。先估平衡值和兩個率，再與 a=b 且只按首小時變化校準的規則比較。第 3、4 小時留起觀測為 91、84。若第 2 小時讀成 101，估計有多敏感？交雙語論文、Python、圖及口頭摘要。",
+      "Two galleries hold 200 visitors in total. Use continuous mean counts. Gallery A sends visitors to B at rate a per hour times its current count. The reverse rate is b. Counts in A at hours 0, 1, 2 are 160, 120, 100. Estimate the balance and both rates. Compare with a=b calibrated only to the first hour of change. Reserved counts at hours 3, 4 are 91, 84. How sensitive are estimates if hour 2 reads 101? Submit a bilingual paper, Python, a plot and oral summary."
+    ],
+    "hint": [
+      "守恆可消去乙館人數。比較連續兩段的變化量而非人數比。",
+      "Use conservation to eliminate B. Compare successive changes instead of ratios of counts."
+    ]
+  },
+  {
+    "id": "G5-11.2-J-05",
+    "parent": null,
+    "unit": "10.3",
+    "type": "comprehensive",
+    "prompt": [
+      "展板感應器在相對輸入強度 I 為 1、2、4、8 時，模擬等候時間為 28、16、10、7 秒。以最小二乘擬合 $a+b/I$ 與 $c+d\\log_2 I$。保留 6 秒這筆讀數（強度 16）作檢驗。比較可解釋性、誤差及外推風險。若目標為不多於 8 秒，建議選哪個已測的最低強度？交雙語論文、圖、Python 和口頭摘要。",
+      "At relative input levels I of 1, 2, 4 and 8 a display sensor has simulated delays of 28, 16, 10 and 7 seconds. Fit $a+b/I$ and $c+d\\log_2 I$ by least squares. Reserve the 6 seconds at intensity 16 for testing. Compare interpretation, errors and extrapolation risks. What is the lowest tested level recommended for at most 8 seconds? Submit a bilingual paper, plot, Python and oral summary."
+    ],
+    "hint": [
+      "先把兩個橫坐標變換後各做直線擬合，保留未經裁剪的預測。",
+      "Transform the two predictors separately for straight-line fitting. Keep raw predictions before any clipping."
+    ]
+  }
+]

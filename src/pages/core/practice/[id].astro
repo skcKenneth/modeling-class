@@ -12,9 +12,18 @@ const {t}=Astro.props
 const entries=[t,...t.parts]
 const lesson=byUnit[t.unit]
 const dynamics=/^G5-11\./.test(t.id)
-const activity=t.id.startsWith('G5-11.3-P-01')?'brake':t.id.startsWith('G5-11.4-')||t.id.startsWith('G5-11.1-P-07')?'field':
+const activity=t.id.startsWith('G5-11.2-')?({'P-07':'lag','P-08':'floor','J-04':'flow','J-03':'field','J-05':'lag'}[t.id.slice(-4)]??'pulse'):
+ t.id.startsWith('G5-11.5-')?(t.id.endsWith('J-03')||t.id.endsWith('J-04')?'steps':'euler'):
+ t.id.startsWith('G5-11.6-')?(Number(t.id.slice(-2))<=24?'area':'branch'):
+ t.id.startsWith('G5-11.3-P-01')?'brake':t.id.startsWith('G5-11.4-')||t.id.startsWith('G5-11.1-P-07')?'field':
  t.id.startsWith('G5-11.3-J-01')?'mix':t.id.startsWith('G5-11.3-J-02')?'flow':'rate'
 const umap={
+ 'G5-11.2-J-02':['70','https://comap.org/membership/member-resources/item/selection-in-genetics-umap','簡介 · Overview'],
+ 'G5-11.2-J-03':['73','https://files.eric.ed.gov/fulltext/ED214784.pdf#page=27','閱讀 · Reading'],
+ 'G5-11.2-J-04':['74','https://files.eric.ed.gov/fulltext/ED214784.pdf#page=51','閱讀 · Reading'],
+ 'G5-11.2-J-05':['67','https://www.comap.org/membership/member-resources/item/modeling-the-nervous-system-reaction-time-and-the-central-nervous-system-umap','簡介 · Overview'],
+ 'G5-11.5-J-01':['75','https://www.comap.org/membership/member-resources/item/feldmans-model-umap','簡介 · Overview'],
+ 'G5-11.5-J-02':['69','https://comap.org/membership/member-resources/item/the-digestive-process-of-sheep-umap','簡介 · Overview'],
  'G5-11.1-J-01':['509','https://comap.org/membership/member-resources/item/the-cobb-douglas-production-function-umap','簡介 · Overview'],
  'G5-11.1-J-02':['303','https://files.eric.ed.gov/fulltext/ED218123.pdf#page=2','閱讀 · Reading'],
  'G5-11.1-J-03':['322','https://files.eric.ed.gov/fulltext/ED218127.pdf#page=25','閱讀 · Reading'],
@@ -30,6 +39,7 @@ const umap={
 {(dynamics||t.id.startsWith('G5-8.')||t.id.startsWith('G5-9.')||t.id.startsWith('G5-10.'))&&(/^(?:G5-8\.5-|G5-10\.[245]-|G5-11\.2-)/.test(t.id)?'　/　延伸 · Extension':'　/　必修 · Core')}</div>
 <h1>{t.id}<small><a href={unitPath(t.unit)}>{t.unit}　{lesson.title.join(' · ')} ↗</a></small></h1>
 {dynamics&&<p><a href={url('core/dynamics.html')+'#'+activity} target="_blank" rel="noopener">連續變化互動示範 · Explore a related model ↗</a></p>}
+{t.id==='G5-11.2-J-01'&&<p><a href="https://doi.org/10.1080/0020739810120607" target="_blank" rel="noopener">原書延伸閱讀 · Further reading ↗</a><br/>本題另用模擬展板資料。<br/><span lang="en">The new project uses simulated display data.</span></p>}
 {umap&&<p><a target="_blank" rel="noopener" href={umap[1]}>UMAP {umap[0]}　{umap[2]} ↗</a><br/>
   此處為自編專題，請按下列題目及資料提交。<br/><span lang="en">This project uses a new scenario. Follow the instructions and data below.</span></p>}
 {t.id==='G5-10.1-P-02'&&<p><a href={url('core/practice/G5-10.1-P-01/')} target="_blank" rel="noopener">查閱九個關卡的矩陣 · Open the nine checkpoint matrices ↗</a></p>}
