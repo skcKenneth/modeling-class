@@ -1,0 +1,170 @@
+[
+  {
+    "id": "G5-14.2-P-01",
+    "parent": null,
+    "unit": "5.1",
+    "type": "open",
+    "prompt": [
+      "雙星動畫用一致的自訂單位。兩星質量 $m_1,m_2$、間距 $a$，互引常數 $G$ 的量綱是 $L^3M^{-1}T^{-2}$。先解釋為何單給兩質量和 $G$ 不足以設定週期 $P$，再建造包含 $a$ 的無量綱關係，交換星名時結果要相同。取 $G=1,a=4,m_1+m_2=4$，兩星等重時合成週期為 $24$。擬兩個符合這次校準的模型，預測質量改為 $1,3$ 及距離另增一倍的情況。說明再看甚麼能區分兩者。",
+      "An animation uses consistent custom units. Binary stars have masses $m_1,m_2$ and separation $a$. The attraction constant $G$ has dimension $L^3M^{-1}T^{-2}$. Explain why the masses and $G$ alone cannot set the period $P$. Construct a dimensionless relation using $a$ that is unchanged by exchanging the stars. At $G=1,a=4,m_1+m_2=4$ the synthetic period for equal masses is $24$. Fit two models to that record. Predict the result for masses $1,3$ and then double the separation. What observation could distinguish the models?"
+    ],
+    "hint": [
+      "先消去時間量綱，看長度量綱能否同時消去。再找一個不因交換標籤而改變的質量比例。",
+      "Eliminate time first and see if length can disappear too. Find a mass fraction that survives relabelling."
+    ]
+  },
+  {
+    "id": "G5-14.2-P-02",
+    "parent": null,
+    "unit": "5.1",
+    "type": "open",
+    "prompt": [
+      "動畫中的小球從地面跳起又回到同一水平，起速 $u$、仰角 $\\theta$，向下加速度 $g$ 為常數，無風。用量綱分析寫出水平跨度 $R$ 的形式。自訂單位下，$u=g=10$ 且 $\\theta=45^\\circ$ 時讀到 $R=8$。提出兩個符合紀錄、在水平與鉛直方向跨度為零的角度模型。比較 $15^\\circ$ 和 $75^\\circ$ 的預測，選下一次動畫要試的角度。再用理想拋物線檢查校準。",
+      "A ball in an animation leaves the floor at speed $u$ and elevation $\\theta$, returning at the same level under constant downward acceleration $g$ with no wind. Use dimensions to express horizontal span $R$. In custom units, $u=g=10$ and $\\theta=45^\\circ$ give $R=8$. Propose two angle models that fit the record and vanish at horizontal and vertical launch. Compare their predictions for $15^\\circ$ and $75^\\circ$ and choose the next angle to sample. Check the calibration against an ideal parabola."
+    ],
+    "hint": [
+      "把角度當作無量綱量。先求長度尺度，再設計形狀相近、離開校準點後分開的曲線。",
+      "An angle has no dimension. Obtain the length scale, then try two similar shapes that separate away from calibration."
+    ]
+  },
+  {
+    "id": "G5-14.2-P-03",
+    "parent": null,
+    "unit": "5.1",
+    "type": "practice",
+    "prompt": [
+      "光點由靜止下落，沒有阻力。程式把質量 $m$、重力加速度 $g$ 和已落距離 $s$ 傳給速率函數。自訂單位的紀錄 $(m,g,s,v)$ 是 $(2,10,5,10)$。由量綱找出速率的形式，用紀錄估計常數，再預測 $(m,g,s)=(8,10,20)$ 的速率。用等加速位移覆核，並解釋若有初速，推理哪一環要改。",
+      "A dot falls from rest without resistance. Its speed routine receives mass $m$, gravitational acceleration $g$ and distance fallen $s$. A record in custom units $(m,g,s,v)$ is $(2,10,5,10)$. Derive the form of speed by dimensions, estimate its constant and predict speed for $(m,g,s)=(8,10,20)$. Check using constant acceleration. What changes if the dot already has a downward speed?"
+    ],
+    "hint": [
+      "先看速率的質量次方，再把平均速率乘經過時間。",
+      "Start with the mass exponent of speed. Then multiply average speed by elapsed time."
+    ]
+  },
+  {
+    "id": "G5-14.2-P-04",
+    "parent": null,
+    "unit": "5.1",
+    "type": "practice",
+    "prompt": [
+      "虛擬展台上的圖標以速率 $v$ 在半徑 $r$ 的圓周上移動。程式用虛擬質量 $m$ 算向心力的大小 $F$。從量綱推導比例式。舊版 $(m,v,r,F)=(3,4,2,24)$，新版質量減半、半徑加倍。固定速率和固定每秒轉數兩種設定下，各預測甚麼讀數？說明量綱能否判斷方向。",
+      "An icon moves at speed $v$ on a virtual turntable of radius $r$. The program uses virtual mass $m$ to calculate the magnitude of the inward force $F$. Derive its scaling. The old record is $(m,v,r,F)=(3,4,2,24)$ in consistent units. The new icon has half the mass and twice the radius. Predict readings under constant speed and under constant revolutions per second. Can dimensions determine direction?"
+    ],
+    "hint": [
+      "先列質量、長度與時間的指數。每秒轉數固定時，一秒走過的弧長會否改變？",
+      "Write the mass, length and time exponents. With revolutions per second fixed, does the arc covered each second change?"
+    ]
+  },
+  {
+    "id": "G5-14.2-P-05",
+    "parent": null,
+    "unit": "5.1",
+    "type": "practice",
+    "prompt": [
+      "動畫以力感測器顯示球在顏料中慢速移動的阻力大小 $F$。只採用半徑 $r$、速率 $v$ 和動力黏度 $\\mu$，忽略流體密度。已知 $[\\mu]=ML^{-1}T^{-1}$。合成讀數按國際單位制為 $(r,v,\\mu,F)=(0.02,0.04,1.5,0.0216)$。推導並校準模型，預測半徑減半、速率加倍、黏度變為原來 $2/3$ 後的讀數。若改為上下移動，用一句話交代方向與浮力的處理。",
+      "An animation shows the magnitude of drag $F$ on a sphere moving slowly in paint. Use only radius $r$, speed $v$ and dynamic viscosity $\\mu$, ignoring fluid density. Given $[\\mu]=ML^{-1}T^{-1}$, a synthetic SI record is $(r,v,\\mu,F)=(0.02,0.04,1.5,0.0216)$. Derive and calibrate a model. Predict the new reading when radius halves, speed doubles and viscosity becomes $2/3$ of the original. For vertical motion, explain how to handle direction and buoyancy."
+    ],
+    "hint": [
+      "檢查哪一個輸入帶質量量綱。力的大小與沿選定軸的分量須分開處理。",
+      "Which input carries mass dimension? Distinguish the force magnitude from its component along an axis."
+    ]
+  },
+  {
+    "id": "G5-14.2-P-06",
+    "parent": null,
+    "unit": "5.1",
+    "type": "practice",
+    "prompt": [
+      "模擬印染管內的穩定層流。體積流率 $q$ 只取決於圓管半徑 $r$、動力黏度 $\\mu$ 和每單位長度的壓降 $H$。用 $[q]=L^3T^{-1},[\\mu]=ML^{-1}T^{-1},[H]=ML^{-2}T^{-2}$ 推出比例。舊管每秒送出 $2$ 毫升。同樣總壓降下，新管長度加倍、半徑乘 $1.5$、黏度乘 $1.25$，每秒能否送出 $4$ 毫升？若誤把總壓降當成梯度，預測會差多少？",
+      "Simulate steady laminar flow of dye. Volume rate $q$ depends only on tube radius $r$, dynamic viscosity $\\mu$ and pressure drop per unit length $H$. Use $[q]=L^3T^{-1},[\\mu]=ML^{-1}T^{-1},[H]=ML^{-2}T^{-2}$ to derive the scaling. The old tube delivers $2$ millilitres per second. Keep total pressure drop fixed, double tube length, multiply radius by $1.5$ and viscosity by $1.25$. Can the new tube deliver $4$ millilitres per second? Quantify the prediction error if total drop is confused with gradient."
+    ],
+    "hint": [
+      "先寫總壓降除以哪個量才得到 $H$，然後比較新舊流率的比值。",
+      "What divides the total drop to give $H$? Compare the new flow with the old using a ratio."
+    ]
+  },
+  {
+    "id": "G5-14.2-P-07",
+    "parent": null,
+    "unit": "5.1",
+    "type": "practice",
+    "prompt": [
+      "兩座虛擬水槽用同形的圓柱。請從流速 $v$、密度 $\\rho$、動力黏度 $\\mu$ 和圓柱直徑 $d$ 構造無量綱乘積，令速率次方為一，並說明其他乘積和它的關係。量綱依次為 $LT^{-1},ML^{-3},ML^{-1}T^{-1},L$。國際單位制下甲槽 $(v,\\rho,\\mu,d)=(0.2,1000,0.05,0.1)$，乙槽 $(\\rho,\\mu,d)=(800,0.08,0.05)$。乙槽應選甚麼速率？再查兩組實驗是否也有相同的 $v^2/(gd)$，取 $g=10$。",
+      "Two virtual tanks use geometrically similar cylinders. Build a dimensionless product from speed $v$, density $\\rho$, dynamic viscosity $\\mu$ and cylinder diameter $d$ with speed exponent one. Explain how other products relate to it. The respective dimensions are $LT^{-1},ML^{-3},ML^{-1}T^{-1},L$. Tank A uses SI values $(v,\\rho,\\mu,d)=(0.2,1000,0.05,0.1)$ and tank B uses $(\\rho,\\mu,d)=(800,0.08,0.05)$. Choose the speed for B. Check whether the experiments also share $v^2/(gd)$, using $g=10$."
+    ],
+    "hint": [
+      "給四個變量各配一個次方。先在質量和時間的兩行消元，最後才決定直徑的次方。",
+      "Assign an exponent to each variable. Eliminate the mass and time rows before solving for the exponent of diameter."
+    ]
+  },
+  {
+    "id": "G5-14.2-P-08",
+    "parent": null,
+    "unit": "5.1",
+    "type": "practice",
+    "prompt": [
+      "虛擬花園把液體提升高度 $h$，單位體積重量 $w$ 的量綱是 $ML^{-2}T^{-2}$，體積流率為 $q$。求輸入功率 $P$ 對三者的尺度，已知 $[P]=ML^2T^{-3}$。在 $w=9600$ 牛頓每立方米、$h=3$ 米、$q=2$ 公升每秒時，合成輸入讀數為 $72$ 瓦。求有效功率與輸入之比。若提升高度加倍而流率減半，預測輸入並列出隱含假設。",
+      "A virtual garden lifts liquid through height $h$. Weight per volume $w$ has dimension $ML^{-2}T^{-2}$ and volume rate is $q$. Scale input power $P$ using those three variables, given $[P]=ML^2T^{-3}$. With $w=9600$ newtons per cubic metre, $h=3$ metres and $q=2$ litres per second, the simulated input is $72$ watts. Estimate the useful fraction of input power. Predict input when height doubles and rate halves. State the hidden assumption."
+    ],
+    "hint": [
+      "計算一秒送走的重量，再乘提升高度。先換體積單位，避免把重量再乘重力加速度。",
+      "Find the weight delivered each second and multiply by height. Convert volume units first. Avoid counting gravity twice."
+    ]
+  },
+  {
+    "id": "G5-14.2-P-09",
+    "parent": null,
+    "unit": "5.1",
+    "type": "open",
+    "prompt": [
+      "動畫中的染液流率 $q$ 可能取決於每單位長度的壓降 $H$、管半徑 $r$、密度 $\\rho$ 和動力黏度 $\\mu$。量綱依次為 $L^3T^{-1},ML^{-2}T^{-2},L,ML^{-3},ML^{-1}T^{-1}$。找出兩個獨立的無量綱組。國際單位制下 $(r,\\rho,\\mu)=(0.02,1000,0.2)$。當 $H=5$ 時合成流率是 $1.6$ 毫升每秒。比較一個忽略密度、另一個保留密度影響的模型，預測 $H=20,45$ 時的讀數。設計一次更直接的密度檢查。",
+      "Animated dye has volume rate $q$ that may depend on pressure drop per length $H$, tube radius $r$, density $\\rho$ and dynamic viscosity $\\mu$. Their respective dimensions are $L^3T^{-1},ML^{-2}T^{-2},L,ML^{-3},ML^{-1}T^{-1}$. Find two independent dimensionless groups. In SI units $(r,\\rho,\\mu)=(0.02,1000,0.2)$. At $H=5$ the synthetic rate is $1.6$ millilitres per second. Compare one model ignoring density with one retaining its effect. Predict readings at $H=20,45$. Design a more direct density check."
+    ],
+    "hint": [
+      "先把流率除以一個具有相同量綱的乘積，再用未出現的變量組合出另一個比值。",
+      "Divide the rate by a product of matching dimension. Build another ratio using the remaining variable."
+    ]
+  },
+  {
+    "id": "G5-14.2-P-10",
+    "parent": null,
+    "unit": "5.1",
+    "type": "practice",
+    "prompt": [
+      "音效模擬把傳播速率 $c$ 寫成壓力 $p$ 和密度 $\\rho$ 的函數，且 $[p]=ML^{-1}T^{-2},[\\rho]=ML^{-3}$。同一組合成氣體的參照值為 $p=90000$ 帕、$\\rho=1$ 千克每立方米、$c=330$ 米每秒。推導並校準尺度，若壓力變成原來 $1.44$ 倍而密度不變，計算速率與越過 $99$ 米所需時間。若改用另一種氣體並保留相同壓力密度比，甚麼結論仍要驗證？",
+      "A sound simulator expresses speed $c$ as a function of pressure $p$ and density $\\rho$, where $[p]=ML^{-1}T^{-2},[\\rho]=ML^{-3}$. A synthetic gas has reference values $p=90000$ pascals, $\\rho=1$ kilogram per cubic metre and $c=330$ metres per second. Derive and calibrate the scaling. If pressure becomes $1.44$ times its original value at fixed density, calculate speed and transit time over $99$ metres. Which conclusion still needs checking for a different gas at the same pressure-to-density ratio?"
+    ],
+    "hint": [
+      "先求壓力除以密度所得的量綱，再核對經過時間是否隨速率同方向改變。",
+      "Examine the dimensions of pressure divided by density. Check whether transit time changes in the same direction as speed."
+    ]
+  },
+  {
+    "id": "G5-14.2-P-11",
+    "parent": null,
+    "unit": "5.1",
+    "type": "practice",
+    "prompt": [
+      "虛擬舞台的旗幟固定形狀類別。向上力 $F$ 可能受長度 $r$、寬度 $d$、傾角 $\\theta$、風速 $v$、空氣密度 $\\rho$、動力黏度 $\\mu$、重力加速度 $g$ 和聲速 $s$ 影響。角度無量綱，$[\\rho]=ML^{-3},[\\mu]=ML^{-1}T^{-1}$。以 $\\rho,v,r$ 為重複變量，把力除以同量綱的尺度，寫成其餘獨立無量綱量的函數。只把長與寬減半，哪些條件改變？若風速也加倍，是否足以重現全部比例？",
+      "A virtual stage displays flags of one shape family. Upward force $F$ may depend on length $r$, width $d$, tilt $\\theta$, wind speed $v$, air density $\\rho$, dynamic viscosity $\\mu$, gravitational acceleration $g$ and sound speed $s$. Angle is dimensionless and $[\\rho]=ML^{-3},[\\mu]=ML^{-1}T^{-1}$. Use $\\rho,v,r$ as repeating variables. Divide the force by a matching scale and express the result in terms of the remaining independent dimensionless quantities. Which ratios change when both lengths halve? Does doubling speed as well recover every ratio?"
+    ],
+    "hint": [
+      "把力和各個未選變量逐一配平。每個新比值應含一個不同的未選變量。",
+      "Balance the force and each unused variable in turn. Each new group should contain a distinct unused variable."
+    ]
+  },
+  {
+    "id": "G5-14.2-P-12",
+    "parent": null,
+    "unit": "5.1",
+    "type": "open",
+    "prompt": [
+      "虛擬吸色管的上升高度 $h$ 隨內徑 $D$ 增大而下降。假定其餘輸入只有單位體積重量 $w$ 和表面張力 $\\sigma$，量綱為 $ML^{-2}T^{-2}$ 及 $MT^{-2}$。證明量綱與下降趨勢仍不足以指定直徑的次方。取國際單位制數值 $w=4000,\\sigma=0.064$，當 $D=1$ 毫米時合成高度為 $32$ 毫米。建立兩個下降模型，預測 $D=4$ 毫米的高度，再用相同接觸條件下的向上力與液柱重量平衡來選擇。",
+      "The rise height $h$ in a virtual colour tube decreases with inner diameter $D$. Assume the only other inputs are weight per volume $w$ and surface tension $\\sigma$, with dimensions $ML^{-2}T^{-2}$ and $MT^{-2}$. Show why dimensions and the decreasing trend still leave the diameter exponent undetermined. Use SI values $w=4000,\\sigma=0.064$. At $D=1$ millimetre the synthetic rise is $32$ millimetres. Build two decreasing models and predict height at $D=4$ millimetres. Then choose using a balance of upward force and column weight at fixed contact conditions."
+    ],
+    "hint": [
+      "先把高度除以直徑。將表面張力乘圓周長得到力，液柱重量則涉及哪個截面？",
+      "First divide height by diameter. Surface tension times circumference gives a force. Which cross section sets the weight of the liquid column?"
+    ]
+  }
+]

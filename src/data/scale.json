@@ -1,0 +1,260 @@
+[
+  [
+    "units",
+    "2.1",
+    "換了尺，小車會走快嗎？",
+    "Does a new ruler change speed?",
+    "d = vt　　 1 m = 100 cm",
+    "v (m/s)",
+    [
+      0.4,
+      0.7,
+      1.2
+    ],
+    1,
+    [],
+    [
+      [
+        "同一架車同時對着米尺和厘米尺。哪一個讀數先到 5？哪一條路比較長？",
+        "One cart passes a metre ruler and a centimetre ruler. Which reading reaches 5 first? Which path is longer?"
+      ],
+      [
+        "先按起點，播放至任意時刻再暫停。比較兩把尺，再沿時間圖拖到 5 秒。",
+        "Start, play and pause at any time. Compare the two rulers, then drag to five seconds on the time plot."
+      ],
+      [
+        "速度是每秒走過的距離。米改成厘米，距離和每秒的數字都乘 100，時間不變。",
+        "Speed is distance per second. When metres become centimetres, both the distance and the speed readings multiply by 100. Time stays the same."
+      ],
+      [
+        "把 v 米每秒乘 t 秒，兩個秒互相消去。先乘 100 再乘 t，與先求距離再換成厘米相同。",
+        "Multiply v metres per second by t seconds. Seconds cancel. Multiplying v by 100 before timing gives the same distance as converting at the end."
+      ],
+      [
+        "取 0.7 米每秒、5 秒，位置是 3.5 米，亦是 350 厘米。從圖上找這兩個讀數共用的標線。",
+        "At 0.7 metres per second for 5 seconds the cart goes 3.5 metres or 350 centimetres. Locate the single marker shared by both readings."
+      ],
+      [
+        "選 1.2 米每秒。先預測小車走到 9 米要幾秒，再拖動標線核對。若改用分鐘，速度要怎樣改寫？",
+        "Set 1.2 metres per second. Predict the time to 9 metres, then check by dragging. How would speed be written per minute?"
+      ]
+    ]
+  ],
+  [
+    "balance",
+    "5.1",
+    "把三個指數配平",
+    "Balance three exponents",
+    "Q = mᵃ vᵇ rᶜ　　 [v] = L/T",
+    "Q",
+    [
+      "力 F",
+      "能量 E",
+      "時間 t"
+    ],
+    0,
+    [
+      1,
+      1,
+      0
+    ],
+    [
+      [
+        "轉彎時的力能否只用質量 m 乘速率 v 表示？半徑 r 可以在哪一欄幫忙？",
+        "Can mass m times speed v represent the force in a turn? Which exponent can radius r help correct?"
+      ],
+      [
+        "按 +1 逐個加入 m、v、r。再拖動 a、b、c。實心點表示已累積的指數，空心圈是目標。",
+        "Use +1 to add m, v and r in turn. Drag a, b and c. Solid dots show accumulated powers and hollow circles mark targets."
+      ],
+      [
+        "M、L、T 分別代表質量、長度、時間。負指數表示放在分母，零次方表示這一項消失。",
+        "M, L and T denote mass, length and time. A negative power puts a factor in the denominator. A zero power removes it."
+      ],
+      [
+        "速度 v 的 b 次方貢獻 LᵇT⁻ᵇ。乘上其餘兩項，同底數的指數相加，得到 (a, b+c, −b)。",
+        "The b-th power of speed contributes LᵇT⁻ᵇ. Multiply by the other factors and add exponents of like bases to get (a, b+c, −b)."
+      ],
+      [
+        "力的目標是 (1, 1, −2)。時間欄要求 b = 2，長度欄便要求 c = −1。取 a = 1 得 mv²/r。量綱沒有決定數字係數。",
+        "Force requires (1, 1, −2). The time column gives b = 2, so length requires c = −1. With a = 1 we get mv²/r. Dimensions do not determine the coefficient."
+      ],
+      [
+        "切換為能量，再試時間。先用紙寫出指數，再操作。若兩個表達式只差一個無單位常數，配平能選出哪一個？",
+        "Switch to energy and then time. Write your exponents before testing. Can the balance choose between expressions differing by a dimensionless constant?"
+      ]
+    ]
+  ],
+  [
+    "swing",
+    "10.5",
+    "兩個擺會一直同步嗎？",
+    "Will two swings stay in step?",
+    "θ″ = −(10/r) sin θ　　sin θ ≈ θ",
+    "r (m)",
+    [
+      0.25,
+      1,
+      2.25
+    ],
+    1,
+    [
+      0.8
+    ],
+    [
+      [
+        "兩個模型從同一偏角放手。若把繩長加至四倍，誰先回到起點一側？一圈要多久？",
+        "Release both models from one angle. If length quadruples, which returns to the release side first? How long is a cycle?"
+      ],
+      [
+        "拖擺球改初角，再播放。實心球按正弦方程運動，空心球按小角度近似運動。拖右圖回看分開的時刻。",
+        "Drag the bob to change release angle, then play. The solid bob follows the sine law. The hollow bob follows the small-angle model. Drag through the plot to revisit separation."
+      ],
+      [
+        "θ 是弧度角，θ″ 是角加速度，方向指向中線。令 u = t√(10/r)。讀數用無量綱時間 u 及無量綱能量 E = (dθ/du)²/2 + 1 − cos θ。",
+        "Angle θ is in radians. Angular acceleration points toward the center. The readings use scaled time u = t√(10/r) and dimensionless energy E = (dθ/du)²/2 + 1 − cos θ."
+      ],
+      [
+        "小角時，餘弦曲線 θ₀ cos(t√(10/r)) 二次求導會乘 −10/r。走完 2π 的相位，時間就是 2π√(r/10)。",
+        "At small angles the cosine θ₀ cos(t√(10/r)) gains a factor −10/r after two derivatives. Advancing phase by 2π takes 2π√(r/10)."
+      ],
+      [
+        "設 r = 1，初角 0.8 弧度。小角模型約 1.987 秒回來，正弦模型約 2.069 秒。先估差距，再揭示核對。",
+        "Choose r = 1 and 0.8 radians. The linear model returns in about 1.987 seconds. The sine model takes about 2.069 seconds. Estimate the gap before revealing."
+      ],
+      [
+        "保持初角不變，切換 0.25 米和 1 米。檢查周期之比。再只改初角，原來的比較仍公平嗎？",
+        "Hold angle fixed and compare 0.25 and 1 metre. Check the ratio of periods. Is the comparison still fair if you also change the angle?"
+      ]
+    ]
+  ],
+  [
+    "drag",
+    "10.5",
+    "阻力帶走多少擺幅？",
+    "How much amplitude is lost?",
+    "u = t√(g/r)　　θ″ = −sin θ − D|θ′|θ′",
+    "D",
+    [
+      0,
+      0.2,
+      0.6
+    ],
+    1,
+    [
+      0.8
+    ],
+    [
+      [
+        "擺球回到放手的同一側，還會到達同一高度嗎？應該用哪個事件計一圈？",
+        "When the bob returns to the release side, will it reach the same height? Which event would you use to count one swing?"
+      ],
+      [
+        "固定初角。改變 D，觀察頭兩次右側峰。空心球沒有阻力，實心球有選定的阻力。",
+        "Keep the same release angle. Change D and compare the first two positive peaks. The hollow bob has no drag. The solid one uses the selected drag."
+      ],
+      [
+        "改用無量綱時間 u，撇號表示對 u 的變化率。阻力大小與速率平方成正比，方向與速度相反。",
+        "Use dimensionless time u. Primes denote rates with respect to u. Drag magnitude scales with speed squared and its direction opposes motion."
+      ],
+      [
+        "乘 θ′ 後，能量 θ′²/2 + 1 − cos θ 的變化率為 −D|θ′|³。只要 D 為正且擺球在動，能量便減少。",
+        "Multiply by θ′. Energy θ′²/2 + 1 − cos θ changes at rate −D|θ′|³. For positive D the pendulum loses energy whenever it moves."
+      ],
+      [
+        "選 D = 0.2、初角 0.8。從速度由正變負找第一個同側峰。量一圈用時和擺幅損失，兩者是否有相同的變化比例？",
+        "Set D = 0.2 and start at 0.8. Locate the first same-side peak as velocity changes from positive to negative. Compare relative changes in return time and amplitude."
+      ],
+      [
+        "提高到 D = 0.6。先寫下第一個峰會怎樣變，再比較兩個同側峰。解釋為甚麼不能只等到原來高度才停止計時。",
+        "Increase D to 0.6. Predict the first peak and compare successive peaks. Why would waiting for the original height be a poor stopping rule?"
+      ]
+    ]
+  ],
+  [
+    "pipe",
+    "5.1",
+    "縮小圓管，流得更快？",
+    "Does a smaller pipe need faster flow?",
+    "n = d/dₘ　 a = Uₘ/U　 Reₘ/Re = a/n",
+    "n",
+    [
+      1,
+      2,
+      3
+    ],
+    1,
+    [
+      1
+    ],
+    [
+      [
+        "把模擬圓管的直徑和長度都縮小。維持相同平均速度，兩種流動還相似嗎？",
+        "Shrink both length and diameter of a simulated pipe. If mean speed stays fixed, will the two flows remain similar?"
+      ],
+      [
+        "調整速度比 a，讓右圖的實線讀數等於 1。兩組粒子中心最快、近壁最慢。示意圖沿管方向用同一速度尺。",
+        "Adjust speed ratio a until the solid trace reads 1. Particles move fastest in the middle and slowest near the wall. Both strips use the same speed scale."
+      ],
+      [
+        "同流體時雷諾數與速度乘直徑成正比。壓降另假定為充分發展層流，與速度乘長度、除以直徑平方成正比。",
+        "For one fluid, Reynolds number scales with speed times diameter. Assume developed laminar flow so pressure drop scales with speed times length divided by diameter squared."
+      ],
+      [
+        "直徑和測試距離各除以 n。壓降比為 a × (1/n) ÷ (1/n²) = an。若 a/n = 1，壓降比便是 n²。",
+        "Divide diameter and tap spacing by n. The drop ratio is a × (1/n) ÷ (1/n²) = an. When a/n = 1, the drop ratio is n²."
+      ],
+      [
+        "選 n = 2、a = 2。雷諾數相同，模型壓降是原型的四倍。虛線讀數應該在哪裏？",
+        "Choose n = 2 and a = 2. The Reynolds numbers agree. Model pressure drop quadruples. Where should the dashed trace be?"
+      ],
+      [
+        "改 n = 3，試將壓降比設為 3。為何這次不能同時讓雷諾數相同？",
+        "Set n = 3 and try to get a pressure ratio of 3. Why can the Reynolds numbers no longer agree?"
+      ]
+    ]
+  ],
+  [
+    "channel",
+    "5.1",
+    "一個速度，三個要求",
+    "One speed, three targets",
+    "n = r/rₘ　 a = Uₘ/U　 同流體 · Same fluid",
+    "n",
+    [
+      1,
+      2,
+      4
+    ],
+    2,
+    [
+      1
+    ],
+    [
+      [
+        "縮小明渠模型，但水和重力不變。只調一個速度，可以同時重現三種力的相對大小嗎？",
+        "Shrink an open channel while keeping the fluid and gravity fixed. Can one speed reproduce all three force ratios?"
+      ],
+      [
+        "先取 n = 1，拖右圖比較三個配對位置。再換 n = 4。左圖水點只示意平均速度。",
+        "At n = 1 drag on the right to compare all three matches. Switch to n = 4. Dots in the left diagram illustrate mean speed only."
+      ],
+      [
+        "以慣性作分子，分別與重力、黏性和表面張力比較。讀數是各群的模型值除以原型值，等於 1 才算配對。",
+        "Compare inertia with gravity, viscosity and surface tension. Each reading divides a model group by its prototype value. A match requires a ratio of 1."
+      ],
+      [
+        "長度除以 n，速度乘 a。三個倍率分別是 a²n、a/n、a²/n。因此單獨匹配要 a = 1/√n、n、√n。",
+        "Divide length by n and multiply speed by a. The factors are a²n, a/n and a²/n. Each match requires a = 1/√n, n or √n respectively."
+      ],
+      [
+        "n = 4 時，選 a = 0.5。重力組配對，黏性組只有 0.125，表面張力組只有 0.0625。試看另外兩個配對點。",
+        "At n = 4 choose a = 0.5. The gravity group matches. Viscosity gives 0.125 and surface tension 0.0625. Try the other two matches."
+      ],
+      [
+        "改 n = 2。先預測排序，再逐一點選目標。若只能匹配一組，你會收集甚麼證據來支持取捨？",
+        "Set n = 2. Predict the order before tapping each target. If only one group can match, what evidence would justify your choice?"
+      ]
+    ]
+  ]
+]

@@ -32,7 +32,14 @@ const portrait={
 const optima=t.id.startsWith('G5-13.1-')?(t.id.endsWith('P-03')?'jump':'batch'):
  t.id.startsWith('G5-13.2-')?(t.id.endsWith('P-03')?'saddle':'descent'):
  t.id.startsWith('G5-13.3-')?'budget':t.id.startsWith('G5-13.4-')?'stock':''
+const scaleView=t.id.startsWith('G5-14.1-')?(/-(?:J-01|P-01)$/.test(t.id)?'units':'balance'):
+ t.id.startsWith('G5-14.2-')?(t.id.endsWith('P-06')?'pipe':'balance'):
+ t.id.startsWith('G5-14.3-')?(t.id.endsWith('P-03')?'swing':'drag'):
+ t.id.startsWith('G5-14.4-')?(t.id.endsWith('J-01')?'units':'balance'):
+ t.id.startsWith('G5-14.5-')?(t.id.endsWith('P-04')?'channel':'pipe'):''
 const umap={
+ 'G5-14.1-J-01':['564','https://math.k-state.edu/newsletter/pdf_archive/newsletter_1982-1.pdf#page=1','書目 · Bibliography'],
+ 'G5-14.4-J-01':['292–293','https://www.comap.org/membership/member-resources/item/listening-to-the-earth-controlled-source-seismology-umap','簡介 · Overview'],
  'G5-13.1-J-01':['211','https://comap.org/membership/member-resources/item/the-human-cough-umap','簡介 · Overview'],
  'G5-13.1-J-02':['518','https://www.comap.org/membership/member-resources/item/an-application-of-calculus-in-economics-oligopolistic-competition-umap','簡介 · Overview'],
  'G5-13.1-J-03':['341','https://comap.org/membership/member-resources/item/five-applications-of-max-min-theory-from-calculus-umap','簡介 · Overview'],
@@ -62,12 +69,16 @@ const umap={
 <div class="crumb"><a href={url('core/practice/')}>← 課本改編題 · Textbook practice</a>
 <a href={practiceUnit(t.unit)}>{t.unit}　同課練習 · Related problems</a></div>
 <div class="eyebrow">{t.id.startsWith('G')?'GIORDANO':'姜 · JIANG'}　/　{kinds[t.type]}
-{(/^G5-(?:[89]|10|11|12|13)\./.test(t.id))&&(/^G5-(?:8\.5|10\.[245]|11\.2|12\.[24]|13\.4)-/.test(t.id)?'　/　延伸 · Extension':'　/　必修 · Core')}</div>
+{(/^G5-(?:[89]|10|11|12|13|14)\./.test(t.id))&&(/^G5-(?:8\.5|10\.[245]|11\.2|12\.[24]|13\.4|14\.[34])-/.test(t.id)?'　/　延伸 · Extension':'　/　必修 · Core')}</div>
 <h1>{t.id}<small><a href={unitPath(t.unit)}>{t.unit}　{lesson.title.join(' · ')} ↗</a></small></h1>
 {demo&&<p><a data-sketch href={url('core/sketch.html')+'?lab='+demo} target="_blank" rel="noopener">{t.notebook?'先畫再驗 · Sketch and test':'試一個相關例子 · Try a related example'}　{demo} ↗</a></p>}
 {t.id.startsWith('G5-12.5-')&&<p><a data-steps href={url('core/steps.html')} target="_blank" rel="noopener">比較歐拉法與 Heun 法 · Compare Euler and Heun ↗</a><br/>
 先在旋轉指針示範中固定終點時間，比較兩種步長。回到本題，你會用甚麼量檢查誤差？<br/>
 <span lang="en">Compare two step sizes at a fixed final time in the pointer demo. Which quantity could you use to check the error in this problem?</span></p>}
+{scaleView&&<p><a data-scale href={url('core/scale.html')+'?scene='+scaleView} target="_blank" rel="noopener">先用另一個例子試尺度 · Explore scaling with a separate example ↗</a><br/>
+只改一項輸入。記錄哪些數字改變了，哪些比值保持不變。回到本題，再列出適用的假設。<br/>
+<span lang="en">Change one input. Record which numbers change and which ratios stay fixed. Return to this problem and list the assumptions you can use.</span></p>}
+{t.id==='G5-14.4-P-06'&&<p><a href={url('core/practice/G5-14.2-P-05/')} target="_blank" rel="noopener">查閱前題的設定 · Review the earlier setup ↗</a></p>}
 {optima&&<p><a data-optima href={url('core/optima.html')+'?scene='+optima} target="_blank" rel="noopener">換一組數據先試 · Try a separate example ↗</a><br/>
 先預測最優點會往哪裏移動，拖圖檢查。回到本題，哪些假設和限制需要重寫？<br/>
 <span lang="en">Predict how the optimum moves, then drag to check. Which assumptions and constraints must you rewrite for this task?</span></p>}

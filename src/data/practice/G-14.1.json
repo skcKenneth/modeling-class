@@ -1,0 +1,128 @@
+[
+  {
+    "id": "G5-14.1-P-01",
+    "parent": null,
+    "unit": "2.1",
+    "type": "practice",
+    "prompt": [
+      "展覽動畫的亮點從高 $45$ cm 處以向上 $36$ cm/s 出發，向下加速度大小 $a=12$ cm/s²。橫軸是秒。令 $z_0,u$ 為初高和初速。程式員建議 $z=z_0+ut-at/2$ 或 $z=z_0+ut-at^2/2$，另有人把後式的分母改成 $3$。把每項化為長度與時間的冪，說出哪些候選通過。若$t=2$ 秒的校準記錄為 $0.93$ m，哪式吻合？分開寫出單位檢查及數值檢查的結論。",
+      "A light spot in a simulated exhibit starts $45$ cm high and moves up at $36$ cm/s with downward acceleration of magnitude $a=12$ cm/s². Time is in seconds. Let $z_0,u$ denote initial height and speed. A developer proposes $z=z_0+ut-at/2$ or $z=z_0+ut-at^2/2$. A third version changes the denominator in the second formula to $3$. Express each term in powers of length and time. Which candidates pass? At $t=2$ s a calibration record reads $0.93$ m. Which version matches? Give separate dimensional and numerical verdicts."
+    ],
+    "hint": [
+      "把某一量乘以一秒時，它的時間指數增加多少？再把記錄和預測放在同一長度單位。",
+      "What happens to the time exponent when a quantity is multiplied by one second? Express recorded and predicted heights in the same length unit."
+    ]
+  },
+  {
+    "id": "G5-14.1-P-02",
+    "parent": null,
+    "unit": "2.1",
+    "type": "practice",
+    "prompt": [
+      "兩個虛構攪拌器共用密度 $\\rho=1000$ kg/m³ 的液體。扭矩 $\\tau$ 是力乘距離，量綱為 $ML^2T^{-2}$。旋轉頻率 $f$ 以每秒轉數表示，轉數當純數。有效體積為 $V$。甲每分鐘 $300$ 轉，體積 $8$ L，扭矩 $0.8$ N·m。乙每分鐘 $600$ 轉，體積 $1$ L，扭矩 $90$ mN·m。找出 $\\tau\\rho^a f^b V^c$ 成為純數的指數。以扭矩一次方作規範，檢查各機是否落在指標 $0.100$ 的相對偏差 $5\\%$ 之內。用 $1$ L $=10^{-3}$ m³。",
+      "Two simulated mixers share a liquid with density $\\rho=1000$ kg/m³. Torque $\\tau$ is force times distance and has dimension $ML^2T^{-2}$. Frequency $f$ is in revolutions per second with revolutions counted as pure numbers. Let $V$ be effective volume. A runs at $300$ rpm with $8$ L and $0.8$ N·m. B runs at $600$ rpm with $1$ L and $90$ mN·m. Choose exponents to make $\\tau\\rho^a f^b V^c$ dimensionless. Keep torque to the first power. Check each mixer against a target of $0.100$ with $5\\%$ relative tolerance. Use $1$ L $=10^{-3}$ m³."
+    ],
+    "hint": [
+      "寫出質量、時間和長度指數三欄。體積是長度的三次方。把體積先開立方根，再處理分數次方。",
+      "Write mass, time and length exponents in separate columns. Volume is length cubed. Take its cube root before handling fractional powers."
+    ]
+  },
+  {
+    "id": "G5-14.1-P-03",
+    "parent": null,
+    "unit": "2.1",
+    "type": "practice",
+    "prompt": [
+      "虛構星圖程式把兩個球的吸引力寫成 $F=K m_1m_2/r^2$。質量為 $2$ 和 $3$ kg，球心距離 $0.50$ m，力為 $0.48$ N。用 $1$ N $=1$ kg·m/s²。求 $K$ 的量綱和數值。改用克、厘米、秒，保留同一畫面，常量的數字應如何變？最後用球距加倍的畫面檢查你的換算。",
+      "A synthetic star map assigns two spheres a force $F=K m_1m_2/r^2$. Masses are $2$ and $3$ kg. The centres are $0.50$ m apart and the force is $0.48$ N. Use $1$ N $=1$ kg·m/s². Find the dimension and value of $K$. Switch to grams, centimetres and seconds for the same scene. What numerical change is needed for the constant? Check the conversion with twice the separation."
+    ],
+    "hint": [
+      "先把常量單獨留在等號一邊。將長度單位轉換因子按它的指數乘入，質量亦然。",
+      "Isolate the constant. Raise each conversion factor for length and mass to the corresponding exponent."
+    ]
+  },
+  {
+    "id": "G5-14.1-P-04",
+    "parent": null,
+    "unit": "2.1",
+    "type": "practice",
+    "prompt": [
+      "延續第 $3$ 題的星圖。在公斤、米和秒制下，$K=0.020$，其量綱請由 $F=K m_1m_2/r^2$ 求回。動畫讓光球的週期 $P=Cm^a R^b K^c$，其中 $m,R$ 是正質量和正半徑，$C$ 是兩球共用的純數。甲球 $50$ kg、半徑 $1$ m，每 $6$ s 一輪。乙球 $200$ kg、半徑 $4$ m。求指數，用甲校準，預測乙在 $120$ s 內有幾個完整週期。若半徑和質量數據的單位改為厘米和克，說明如何保留播放節奏。",
+      "Continue the star map from problem $3$. In kilograms, metres and seconds, $K=0.020$. Recover its dimension from $F=K m_1m_2/r^2$. Animate each light with period $P=Cm^a R^b K^c$, where $m,R$ are positive mass and radius, and $C$ is a shared pure number. A has mass $50$ kg, radius $1$ m and period $6$ s. B has mass $200$ kg and radius $4$ m. Find the exponents. Calibrate on A, then predict the number of complete cycles for B in $120$ s. How can changing lengths and masses to centimetres and grams preserve the playback rhythm?"
+    ],
+    "hint": [
+      "先把週期的時間指數定為一。比較兩個球時也可把兩式相除，檢查哪些因子消去。",
+      "Set the time exponent of the period to one. Divide the two period formulas and check which factors cancel."
+    ]
+  },
+  {
+    "id": "G5-14.1-P-05",
+    "parent": null,
+    "unit": "2.1",
+    "type": "practice",
+    "prompt": [
+      "動畫展牌轉過角度 $\\theta$，弧度視作純數。角速度 $\\omega$ 是角度每秒的變化，角加速度 $\\alpha$ 是角速度每秒的變化。令 $I$ 為轉動慣量，單位 kg·m²。$A$ 為扭矩尺度，單位 N·m。感測程式的能量變化率寫成 $P=(I\\alpha\\ \\square\\ A\\sin\\theta)\\omega$，空格可能是加、減或乘。用 $1$ W $=1$ kg·m²/s³ 檢查三種讀法。模擬瞬間有 $I=2$ kg·m²、$\\alpha=-3$ rad/s²、$A=8$ N·m、$\\sin\\theta=0.5$、$\\omega=2$ rad/s，記錄 $P=-4$ W。能否還原運算符？若只在展牌靜止的一刻記錄，又怎樣？",
+      "An animated sign turns through $\\theta$. Treat radians as pure numbers. Angular speed $\\omega$ measures angle change per second and angular acceleration $\\alpha$ measures angular speed change per second. Moment of inertia $I$ is in kg·m² and the torque scale $A$ is in N·m. A sensor formula for rate of energy change reads $P=(I\\alpha\\ \\square\\ A\\sin\\theta)\\omega$. The box could mean addition, subtraction or multiplication. Use $1$ W $=1$ kg·m²/s³ to test each reading. At a simulated instant, $I=2$ kg·m², $\\alpha=-3$ rad/s², $A=8$ N·m, $\\sin\\theta=0.5$ and $\\omega=2$ rad/s, with $P=-4$ W recorded. Can the operator be recovered? What if the only observation came at zero speed?"
+    ],
+    "hint": [
+      "每取一次對時間的變化率，時間指數便減一。先處理括號，最後才與角速度相乘。",
+      "Each time rate lowers the time exponent by one. Work inside the parentheses before multiplying by angular speed."
+    ]
+  },
+  {
+    "id": "G5-14.1-P-06",
+    "parent": null,
+    "unit": "2.1",
+    "type": "practice",
+    "prompt": [
+      "動畫小車沿直線收集籌碼。以向右為正，$m$ 是瞬時總質量，$v$ 是車速的有符號讀數，$u$ 是新籌碼相對車的水平速度。記 $\\dot v$ 為每秒速度變化量、$\\dot m$ 為每秒新增質量。候選平衡式為 $m\\dot v=F+u\\dot m$，$F$ 是外力。先驗量綱。取 $m=3$ kg、$F=0.8$ N、$u=-2$ m/s、$\\dot m=150$ g/s，求當刻加速度。若其他瞬時數值固定，何種收集率會令當刻加速度為零？解釋負號。",
+      "An animated cart collects tokens along a line. Take right as positive. Let $m$ be its instantaneous total mass, $v$ its signed velocity and $u$ the incoming horizontal velocity relative to the cart. Write $\\dot v$ for velocity change per second and $\\dot m$ for incoming mass per second. Check the dimensions of $m\\dot v=F+u\\dot m$ with external force $F$. At $m=3$ kg, $F=0.8$ N, $u=-2$ m/s and $\\dot m=150$ g/s, find the instantaneous acceleration. Keeping the other instantaneous values fixed, what arrival rate gives zero acceleration? Explain the sign."
+    ],
+    "hint": [
+      "先把克每秒換成公斤每秒。把相對速度與到達質量率相乘後，與力比較。",
+      "Convert grams per second to kilograms per second. Compare relative speed times incoming mass per second with force."
+    ]
+  },
+  {
+    "id": "G5-14.1-P-07",
+    "parent": null,
+    "unit": "2.1",
+    "type": "practice",
+    "prompt": [
+      "程式模擬液柱底部相對頂部的壓力差 $p$，單位 N/m²。假設 $p=k\\rho^a h^b g^c$，其中 $k$ 是正純數，$\\rho$ 是質量密度，$h$ 是液高，$g$ 是加速度大小。若 $\\rho=1200$ g/L、$h=25$ cm、$g=10$ m/s²，畫面顯示 $2940$ Pa。求指數，用該畫面校準，預測液高 $50$ cm 的讀數。與直接取 $k=1$ 的程式比較，若達 $6000$ Pa 即變色，顏色會否相同？用 $1$ Pa $=1$ N/m²，$1$ L $=10^{-3}$ m³。",
+      "A simulation gives the pressure difference $p$ between bottom and top of a liquid column in N/m². Suppose $p=k\\rho^a h^b g^c$, where $k$ is a positive pure number, $\\rho$ is mass density, $h$ is height and $g$ is acceleration magnitude. At $\\rho=1200$ g/L, $h=25$ cm and $g=10$ m/s² the display reads $2940$ Pa. Derive the exponents, calibrate on this screen and predict the reading at $50$ cm. Compare with software using $k=1$. Would the displays agree on changing colour at or above $6000$ Pa? Use $1$ Pa $=1$ N/m² and $1$ L $=10^{-3}$ m³."
+    ],
+    "hint": [
+      "壓力是力除以面積。先看質量指數，再用時間指數，最後解長度。",
+      "Pressure is force per area. Use the mass exponent first, then time and finally length."
+    ]
+  },
+  {
+    "id": "G5-14.1-P-08",
+    "parent": null,
+    "unit": "2.1",
+    "type": "practice",
+    "prompt": [
+      "小珠在虛構液體中移動。先忽略密度，設阻力大小 $F=k\\mu^a v^b D^c$，其中動力黏度 $\\mu$ 的單位為 kg/(m·s)，$v$ 是速率，$D$ 是直徑，$k$ 是純數。取 $\\mu=0.040$ kg/(m·s)，$v=6$ cm/s，直徑 $5$ mm 時記錄 $0.108$ mN。匹配量綱並校準。以直徑 $10$ mm、其餘相同的 $0.245$ mN 記錄獨立核對，預測與記錄之差的絕對值除以記錄值不得超過 $10\\%$。是否通過？若重新加入密度 $\\rho$，試提出一個可令係數改變的無量綱組合。",
+      "A bead moves in a fictional liquid. Initially omit density and assume drag magnitude $F=k\\mu^a v^b D^c$. Dynamic viscosity $\\mu$ is in kg/(m·s), $v$ denotes speed, $D$ is diameter, and $k$ is dimensionless. With $\\mu=0.040$ kg/(m·s), $v=6$ cm/s and diameter $5$ mm the recorded force is $0.108$ mN. Match dimensions and calibrate. Check independently against a record at diameter $10$ mm with all other inputs unchanged and force $0.245$ mN. Absolute error divided by the check reading must not exceed $10\\%$. Does the model pass? On restoring density $\\rho$, suggest a dimensionless group that could modify the coefficient."
+    ],
+    "hint": [
+      "先保留未知的純數係數。將毫米換成米後，檢查黏度、速率和直徑的乘積。最後把密度與黏度的量綱比較。",
+      "Retain the unknown pure coefficient. Convert millimetres to metres and check the product of viscosity, speed and diameter. Compare the dimensions of density and viscosity."
+    ]
+  },
+  {
+    "id": "G5-14.1-J-01",
+    "parent": null,
+    "unit": "2.1",
+    "type": "comprehensive",
+    "prompt": [
+      "社團要在 $85$ s 內完成總長 $6.8$ m 的壁畫描線。兩種排法為四段各 $1.7$ m 或兩段各 $3.4$ m，每段均須重新啟動。四次獨立模擬的（長度，含啟動的秒數）依次是（$60$ cm，$12$）、（$1.8$ m，$24$）、（$3000$ mm，$37$）、（$4.2$ m，$47$）。前兩筆校準，後兩筆留出。審核兩句便箋「首段平均速率為 $60/12$ m/s」及「總秒數可寫成啟動秒數加速率乘長度」。分清量綱和單位。建甲模型，以校準總長除以校準總時作速率並忽略啟動。建乙模型，以固定啟動時間和勻速移動解釋兩筆校準。用留出平均絕對誤差選模型，畫圖並比較排法。若乙的移動速率可偏離校準值 $5\\%$，每段還可能另耗 $0$ 至 $1$ s，哪個承諾可守？交雙語短論文、可重跑程式、資料表及下一次測試方案。",
+      "A club has $85$ s to trace $6.8$ m of mural lines. Choose four runs of $1.7$ m or two of $3.4$ m, restarting for each run. Four independent simulated records of length and total seconds including startup are ($60$ cm, $12$), ($1.8$ m, $24$), ($3000$ mm, $37$) and ($4.2$ m, $47$). Calibrate on the first two and reserve the last two. Audit two notes, “First-run mean speed is $60/12$ m/s” and “Total seconds equal startup seconds plus speed times length.” Distinguish dimensions from units. For model A ignore startup and use total calibration length divided by total calibration time as speed. For B fit fixed startup and uniform travel from the two calibration records. Select by mean absolute error on the reserved trials, plot both models and compare layouts. If B's travel speed can deviate by $5\\%$ from calibration and each run also takes between $0$ and $1$ extra seconds, which deadlines can be promised? Deliver a bilingual short paper, rerunnable code, data table and a next test."
+    ],
+    "hint": [
+      "先把長度全部改用米。若兩次啟動時間相同，兩個總時之差反映甚麼？想像把同一條線剪成更多段，兩模型各會怎樣改變？",
+      "Convert all lengths to metres. If two startups take equally long, what does the difference of total times measure? Imagine cutting the same line into more runs. How would the two predictions change?"
+    ]
+  }
+]

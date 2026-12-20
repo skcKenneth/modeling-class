@@ -1,0 +1,184 @@
+[
+  {
+    "id": "G5-14.5-P-01",
+    "parent": null,
+    "unit": "5.1",
+    "type": "practice",
+    "prompt": [
+      "展覽的虛擬旗面有一條特徵邊長 $1.20$ 米，參考氣流速度 $3$ 米每秒。縮小後同一條邊長 $30$ 厘米。以慣性和黏性之比 $Re=UL/\\nu$ 比較，$\\nu$ 是運動黏度，單位為平方米每秒。先假設兩次用相同氣體且 $\\nu$ 不變，再假設模型的 $\\nu$ 只有原來的 $3/4$。各要多大速度？這足以保證兩幅有彈性的旗面完全相似嗎？",
+      "A virtual exhibition banner has characteristic length $1.20$ metres in a reference flow of $3$ metres per second. Its miniature uses $30$ centimetres. Compare inertia to viscosity through $Re=UL/\\nu$, where $\\nu$ is kinematic viscosity in square metres per second. First assume the same gas and equal $\\nu$. Then suppose model $\\nu$ is $3/4$ of the reference value. Find both speeds. Does this guarantee full similarity of two flexible banners?"
+    ],
+    "hint": [
+      "先把兩條長度轉為相同單位，再消去不用知道的量。",
+      "Convert lengths to the same units before cancelling unknowns."
+    ]
+  },
+  {
+    "id": "G5-14.5-P-02",
+    "parent": null,
+    "unit": "5.1",
+    "type": "practice",
+    "prompt": [
+      "一個虛擬水槽讓兩個相似的光滑球以穩定速度下沉，受相同的正淨下沉力，已扣除浮力。大球直徑為小球的 $3$ 倍。流體相同，遠離槽壁。阻力寫成 $C(Re)\\rho v^2\\pi d^2/8$，其中 $Re=vd/\\nu$。先把 $C$ 當正常數，再假設 $C(z)z^2$ 在研究範圍嚴格遞增。求速度比，討論相似性，並指出刪掉單調假設的影響。",
+      "Two geometrically similar smooth spheres settle steadily in a virtual tank under equal positive net downward forces after buoyancy. The larger diameter is $3$ times the smaller one. The fluid is the same and walls are distant. Write drag as $C(Re)\\rho v^2\\pi d^2/8$, with $Re=vd/\\nu$. First take $C$ as a positive constant, then assume $C(z)z^2$ is strictly increasing in the range studied. Find the speed ratio, discuss similarity and consider removing monotonicity."
+    ],
+    "hint": [
+      "先找出力平衡中速度與直徑以甚麼組合出現。",
+      "Look for the combination of speed and diameter in the force balance."
+    ]
+  },
+  {
+    "id": "G5-14.5-P-03",
+    "parent": null,
+    "unit": "5.1",
+    "type": "practice",
+    "prompt": [
+      "模擬平直圓管中充分發展的穩定層流。忽略入口效應與高差。壓降 $\\Delta p$ 只由測點距離 $s$、內徑 $d$、密度 $\\rho$、動力黏度 $\\mu$ 和平均速率 $U$ 決定。全為正數。原型的數值依次為 $4,0.04,1000,0.002,0.02$，使用 SI 單位，測得壓降 $3.2$ 帕。縮尺因子 $n=d/d_m=4$。為展覽模型寫一份相似檢查表。",
+      "Model fully developed steady laminar flow in a straight horizontal circular pipe. Ignore entry effects. The pressure drop $\\Delta p$ depends only on tap spacing $s$, diameter $d$, density $\\rho$, dynamic viscosity $\\mu$ and mean speed $U$. Use positive inputs. The reference values in this order are $4,0.04,1000,0.002,0.02$ in SI units, with a synthetic measured drop of $3.2$ pascals. The scale factor is $n=d/d_m=4$. Prepare a similarity checklist for the exhibit."
+    ],
+    "hint": [
+      "壓力是力除以面積，動力黏度的單位是帕秒。先分清楚哪些比值可預先控制。",
+      "Pressure is force per area and dynamic viscosity is measured in pascal seconds. Separate controllable ratios from outputs."
+    ]
+  },
+  {
+    "id": "G5-14.5-P-03-a",
+    "parent": "G5-14.5-P-03",
+    "unit": "5.1",
+    "type": "practice",
+    "prompt": [
+      "找出互相獨立的輸入比值和一個無量綱輸出。寫出要配對的數值。",
+      "Find independent input ratios and one dimensionless output. State the values to match."
+    ],
+    "hint": [
+      "保留密度、速度和直徑作基本尺度。",
+      "Keep density, speed and diameter as basic scales."
+    ]
+  },
+  {
+    "id": "G5-14.5-P-03-b",
+    "parent": "G5-14.5-P-03",
+    "unit": "5.1",
+    "type": "practice",
+    "prompt": [
+      "若保留原測點距離，能否保證完整相似？求應有的測點距離。",
+      "Can the original spacing guarantee full similarity? Determine the required spacing."
+    ],
+    "hint": [
+      "把原型和模型的相對長度並列。",
+      "Compare relative lengths side by side."
+    ]
+  },
+  {
+    "id": "G5-14.5-P-03-c",
+    "parent": "G5-14.5-P-03",
+    "unit": "5.1",
+    "type": "practice",
+    "prompt": [
+      "模型和原型用同一流體且物性相同。求模型速率並驗算雷諾數。",
+      "Use the same fluid with identical properties. Find model speed and check the Reynolds number."
+    ],
+    "hint": [
+      "先算新管徑。",
+      "Compute the new diameter first."
+    ]
+  },
+  {
+    "id": "G5-14.5-P-03-d",
+    "parent": "G5-14.5-P-03",
+    "unit": "5.1",
+    "type": "practice",
+    "prompt": [
+      "推導同流體下的壓降比，預報模型讀數。假如模型讀得 $50$ 帕，折回原型後相對原讀數有多大差異？",
+      "Derive the pressure ratio in the same fluid and predict the model reading. If the model reads $50$ pascals, how far is the converted value from the reference in relative terms?"
+    ],
+    "hint": [
+      "先配對無量綱壓降，再恢復單位。",
+      "Match scaled drops before restoring units."
+    ]
+  },
+  {
+    "id": "G5-14.5-P-04",
+    "parent": null,
+    "unit": "5.1",
+    "type": "open",
+    "prompt": [
+      "在模擬器內設計對稱梯形明渠。底寬 $w$，水深 $h$，每側水平展寬 $zh$。水力半徑 $r$ 為過水面積除以濕周，不包括水面。速率 $U$ 可受 $r$、密度 $\\rho$、動力黏度 $\\mu$、表面張力 $\\sigma$、重力加速度 $g$ 及形狀影響。假定坡度及其他邊界條件匹配。原型 $w=4,h=1,z=1$，長度用米。模型各長縮為九分之一。評估相似性的取捨。",
+      "Simulate a symmetric trapezoidal channel of bed width $w$, depth $h$ and horizontal run $zh$ per side. Hydraulic radius $r$ is flow area divided by wetted perimeter excluding the surface. Speed $U$ may depend on $r$, density $\\rho$, dynamic viscosity $\\mu$, surface tension $\\sigma$, gravitational acceleration $g$ and shape. Assume slope and other boundaries are matched. Reference dimensions are $w=4,h=1,z=1$ with lengths in metres. Divide every length by nine and assess trade-offs in similarity."
+    ],
+    "hint": [
+      "寫出慣性與重力、黏性、表面張力的比值，逐項試算。表面張力的單位是牛頓每米。",
+      "Form ratios of inertia to gravity, viscosity and surface tension. Surface tension has units of newtons per metre."
+    ]
+  },
+  {
+    "id": "G5-14.5-P-04-a",
+    "parent": "G5-14.5-P-04",
+    "unit": "5.1",
+    "type": "open",
+    "prompt": [
+      "找兩個不隨放縮改變、可確定截面形狀的數。求水力半徑和模型相應值。",
+      "Find two scale-invariant quantities specifying the section shape. Calculate both hydraulic radii."
+    ],
+    "hint": [
+      "畫出兩個直角三角形，標明實際接觸流體的邊。",
+      "Draw the two right triangles and identify the sides touching the fluid."
+    ]
+  },
+  {
+    "id": "G5-14.5-P-04-b",
+    "parent": "G5-14.5-P-04",
+    "unit": "5.1",
+    "type": "open",
+    "prompt": [
+      "以 $\\rho,U,r$ 為基本尺度，導出三個無量綱群及其關係。怎樣設計完全相似的模擬？",
+      "Use $\\rho,U,r$ as repeating variables. Derive three dimensionless groups and relate them. How would you design a fully similar simulation?"
+    ],
+    "hint": [
+      "將三個物性或加速度分別與其尺度比較。",
+      "Compare each property or acceleration with its characteristic scale."
+    ]
+  },
+  {
+    "id": "G5-14.5-P-04-c",
+    "parent": "G5-14.5-P-04",
+    "unit": "5.1",
+    "type": "open",
+    "prompt": [
+      "同一流體且物性不變，這次能同時滿足所有條件嗎？",
+      "Can one unchanged fluid meet all conditions at this scale?"
+    ],
+    "hint": [
+      "分開求每個條件要求的模型速度。",
+      "Find the model speed demanded by each condition separately."
+    ]
+  },
+  {
+    "id": "G5-14.5-P-04-d",
+    "parent": "G5-14.5-P-04",
+    "unit": "5.1",
+    "type": "open",
+    "prompt": [
+      "只保留重力和黏性。模型速率 $0.6$ 米每秒時，估算原型速率並列出相容條件。",
+      "Retain gravity and viscosity only. For model speed $0.6$ metres per second, infer the prototype speed and give the compatibility condition."
+    ],
+    "hint": [
+      "先決定速度比，再核對運動黏度。",
+      "Determine the speed factor before checking kinematic viscosity."
+    ]
+  },
+  {
+    "id": "G5-14.5-P-04-e",
+    "parent": "G5-14.5-P-04",
+    "unit": "5.1",
+    "type": "open",
+    "prompt": [
+      "分別忽略重力或黏性，求速度及物性比相容條件。忽略黏性時提出一種虛擬流體設定，說明如何判斷簡化是否可信。",
+      "Neglect gravity or viscosity in separate models. Derive compatible speed and material ratios. Propose virtual fluid properties for the second case and explain how to assess the approximation."
+    ],
+    "hint": [
+      "每次刪去一個條件，其餘兩式仍要同時成立。",
+      "Delete just one condition at a time. Enforce the remaining pair."
+    ]
+  }
+]

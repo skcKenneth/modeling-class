@@ -12,6 +12,7 @@ CACHE = ROOT.parent / 'modeling-class-ops' / 'foundation' / 'practice-labs'
 SKILLS = Path(os.environ.get('CODEX_HOME', Path.home() / '.codex')) / 'skills'
 OUT = ROOT / 'public' / 'foundation' / 'practice'
 PALETTES = {
+    '2': ('孔雀霧金', ['peacock_gold'], ['#327985', '#AD9152']),
     '4': ('孔雀霧金 × 勃艮第灰', ['peacock_gold', 'burgundy_gray'], ['#AD9152', '#526879']),
     '5': ('海鹽珊瑚', ['salt_coral'], ['#5878A6', '#C2848A']),
     '6': ('桑葚煙粉', ['mulberry_smoke'], ['#794B68', '#687B87']),
@@ -9885,7 +9886,865 @@ plt.close(fig)''')
                "Give the start, direction, bounds on step length and stopping rule. Check at least one line search by hand and compare the costs of two methods.")
 
 
+def springclock(md, code):
+    md("intro", "用模擬彈簧鐘練習時間縮放。彈簧常數為 8 牛頓每米，質量用公斤。位移為相對初始值。",
+       "Practice rescaling time on simulated spring clocks. Stiffness is 8 newtons per metre. Mass is in kilograms and displacement is relative to the starting value.")
+    md("hook", "質量乘四，走完一圈的時間會乘四嗎？",
+       "Will four times the mass give four times the period?",
+       "## 1　先預測 · Predict")
+    code('prediction','''my_prediction = ""''')
+    md("explore", "改 mass，記錄位移第一次由正變負的時刻。",
+       "Change mass and record when the displacement first changes from positive to negative.",
+       "## 2　探索 · Explore")
+    code('inputs','''mass = 2
+if mass not in (2, 8, 18):
+    raise ValueError("使用建議數值。Try 2, 8, 18.")
+from math import sqrt, cos, pi
+stiffness = 8
+times = [j/50 for j in range(501)]
+print(sqrt(mass/stiffness))''')
+    md("theory", "以秒表示時間 t，縮放時間為 u=t√(8/m)。無阻力的相對位移為 cos(u)。",
+       "For time t in seconds set u=t√(8/m). Relative displacement without drag is cos(u).",
+       "## 3　模型 · Model")
+    code('model','''def position(t, m):
+    return cos(t*sqrt(stiffness/m))
+quarter = (pi/2)*sqrt(mass/stiffness)
+print(quarter, 4*quarter)''')
+    md("proof", "剛度單位為公斤每平方秒。質量除以剛度再開根，單位就是秒。餘弦走完 2π 時回到起點。",
+       "Stiffness has units of kilograms per second squared. The square root of mass over stiffness has units of seconds. Cosine returns after 2π.",
+       "## 4　簡證 · Justify")
+    code('check','''assert abs(position(quarter, mass)) < 1e-10
+assert abs(position(4*quarter, mass)-1) < 1e-10
+print(quarter/sqrt(mass/stiffness))''')
+    md("plot", "實線用指定質量，虛線固定為 1 公斤。橫軸是實際秒數。將兩條曲線首次過零的時間各除以自己的時間尺度。",
+       "The solid curve uses your mass and the dashed curve uses 1 kg. Divide each first zero time in seconds by its own time scale.",
+       "## 5　讀圖 · Read the plot")
+    code('plot-work','''fig, ax = plt.subplots(figsize=(7.4, 3.7), dpi=125, layout="constrained")
+ax.plot(times, [position(t, mass) for t in times], color=ink, label="Selected mass")
+ax.plot(times, [position(t, 1) for t in times], "--", color=accent, label="1 kg")
+ax.axhline(0, lw=0.7, color="0.55")
+ax.scatter([quarter], [0], color=ink)
+ax.set(xlabel="Time (s)", ylabel="Relative displacement", ylim=(-1.1,1.6))
+ax.legend(frameon=False, ncol=2)
+plt.show()
+plt.close(fig)''')
+    md("exercise", "把時間尺度的方法用在新的往返裝置，先界定返回事件及要控制的輸入。",
+       "Transfer the time-scale method to a different device. Define the return event and the controlled inputs first.",
+       "## 6　獨立練習 · Apply")
+    code('trial-work','''def return_group(length, mass, coefficient):
+    pass''')
+    fit_report(md, code, "G5-14.3-P-01", "14.3", "標出零點和一個完整往返。",
+               "Mark a zero and one complete return.")
+
+
+def coastmatch(md, code):
+    md("intro", "無動力小車滑行，阻力使速度每秒按連續指數下降。模型初速 6 米每秒，阻力係數為 1.5 公斤每秒。",
+       "A simulated glider coasts with exponential speed decay from 6 metres per second. Its linear drag coefficient is 1.5 kilograms per second.")
+    md("hook", "小車質量增加一倍，相同秒數後的速度比例會一樣嗎？",
+       "Does doubling mass preserve the fraction of speed left at a fixed time?",
+       "## 1　先預測 · Predict")
+    code('prediction','''my_prediction = ""''')
+    md("explore", "改 load，在兩秒位置比較實線與虛線。",
+       "Change load and compare solid and dashed readings at two seconds.",
+       "## 2　探索 · Explore")
+    code('inputs','''load = 3
+if load not in (3, 6, 9):
+    raise ValueError("使用建議數值。Try 3, 6, 9.")
+from math import exp
+times = [j/20 for j in range(201)]
+fixed = 1.5
+matched = 1.5*load/3
+print(matched)''')
+    md("theory", "速度比例是 exp(−bt/m)。exp 是以 e 為底的指數函數。b 是阻力係數，m 是質量。",
+       "The speed fraction is exp(−bt/m). The exp function raises e to a power. Here b is drag coefficient and m is mass.",
+       "## 3　模型 · Model")
+    code('model','''def speed(t, b):
+    return 6*exp(-b*t/load)
+print(speed(2, fixed), speed(2, matched))''')
+    md("proof", "同時把 b 和 m 乘相同倍數，指數不變。只改質量則時間尺度 m/b 改變。",
+       "Scaling b and m by the same factor keeps the exponent fixed. Changing only mass changes the time scale m/b.",
+       "## 4　簡證 · Justify")
+    code('check','''assert abs(speed(2, matched)-6*exp(-1)) < 1e-10
+assert speed(10, fixed) < speed(0, fixed)
+print(load/fixed, load/matched)''')
+    md("plot", "虛線將阻力係數隨質量等比例縮放。找一個兩線重合的設定及一個分開的設定。",
+       "The dashed line scales the coefficient with mass. Find one setting where the curves agree and one where they differ.",
+       "## 5　讀圖 · Read the plot")
+    code('plot-work','''fig, ax = plt.subplots(figsize=(7.4, 3.7), dpi=125, layout="constrained")
+ax.plot(times, [speed(t, fixed) for t in times], color=ink, lw=3, label="Fixed drag")
+ax.plot(times, [speed(t, matched) for t in times], "--", color=accent, label="Matched drag")
+ax.axvline(2, lw=0.7, color="0.55")
+ax.set(xlabel="Time (s)", ylabel="Speed (m/s)")
+ax.legend(frameon=False)
+plt.show()
+plt.close(fig)''')
+    md("exercise", "列出另一個裝置中需要保持的組合，設計能分辨模型的額外一組試驗。",
+       "List the combinations that must be fixed for a different device and add one discriminating trial.",
+       "## 6　獨立練習 · Apply")
+    code('trial-work','''def design_masses(lengths, reference_mass):
+    pass''')
+    fit_report(md, code, "G5-14.3-P-02", "14.3", "將固定項、可調項與量度項分欄。",
+               "Separate fixed, adjustable and measured quantities.")
+
+
+def arcshadow(md, code):
+    md("intro", "一條 2 米長的虛擬指針由垂直轉向右方。比較指尖走過的弧長與水平位移。輸入角度用度，運算用弧度。",
+       "A virtual two-metre pointer rotates right from vertical. Compare the arc travelled by the tip with its horizontal displacement. Enter degrees and compute in radians.")
+    md("hook", "把角度加倍，水平位移也會剛好加倍嗎？",
+       "Does doubling the angle exactly double the horizontal displacement?",
+       "## 1　先預測 · Predict")
+    code('prediction','''my_prediction = ""''')
+    md("explore", "先把 angle 設為三個建議值，記錄兩條曲線的距離。",
+       "Try the three suggested angle values and record the gap between the curves.",
+       "## 2　探索 · Explore")
+    code('inputs','''angle = 15
+if angle not in (15, 35, 55):
+    raise ValueError("使用建議數值。Try 15, 35, 55.")
+from math import radians, sin
+degrees = list(range(61))
+u = radians(angle)
+print(u)''')
+    md("theory", "弧長是 2u，水平位移是 2 sin(u)。弧度 u 是角度乘 π/180。",
+       "Arc length is 2u and horizontal displacement is 2 sin(u). Multiply degrees by π/180 to get u.",
+       "## 3　模型 · Model")
+    code('model','''def x(deg):
+    return 2*sin(radians(deg))
+print(2*u, x(angle))''')
+    md("proof", "沿圓弧每走一小段，它的水平分量不超過這段長度。各段相加，水平位移便不超過弧長。",
+       "The horizontal component of each short arc segment is at most its length. Sum the pieces to bound displacement by arc length.",
+       "## 4　簡證 · Justify")
+    code('check','''assert 0 < x(angle) < 2*u
+print((2*u-x(angle))/x(angle))''')
+    md("plot", "圓點與方塊在同一角度。讀出差值並除以真正水平位移。",
+       "The circle and square mark one angle. Divide their difference by the exact horizontal displacement.",
+       "## 5　讀圖 · Read the plot")
+    code('plot-work','''fig, ax = plt.subplots(figsize=(7.4, 3.7), dpi=125, layout="constrained")
+ax.plot(degrees, [2*radians(d) for d in degrees], "--", color=accent, label="Arc")
+ax.plot(degrees, [x(d) for d in degrees], color=ink, label="Projection")
+ax.scatter([angle], [2*u], color=accent, marker="s")
+ax.scatter([angle], [x(angle)], color=ink)
+ax.set(xlabel="Angle (degrees)", ylabel="Distance (m)")
+ax.legend(frameon=False)
+plt.show()
+plt.close(fig)''')
+    md("exercise", "改用往返時間作比較指標。說明為甚麼不能把位移相對誤差直接當作計時誤差。",
+       "Use a return time as the new indicator and explain why its error cannot be read directly from displacement error.",
+       "## 6　獨立練習 · Apply")
+    code('trial-work','''def relative_timing_error(estimate, reference):
+    pass''')
+    fit_report(md, code, "G5-14.3-P-03", "14.3", "交代參考量、誤差和可接受範圍。",
+               "State the reference, error and tolerance.")
+
+
+def colourstrip(md, code):
+    md("intro", "在模擬水彩帶上，比較流動和顏料擴散。速度用厘米每秒，長度用厘米，擴散係數固定為每秒 2 平方厘米。",
+       "Compare transport and spreading in a virtual paint stripe. Use centimetres and seconds with a constant diffusivity of 2 square centimetres per second.")
+    md("hook", "把畫面縮小，保持流速，流動與擴散的相對重要性會變嗎？",
+       "Does shrinking the picture at fixed speed change the balance of transport and spreading?",
+       "## 1　先預測 · Predict")
+    code('prediction','''my_prediction = ""''')
+    md("explore", "改 factor，比較原圖和縮圖的兩個時間尺度。",
+       "Change factor and compare the two time scales in the two pictures.",
+       "## 2　探索 · Explore")
+    code('inputs','''factor = 2
+if factor not in (2, 3, 5):
+    raise ValueError("使用建議數值。Try 2, 3, 5.")
+length, speed, spread = 30, 2, 2
+small = length/factor
+print(small/speed, small**2/spread)''')
+    md("theory", "流動時間取 L/U，擴散時間取 L²/D。兩者相除，擴散對流動的時間比為 UL/D。",
+       "Use L/U for transport and L²/D for spreading. Dividing the second time by the first gives UL/D.",
+       "## 3　模型 · Model")
+    code('model','''def ratio(L, U):
+    return (L**2/spread)/(L/U)
+print(ratio(small, speed), ratio(small, speed*factor))''')
+    md("proof", "長度除以 factor 而速度不變，第一個時間除一次，第二個時間除兩次。要保持比值就須補償速度。",
+       "Dividing length by factor at fixed speed divides the first time once and the second twice. Adjust speed to preserve the ratio.",
+       "## 4　簡證 · Justify")
+    code('check','''assert abs(ratio(small, speed*factor)-ratio(length, speed)) < 1e-9
+print(speed*factor)''')
+    md("plot", "讀出兩條時間比曲線在縮圖的差異。先說出哪一條保持原比值。",
+       "Compare time ratios for the smaller picture and identify the line preserving the original ratio.",
+       "## 5　讀圖 · Read the plot")
+    code('plot-work','''fig, ax = plt.subplots(figsize=(7.4, 3.7), dpi=125, layout="constrained")
+factors = list(range(1, 7))
+ax.plot(factors, [ratio(length/n, speed) for n in factors], color=ink, marker="o", label="Fixed speed")
+ax.plot(factors, [ratio(length/n, speed*n) for n in factors], "--", color=accent, label="Matched")
+ax.axvline(factor, color="0.45", lw=0.9)
+ax.set(xlabel="Scale factor", ylabel="Spreading time / transport time", ylim=(0, 42))
+ax.legend(frameon=False)
+plt.show()
+plt.close(fig)''')
+    md("exercise", "回到另一個物性控制的流動模型。逐一寫出單位以及保持相似時需要的控制值。",
+       "Switch to flow controlled by a different property. Give units and required controls for similarity.",
+       "## 6　獨立練習 · Apply")
+    code('trial-work','''def match_flow(length_ratio, property_ratio):
+    pass''')
+    fit_report(md, code, "G5-14.5-P-01", "14.5", "交代縮尺方向與物性單位。",
+               "State the scale direction and property units.")
+
+
+def meshload(md, code):
+    md("intro", "模擬正方形展板受到均勻壓力。先把壓力和總力分開，面積以平方米計。",
+       "Model a square panel under uniform pressure. Distinguish pressure from total force and use area in square metres.")
+    md("hook", "邊長加倍且壓力不變，總力加倍嗎？",
+       "Does doubling side length at fixed pressure double the total force?",
+       "## 1　先預測 · Predict")
+    code('prediction','''my_prediction = ""''')
+    md("explore", "改 side，比較每平方米 3 牛頓與整塊板上的讀數。",
+       "Change side and compare 3 newtons per square metre with the reading for the entire panel.",
+       "## 2　探索 · Explore")
+    code('inputs','''side = 2
+if side not in (2, 4, 6):
+    raise ValueError("使用建議數值。Try 2, 4, 6.")
+pressure = 3
+grid = list(range(1, 8))
+print(side**2)''')
+    md("theory", "作用力等於壓力乘面積。平方板的面積是邊長的平方。",
+       "Force is pressure times area. A square panel has area equal to the square of its side length.",
+       "## 3　模型 · Model")
+    code('model','''def force(s):
+    return pressure*s*s
+print(force(side), pressure*side)''')
+    md("proof", "把邊長為 1 的正方形沿兩個方向分別複製 n 次，得到 n² 個同樣大小的小格。",
+       "Copy a unit square n times along each direction. This gives n² unit squares.",
+       "## 4　簡證 · Justify")
+    code('check','''assert force(2*side) == 4*force(side)
+print(force(side)/side**2)''')
+    md("plot", "比較面積規則與只按長度倍增的錯誤猜測。找出一個不能分辨兩者的設定。",
+       "Compare the area rule with an incorrect linear guess. Identify a case that fails to distinguish them.",
+       "## 5　讀圖 · Read the plot")
+    code('plot-work','''fig, ax = plt.subplots(figsize=(7.4, 3.7), dpi=125, layout="constrained")
+ax.plot(grid, [force(s) for s in grid], color=ink, label="Area law")
+ax.plot(grid, [pressure*s for s in grid], "--", color=accent, label="Length guess")
+ax.scatter([side], [force(side)], color=ink)
+ax.set(xlabel="Side (m)", ylabel="Force (N)")
+ax.legend(frameon=False)
+plt.show()
+plt.close(fig)''')
+    md("exercise", "為另一個縮尺裝置寫出壓力量綱，並辨認模型輸出同可調參數。",
+       "In another scaled apparatus, determine the units of pressure and separate output from controls.",
+       "## 6　獨立練習 · Apply")
+    code('trial-work','''def recover_reference(model_value, factor):
+    pass''')
+    fit_report(md, code, "G5-14.5-P-03", "14.5", "同時交原型與模型的量和單位。",
+               "Give prototype and model quantities with units.")
+
+
+def rimshape(md, code):
+    md("intro", "以虛擬矩形水槽研究濕周。底闊 6 米，水深可以改動。水面與空氣接觸。",
+       "Study wetted perimeter in a virtual rectangular trough. Its bed is six metres wide with variable depth. The upper surface meets air.")
+    md("hook", "把水深加倍，面積除以濕周的數值會加倍嗎？",
+       "Does doubling depth double area divided by wetted perimeter?",
+       "## 1　先預測 · Predict")
+    code('prediction','''my_prediction = ""''')
+    md("explore", "改 depth，列出每一條接觸水的固體邊長。",
+       "Change depth and list each solid boundary touching water.",
+       "## 2　探索 · Explore")
+    code('inputs','''depth = 1
+if depth not in (1, 2, 4):
+    raise ValueError("使用建議數值。Try 1, 2, 4.")
+width = 6
+grid = [j/10 for j in range(1, 51)]
+print(width*depth, width+2*depth)''')
+    md("theory", "矩形的過水面積為 wh，濕周為 w+2h。面積除以濕周的單位仍是長度。",
+       "Area is wh and wetted perimeter is w+2h. Dividing area by wetted perimeter gives a length.",
+       "## 3　模型 · Model")
+    code('model','''def radius(w, h):
+    return w*h/(w+2*h)
+print(radius(width, depth), radius(width*depth, depth))''')
+    md("proof", "將闊度和水深同乘一個倍數，面積乘倍數的平方，濕周只乘一次。只改水深則不成立。",
+       "Scaling both width and depth multiplies area by the square of the factor but perimeter by the factor. Changing depth alone breaks this argument.",
+       "## 4　簡證 · Justify")
+    code('check','''assert radius(width, depth) < depth
+assert abs(radius(width*depth, depth)/depth-radius(width, 1)) < 1e-10
+print(width/depth)''')
+    md("plot", "實線只改水深，虛線保持闊深比為 6。找出交點並比較其後的增幅。",
+       "The solid line changes depth alone. The dashed line preserves width over depth at 6. Locate the crossing and compare subsequent growth.",
+       "## 5　讀圖 · Read the plot")
+    code('plot-work','''fig, ax = plt.subplots(figsize=(7.4, 3.7), dpi=125, layout="constrained")
+ax.plot(grid, [radius(width, h) for h in grid], color=ink, label="Fixed width")
+ax.plot(grid, [radius(width*h, h) for h in grid], "--", color=accent, label="Fixed shape")
+ax.scatter([depth], [radius(width, depth)], color=ink)
+ax.set(xlabel="Depth (m)", ylabel="Area / wetted perimeter (m)")
+ax.legend(frameon=False)
+plt.show()
+plt.close(fig)''')
+    md("exercise", "另畫一個非矩形的截面，檢驗你選的尺度和形狀描述能否分開。",
+       "Draw a nonrectangular section and check whether your chosen description separates shape and size.",
+       "## 6　獨立練習 · Apply")
+    code('trial-work','''def section_measures(bottom, depth, slope):
+    pass''')
+    fit_report(md, code, "G5-14.5-P-04", "14.5", "標出濕周、形狀因子和尺度。",
+               "Label wetted perimeter, shape factors and size.")
+
+
+def liftclock(md, code):
+    md("intro", "虛擬升降台從靜止開始。畫面只列出圖標質量 m 和固定向上加速度 a = 4 米每二次方秒。程式員要預測圖標到達標線的秒數 t。先找出是否漏了一項輸入。本示範與正式題用不同系統。",
+       "A virtual lift starts from rest. Its display lists only icon mass m and a constant upward acceleration a of 4 metres per second squared. The programmer wants the time t in seconds to reach a marker. Look for a missing input. This example uses a different system from the exercise.")
+    md("hook", "若用同一圖標，把標線高度改成原來四倍，到達時間會否也變成四倍？",
+       "If the marker height quadruples for the same icon, must the travel time also quadruple?",
+       "## 1　先預測 · Predict")
+    code('prediction','''my_prediction = ""''')
+    md("explore", "把 height 設為 2、8 或 18，表示標線離起點的米數。先試 t = 1 秒。print 依次顯示標線高度、已走高度和還欠的高度。",
+       "Set height to 2, 8 or 18 metres above the start. Try t = 1 second. The printout gives the marker height, distance travelled and remaining distance in order.",
+       "## 2　探索 · Explore")
+    code('inputs','''height = 2
+if height not in (2, 8, 18):
+    raise ValueError("使用建議數值。Try 2, 8, 18.")
+accel = 4
+def position(t):
+    return accel*t*t/2
+print(height, position(1), height-position(1))''')
+    md("theory", "加速度的量綱含長度。只用質量和加速度，若消去長度便同時消去時間。補回高度 h 後，用 √(h/a) 當時間尺度。程式用兩米需一秒的模擬紀錄估算乘數。** 表示乘方，0.5 次方就是開平方。",
+       "Acceleration contains length. With mass and acceleration alone, cancelling length also removes time. Add height h and use √(h/a) as a time scale. Fit its multiplier to a simulated one-second trip over two metres. In Python ** denotes a power and an exponent of 0.5 takes a square root.",
+       "## 3　模型 · Model")
+    code('model','''scale = (height/accel)**0.5
+factor = 1/(2/accel)**0.5
+time = factor*scale
+print(scale, factor, time)''')
+    md("proof", "等加速且由靜止開始，平均速率是末速 at 的一半，故 h = at²/2。把預測秒數代回，並把長度單位改成厘米檢查。assert 遇到不符合的條件會停止執行。",
+       "At constant acceleration from rest, mean speed is half the final speed at, so h = at²/2. Substitute the predicted time, then change length units to centimetres. An assert statement stops execution if its test fails.",
+       "## 4　簡證 · Justify")
+    code('check','''cm_time = factor*(height*100/(accel*100))**0.5
+assert abs(cm_time-time) < 1e-9
+assert abs(position(time)-height) < 1e-9
+print(cm_time, position(time))''')
+    md("plot", "實線是運動高度，虛線是所選標線。圓點的橫坐標才是秒數。比較標線升高同一距離時，靠近起點和較遠處多用的時間。",
+       "The solid curve shows motion and the dashed line marks the selected height. The dot’s horizontal coordinate gives seconds. Compare the extra time for an equal height increment near and far from the start.",
+       "## 5　讀圖 · Read the plot")
+    code('plot-work','''fig, ax = plt.subplots(figsize=(7.4, 3.7), dpi=125, layout="constrained")
+seconds = [i/20 for i in range(65)]
+ax.plot(seconds, [position(t) for t in seconds], color=ink, label="Travel")
+ax.axhline(height, color=accent, linestyle="--", label="Marker")
+ax.plot(time, height, "o", color=accent)
+ax.set(xlabel="Time (s)", ylabel="Height (m)", ylim=(-0.5, 22))
+ax.legend(frameon=False, loc="center left")
+plt.show()
+plt.close(fig)''')
+    md("exercise", "回到正式題。先嘗試不補長度的量綱方程，記下矛盾。補入長度後，比較兩個各自通過校準點的模型。",
+       "Return to the exercise. Try the dimensional equations without an added length and record the contradiction. Include a length, then compare two models passing through the calibration point.",
+       "## 6　獨立練習 · Apply")
+    code('trial-work','''def compare_clock_models(mass_a, mass_b, separation, attraction):
+    pass''')
+    fit_report(md, code, "G5-14.2-P-01", "14.2", "列出各模型要固定的條件、對稱性與校準值。用一行數據展示改單位與改系統的分別。",
+               "List the fixed conditions, symmetry and calibration for each model. Use one row of data to distinguish a unit conversion from a change of system.")
+
+
+def pulseforce(md, code):
+    md("intro", "動畫以質量 m（千克）、振幅 A（米）和頻率 f（每秒週期數）估算力的峰值。三個設定都採同一種波形。參考紀錄為 m = 2、A = 0.5、f = 1，力為 6 牛頓。這是自編數據。",
+       "An animation estimates peak force from mass m in kilograms, amplitude A in metres and frequency f in cycles per second. All settings use the same waveform. A synthetic reference record has m = 2, A = 0.5, f = 1 and force 6 newtons.")
+    md("hook", "甲說頻率加倍會令力加倍，乙說會變成四倍。只看單位能否排除其中一個說法？",
+       "One student says doubling frequency doubles the force. Another predicts four times the force. Can the units rule out one claim?",
+       "## 1　先預測 · Predict")
+    code('prediction','''my_prediction = ""''')
+    md("explore", "每組三個整數依次表示質量、長度、時間的次方。把 rate 設為 1、2 或 4。程式先列出 mAf 與 mAf² 的次方組，最後列出目標力的次方組。",
+       "Each triple gives the exponents of mass, length and time. Set rate to 1, 2 or 4. Read the triples for mAf and mAf², followed by the target force triple.",
+       "## 2　探索 · Explore")
+    code('inputs','''rate = 1
+if rate not in (1, 2, 4):
+    raise ValueError("使用建議數值。Try 1, 2, 4.")
+def exponents(power):
+    return (1, 1, -power)
+print(*exponents(1))
+print(*exponents(2))
+print(1, 1, -2)''')
+    md("theory", "若只用所列三個輸入和無量綱乘數，m、A、f 各管一種量綱。先決定次方，再算出符合參考紀錄的乘數。程式印出頻率、力及與原值的比。",
+       "Using only the three listed inputs and a dimensionless multiplier, m, A and f each control one dimension. Choose the exponents, then fit the multiplier. Read frequency, force and the ratio to the reference.",
+       "## 3　模型 · Model")
+    code('model','''mass = 2
+amplitude = 0.5
+factor = 6/(mass*amplitude*1**2)
+def peak(f):
+    return factor*mass*amplitude*f**2
+print(rate, peak(rate), peak(rate)/6)''')
+    md("proof", "時間的次方必須是 −2，只有頻率含時間。把秒換成毫秒，頻率的數值除以 1000。用千克、米、毫秒表示的力讀數要乘 1000000 才換回牛頓。",
+       "The time exponent must be −2 and only frequency contains time. In milliseconds the numerical frequency is divided by 1000. Multiply a force reading in kilograms, metres and milliseconds by 1000000 to recover newtons.",
+       "## 4　簡證 · Justify")
+    code('check','''recovered = peak(rate/1000)*1000000
+assert abs(recovered-peak(rate)) < 1e-9
+assert exponents(2) == (1, 1, -2)
+print(recovered, 6*rate)''')
+    md("plot", "實線是校準後的讀數，虛線是假設與頻率成正比且通過參考點的猜測。兩線相交一次能否保證兩個模型都能換單位？",
+       "Solid shows the calibrated reading. Dashed is a guess proportional to frequency through the reference point. Does one intersection certify that both expressions work under unit conversion?",
+       "## 5　讀圖 · Read the plot")
+    code('plot-work','''fig, ax = plt.subplots(figsize=(7.4, 3.7), dpi=125, layout="constrained")
+freq = [j/20 for j in range(10, 86)]
+ax.plot(freq, [peak(f) for f in freq], color=ink, label="Balanced")
+ax.plot(freq, [6*f for f in freq], "--", color=accent, label="Linear guess")
+ax.plot(rate, peak(rate), "o", color=ink)
+ax.set(xlabel="Frequency (cycles per second)", ylabel="Peak force (N)")
+ax.legend(frameon=False, loc="upper left")
+plt.show()
+plt.close(fig)''')
+    md("exercise", "回到正式題。改寫輸入的量綱表，逐欄加入對應次方，再用另一組單位重新計算一次。",
+       "Return to the exercise. Rebuild the table of dimensions, add the weighted columns and recalculate in another unit system.",
+       "## 6　獨立練習 · Apply")
+    code('trial-work','''def drag_trial(radius, speed, viscosity, reference):
+    pass''')
+    fit_report(md, code, "G5-14.2-P-05", "14.2", "附上次方表、校準方法和改用另一種單位後的力。再說明量值怎樣轉成有方向的力。",
+               "Submit the exponent table, calibration method and converted force. Explain how to turn a magnitude into a directed force.")
+
+
+def pixelmatch(md, code):
+    md("intro", "兩段動畫的圖標等速橫越畫面。甲的寬度是 600 像素，速度是每秒 120 像素，播放率是每秒 30 格。乙的寬度是 900 像素。把每格移動距離除以畫面寬度，得到沒有單位的比例。",
+       "An icon crosses each screen at constant speed. Screen A is 600 pixels wide, with speed 120 pixels per second and 30 frames per second. Screen B is 900 pixels wide. Distance moved per frame divided by screen width gives a unit-free ratio.")
+    md("hook", "若每格移動的畫面比例相同，兩個圖標是否同時到達對面？",
+       "If each frame covers the same fraction of a screen, will the icons reach the far side together?",
+       "## 1　先預測 · Predict")
+    code('prediction','''my_prediction = ""''')
+    md("explore", "把乙的 fps 設為 15、30 或 60。先在甲用速度除以播放率，再除以寬度。看穿過一整幅畫面需要多少個格距。",
+       "Set fps for B to 15, 30 or 60. For A divide speed by frame rate and then by width. Count the frame intervals in a full crossing.",
+       "## 2　探索 · Explore")
+    code('inputs','''fps = 15
+if fps not in (15, 30, 60):
+    raise ValueError("使用建議數值。Try 15, 30, 60.")
+step_a = 120/30
+fraction = step_a/600
+print(step_a, fraction, 1/fraction)''')
+    md("theory", "給定比例 z、乙的寬度與播放率，反解速度。程式依次列出乙的速度、橫越秒數和格距數。兩端畫面都計入時，畫面數比格距數多一。",
+       "Use ratio z, width and frame rate to solve for speed in B. Read its speed, crossing time and number of frame intervals. Including both endpoints gives one more frame than intervals.",
+       "## 3　模型 · Model")
+    code('model','''speed_b = fraction*900*fps
+time_b = 900/speed_b
+intervals = fps*time_b
+print(speed_b, time_b, intervals)''')
+    md("proof", "寬度乘播放率的單位與速度一樣，因此三者可以配成無量綱比。把一格的分數加到足夠的格數，總和應是 1。若橫越時間也要一樣，還須配對哪個輸入？",
+       "Width times frame rate has the same unit as speed, giving a dimensionless ratio. Add the per-frame fraction over all intervals to get 1. If crossing times also have to match, which other input must agree?",
+       "## 4　簡證 · Justify")
+    code('check','''assert abs(intervals*fraction-1) < 1e-9
+assert abs(speed_b/fps/900-fraction) < 1e-9
+print(600/120, time_b, intervals+1)''')
+    md("plot", "實線和虛線分別是甲、乙的相對位置。到達右邊界後圖標停定。留意兩條線在某設定下會重疊。橫軸用的是秒。",
+       "Solid and dashed curves give relative position in A and B. Icons stop at the far edge. Look for a setting where both curves coincide. The horizontal coordinate is time in seconds.",
+       "## 5　讀圖 · Read the plot")
+    code('plot-work','''fig, ax = plt.subplots(figsize=(7.4, 3.7), dpi=125, layout="constrained")
+times = [j/10 for j in range(101)]
+ax.plot(times, [min(1, t/5) for t in times], color=ink, linewidth=3, label="A")
+ax.plot(times, [min(1, t/time_b) for t in times], "--", color=accent, label="B")
+ax.plot(time_b, 1, "o", color=accent)
+ax.set(xlabel="Elapsed time (s)", ylabel="Fraction of screen width", ylim=(-0.05, 1.1))
+ax.legend(frameon=False, loc="lower right")
+plt.show()
+plt.close(fig)''')
+    md("exercise", "回到正式題，先統一特徵長度的定義。按第一個比例反求輸入，再用第二個比例檢查。",
+       "Return to the exercise. Use one definition of characteristic length. Solve for an input from the first ratio, then check the second ratio.",
+       "## 6　獨立練習 · Apply")
+    code('trial-work','''def compare_ratios(reference, candidate, gravity):
+    pass''')
+    fit_report(md, code, "G5-14.2-P-07", "14.2", "交出兩個無量綱數的對照表。先說明何時可宣稱一項比例吻合，再說明尚未檢查的效果。",
+               "Submit a comparison table for both dimensionless numbers. Explain what a match of one ratio establishes and identify an effect still unchecked.")
+
+
+def bannerarea(md, code):
+    md("intro", "虛擬海報的寬 w 與高 h 用格數表示，容許小數。程式另有一個參照面積 A = 16 平方格。只知道高度隨寬度增大而下降，寬 2 格時高 8 格。現在還未規定海報必須填滿參照面積。",
+       "A virtual poster has width w and height h in grid units, allowing fractional dimensions. A reference area A is 16 square units. Height decreases with width and equals 8 when width is 2. There is no requirement yet to fill the reference area.")
+    md("hook", "兩個模型都符合單位、下降趨勢和一個觀測點，寬度加倍時是否必定預測同一高度？",
+       "Two models match the units, a decreasing trend and one observation. Must they predict the same height when width doubles?",
+       "## 1　先預測 · Predict")
+    code('prediction','''my_prediction = ""''')
+    md("explore", "把 width 設為 2、4 或 8。先算 A/w² 和觀測點的 h/w。程式先顯示校準點的兩個無量綱數，再列出所選寬度對應的 A/w²。",
+       "Set width to 2, 4 or 8. Form A/w² and the observed h/w. Read the two dimensionless numbers at calibration and then A/w² for the selected width.",
+       "## 2　探索 · Explore")
+    code('inputs','''width = 2
+if width not in (2, 4, 8):
+    raise ValueError("使用建議數值。Try 2, 4, 8.")
+area = 16
+x0 = area/2**2
+y0 = 8/2
+print(x0, y0, area/width**2)''')
+    md("theory", "令 x = A/w²。分別用 h/w = kx 及 h/w = kx²。兩種形式要各自估計 k。程式輸出寬度和兩個高度，最後一列輸出兩個面積。",
+       "Let x = A/w². Compare h/w = kx and h/w = kx². Estimate k separately for each. Read width and the two heights, then both areas on the last row.",
+       "## 3　模型 · Model")
+    code('model','''def predict(w, power):
+    k = y0/x0**power
+    return w*k*(area/w**2)**power
+a = predict(width, 1)
+b = predict(width, 2)
+print(width, a, b)
+print(width*a, width*b)''')
+    md("proof", "代回 w 後，第一種高度與 w 的一次方成反比，第二種則與三次方成反比。兩種都下降。現在另加要求 wh = A，再檢查哪一種對每個正寬度都成立。",
+       "After substitution the first height varies inversely with width and the second inversely with its cube. Both decrease. Now add the requirement wh = A. Which model meets it for every positive width?",
+       "## 4　簡證 · Justify")
+    code('check','''assert abs(predict(2, 1)-8) < 1e-9
+assert abs(predict(2, 2)-8) < 1e-9
+assert abs(width*a-area) < 1e-9
+print(width*a-area, width*b-area)''')
+    md("plot", "兩線在校準點重合。實線與圓點用第一式，虛線與空心方塊用第二式。比較兩種不同寬度的預測，找一個能清楚分辨兩條曲線的位置。",
+       "The curves meet at calibration. The solid curve with a dot uses the first form. The dashed curve with an open square uses the second. Compare predictions at different widths to find a useful test position.",
+       "## 5　讀圖 · Read the plot")
+    code('plot-work','''fig, ax = plt.subplots(figsize=(7.4, 3.7), dpi=125, layout="constrained")
+sizes = [j/40 for j in range(80, 321)]
+ax.plot(sizes, [predict(w, 1) for w in sizes], color=ink, label="Power 1")
+ax.plot(sizes, [predict(w, 2) for w in sizes], "--", color=accent, label="Power 2")
+ax.plot(width, a, "o", color=ink)
+ax.plot(width, b, "s", markersize=10, markerfacecolor="none", color=accent)
+ax.set(xlabel="Width (grid units)", ylabel="Height (grid units)", ylim=(-0.2, 8.8))
+ax.legend(frameon=False, loc="upper right")
+plt.show()
+plt.close(fig)''')
+    md("exercise", "回到正式題，重新建立無量綱量，提出兩個不同冪次。把另加的物理條件寫在量綱推導之後。",
+       "Return to the exercise. Build the new dimensionless groups and try two distinct powers. Record the additional physical condition separately after the dimensional argument.",
+       "## 6　獨立練習 · Apply")
+    code('trial-work','''def fit_rise_models(diameter, weight_per_volume, tension, reference):
+    pass''')
+    fit_report(md, code, "G5-14.2-P-12", "14.2", "交出同一個校準點下的兩條曲線及一項額外守恆或平衡條件。列出可能使該條件失效的改動。",
+               "Submit two curves using the same calibration point and a separate conservation or balance condition. Identify a change that could invalidate the condition.")
+
+
+def tileglow(md, code):
+    md("intro", "動畫的正方形邊長起初是 3 cm，每秒增長 2 cm。美術組計算新面積時，只把原面積加上新增邊長的平方。先畫草圖，標出原方形的位置。三次試算都是模擬。",
+       "An animated square starts with side 3 cm, growing by 2 cm each second. The art team adds the square of the increase in side length to the original area. Sketch the original square inside the new one. All three trials are simulations.")
+    md("hook", "每一項都用平方厘米，這個算法就一定正確嗎？先猜 2 秒時會差多少面積。",
+       "If both terms are in square centimetres, must the rule be correct? Predict the missing area after 2 seconds.",
+       "## 1　先預測 · Predict")
+    code('prediction','''my_prediction = ""''')
+    md("explore", "按 Shift + Enter 由上而下執行。依次把 seconds 改成 1、2、4，再由那格往下重跑。第一列輸出依次為新增邊長、總邊長，單位都是 cm。",
+       "Press Shift + Enter from top to bottom. Try 1, 2 and 4 for seconds, rerunning from that cell. The first output gives the increase in side length and the total side, both in cm.",
+       "## 2　探索 · Explore")
+    code('inputs','''seconds = 1
+if seconds not in (1, 2, 4):
+    raise ValueError("使用建議數值。Try 1, 2, 4.")
+side = 3
+gain = 2 * seconds
+total = side + gain
+print(gain, total)''')
+    md("theory", "符號 * 是乘法，**2 表示平方。先計整條邊的平方，再計兩個小方形的面積和。相減得到漏算面積。請對照草圖。",
+       "The symbol * means multiply, and **2 means square. Square the full side, then add the two small square areas. Subtract to find the omitted area. Compare with your sketch.",
+       "## 3　模型 · Model")
+    code('model','''full = total**2
+two = side**2 + gain**2
+gap = full - two
+print(full, two, gap)''')
+    md("proof", "兩個正方形放在對角，剩下兩塊同樣大小的長方形。每塊一邊長 3 cm，另一邊是新增長度。assert 要求等式成立，若核對失敗便會停下。",
+       "Place the squares in opposite corners. Two equal rectangles remain, each 3 cm by the added length. The assert line stops the run if its equality fails.",
+       "## 4　簡證 · Justify")
+    code('check','''rectangles = 2 * side * gain
+assert rectangles == gap
+print(rectangles)''')
+    md("plot", "方點虛線代表只計兩個方形，實線代表完整面積。看選定秒數的直線段，為甚麼漏算面積隨時間等速增加，完整面積卻不是？",
+       "The dashed line with squares counts just the two squares. The solid curve gives the full area. Inspect the vertical segment at your time. Why does the omitted area grow at a steady rate while the full area does not?",
+       "## 5　讀圖 · Read the plot")
+    code('plot-work','''fig, ax = plt.subplots(figsize=(7.4, 3.7), dpi=125, layout="constrained")
+times = [j / 10 for j in range(41)]
+ax.plot(times, [(side + 2*t)**2 for t in times], color=ink, label="Whole square")
+ax.plot(times, [side**2 + (2*t)**2 for t in times], "--s", markevery=5, color=accent, label="Two squares")
+ax.plot([seconds, seconds], [two, full], "o-", color="#313D49", label="Omitted area")
+ax.set(xlabel="Elapsed time (s)", ylabel="Area (cm²)")
+ax.legend(frameon=False, loc="upper left")
+plt.show()
+plt.close(fig)''')
+    md("exercise", "回到獨立題，先逐項列單位，再用一筆觀察檢查仍合格的公式。寫一個函數讀入秒數和自訂參數，回傳你的預測。",
+       "Return to the independent task. List the units of each term and use an observation to test surviving formulas. Make a function accepting time and your parameters and returning your prediction.",
+       "## 6　獨立練習 · Apply")
+    code('trial-work','''def predict_height(t, initial_height, speed, acceleration):
+    pass''')
+    fit_report(md, code, "G5-14.1-P-01", "14.1", "交一張含單位的比較表，寫出一個單靠量綱無法排除的錯誤及其檢查方法。",
+               "Submit a comparison table with units and one error that dimensions alone cannot exclude. Describe a test for it.")
+
+
+def softkey(md, code):
+    md("intro", "虛構遊戲把按鍵壓入深度的平方乘以常量，得到回彈力大小。深度 2 cm 時，力是 0.8 N。畫面改用米標示深度，力仍用牛頓。同一按鍵不應因改單位而變硬。",
+       "A game simulates button force as a constant times the square of the press depth. At 2 cm the force is 0.8 N. Change the depth display to metres, keeping force in newtons. A unit switch should not change the feel.")
+    md("hook", "壓入同一深度，若數字從厘米改成米而力不變，常量的數字會變大還是變小？",
+       "At the same depth, switching from centimetres to metres must preserve force. Does the numerical constant grow or shrink?",
+       "## 1　先預測 · Predict")
+    code('prediction','''my_prediction = ""''')
+    md("explore", "用 Shift + Enter 向下執行。依次選 depth_cm 為 1、3、5。斜線 / 表示除法。先把厘米除以 100 得米，再記下同一深度的兩個數字。",
+       "Run from the top with Shift + Enter. Try 1, 3 and 5 for depth_cm. A slash / means division. Divide centimetres by 100 for metres and note the two readings of one depth.",
+       "## 2　探索 · Explore")
+    code('inputs','''depth_cm = 1
+if depth_cm not in (1, 3, 5):
+    raise ValueError("使用建議數值。Try 1, 3, 5.")
+depth_m = depth_cm / 100
+print(depth_cm, depth_m)''')
+    md("theory", "把校準力除以校準深度的平方，分別求出 N/cm² 和 N/m² 的常量。**2 是平方。輸出前兩項是常量，後兩項是按兩種寫法算出的牛頓數。",
+       "Divide calibration force by squared calibration depth to find constants in N/cm² and N/m². The notation **2 means square. The first two outputs are the constants. The last two are forces in newtons.",
+       "## 3　模型 · Model")
+    code('model','''k_cm = 0.8 / 2**2
+k_m = 0.8 / (2/100)**2
+force_cm = k_cm * depth_cm**2
+force_m = k_m * depth_m**2
+print(k_cm, k_m, force_cm, force_m)''')
+    md("proof", "米的數字是厘米的百分之一，平方後只餘萬分之一。力固定時，常量數字必須反向補償。abs 取絕對值，assert 會檢查電腦的微小捨入誤差是否夠小。",
+       "Depth in metres is one hundredth as large numerically. Squaring gives one ten-thousandth, so the coefficient must compensate. The function abs gives magnitude. The assert line checks that rounding discrepancies are small.",
+       "## 4　簡證 · Justify")
+    code('check','''wrong = k_cm * depth_m**2
+ratio = force_m / wrong
+assert abs(force_cm - force_m) < 0.000001
+assert abs(ratio - 100**2) < 0.000001
+print(wrong, ratio)''')
+    md("plot", "實線用厘米制計算，空心點用米制計算，橫軸統一為厘米。虛線把原常量配上米。為甚麼虛線幾乎貼着橫軸？",
+       "The solid curve uses centimetres and the open markers use metres. Their common horizontal axis uses centimetres. The dashed curve reuses the old constant with metres. Why is it so close to the horizontal axis?",
+       "## 5　讀圖 · Read the plot")
+    code('plot-work','''fig, ax = plt.subplots(figsize=(7.4, 3.7), dpi=125, layout="constrained")
+cm = [j/10 for j in range(51)]
+ax.plot(cm, [k_cm*x**2 for x in cm], color=ink, label="cm model")
+ax.plot(cm, [k_m*(x/100)**2 for x in cm], "o", markerfacecolor="none", markevery=5, color=accent, label="m model")
+ax.plot(cm, [k_cm*(x/100)**2 for x in cm], "--", color="#4D555E", label="Unconverted constant")
+ax.axvline(depth_cm, ls=":", color=accent)
+ax.set(xlabel="Press depth (cm)", ylabel="Restoring force (N)")
+ax.legend(frameon=False, loc="upper left")
+plt.show()
+plt.close(fig)''')
+    md("exercise", "回到星圖題。先移項，再為每種基本單位列出換算因子和指數。自訂一個距離，讓同一個函數在兩套單位下各跑一次。",
+       "Return to the star-map task. Isolate the constant, then list each base conversion factor and exponent. Choose a separation and run one function under both conventions.",
+       "## 6　獨立練習 · Apply")
+    code('trial-work','''def recover_constant(force, mass_one, mass_two, gap):
+    pass''')
+    fit_report(md, code, "G5-14.1-P-03", "14.1", "交一組雙單位測試和一行顯示錯誤換算後果的輸出，註明每欄的單位。",
+               "Provide one cross-unit test and an output line showing the effect of a bad conversion. Label every column with units.")
+
+
+def bannerdrag(md, code):
+    md("intro", "遊戲中固定一塊 0.8 m² 的橫額，空氣密度為 1.25 kg/m³。作者猜測力等於密度乘面積乘風速平方，再乘一個純數。用 2 m/s 對應 3 N 校準。另備風速 3、4、6 m/s 的獨立模擬讀數 7、14、35 N。",
+       "A game holds a banner of area 0.8 m² in air of density 1.25 kg/m³. Its author proposes force equal to density times area times speed squared, multiplied by a pure number. Calibrate at 2 m/s and 3 N. Independent simulated checks at 3, 4 and 6 m/s give 7, 14 and 35 N.")
+    md("hook", "風速由 2 變到 4 m/s，若比例不變，力會如何變？先猜這個模型在哪一個速度最容易失準。",
+       "How should the force change from 2 to 4 m/s if the coefficient stays fixed? Predict which speed is most likely to expose a mismatch.",
+       "## 1　先預測 · Predict")
+    code('prediction','''my_prediction = ""''')
+    md("explore", "逐格按 Shift + Enter。Python 清單用方括號包住，位置由 0 開始。把 trial 改成 0、1、2 各試一次，確認風速和讀數仍配對。",
+       "Press Shift + Enter cell by cell. Python lists use square brackets and positions start at 0. Try trial equal to 0, 1 and 2, checking that each speed stays paired with its reading.",
+       "## 2　探索 · Explore")
+    code('inputs','''trial = 0
+if trial not in (0, 1, 2):
+    raise ValueError("使用建議數值。Try 0, 1, 2.")
+speeds = [3, 4, 6]
+records = [7, 14, 35]
+wind = speeds[trial]
+reading = records[trial]
+print(wind, reading)''')
+    md("theory", "把校準力除以三個已知因子的乘積，求比例係數。先凍結係數，再預測選中的風速。輸出依次為係數、預測力和相對誤差百分數。",
+       "Divide the calibration force by the product of the three known factors to obtain the coefficient. Freeze it before predicting the chosen speed. Output gives coefficient, predicted force and percentage error.",
+       "## 3　模型 · Model")
+    code('model','''density = 1.25
+area = 0.8
+factor = 3 / (density * area * 2**2)
+predicted = factor * density * area * wind**2
+percent = 100 * abs(predicted - reading) / reading
+print(factor, predicted, percent)''')
+    md("proof", "密度乘面積為 kg/m，乘風速平方後便是 kg·m/s²，即牛頓。固定其他量，兩個力的比就是風速比的平方。用另一種算法核對。相對誤差不超過 10% 才算通過，1 表示通過。",
+       "Density times area has units kg/m. Multiplying by squared speed gives kg·m/s², a newton. With other inputs fixed, the force ratio equals the square of the speed ratio. Check by this second route. A result of 1 indicates a pass within 10% relative error.",
+       "## 4　簡證 · Justify")
+    code('check','''other = 3 * (wind/2)**2
+assert abs(other - predicted) < 0.000001
+passes = int(percent <= 10)
+print(other, passes)''')
+    md("plot", "空心點是獨立讀數，三角形是這次選中的預測。把偏差除以讀數再比較，不要只看兩點相距多少。",
+       "Open circles are independent readings. The triangle marks the selected prediction. Divide the discrepancy by the reading before comparing cases.",
+       "## 5　讀圖 · Read the plot")
+    code('plot-work','''fig, ax = plt.subplots(figsize=(7.4, 3.7), dpi=125, layout="constrained")
+grid = [j/10 for j in range(20,61)]
+ax.plot(grid, [factor*density*area*x**2 for x in grid], color=ink, label="Fixed scale")
+ax.plot([2], [3], "s", color=ink, label="Calibration")
+ax.plot(speeds, records, "o", ms=8, color=accent, markerfacecolor="none", label="Check records")
+ax.plot([wind], [predicted], "^", ms=7, color="#303D4C", label="Prediction")
+ax.set(xlabel="Simulated wind speed (m/s)", ylabel="Force (N)")
+ax.legend(frameon=False, loc="upper left")
+plt.show()
+plt.close(fig)''')
+    md("exercise", "轉到小珠題，先由指定變量重新推導力的尺度。把校準及核對分成兩步，寫函數比較預測與新讀數。",
+       "Switch to the bead task and derive the force scale from its own variables. Separate calibration from checking, then write a function comparing a prediction with a fresh reading.",
+       "## 6　獨立練習 · Apply")
+    code('trial-work','''def compare_force(prediction, measurement, tolerance):
+    pass''')
+    fit_report(md, code, "G5-14.1-P-08", "14.1", "交一張校準與核對分開的圖，附誤差比例和一項未變動而可能影響結果的量。",
+               "Submit a graph separating calibration from checking. Include relative errors and one fixed input that could influence the result.")
+
+
+def borderarea(md, code):
+    md("intro", "原來的正方形海報邊長 60 厘米，四邊各留 6 厘米闊的空白。新海報可保持邊距的厘米數，或讓邊距與海報同比增長。兩種做法在原來尺寸完全一樣。",
+       "An original square poster has a 60 cm side and a 6 cm margin along each edge. On resizing, keep the margin in centimetres or scale it with the side. Both rules agree at the original size.")
+    md("hook", "邊長加倍後，中間可印刷面積一定變成四倍嗎？先分別預測兩種做法。",
+       "If the side doubles, must the printable area quadruple? Predict for each rule.",
+       "## 1　先預測 · Predict")
+    code('prediction','''my_prediction = ""''')
+    md("explore", "依次試 side = 60、90、120。先看兩種邊距各佔邊長多少，再看面積。",
+       "Try side = 60, 90 and 120. Compare the margin fractions before comparing areas.",
+       "## 2　探索 · Explore")
+    code('inputs','''side = 60
+if side not in (60, 90, 120):
+    raise ValueError("使用建議數值。Try 60, 90, 120.")
+margin = 6
+ratio = margin / 60
+print(margin / side, ratio)''')
+    md("theory", "令 x 是邊距除以邊長。兩邊都要留白，所以可印邊長佔 1−2x。面積比例是這個數的平方。",
+       "Let x be margin divided by side. Allowing space at both ends leaves a printable fraction 1−2x along an edge. Square that fraction for area.",
+       "## 3　模型 · Model")
+    code('model','''def fraction(x):
+    return (1 - 2*x)**2
+fixed = fraction(margin / side)
+scaled = fraction(ratio)
+area_a = side**2 * fixed
+area_b = side**2 * scaled
+print(fixed, scaled, area_a, area_b)''')
+    md("proof", "若邊距和邊長同乘正數，x 不變。若只放大邊長，x 變小，所以有效面積比例會增加。用直接計邊長的方式再驗一次。",
+       "Scaling margin and side by one positive factor leaves x fixed. Enlarging only the side reduces x and raises the printable fraction. Check by measuring the inner side directly.",
+       "## 4　簡證 · Justify")
+    code('check','''assert abs(area_a - (side-2*margin)**2) < 1e-8
+assert abs(area_b - (side-2*ratio*side)**2) < 1e-8
+assert fixed >= scaled
+print(area_a - area_b)''')
+    md("plot", "圓點表示固定邊距，叉號表示固定比例。先找兩條線相遇的位置，再比較同一邊長下的高度差。",
+       "Circles mark fixed margins and crosses fixed proportions. Locate the meeting point, then compare the heights at a common side length.",
+       "## 5　讀圖 · Read the plot")
+    code('plot-work','''fig, ax = plt.subplots(figsize=(7.4, 3.7), dpi=125, layout="constrained")
+grid = list(range(48, 133))
+ax.plot(grid, [fraction(margin/s) for s in grid], color=ink, label="Fixed margin")
+ax.plot(grid, [fraction(ratio) for s in grid], "--", color=accent, label="Scaled margin")
+ax.plot(side, fixed, "o", color=ink, markersize=10, fillstyle="none")
+ax.plot(side, scaled, "x", color=accent)
+ax.set(xlabel="Poster side (cm)", ylabel="Printable fraction", ylim=(0.53, 0.88))
+ax.legend(frameon=False, loc="upper left")
+plt.show()
+plt.close(fig)''')
+    md("exercise", "回到光帶實驗，先圈出要固定的各個比例。只要有一個改變，原曲線還適用嗎？",
+       "In the light trail task identify the ratios to hold fixed. Can the original curve transfer if one changes?",
+       "## 6　獨立練習 · Apply")
+    code('trial-work','''def compare_exposures(length, offset, speed, exposure, interval):
+    pass''')
+    fit_report(md, code, "G5-14.4-P-02", "14.4", "列出舊、新設定的無量綱比例、擬合差異及有單位的預測，另寫一項不能轉用的條件。",
+               "List old and new dimensionless ratios, fit differences and predictions with units. Give one condition preventing transfer.")
+
+
+def dimbulb(md, code):
+    md("intro", "展品的模擬亮度讀數從零開始，每秒補足當時差距的一半。沒有濾片時最終亮度為 100，有濾片時降低一部分。校準程序每秒讀一次，首次達到或超過 60 即停止。",
+       "A simulated brightness reading starts at zero and closes half the remaining gap each second. Its eventual level is 100 without a filter and falls by a fraction with a filter. A calibration routine samples once a second and stops at the first reading of at least 60.")
+    md("hook", "最終亮度降低 15% 後，等待秒數也會增加 15% 嗎？試先用指頭數出幾個讀數。",
+       "If the eventual level falls by 15%, will waiting time rise by 15%? Count the first few readings by hand.",
+       "## 1　先預測 · Predict")
+    code('prediction','''my_prediction = ""''')
+    md("explore", "把 loss 依次設為 0、0.15、0.35，觀察最終亮度和首秒讀數。",
+       "Set loss to 0, 0.15 and 0.35 in turn. Compare final levels and first readings.",
+       "## 2　探索 · Explore")
+    code('inputs','''loss = 0
+if loss not in (0, 0.15, 0.35):
+    raise ValueError("使用建議數值。Try 0, 0.15, 0.35.")
+limit = 100 * (1-loss)
+target = 60
+print(limit, limit/2)''')
+    md("theory", "每次用舊讀數加上差距的一半。把讀數存入列表，搜尋首次超過或等於門檻的時間。",
+       "Add half the gap to the old reading. Save each result in a list and find the first time at or above the threshold.",
+       "## 3　模型 · Model")
+    code('model','''def history(top):
+    readings = [0]
+    for n in range(8):
+        old = readings[-1]
+        readings.append(old + (top-old)/2)
+    return readings
+def first_hit(readings):
+    for n, value in enumerate(readings):
+        if value >= target:
+            return n
+base = history(100)
+observed = history(limit)
+early = first_hit(base)
+late = first_hit(observed)
+print(early, late, observed[late])''')
+    md("proof", "每次更新後，剩餘差距變成原來的一半。從零開始，經 n 秒後差距佔最終亮度的 2⁻ⁿ。逐次比對這個分數。",
+       "Each update halves the remaining gap. Starting at zero, the gap after n seconds is 2⁻ⁿ of the eventual level. Check this fraction after every update.",
+       "## 4　簡證 · Justify")
+    code('check','''for n, value in enumerate(observed):
+    assert abs((limit - value)/limit - 0.5**n) < 1e-10
+assert observed[late-1] < target <= observed[late]
+print(late-early, (late-early)/early)''')
+    md("plot", "實線各點是經濾片的讀數，虛線是無濾片讀數，橫線為門檻。以整秒讀數判定首次通過，線段只協助追蹤。",
+       "Solid markers track filtered readings. Dashes trace unfiltered readings. The horizontal line is the threshold. Use whole-second readings to judge passage, with connecting segments only as guides.",
+       "## 5　讀圖 · Read the plot")
+    code('plot-work','''fig, ax = plt.subplots(figsize=(7.4, 3.7), dpi=125, layout="constrained")
+grid = list(range(9))
+ax.plot(grid, observed, "o-", color=ink, label="With filter")
+ax.plot(grid, base, "--", color=accent, label="Without filter")
+ax.axhline(target, color="0.35", linestyle=":", label="Threshold")
+ax.plot(late, observed[late], "s", markersize=11, fillstyle="none", color=ink)
+ax.set(xlabel="Sample time (s)", ylabel="Brightness units", ylim=(-4, 110))
+ax.legend(frameon=False, loc="lower right")
+plt.show()
+plt.close(fig)''')
+    md("exercise", "再研究小珠的下降模型。決定你要比較某時刻的讀數，還是到指定位置的時間。這兩種誤差可否直接互換？",
+       "Now examine the bead model. Will you compare readings at one time or times to reach a given position? Can you interchange those errors directly?",
+       "## 6　獨立練習 · Apply")
+    code('trial-work','''def compare_travel_times(mass, fluid_density, distance):
+    pass''')
+    fit_report(md, code, "G5-14.4-P-06", "14.4", "寫出兩個時間及相對誤差，標明用誰作分母，列明判斷忽略某種影響的準則。",
+               "Report two times and a relative error. State the denominator and the criterion for ignoring an effect.")
+
+
+def linkrace(md, code):
+    md("intro", "校刊社在模擬平台傳送檔案。一般通道沒有準備時間，5 MB 花 15 秒。高速通道有固定準備時間，2 MB 花 22 秒，8 MB 花 28 秒。假定時間隨檔案大小呈直線關係，兩通道可同時發送。",
+       "The school magazine transfers files on a simulator. The standard link has no setup and takes 15 seconds for 5 MB. The fast link has a fixed setup and takes 22 seconds for 2 MB or 28 seconds for 8 MB. Assume linear times and allow simultaneous starts.")
+    md("hook", "每 MB 傳得更快，就一定先完成嗎？在哪一種檔案大小下你最有把握作出選擇？",
+       "Does faster transfer per MB ensure earlier completion? For what file size are you most confident about the choice?",
+       "## 1　先預測 · Predict")
+    code('prediction','''my_prediction = ""''')
+    md("explore", "把 volume 分別設為 5、10、15 MB。用兩個高速通道的讀數相減，看看可以先消去哪個未知量。",
+       "Try volume of 5, 10 and 15 MB. Subtract the two fast-link readings. Which unknown is eliminated?",
+       "## 2　探索 · Explore")
+    code('inputs','''volume = 5
+if volume not in (5, 10, 15):
+    raise ValueError("使用建議數值。Try 5, 10, 15.")
+normal_rate = 15/5
+time_gap = 28-22
+size_gap = 8-2
+print(normal_rate, time_gap, size_gap)''')
+    md("theory", "把時間差除以檔案大小差得到斜率，再用一個讀數反推準備時間。兩個預測中較小的一個代表首個完整檔案到達的時刻。",
+       "Divide the time change by the size change to get a slope. Recover setup from one reading. The smaller predicted time gives the first complete arrival.",
+       "## 3　模型 · Model")
+    code('model','''fast_rate = time_gap/size_gap
+setup = 22 - fast_rate*2
+def normal(x):
+    return normal_rate*x
+def express(x):
+    return setup + fast_rate*x
+winner = min(normal(volume), express(volume))
+print(fast_rate, setup, normal(volume), express(volume), winner)''')
+    md("proof", "兩條直線相交時，累積節省的時間恰好抵銷準備時間。把交點代入兩條直線，並重算三個原始讀數。",
+       "Where the lines meet, accumulated savings match setup time. Substitute the intersection in both lines and reconstruct all three original readings.",
+       "## 4　簡證 · Justify")
+    code('check','''tie = setup / (normal_rate - fast_rate)
+assert normal(tie) == express(tie)
+assert express(2) == 22 and express(8) == 28
+assert normal(5) == 15
+print(tie, winner-normal(volume))''')
+    md("plot", "粗線追蹤最早到達時間，圓點標示本次檔案。觀察交點左右是哪條直線較低。",
+       "The thick path traces first arrival. A circle marks the chosen file. Which line lies lower on each side of the crossing?",
+       "## 5　讀圖 · Read the plot")
+    code('plot-work','''fig, ax = plt.subplots(figsize=(7.4, 3.7), dpi=125, layout="constrained")
+grid = [j/5 for j in range(101)]
+ax.plot(grid, [min(normal(x), express(x)) for x in grid], linewidth=6, alpha=0.32, color=ink, label="First arrival")
+ax.plot(grid, [normal(x) for x in grid], color=ink, label="Standard")
+ax.plot(grid, [express(x) for x in grid], "--", color=accent, label="Fast")
+ax.plot(volume, winner, "o", fillstyle="none", markersize=10, color=ink)
+ax.set(xlabel="File size (MB)", ylabel="Completion time (s)")
+ax.legend(frameon=False, loc="upper left")
+plt.show()
+plt.close(fig)''')
+    md("exercise", "現在分析回聲展品。先確定每條路徑是否可行，再比較各時間。在最早到達時刻相同的區域內，如何設計能分辨兩個模型的測試？",
+       "Now consider the echo exhibit. Check the feasibility of each route before comparing times. Where first arrivals coincide, how could you design a test that distinguishes the models?",
+       "## 6　獨立練習 · Apply")
+    code('trial-work','''def compare_first_times(distance, direct_model, alternate_model):
+    pass''')
+    fit_report(md, code, "G5-14.4-J-01", "14.4", "把兩模型在留出位置的預測、觀測時間及各自殘差列成表。說明一種延遲會怎樣影響結論。",
+               "Tabulate held-out predictions, observed times and residuals for both models. Explain how one delay could affect the conclusion.")
+
+
 LABS = {
+    "G5-14.4-P-02": ("5.1", "海報放大後留下多少空位？", "How much space remains on an enlarged poster?", borderarea),
+    "G5-14.4-P-06": ("5.1", "濾片會令校準等多久？", "How long will a filter delay calibration?", dimbulb),
+    "G5-14.4-J-01": ("5.1", "校刊檔案何時改用高速通道？", "When should the magazine use the faster link?", linkrace),
+    "G5-14.1-P-01": ("2.1", "發光方格少了哪一塊？", "Which part of a glowing square is missing?", tileglow),
+    "G5-14.1-P-03": ("2.1", "按鍵的常量會變嗎？", "Does a button constant change?", softkey),
+    "G5-14.1-P-08": ("2.1", "橫額的風力比例 · 模擬試驗", "Testing a simulated banner force", bannerdrag),
+    "G5-14.2-P-01": ("5.1", "升降動畫少了哪個量？", "What is missing from the lift clock?", liftclock),
+    "G5-14.2-P-05": ("5.1", "脈動圖標的力讀數", "Force on a pulsing icon", pulseforce),
+    "G5-14.2-P-07": ("5.1", "兩個畫面的節奏", "Matching two displays", pixelmatch),
+    "G5-14.2-P-12": ("5.1", "哪條曲線能保持版面面積？", "Which curve preserves layout area?", bannerarea),
+    "G5-14.5-P-01": ("5.1", "顏料帶會散開嗎？", "How fast does a dye stripe spread?", colourstrip),
+    "G5-14.5-P-03": ("5.1", "展板上的力", "Force on a display panel", meshload),
+    "G5-14.5-P-04": ("5.1", "一樣闊的兩個水槽", "Two troughs of equal width", rimshape),
+    "G5-14.3-P-01": ("10.5", "彈簧鐘的讀數能否重疊？", "Can spring clocks share one curve?", springclock),
+    "G5-14.3-P-02": ("10.5", "模型小車滑行試驗", "Matched glider runs", coastmatch),
+    "G5-14.3-P-03": ("10.5", "弧長可以代替投影嗎？", "Arc or projection?", arcshadow),
     "G5-13.2-P-03": ("5.4", "兩條軸都向上，斜走呢？", "Up along both axes. What about a diagonal?", saddlecuts),
     "G5-13.2-P-04": ("5.4", "聚光燈照得到哪裏？", "Where can the spotlight reach?", edgetest),
     "G5-13.2-P-10": ("5.4", "前四次都吻合，下一次呢？", "Four perfect readings. What comes next?", fitcompare),

@@ -13,6 +13,7 @@ const cooperation=['11.4','11.5'].includes(Astro.props.id)
 const {id,l,all,taskNames}=Astro.props
 const demo=diagrams[id]
 const optima=({'5.3':'batch','5.4':'descent','5.5':'budget','12.3':'stock'})[id]
+const scaleView=({'2.1':'units','5.1':'balance','10.5':'swing'})[id]
 const tactics=['11.1','11.4'].includes(id)
 const choice=['7.1','11.1','11.2'].includes(id)
 const menu=[['引入','Ask'],['探索','Explore'],['理論','Theory'],['證明','Proof'],['例題','Example'],['練習','Practice']]
@@ -86,6 +87,7 @@ all.slice(l.concepts.length,2*l.concepts.length+1).forEach(t=>question(t,5))
     <button id="play" aria-pressed="false">▶ 演示 · Play</button>
     <input id="timeline" type="range" min="0" max="3" step=".01" value="0" aria-label="圖解進度 · Diagram position"/>
     <button id="rewind" aria-label="由頭重播 · Replay from start" title="重播 · Replay">↺</button>
+    {scaleView&&<a class="draw-model" data-classroom="scale" href={url('core/scale.html')+'?scene='+scaleView} target="_blank" rel="noopener">尺度 · Scale ↗</a>}
     {optima&&<a class="draw-model" data-classroom="optima" href={url('core/optima.html')+'?scene='+optima} target="_blank" rel="noopener">最優化 · Optima ↗</a>}
     {id==='10.5'&&<a class="draw-model" data-classroom="phase" href={url('core/phase.html')} target="_blank" rel="noopener">相圖 · Phase ↗</a>}
     {id==='10.5'&&<a class="draw-model" data-classroom="steps" href={url('core/steps.html')} target="_blank" rel="noopener">步長 · Steps ↗</a>}

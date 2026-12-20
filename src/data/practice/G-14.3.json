@@ -1,0 +1,72 @@
+[
+  {
+    "id": "G5-14.3-P-01",
+    "parent": null,
+    "unit": "10.5",
+    "type": "open",
+    "prompt": [
+      "科學館的模擬擺球質量為 $m$，擺長為 $r$，重力加速度取 $g=10$。全部用 SI 單位。由靜止、偏角 $0.15$ 弧度放手。切向阻力與運動相反，大小為 $k v^2$，$v$ 是速率。把周期 $T$ 定義為放手後至下一次同側最大偏角的時間。只討論能完成一次往返的情況。預測一組縮放後的實驗，再以兩個模型檢驗。",
+      "A museum simulates a pendulum with mass $m$, length $r$ and gravitational acceleration $g=10$ in SI units. It starts from rest at $0.15$ radians. Tangential drag opposes motion with magnitude $k v^2$ at speed $v$. Define $T$ as the time to the next maximum on the release side. Consider runs completing a full return. Predict a scaled experiment and test two models."
+    ],
+    "hint": [
+      "把質量、長度和時間各寫一欄。先列單位，再想怎樣把不同長度的計時畫在同一張圖上。",
+      "Make columns for mass, length and time. Write the units before deciding how to compare times across lengths."
+    ]
+  },
+  {
+    "id": "G5-14.3-P-01-a",
+    "parent": "G5-14.3-P-01",
+    "unit": "10.5",
+    "type": "open",
+    "prompt": [
+      "從力的量綱推導 $k$ 的單位。用 $r,g,m$ 消去單位，將 $T$ 寫成時間尺度乘上一個未知函數。說明初角的位置，以及還有多少個獨立的無量綱群。",
+      "Infer the units of $k$ from force. Use $r,g,m$ to remove units and express $T$ as a time scale times an unknown function. Explain how the initial angle enters and count the independent dimensionless groups."
+    ],
+    "hint": [
+      "先假想阻力係數加倍，哪個用來描述幾何的量不應改變單位？",
+      "Imagine doubling the drag coefficient. Which geometric quantity should keep its units?"
+    ]
+  },
+  {
+    "id": "G5-14.3-P-01-b",
+    "parent": "G5-14.3-P-01",
+    "unit": "10.5",
+    "type": "open",
+    "prompt": [
+      "固定 $k=0.024$。以 $r=0.25,1,2.25$ 米和首個質量 $0.05$ 公斤設計一組相似試驗，再只改中間一組的質量至 $0.05$ 公斤。四次模擬的首圈時間依次為 $1.00,1.99,2.99,2.05$ 秒，每個讀數誤差最多 $0.01$ 秒。比較忽略阻力和保留阻力兩種預測。下一次應改甚麼？",
+      "Fix $k=0.024$. Design a matched set at lengths $r=0.25,1,2.25$ metres starting with mass $0.05$ kg. Repeat the middle length with just its mass changed to $0.05$ kg. Synthetic first returns are $1.00,1.99,2.99,2.05$ seconds with absolute errors at most $0.01$ seconds. Compare predictions with and without drag. What would you vary next?"
+    ],
+    "hint": [
+      "同一真值能否落在數個測量區間內？",
+      "Could one true value lie inside several measurement intervals?"
+    ]
+  },
+  {
+    "id": "G5-14.3-P-02",
+    "parent": null,
+    "unit": "10.5",
+    "type": "practice",
+    "prompt": [
+      "展品的初角與重力不變，長度改為原來的 $4$ 倍。無阻力、阻力大小為 $bv$、阻力大小為 $kv^2$ 三個模型各自使用固定的非零阻力係數或無阻力。若要靠相似性得到首圈時間加倍，各模型怎樣安排質量？用一次質量加倍的測試說明能否分辨模型。",
+      "Hold release angle and gravity fixed and multiply length by $4$. Compare zero drag, drag magnitude $bv$ and drag magnitude $kv^2$ with fixed nonzero coefficients where used. For each model choose mass to guarantee twice the first-return time by similarity. Can one test doubling the mass distinguish the models?"
+    ],
+    "hint": [
+      "在三種設定分別列出必須保持的比值。",
+      "List what must remain fixed in each setting."
+    ]
+  },
+  {
+    "id": "G5-14.3-P-03",
+    "parent": null,
+    "unit": "10.5",
+    "type": "practice",
+    "prompt": [
+      "模擬擺長 $0.9$ 米，$g=10$，放手時偏角 $0.1$ 弧度且初速為零。由切向加速度列無阻力方程，以小角度近似預測周期。說明常數怎樣補充量綱模型，再用原來的正弦方程檢查近似，另試較大初角。",
+      "Simulate length $0.9$ m and $g=10$ with release angle $0.1$ radians and zero speed. Use tangential acceleration to derive the frictionless equation and estimate the period at small angles. Explain how the constant supplements dimensional analysis. Check the approximation against the sine equation and try a larger angle."
+    ],
+    "hint": [
+      "找一個二次求導後會變成自己負倍數的函數，仔細看返回的方向。",
+      "Find a function whose second derivative is a negative multiple of itself and check the return direction."
+    ]
+  }
+]

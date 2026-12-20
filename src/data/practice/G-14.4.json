@@ -1,0 +1,310 @@
+[
+  {
+    "id": "G5-14.4-P-01",
+    "parent": null,
+    "unit": "5.1",
+    "type": "practice",
+    "prompt": [
+      "美術社模擬製作邊長 $s$ 的立方體。兩種工藝各用原料質量 $m$，以長度、質量為基本量。只用下列各款列明的輸入推導冪律，判斷邊長放大一倍時，原料用量如何變化。",
+      "An art club simulates making cubes of side $s$. Each process uses material of mass $m$. Take length and mass as base dimensions. Derive a power law using only the inputs for each process. What changes when the side doubles?"
+    ],
+    "hint": [
+      "把未知冪次先留成字母，再看質量能否消去。",
+      "Keep exponents symbolic, then see whether mass cancels."
+    ]
+  },
+  {
+    "id": "G5-14.4-P-01-a",
+    "parent": "G5-14.4-P-01",
+    "unit": "5.1",
+    "type": "practice",
+    "prompt": [
+      "甲款由密度 $\\rho$ 的均勻材料實心填滿。從 $m,\\rho$ 建立模型，再用體積公式核對。",
+      "Process A fills the cube with uniform material of density $\\rho$. Model the side from $m,\\rho$ and check with the volume formula."
+    ],
+    "hint": [
+      "寫出每立方米多少千克的量綱。",
+      "Express kilograms per cubic metre in base dimensions."
+    ]
+  },
+  {
+    "id": "G5-14.4-P-01-b",
+    "parent": "G5-14.4-P-01",
+    "unit": "5.1",
+    "type": "practice",
+    "prompt": [
+      "乙款模擬海綿內的染料。從底向上量高度 $z$，單位體積染料質量為 $kz$，其中 $k>0$。只按染料計 $m$。由 $m,k$ 推導尺度，再把上下等厚的對稱薄層配成一對求常數。",
+      "Process B simulates dye in foam. At height $z$ above the base the mass of dye per volume is $kz$ with $k>0$. Count only dye in $m$. Derive the scale from $m,k$, then pair symmetric layers of equal thickness to get the factor."
+    ],
+    "hint": [
+      "比較兩層中心高度的和與整個邊長。",
+      "Compare the sum of the two central heights with the side length."
+    ]
+  },
+  {
+    "id": "G5-14.4-P-02",
+    "parent": null,
+    "unit": "5.1",
+    "type": "open",
+    "prompt": [
+      "校慶在螢幕模擬光帶。有效面積 $A$、標尺長 $L$、位移 $s$、掃描速率 $v$、曝光時間 $T$、取樣間隔 $\\delta$ 共六個量，位移可為零，其餘輸入為正。以標尺及曝光時間去掉單位，分析資料，再預測新設計。",
+      "A festival display simulates light trails with six quantities. They are effective area $A$, scale length $L$, offset $s$, scan speed $v$, exposure $T$ and sampling interval $\\delta$. Offset can be zero and the other inputs are positive. Use the scale and exposure to remove units, analyse the data and predict a new design."
+    ],
+    "hint": [
+      "先找能改變的比值，再問哪些要保持固定。",
+      "Identify the ratios that can change, then decide which to hold fixed."
+    ]
+  },
+  {
+    "id": "G5-14.4-P-02-a",
+    "parent": "G5-14.4-P-02",
+    "unit": "5.1",
+    "type": "open",
+    "prompt": [
+      "構造四個獨立的無量綱群。解釋改用厘米、毫秒會否改變任何一群。",
+      "Build four independent dimensionless groups. Would centimetres and milliseconds change any group?"
+    ],
+    "hint": [
+      "先把速度乘以曝光時間。",
+      "Start by multiplying scan speed by exposure."
+    ]
+  },
+  {
+    "id": "G5-14.4-P-02-b",
+    "parent": "G5-14.4-P-02",
+    "unit": "5.1",
+    "type": "open",
+    "prompt": [
+      "以下把 $u=vT/L=4,w=\\delta/T=0.05$ 固定。令 $x=s/L,y=A/L^2$。當 $x=0,1,2,3,4,5,6,7,8$，依次得 $y=1,4.4,7,8.4,9.2,8.6,6.8,4.5,1.1$，各只測一次。設計容許各點的絕對殘差至多 $0.25$。這張表能否直接用在不同曝光時間？",
+      "Hold $u=vT/L=4,w=\\delta/T=0.05$ fixed. Write $x=s/L,y=A/L^2$. For $x=0,1,2,3,4,5,6,7,8$ the simulated readings are $y=1,4.4,7,8.4,9.2,8.6,6.8,4.5,1.1$ in order, once each. The design allows absolute residuals up to $0.25$ at each point. Can the table be used directly at another exposure?"
+    ],
+    "hint": [
+      "先寫出查表以外仍須記錄的兩項比值。",
+      "Name the two ratios that must accompany the table."
+    ]
+  },
+  {
+    "id": "G5-14.4-P-02-b.i",
+    "parent": "G5-14.4-P-02-b",
+    "unit": "5.1",
+    "type": "open",
+    "prompt": [
+      "畫散點圖。指出樣本最大值、兩側的走勢及一個近似對稱的證據。",
+      "Plot a scatter graph. Identify the sample maximum, the behaviour on each side and one indication of approximate symmetry."
+    ],
+    "hint": [
+      "比較離中間位置相同距離的點。",
+      "Compare pairs equidistant from the middle."
+    ]
+  },
+  {
+    "id": "G5-14.4-P-02-b.ii",
+    "parent": "G5-14.4-P-02-b",
+    "unit": "5.1",
+    "type": "open",
+    "prompt": [
+      "以一條近似對稱的二次曲線及逐段直線比較擬合。列最大絕對誤差。你能從這張表斷言量測準確至哪一位嗎？",
+      "Compare a roughly symmetric quadratic with piecewise linear interpolation. Report the maximum absolute error. What measurement accuracy can the table establish?"
+    ],
+    "hint": [
+      "先把兩端高度近似為相同，再估計頂點高度。",
+      "Approximate the endpoints by a common height and estimate the vertex height."
+    ]
+  },
+  {
+    "id": "G5-14.4-P-02-b.iii",
+    "parent": "G5-14.4-P-02-b",
+    "unit": "5.1",
+    "type": "open",
+    "prompt": [
+      "新設計 $L=0.2$ 米，$s=1.3$ 米，$v=0.4$ 米每秒，$T=2$ 秒，$\\delta=0.1$ 秒。先判斷能否使用上表，再用兩模型預測平方米數並評估分歧。",
+      "A new layout has $L=0.2$ m, $s=1.3$ m, $v=0.4$ m/s, $T=2$ s and $\\delta=0.1$ s respectively. Check transfer, then predict square metres by both models and assess the discrepancy."
+    ],
+    "hint": [
+      "面積放大倍數與長度放大倍數不同。",
+      "Length and area scale by different factors."
+    ]
+  },
+  {
+    "id": "G5-14.4-P-03",
+    "parent": null,
+    "unit": "5.1",
+    "type": "practice",
+    "prompt": [
+      "戲劇社模擬一台升降展示架。升高量 $h$ 由負載質量 $m$、捲軸半徑 $R$、運行時間 $t$、平均輸入功率 $P$、彈簧常數 $k$ 及重力加速度 $g$ 決定，各量皆正。功率是每秒輸入的能量，彈簧常數是力除以長度。以 $m,R,t$ 為基準構造四個獨立無量綱群，說明為何足夠。以國際單位制讀數 $(h,m,R,t,P,k,g)=(0.08,0.5,0.2,0.4,1.25,15,10)$ 檢查，並提出一個能量限制。",
+      "The drama club simulates a lifting display stand. Its rise $h$ depends on payload mass $m$, spool radius $R$, run time $t$, mean input power $P$, spring stiffness $k$ and gravitational acceleration $g$. All quantities are positive. Power is energy per time and stiffness is force per length. Use $m,R,t$ as references to form four independent dimensionless groups and justify completeness. Check on the SI readings $(h,m,R,t,P,k,g)=(0.08,0.5,0.2,0.4,1.25,15,10)$ and propose an energy constraint."
+    ],
+    "hint": [
+      "把其他每個物理量除以同量綱的基準組合，並盡量把輸出獨立放在一群。",
+      "Divide each remaining quantity by a reference combination with matching dimensions. Keep the response in its own group."
+    ]
+  },
+  {
+    "id": "G5-14.4-P-04",
+    "parent": null,
+    "unit": "5.1",
+    "type": "practice",
+    "prompt": [
+      "沿用上一題的展示架，電表改報總功 $E=Pt$，彈簧改報拉伸一個半徑時的力 $F=kR$。所有量均正，新清單是 $h,E,m,t,R,F,g$。由 $E,m,t$ 組成長度 $\\ell$。建立四個新群，以上一題的 $a=h/R,b=Pt^3/(mR^2),c=kt^2/m,d=gt^2/R$ 表示，並反推原群。用原題讀數 $(h,m,R,t,P,k,g)=(0.08,0.5,0.2,0.4,1.25,15,10)$ 核對。",
+      "Keep the simulated stand. An energy meter now gives total work $E=Pt$, and the spring is rated by its force $F=kR$ at one radius of extension. All values are positive. The new list is $h,E,m,t,R,F,g$. Form a length from $E,m,t$ and call it $\\ell$. Build four groups, express them through the earlier $a=h/R,b=Pt^3/(mR^2),c=kt^2/m,d=gt^2/R$ and recover the old groups in reverse. Check on the original readings $(h,m,R,t,P,k,g)=(0.08,0.5,0.2,0.4,1.25,15,10)$."
+    ],
+    "hint": [
+      "能量除質量有速率平方的量綱。把新長度與半徑相比。",
+      "Energy divided by mass has the dimensions of speed squared. Compare the new length with the radius."
+    ]
+  },
+  {
+    "id": "G5-14.4-P-05",
+    "parent": null,
+    "unit": "5.1",
+    "type": "practice",
+    "prompt": [
+      "在上一題的虛擬展示架改用 $m,g,t$ 作基準，清單仍是正量 $h,E,m,t,R,F,g$。從重力加速度組出長度，建四個群，重新表達能量限制，再由新群回復能量尺度的 $u=h/\\ell,w=R/\\ell,j=F\\ell/E,z=gt^2/\\ell$，其中 $\\ell=t\\sqrt{E/m}$。試 $(h,E,m,t,R,F,g)=(0.08,0.5,0.5,0.4,0.2,3,10)$。若 $g$ 很接近零會怎樣？",
+      "On the same simulated display change the references to $m,g,t$, keeping positive variables $h,E,m,t,R,F,g$. Build a length involving gravity, construct four groups, rewrite the energy bound and recover the earlier energy coordinates $u=h/\\ell,w=R/\\ell,j=F\\ell/E,z=gt^2/\\ell$ where $\\ell=t\\sqrt{E/m}$. Test $(h,E,m,t,R,F,g)=(0.08,0.5,0.5,0.4,0.2,3,10)$. What happens as $g$ approaches zero?"
+    ],
+    "hint": [
+      "先從重力與時間取一個長度，再想力和能量分別用甚麼基準。",
+      "Start with a length from gravity and time. What force and energy references follow?"
+    ]
+  },
+  {
+    "id": "G5-14.4-P-06",
+    "parent": null,
+    "unit": "5.1",
+    "type": "open",
+    "prompt": [
+      "延續第 14.2 節第 5 題的虛擬顏料槽。質量 $m$、半徑 $r$ 的實心小珠從靜止開始下降。重力加速度 $g$、動力黏度 $\\mu$、下降距離 $d$ 皆正，所需時間 $t$。先忽略流體密度，再加入浮力，判斷兩個模型何時給出相近答案。黏度的量綱是 $ML^{-1}T^{-1}$。",
+      "Continue the virtual paint tank from section 14.2 problem 5. A solid bead with mass $m$ and radius $r$ starts descending from rest. Gravitational acceleration $g$, dynamic viscosity $\\mu$ and distance $d$ are positive. Let $t$ denote travel time. First neglect fluid density, then add buoyancy. Decide when these models give close answers. Viscosity has dimension $ML^{-1}T^{-1}$."
+    ],
+    "hint": [
+      "同一距離下，快慢取決於淨向下的力和速度增長過程。",
+      "Over a fixed distance consider both the net downward force and the growth of speed."
+    ]
+  },
+  {
+    "id": "G5-14.4-P-06-a",
+    "parent": "G5-14.4-P-06",
+    "unit": "5.1",
+    "type": "open",
+    "prompt": [
+      "在無浮力模型，僅用 $t,m,g,r,\\mu,d$，把所需時間寫成一個時間尺度乘以兩個無量綱輸入的未知函數。",
+      "In the model without buoyancy use only $t,m,g,r,\\mu,d$. Write travel time as a time scale times an unknown function of two dimensionless inputs."
+    ],
+    "hint": [
+      "先用小珠大小和加速度拼出時間。",
+      "Construct a time scale from bead size and acceleration."
+    ]
+  },
+  {
+    "id": "G5-14.4-P-06-b",
+    "parent": "G5-14.4-P-06",
+    "unit": "5.1",
+    "type": "open",
+    "prompt": [
+      "如何選珠及配對虛擬流體，檢驗忽略密度的假設？若假設在指定範圍成立，怎樣估計前題函數並留一部分資料驗證？",
+      "How would you choose beads and pair virtual fluids to test omission of density? If the assumption holds in a given range, how would you estimate the preceding function and keep data for validation?"
+    ],
+    "hint": [
+      "同時改變密度和黏度，會否令人分不清來源？",
+      "Could changing density and viscosity together mask the cause?"
+    ]
+  },
+  {
+    "id": "G5-14.4-P-06-c",
+    "parent": "G5-14.4-P-06",
+    "unit": "5.1",
+    "type": "open",
+    "prompt": [
+      "沿用 $F_D=-C\\mu r v$，其中 $C=18$ 是模擬校準值，向下為正。流體密度 $\\rho$，珠體積 $V=4\\pi r^3/3$。合力為質量乘速度的瞬時變化率。請把浮力 $\\rho Vg$ 計入，求速度及位移的時間函數並檢查初值。說明忽略密度的條件，以國際單位制 $r=0.002,m=5000V,\\rho=1000,\\mu=1.5,g=10,d=0.04$ 比較兩個模型。",
+      "Use $F_D=-C\\mu r v$ with simulated calibration $C=18$ and downward positive. Fluid density is $\\rho$ and bead volume $V=4\\pi r^3/3$. Net force equals mass times the instantaneous rate of change of velocity. Include buoyancy $\\rho Vg$. Find speed and distance over time and check initial values. Explain when density can be omitted and compare both models with SI inputs $r=0.002,m=5000V,\\rho=1000,\\mu=1.5,g=10,d=0.04$."
+    ],
+    "hint": [
+      "把淨重視為常數。速度達到平衡後阻力剛好抵消淨重，先猜速度與此平衡值的差距如何衰減。",
+      "Treat apparent weight as constant. Drag balances it at terminal speed. Predict how the difference from terminal speed decays."
+    ]
+  },
+  {
+    "id": "G5-14.4-P-07",
+    "parent": null,
+    "unit": "5.1",
+    "type": "open",
+    "prompt": [
+      "科學展模擬氣流推動轉輪，輸出功率 $P$ 可能取決於空氣密度 $\\rho$、動力黏度 $\\mu$、直徑 $d$、風速 $v$ 和角速率 $\\omega$。弧度無量綱。取各輸入為正，除非另指極限。建立模型並建議下一個測量設定。",
+      "An exhibit simulates airflow driving a rotor. Power $P$ may depend on air density $\\rho$, dynamic viscosity $\\mu$, diameter $d$, wind speed $v$ and angular speed $\\omega$. Radians are dimensionless. Use positive inputs unless taking a limit. Model the response and propose a new measurement setting."
+    ],
+    "hint": [
+      "想像一秒內多少空氣通過轉輪所在的圓。",
+      "Imagine how much air crosses the rotor disc in a second."
+    ]
+  },
+  {
+    "id": "G5-14.4-P-07-a",
+    "parent": "G5-14.4-P-07",
+    "unit": "5.1",
+    "type": "open",
+    "prompt": [
+      "取 $\\rho,d,v$ 為基準，試用葉尖速度與風速之比作一群。建立功率關係並核對各群量綱。",
+      "Use $\\rho,d,v$ as references and include the ratio of blade tip speed to wind speed. Establish a power relation and check all group dimensions."
+    ],
+    "hint": [
+      "葉尖距軸心只有半個直徑。",
+      "The tip lies half a diameter from the axis."
+    ]
+  },
+  {
+    "id": "G5-14.4-P-07-b",
+    "parent": "G5-14.4-P-07",
+    "unit": "5.1",
+    "type": "open",
+    "prompt": [
+      "假設轉輪圓盤上的來流速率均勻，全部輸出都取自這股氣流的動能。給出無量綱上限。風速加倍時功率必是原來八倍嗎？",
+      "Assume uniform incoming speed over the disc and all output drawn from this stream's kinetic energy. Give a dimensionless ceiling. Must twice the wind speed give eight times the output?"
+    ],
+    "hint": [
+      "每單位質量的動能是速率平方的一半。",
+      "Kinetic energy per mass equals half the speed squared."
+    ]
+  },
+  {
+    "id": "G5-14.4-P-07-c",
+    "parent": "G5-14.4-P-07",
+    "unit": "5.1",
+    "type": "open",
+    "prompt": [
+      "模擬數據採用 $N=\\rho vd/\\mu,\\lambda=\\omega d/(2v),p=P/(\\rho d^2v^3)$。對 $\\lambda=1,2,3$，當 $N=100$ 時讀得 $p=0.10,0.18,0.14$，當 $N=200$ 時讀得 $p=0.12,0.22,0.16$。設計能隔離兩個輸入的試驗，比較逐段直線及二次曲線在 $\\lambda=2.5$ 的預測，說明如何驗證。",
+      "Use simulated data with $N=\\rho vd/\\mu,\\lambda=\\omega d/(2v),p=P/(\\rho d^2v^3)$. At $\\lambda=1,2,3$, for $N=100$ observe $p=0.10,0.18,0.14$ and for $N=200$ observe $p=0.12,0.22,0.16$. Design a trial separating both inputs. Compare piecewise linear and quadratic predictions at $\\lambda=2.5$ and explain validation."
+    ],
+    "hint": [
+      "固定一個群，掃描另一群。把橫坐標的原點移到中間讀數。",
+      "Fix one group while varying the other. Shift the horizontal origin to the middle reading."
+    ]
+  },
+  {
+    "id": "G5-14.4-P-08",
+    "parent": null,
+    "unit": "5.1",
+    "type": "open",
+    "prompt": [
+      "設虛擬球在靜止液體中以恆定速率 $v$ 移動，球半徑 $r$，液體密度 $\\rho$，動力黏度 $\\mu$，各輸入皆正。逐一解釋這些量可能影響阻力大小 $F$ 的原因。建立無量綱關係。以低速律 $F=18\\mu rv$ 與另一個具有慣性修正的模型比較。令 $N=\\rho vr/\\mu$，模擬讀數 $N=1,4,8$ 時 $F/(\\mu rv)=18.5,20.2,21.8$。只用首點校準修正，後兩點驗證。",
+      "A virtual sphere moves steadily at speed $v$ through otherwise still liquid. Radius $r$, density $\\rho$ and dynamic viscosity $\\mu$ are positive. Explain why each input may affect drag magnitude $F$. Form a dimensionless relation. Compare low-speed law $F=18\\mu rv$ with a model including an inertial correction. Define $N=\\rho vr/\\mu$. At simulated $N=1,4,8$ measured $F/(\\mu rv)=18.5,20.2,21.8$ in order. Calibrate the correction on the first point only and validate on the last two."
+    ],
+    "hint": [
+      "先列一個受黏性控制的力尺度，再列一個與動量改變有關的力尺度。",
+      "List a viscous force scale and then one involving momentum change."
+    ]
+  },
+  {
+    "id": "G5-14.4-J-01",
+    "parent": null,
+    "unit": "5.1",
+    "type": "comprehensive",
+    "prompt": [
+      "校園展品模擬水平材料界面，上層厚度 $h$ 米，上層波速 $v_1$ 米每毫秒。發射點和接收點都在表面，相距 $x$ 米。直達波用時 $x/v_1$，反射波沿上層兩條直線經界面折返。模擬器在 $x=0,8$ 分別辨認到反射時間 $3,5$ 毫秒。在 $x=10,16$ 額外標記出待辨識訊號 $5.8,8.2$ 毫秒，這些可以比最早到達的訊號遲。 甲模型只有直達與反射。乙另容許下層以 $v_2>v_1$ 沿界面傳播。假設波程由時間最短的路徑決定，來回斜段各有水平投影 $a$ 米，界面段長 $x-2a\\ge0$。推導反射和界面傳播的時間、成立範圍及兩模型各自最早到達時間。檢查額外訊號是否與乙相容。 固定參數後，以 $x=20,24$ 處最早到達的 $9.84,11.37$ 毫秒作留出檢驗。以平均絕對誤差選模。額外標記各有至多 $0.03$ 毫秒偏差時，建議下一個區分模型的測點。說明能否由時間反推密度或材料。提交含圖、程式和限制的完整報告。",
+      "A school exhibit simulates a horizontal material boundary. Upper layer thickness is $h$ metres and its wave speed is $v_1$ metres per millisecond. Source and receiver are on the surface, separated by $x$ metres. Direct travel takes $x/v_1$. A reflection follows two straight lines in the upper layer via the boundary. At $x=0,8$ the simulator identifies reflections at $3,5$ milliseconds respectively. At $x=10,16$ it tags further signals at $5.8,8.2$ milliseconds. They may arrive after the earliest signal. A allows only direct and reflected paths. B also allows travel along the boundary in the faster lower layer with $v_2>v_1$. Assume a least-time path. The two slant legs each have horizontal projection $a$ metres. Boundary length is $x-2a\\ge0$. Derive reflection and boundary times, their domains and the first arrival for each model. Test whether the additional signals are compatible with B. Freeze parameters and use first arrivals of $x=20,24$ m with $9.84,11.37$ ms respectively as holdout tests. Choose by mean absolute error. If each additional tag can vary by up to $0.03$ ms, propose a new discriminating measurement position. Can times recover density or composition? Submit a full report with graphs, code and limitations."
+    ],
+    "hint": [
+      "把反射點以下想像成一面鏡，先找虛像。研究界面波時，試把界面段的時間分成與總距離成正比和與斜段水平長成正比的兩項。",
+      "Imagine a mirror below the reflection point. Locate the image first. For a boundary path split the boundary travel time into a term proportional to total distance and one involving the slant legs' horizontal length."
+    ]
+  }
+]
