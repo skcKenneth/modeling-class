@@ -188,10 +188,12 @@ try{
    assert.equal(new URL(page.url()).searchParams.get('id'),id)
   }
  }
- if(!fixture&&!pilot&&String(catalog.rev)==='2'){
+ if(!fixture&&!pilot){
+  assert.equal(String(catalog.rev),'3')
   const graph=await pageWith(1400,960)
   await graph.goto(start)
   await ready(graph)
+  assert.equal(await graph.locator('[data-figure]').count(),catalog.items.filter(x=>x.course==='core').length)
   const jump=async (id,page)=>{
    await graph.click('[data-figure="'+id+'"]')
    await graph.waitForSelector('#paper[data-page="'+page+'"]')
@@ -213,7 +215,7 @@ try{
    request.onsuccess=()=>{
     const db=request.result
     const tx=db.transaction('pages','readwrite')
-    tx.objectStore('pages').put(strokes,'core|zh|class|1|core-10.5:1')
+    tx.objectStore('pages').put(strokes,'core|zh|class|2|core-10.5:1')
     tx.oncomplete=()=>{db.close();ok()}
     tx.onabort=()=>fail(tx.error)
    }
@@ -223,7 +225,7 @@ try{
   assert.equal(await level(graph),0)
   await graph.click('#files')
   const previous=JSON.parse(await file(graph,'archive'))
-  assert.equal(previous.scope,'core|zh|class|1')
+  assert.equal(previous.scope,'core|zh|class|2')
   assert.deepEqual(previous.pages,[['core-10.5:1',sample.pages[0][1]]])
   console.log('Previous revision ink stays separate and can be exported.')
   await graph.close()

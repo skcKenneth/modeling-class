@@ -12,6 +12,8 @@ const site = 'https://skckenneth.github.io' + base
 const digest = data => createHash('sha256').update(data).digest('hex')
 const catalog = JSON.parse(readFileSync(root+'index.json'))
 const list = JSON.parse(readFileSync(root+'files.json'))
+const figurePages = JSON.parse(readFileSync('src/lib/notes-figures.json'))
+assert.equal(String(catalog.rev),'3','Expected revision 3 of the illustrated notes')
 const versions = ['zh-class','zh-study','en-class','en-study']
 const ids = new Set(), chapters = new Set(), books = new Set()
 const probes = new Map()
@@ -33,9 +35,14 @@ for (const {id,course,chapter,route,pages} of catalog.items) {
   assert(html.includes(link),link)
   probes.set(route,link)
   assert.deepEqual(Object.keys(pages).sort(),[...versions].sort())
-  for(const name of versions)assert.equal(pages[name],list[name+'/'+id+'.pdf']?.pages,id)
+  assert(Number.isInteger(figurePages[id]) && figurePages[id]>0, 'Missing figure page for '+id)
+  for(const name of versions){
+    assert.equal(pages[name],list[name+'/'+id+'.pdf']?.pages,id)
+    assert(figurePages[id]<=pages[name], 'Figure outside '+name+' '+id)
+  }
 }
 assert.deepEqual([ids.size,chapters.size,books.size],[401,85,6])
+assert.deepEqual(Object.keys(figurePages).sort(),[...ids].sort())
 const pdfs=versions.flatMap(v=>[...ids,...chapters,...books].map(id=>v+'/'+id+'.pdf'))
 assert.equal(pdfs.length,1968)
 assert.deepEqual(Object.keys(list).sort(),[...pdfs].sort())

@@ -70,15 +70,18 @@ function lessonList(){
    else if(!doc?.private)openPublic(item,{offset})
   }
   b.onclick=()=>jump()
-  list.append(b)
   const page=figures[item.id]
-  if(String(manifest.rev)==='2'&&page){
-   const f=element('button',words('圖解 · 本節第 '+page+' 頁','Figure · Lesson p. '+page))
+  if(String(manifest.rev)==='3'&&Number.isInteger(page)){
+   const row=element('div','')
+   row.className='lessonRow'
+   const f=element('button',words('圖解','Figure'))
    f.dataset.figure=item.id
-   f.setAttribute('aria-label',item.number+' '+f.textContent)
+   f.title=words('本節第 '+page+' 頁','Lesson page '+page)
+   f.setAttribute('aria-label',item.number+' '+f.textContent+' · '+f.title)
    f.onclick=()=>jump(page-1)
-   list.append(f)
-  }
+   row.append(b,f)
+   list.append(row)
+  }else list.append(b)
  }
  if(!list.children.length)list.append(element('p',words('找不到課節','No results')))
  mark()
@@ -86,6 +89,10 @@ function lessonList(){
 function mark(){
  const id=unit()?.id
  for(const button of all('[data-lesson]'))button.setAttribute('aria-current',String(button.dataset.lesson===id))
+ for(const button of all('[data-figure]')){
+  const k=button.dataset.figure
+  button.classList.toggle('onFigure',Boolean(doc&&k===id&&current===doc.start.get(k)+figures[k]-1))
+ }
 }
 function catalog(){
  $('course').replaceChildren(...Object.entries(manifest.courses).map(([id,title])=>new Option(local(title),id)))
