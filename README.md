@@ -54,4 +54,8 @@ For the new electives, edit chapter records under `src/data/electives/`. The rea
 
 ## 課堂使用 · In class
 
+講義修訂 2 在 85 章各設一頁圖解。從閱讀器課節目錄按「圖解」，學生可在上堂版補畫，再用課後版對照。例子可見 [10.5 圖解](https://skckenneth.github.io/modeling-class/notes/?id=core-10.5&page=3)。舊版筆跡分開保存，可在「檔案」取回備份。
+
+Revision 2 adds a drawing activity in each of the 85 chapters. Choose Figure in the reader, complete the sketch in class and compare it with the study edition. The figure map uses lesson-relative pages shared by both languages and all editions. Earlier ink stays in its original revision and can be exported through Files.
+
 Projection uses horizontal arrows. Students may predict before revealing the next step. Lab code runs only on request in a worker. Stop a long run, inspect changes before rerunning imported work, and use the JSON download to move between devices. The Python and notebook downloads contain the current source. The notebook has no saved outputs. Retain a separate record of your results. Use only trusted code and avoid entering personal information on shared machines.

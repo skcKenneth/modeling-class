@@ -188,6 +188,47 @@ try{
    assert.equal(new URL(page.url()).searchParams.get('id'),id)
   }
  }
+ if(!fixture&&!pilot&&String(catalog.rev)==='2'){
+  const graph=await pageWith(1400,960)
+  await graph.goto(start)
+  await ready(graph)
+  const jump=async (id,page)=>{
+   await graph.click('[data-figure="'+id+'"]')
+   await graph.waitForSelector('#paper[data-page="'+page+'"]')
+   assert.equal(new URL(graph.url()).searchParams.get('id'),id)
+  }
+  await jump('core-10.5',3)
+  await checkLayout(graph,'figure')
+  await jump('core-1.3',4)
+  const offset=catalog.items.filter(x=>x.course==='core'&&String(x.chapter)==='1'&&['core-1.1','core-1.2'].includes(x.id)).reduce((n,x)=>n+x.pages['zh-class'],0)
+  assert(offset>0)
+  await graph.selectOption('#volume','chapter')
+  await graph.waitForSelector('#paper[data-page="'+(offset+4)+'"]')
+  await graph.click('[data-lesson="core-1.1"]')
+  await graph.waitForSelector('#paper[data-page="1"]')
+  await jump('core-1.3',offset+4)
+  await graph.evaluate(strokes=>new Promise((ok,fail)=>{
+   const request=indexedDB.open('mc-lecture-ink',1)
+   request.onerror=()=>fail(request.error)
+   request.onsuccess=()=>{
+    const db=request.result
+    const tx=db.transaction('pages','readwrite')
+    tx.objectStore('pages').put(strokes,'core|zh|class|1|core-10.5:1')
+    tx.oncomplete=()=>{db.close();ok()}
+    tx.onabort=()=>fail(tx.error)
+   }
+  }),sample.pages[0][1])
+  await graph.goto(start)
+  await ready(graph)
+  assert.equal(await level(graph),0)
+  await graph.click('#files')
+  const previous=JSON.parse(await file(graph,'archive'))
+  assert.equal(previous.scope,'core|zh|class|1')
+  assert.deepEqual(previous.pages,[['core-10.5:1',sample.pages[0][1]]])
+  console.log('Previous revision ink stays separate and can be exported.')
+  await graph.close()
+  console.log('Figure links in lesson and chapter PDFs OK.')
+ }
  const noDB=await pageWith(768,920)
  await noDB.addInitScript(()=>Object.defineProperty(window,'indexedDB',{value:{open(){throw Error('No space')}}}))
  await noDB.goto(start)

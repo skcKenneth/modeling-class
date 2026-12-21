@@ -1,4 +1,5 @@
 import {getDocument,GlobalWorkerOptions} from 'pdfjs-dist'
+import figures from './notes-figures.json'
 import workerUrl from 'pdfjs-dist/build/pdf.worker.min.mjs?url'
 import {draw,hit,annotated,readInk,writeInk,hasUnsaved,olderRevisions,validateBackup} from './notes-ink.js'
 GlobalWorkerOptions.workerSrc=workerUrl
@@ -63,12 +64,21 @@ function lessonList(){
   const b=element('button','')
   b.dataset.lesson=item.id
   b.append(element('b',item.number),element('span',local(item.title)))
-  b.onclick=()=>{
+  const jump=(offset=0)=>{
    if(compact.matches)showMenu(false)
-   if(doc?.start.has(item.id))go(doc.start.get(item.id))
-   else openPublic(item)
+   if(doc?.start.has(item.id))go(doc.start.get(item.id)+offset)
+   else if(!doc?.private)openPublic(item,{offset})
   }
+  b.onclick=()=>jump()
   list.append(b)
+  const page=figures[item.id]
+  if(String(manifest.rev)==='2'&&page){
+   const f=element('button',words('圖解 · 本節第 '+page+' 頁','Figure · Lesson p. '+page))
+   f.dataset.figure=item.id
+   f.setAttribute('aria-label',item.number+' '+f.textContent)
+   f.onclick=()=>jump(page-1)
+   list.append(f)
+  }
  }
  if(!list.children.length)list.append(element('p',words('找不到課節','No results')))
  mark()
