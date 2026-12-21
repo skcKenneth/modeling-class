@@ -191,8 +191,19 @@ try{
  if(!fixture&&!pilot){
   assert.equal(String(catalog.rev),'3')
   const graph=await pageWith(1400,960)
+  let attempts=0
+  const lessonFile='**/notes-files/zh-class/core-10.5.pdf'
+  await graph.route(lessonFile,route=>{
+   attempts++
+   if(attempts===1)return route.fulfill({status:503,body:'Temporarily unavailable'})
+   if(attempts===2)return route.abort('connectionreset')
+   return route.continue()
+  })
   await graph.goto(start)
   await ready(graph)
+  assert.equal(attempts,3)
+  await graph.unroute(lessonFile)
+  console.log('Recovered automatically from simulated HTTP 503 and connection reset.')
   assert.equal(await graph.locator('[data-figure]').count(),catalog.items.filter(x=>x.course==='core').length)
   const jump=async (id,page)=>{
    await graph.click('[data-figure="'+id+'"]')

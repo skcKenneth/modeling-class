@@ -176,6 +176,27 @@ function mode(privateFile){
  $('course').disabled=privateFile
  $('student').hidden=!privateFile
 }
+// Only the public catalogue and public PDFs use this path. Never send local files.
+async function fetchNotes(path,options={},token){
+ for(const delay of [600,1600,0]){
+  if(token!==undefined&&token!==opening)throw Error('superseded')
+  let response
+  try{response=await fetch(path,options)}
+  catch(err){
+   if(!delay||!(err instanceof TypeError))throw err
+   await new Promise(resolve=>setTimeout(resolve,delay))
+   continue
+  }
+  if(response.ok)return response
+  const retry=response.headers.get('Retry-After')
+  const wait=retry===null?delay:/^\d+$/.test(retry)?1000*Number(retry):Date.parse(retry)-Date.now()
+  if(!delay||![408,502,503,504].includes(response.status)||!Number.isFinite(wait)||wait>5000){
+   throw Error('HTTP '+response.status)
+  }
+  await response.body?.cancel()
+  await new Promise(resolve=>setTimeout(resolve,Math.max(delay,wait)))
+ }
+}
 async function openPublic(item,options={}){
  if(!item)return
  const version=$('lang').value+'-'+$('edition').value
@@ -193,8 +214,7 @@ async function load(request){
   let bytes
   if(request.file)bytes=new Uint8Array(await request.file.arrayBuffer())
   else{
-   const response=await fetch(request.path)
-   if(!response.ok)throw Error('HTTP '+response.status)
+   const response=await fetchNotes(request.path,{},token)
    bytes=new Uint8Array(await response.arrayBuffer())
   }
   if(token!==opening)return
@@ -601,8 +621,7 @@ async function boot(){
  translate()
  showMenu(!compact.matches)
  buttons()
- const res=await fetch(root+'index.json',{cache:'no-cache'})
- if(!res.ok)throw Error('index')
+ const res=await fetchNotes(root+'index.json',{cache:'no-cache'})
  manifest=await res.json()
  items=new Map(manifest.items.map(item=>[item.id,item]))
  const item=items.get(query.get('id'))||manifest.items[0]
