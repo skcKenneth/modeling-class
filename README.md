@@ -1,5 +1,15 @@
 # 數學建模班 · Mathematical Modeling
 
+## [手寫講義 · Lecture notes](https://skckenneth.github.io/modeling-class/notes/)
+
+共同基礎及五門選修共 401 節。每節可選繁中或英文的上堂留白版及課後版，亦可下載章冊和全科合訂本。鍵入課號或標題找課。上堂版保留無橫線的演算和繪圖空間。合訂本右上角的 TOC 可跳到書末目錄。
+
+筆跡只存於本機瀏覽器。換機前在「檔案」匯出可編輯備份，在相同語言、版本和修訂的講義匯入。另可匯出手寫 PDF 供閱讀和列印。舊有程式草稿的備份不包含手寫資料。投影前先切回學生版。
+
+The 401 lessons have separate Traditional Chinese and English classroom and review editions. Choose a lesson, chapter or full book. The same lesson page shares ink across volumes of the same edition. Use Files to back up editable ink before switching devices or clearing browser data. Annotated PDF exports are for reading and printing. Instructor PDFs open locally and are kept outside this repository.
+
+The public inventory is in `public/notes-files/index.json`. The build checks 401 entry points and the file sizes and hashes of all 1,968 student PDFs. Run `npm run test:notes` after building to exercise the reader in Chromium. Set `CHROMIUM_PATH` if needed. After publishing, run `node scripts/verify-notes.mjs --live` to verify the deployed bytes and deep links. Only student PDF files and their public indexes belong under `public/notes-files/`.
+
 [建模基礎 · Core](https://skckenneth.github.io/modeling-class/core/)　·　[五大選修 · Electives](https://skckenneth.github.io/modeling-class/#tracks)　·　[水缸案例 · Flushing](https://skckenneth.github.io/modeling-class/cases/flushing/)　·　[最優化 · Optimization](https://skckenneth.github.io/modeling-class/courses/optimization/)　·　[原有教材 · Library](https://skckenneth.github.io/modeling-class/library/)
 
 由高中數學、第一行 Python 開始。每課的中英講解、投影和實驗室共用同一份資料。先自行分析，再分工參賽。學習紀錄按課節儲存在瀏覽器，可自行備份。無須登入，網站沒有收件功能。

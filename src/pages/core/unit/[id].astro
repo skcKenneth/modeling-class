@@ -30,6 +30,7 @@ const labels=['模型與假設 · Model & assumptions','初稿或預測 · First
 <div class="lesson foundation" data-id={lessonKey} data-flavor="foundation">
 <div class="crumb"><a href={url('core/#unit-'+id)}>← {ch.title.join(' · ')}</a><a id="return" hidden></a><span>STAGE {unit.stage}　/　{id}</span></div>
 <div class="heading compact"><h1>{l.title[0]}<small lang="en">{l.title[1]}</small></h1></div>
+<a class="btn" href={url('notes/?id=core-'+id)}>手寫講義 · Lecture notes ↗</a>
 {docs.length>0&&<nav class="lesson-docs" aria-label="下載課堂教材 Download class materials">
  {docs.map(doc=><a href={doc.href} download={doc.file}>
  <span>{doc.label[0]} <small lang="en">{doc.label[1]}</small></span>

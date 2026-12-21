@@ -28,6 +28,7 @@ const labels=['模型與假設 · Model & assumptions','初稿或預測 · First
 <div class="heading compact">
 {ch&&<div class="eyebrow">{stages[ch.stage].join(' · ')}　/　{chapter}.{l.slot+1}</div>}
 <h1>{l.title[0]}<small lang="en">{l.title[1]}</small></h1>
+{(track||(!book&&group!=='core'))&&<a class="btn" href={url('notes/?id='+(track?id:'opt-'+id))}>手寫講義 · Lecture notes ↗</a>}
 {section&&<p class="source">Rao 4e　§{id}　{section.en}　·　印刷頁 p. {section.page} / PDF {section.pdf}</p>}</div>
 <div class="tabs" aria-label="學習模式 Study mode">{[['read','電子教科書','Read'],['present','課堂投影','Present'],['lab','實驗室','Lab']].map(([m,z,e],i)=><button data-mode={m} aria-pressed={i===0?'true':'false'}>{z}<small>{e}</small></button>)}</div>
 <div id="station"/>
