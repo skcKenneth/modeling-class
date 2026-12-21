@@ -1,0 +1,33 @@
+---
+import TrackFigure from './TrackFigure.astro'
+import {allTracks} from '../lib/electives.mjs'
+import {palette,url} from '../lib/course.mjs'
+const {id='electives'}=Astro.props
+---
+<section class="directory" id={id} aria-label="五大選修 Five electives">
+ <div class="eyebrow">ELECTIVES　 /　 01 — 05</div>
+ <h2>由問題選一門課 <small lang="en">Five electives</small></h2>
+ <p>五科可以獨立選讀。由熟悉的情境出發，遇到需要的工具再補讀先修。<small lang="en">Start with a question you recognise. Each course has its own optional prerequisites.</small></p>
+ <a class="case" href={url('cases/flushing/')}>試做共用案例　·　沖洗二十分鐘，兩室都達標嗎？ ↗<small lang="en">Try one problem across five courses · The flushing challenge</small></a>
+ {allTracks.map((t,i)=><a class="track" style={palette(t.color)} data-track={t.key} href={url(t.route)}>
+  <div class="spark"><TrackFigure code={t.key} mini /></div>
+  <div><span class="eyebrow">0{i+1}　/　{t.key.toUpperCase()}</span><h3>{t.title[0]}<small lang="en">{t.title[1]}</small></h3></div>
+  <div class="aim">{t.question[0]}<small lang="en">{t.question[1]}</small></div>
+  <strong aria-hidden="true">↗</strong>
+ </a>)}
+</section>
+<style>
+.case{display:block;border-left:3px solid var(--ink);padding:.6rem 1rem;background:#f1f1eb;margin-bottom:.5rem}
+.directory{border-top:1px solid var(--line);padding:2.5rem 0;margin-top:1.8rem;scroll-margin-top:1.2rem}
+.directory h2{margin:.4rem 0}
+.track{display:grid;grid-template-columns:minmax(90px,14%) 32% 1fr 26px;gap:1.4rem;align-items:center;padding:1.35rem 1rem;border-bottom:1px solid var(--line)}
+.track:hover{background:color-mix(in srgb,var(--paper) 32%,transparent);text-decoration:none}
+.track h3{margin:.3rem 0 0;font-size:1.35rem}
+.track h3 small{font-size:.8em}
+.aim{color:#25303a}
+.aim small{margin-top:.25rem}
+@media(max-width:760px){
+ .track{grid-template-columns:74px 1fr 22px;gap:.55rem;padding:1.25rem 0}
+ .track h3{font-size:1.15rem}.aim{grid-column:1/-1}.track strong{grid-area:1/3}
+}
+</style>

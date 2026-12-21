@@ -1,11 +1,14 @@
 ---
 import Shell from '../components/Shell.astro'
 import Pair from '../components/Pair.astro'
+import ElectiveReading from '../components/ElectiveReading.astro'
+import {trackByKey,stages} from '../lib/electives.mjs'
 import {old,anchor} from '../lib/foundation.mjs'
 import {byId,pages,url,link,opt,index,collections,lessons} from '../lib/course.mjs'
 export function getStaticPaths(){return pages}
 const l=byId[Astro.props.id], {id,book,group,section,chapter}=l
-const list=book?lessons.filter(x=>x.book):group==='core'?collections.core:lessons.filter(x=>!x.book&&x.group!=='core')
+const track=l.elective?trackByKey[group]:null, ch=track?.chapters[chapter]
+const list=track?lessons.filter(x=>x.group===group):book?lessons.filter(x=>x.book):group==='core'?collections.core:lessons.filter(x=>!x.book&&!x.elective&&x.group!=='core')
 const j=list.indexOf(l),prev=list[j-1],next=list[j+1],garden=id==='0.8',river=id==='supplementary-06',lp=id==='3.4'||id==='lecture-06',writing=group==='writing'||id==='core-07'
 const slides=[
  {cap:'想一想 · Predict',pair:l.lead},
@@ -15,21 +18,24 @@ const slides=[
  {cap:'獨立練習 · Independent practice',pair:l.exercise},
  {cap:'提示 · Hint',pair:l.hint}
 ]
-const chapterPath=book?'library/':group==='core'?'core/':opt+(group==='appendix'?'':'#ch-'+chapter)
+const chapterPath=track?track.route+'#ch-'+chapter:book?'library/':group==='core'?'core/':opt+(group==='appendix'?'':'#ch-'+chapter)
 const p=l.code.match(/^p\s*=\s*([-+.\deE]+)\s*(?:#.*)?$/m)?.[1]
 const labels=['模型與假設 · Model & assumptions','初稿或預測 · First draft or prediction','同儕回饋與證據 · Peer feedback & evidence','修訂稿與限制 · Revision & limitations']
 ---
 <Shell chapter={chapter} title={l.title.join(' · ')}>
-<div class="lesson" data-id={id} data-flavor={garden?'garden':lp?'lp':river?'river':'plain'}>
+<div class="lesson" data-id={id} data-flavor={track?'elective':garden?'garden':lp?'lp':river?'river':'plain'}>
 <div class="crumb"><a href={url(chapterPath)}>← {l.label.join(' · ')}</a><a id="return" hidden></a><span>{id}</span></div>
-<div class="heading compact"><h1>{l.title[0]}<small>{l.title[1]}</small></h1>
+<div class="heading compact">
+{ch&&<div class="eyebrow">{stages[ch.stage].join(' · ')}　/　{chapter}.{l.slot+1}</div>}
+<h1>{l.title[0]}<small lang="en">{l.title[1]}</small></h1>
 {section&&<p class="source">Rao 4e　§{id}　{section.en}　·　印刷頁 p. {section.page} / PDF {section.pdf}</p>}</div>
 <div class="tabs" aria-label="學習模式 Study mode">{[['read','電子教科書','Read'],['present','課堂投影','Present'],['lab','實驗室','Lab']].map(([m,z,e],i)=><button data-mode={m} aria-pressed={i===0?'true':'false'}>{z}<small>{e}</small></button>)}</div>
 <div id="station"/>
 <section id="read" class="panel">
 <Pair pair={l.lead}/>
+{track&&<ElectiveReading lesson={l}/>}
 {old[id]&&<div class="see">新課程對照 · Find this topic in Foundations　{old[id].map(uid=><a href={anchor(uid)}>共同基礎 · Foundations {uid} ↗</a>)}</div>}
-{l.related.length>0&&<div class="see">延伸與先修 · Connections　{l.related.map(k=><a href={link(k)+'?from='+id}>{k}　{byId[k].title.join(' · ')} ↗</a>)}</div>}
+{!track&&l.related.length>0&&<div class="see">延伸與先修 · Connections　{l.related.map(k=><a href={link(k)+'?from='+id}>{k}　{byId[k].title.join(' · ')} ↗</a>)}</div>}
 {book&&<details><summary>原有學習目標 · Original learning goals</summary><Pair pair={[book.objectives['zh-Hant'].join('、'),book.objectives.en.join(' · ')]}/></details>}
 {l.checks&&<div class="checks"><h3>自主檢視 · Check for yourself</h3>{l.checks.map((x,i)=><label><input type="checkbox" data-check={i}/>{x.join(' · ')}</label>)}</div>}
 {l.sub.length>0&&<div class="toc">{l.sub.map(s=><a href={'#s-'+s.id}>{s.id}　{s.title.join(' · ')}</a>)}</div>}
@@ -42,6 +48,10 @@ const labels=['模型與假設 · Model & assumptions','初稿或預測 · First
 {book&&<section><h3>原檔 · Original files</h3><div class="actions">{Object.entries(book.documents).map(([k,d])=><a href={url('resources/mathematical-modeling-lecture-materials/'+d.file)}>{({notes_en:'English notes',notes_zh_hant:'繁中講義',slides_en:'English slides'})[k]} · {d.pages} pp. ↓</a>)}</div>
 {book.further_reading.map(r=><p><a href={r.url}>{r.title['zh-Hant']} · {r.title.en} ↗</a></p>)}</section>}
 <button class="btn" data-switch="lab">動手實驗 · Open the lab →</button>
+{track&&<div class="see">延伸選讀 · Explore further
+ {l.related.map(k=><a href={link(k)+'?from='+id}>{trackByKey[byId[k].group]?.title.join(' · ')??'最優化 · Optimization'}　/　{byId[k].title.join(' · ')} ↗</a>)}
+ <a href={url(track.route+'#projects')}>研究專題 · Independent investigations →</a></div>}
+{id==='12.3'&&<div class="see"><a href={link('ode-12-1')}>由沖洗模型選擇方案 · Apply a flushing model →</a><a href={link('pde-11-1')}>逐格檢查守恆 · Check cell balances →</a></div>}
 </section>
 <section id="present" class="panel" hidden>
 <div class="control"><button id="earlier">← 上一步 · Back</button><output id="number"/><button id="later">下一步 · Next →</button><button id="full">全螢幕 · Fullscreen</button></div>
@@ -50,7 +60,11 @@ const labels=['模型與假設 · Model & assumptions','初稿或預測 · First
 </section>
 <section id="lab" class="panel" hidden>
 <h2>實驗室 <small>{writing?'Writing lab':'Modeling lab'}</small></h2>
-<Pair pair={l.lead}/>
+{ch?<><h3>{ch.lessons[2].title[0]}<small lang="en">{ch.lessons[2].title[1]}</small></h3>
+ <Pair pair={ch.lessons[2].lead}/>
+ <details open><summary>實驗方法 · Procedure</summary>{ch.lessons[2].steps.map(step=><Pair pair={step}/>)}</details>
+ <p>同章三節共用實驗，各節的程式草稿與筆記分開儲存。<small lang="en">All three lessons use this chapter experiment. Each lesson saves its own code and notes.</small></p>
+</>:<Pair pair={l.lead}/>}
 <details><summary>重讀例題 · Review example</summary><Pair pair={l.example}/></details>
 {l.sub.length>0&&<details><summary>分節推演 · Subsection reasoning</summary>{l.sub.map(s=><div class="sub"><h3>{s.id}　{s.title.join(' · ')}</h3><Pair pair={s.text}/><Pair pair={s.depth}/></div>)}</details>}
 <div id="labviz"></div>
@@ -60,8 +74,9 @@ const labels=['模型與假設 · Model & assumptions','初稿或預測 · First
 {p!==undefined&&!garden&&!river&&!lp&&<label class="param">參數 · Parameter p <input type="number" step="any" id="p" value={p}/></label>}
 <label class="code">Python<textarea id="code" rows={Math.min(22,l.code.split('\n').length+2)} spellcheck="false">{l.code}</textarea></label>
 <div class="control"><button class="btn" id="run">執行 · Run ▷</button><button id="stop" disabled>停止 · Stop</button><button id="reset">重設例子 · Reset code</button><button data-down="py">Python ↓</button><button data-down="ipynb">Notebook ↓</button></div>
+{track&&<div id="chart" hidden></div>}
 <pre id="result" aria-live="polite">未執行 · Not run</pre>
-<div id="chart" hidden></div>
+{!track&&<div id="chart" hidden></div>}
 {(garden||id==='core-03')&&<details><summary>延伸 · NumPy & Matplotlib</summary><p>在已安裝 NumPy 和 Matplotlib 的 Notebook 新增一格。陣列把相同運算套到每個寬度。<small>Add a cell in a notebook with NumPy and Matplotlib installed. The array applies the calculation to every width.</small></p><pre>{'import numpy as np\nimport matplotlib.pyplot as plt\nw = np.arange(1, 10)\nplt.plot(w, w*(10-w), "o-")\nplt.xlabel("Width (m)")\nplt.ylabel("Area (m²)")\nplt.show()'}</pre></details>}
 <div class="practice"><h3>試一試 · Your turn</h3><Pair pair={l.exercise}/><details><summary>提示 · Hint</summary><Pair pair={l.hint}/></details></div>
 <h3>學習紀錄 · Lab journal</h3>

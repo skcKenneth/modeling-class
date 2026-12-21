@@ -1,0 +1,41 @@
+---
+const {code,mini=false}=Astro.props
+// All curves and sample positions come from the examples named below.
+const f=x=>1/(1+25*x*x)
+const nodes=Array.from({length:9},(_,i)=>i/4-1)
+function line(x) {
+  const k=Math.min(7,Math.floor((x+1)*4)), s=(x-nodes[k])*4
+  return (1-s)*f(nodes[k])+s*f(nodes[k+1])
+}
+const fig={
+  opt:{x:10,y:25,axis:['w','A'], label:['圍欄下的面積','Garden area'], curves:[x=>x*(10-x)],marks:[5]},
+  ode:{x:8,y:1,axis:['t','C / C₀'], label:['沖洗後剩餘的比例','Fraction remaining'],curves:[x=>Math.exp(-x/2)],marks:[2*Math.log(2),4*Math.log(2),6*Math.log(2)]},
+  ds:{x:16,y:100,axis:['n','Sₙ'],label:['從不同存量趨向 50','Stock converges to 50'],curves:[n=>50-50*.8**n,n=>50+50*.8**n],steps:16,sequence:true},
+  nm:{x:2,y:1,axis:['x','T'],label:['熱峰與分段線性插值','Peak and linear interpolant'],curves:[x=>f(x-1),x=>line(x-1)],marks:nodes.map(x=>x+1),origin:-1},
+  pde:{x:1,y:1,axis:['x','T'],label:['熱棒逐漸降溫','A cooling rod'],curves:[0,.35,.8,1.6,2.6].map(k=>x=>Math.exp(-k)*Math.sin(x*Math.PI))}
+}[code]
+const X=x=>55+319*x/fig.x,Y=y=>183-149*y/fig.y,N=fig.steps??96
+const path=fn=>Array.from({length:N+1},(_,i)=>{const x=fig.x*i/N;return X(x).toFixed(2)+','+Y(fn(x)).toFixed(2)}).join(' ')
+---
+<figure class:list={['track-figure',{mini}]}>
+ <svg viewBox="0 0 420 224" role="img" aria-label={fig.label.join(' · ')}>
+  {[0,.25,.5,.75,1].map(v=><path d={'M55 '+Y(v*fig.y)+'H374 M'+X(v*fig.x)+' 34V183'} stroke="currentColor" opacity=".13" fill="none"/>)}
+  <path d="M55 27V183H382" stroke="currentColor" stroke-width="1.4" fill="none"/>
+  {fig.curves.map((fn,i)=><g stroke={i?'var(--second)':'var(--ink)'} fill="none">
+    <polyline points={path(fn)} stroke-linejoin="round" stroke-width={mini?6:3} stroke-dasharray={i&&code==='nm'?'6 4':undefined}/>
+    {(fig.sequence?Array.from({length:N+1},(_,j)=>j):i?[]:fig.marks??[]).map(x=><circle cx={X(x)} cy={Y(fn(x))} r={mini?6:3.9} stroke-width="2.5" fill="#faf9f5"/>)}
+  </g>)}
+  {!mini&&<g fill="currentColor" font-family="Georgia, serif" font-size="16">
+    <text x="48" y="20">{fig.axis[1]}</text><text x="393" y="189">{fig.axis[0]}</text>
+    <text x="44" y="40" text-anchor="end">{fig.y}</text>
+    {[0,.5,1].map(t=><text x={X(t*fig.x)} y="205" text-anchor="middle">{fig.x*t+(fig.origin??0)}</text>)}
+  </g>}
+ </svg>
+ {!mini&&<figcaption>{fig.label[0]} <small lang="en">{fig.label[1]}</small></figcaption>}
+</figure>
+<style>
+.track-figure{color:var(--sub);background:#f6f4ec;border:1px solid var(--line);padding:1.1rem .8rem .8rem}
+.track-figure svg{width:100%;display:block;max-height:250px}
+.track-figure.mini{padding:0;background:none;border:none}
+figcaption{text-align:center;font-size:.86rem}
+</style>

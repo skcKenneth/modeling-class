@@ -2,9 +2,11 @@
 import Shell from '../../../components/Shell.astro'
 import List from '../../../components/List.astro'
 import Search from '../../../components/Search.astro'
-import {index,colors,palette,link,collections} from '../../../lib/course.mjs'
+import {index,colors,palette,link,collections,url} from '../../../lib/course.mjs'
 ---
-<Shell title="最優化 · Optimization"><div class="heading"><div class="eyebrow">02　 /　 ADVANCED TRACK</div>
+<Shell title="最優化 · Optimization">
+<div class="crumb"><a href={url('#tracks')}>← 五大選修 · Electives</a><a href={url('cases/flushing/')}>共用案例 · Flushing ↗</a></div>
+<div class="heading compact"><div class="eyebrow">OPT　 /　 14 CHAPTERS</div>
 <h1>最優化<small>Optimization</small></h1>
 <p>按自己的步伐選讀先修課，或直接進入原書。毋須登入、測驗或老師批准。<small>Choose any prerequisite or start the book directly. No login, test or approval required.</small></p>
 <div class="actions"><a class="btn" href={link('0.1')}>先修課 · Start Chapter 0 →</a><a href={link('1.1')}>直達第 1 章 · Go to Chapter 1 ↗</a></div>

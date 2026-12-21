@@ -1,0 +1,39 @@
+---
+import {url,link} from '../lib/course.mjs'
+import {stages,modes,trackByKey,lessonID,chapterStart} from '../lib/electives.mjs'
+import {unitPath} from '../lib/foundation.mjs'
+import Pair from './Pair.astro'
+const {lesson:l}=Astro.props,t=trackByKey[l.group],chapter=t.chapters[l.chapter]
+const reading=Object.groupBy(chapter.refs,r=>r.key)
+---
+<nav class="chapter-bar" aria-label="同章課節 Chapter lessons">
+ {modes.map((pair,i)=><a aria-current={i===l.slot?'page':undefined} href={link(lessonID(t.key,l.chapter,i+1))}>{l.chapter}.{i+1}　{pair[0]} <span lang="en">{pair[1]}</span></a>)}
+</nav>
+<details class="reading" id="reading">
+ <summary>先修與原書對照 · Prerequisites and readings</summary>
+ <div class="source">{stages[chapter.stage].join(' · ')}　 /　{chapter.title.join(' · ')}</div>
+ <Pair pair={chapter.prep}/>
+ <nav class="shortcuts">
+  {t.needs[l.chapter].map(n=><a href={link(chapterStart(t.key,n))}>{t.key.toUpperCase()} {n} · {t.chapters[parseInt(n)].title.join(' · ')} ↗</a>)}
+  {t.core.map(id=><a href={unitPath(id)}>共同基礎 · Foundations {id} ↗</a>)}
+ </nav>
+ <p>下列為本章的延伸閱讀，印刷頁和 PDF 頁序以所列版本為準。例題及實驗使用課程自編情境。<small lang="en">Chapter reading in the editions below. PDF positions start at the first leaf. Worked examples and experiments use original teaching scenarios.</small></p>
+ {Object.entries(reading).map(([k,refs])=><div class="book-row">
+  <div><b>{refs[0].author}</b><small lang="en">{refs[0].title} · {refs[0].edition}</small></div>
+  <div>{refs.map(r=><div class="source">§{r.section}　p. {r.page} · PDF {r.pdf}</div>)}</div>
+ </div>)}
+ {t.key==='pde'&&l.chapter===12&&<p>反應擴散延伸 · Reaction–diffusion extension<br/>
+  <a href="https://www.mit.edu/~kardar/teaching/IITS/lectures/lec8/TuringPhilTransB1952.pdf">Turing (1952) · The Chemical Basis of Morphogenesis ↗</a><br/>
+  <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8580451/">Krause et al. (2021) · Modern perspectives on near-equilibrium analysis of Turing systems ↗</a></p>}
+ <a href={url(t.route+'#projects')}>本科研習題目 · Research projects →</a>
+</details>
+<style>
+.chapter-bar,.shortcuts{display:flex;flex-wrap:wrap;gap:.5rem 1.4rem}
+.chapter-bar{margin-bottom:1rem}
+.chapter-bar a,.shortcuts a{font-size:.9rem;padding:.4rem 0}
+.chapter-bar a[aria-current]{font-weight:bold;border-bottom:2px solid var(--ink)}
+.reading{border-block:1px solid var(--line);padding:.25rem 0}
+.reading[open]{padding-bottom:1rem}
+.book-row{display:grid;grid-template-columns:1.5fr 1fr;gap:1rem;margin:1rem 0;padding:.8rem 0;border-top:1px solid var(--line)}
+@media(max-width:660px){.book-row{grid-template-columns:1fr}.chapter-bar{justify-content:space-between;gap:.25rem}.chapter-bar span{display:block}}
+</style>

@@ -4,7 +4,9 @@ import Pair from '../../../components/Pair.astro'
 import Projection from '../../../components/projection/Projection.astro'
 import Revisit from '../../../components/Revisit.astro'
 import {groups,practicePath,practiceUnit} from '../../../lib/practice.mjs'
-import {url,link,lessons} from '../../../lib/course.mjs'
+import {url,link,lessons,byId} from '../../../lib/course.mjs'
+import TrackDirectory from '../../../components/TrackDirectory.astro'
+import {connections} from '../../../lib/electives.mjs'
 import {byUnit,available,refs,legacyItems,chapters,taskNames,tasks,keyFor,unitPath,handouts} from '../../../lib/foundation.mjs'
 import '../../../styles/foundation.css'
 export function getStaticPaths(){return available.map(u=>({params:{id:u.id}}))}
@@ -122,6 +124,11 @@ const labels=['模型與假設 · Model & assumptions','初稿或預測 · First
  {all.slice(n*2+1).map(t=><div data-slot={t.id}></div>)}
 </details>
 <div class="checks"><h3>自我檢查 · Self-check</h3><Pair pair={l.check}/></div>
+{id==='15.3'&&<TrackDirectory/>}
+{id==='10.5'&&<div class="see"><a href={url('cases/flushing/')}>由兩室交換到沖洗決策 · The flushing challenge across five electives →</a></div>}
+{connections[id]&&<div class="see">接着選讀 · Continue into an elective
+ {connections[id].map(k=><a href={link(k)}>{byId[k].label[0]}　·　{byId[k].title[0]} ↗<small lang="en">{byId[k].label[1]} · {byId[k].title[1]}</small></a>)}
+</div>}
 {id==='14.1'&&<details class="extra"><summary>情境來源 · Scenario background</summary>
 <p>葉片與露營的選題情境取材自 Giordano 等第五版附錄 A 收錄的 2012 年題材。練習使用自編資料，可直接按本課條件完成。<small lang="en">The leaf and camping themes draw on 2012 topics listed in Appendix A of Giordano et al., fifth edition. This self-contained activity uses original simulated data.</small></p></details>}
 {(readings.length>0||links.length>0)&&<div class="cross-reading"><h3>延伸閱讀 <small>Further reading</small></h3>

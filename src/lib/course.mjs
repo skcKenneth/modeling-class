@@ -1,5 +1,6 @@
 import {readFileSync,existsSync} from 'node:fs'
 import katex from 'katex'
+import {electiveLessons} from './electives.mjs'
 function data(name) {const file='src/data/'+name+'.json';return existsSync(file)?JSON.parse(readFileSync(file,'utf8').replace(/^\uFEFF/,'').replace(/[\uE000-\uF8FF]/g,'')):[]}
 export const base='/modeling-class/', url=s=>base+s.replace(/^\/+/,'')
 export const index=data('rao-index'),colors=data('colors'), books=data('books'),legacy=data('legacy')
@@ -11,13 +12,14 @@ export function palette(n){
 }
 export function fmt(t){return String(t).split(/\$([^$]+)\$/g).map((s,i)=>i%2?katex.renderToString(s,{strict:'ignore',trust:false}):s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')).join('')}
 export const names={core:['建模基礎','Modeling basics'],lecture:['建模講座','Modeling'],supplementary:['數學補充','Mathematics'],writing:['論文寫作','Writing'],appendix:['附錄','Appendices']}
-export const lessons=[...data('core'),...data('lectures'),...data('units'),...data('prep'),...data('rao-first'),...data('rao-last'),...data('appendix')]
+export const lessons=[...data('core'),...data('lectures'),...data('units'),...data('prep'),...data('rao-first'),...data('rao-last'),...data('appendix'),...electiveLessons]
 export const byId=Object.fromEntries(lessons.map(x=>[x.id,x]))
 const expansions={...data('first-depth'),...data('middle-depth'),...data('last-depth')}
 const supports=['','supplementary-01 supplementary-02 supplementary-03','supplementary-09','supplementary-04 supplementary-05 supplementary-06','supplementary-07','supplementary-10','supplementary-08','lecture-09','core-03 supplementary-06']
 const more=['','lecture-01 writing-01','lecture-02 supplementary-02','0.8 lecture-05','lecture-03 writing-03','lecture-04 lecture-06','lecture-07 lecture-03 writing-03','writing-01 writing-02 writing-04 writing-05','writing-05 writing-02']
 const needs=['','2 1','3 5','2 1','2','3 8','5 2','5 3','1 5','8 1','2 8','6 4','7 4','8 6','8 5']
 for (const l of lessons) {
+ if(l.elective)continue
  for(const s of l.sub)s.depth=expansions[s.id]
  const part=l.id.split(/[.-]/)[0],i=parseInt(l.id.split(/[.-]/)[1])
  l.book=books.find(b=>b.id===l.id)

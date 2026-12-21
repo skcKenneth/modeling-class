@@ -1,6 +1,6 @@
 # 數學建模班 · Mathematical Modeling
 
-[建模基礎 · Core](https://skckenneth.github.io/modeling-class/core/)　·　[最優化 · Optimization](https://skckenneth.github.io/modeling-class/courses/optimization/)　·　[原有教材 · Library](https://skckenneth.github.io/modeling-class/library/)
+[建模基礎 · Core](https://skckenneth.github.io/modeling-class/core/)　·　[五大選修 · Electives](https://skckenneth.github.io/modeling-class/#tracks)　·　[水缸案例 · Flushing](https://skckenneth.github.io/modeling-class/cases/flushing/)　·　[最優化 · Optimization](https://skckenneth.github.io/modeling-class/courses/optimization/)　·　[原有教材 · Library](https://skckenneth.github.io/modeling-class/library/)
 
 由高中數學、第一行 Python 開始。每課的中英講解、投影和實驗室共用同一份資料。先自行分析，再分工參賽。學習紀錄按課節儲存在瀏覽器，可自行備份。無須登入，網站沒有收件功能。
 
@@ -10,6 +10,8 @@ Start from school mathematics and a first line of Python. Each lesson shares one
 
 - 八個共同模組、27 講改編、八課自主先修、Rao 14 章配套導讀和附錄。另提供原有工坊、講義、案例和下載。
 - Eight core modules, 27 redesigned units, eight prerequisites, a companion to 14 chapters and the appendices, plus the original archive.
+- 五門選修平行開設。常微分方程、動力系統、數值方法及空間建模各設 13 章，含第 0 章先修。四科共 156 節、52 個共用章節實驗及 12 題研究專題。另設一個跨科互動案例。見[開課指南](docs/electives.md)。
+- Each of the four new electives has an optional bridge and twelve main chapters. The five parallel tracks meet in a [shared flushing case and teaching guide](docs/electives.md). The existing Optimization routes and draft IDs remain in use.
 - 章節編排參照 Singiresu S. Rao, *Engineering Optimization: Theory and Practice*, fourth edition, Wiley, 2009. The page map uses the supplied edition. The course uses original teaching examples. Consult your copy for full textbook treatment and its original exercises.
 - [遷移清單及還原 · Archive and rollback](docs/migration.md)　·　[機讀目錄 · Release inventory](https://skckenneth.github.io/modeling-class/release.json)
 
@@ -28,7 +30,11 @@ The project path is /modeling-class/. A first build copies the pinned Pyodide di
 
 Use CHROMIUM_PATH to select a local headless Chromium binary and set FULL=1 to include the writing, extra mathematics, appendix and core checks. Run `node scripts/browser.mjs`. Set PUBLIC_URL to the published base ending in / for a live smoke test. See docs/migration.md for the archive. The simulated storage tests use synthetic records.
 
+Run `npm run test:electives` after building. The test uses a fresh Chromium context and a local preview by default. Set `PUBLIC_URL=https://skckenneth.github.io/modeling-class/` to check the deployed site. It checks all 156 new readers at two viewport sizes and runs six representative labs. Set `FULL=1` to exercise all 52 labs in the browser. The regular build separately runs all distinct default programs through Pyodide. The optional Lean 4 check `lean scripts/TwoRunRates.lean` covers only the two-run uniqueness argument in ODE 10.2.
+
 ## 增加教材 · Adding content
+
+For the new electives, edit chapter records under `src/data/electives/`. The reading map in `readings.mjs` follows the eight specified editions. Keep the printed page and one-based PDF position distinct. Project briefs live in `projects.mjs`. The stage, entry, prerequisite, route and cross-course definitions live in `src/lib/electives.mjs`. Treat existing IDs such as `ode-02-3` as durable keys. The three lessons of each chapter share a starter program and store independent drafts. Output can include `xy x y label`, `xy x y dots:label` or `grid i j value`. The viewer supports 500 plotted points and a 40 × 40 grid. Keep raw course books, student work and instructor solutions out of the source tree.
 
 1. Keep existing IDs stable. The public source data are in src/data. Keep one Chinese–English pair per paragraph. Use inline dollar signs for KaTeX. Each lesson contains its identifier, title, lead, steps, subsections, worked example, Python code, practice and hint. Use a numeric p on the first line and a bilingual explanation below it. Each output line beginning with xy and two numbers supplies a plotted point.
 2. Register a new collection, its unique route prefix, chapter navigation and related lessons in src/lib/course.mjs. Route lists can reorder existing IDs without changing their canonical URLs or the mc:v1 storage keys. The reader, presentation and lab share src/pages/[...route].astro. Keep new book indexes separate from rao-index.json. Maintain page and edition metadata independently for every book.

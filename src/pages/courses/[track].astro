@@ -1,0 +1,131 @@
+---
+import Shell from '../../components/Shell.astro'
+import Pair from '../../components/Pair.astro'
+import TrackFigure from '../../components/TrackFigure.astro'
+import {tracks,stages,trackByKey,chapterStart,modes,lessonID} from '../../lib/electives.mjs'
+import {url,palette,link} from '../../lib/course.mjs'
+import {unitPath,byUnit} from '../../lib/foundation.mjs'
+import projects from '../../data/electives/projects.mjs'
+export function getStaticPaths(){
+  return tracks.map(t=>({params:{track:t.slug},props:{key:t.key}}))
+}
+const t=trackByKey[Astro.props.key],{key,chapters}=t
+const words=(ch,n,l,i)=>[lessonID(key,n,i+1),n+'.'+(i+1),...ch.title,...l.title,...modes[i],...l.lead,...l.steps.flat(),...ch.refs.flatMap(r=>[r.author,r.title,r.key,r.section])].join(' ')
+const fields=[['question','研究問題','Question'],['baseline','基準模型','Baseline'],['test','對照與壓力測試','Comparison and stress test'],['evidence','提交證據','Evidence to submit']]
+---
+<Shell title={t.title.join(' · ')} chapter={t.color}>
+<div class="crumb"><a href={url('#tracks')}>← 五大選修 · Electives</a><span>{key.toUpperCase()}　/　13 CHAPTERS</span></div>
+<div class="course-top">
+ <div class="heading compact">
+  <h1>{t.title[0]}<small lang="en">{t.title[1]}</small></h1>
+  <p>{t.question[0]}{t.scope[0]}<small lang="en">{t.question[1]} {t.scope[1]}</small></p>
+  <div class="actions">
+   <a class="btn" href={link(lessonID(key,t.first))}>從案例開始 · Try a case →</a>
+   <a href="#ch-0">先修 · Bridge ↓</a><a href="#projects">專題 · Projects ↓</a>
+  </div>
+ </div>
+ <TrackFigure code={key}/>
+</div>
+<aside class="routes">
+ <h2>按問題選讀 <small lang="en">Suggested routes</small></h2>
+ <p>按章號跳讀，或在下方逐節選擇。各科可以獨立修讀。<small lang="en">Follow a chapter sequence or choose individual lessons below. No other elective is required.</small></p>
+ {t.paths.map(([zh,en,seq])=><div class="route"><b>{zh}<small lang="en">{en}</small></b><nav>{seq.map(n=><a href={typeof n==='string'?link(chapterStart(key,n)):'#ch-'+n} title={chapters[parseInt(n)].title.join(' · ')}>{n}</a>)}</nav></div>)}
+ {key==='ds'&&<p>離散路線在第 10 章只需讀倍週期部分。<small lang="en">For the discrete route, focus on period doubling in Chapter 10.</small></p>}
+ <div class="route"><b>重溫共同基礎<small lang="en">Review Foundations</small></b><nav>{t.core.map(id=><a href={unitPath(id)}>{id} ↗</a>)}</nav></div>
+ <a href={url('cases/flushing/')}>共用案例 · The flushing challenge ↗</a>
+</aside>
+<section id="catalog">
+ <h2>課程目錄 <small lang="en">39 lessons · 13 experiments</small></h2>
+ <label class="search">⌕ <input type="search" id="filter" placeholder="問題、方法、書名或課號 · Find a lesson" aria-label="搜尋本課程 Search course"/></label>
+ <nav class="levels" aria-label="選擇程度 Filter level">{[['全部','All'],...stages].map(([zh,en],i)=><button data-level={i-1} aria-pressed={i===0?'true':'false'}>{zh}<small lang="en">{en}</small></button>)}</nav>
+ <output aria-live="polite" id="matches"></output>
+ {stages.map(([zh,en],level)=><section data-stage={level}>
+  <h3>{zh} <small lang="en">{en}</small></h3>
+  {level>0&&<div class="goal"><b>完成標準 · Evidence of learning</b><Pair pair={t.goals[level-1]}/></div>}
+  {chapters.map((ch,n)=>ch.stage===level&&<details class="chapter" id={'ch-'+n} data-ch={n} style={palette(n)} open={n===t.first}>
+    <summary><b>{String(n).padStart(2,'0')}</b><span>{ch.title[0]}<small lang="en">{ch.title[1]}</small></span><span class="chips">{modes.map(([zh])=><em>{zh}</em>)}</span></summary>
+    <div class="inset">
+      <div class="prep">先修 · Before starting</div><Pair pair={ch.prep}/>
+      <div class="listing">{ch.lessons.map((l,i)=><a data-find={words(ch,n,l,i)} href={link(lessonID(key,n,i+1))}>
+       <b>{n}.{i+1}　{modes[i][0]}</b><span>{l.title[0]}<small lang="en">{l.title[1]}</small></span>
+       <em>{modes[i][1]}</em><strong>→</strong></a>)}</div>
+      <a class="lablink" href={link(lessonID(key,n,3))+'#lab'}>打開本章實驗 · Open Python lab ↗</a>
+    </div>
+   </details>)}
+ </section>)}
+</section>
+<section id="projects">
+ <h2>研究專題 <small lang="en">Independent investigations</small></h2>
+ <p>選一題，先重現基準結果。固定輸入及評量準則，每次只改一項。附上資料來源或模擬設定、推導、可重跑程式及圖表。即使未有改善，也可用證據指出失效原因。<small lang="en">Reproduce the baseline. Hold inputs and criteria fixed while changing one feature. Include data sources or simulation settings, derivations, runnable code and plots. A negative result can establish where a method fails.</small></p>
+ {projects[key].map((p,i)=><details class="project" id={'project-'+(i+1)}>
+  <summary>{i+1}　{p.title[0]}<small lang="en">{p.title[1]}</small></summary>
+  {fields.map(([field,z,e])=><div class="field"><b>{z} · {e}</b><Pair pair={p[field]}/></div>)}
+  <div class="route"><b>起步實驗 · Start here</b><nav>{p.chapters.map(n=><a href={link(lessonID(key,n,3))+'#lab'}>{n}.3 ↗</a>)}</nav></div>
+  <a href={unitPath('15.3')}>帶回作品集 · Revisit your portfolio →</a>
+ </details>)}
+ <h3>帶回共同基礎 <small lang="en">From a project to a portfolio</small></h3>
+ <p>保留原模型，分開列出證明、數值觀察和未驗證的假設。讓同伴重跑，再說明新證據有否改變建議。<small lang="en">Keep the original model. Separate proofs, numerical observations and untested assumptions. Have a peer rerun the comparison, then explain whether the evidence changes your advice.</small></p>
+ <div class="handoff">{['12.3','13.1','14.2','15.3'].map(id=><a href={unitPath(id)}>{id}　{byUnit[id].title[0]} ↗<small lang="en">{byUnit[id].title[1]}</small></a>)}</div>
+</section>
+</Shell>
+<script is:inline>
+const box=document.querySelector('#filter'), buttons=[...document.querySelectorAll('[data-level]')]
+let level=-1
+function filterLessons(){
+ const q=box.value.trim().toLowerCase()
+ buttons.forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.level===level)))
+ let count=0
+ for(const section of document.querySelectorAll('[data-stage]')){
+   const keep=level<0||level===+section.dataset.stage
+   for(const chapter of section.querySelectorAll('[data-ch]')){
+     for(const a of chapter.querySelectorAll('[data-find]')){
+       a.hidden=!keep||!a.dataset.find.toLowerCase().includes(q)
+       if(!a.hidden)count++
+     }
+     chapter.hidden=!chapter.querySelector('[data-find]:not([hidden])')
+     chapter.open=!chapter.hidden&&(!!q||level>=0||chapter.defaultOpen)
+   }
+   section.hidden=!section.querySelector('[data-ch]:not([hidden])')
+ }
+ document.querySelector('#matches').textContent=count?count+' 節 · lessons':'找不到符合的課節，請清除搜尋或切回全部。 · No results. Clear the search or choose All.'
+}
+for(const chapter of document.querySelectorAll('[data-ch]'))chapter.defaultOpen=chapter.open
+box.oninput=filterLessons
+buttons.forEach(b=>b.onclick=()=>{level=+b.dataset.level;filterLessons()})
+function reveal(){
+ const el=document.getElementById(location.hash.slice(1))
+ if(el?.tagName!=='DETAILS')return
+ if(el.hasAttribute('data-ch')){level=-1;box.value='';filterLessons()}
+ el.open=true
+ el.scrollIntoView({block:'start'})
+}
+window.addEventListener('hashchange',reveal)
+for(const a of document.querySelectorAll('a[href^="#ch-"]'))a.addEventListener('click',()=>{if(location.hash===a.hash) reveal()})
+filterLessons()
+if(location.hash)reveal()
+</script>
+<style>
+.goal{margin:0 0 1.15rem;border-left:3px solid var(--ink);padding:.4rem 1rem;font-size:.95rem;background:#f2f2ea}
+.goal :global(.pair){margin:.5rem 0}
+.handoff{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:1rem}
+.handoff a{border-top:1px solid var(--line);padding:1rem 0}
+.course-top{display:grid;grid-template-columns:1.4fr minmax(280px,1fr);gap:6%;align-items:center;padding:1.8rem 0 3rem}
+.course-top h1{font-size:clamp(1.9rem,3.15vw,2.8rem)}
+.routes{padding:1.7rem 0;border-block:1px solid var(--line)}
+.routes h2{margin:0}
+.route,.route nav,.levels{display:flex;gap:.6em;align-items:center;flex-wrap:wrap}
+.route{margin:1em 0}.route b{min-width:13rem}
+.route a,.chips em{padding:.28rem .75rem;background:color-mix(in srgb,var(--paper) 42%,white);color:var(--ink);border:1px solid var(--line);font-size:.92rem;font-style:normal}
+.route a:hover{background:white}
+.levels button{font-size:.95rem}
+.levels button[aria-pressed=true]{background:var(--ink);color:white}
+.levels button[aria-pressed=true] small{color:white}
+#matches,.lablink{display:block;margin-top:1rem;font-size:.94rem}
+#matches{color:var(--sub)}.prep{font-weight:600;color:var(--ink)}
+[data-stage] h3{display:flex;gap:.55rem;flex-wrap:wrap;align-items:baseline;margin:2rem 0 1rem}
+.project{border-top:1px solid var(--line);padding:1rem 0}
+.project summary{font-size:1.24rem}
+.field{margin:1.2rem 0}.field b{color:var(--ink)}
+details{scroll-margin-top:1rem}
+@media(max-width:760px){.course-top{grid-template-columns:1fr;gap:1rem;padding-top:.5rem}.course-top figure{width:100%}.route b{width:100%}.levels{display:grid;grid-template-columns:1fr 1fr}.levels button:first-child{grid-column:1/-1}.levels button{height:100%}}
+</style>

@@ -5,6 +5,7 @@ import {lessons,collections,base,index,colors,books,fmt,link,opt} from '../src/l
 import {loadPyodide} from 'pyodide'
 import {resolve,sep} from 'node:path'
 import {checkFoundation} from './foundation-audit.mjs'
+import {checkElectives,checkExperiment} from './elective-audit.mjs'
 const files=readdirSync('dist',{recursive:true}).filter(f=>statSync('dist/'+f).isFile()).map(f=>f.replaceAll('\\','/'))
 const all=new Set(files),html=files.filter(f=>f.endsWith('/index.html')||f==='index.html')
 const cover=new Set(),ids=new Set(),urls=new Set(),record=[],texts=new Map()
@@ -51,8 +52,9 @@ for(const l of lessons){
   assert.equal(createHash('sha256').update(read('dist/resources/mathematical-modeling-lecture-materials/'+d.file)).digest('hex'),d.sha256)
  }
  assert(body.includes('data-down="ipynb"')&&body.includes('data-mode="lab"'))
- record.push({id:l.id,path:link(l.id),chapter:l.chapter,sub:l.sub.map(s=>s.id),pages:l.section?[l.section.page,l.section.pdf]:undefined})
+ record.push({id:l.id,path:link(l.id),chapter:l.chapter,sub:l.sub.map(s=>s.id),pages:l.section?[l.section.page,l.section.pdf]:undefined,...(l.elective?{track:l.group,slot:l.slot+1}:{})})
 }
+const electives=checkElectives(get,pair)
 for(const id of Object.keys(index)){
  if(/^(\d+|B|C)$|[.](references|problems)$/.test(id))continue
  assert(cover.has(id),'Missing '+id)
@@ -72,14 +74,16 @@ const py=await loadPyodide({indexURL:resolve('dist/engine')+sep})
 await py.loadPackage('numpy')
 let snippets=0
 for(const l of lessons){
+ if(l.elective&&l.slot!==2) continue // One experiment is shared by all three lessons of a chapter.
  const ns=py.toPy({__name__:'__main__'});let lines=[]
  py.setStdout({batched:s=>lines.push(s)})
- try{const r=await py.runPythonAsync(l.code,{globals:ns});r?.destroy?.();assert(lines.length,l.id+' no text output');snippets++}
+ try{const r=await py.runPythonAsync(l.code,{globals:ns});r?.destroy?.();assert(lines.length,l.id+' no text output');if(l.elective)checkExperiment(l,lines);snippets++}
  catch(e){console.error(l.id,String(e));process.exit(1)}
  finally{ns.destroy()}
 }
 write('dist/sitemap.xml','<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+urlset.map(u=>'<url><loc>'+u+'</loc></url>').join('\n')+'\n</urlset>')
 const foundation=await checkFoundation({get,pair,py,record})
 const counts={lessons:record.length,core:collections.core.length,units:books.length,prep:collections[0].length,sections:146,subsections:160,reviews:14,appendix:collections.appendix.length,bilingual,refs,snippets:snippets+foundation.snippets,pages:html.length,foundation}
+counts.electives=electives
 write('dist/release.json',JSON.stringify({revision:process.env.GITHUB_SHA||'local',counts,lessons:record},null,2))
 console.log('Release checks passed',counts)

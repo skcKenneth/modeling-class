@@ -1,0 +1,117 @@
+---
+import Shell from '../../components/Shell.astro'
+import Pair from '../../components/Pair.astro'
+import {url,link} from '../../lib/course.mjs'
+import {unitPath} from '../../lib/foundation.mjs'
+import {flushing,curve} from '../../lib/flushing.mjs'
+const initial=flushing(2.2,1)
+const routes=[
+ ['ode-06-1','常微分方程','Differential equations','畫出四個流向。寫出兩室收支，解釋哪一項令總量下降。','Draw the four flows. Identify the term that reduces total mass.'],
+ ['ds-04-1','動力系統','Dynamical systems','先將流量設為零，再恢復沖洗。比較兩個系統受擾動後的長期狀態。','Compare recovery after a perturbation with and without flushing.'],
+ ['nm-03-1','數值方法','Numerical methods','先核對時限，再估計兩室同時達標的時間。記錄縮小步長後時間的改變。','Check the deadline, then estimate the joint crossing time. Repeat with smaller steps.'],
+ ['pde-11-1','空間建模','Spatial modeling','若室內也混合不均，怎樣找出最遲達標的一格？重新列出邊界條件。','If each chamber mixes unevenly, which cell clears last? Specify new boundary conditions.'],
+ ['12.3','最優化','Optimization','先在滑桿可選的恆定流量中找出最省水的可行方案，再考慮分時調節。','Find the least water use among feasible slider settings, then consider a time-varying control.']
+]
+---
+<Shell title="水缸沖洗 · The flushing challenge" chapter={3}>
+ <div class="crumb"><a href={url('#tracks')}>← 五大選修 · Electives</a><a href={unitPath('10.5')}>共同基礎 10.5 · Foundations ↗</a></div>
+ <div class="heading compact">
+  <div class="eyebrow">10.5　 /　 SHARED CASE</div>
+  <h1>沖洗二十分鐘，兩室都達標嗎？<small lang="en">After twenty minutes, are both chambers clear?</small></h1>
+  <p>兩室起初分別有 9 克和 3 克色素。每室 10 L，室內混勻，兩方向各交換 3 L/min。清水只流入甲室，同量混合液從甲室排走。<small lang="en">A starts with 9 g of dye and B with 3 g. Each well-mixed chamber holds 10 L. Exchange is 3 L/min each way. Fresh water enters A and the same volume drains from A.</small></p>
+  <p>在第 20 分鐘，兩室濃度各須不高於 0.10 g/L。先猜哪一室較慢，再試改變流量或步長。<small lang="en">Each chamber must reach 0.10 g/L or less at minute 20. Predict the slower chamber, then vary one setting at a time.</small></p>
+ </div>
+ <div class="experiment">
+  <div class="settings">
+   <label for="water">沖洗流量 · Flow <output id="flow">2.2</output> L/min</label>
+   <input type="range" min="0" max="5" step=".1" value="2.2" id="water"/>
+   <label for="step">Euler 步長 · Step (min)</label>
+   <select id="step">{[1,.5,.25,.125].map(h=><option value={h}>{h}</option>)}</select>
+   <div class="control"><button id="sealed">封閉 · Seal</button><button id="restore">重設 · Reset</button></div>
+   <div>用水量 · Water used <b id="litres">44 L</b></div>
+   <small>模擬情境，無褪色。<br/>Simulated case without fading.</small>
+  </div>
+  <figure>
+   <figcaption>兩室的色素質量 <small lang="en">Dye mass in each chamber</small></figcaption>
+   <svg viewBox="0 0 540 290" role="img" aria-label="兩室色素質量隨時間的變化 Dye mass over time in A and B">
+    {[0,1,3,6,9].map(n=><g><path d={'M46 '+(256-24*n)+'h460'} stroke={n===1?'#753a34':'#d2d6d3'} stroke-dasharray={n===1?'3 4':'none'}/><text x="32" y={261-24*n} text-anchor="end">{n}</text></g>)}
+    <path d="M46 25V256H513" stroke="#505b61" fill="none"/>
+    {[0,5,10,15,20].map(n=><text x={46+23*n} y="277" text-anchor="middle">{n}</text>)}
+    <text x="28" y="20">g</text><text x="447" y="277" text-anchor="middle">min</text>
+    {[1,2].map(i=><g fill="none" stroke={i===1?'#175b65':'#a44b25'} stroke-width="2.4">
+     <polyline id={'exact-'+i} points={curve(initial.exact,i)}/>
+     <polyline id={'estimate-'+i} points={curve(initial.euler,i)} stroke-dasharray="5 5"/>
+    </g>)}
+   </svg>
+   <div class="legend"><b>甲 A</b><b>乙 B</b><span>━ 解析解 Exact</span><span>┄ Euler</span><span>··· 1 g 上限 Limit</span></div>
+  </figure>
+ </div>
+ <div class="results" aria-live="polite">
+  {['reference','estimate'].map((key,i)=><section id={key}>
+   <h3>{i?'Euler':'解析解 · Exact'} <b data-verdict>{initial[key].pass?'達標 · Pass':'未達標 · Miss'}</b></h3>
+   <div class="values">{[['a','甲 A'],['b','乙 B'],['mean','平均 Mean']].map(([k,label])=><div>{label}<strong data-value={k}>{initial[key][k].toFixed(5)}</strong></div>)}</div>
+  </section>)}
+ </div>
+ <small>第 20 分鐘的濃度，單位 g/L。判斷用未捨入的數值。<br/>Concentrations at minute 20 in g/L. Decisions use unrounded values.</small>
+ <p id="conflict" role="status">兩法的判斷不同。保持相同流量，逐次將步長減半。<small lang="en">The decisions differ. Keep flow fixed and successively halve the step.</small></p>
+ <details>
+  <summary>由質量收支核對結果 · Check the balance and reference</summary>
+  <Pair pair={['設兩室色素質量為 $x,y$ 克，沖洗流量為 $w$ L/min，$k=w/10$。交換每分鐘淨移走甲室 $0.3(x-y)$ 克，排水另帶走 $kx$ 克。','Let $x,y$ be dye masses in grams and $k=w/10$ for flow $w$ in L/min. Net exchange takes $0.3(x-y)$ g/min from A. The drain removes another $kx$ g/min.']}/>
+  <Pair pair={['$x^{\\prime}=0.3(y-x)-kx$，$y^{\\prime}=0.3(x-y)$。相加得 $(x+y)^{\\prime}=-kx$。令 $w=0$ 核對總量是否一直為 12 克。','With $x^{\\prime}=0.3(y-x)-kx$ and $y^{\\prime}=0.3(x-y)$, the sum satisfies $(x+y)^{\\prime}=-kx$. Set $w=0$ and check that the total stays at 12 g.']}/>
+  <Pair pair={['特徵值為 $-0.3-k/2\\pm\\sqrt{0.09+k^2/4}$。每室的解是兩個指數項之和，用初值和初始變化率確定係數。Euler 則用同一時刻兩室的讀數同步更新。','The eigenvalues are $-0.3-k/2\\pm\\sqrt{0.09+k^2/4}$. For each chamber, match the two exponential coefficients to its initial mass and slope. Euler updates both chambers from the same time level.']}/>
+  <p>Euler 質量殘差 · Final mass + cumulative discharge − 12 g　<output id="balance">{initial.balance.toExponential(2)}</output> g</p>
+  <small>收支吻合仍可能算錯達標時間。各課的例子有獨立設定，轉用前須核對體積、單位和邊界。<br/>A closed balance alone cannot certify the crossing time. Check volumes, units and boundaries before reusing another lesson's example.</small>
+ </details>
+ <h2>把同一條問題帶到五科 <small lang="en">Five ways to investigate</small></h2>
+ {routes.map(([id,z,e,q,en])=><a class="way" href={link(id)}><b>{z}<small lang="en">{e}</small></b><span>{q}<small lang="en">{en}</small></span><strong>↗</strong></a>)}
+ <h2>交出甚麼證據？ <small lang="en">What would convince you?</small></h2>
+ <Pair pair={['高中入門　假設兩個模型分別報告 19.8 和 20.2 分鐘。這是假設例子。兩個建議相同嗎？列出還要核對的資料。','Foundations　Suppose two models report 19.8 and 20.2 minutes. These are hypothetical values. Do their recommendations agree? List what you would check.']}/>
+ <Pair pair={['本科應用　交出固定流量的步長比較表。以解析解核對最慢一室的達標時間，說明只看平均值會漏掉甚麼。','Undergraduate　Tabulate results at fixed flow. Check the last crossing against the exact solution and explain what the average hides.']}/>
+ <Pair pair={['研究型建模　分開檢查時間步、交換率及混合假設。用濃度誤差推算時間誤差之前，先在越界附近給出斜率絕對值的正下界。若時間範圍跨過期限，提出最能縮窄範圍的量測。','Research　Separate time-step, exchange-rate and mixing effects. Bound the absolute slope away from zero near the crossing before translating concentration error into timing error. If the interval straddles the deadline, propose a measurement to narrow it.']}/>
+ <div class="actions"><a href={url('courses/differential-equations/#project-2')}>延伸專題 · Fixed-budget project →</a><a href={unitPath('13.1')}>回到驗證與敏感度 · Validation →</a></div>
+</Shell>
+<script>
+ import {flushing,curve} from '../../lib/flushing.mjs'
+ const get=id=>document.getElementById(id)
+ function update(){
+  const w=+get('water').value,r=flushing(w,+get('step').value)
+  get('flow').textContent=w.toFixed(1)
+  get('litres').textContent=r.water.toFixed(0)+' L'
+  get('balance').textContent=r.balance.toExponential(2)
+  for(const i of [1,2]){
+    get('exact-'+i).setAttribute('points',curve(r.exact,i))
+    get('estimate-'+i).setAttribute('points',curve(r.euler,i))
+  }
+  for(const key of ['reference','estimate']){
+    const row=get(key)
+    for(const field of row.querySelectorAll('[data-value]'))field.textContent=r[key][field.dataset.value].toFixed(5)
+    row.querySelector('[data-verdict]').textContent=r[key].pass?'達標 · Pass':'未達標 · Miss'
+  }
+  get('conflict').hidden=r.reference.pass===r.estimate.pass
+ }
+ get('water').oninput=get('step').onchange=update
+ get('sealed').onclick=()=>{get('water').value='0';update()}
+ get('restore').onclick=()=>{get('water').value='2.2';get('step').value='1';update()}
+ update()
+</script>
+<style>
+.experiment,.results,.way{display:grid;grid-template-columns:1fr 2fr;gap:1.4rem;align-items:center}
+.experiment{background:#f2f3ed;border-block:1px solid var(--line);padding:1.2rem}
+.settings label,.settings select,.settings input{display:block;width:100%;margin:.45rem 0}
+.settings input{margin-bottom:1.4rem}
+.settings output{font-weight:700}
+figure{background:white;padding:1rem}
+figcaption{font-weight:600}
+svg{display:block;width:100%;font:15px Consolas,monospace}
+.legend,.values{display:flex;justify-content:space-between;gap:.4rem;flex-wrap:wrap;font-size:.89rem}
+.legend b:first-child{color:#175b65}.legend b:nth-child(2){color:#a44b25}
+.results{grid-template-columns:1fr 1fr}
+.results section{padding-bottom:.9rem}
+.results h3{display:flex;gap:.4rem;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding-bottom:.6rem}
+.results h3 b{font:600 1rem "Segoe UI",sans-serif}
+.values strong{display:block;font:1.3rem Consolas,monospace}
+#conflict{color:#803912;font-weight:600}
+details{margin:1rem 0;padding:1rem 0;border-block:1px solid var(--line)}
+.way{grid-template-columns:1fr 2.2fr auto;border-bottom:1px solid var(--line);padding:1rem 0}
+@media(max-width:800px){.experiment,.results{grid-template-columns:minmax(0,1fr);gap:.5rem}.experiment,figure{padding:.6rem}.way{grid-template-columns:1fr auto;gap:.5rem}.way span{grid-row:2}.values strong{font-size:1.06rem}svg{font-size:clamp(16px,calc(37px - 4vw),22px)}}
+</style>

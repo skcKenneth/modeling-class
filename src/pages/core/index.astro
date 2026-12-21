@@ -2,7 +2,8 @@
 import Shell from '../../components/Shell.astro'
 import List from '../../components/List.astro'
 import CoreDirectory from '../../components/CoreDirectory.astro'
-import {collections,url,opt} from '../../lib/course.mjs'
+import {collections,url} from '../../lib/course.mjs'
+import TrackDirectory from '../../components/TrackDirectory.astro'
 import {available} from '../../lib/foundation.mjs'
 import {groups,chaptersOnly} from '../../lib/practice.mjs'
 const notebookCount=1+available.length+groups.filter(t=>t.notebook).length
@@ -26,4 +27,4 @@ const mainCount=1+available.length+chaptersOnly.filter(t=>t.notebook).length
 <CoreDirectory/>
 <section class="aside"><h2>整理參賽作品 <small>Build your portfolio</small></h2>
 <p>個人保留模型圖、假設表、手算核對、程式與圖表、修改前後的結論。團隊另交完整論文、來源清單、分工與重跑記錄。<small>Keep your model sketch, assumptions, hand check, code, plot and two drafts. Teams add a paper, sources, responsibilities and a rerun log.</small></p>
-<a class="btn" href={url(opt)}>最優化 · Optimization →</a></section></Shell>
+</section><TrackDirectory/></Shell>

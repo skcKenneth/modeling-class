@@ -1,4 +1,5 @@
 import {journal} from './task-journal.js'
+import {plotExperiment} from './elective-plot.js'
 const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)]
 const {id,flavor}=$('.lesson').dataset, code=$('#code'),original=code.value, param=$('#p'),notes=all('.note'),checks=all('[data-check]'),run=$('#run'),stop=$('#stop'),result=$('#result'),chart=$('#chart'),slider=$('#slider'),sides=$('#sides')
 const key='mc:v1:'+id, routes=JSON.parse($('#routes').textContent),from=new URLSearchParams(location.search).get('from')
@@ -117,6 +118,7 @@ $('#upload').onchange=async e=>{const f=e.target.files[0];if(!f)return
  catch{$('#save').textContent='請用同一課的備份 · Use a backup from this lesson'}e.target.value=''}
 if($('#claim'))$('#claim').onchange=e=>$('#feedback').textContent=({a:'只有一天的模擬。 Only one day was simulated.',b:'(8 − 6) / 8 = 25%　留意適用範圍。 Keep the scope.'})[e.target.value]||''
 function plot(text){
+ if(flavor==='elective')return plotExperiment(chart,text)
  const xy=text.split('\n').filter(l=>l.startsWith('xy ')).map(l=>l.split(' ').slice(1).map(Number)).filter(a=>a.length===2&&a.every(Number.isFinite)).slice(0,500)
  if(xy.length<2)return
  const xl=xy.map(a=>a[0]),yl=xy.map(a=>a[1]),X=Math.max(...xl),Y=Math.max(...yl),x=Math.min(...xl),y=Math.min(...yl)
