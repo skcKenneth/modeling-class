@@ -1,0 +1,415 @@
+[
+  {
+    "id": "P1",
+    "unit": "2.2",
+    "title": [
+      "由手算到第一段程式",
+      "From arithmetic to a first program"
+    ],
+    "goal": [
+      "把一個有單位的量寫成算式，保留精度，再驗算。",
+      "Turn a quantity with units into code, keep precision and verify it."
+    ],
+    "steps": [
+      [
+        "逐行由上而下執行。# 後是註解。area = 36 把 36 存入名為 area 的變數。稍後再寫 area = 49 就改用 49。名稱大小寫有別。",
+        "Run lines from the top. # starts a comment. area = 36 stores 36 under the name area. A later area = 49 changes its value. Names are case-sensitive."
+      ],
+      [
+        "加減乘除用 +、-、*、/。平方寫 side ** 2。先算括號內，再算次方、乘除、加減。同級乘除由左至右。用 3 * side 表示三倍。",
+        "Use +, -, * and / for arithmetic. Square a length with side ** 2. Evaluate parentheses, powers, multiplication and division, then addition and subtraction. Work left to right for products and quotients. Write 3 * side for three times the length."
+      ],
+      [
+        "先寫 import math 才可用 math.sqrt(36) 求平方根，或用 math.pi 代表圓周率。math.floor(3.8) 取不大於 3.8 的最大整數。",
+        "Begin with import math to use math.sqrt(36) for a square root and math.pi for π. math.floor(3.8) gives the largest integer no greater than 3.8."
+      ],
+      [
+        "print('cm', side) 會顯示文字和數值。文字要用成對直引號。round(side, 2) 取至兩位小數，只在展示時用。保留原值計算可放多少件。",
+        "print('cm', side) displays text and a value. Enclose text in matching straight quotes. round(side, 2) rounds to two decimal places. Round for display only. Count what fits using the original value."
+      ],
+      [
+        "先猜結果再執行。assert pieces == 4 檢查是否相等。通過時沒有訊息，失敗時看 AssertionError 所在行。若見 NameError，檢查變數拼法和先後次序。符號 <= 和 < 分別表示小於等於和小於。",
+        "Predict before running. assert pieces == 4 checks equality. Success is silent. On AssertionError, inspect the indicated line. For NameError, check spelling and order of assignment. The signs <= and < mean at most and less than."
+      ]
+    ],
+    "example": [
+      "正方形地磚面積 36 cm²。先求邊長，再算 25 cm 長的一排能放多少整塊。另算繞一個半徑等於磚邊長的圓所需的線長。",
+      "A square tile has area 36 cm². Find its side and the number of whole tiles that fit along 25 cm. Also find the length of thread around a circle with that side as its radius."
+    ],
+    "code": "import math\narea = 36  # cm²\nside = math.sqrt(area)\npieces = math.floor(25 / side)\nthread = 2 * math.pi * side\nprint('side in cm', side)\nprint('pieces', pieces)\nprint('thread in cm', round(thread, 2))\nassert side ** 2 == area\nassert pieces == 4",
+    "practice": [
+      "用 52 cm 的絲帶做圓環，每個半徑 2 cm，接頭另需 1 cm。沿用起始變數，在 loop 存一個圓環連接頭的用量，在 count 存整個圓環的數量，在 left 存剩餘厘米。印出數量和餘長。",
+      "Make rings from 52 cm of ribbon. Each ring has radius 2 cm and needs 1 extra cm for its join. Use the starter variables. Store length including the join in loop, whole rings in count and leftover cm in left. Print the count and remainder."
+    ],
+    "starter": "import math\nribbon = 52\nradius = 2\njoin = 1\n# 一個圓環連接頭 · length of one ring with join\n# loop =\n# 整環數和餘長 · whole rings and remainder\n# count =\n# left =\n# print(...)",
+    "tests": "assert round(loop, 6) == 13.566371\nassert count == math.floor(count)\nassert 0 <= left < loop\nassert round(count * loop + left, 6) == ribbon",
+    "check": [
+      "把整環用量和餘長加回，應等於原長。餘長要足夠小，不能多做一個。只改 ribbon 為 20 再自測。",
+      "The length used plus the remainder should recover the original. The remainder must be too small for another ring. Try changing only ribbon to 20."
+    ],
+    "frame": "We converted […] into […] and rounded only when reporting […].",
+    "writing": [
+      "C02",
+      "C09",
+      "C10"
+    ]
+  },
+  {
+    "id": "P2",
+    "unit": "2.3",
+    "title": [
+      "把判斷寫成函式",
+      "Turn a decision into a function"
+    ],
+    "goal": [
+      "寫一次規則，用不同輸入測試邊界和平手。",
+      "Write a rule once and test its boundaries and ties."
+    ],
+    "steps": [
+      [
+        "def band(x, t): 開始定義函式，括號列出輸入名稱。每層內文縮排四個空格。band(8, 10) 會把 8 交給 x，把 10 交給 t。",
+        "def band(x, t): starts a function definition. The parentheses name its inputs. Indent each level by four spaces. band(8, 10) passes 8 to x and 10 to t."
+      ],
+      [
+        "<、>、<=、>=、==、!= 分別代表小於、大於、小於等於、大於等於、相等、不相等。結果為 True 或 False。0 <= x < 3 同時檢查上下界。",
+        "Use <, >, <=, >=, == and != for less, greater, at most, at least, equal and unequal. The result is True or False. The chain 0 <= x < 3 checks both limits."
+      ],
+      [
+        "and 要兩項都真，or 只要有一項真，not 反轉真假。用括號分清組合。例如 (x > 0) and (x <= t)。",
+        "and requires both conditions, or requires at least one, and not reverses the truth value. Use parentheses to group conditions, as in (x > 0) and (x <= t)."
+      ],
+      [
+        "if 後寫條件和冒號。若不成立，依次試 elif。else 處理餘下情形。只走第一個符合的分支。return 立即結束這次呼叫，送回可再計算的值。",
+        "Write a condition and colon after if. If it fails, try elif branches in order. else covers the remainder. Only the first matching branch runs. return ends this call and sends back a usable value."
+      ],
+      [
+        "abs(-3) 是 3，表示離零的距離。小數可能有微小誤差。若允許誤差 0.001，可用 abs(actual - target) <= 0.001 比較。用題目的精度說明容差。",
+        "abs(-3) is 3, the distance from zero. Decimals may carry tiny rounding errors. For a tolerance of 0.001 use abs(actual - target) <= 0.001. Justify the tolerance using the stated precision."
+      ],
+      [
+        "先預測界線之下、之上和剛好相等的結果。把回傳值交給 print。交換 a、b 時，分三行寫 temp = a、a = b、b = temp。逐行列出兩個值，試解釋少了第一行會丟失甚麼。",
+        "Predict results below, above and on the boundary. Send the return value to print. To swap a and b, write temp = a, a = b and b = temp on separate lines. Trace both values. What would be lost without a temporary name?"
+      ]
+    ],
+    "example": [
+      "送貨目標 t 分鐘，早到或遲到 2 分鐘內都接受。為何 x = 8、t = 10 會進入第一個分支？",
+      "Delivery is due at t minutes. Up to two minutes early or late is acceptable. Why does x = 8 with t = 10 enter the first branch?"
+    ],
+    "code": "def band(x, t):\n    if abs(x - t) <= 2:\n        return 'on time'\n    elif x < t:\n        return 'early'\n    else:\n        return 'late'\n\nassert band(7, 10) == 'early'\nassert band(8, 10) == 'on time'\nassert band(13, 10) == 'late'\nprint(band(12, 10))",
+    "practice": [
+      "完成 choose(a, b, tolerance)，比較非負步行時間。差距不大於非負容差便回傳 'tie'。否則回傳較快的 'A' 或 'B'。先預測 (7, 9, 2) 和 (7, 9, 1)。",
+      "Complete choose(a, b, tolerance) for two nonnegative walking times. Return 'tie' when the gap is at most the nonnegative tolerance. Otherwise return the faster option 'A' or 'B'. Predict (7, 9, 2) and (7, 9, 1) first."
+    ],
+    "starter": "def choose(a, b, tolerance):\n    # 加入分支 · Add the branches here\n    return 'pending'\n\nprint(choose(7, 9, 2))\nprint(choose(7, 9, 1))",
+    "tests": "assert choose(7, 9, 2) == 'tie'\nassert choose(7, 9, 1) == 'A'\nassert choose(9, 7, 1) == 'B'\nassert choose(0, 0, 0) == 'tie'",
+    "check": [
+      "交換 a、b。平手應保持平手，其他答案應交換。若只見 pending，檢查 return 的位置。",
+      "Swap a and b. Ties should remain ties and other answers should switch. If you only see pending, check the position of return."
+    ],
+    "frame": "We treated […] as a tie when the absolute difference was at most […].",
+    "writing": [
+      "C03",
+      "C12",
+      "C15",
+      "R11"
+    ]
+  },
+  {
+    "id": "P3",
+    "unit": "2.3",
+    "title": [
+      "用兩層迴圈逐格計算",
+      "Scan a grid with nested loops"
+    ],
+    "goal": [
+      "從一行擴展成一個正方網格，再加密檢查。",
+      "Extend one row to a square grid and check a finer spacing."
+    ],
+    "steps": [
+      [
+        "xs = [3, 1, 8] 建立列表。len(xs) 是項數，xs[0] 是第一項，xs[-1] 是末項。可用 xs[1] = 4 改第二項，用 xs.append(6) 在末端加一項。",
+        "xs = [3, 1, 8] makes a list. len(xs) counts items. xs[0] is first and xs[-1] is last. Change the second item with xs[1] = 4. Add an item with xs.append(6)."
+      ],
+      [
+        "sum(xs) 求和。min(xs) 和 max(xs) 找最小和最大值，也可寫 min(a, b)。先用 [] 開空列表，加入數值後才求最小或最大值。",
+        "sum(xs) adds the values. min(xs) and max(xs) give the smallest and largest. min(a, b) also works. Start an empty list with [] and fill it before taking a minimum or maximum."
+      ],
+      [
+        "for i in range(n): 令 i 由 0 到 n − 1。range(1, 4) 只取 1、2、3。for value in xs: 則逐項取得數值。迴圈內每行要縮排。",
+        "for i in range(n): runs from 0 through n − 1. range(1, 4) gives only 1, 2 and 3. for value in xs: visits each value. Indent the body."
+      ],
+      [
+        "在第一層內再放 for j in range(n):，每個 i 都會重新跑遍所有 j。計數器在兩層之前設為 0，每遇一個合適格就加 1。return 要放在兩層之外。",
+        "Nest for j in range(n): inside the first loop. Every i gets a fresh pass over j. Start a counter at 0 before both loops and add 1 per qualifying cell. Return after both loops."
+      ],
+      [
+        "邊長 1 的紙分成 n × n 格，每格寬 1/n。第 i 欄中心在 (i + 0.5)/n。若以紙的中央為原點，座標再減 0.5。長度改成 s 時，把相對座標乘 s。",
+        "For n × n cells on a unit square the width is 1/n. Column i has centre (i + 0.5)/n. Subtract 0.5 for coordinates relative to the middle, then scale by s for a square of side s."
+      ],
+      [
+        "以中心代表整格。每格同面積，面積比例便近似格數比例。先試 n = 2，再試 4、8。加密結果接近表示對這幾個網格較穩定。",
+        "Represent each equal-area cell by its centre. The count fraction approximates the area fraction. Try n = 2, 4 and 8. Close results indicate stability over those grids."
+      ],
+      [
+        "函式可以讀取呼叫前在外面定好的常數，例如標籤或紙張邊長。列出每個函式的參數和額外讀取的值。試把邊長改成參數，重跑一次核對。決策函式不能偷看外層保存的答案。",
+        "A function can read constants defined outside it before the call, such as labels or a sheet length. List its arguments and extra reads. Pass the length as an argument and rerun to check. A decision function must never read a hidden answer from outside."
+      ]
+    ],
+    "example": [
+      "紙的左邊染色至 x 小於 0.6。每個網格先存比例，最後比較最大和最小比例。",
+      "The left strip of a sheet is dyed wherever x is below 0.6. Save the fractions and compare the largest and smallest."
+    ],
+    "code": "def dyed(n):\n    hits = 0\n    for i in range(n):\n        for j in range(n):\n            x = (i + 0.5) / n\n            if x < 0.6:\n                hits = hits + 1\n    return hits / (n * n)\n\nvalues = []\nfor n in [2, 4, 8]:\n    values.append(dyed(n))\nprint(values)\nprint('spread', max(values) - min(values))",
+    "practice": [
+      "完成 corner(n)，估算單位紙張上 x < 0.5 且 y < 0.5 的區域比例，原點在左下。n 是正整數。用兩層迴圈，剛好在界線上的中心不計。比較 n = 2、3、4。",
+      "Complete corner(n) for the fraction where x < 0.5 and y < 0.5 on a unit sheet with origin at bottom left. Use two loops for positive integer n. Exclude centres on the boundary. Compare n = 2, 3 and 4."
+    ],
+    "starter": "def corner(n):\n    hits = 0\n    # 計算各格中心和命中數 · Visit centres and count hits\n    # 將下行換成比例 · Return the fraction\n    return -1\n\nfor n in [2, 3, 4]:\n    print(n, corner(n))",
+    "tests": "assert corner(1) == 0\nassert corner(2) == 0.25\nassert abs(corner(3) - 1 / 9) < 0.000001\nassert corner(4) == 0.25",
+    "check": [
+      "畫 3 × 3 格逐格標出中心。若結果大於 1，檢查分母是否為全部格數。",
+      "Mark the centres on a 3 × 3 sketch. If the fraction exceeds 1, check whether the denominator counts all cells."
+    ],
+    "frame": "Using the centres of […] equal cells, we estimated […]. Refining the grid changed […] by […].",
+    "writing": [
+      "C10",
+      "C11",
+      "C12",
+      "C13"
+    ]
+  },
+  {
+    "id": "P4",
+    "unit": "3.1",
+    "title": [
+      "把文字資料拆成可核對的行",
+      "Read and check rows of text"
+    ],
+    "goal": [
+      "保留組別和時間，記錄缺值及排除原因。",
+      "Keep group and time labels and log missing or excluded rows."
+    ],
+    "steps": [
+      [
+        "三個連續直引號可以包住多行文字。text.strip() 除去首尾空白，text.splitlines() 按行拆成列表。先印出標題和首行，確認欄名、單位和缺值記號。",
+        "Triple quotes enclose several lines. text.strip() removes outer whitespace. text.splitlines() makes a list of lines. Print the header and first row to check names, units and missing codes."
+      ],
+      [
+        "rows[1:] 由第二項取至末尾。a[i:j] 由 i 起到 j 前停止，a[:j] 由開頭取，a[:] 複製整列。文字也可這樣切。",
+        "rows[1:] starts at the second item. a[i:j] includes i and stops before j. a[:j] starts at the beginning. a[:] copies the whole list. Slices work on text too."
+      ],
+      [
+        "row.split(',') 按逗號分欄，僅適用於欄內不含逗號和引號的簡單表。field.split() 再按空白拆開多個讀數。用 len 檢查實際讀數個數。",
+        "row.split(',') separates fields in a simple table without commas or quotes inside fields. field.split() separates readings at whitespace. Check the reading count with len."
+      ],
+      [
+        "用 int('4') 讀整數，float('2.5') 讀小數。str(4) 轉回文字。文字可用 + 連接。讀值前先處理 'NA'，勿把它填成零。",
+        "Read whole numbers with int('4') and decimals with float('2.5'). str(4) converts back to text. Join text with +. Handle 'NA' before converting a reading. Keep missing and zero separate."
+      ],
+      [
+        "'NA' in items 檢查列表有沒有這個值。用於文字時，'A' in 'NA' 也是真，因為有這個字母。continue 跳到所屬迴圈下一輪。先記錄被排除的組別。遇到其他未知記號或欄數異常，讓程式停止查明原因。",
+        "'NA' in items tests list membership. On text it tests for a substring, so 'A' in 'NA' is true. continue moves to the next pass of its loop. Log each excluded group first. Stop to investigate unexpected tokens or column counts."
+      ],
+      [
+        "row.split(',')[0] 取第一欄。若 rows 是多行列表組成，rows[0][1] 就取第一行第二項。分組運算時，每次換組要重新設總和。",
+        "row.split(',')[0] takes the first field. In a list of rows, rows[0][1] selects the second item of the first row. Reset each group total before accumulating its readings."
+      ]
+    ],
+    "example": [
+      "每行是一個課室一節課的讀數。只加總讀數完整的行。B 室缺一次，C 室錄得真正的零。",
+      "Each row contains one classroom period. Sum each complete row. Room B has a missing reading and C has a measured zero."
+    ],
+    "code": "text = \"\"\"room,period,count,values\nA,am,3,1 2.5 1\nB,pm,2,NA 6\nC,pm,2,0 2\"\"\"\nrows = text.strip().splitlines()\nprint(rows[0], rows[1])\nfor row in rows[1:]:\n    cols = row.split(',')\n    assert len(cols) == 4\n    items = cols[3].split()\n    assert len(items) == int(cols[2])\n    label = cols[0] + '-' + cols[1]\n    if 'NA' in items:\n        print(label, 'missing')\n        continue\n    total = 0\n    for item in items:\n        total = total + float(item)\n    print(label, total)",
+    "practice": [
+      "完成 means(text)。標題後每行是「代號,讀數個數,空格分隔的讀數」。個數是正整數，假定欄數正常。檢查個數，略去含 NA 的行，按原順序回傳各完整行的平均值列表。",
+      "Complete means(text). After the header each valid row contains a code, a positive count and space-separated readings. Assume three columns. Check each count, skip rows containing NA and return a list of complete row means in input order."
+    ],
+    "starter": "def means(text):\n    answer = []\n    # 拆行、核對、逐行取平均 · Parse, check and average each row\n    return answer\n\nsample = \"\"\"id,n,values\nA,2,2 5\nB,2,1 NA\nC,3,0 3 6\"\"\"\nprint(means(sample))",
+    "tests": "assert means(\"\"\"id,n,values\nA,2,2 5\nB,2,1 NA\nC,3,0 3 6\"\"\") == [3.5, 3]\nassert means(\"\"\"id,n,values\nB,1,NA\"\"\") == []\nassert means(\"\"\"id,n,values\nC,1,0\nD,1,1.25\"\"\") == [0, 1.25]",
+    "check": [
+      "用同一小表記下讀入、略去、保留行數，檢查後兩者之和。若遇 ValueError，先印出無法轉換的文字。",
+      "Count rows read, skipped and kept. Check that the last two counts sum to the first. On ValueError, print the token that failed to convert."
+    ],
+    "frame": "We checked […] rows, excluded […] for […] and retained […] for analysis.",
+    "writing": [
+      "C06",
+      "R02",
+      "R04",
+      "R09",
+      "R17"
+    ]
+  },
+  {
+    "id": "P5",
+    "unit": "7.4",
+    "title": [
+      "追蹤連續事件的長度",
+      "Trace consecutive events"
+    ],
+    "goal": [
+      "分開記錄目前長度與歷來最大值，核對序列兩端。",
+      "Track current and longest lengths separately. Test both ends."
+    ],
+    "steps": [
+      [
+        "用字母代表狀態。'GGRG' 表示四盞燈，G 綠、R 紅。for light in lights: 每次取一個字母。用 lights[0] 取首個字母，先確定序列有內容。",
+        "Encode states as letters. 'GGRG' records four lights, G for green and R for red. for light in lights: visits each letter. Use lights[0] for the first only after checking that the sequence is nonempty."
+      ],
+      [
+        "current 記到眼前為止連續出現的數量，best 記已看過的最大數量。兩者一開始都是零。遇綠燈加一，遇紅燈把 current 歸零。",
+        "current counts consecutive occurrences ending here. best is the largest count seen. Both start at zero. Add one for green. Reset current to zero on red."
+      ],
+      [
+        "每讀一個字母就用 max(best, current) 更新紀錄。若只在紅燈時更新，序列末尾的綠燈可能漏掉。每條新序列都重新呼叫函式。",
+        "Update the record after every letter with max(best, current). Updating only on red may miss the last green run. Start a fresh function call for each new sequence."
+      ],
+      [
+        "若原值是數字，可用 if value >= limit: 判斷達標，然後用 text = text + 'Y' 加入字母。先決定等於門檻算哪一類。",
+        "For numbers use if value >= limit: to mark a success, then text = text + 'Y' to add a letter. Decide how values exactly at the threshold count."
+      ],
+      [
+        "文字不能逐格改寫。s.replace('?', 'G') 回傳所有問號都換成 G 的新字串。只換第 i 個位置則用 s[:i] + 'G' + s[i+1:]。保留原字串另作核對。",
+        "Strings cannot be edited in place. s.replace('?', 'G') returns new text with every ? changed to G. To change only position i use s[:i] + 'G' + s[i+1:]. Keep the original for checking."
+      ]
+    ],
+    "example": [
+      "手追 RGG 的 (current, best)，依次是 (0, 0)、(1, 1)、(2, 2)。試把紅燈移到末端，說明兩個記錄何時不同。",
+      "Trace (current, best) for RGG. The pairs are (0, 0), (1, 1) and (2, 2). Move red to the end and explain when the two records differ."
+    ],
+    "code": "def green(lights):\n    current = 0\n    best = 0\n    for light in lights:\n        assert light in 'GR'\n        if light == 'G':\n            current = current + 1\n        else:\n            current = 0\n        best = max(best, current)\n    return best\n\nfor s in ['', 'R', 'GG', 'GGRG', 'RGG']:\n    print(s, green(s))",
+    "practice": [
+      "完成 streak(scores, limit)，回傳連續達標的最多場次。分數等於或高於 limit 算達標。試 [5, 5, 0, 7, 8, 9] 和門檻 5，再把門檻改為 8。",
+      "Complete streak(scores, limit) for the longest run of consecutive games scoring at least limit. Try [5, 5, 0, 7, 8, 9] with a threshold of 5, then 8."
+    ],
+    "starter": "def streak(scores, limit):\n    # 記錄兩種長度 · Track the two lengths\n    return -1\n\nprint(streak([5, 5, 0, 7, 8, 9], 5))",
+    "tests": "assert streak([], 5) == 0\nassert streak([5, 5, 0, 7, 8, 9], 5) == 3\nassert streak([5, 5, 0, 7, 8, 9], 8) == 2\nassert streak([6, 6, 0], 6) == 2\nassert streak([0, 1], 2) == 0",
+    "check": [
+      "空列表、全部達標、全部失敗、最長段在首端或末端都要試。錯誤時在迴圈內印出每次的分數和兩個長度。",
+      "Try an empty list, all successes, all failures and the longest run at either end. When a test fails, print the score and both lengths inside the loop."
+    ],
+    "frame": "We counted […] as a success and reset the current count whenever […].",
+    "writing": [
+      "R10",
+      "R12",
+      "R16"
+    ]
+  },
+  {
+    "id": "P6",
+    "unit": "6.4",
+    "title": [
+      "先遮蔽，再判斷，最後計分",
+      "Hide, decide, then score"
+    ],
+    "goal": [
+      "生成不越界的視窗，確保方法只看到容許使用的資料。",
+      "Make windows within each group and restrict decisions to visible inputs."
+    ],
+    "steps": [
+      [
+        "長度 n 的序列，遮 k 格時第一個起點是 0，最後一個是 n − k，共 n − k + 1 次。要求 k >= 1。若 k 大於 n，range(n - k + 1) 沒有起點。",
+        "For n entries and a hidden block of length k, the starts run from 0 to n − k inclusive. Require k >= 1. If k exceeds n, range(n - k + 1) has no starts."
+      ],
+      [
+        "'?' * k 造 k 個問號。對起點 i，用 s[:i] + '?' * k + s[i+k:] 留住前後資料。每次都從原字串 s 開始。",
+        "'?' * k makes k question marks. For start i, s[:i] + '?' * k + s[i+k:] keeps the prefix and suffix. Build each window from the original string s."
+      ],
+      [
+        "將選擇規則放進只接收遮蔽字串的函式，勿讀外層的原值。若要尋找第一個符合的位置，從左到右檢查，遇到便用 break 離開最近一層迴圈。",
+        "Give the decision function only the masked string. Never read the original from the outer scope. To locate the first match, scan from the left and use break to leave the innermost loop at the match."
+      ],
+      [
+        "比較多個候選時，依次把分數加入列表。找最小值後再由左至右找第一次出現的位置。改成找最大值時先寫明哪個方向較好。",
+        "For several options, append their scores to a list. Find the minimum and scan left to right for its first occurrence. Before switching to a maximum, specify which direction is better."
+      ],
+      [
+        "先記錄選擇，再由外層用原序列讀取指定位置計分。每換一組資料，重新開始造視窗。重疊視窗會共用資料，不能當成獨立觀測。",
+        "Record the choice first. Only then let the outer code read the chosen entry from the original to score it. Restart the windows for each group. Overlapping windows share data and are dependent."
+      ]
+    ],
+    "example": [
+      "一排標籤有紅 R 和藍 B。遊戲規則固定選第一個蓋住的標籤，若該處原為紅色便得一分。先記錄選擇，再揭曉。",
+      "A row has red R and blue B labels. A game always selects the first covered label and scores one point if it was red. Record the choice before revealing it."
+    ],
+    "code": "def pick(visible):\n    for j in range(len(visible)):\n        if visible[j] == '?':\n            break\n    return j\n\nfor s in ['RBBR', 'BRR']:\n    k = 2\n    for i in range(len(s) - k + 1):\n        visible = s[:i] + '?' * k + s[i+k:]\n        j = pick(visible)\n        assert visible[j] == '?'\n        point = 0\n        if s[j] == 'R':\n            point = 1\n        print(visible, j, point)",
+    "practice": [
+      "完成 windows(s, k)，依序回傳每個連續遮蔽的字串列表。k 是正整數，若放不下，回傳空列表。只輸出遮蔽字串。用 'ABCD'、k = 2 畫出每行。",
+      "Complete windows(s, k). Return the list of strings masked at each consecutive start in order. k is positive. Return an empty list when the window cannot fit. Include only masked strings. Draw the rows for 'ABCD', k = 2."
+    ],
+    "starter": "def windows(s, k):\n    rows = []\n    # 加入每個新視窗 · Append each new window\n    return rows\n\nprint(windows('ABCD', 2))",
+    "tests": "assert windows('ABCD', 2) == ['??CD', 'A??D', 'AB??']\nassert windows('A', 2) == []\nassert windows('AB', 2) == ['??']\nassert windows('ABA', 1) == ['?BA', 'A?A', 'AB?']",
+    "check": [
+      "逐行檢查原長不變，兩端的起點都出現。另造兩個只有隱藏部分不同的輸入。可見部分相同時，同一確定規則應選同一位置。",
+      "Check the original length and the first and last starts. Make two inputs differing only inside a mask. With identical visible data a deterministic rule should select the same position."
+    ],
+    "frame": "Each decision used only […]. We revealed […] after recording […].",
+    "writing": [
+      "R11",
+      "R12",
+      "R13",
+      "R17"
+    ]
+  },
+  {
+    "id": "P7",
+    "unit": "13.1",
+    "title": [
+      "由配對結果寫出主表",
+      "Build a table from paired outcomes"
+    ],
+    "goal": [
+      "分清每行等重和每組等重，核對勝、和、負及總數。",
+      "Separate equal case and equal group weights. Reconcile wins, ties, losses and the total."
+    ],
+    "steps": [
+      [
+        "每次把同一案例的兩個結果放在 [舊值, 新值]。每組有自己的案例列表。先按編號核對配對，兩份一樣長的表仍可能次序不同。",
+        "Store a matched case as [old, new]. Keep a list of cases for each group. Match IDs first. Equal table lengths do not ensure matching order."
+      ],
+      [
+        "若數值愈小愈好，改善量 = 舊值 − 新值。正值是勝，零是和，負值是負。預先決定小數的平手容差。以下例子只比較整數。",
+        "When smaller is better, gain = old − new. A positive gain is a win, zero a tie and a negative gain a loss. Specify the tie tolerance in advance for decimals. The example compares integers."
+      ],
+      [
+        "外層每進入一組就清空該組的列表。全體的列表和計數器要放在外層迴圈之前。組平均 = 組內總和 ÷ 組內個數。空組應依計劃處理，勿除以零。",
+        "Clear the local list at the start of each group. Initialise overall lists and counters before the outer loop. Divide each group sum by its count. Follow the plan for empty groups to avoid dividing by zero."
+      ],
+      [
+        "每行等重就把全部差值取平均。每組等重就把各組平均再取平均。用 print 印出欄名、單位、組別、行數及數值，方便另一人覆算。",
+        "For equal case weights, average all differences. For equal group weights, average the group means. Print column labels, units, group, row count and value so a reader can check the calculation."
+      ],
+      [
+        "另由原始記錄算預期行數。長度不一的組別要逐組加 max(0, n - k + 1)。按月記錄時要使用實際日數，包括閏日。勝和負三數之和應等於配對總數。",
+        "Calculate the expected count from the original inputs. For varying group lengths add max(0, n - k + 1) for each group. Use actual month lengths including leap days. Wins, ties and losses must sum to the paired count."
+      ],
+      [
+        "用 [wins, ties, losses] 等列表一次回傳多個結果。記下每項位置的含義。若見 IndexError，核對索引是否從 0 開始及是否超出列表末端。",
+        "Return several results together in a list such as [wins, ties, losses]. Document the positions. For IndexError check that indices start at 0 and stay within the list."
+      ]
+    ],
+    "example": [
+      "兩個倉庫試用不同包裝。每對數字是同一批貨改動前後的損耗件數。先估計以貨批或倉庫為單位會否改變結論。",
+      "Two depots test packaging. Each pair gives the old and new damaged item counts for one batch. Predict whether weighting batches or depots equally will change the conclusion."
+    ],
+    "code": "groups = [[[5, 2], [4, 1]], [[1, 5]]]\ngains = []\naverages = []\nwins = 0\nprint('depot', 'batches', 'mean gain in items')\nfor i in range(len(groups)):\n    local = []\n    for pair in groups[i]:\n        gain = pair[0] - pair[1]\n        gains.append(gain)\n        local.append(gain)\n        if gain > 0:\n            wins = wins + 1\n    assert len(local) > 0\n    averages.append(sum(local) / len(local))\n    print(i + 1, len(local), averages[-1])\nassert len(gains) == 3\nprint('wins', wins)\nprint('per batch', sum(gains) / len(gains))\nprint('per depot', sum(averages) / len(averages))",
+    "practice": [
+      "完成 report(groups)。每組非空，每行是同一張訂單的 [原用時, 新用時]，單位為整分鐘。回傳 [勝數, 和數, 負數, 各組等重的平均改善量]。請自行加一個斷言檢查案例總數。",
+      "Complete report(groups) for nonempty groups of matched order times [old, new] in whole minutes. Return [wins, ties, losses, mean gain with equal group weights]. Add an assertion to check the total case count."
+    ],
+    "starter": "def report(groups):\n    # 設全體計數，逐組核對 · Set totals and check each group\n    return []\n\nsample = [[[8, 7], [4, 4], [3, 1]], [[2, 5]]]\nprint(report(sample))",
+    "tests": "assert report([[[8, 7], [4, 4], [3, 1]], [[2, 5]]]) == [2, 1, 1, -1]\nassert report([[[2, 2]]]) == [0, 1, 0, 0]\nassert report([[[5, 3]], [[3, 2]]]) == [2, 0, 0, 1.5]",
+    "check": [
+      "把某一組所有案例重複一次。該組平均及各組等重平均應不變，但個別勝和負次數可能改變。",
+      "Duplicate every case within one group. Its mean and the equal-group mean should stay fixed while win, tie or loss counts may change."
+    ],
+    "frame": "Across […] matched cases in […] groups, […] reduced mean […] by […] when we weighted […] equally.",
+    "writing": [
+      "C14",
+      "C22",
+      "R13",
+      "R15",
+      "R16",
+      "R18"
+    ]
+  }
+]

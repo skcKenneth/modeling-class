@@ -1,4 +1,5 @@
 ---
+import {forUnit,inquiryLink} from '../../../lib/inquiry.mjs'
 import Shell from '../../../components/Shell.astro'
 import {sources,lookup,fromCore} from '../../../lib/writing.mjs'
 import Pair from '../../../components/Pair.astro'
@@ -18,6 +19,7 @@ const unit=available[pos],ch=chapters[unit.chapter-1],all=tasks(l),n=l.concepts.
 const links=legacyItems(id),readings=refs.filter(r=>r.unit===id)
 const lessonKey=keyFor(id)
 const writing=sources[id]
+const drills=forUnit(id)
 const dynamicView=({'10.1':'rate','10.2':'field','10.3':'mix','10.4':'euler','10.5':'flow'})[id]
 const docs=handouts(id)
 const optima=({'5.3':'batch','5.4':'descent','5.5':'budget','12.3':'stock'})[id]
@@ -106,7 +108,7 @@ const labels=['模型與假設 · Model & assumptions','初稿或預測 · First
 <section id="read" class="panel">
 <Pair pair={l.lead}/>
 {mainPractice&&<a class="practice-link" href={practiceUnit(id)}>同課改編題 · Related textbook practice →</a>}
-<div class="study-nav"><a href="#example">例題與練習 · Examples ↓</a><a href="#independent">獨立練習 · Practice ↓</a><a href="#writing">英文寫作 · Writing ↓</a><button data-switch="lab">Python ↗</button></div>
+<div class="study-nav"><a href="#example">例題與練習 · Examples ↓</a><a href="#independent">獨立練習 · Practice ↓</a>{drills.length>0&&<a href="#fieldwork">研究實作 · Apply ↓</a>}<a href="#writing">英文寫作 · Writing ↓</a><button data-switch="lab">Python ↗</button></div>
 <section class="inquiry"><h2>先試一試 <small>Explore first</small></h2><Pair pair={l.explore}/></section>
 <h2>建立模型 <small>Explain the model</small></h2>
 {l.theory.map((p,i)=><div class="step"><b>0{i+1}</b><Pair pair={p}/></div>)}
@@ -118,6 +120,20 @@ const labels=['模型與假設 · Model & assumptions','初稿或預測 · First
  <div class="example"><h3>{i+1}　{c.name[0]}<small lang="en">{c.name[1]}</small></h3><Pair pair={c.example}/></div>
  <div data-slot={all[i].id}></div>
 </section>)}
+{drills.length>0&&<section id="fieldwork" class="inquiry">
+ <div class="eyebrow">由手算到獨立研究　/　APPLY THE METHOD</div>
+ {drills.map(t=><article>
+  <h3>{t.id}　{t.title[0]}<small lang="en">{t.title[1]}</small></h3>
+  <Pair pair={t.goal}/>
+  <details class="extra"><summary>逐步推導和示範 · Step by step</summary>
+   {t.steps.map((s,i)=><div class="step"><b>{i+1}</b><Pair pair={s}/></div>)}
+   <Pair pair={t.example}/>
+   {t.code&&<pre style="max-width:100%;overflow:auto"><code>{t.code}</code></pre>}
+  </details>
+  <h4>獨立練習 · Try this</h4><Pair pair={t.practice}/>
+  <div class="actions"><a href={inquiryLink(t.id)+'#work'} class="btn">動手試 · Try {t.id} →</a><a href={inquiryLink()+'#'+t.id}>返回練習次序 · Route</a></div>
+ </article>)}
+</section>}
 <aside class="inquiry" id="writing">
  <div class="eyebrow">PAPER WRITING　/　{id}</div>
  <h3>用這一課的結果練習英文 <small lang="en">Write about this lesson</small></h3>

@@ -1,0 +1,333 @@
+[
+  {
+    "id": "M1",
+    "unit": "2.1",
+    "title": [
+      "由比例和面積還原尺寸",
+      "Recover lengths from a ratio and an area"
+    ],
+    "goal": [
+      "在紙上畫出等面積的長方形、正方形和圓，列出每個長度的來歷。",
+      "Sketch a rectangle, a square and a circle of equal area. Explain how you found each length."
+    ],
+    "steps": [
+      [
+        "先統一單位。一個 1 cm × 1 cm 的小格面積是 1 cm²。每行放 W 格，共有 L 行，長方形面積 A = W × L。以下長度都取正值。",
+        "Use one unit. A 1 cm by 1 cm cell covers 1 cm². With W cells per row and L rows, a rectangle has area A = W × L. Use positive lengths throughout."
+      ],
+      [
+        "約定 t = W/L，即寬除以長。把兩邊同乘 L，得 W = t × L。6 × 3 和 12 × 6 的比例同為 2，後者的面積卻是前者的四倍。要知道實際大小，還要一項有單位的資料。",
+        "Define t = W/L as width divided by length. Multiply both sides by L to get W = t × L. Both 6 by 3 and 12 by 6 have ratio 2, yet the second area is four times as large. Specify a scale as well."
+      ],
+      [
+        "把 W 換成 t × L，得 A = t × L²，當中 L² 表示 L × L。兩邊除以 t，得 L² = A/t。找出自乘後等於 A/t 的正數，寫作 L = √(A/t)，再算 W。",
+        "Replace W with t × L. Then A = t × L², where L² means L × L. Divide both sides by t. The positive number that multiplies by itself to give A/t is L = √(A/t). Then find W."
+      ],
+      [
+        "可用計算機的 √ 鍵。先估範圍，例如 7² = 49 和 8² = 64，所以 √50 在 7 與 8 之間。正方形兩邊相同，邊長為 √A。",
+        "Use the square-root key on a calculator. Estimate first. Since 7² = 49 and 8² = 64, √50 lies between 7 and 8. The sides of a square are equal, so each measures √A."
+      ],
+      [
+        "圓心到邊界的距離叫半徑 r。圓周率 π 約為 3.14159。用圓面積公式 A = π × r²，先除以 π 再開平方，得 r = √(A/π)。橫跨圓心的直徑是 2 × r。",
+        "The radius r runs from the centre to the rim. The constant π is about 3.14159. Start from the circle area A = π × r². Divide by π and take the square root to obtain r = √(A/π). The diameter through the centre is 2 × r."
+      ]
+    ],
+    "example": [
+      "一張標貼面積 72 cm²，寬長比 2。長為 √(72/2) = 6 cm，寬為 12 cm。改成圓形時直徑約 9.57 cm。保留計算機內的原值，最後才把顯示值取到小數後兩位。",
+      "For a 72 cm² label of width-to-length ratio 2, length is √(72/2) = 6 cm and width is 12 cm. A circular version has diameter about 9.57 cm. Keep full precision for calculations and round the displayed value to two decimals."
+    ],
+    "practice": [
+      "另製三張面積各 108 cm² 的貼紙。求比例 t = 3 的長方形兩邊、正方形邊長及圓的直徑。哪款可平放在 13 cm × 13 cm 的空格內，直邊與格邊平行？",
+      "Make three stickers of 108 cm² each. Find the sides for t = 3, the square side and the circle diameter. Which fit a 13 cm by 13 cm space with straight edges parallel to the frame?"
+    ],
+    "check": [
+      "用兩邊相乘、邊長自乘或把直徑減半再代回圓面積公式。分別核對兩個方向，並把每個答案標明為 cm 或 cm²。",
+      "Multiply the sides, square the side or halve the diameter and recompute the area. Check both directions and label each value in cm or cm²."
+    ],
+    "frame": "Holding the area at […] and using a width-to-length ratio of […], we obtained […] by […].",
+    "writing": [
+      "C02",
+      "C09"
+    ]
+  },
+  {
+    "id": "M2",
+    "unit": "5.1",
+    "title": [
+      "削角後保留多少面積？",
+      "How much area survives a corner cut?"
+    ],
+    "goal": [
+      "倒算削角標籤的外框，再把圖形變成逐點檢查的規則。",
+      "Recover the bounding box of a clipped label and turn the drawing into a point-by-point test."
+    ],
+    "steps": [
+      [
+        "在寬 W、高 H 的長方形每一角，沿兩邊各量 c，再連線切角。兩個切去的三角形可拼成一個邊長 c 的正方形。四角合共切去 2 × c²。",
+        "On a W by H rectangle, mark distance c on both edges from each corner and join the marks. Two removed triangles make a square of side c. Four corners remove 2 × c² in total."
+      ],
+      [
+        "要留八條邊，2 × c 必須小於 W 和 H，且 c 大於零。若外框是邊長 s 的正方形，保留面積 A = s² − 2 × c²。固定 c 時，兩邊加回切去的面積，得 s = √(A + 2 × c²)。",
+        "For eight edges, require c positive and 2 × c less than both W and H. For a square frame of side s, retained area A = s² − 2 × c². With c fixed, add the removed area to both sides to get s = √(A + 2 × c²)."
+      ],
+      [
+        "若每次都切邊長的同一比例 q，則 c = q × s。把 s² 提出來，得 A = (1 − 2 × q²) × s²。先除括號內的數再開平方，最後用新邊長重算 c。",
+        "If the cut is always a fraction q of the side, set c = q × s. Collect the terms in s² to obtain A = (1 − 2 × q²) × s². Divide by the bracketed number and take the square root. Recompute c from the new side."
+      ],
+      [
+        "把原點放在外框中心。(x,y) 是向右及向上的有向距離，左或下取負。絕對值 |x| 忽略正負。到較近直邊的餘量為 u = W/2 − |x|、v = H/2 − |y|。兩者都不小於零才在外框內或邊上。",
+        "Place the origin at the centre. Use (x,y) for horizontal and vertical offsets, negative to the left or below. The absolute value |x| ignores the sign. Margins to the nearest sides are u = W/2 − |x| and v = H/2 − |y|. Both must be nonnegative for the point to lie in or on the rectangle."
+      ],
+      [
+        "斜邊兩端的 (u,v) 是 (0,c) 和 (c,0)。沿斜邊一邊增加多少，另一邊就減少多少。外框內只保留 u + v ≥ c 的點。等號屬於邊界。",
+        "The endpoints of the cut have margins (0,c) and (c,0). Along the cut, one margin grows by exactly as much as the other falls. Of points in the frame, keep those with u + v ≥ c. Equality includes the boundary."
+      ],
+      [
+        "圓形可另用直角三角形的勾股定理。兩直角邊長為 |x| 和 |y|，斜邊長的平方是 x² + y²。因此圓心在原點時，x² + y² ≤ r² 的點在圓內或圓周上。",
+        "For a circle, use the Pythagorean theorem. The legs of a right triangle are |x| and |y|. The squared distance to the origin is x² + y². A disk of radius r centred there includes points satisfying x² + y² ≤ r²."
+      ]
+    ],
+    "example": [
+      "邊長 10 cm 的正方形標籤取 c = 2 cm，保留面積為 100 − 8 = 92 cm²。點 (4,4) 的餘量各為 1，剛好在斜邊。點 (5,4) 的餘量和只有 1，落在切去的部分。",
+      "A 10 cm square label with c = 2 cm retains 100 − 8 = 92 cm². At (4,4) both margins are 1, placing the point on the cut. At (5,4) the margins add to only 1, placing it in a removed corner."
+    ],
+    "practice": [
+      "一枚八邊形徽章保留面積 126 cm²，外框為正方形，q = 1/4。求 s、c，再判斷 (6,0)、(5,4)、(5,5)、(−7,0) 是否保留。把同一批點改用半徑 6 cm 的圓檢查。",
+      "An eight-sided badge retains 126 cm² in a square frame with q = 1/4. Find s and c. Test (6,0), (5,4), (5,5) and (−7,0) for membership. Repeat for a disk of radius 6 cm."
+    ],
+    "check": [
+      "把四個三角形拼回去，檢查總面積。畫出通過中心的兩條座標軸，逐點標記，左右翻轉再驗一次。",
+      "Reattach the four triangles and check the total area. Draw the axes through the centre, plot the points and repeat after reflection across the vertical axis."
+    ],
+    "frame": "Each cut removes […], so keeping […] fixed requires […]. We classify a point as inside when […].",
+    "writing": [
+      "C09",
+      "C10",
+      "C11"
+    ]
+  },
+  {
+    "id": "M3",
+    "unit": "9.3",
+    "title": [
+      "數清整行整列，說清能證明的範圍",
+      "Count whole rows and state what is optimal"
+    ],
+    "goal": [
+      "用可實現的排法給出下界，用空間限制給出上界，分清排法的適用範圍。",
+      "Give a lower bound with a layout you can build and an upper bound from space limits. State which layouts you allow."
+    ],
+    "steps": [
+      [
+        "一張寬 X、高 Y 的板，放外框寬 w、高 h 的標牌。約定每塊標牌四邊都留 b 空位，故相鄰標牌相隔至少 2 × b。每格佔寬 d = w + 2 × b、高 e = h + 2 × b。",
+        "A board of width X and height Y holds signs with frames w by h. Reserve b on each side of each sign, giving at least 2 × b between neighbours. Each cell occupies width d = w + 2 × b and height e = h + 2 × b."
+      ],
+      [
+        "若一行放 m 格，必須 m × d ≤ X。把 X/d 的小數部分捨去，得到可取的最大整數，寫作 floor(X/d)。同理一列最多 n = floor(Y/e) 格。",
+        "If m cells share a row, m × d ≤ X. Discard the fractional part of X/d to obtain the largest possible integer, written floor(X/d). Similarly, each column holds at most n = floor(Y/e) cells."
+      ],
+      [
+        "從左下角開始，每行排滿 m 格，共放 n 行，便達到 m × n。再把所有格轉 90 度，交換 d、e 重算。選較大數，若相同則列出兩種排法。",
+        "From the bottom left, fill m cells across each of n rows to attain m × n. Rotate all the cells by 90 degrees, swap d and e and repeat. Keep the larger count and report both orientations in a tie."
+      ],
+      [
+        "上述推導涵蓋同方向的整齊方格排法。若有多塊一樣大的獨立板，把每塊的件數相加。每塊板的剩餘空間不能搬到下一塊。",
+        "The argument covers aligned grids with one common orientation. Add the counts over identical independent boards. Unused space on one board cannot be transferred to the next."
+      ],
+      [
+        "若允許混合方向，同樣的完整方格每塊板最多放 floor((X × Y)/(d × e)) 個，因為格不能重疊。若只要求物件本身不重疊，改用物件實際面積做分母。能排出的件數若低於上界，兩者之間仍有待查。",
+        "For mixed orientations with non-overlapping full cells, the area bound per board is floor((X × Y)/(d × e)). If only the objects must avoid overlap, use their actual area as denominator. A gap between a built layout and the bound leaves the unrestricted maximum open."
+      ]
+    ],
+    "example": [
+      "在 14 × 10 的板上放 5 × 2 的標牌，b = 1。格子是 7 × 4，原方向放 2 × 2 = 4 格，轉向放 3 × 1 = 3 格。完整格的面積上界是 5，單憑這組數字還無法判斷混排能否放 5 格。",
+      "On a 14 by 10 board, signs of size 5 by 2 with b = 1 need cells of size 7 by 4. The original orientation fits 2 × 2 = 4. Rotation fits 3 × 1 = 3. The area bound is 5 full cells. These counts alone leave open whether mixing can fit 5."
+    ],
+    "practice": [
+      "三塊 24 cm × 16 cm 的展示板，每塊放 6 cm × 2 cm 的照片，每邊留 1 cm。試兩個方向、畫出其中一塊板的最佳整齊排法，求總數。每邊多留 0.1 cm 後重做，改變在哪一行或一列發生？",
+      "Use three 24 cm by 16 cm boards for photos of 6 cm by 2 cm, with 1 cm on every side. Try both orientations, draw a best aligned layout on one board and give the total. Increase every margin by 0.1 cm. Identify any lost rows or columns."
+    ],
+    "check": [
+      "逐方向檢查 m × d ≤ X 和 (m + 1) × d > X。高度也這樣做。算出餘位 X − m × d 和 Y − n × e。餘位為零時，實物若長了 0.01 cm，哪一排先放不下？重算所有方案，把假設和量度提醒寫給使用者。",
+      "Check m × d ≤ X and (m + 1) × d > X in each orientation. Repeat for height. Compute spare space X − m × d and Y − n × e. With zero spare space, which row fails if an item grows by 0.01 cm? Recompare all options. Tell the user what must be measured."
+    ],
+    "frame": "The layout fits […] units. This count is maximal among […] because […]. Allowing […] could change the result.",
+    "writing": [
+      "C03",
+      "C07",
+      "C12",
+      "C16"
+    ]
+  },
+  {
+    "id": "M4",
+    "unit": "7.5",
+    "title": [
+      "用小格估計邊界附近的外部比例",
+      "Estimate the exterior fraction near an edge"
+    ],
+    "goal": [
+      "把感測器覆蓋範圍分成小格，估算多個邊界點的局部差異，區分數值誤差和模型限制。",
+      "Divide a sensor footprint into cells, estimate variation along an outline and distinguish numerical error from model limitations."
+    ],
+    "steps": [
+      [
+        "感測器中心放在紙樣邊界點 (p,q)，讀取水平和垂直各延伸 h 的正方形。假設覆蓋範圍內每處同等重要，外部讀數為 1，內部為 0。平均讀數便是外部面積所佔比例。不同紙樣使用同一 h。 h 須大於 0，n 是正整數。",
+        "Centre a square sensor on an outline point (p,q). Extend h in each horizontal and vertical direction. Assume equal importance everywhere, with reading 1 outside the paper and 0 inside. The mean measures the fraction of exterior area. Use the same h for all designs. Use h > 0 and a positive integer n."
+      ],
+      [
+        "每邊切成 n 等份，格寬 d = 2 × h/n。由 0 數到 n − 1，第 i 欄中心 x = p − h + (i + 0.5) × d。第 j 行同理，y = q − h + (j + 0.5) × d。每欄逐行走一次，共 n² 格。",
+        "Divide each side into n parts of width d = 2 × h/n. Count from 0 to n − 1. Column i has centre x = p − h + (i + 0.5) × d. Row j has centre y = q − h + (j + 0.5) × d. Visit each row in each column for n² cells."
+      ],
+      [
+        "用 M2 的規則檢查格中心，邊界算內部。把每格讀數乘 d² 再相加，就是估計外部面積。除以總面積 n² × d² 後，得 F = 外部格數/n²。若有理由讓近處較重要，可另試權重 1/(1 + ((x − p)² + (y − q)²)/h²)，把外部格權重和除以全部權重和。遇到小數近似，按 P2 設一個小容差。把判斷由 x ≤ a 改為 x ≤ a + 容差，重算並比較。",
+        "Test each centre using M2. Count boundary centres as inside. Sum readings times d² to estimate exterior area. Divide by n² × d² to obtain F = outside count/n². To test a preference for nearby cells, try weight 1/(1 + ((x − p)² + (y − q)²)/h²). Divide the sum of outside weights by the sum of all weights. With rounded numbers, use a small tolerance as in P2. Compare x ≤ a with x ≤ a + tolerance and rerun."
+      ],
+      [
+        "先畫右上四分之一，取每條直邊的端點和中點。中點的兩個座標各取兩端平均。圓上可從 x = 0 到 r 等距取點，再用 y = √(r² − x²)。用正負號翻出其餘三區，重複點只算一次。直線從 A 到 B 分成 k 等段，每個座標由起值加上（終值 − 起值）× i/k，i 從 0 數到 k。",
+        "Draw the upper-right quarter of a symmetric shape. Sample both ends and the midpoint of each straight segment. Average the endpoint coordinates for a midpoint. On a circle, space x from 0 to r and use y = √(r² − x²). Reflect by changing signs and count duplicate points once. For k equal steps from A to B, use start + (end − start) × i/k for each coordinate, with i from 0 through k."
+      ],
+      [
+        "逐點記 F。用最大 F 減最小 F 得取樣差幅，愈小表示取樣讀數愈一致。先固定取樣點，把 n 加倍。再固定 n，於相鄰點間加取樣點。分別記錄差幅改變。",
+        "Record F at each point. The sampled range is the largest F minus the smallest F. A smaller range means more consistent sampled readings. Double n with sample points fixed. Then add points between neighbours with n fixed. Report each change separately."
+      ],
+      [
+        "若紙樣遮光而外部光照均勻，可假設 F 愈大，感測器收到的光愈多。只改 h，檢查讀數會否受範圍影響。換成其他物理量，要另立假設並用實測核對。",
+        "If the paper blocks light and illumination is uniform outside, a larger F could mean more light reaches the sensor. Vary h alone to test the effect of scale. A different physical quantity needs its own assumptions and measurements."
+      ]
+    ],
+    "example": [
+      "取 h = 1、n = 2。格中心在感測器中心左右及上下各 0.5。只有一條水平直邊穿過中心時，四格有兩格在外面。移到水平與垂直邊相交的外凸直角時，紙樣只佔一個象限，四格有三格在外面。",
+      "Set h = 1 and n = 2. Cell centres are offset by 0.5 on each axis. When a single horizontal edge passes through the centre, two cells lie outside. At a convex corner with horizontal and vertical sides, the paper occupies one quadrant, leaving three of four cells outside."
+    ],
+    "practice": [
+      "以原點為中心，取邊長 8 的正方形紙樣，每角切去 c = 2。用 h = 1，在 (0,4)、(2,4) 和 (3,3) 計算等權 F 和三點差幅。先畫 n = 2，再做 n = 4。指出哪些格中心剛好在邊上。",
+      "Centre an 8 by 8 square at the origin and clip each corner with c = 2. Set h = 1. Find equally weighted F at (0,4), (2,4) and (3,3) and the range over these points. Draw n = 2 first, then repeat for n = 4. Identify centres exactly on an edge."
+    ],
+    "check": [
+      "每個視窗都應有 n² 個分類，F 應在 0 至 1 之間。把一點左右翻轉，讀數應一致。若斜邊穿過格中心，列出等號歸類會影響多少格。",
+      "Check n² classifications per window and F between 0 and 1. Reflect a point left to right and compare readings. If a diagonal crosses cell centres, count how many classifications depend on the equality rule."
+    ],
+    "frame": "At a fixed sampling scale of […], the range changed from […] to […] when we […]. To validate the physical interpretation, we would measure […].",
+    "writing": [
+      "C11",
+      "C12",
+      "C13",
+      "C16"
+    ]
+  },
+  {
+    "id": "M5",
+    "unit": "8.4",
+    "title": [
+      "不同單位如何比較？何時改選？",
+      "Compare different units and locate a switch"
+    ],
+    "goal": [
+      "把兩項指標化為同方向的分數，找出兩個方案同分的權重，再核對所有候選方案。",
+      "Put two measures on a common scale, solve for a tie and check every candidate."
+    ],
+    "steps": [
+      [
+        "先剔除不符合限制的方案。若每小時成品數 N 愈大愈好，可除以固定正上限 K，得 X = N/K。若用同批的最高值作 K，寫明比較對象，並檢查最高值是否大於零。",
+        "Discard infeasible options first. For output N per hour, where higher is better, use X = N/K with a fixed positive upper limit K. If K is the best observed value, specify the set of candidates and check that its maximum is positive."
+      ],
+      [
+        "若偏差 D 愈小愈好，先定正上限 B，再取 Y = 1 − D/B。當 D = 0 時得滿分 1。當 D = B 時得 0。若有值超出上限，回頭檢查設定。",
+        "For a deviation D where less is better, choose a positive upper limit B and set Y = 1 − D/B. Zero deviation gives 1. A deviation of B gives 0. Revisit the limits if a value falls outside them."
+      ],
+      [
+        "給第一項權重 p，從 0 到 1，第二項用 1 − p。總分 S = p × X + (1 − p) × Y。p = 0 只看 Y，p = 1 只看 X。這個權重表達取捨。",
+        "Give the first score weight p between 0 and 1 and the second weight 1 − p. The combined score is S = p × X + (1 − p) × Y. At p = 0 only Y counts. At p = 1 only X counts. The weight expresses a preference."
+      ],
+      [
+        "把括號乘開，得 S = Y + p × (X − Y)。記 m = X − Y。若兩方案 A、B 同分，把 p 項移到左邊，得 p × (mA − mB) = YB − YA。只有 mA ≠ mB 時才可在兩邊除以 mA − mB 即可求 p。",
+        "Expand to get S = Y + p × (X − Y). Write m = X − Y. For a tie between A and B, gather the terms containing p on the left to get p × (mA − mB) = YB − YA. Only if the slopes differ, divide by mA − mB to find p."
+      ],
+      [
+        "若 mA = mB，直接比較 YA 和 YB。相等便一直同分。斜率不同的兩條直線最多交一次。分差要變號必須先經過 0。保留 [0,1] 內所有交點，與 0、1 排序。逐一核對各端點和中點（左端＋右端）/2 的全部分數。",
+        "For equal slopes compare YA and YB. Equal intercepts give a permanent tie. Unequal slopes allow only one crossing. A linear difference must pass through zero to change sign. Sort all crossings in [0,1] with 0 and 1. Check all scores there and at (left + right)/2 in each interval."
+      ],
+      [
+        "同分位置若另有更高分方案，就不會改變首選。另試一組有理由的尺度，其他輸入不變，檢查建議有沒有改變。",
+        "A crossing leaves the winner unchanged if a third option scores higher there. Try another justified scale, holding other inputs fixed, and check whether the recommendation changes."
+      ]
+    ],
+    "example": [
+      "兩台打印機的 (X,Y) 分別為 (1,0.4)、(0.6,0.8)。總分為 0.4 + 0.6p 和 0.8 − 0.2p。其中 0.6p 表示 0.6 × p。移項得 0.8p = 0.4，所以 p = 0.5，兩台都得 0.7。",
+      "Two printers score (1,0.4) and (0.6,0.8) on (X,Y). Their totals are 0.4 + 0.6p and 0.8 − 0.2p, where 0.6p means 0.6 × p. Collecting terms gives 0.8p = 0.4, hence p = 0.5. Both score 0.7."
+    ],
+    "practice": [
+      "三台打印機每小時成品數及偏差毫米數分別為 A (100,8)、B (60,0)、C (90,2)。取 K = 100、偏差上限為 10 mm，列出全部交點和值得選擇的方案。只把 K 改為 120，核對 p = 0.7 的結果。",
+      "Printers A, B and C have (items per hour, deviation in mm) of (100,8), (60,0) and (90,2). Use K = 100 and a deviation limit of 10 mm. List all crossings and winners. Change only K to 120 and recheck p = 0.7."
+    ],
+    "check": [
+      "代回原式確認同分，另寫第三個分數。若 A 在 X、Y 都不低於 B，兩項差乘非負權重再相加仍非負，所以 B 不能單獨勝過 A。用 (1,0.4) 和 (0.8,0.4) 驗算。哪個端點仍有平手？",
+      "Verify each tie by substitution and add the third score. If A matches or beats B on both X and Y, their two differences weighted by nonnegative weights still sum to at least zero. B cannot beat A outright. Test (1,0.4) against (0.8,0.4). Which endpoint still ties?"
+    ],
+    "frame": "With […] as the reference scale, […] and […] tie at […]. At that weight, the remaining option scores […].",
+    "writing": [
+      "C14",
+      "C15",
+      "C17"
+    ]
+  },
+  {
+    "id": "M6",
+    "unit": "11.2",
+    "title": [
+      "一次查詢能保證改善多少？",
+      "How much can one query guarantee?"
+    ],
+    "goal": [
+      "由一張可能情況表建立上下界，再分開判斷最壞損失、平均損失和實際結果。",
+      "Derive bounds from a table of possible states. Distinguish worst loss, mean loss and the realised result."
+    ],
+    "steps": [
+      [
+        "把一個未知開關的兩個狀態寫成 0 和 1。兩個開關有 00、01、10、11 四行。每加一個未知量，把每行各抄兩次，分別補 0 和 1。剔除違反題意的行，註明原因。",
+        "Represent an unknown switch by 0 or 1. Two switches give rows 00, 01, 10 and 11. For each extra unknown, duplicate every row and append 0 to one copy and 1 to the other. Remove impossible rows and explain why."
+      ],
+      [
+        "每行算目標值。最小值 L 和最大值 U 是可達的下界和上界。寬度 U − L 衡量尚欠的精度。只要兩端都能出現，界就不能再收窄，中間可以有取不到的值。",
+        "Compute the target in each row. The smallest L and largest U are attainable lower and upper bounds. Width U − L measures remaining uncertainty. If both endpoints can occur, these bounds cannot be tightened. Some intermediate values may be impossible."
+      ],
+      [
+        "若把任何一個 0 改為 1 都不會令目標減少，稱為單調。逐個把 0 改成 1，就知道全 1 時已達最大值。反向可找到最小值。須先說明每一步為何成立，以及兩個極端是否可行。這個論證要求所有組合可行，或能在可行行之間逐次改一位到兩端。若只許 00 和 11，應直接枚舉。",
+        "A target is monotone here if changing any one 0 to 1 never lowers it. Switching zeros to ones one at a time shows that all ones attain the maximum. Reverse the argument for the minimum. Justify each step and check that both extreme settings are allowed. Require every combination to be feasible or prove that each single change to either extreme stays feasible. If only 00 and 11 are allowed, enumerate both."
+      ],
+      [
+        "想像先查一個開關，分成答 0 和答 1 兩支。每支只保留符合回答的行，重新算寬度。把全表寬度減去該支寬度，便是該次改善。若答案早已確定，就只用可行的分支。",
+        "Imagine checking one switch. Split the rows by replies 0 and 1. Keep only matching rows and recompute each width. Subtract each branch width from the original width to find its gain. If a reply is already known, use only the feasible branch."
+      ],
+      [
+        "以剩餘寬度作損失。對每個查法取最大損失，再揀當中最小的。這等於把保證改善量推到最大。若假定兩支等可能，可另算兩支損失的平均。作決定前遮住真值，選好後才揭曉實際損失。",
+        "Use remaining width as loss. Take the largest loss for each query, then choose the smallest of these worst losses. This maximises the guaranteed gain. Under equally likely replies, also compare average losses. Hide the truth until the choice is fixed, then record the realised loss."
+      ],
+      [
+        "要證明對所有情況都成立，先為每種選擇找出一支，證明它的改善量不會超過某個界。再找一個查法證明它每支都能達到或超過這個界。要推翻「總是」的說法，一個符合條件的反例就足夠。",
+        "To prove a general guarantee, bound each choice by finding one reply whose gain cannot exceed a common limit. Then exhibit one choice whose every reply reaches at least that limit. A single admissible counterexample refutes an “always” claim."
+      ]
+    ],
+    "example": [
+      "兩個開關 A、B 各控制 2 盞和 1 盞燈，總數為 2 × A + B。四行依次得 0、1、2、3。查 A 後留下 {0,1} 或 {2,3}，兩支寬度都為 1。查 B 後留下 {0,2} 或 {1,3}，兩支寬度都為 2。列完兩個選項即涵蓋全題。",
+      "Switches A and B control two lamps and one lamp respectively. Total 2 × A + B gives 0, 1, 2, 3 in row order. Checking A leaves {0,1} or {2,3}, both of width 1. Checking B leaves {0,2} or {1,3}, both of width 2. The two choices exhaust this problem."
+    ],
+    "practice": [
+      "訊號盒有三個開關 A、B、C。依 000、001、010、011、100、101、110、111 的次序，輸出為 0、1、2、3、2、4、5、5。查一個開關，列三種查法的兩支寬度、最大值和等權平均。預先訂同分取字母較前者。先選，再假設實際狀態為 101，核對選擇。",
+      "A signal box has switches A, B and C. For rows 000, 001, 010, 011, 100, 101, 110 and 111 the outputs are 0, 1, 2, 3, 2, 4, 5 and 5. For each possible query give both widths, their maximum and their equal-weight mean. Break ties alphabetically. Choose first, then evaluate the choice on state 101."
+    ],
+    "check": [
+      "每一種查法的兩支合起來要剛好覆蓋原表一次。分支寬度不能大於原寬度。另試把例子兩個開關改為各控制一盞燈，檢查兩種不同查法能否同分。",
+      "The branches of each query must cover the original table exactly once. No branch can have greater width than the original. In the worked example, try one lamp per switch and check whether distinct queries can tie."
+    ],
+    "frame": "Before observing […], we compared […] across all feasible replies. The worst remaining loss was […], while the observed loss was […].",
+    "writing": [
+      "R03",
+      "R10",
+      "R11",
+      "R15",
+      "R16"
+    ]
+  }
+]

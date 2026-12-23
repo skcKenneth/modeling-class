@@ -7,6 +7,7 @@ import {loadPyodide} from 'pyodide'
 import {resolve,sep} from 'node:path'
 import {checkWriting} from './writing/audit.mjs'
 import {checkFoundation} from './foundation-audit.mjs'
+import {route as inquiry, readings as sources} from '../src/lib/inquiry.mjs'
 import {checkElectives,checkExperiment} from './elective-audit.mjs'
 const files=readdirSync('dist',{recursive:true}).filter(f=>statSync('dist/'+f).isFile()).map(f=>f.replaceAll('\\','/'))
 const all=new Set(files),html=files.filter(f=>f.endsWith('/index.html')||f==='index.html')
@@ -88,6 +89,27 @@ const foundation=await checkFoundation({get,pair,py,record})
 const counts={lessons:record.length,core:collections.core.length,units:books.length,prep:collections[0].length,sections:146,subsections:160,reviews:14,appendix:collections.appendix.length,bilingual,refs,snippets:snippets+foundation.snippets,pages:html.length,foundation}
 counts.electives=electives
 counts.writing=await checkWriting({get})
+assert.equal(new Set(inquiry.map(t=>t.id)).size,19)
+for(const t of inquiry){
+ const page=get('core/inquiry/'+t.id.toLowerCase()+'/index.html')
+ assert(page.includes('data-task="'+t.id+'"'),t.id)
+ assert(get('core/unit/'+t.unit+'/index.html').includes('id="fieldwork"'),t.unit)
+ for(const value of [t.title,t.goal,t.practice,t.check,...t.steps,t.example])pair(value,t.id)
+ assert(t.frame&&t.steps.length>=5,t.id)
+ if(t.id.startsWith('P'))assert(t.tests&&t.code&&t.starter&&page.includes('id="iq-test"'),t.id)
+}
+for(const source of sources)for(const value of [source.title,...source.body])pair(value,source.id)
+assert(get('core/inquiry/index.html').includes('id="iq-log"'))
+const monthly=get('inquiry/observations.csv').trim().split(/\r?\n/).slice(1)
+assert.equal(monthly.length,360)
+assert.equal(new Set(monthly.map(s=>s.split(',').slice(0,2).join(','))).size,360)
+for(const row of monthly){
+ const [site,month,days,values]=row.split(',')
+ assert.equal(values.split(' ').length,Number(days),site+' '+month)
+}
+assert.equal(read('dist/inquiry/practice-book.pdf').subarray(0,4).toString(),'%PDF')
+counts.inquiry={labs:inquiry.length,readings:sources.length,stationMonths:monthly.length}
+counts.bilingual=bilingual
 previewIndex(process.env.GITHUB_SHA||'local')
 write('dist/release.json',JSON.stringify({revision:process.env.GITHUB_SHA||'local',counts,lessons:record},null,2))
 console.log('Release checks passed',counts)

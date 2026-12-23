@@ -8,6 +8,7 @@
     "build": "node scripts/runtime.mjs && astro build && node scripts/audit.mjs && node scripts/verify-notes.mjs",
     "test": "node scripts/audit.mjs",
     "test:writing": "node scripts/writing/audit.mjs && node scripts/writing/browser.mjs",
+    "test:inquiry": "node scripts/writing/inquiry-browser.mjs",
     "test:electives": "node scripts/elective-browser.mjs",
     "test:notes": "node scripts/notes-reader-test.mjs",
     "preview": "astro preview"

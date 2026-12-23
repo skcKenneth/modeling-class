@@ -1,0 +1,26 @@
+---
+import Duo from './WritingPair.astro'
+import {readings} from '../lib/inquiry.mjs'
+import {url} from '../lib/course.mjs'
+---
+<section class="iq-readings" id="sources">
+ <h2>兩份獨立任務與原始資料<small lang="en">Two independent briefs and sources</small></h2>
+ <p>先試做各課練習。閱讀資料後，在專題編輯器實作。每項方法先記課號，欠缺的技術列為待學。<small lang="en">Try each lesson first. Read the inputs, then use the project editor. Label each method with its lesson. Log skills you still need.</small></p>
+ <label>在摘記中找關鍵詞 · Search these notes <input type="search" id="iq-query" autocomplete="off"/></label>
+ <output id="iq-count" aria-live="polite"></output>
+ {readings.map(t=><details data-reading={t.id} id={'reading-'+t.id}>
+  <summary>{t.id}　{t.title.join(' · ')}</summary>
+  {t.body.map(v=><Duo v={v}/>)}
+  <div class="actions">{t.id==='D'&&<a download href={url('inquiry/observations.csv')}>觀測檔 · CSV ↓</a>}
+  {t.sources.map(([label,target])=><a href={target} target="_blank" rel="noreferrer">{label} ↗</a>)}</div>
+ </details>)}
+</section>
+<script>
+ const search=document.querySelector('#iq-query')
+ search.oninput=()=>{
+  const q=search.value.trim().toLowerCase()
+  const items=[...document.querySelectorAll('[data-reading]')]
+  items.forEach(d=>{d.hidden=!d.innerText.toLowerCase().includes(q)&&!d.textContent.toLowerCase().includes(q);d.open=!!q&&!d.hidden})
+  document.getElementById('iq-count').textContent=items.filter(d=>!d.hidden).length+' / '+items.length
+ }
+</script>

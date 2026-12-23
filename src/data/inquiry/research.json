@@ -1,0 +1,356 @@
+[
+  {
+    "id": "G1",
+    "unit": "12.1",
+    "title": [
+      "把疑問變成可以推翻的主張",
+      "Turn a question into a testable claim"
+    ],
+    "goal": [
+      "提出一個可檢驗的比較，讓讀者能回到原文核對你的依據。",
+      "Pose a comparison that can fail and give readers a way to check the source."
+    ],
+    "steps": [
+      [
+        "寫下誰要做決定、能選甚麼、一次觀察是甚麼。把「是否更好」改寫成「在甚麼範圍內，哪個數值要比誰小或大」。",
+        "Name the decision maker, options and unit of observation. Replace “better” with a quantity, a direction, a comparison and a setting."
+      ],
+      [
+        "先寫一個會令你放棄主張的結果。若聲稱「每次都較快」，一次平手已足以推翻。若聲稱「平均較快」，就要比較約定範圍內的平均值。",
+        "Write a result that would defeat the claim. A single tie defeats “faster every time”. For “faster on average”, compare the means over the agreed cases."
+      ],
+      [
+        "從問題取出對象、方法和量度三組英文詞。先搜兩組，再加第三組或換同義詞。記平台、日期、原檢索式、看過幾項、保留或排除的理由。相同 DOI 的紀錄只計一次。",
+        "List English words for the object, method and measure. Search two groups first, then add the third or try synonyms. Record platform, date, exact query, counts screened and reasons for inclusion or exclusion. Count records with the same DOI once."
+      ],
+      [
+        "先讀摘要找研究對象，再看方法如何分組、結果表的單位和表註。寫一行「作者、年份、頁／表／式、能支持的句子、不能推論的事」。DOI 是文章的固定識別碼。",
+        "Read the abstract for the study population. Find the grouping rule in Methods and check units and notes in the results table. Log author, year, page or table or equation, supported claim and one limit. A DOI is a stable identifier for a work."
+      ],
+      [
+        "只有課程摘記就引用課號並寫 “original not checked”。只讀到摘要就標 “abstract only”。看過原文才引用核實過的段落。找不到證據時，改寫成待測假設。",
+        "For a course digest, cite the lesson and mark “original not checked”. Mark abstract-only access. Attribute a detail to the original only after checking that passage. Treat unsupported ideas as hypotheses."
+      ]
+    ],
+    "example": [
+      "校園借書處想縮短等候。課堂小試 A 的表 1 列出兩次同時段測試。單列等候 6、4 分鐘，雙列等候 3、5 分鐘。平均由 5 降至 4 分鐘，但第二次雙列較慢。因此可寫 “Two lines reduced mean waiting time by one minute in two trials (class trial A, Table 1).”",
+      "A school lending desk wants shorter waits. Class trial A, Table 1, lists two matched trials. One line took 6 and 4 minutes. Two lines took 3 and 5. The mean fell from 5 to 4 minutes, though the second trial was slower with two lines. “Two lines reduced mean waiting time by one minute in two trials (class trial A, Table 1).”"
+    ],
+    "practice": [
+      "校園餐廳要選收銀方式。下列全是練習資料。G1 摘記甲轉述 Lee（2022）表 2，兩次等候時間由現金的 7、3 分鐘變成拍卡的 4、6 分鐘。摘記乙只列金額，兩次為 12、15 元。你只有摘記。寫一條英文檢索式，選出可用資料，交代排除理由。先定義「平均較短」的失敗條件，再計算並寫兩句有出處和限制的英文。",
+      "A canteen is choosing a payment method. These records are fictional exercises. G1 digest A attributes two matched waits to Lee (2022), Table 2. Cash took 7 and 3 minutes and cards took 4 and 6. Digest B lists only amounts of 12 and 15 dollars. You have only the digests. Write an English search query, screen the records and explain exclusions. Define failure for “shorter on average” before calculating. Write two English sentences with attribution and a limit."
+    ],
+    "check": [
+      "核對分母和單位。可查原文時，開啟 L1，在頁內搜尋 ETCCDI，找逐日計算段落。抄下節號、門檻、等號歸類和統計時段，改用自己的英文重述。若改為每月重算，哪個決定要自行辯護？沒讀到就保留未核標記。",
+      "Check denominators and units. When external reading is allowed, open L1. Search the page for ETCCDI and locate the daily calculation. Log the section, threshold, equality rule and period. Paraphrase it. Which choice needs your own justification if you reset monthly? Keep the unchecked label if inaccessible."
+    ],
+    "frame": "For […], we compared […] with […] using […]. A result of […] would contradict our claim.",
+    "writing": [
+      "C01",
+      "C05",
+      "C06",
+      "R01",
+      "R03",
+      "R04",
+      "R05",
+      "R06",
+      "R07",
+      "R08"
+    ]
+  },
+  {
+    "id": "G2",
+    "unit": "12.2",
+    "title": [
+      "由原始紀錄核對分母",
+      "Audit records before calculating"
+    ],
+    "goal": [
+      "分清重複、空缺與真正的零，從日曆和原始行數解釋計算用了多少資料。",
+      "Distinguish duplicates, gaps and zeros. Account for the records used from the calendar and raw rows."
+    ],
+    "steps": [
+      [
+        "保留未改原檔。在副本寫下來源、版本、取用日期和一行代表甚麼。若檔案由課程整理，分開列出課程已做和你再做的轉換。",
+        "Keep an untouched original. In a copy, record the source, version, access date and what one row represents. Separate course preparation from your own transformations."
+      ],
+      [
+        "用能唯一認出一筆的欄位組合做識別碼，例如櫃位與日期。若一行放整月數值，先核對月份和數值個數，再按順序把第一個值對應到一日。",
+        "Identify a record by fields that together should be unique, such as desk and date. For a row holding a whole month, verify the month and number of values. Map the first value to day one and continue in order."
+      ],
+      [
+        "一、三、五、七、八、十、十二月有 31 日，四、六、九、十一月有 30 日。二月平年 28 日，閏年 29 日。年份可被 4 整除通常是閏年，整百年要可被 400 整除。",
+        "January, March, May, July, August, October and December have 31 days. April, June, September and November have 30. February has 28 or 29. A year divisible by 4 is a leap year except a century year, which must also be divisible by 400."
+      ],
+      [
+        "同一識別碼數值相同，記錄後保留一份。若數值衝突，先標待查。找出缺行與 NA 等缺值代碼，分開記錄真正的 0。換單位前抄錄原單位和倍率，再手算一項。",
+        "Keep one copy of an exact duplicate and log it. Flag conflicting records for investigation. Identify absent rows and missing codes such as NA. Keep true zeros separate. Record source units and conversion factors, then check one value by hand."
+      ],
+      [
+        "對照應有筆數、唯一識別碼數和可用數。若只收完整組別，列每組被剔除的原因，檢查缺漏會否集中在某類。只對留下的組別下結論。",
+        "Compare expected records, unique keys and usable values. If only complete groups qualify, log exclusions and check whether gaps cluster in particular groups. Limit claims to the retained groups."
+      ]
+    ],
+    "example": [
+      "某店四日用水原表以分升記錄。日序與數值為 (1,20)、(2,0)、(2,0)、(4,NA)。原有 4 行，但第 2 日重複，只有 3 個日期。第 3 日缺行，第 4 日缺值。10 分升等於 1 公升，可用值為 2 和 0 公升。兩個有紀錄日平均 1 公升，整段平均仍未知。",
+      "A shop records four days of water use in decilitres. The day and value pairs are (1,20), (2,0), (2,0), (4,NA). Four rows cover three dates because day 2 repeats. Day 3 is absent and day 4 is missing. Ten decilitres equal one litre, so usable values are 2 and 0 litres. Their mean is 1 litre. The full-period mean remains unknown."
+    ],
+    "practice": [
+      "某教室每天記一次開燈時數，原檔 v1 單位為十分之一小時。2000 年 2 月 27 日至 3 月 1 日（包括兩端）的全部紀錄為 (2/27,12)、(2/28,0)、(2/28,0)、(3/1,NA)。列出應有日期、重複、缺行、缺值、可用值及平均，寫明分母。若只採完整月份，這段摘錄足以入選嗎？",
+      "A classroom logs light use once a day. File v1 measures tenths of an hour. Its complete excerpt from 27 February to 1 March 2000 inclusive is (Feb 27,12), (Feb 28,0), (Feb 28,0), (Mar 1,NA). List expected dates, duplicate, absent row, missing entry, usable values and their mean with denominator. Could the excerpt qualify for a complete-month study?"
+    ],
+    "check": [
+      "可用日、待查日、缺值日和缺行日有否重疊？合計是否等於日曆天數？反向換算一個值核對單位。另做破壞測試。預期 A、B 兩室各有 01、02 兩期。用兩層迴圈生成四個完整編號，每讀一行就核對在名單內且未見過，最後核對總數。把 A-02 改成 A-1 或將 B 改為 C，程式都應停止。",
+      "Are usable, unresolved, missing-value and absent dates disjoint? Do they add up to the calendar count? Convert one value back to check the unit. Test rooms A and B, periods 01 and 02. Generate four expected IDs with nested loops. Require each row to match an expected ID never seen before. Check the final count. Replace A-02 with A-1 or replace B with C. Both edits should stop the run."
+    ],
+    "frame": "We retained […] of […] expected observations after […]. The mean refers only to […].",
+    "writing": [
+      "C02",
+      "C06",
+      "R02",
+      "R04",
+      "R09",
+      "R11",
+      "R17"
+    ]
+  },
+  {
+    "id": "G3",
+    "unit": "12.3",
+    "title": [
+      "先寫比賽規則，再揭曉結果",
+      "Set the comparison rules before scoring"
+    ],
+    "goal": [
+      "在查看結果前，留下兩個方法可以公平比較的書面計劃。",
+      "Leave a written plan for a fair comparison before inspecting results."
+    ],
+    "steps": [
+      [
+        "基準是讀者容易重做的合理舊方法。新方法只改一項決定。逐步寫兩者如何由輸入得出選擇，列出固定的時間、資源或查詢次數。",
+        "Use a plausible, repeatable existing method as the baseline. Change one decision in the challenger. Explain how each turns inputs into a choice. Fix time, resources or number of lookups."
+      ],
+      [
+        "在紙上畫兩欄，左邊是選擇前可見的資料，右邊是只用來計分的真值。先遮住右欄，用相同左欄作決定。把真值用來選方法會洩漏答案。",
+        "Draw a column of information available before the decision and a second column of truth for scoring. Cover the second. Give both methods the first column. Using truth to select a method leaks the answer."
+      ],
+      [
+        "若查一次會得到不同回覆，先為每種回覆算損失。怕嚴重後果可比較各自最大損失。回覆等可能才可用簡單平均代表期望。也可把等權列為假設，另報實得損失。",
+        "If a lookup can return different replies, calculate loss under each. Compare maximum losses if protection matters. A simple mean represents expected loss under equally likely replies. Alternatively label equal weights as an assumption and report realised loss separately."
+      ],
+      [
+        "指定分數方向、成本單位、選項同分怎辦，以及新方法與基準平均同分算甚麼。若輸入不齊、預算超支或程式少了一組輸出，先暫停排名。",
+        "Specify score direction, cost units, how to choose among tied options and how to interpret tied method means. Suspend ranking for incomplete inputs, budget overruns or missing outputs."
+      ],
+      [
+        "把資料版本、試算組、保留組、主要比較和失敗條件寫入有日期的計劃，另存副本。試算只用來找錯。看過保留組後才想到的分析要標為探索。",
+        "Save a dated copy naming data version, pilot group, held-out group, main comparison and failure conditions. Use the pilot to debug. Mark analyses devised after seeing held-out outcomes as exploratory."
+      ]
+    ],
+    "example": [
+      "派車員可免費選固定路線 A 或較穩定的路線。兩種交通下，A 的延誤為 0、8 分鐘，B 為 5、5。固定方案選 A。若選最壞延誤較小者，則選 B，因 5 小於 8。假如實際是第一種交通，B 反而多等 5 分鐘。",
+      "A dispatcher can take a fixed route A or choose for stability at no extra cost. Delays in two traffic states are 0 and 8 minutes for A, 5 and 5 for B. The fixed rule takes A. Minimising maximum delay selects B because 5 is less than 8. If the first state occurs, B actually costs five more minutes."
+    ],
+    "practice": [
+      "兩間維修站每次同價，只能選一間。試算表 v1 在輕、重損壞下的停機日數分別為甲 (1,9)、乙 (6,6)。基準固定選甲。新方法選最大停機日數較小者，同分選甲。先寫低日期、可見資料、兩個選擇和最大損失。再分別假設輕、重損壞發生，算兩法實得差距。為另存的 8 次未見維修寫平均比較計劃，指定同分和缺行處理。",
+      "Two repair shops charge the same. Choose one. Pilot v1 gives downtime in days under minor and major damage. A has (1,9) and B has (6,6). The baseline uses A. The challenger minimises maximum downtime, taking A on ties. Write the date, visible inputs, choices and maximum losses first. Then compare realised losses for each damage state. Plan a mean comparison on eight separate unseen repairs, including tie and missing-row rules."
+    ],
+    "check": [
+      "把每個可能結果輪流遮住。做選擇時可否只看預先公佈的情境表而不知道哪個情境成真？",
+      "Cover the realised outcome. Can you choose from the announced scenario table without knowing which state occurs?"
+    ],
+    "frame": "Before seeing […], we fixed […] for both methods. We would suspend the comparison if […].",
+    "writing": [
+      "C07",
+      "C14",
+      "C15",
+      "R03",
+      "R09",
+      "R11",
+      "R12",
+      "R14"
+    ]
+  },
+  {
+    "id": "G4",
+    "unit": "13.1",
+    "title": [
+      "手算、除錯與兩種平均",
+      "Pilot, debug and compare two averages"
+    ],
+    "goal": [
+      "找到程式第一次偏離手算的位置，解釋計數和加權怎樣影響結論。",
+      "Find the first discrepancy with a hand calculation and explain the effects of counting and weighting."
+    ],
+    "steps": [
+      [
+        "挑一筆容易算的例子。逐步列輸入、選擇、中間數和預期輸出，再執行程式。加一個平手和一個極端例子。若不同，從第一個不一致的欄位開始查。",
+        "Choose a small case. Write inputs, choice, intermediate values and expected output before running code. Add a tie and an extreme case. Investigate the first field that differs."
+      ],
+      [
+        "長 n 的一組資料，連續取 k 個值，第一個起點是 1，最遲是 n − k + 1。若 k 大於 n，沒有起點。逐組加總，和輸出行數核對。檢查每個起點只出現一次。",
+        "In a group of n values a window of k starts at 1 at the earliest and n − k + 1 at the latest. If k exceeds n there are no starts. Sum across groups. Match the row count and check each start occurs once."
+      ],
+      [
+        "誤差愈小愈好時，以基準減新值作改善量。逐行記正、零、負，再核對勝、和、負總數。保留原程式、失敗輸出、改動理由和重跑後的對照。",
+        "For errors, gain equals baseline minus candidate. Count positive, zero and negative rows. Check wins plus ties plus losses. Preserve the original code, failed output, reason for the change and rerun."
+      ],
+      [
+        "每行等重時，把全部改善量加總再除以總行數。每組等重時，先計各組平均，再加總各平均並除以組數。以事前決定的分母作主結果。",
+        "For equal row weights, divide total gain by row count. For equal group weights, calculate each group mean, then divide their sum by the group count. Use the planned denominator for the main result."
+      ],
+      [
+        "每次只改一項條件，例如視窗長度，重核分母及排名。即使試齊每個起點，重疊視窗仍共用紀錄。這是指定資料上的情境測試，不能估計現實中各情境的發生率。",
+        "Vary one condition, such as window length, then check the denominator and ranking again. Even an exhaustive set of starts reuses observations where windows overlap. These scenarios do not estimate how often each situation occurs in reality."
+      ]
+    ],
+    "example": [
+      "兩條巴士線各日的誤差改善量以分鐘計。甲有 1、1、1，乙只有 −2。按日平均為 (3 − 2) ÷ 4 = 0.25。按線平均為 (1 − 2) ÷ 2 = −0.5。若主角是每條線，後者回答原問題。",
+      "Daily error gains in minutes are 1, 1, 1 for bus line A and −2 for B. The daily mean is (3 − 2) ÷ 4 = 0.25. The mean across lines is (1 − 2) ÷ 2 = −0.5. Use the latter if each line is to count equally."
+    ],
+    "practice": [
+      "兩部機器各錄 5 和 3 次。每部各取所有長度 3 的連續視窗。程式預計合計 3 行。由起點核對這個數字。按起點排序的基準／新方法誤差（秒）為甲 (4,1)、(3,3)、(5,2)，乙 (2,6)。交逐行差值、勝和負及兩個平均。改用長度 2 時，只重算應有行數，說明為何不能沿用舊分數。",
+      "Two machines provide 5 and 3 readings. Use all within-machine windows of length 3. The program expects three rows in total. Audit this using start positions. Baseline and candidate errors in seconds, ordered by start, are A (4,1), (3,3), (5,2) and B (2,6). Report gains, wins, ties, losses and both means. For length 2, recount expected rows only and explain why scores must be recomputed."
+    ],
+    "check": [
+      "用組平均乘回行數，總和相同嗎？要核對替代量，另擬配對實測。固定原料、位置和時間，量同一批多個位置的溫度，再交換位置重做。列出會推翻模型排序的觀測。未實測前只交計劃。",
+      "Multiply each group mean by its count. Do totals agree? To check a proxy, design paired measurements. Fix materials, positions and time, measure temperature at several points in a batch, then swap positions and repeat. Name a result that would reverse the model ranking. Label a plan as untested."
+    ],
+    "frame": "Across […] matched cases, mean gain was […] per case and […] per group. Changing […] affected […].",
+    "writing": [
+      "C12",
+      "C14",
+      "C15",
+      "R12",
+      "R13",
+      "R14",
+      "R15",
+      "R16"
+    ]
+  },
+  {
+    "id": "G5",
+    "unit": "13.2",
+    "title": [
+      "由一行證據寫成英文全文",
+      "Build an English paper from evidence"
+    ],
+    "goal": [
+      "從一項可覆算的比較開始，寫出有圖表、引用及限制的完整英文稿。",
+      "Start from one checkable comparison and build a complete English report with figures, sources and limits."
+    ],
+    "steps": [
+      [
+        "先列「主張、原始行、算式或程式位置、輸出表格、限制」。舊研究有甚麼、你新增了哪個比較、仍有甚麼未查，分三欄寫。找不到相同研究仍不足以聲稱首創。",
+        "Map each claim to a raw row, formula or code location, output table and limit. List earlier evidence, the comparison you add and unchecked work separately. An unsuccessful search cannot establish priority."
+      ],
+      [
+        "引言用 “We ask whether …” 提出問題，交代誰需要答案及已有證據。方法用 “We compared …” 寫樣本、單位、公式、控制條件、平手規則和重做次序。每句先寫誰做甚麼，再補條件。",
+        "Start the introduction with “We ask whether …”, the reader’s need and relevant evidence. In Methods use “We compared …” with sample, units, formulas, controls, ties and steps to repeat. Write the subject and action before adding conditions."
+      ],
+      [
+        "結果用 “Table 1 shows …” 報兩個原數、方向、差距和例外。數據表列單位，文字棒形圖從零開始，註明每格所代表的量。圖說寫清組別、樣本量和資料來源。",
+        "In Results use “Table 1 shows …” with both values, direction, gap and an exception. Label units in the table. Start text bars at zero and give a scale. Caption groups, sample size and source."
+      ],
+      [
+        "討論寫可能原因和反例。有限測試只支持 “In the cases tested, …”。若要聲稱全部情況都成立，先列假設，再說為何已包含每種可能。結論用 “We recommend … when …” 回答問題。",
+        "In Discussion give a possible explanation and counterexample. Finite tests support “In the cases tested, …”. For a general proof, state assumptions and justify coverage of every case. Answer the question with “We recommend … when …”."
+      ],
+      [
+        "正文引用作者和年份，文末列作者、年份、題名、出處及 DOI 或網址。課程資料列課號、檔名和版本。逐一核對雙向對應。最後寫題名和摘要，以問題、方法、主要數字、限制各一句組成摘要。",
+        "Cite author and year in the text. Give author, year, title, outlet and DOI or URL in References. Identify course files by lesson, name and version. Match both lists. Write the title and abstract last. Give one sentence each for question, method, main number and limit."
+      ],
+      [
+        "賽題按要求另交給指定讀者的信件或廣告。說明利益、可核對的數字、使用條件和讀者下一步。科研稿另附數據與程式取得方式、實際分工和工具使用。",
+        "For contests, supply the letter or advert the brief requests. Give the benefit, a traceable number, the conditions and a next action. For research, add data and code access, contributions and tool use."
+      ]
+    ],
+    "example": [
+      "G5 練習表「排隊」v1 有兩次測試。甲等 5、3 分鐘，乙等 2、2 分鐘。可用文字棒 “A #### 4” 和 “B ## 2”，每個 # 代表一分鐘。圖說 “Mean wait in two trials per queue (G5, Queue v1).” 結果句 “B cut mean waiting time by two minutes in these trials.”",
+      "G5 class table Queue v1 has two trials. Waits were 5 and 3 minutes in queue A and 2 and 2 in queue B. Draw “A #### 4” and “B ## 2” with one # per minute. Caption the plot “Mean wait in two trials per queue (G5, Queue v1).” Write “B cut mean waiting time by two minutes in these trials.”"
+    ],
+    "practice": [
+      "G5 練習表「掃描」v2 記錄同兩份文件。舊掃描器各需 8、4 秒，新機各需 3、5 秒。一份舊廠方單張只報價格。為學校採購員寫英文短稿，每節至少一句，包括問題、方法、結果、討論和結論。補兩行平均時間棒圖、圖說、表格來源、題名及四句摘要。標出一個新機較慢的情況，說明能否以單張證明速度。",
+      "G5 class table Scan v2 uses the same two documents. The old scanner took 8 and 4 seconds and the new one 3 and 5. A previous brochure reports prices only. Write an English brief for the school buyer with at least one sentence each for question, method, results, discussion and conclusion. Add two bars for mean time, a caption, source, title and four-sentence abstract. Identify an exception and assess whether the brochure supports a speed claim."
+    ],
+    "check": [
+      "由摘要數字反查正文、圖表及原始行。每個數字能重算嗎？用手遮住圖例，檢查圖說是否仍說清比較範圍。",
+      "Trace the abstract numbers back through the paper and chart to the rows. Can each be rebuilt? Cover the legend and check whether the caption still states the comparison scope."
+    ],
+    "frame": "Table […] shows […] for […] and […] for […]. These results apply to […].",
+    "writing": [
+      "C04",
+      "C08",
+      "C13",
+      "C18",
+      "C19",
+      "C23",
+      "R16",
+      "R17",
+      "R18",
+      "R19",
+      "R20"
+    ]
+  },
+  {
+    "id": "G6",
+    "unit": "13.3",
+    "title": [
+      "從空白副本重跑，再決定能否交稿",
+      "Rerun from a clean copy and decide what is ready"
+    ],
+    "goal": [
+      "用一次實際重跑和有證據的修訂，分開判斷完成度、可靠性、貢獻和投稿資格。",
+      "Use an actual rerun and documented revisions to judge completeness, reliability, contribution and eligibility separately."
+    ],
+    "steps": [
+      [
+        "另存原稿、程式、輸入和文字輸出。新建空白資料夾或開私人瀏覽視窗，在專題實驗室貼程式，按需要勾選 OBS，執行後下載輸出。核對版本、次序、預期行數、關鍵數值和容許誤差。若超限，按組分批跑，核對編號無重複或遺漏。",
+        "Save the draft, code, inputs and text output. Start in a clean folder or private window. Paste the code in the project lab, select OBS if needed, run and download the output. Check versions, order, row count, key values and tolerance. If truncated, run in batches by group and check IDs for duplicates or omissions."
+      ],
+      [
+        "比較重跑結果，先看有沒有缺行，再看未取整的數字。若失敗，保留錯誤和版本。追查輸入、運算還是報告出錯。同步修訂摘要、圖說、附件及結論，保留不利結果。",
+        "Check for missing rows, then compare unrounded results. Preserve errors and versions. Trace a failure to inputs, calculations or reporting. Update abstract, captions, attachments and conclusion together. Retain unfavourable findings."
+      ],
+      [
+        "試問「有沒有一組剛好相反？」記原句、問題、證據位置、修改句及理由。自己重跑叫自查。扮演評閱者須標示模擬。真人同伴未作答的欄位留待核對。",
+        "Ask “Does any group show the opposite?” Log the original line, challenge, evidence locator, revision and reason. Label your rerun a self-check and role-play a simulation. Leave real peer checks pending until received."
+      ],
+      [
+        "每當卡住，記課號、已試步驟、預期與實得、第一個未學過的操作。先縮小例子。仍做不到就把相關主張列為待核，補課後從原輸入重試。把同伴、導師或工具的協助另列。",
+        "At a block record the lesson, attempted steps, expected and actual results and first untaught operation. Try a smaller example. If still blocked, mark the claim pending, learn the missing step and retry from the inputs. List peer, mentor and tool assistance separately."
+      ],
+      [
+        "投稿前從會議或期刊官方頁找文章類別、範圍和作者指引，記網址、查閱日及條文位置。核對篇幅、匿名、費用、期限、資料許可、倫理、作者同意和 AI 用途。若無法核實，寫待查。遇禁止項目先停。",
+        "For submission, locate article type, scope and author guidance on the official site. Record URL, date and section. Check length, anonymity, fees, deadline, data permissions, ethics, author approval and AI use. Flag unknowns. Stop for a prohibited use."
+      ],
+      [
+        "打開最終 PDF 逐頁核對符號、頁碼、圖表和連結，另查檔案屬性。分開寫清是否完稿、結果可否重做、比前作多了甚麼、規則是否符合。逐項給證據或欠缺，交導師判斷。",
+        "Inspect symbols, pages, figures and links in the final PDF and check file properties. Report separately on completeness, reproducibility, added knowledge and compliance. Give evidence or a gap for each and seek mentor review."
+      ]
+    ],
+    "example": [
+      "一份測試稿說三次都節省紙張。重跑列出每次節省 2、1、−1 張，總數仍為 2。自查修訂為 “We saved two sheets in total, with one extra sheet used in trial 3.” 須同步改摘要。只核對到課堂稿件，投稿條文仍待查。",
+      "A draft claims paper savings on every trial. A rerun gives 2, 1 and −1 sheets saved, still 2 overall. The self-review revision reads “We saved two sheets in total, with one extra sheet used in trial 3.” Update the abstract too. Only the course paper has been checked. Venue rules remain open."
+    ],
+    "practice": [
+      "G6 小試 v1 的四次節省時間為 3、0、−2、1 秒。原文寫 “All four runs were faster by an average of 1 second.” 先手算，再在空白實驗頁用 P3 的迴圈重算總數、平均和勝和負。整數總數要求完全相同。交自評、修訂句和受影響的欄位。假設僅有稿件文字，沒有核對 PDF、授權或任何投稿指引，逐項記錄狀態。",
+      "G6 pilot v1 reports time savings of 3, 0, −2 and 1 seconds. The draft says “All four runs were faster by an average of 1 second.” Hand-check, then use a P3 loop in a fresh lab to recompute total, mean, wins, ties and losses. Require exact integer totals. Submit a self-review, revised sentence and list of affected fields. Given only manuscript text, log the status of PDF inspection, permissions and venue guidance."
+    ],
+    "check": [
+      "讀者能否分清誰重跑、誰回應和甚麼仍待核對？每項決定有沒有連到檔名、表格、頁碼或官方條文？",
+      "Can a reader distinguish who reran the work, who responded and what remains open? Does each decision point to a file, table, page or official rule?"
+    ],
+    "frame": "Our self-check found […] in […]. We revised […] because […]. Before submission, […] remains unresolved.",
+    "writing": [
+      "C20",
+      "C21",
+      "C22",
+      "C24",
+      "R21",
+      "R22",
+      "R23",
+      "R24"
+    ]
+  }
+]

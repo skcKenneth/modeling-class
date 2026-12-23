@@ -1,0 +1,160 @@
+[
+  {
+    "id": "C",
+    "title": [
+      "賽題再挑戰",
+      "The Ultimate Brownie Pan"
+    ],
+    "body": [
+      [
+        "讀者想在同一焗爐用兩層等距層架。每個盤面積 A 固定。長方形層架的寬長比為 W/L。用長方形、圓形及至少一種中間形狀建立邊緣受熱分布模型。",
+        "Use two evenly spaced racks in one oven. Keep pan area A fixed. Let W/L be the rack aspect ratio. Model heating along the rim for a rectangle, a circle and at least one intermediate shape."
+      ],
+      [
+        "分開處理放得最多、受熱最均勻及兩者的加權取捨。數量權重為 p，均勻度權重為 1 − p。改變 W/L 及 p，交英文報告及一至兩頁 Brownie Gourmet Magazine 廣告。",
+        "Address maximum count, most even heating and a weighted compromise separately. Weight count by p and evenness by 1 − p. Vary W/L and p. Submit an English report and a one- or two-page advert for Brownie Gourmet Magazine."
+      ],
+      [
+        "這是原題改述。自行補尺寸及搜尋範圍，記明為自訂。沒有溫度實測時，用幾何量作替代要說明機理假設及會失效的情況。保留核對數據。",
+        "This is a paraphrase. Supply dimensions and a search scope as choices. If using geometry as a proxy without measured temperatures, explain the mechanism you assume and when it could fail. Keep verification data."
+      ]
+    ],
+    "sources": [
+      [
+        "COMAP · 2013 MCM A · p. 1",
+        "https://www.comap.org/component/zoo/?element=71992483-3d3b-47dc-a146-3c901bdea04f&format=raw&item_id=3415&method=download&task=callelement#page=1"
+      ]
+    ]
+  },
+  {
+    "id": "R",
+    "title": [
+      "新研究任務",
+      "Recovering a missing observation"
+    ],
+    "body": [
+      [
+        "讀者要知道一個曆月內最長連續乾期有多長。檔案中有些日期缺測，只能找回一日。你會選哪一日？自訂可檢驗問題、基準、指標和不改善的條件。",
+        "A reader needs the longest dry spell within a calendar month. Some dates are missing. An archivist can recover one day. Which date would you choose? Define the test, comparison, measure and a result that would count against it."
+      ],
+      [
+        "每月由第一日重新計算。只可靠原有完整月份模擬缺測及檢查真值。先留底計劃，選日期的程式不能讀取隱藏數值。真實缺測不補值，另記能否查證。",
+        "Restart each calendar month. Use complete months to simulate gaps with known truth. Save your plan first. Keep hidden readings out of the selection function. Preserve natural gaps and explain what can be verified."
+      ],
+      [
+        "寫一篇英文研究報告。交出可重跑程式、文獻摘錄位置、失敗紀錄和自評。摘要列出主要比較和例外，討論真實應用前還要驗證甚麼。",
+        "Deliver an English study, rerunnable code, reading locators, failure record and self-review. Give the main comparison and exceptions in the abstract. State what an operational test would still require."
+      ]
+    ],
+    "sources": []
+  },
+  {
+    "id": "D",
+    "title": [
+      "由資料檔讀到觀測值",
+      "Reading the observation file"
+    ],
+    "body": [
+      [
+        "課程提供 NOAA GHCN-Daily 3.35-upd-2026122118 的美國六站摘錄，2002–2006 年。檔案日期為 2026-12-23。資料已按站及月份排列。每行為 site,month,days,values，最後一欄以空格分開每日值。",
+        "The course extract uses six US stations in NOAA GHCN-Daily 3.35-upd-2026122118 for 2002–2006, retrieved 2026-12-23. Rows are ordered by station and month. Read site,month,days,values with space-separated daily readings in the last field."
+      ],
+      [
+        "PRCP 原值除以十，單位為毫米，包含固態降水的水當量。NA 表示不能使用，微量保留原報的 0。課程排除品質旗標、來源空白或 S 或 2、多日累計及其他量度旗標，只保留非負值，微量須報 0。",
+        "PRCP is divided by ten into millimetres including water equivalent of frozen precipitation. NA is unusable. Retain traces reported as 0. The course excludes quality flags, missing sources, S or 2 sources, multiday totals and other measurement flags. Require nonnegative values and zero for traces."
+      ],
+      [
+        "選「載入觀測」後，OBS 是整個 CSV 的文字。先印出標題及第一行，核對月份和日數，再逐行讀取。保留原檔。預期站號為 USW000 加上 12839、12960、14739、14922、23183、24233 其中之一，月份格式為 YYYY-MM。不要將同站同月的重疊視窗當獨立樣本。",
+        "Select Load observations. OBS contains the entire CSV as text. Print the header and first record. Check the month and day count before looping. Preserve the file. Expect USW000 followed by 12839, 12960, 14739, 14922, 23183 or 24233 and months in YYYY-MM format. Overlapping windows in one station-month share observations."
+      ]
+    ],
+    "sources": [
+      [
+        "Menne et al. (2012) · GHCN-Daily v3",
+        "https://doi.org/10.7289/V5D21VHZ"
+      ],
+      [
+        "NOAA · PRCP, MFLAG, QFLAG, SFLAG",
+        "https://www.ncei.noaa.gov/pub/data/ghcn/daily/readme.txt"
+      ]
+    ]
+  },
+  {
+    "id": "L",
+    "title": [
+      "文獻摘記與查證",
+      "Reading notes and verification"
+    ],
+    "body": [
+      [
+        "課內檢索練習只限這份小書目。搜尋 dry、missing、query。用題名和 DOI 去重。先記錄篩選理由，再沿連結查原作。只看摘記時，文內寫作 (course reading L, item 1)，書目列出原作位置和「course digest only」。",
+        "This local screening exercise covers only this short bibliography. Search dry, missing and query. Deduplicate by title and DOI. Log selection decisions. Follow links for originals. If you read only these notes, use (course reading L, item 1) and list the original locator with “course digest only”."
+      ],
+      [
+        "1　Poschlod 等以日降水低於 1 mm 界定乾日，討論年度連續乾日及門檻改變。借用定義時要另說明時間界線。",
+        "1　Poschlod et al. analyse annual consecutive dry days using precipitation below 1 mm and discuss alternative thresholds. Report your own time boundary if borrowing this definition."
+      ],
+      [
+        "2　Haylock 與 Goodess 討論缺測中斷連續日數，以及把缺測當作無雨的影響。讀者需要分辨資料處理規則和真的量度。",
+        "2　Haylock and Goodess discuss missing reports interrupting dry runs and the alternative of assuming no rain. Distinguish a handling rule from an observation."
+      ],
+      [
+        "3　Cheng 等研究資源有限時怎樣選取資料改善查詢品質。原文例子有指定機率。不要把例子中的機率當成天氣資料。",
+        "3　Cheng et al. study how selective data cleaning can improve query quality on a budget. Their example supplies probabilities. Those values cannot establish weather probabilities."
+      ],
+      [
+        "4　ReData 由公眾參與轉錄歷史天氣公報。實際過程有多個欄位和重複轉錄，不能從中推斷查一天的固定成本。",
+        "4　ReData involves volunteers transcribing historical weather bulletins. Multiple fields and repeated transcription limit inferences about a fixed cost per date."
+      ]
+    ],
+    "sources": [
+      [
+        "1 · Poschlod, Brunner & Sillmann (2026) · LESSONS report · Fine-scale representation of consecutive dry days · §§2–3",
+        "https://hess.copernicus.org/articles/30/7257/2026/"
+      ],
+      [
+        "2 · Haylock & Goodess (2004) · p. 762",
+        "https://crudata.uea.ac.uk/projects/stardex/publications/Haylock_Goodess.pdf#page=4"
+      ],
+      [
+        "3 · Cheng, Chen & Xie (2008) · Cleaning Uncertain Data with Quality Guarantees · Tables 1–4",
+        "https://www.vldb.org/pvldb/vol1/1453935.pdf"
+      ],
+      [
+        "4 · Ceppi et al. (2026) · ReData · §§3.8–3.9",
+        "https://journals.plos.org/climate/article?id=10.1371%2Fjournal.pclm.0000865"
+      ]
+    ]
+  },
+  {
+    "id": "V",
+    "title": [
+      "投稿前辨認限制",
+      "Reading venue rules"
+    ],
+    "body": [
+      [
+        "練習對照 EGU 2027 會議摘要與 HESS 期刊技術短文。前者只接收摘要的這個環節不代表全文發表。後者須說明方法對水文研究的價值。先說明讀者和證據，再評估合適程度。",
+        "Compare an EGU 2027 abstract with a technical note in HESS. An abstract alone is not a full publication. For HESS explain the value of the method to hydrology. Start with audience and evidence."
+      ],
+      [
+        "本次課內摘記（2026-12-23）指出兩者限制用生成式 AI 撰寫實質內容。核對原文、要求、費用和期限。未讀到的條款填「待核」，沒有作者同意不得代投。",
+        "The course digest dated 2026-12-23 flags restrictions on generative AI for substantive writing in both outlets. Check original rules, fees and dates. Mark unchecked items pending. Authors must approve any submission."
+      ]
+    ],
+    "sources": [
+      [
+        "EGU 2027 · Abstract text",
+        "https://www.egu27.eu/authors/how-to-submit.html"
+      ],
+      [
+        "HESS · Manuscript types",
+        "https://www.hydrology-and-earth-system-sciences.net/about/manuscript_types.html"
+      ],
+      [
+        "HESS · AI policy",
+        "https://www.hydrology-and-earth-system-sciences.net/policies/ai_policy.html"
+      ]
+    ]
+  }
+]

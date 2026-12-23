@@ -1,0 +1,10 @@
+---
+import {forWriting,inquiryLink} from '../lib/inquiry.mjs'
+const {id}=Astro.props
+const items=forWriting(id)
+---
+<aside class="wr-tip">
+ <a href={inquiryLink()}>卡在推導、程式或研究設計？回建模班練習 · Practise the method →</a>
+ <div><a href={inquiryLink()+'?project='+id[0]+'#work'}>{id[0]==='C'?'執行比賽程式 · Contest lab':'執行研究程式 · Research lab'} ↗</a></div>
+ {items.length>0&&<div class="wr-links">{items.map(t=><a href={inquiryLink(t.id)}>{t.id}　{t.title.join(' · ')} ↗</a>)}</div>}
+</aside>

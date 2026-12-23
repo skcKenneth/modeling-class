@@ -1,0 +1,49 @@
+---
+import Duo from './WritingPair.astro'
+import {inquiryLink} from '../lib/inquiry.mjs'
+const {t}=Astro.props
+---
+<section class="iq-work" id="work" data-task={t.id}>
+ <h2>{t.id==='project'?'專題實驗室':'你來試試'}<small lang="en">{t.id==='project'?'Project lab':'Try it yourself'}</small></h2>
+ {t.id==='project'&&<>
+  <nav class="actions" aria-label="切換工作稿 · Switch drafts">
+   <a data-project="C" href="?project=C#work">比賽稿 · Contest</a>
+   <a data-project="R" href="?project=R#work">研究稿 · Research</a>
+  </nav>
+  <p>兩份草稿分開儲存。切換前先確認已儲存，或下載備份。<small lang="en">The two drafts are saved separately. Check the save status or download a backup before switching.</small></p>
+ </>}
+ <Duo v={t.practice}/>
+ <label>先寫預期和手算過程 · Prediction and hand check<textarea rows="4" data-field="work"></textarea></label>
+ {t.code!==undefined&&<>
+  <label>在瀏覽器寫 Python · Python in this browser<textarea data-field="code" lang="en" rows={t.id==='project'?16:10} spellcheck="false" autocapitalize="off">{t.starter}</textarea></label>
+  {t.id==='project'&&<>
+   <label><input type="checkbox" data-field="load"/> 載入觀測，程式中用 OBS 讀取 · Load observations as OBS</label>
+   <small>OBS 是 CSV 字串。先試 print(OBS.splitlines()[0])。下載程式時會附所選資料。<span lang="en">OBS is CSV text. Try printing its header. A downloaded script includes the data if selected.</span></small>
+  </>}
+  <div class="actions">
+   <button id="iq-run" class="btn">執行 · Run</button>
+   {t.tests&&<button id="iq-test">核對練習 · Test my code</button>}
+   <button id="iq-stop" disabled>停止 · Stop</button>
+   <button id="iq-python">下載 · Python ↓</button>
+  </div>
+  <pre id="iq-output" role="status" aria-live="polite">準備好後按執行。 · Ready when you are.</pre>
+  {t.id==='project'&&<>
+   <button id="iq-log" disabled>下載輸出 · Save output (.txt) ↓</button>
+   <small>長輸出只預覽首尾。上限為四百萬個字元。轉頁前請下載輸出，超限時請分批執行。
+    <span lang="en">Long previews show the beginning and end. Download before leaving. Split runs above four million characters.</span>
+   </small>
+  </>}
+  <small>檢查只涵蓋選定例子。請試一個可能令程式出錯的新輸入。<span lang="en">Tests cover selected inputs. Try a case that might break your program.</span></small>
+ </>}
+ <div class="iq-call"><b>如何自查 · Check your reasoning</b><Duo v={t.check}/></div>
+ <label>實得結果、修正及仍未核對的地方 · Outcome, corrections and open checks<textarea rows="3" data-field="check"></textarea></label>
+ <blockquote lang="en">{t.frame}</blockquote>
+ <label>用自己的英文重寫 · Write your own sentence<textarea rows="3" lang="en" data-field="english"></textarea></label>
+ <label>列出課號、步驟及尚未學懂的地方 · Cite lesson steps and remaining gaps<textarea rows="2" data-field="skills"></textarea></label>
+ <div class="actions"><button id="iq-download">本次紀錄 · Save record ↓</button><output role="status" id="iq-status">只存本機 · Local only</output></div>
+ <small>同一瀏覽器每課或每個專題欄位保留一份。另開題目前先下載，紀錄包含私人草稿。<span lang="en">One local record per lesson or project slot. Download before starting another topic. Records include private notes.</span></small>
+ <a href={inquiryLink()+'#sources'}>題目、數據及文獻 · Briefs, data and readings ↗</a>
+</section>
+<script>
+ import '../lib/inquiry-studio.js'
+</script>

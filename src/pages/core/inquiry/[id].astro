@@ -1,0 +1,34 @@
+---
+import Shell from '../../../components/Shell.astro'
+import Duo from '../../../components/WritingPair.astro'
+import Practice from '../../../components/InquiryPractice.astro'
+import {route,inquiryLink} from '../../../lib/inquiry.mjs'
+import {unitPath} from '../../../lib/foundation.mjs'
+import {soloLink} from '../../../lib/writing.mjs'
+import '../../../styles/inquiry.css'
+export function getStaticPaths(){return route.map((t,index)=>({params:{id:t.id.toLowerCase()},props:{t,index}}))}
+const {t,index}=Astro.props
+---
+<Shell title={t.title.join(' · ')} chapter={Number(t.unit.split('.')[0])}>
+ <div class="iq">
+ <div class="crumb"><a href={inquiryLink()+'#'+t.id}>← 練習目錄 · Practice</a><a href={unitPath(t.unit)+'#fieldwork'}>建模班 · Unit {t.unit} ↗</a></div>
+ <div class="eyebrow">{t.id}　/　{String(index+1).padStart(2,'0')}　OF　{route.length}</div>
+ <h1>{t.title[0]}<small lang="en">{t.title[1]}</small></h1>
+ <Duo v={t.goal}/>
+ <div class="actions"><a href="#work">試做 · Practice ↓</a><a href={inquiryLink()+'#work'}>專題實驗室 · Project lab ↗</a></div>
+ <div class="iq-grid">
+ <div>
+ <ol>{t.steps.map(s=><li><Duo v={s}/></li>)}</ol>
+ <section class="iq-example"><h2>一起做一個例子<small lang="en">Worked example</small></h2>
+ <Duo v={t.example}/>
+ {t.code&&<><pre><code id="iq-example">{t.code}</code></pre><button id="iq-try">執行例子 · Run example</button><pre id="iq-demo" aria-live="polite" hidden></pre></>}
+ </section>
+ </div>
+ <Practice t={t}/>
+ </div>
+ <h2>寫入你的論文<small lang="en">Apply it in your paper</small></h2>
+ <div class="actions">{t.writing.map(id=><a href={soloLink(id)+'?case='+(id[0]==='C'?'other':'new')}>{id} · {id[0]==='C'?'自選賽題 · Contest':'新研究 · Research'} ↗</a>)}</div>
+ <nav class="iq-end">{index>0&&<a href={inquiryLink(route[index-1].id)}>← {route[index-1].id}　{route[index-1].title[0]}<small lang="en">{route[index-1].title[1]}</small></a>}
+ {index<route.length-1?<a href={inquiryLink(route[index+1].id)}>{route[index+1].id}　{route[index+1].title[0]} →<small lang="en">{route[index+1].title[1]}</small></a>:<a href={inquiryLink()+'#sources'}>選題 · Choose a brief →</a>}</nav>
+ </div>
+</Shell>
