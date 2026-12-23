@@ -1,4 +1,4 @@
-// Smoke tests run on an isolated local origin. Every draft below is synthetic.
+// Tests run in fresh browser contexts. Every draft below is synthetic.
 import assert from 'node:assert/strict'
 import {chromium} from 'playwright-core'
 import {createServer} from 'node:http'
@@ -8,7 +8,9 @@ import {base} from '../../src/lib/course.mjs'
 import {connections,units} from '../../src/lib/writing.mjs'
 const dir=resolve(process.env.WRITING_DIST||'dist')
 const mime={'.html':'text/html; charset=utf-8','.css':'text/css','.js':'text/javascript','.mjs':'text/javascript','.json':'application/json','.svg':'image/svg+xml','.pdf':'application/pdf','.woff2':'font/woff2','.png':'image/png','.wasm':'application/wasm'}
-const server=createServer(async(req,res)=>{
+const live=process.env.PUBLIC_URL
+if(live)assert.equal(live,'https://skckenneth.github.io'+base)
+const server=live?null:createServer(async(req,res)=>{
   try{
     const path=decodeURIComponent(new URL(req.url,'http://localhost').pathname)
     assert(path.startsWith(base))
@@ -21,20 +23,24 @@ const server=createServer(async(req,res)=>{
   }catch{res.writeHead(404);res.end()}
 })
 const browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH})
-await new Promise(r=>server.listen(0,'127.0.0.1',r))
-const origin='http://127.0.0.1:'+server.address().port+base
+if(server)await new Promise(r=>server.listen(0,'127.0.0.1',r))
+const origin=live||'http://127.0.0.1:'+server.address().port+base
 const out=process.env.ARTIFACTS,errors=[]
 if(out)await mkdir(out,{recursive:true})
 const pageFor=async(w=1366,h=850)=>{
   const context=await browser.newContext({viewport:{width:w,height:h},acceptDownloads:true})
   const p=await context.newPage()
-  p.setDefaultTimeout(8000)
+  p.setDefaultTimeout(live?35000:8000)
   p.on('pageerror',e=>errors.push([p.url(),String(e)]))
   p.on('response',r=>{if(r.status()>=400)errors.push([r.url(),r.status()])})
   return p
 }
 const shot=async(p,name)=>{if(out)await p.screenshot({path:resolve(out,name+'.png')})}
 const go=async(p,path)=>{assert((await p.goto(origin+path)).ok(),path)}
+async function openUnit(p,selector){
+  await (typeof selector==='string'?p.locator(selector):selector).click()
+  await p.waitForSelector('#wr-editor:visible')
+}
 const saved=name=>'[data-save="'+name+'"]'
 const download=async(p,selector)=>{
   const [file]=await Promise.all([p.waitForEvent('download'),p.click(selector)])
@@ -50,12 +56,37 @@ async function fit(p){
 }
 try{
   const p=await pageFor()
+  if(live){
+    const response=await p.request.get(origin+'release.json')
+    assert(response.ok())
+    const release=await response.json()
+    if(process.env.EXPECTED_REVISION)assert.equal(release.revision,process.env.EXPECTED_REVISION)
+    console.log('Testing live revision',release.revision)
+  }
+  // Reproduce a cold visit before the writing module has run. Never expose
+  // editable default fields that a delayed restore would overwrite.
+  const cold=await pageFor()
+  let resume
+  const hold=new Promise(resolve=>{resume=resolve})
+  await cold.route('**/_astro/*.js',async route=>{await hold;await route.continue()})
+  const pending=cold.goto(origin+'writing/c17/?case=9.5#practice')
+  try{
+    await cold.waitForSelector('#wr-loading:visible')
+    assert(!await cold.isVisible(saved('draft')))
+    assert(await cold.isDisabled('[data-present]'))
+  }finally{resume()}
+  assert((await pending).ok())
+  assert(await cold.isVisible(saved('draft')))
+  assert.equal(await cold.inputValue('#wr-case'),'9.5')
+  assert(await cold.isEnabled('[data-present]'))
+  await cold.close()
+  console.log('Delayed module load and case restoration OK')
   await go(p,'')
   await p.click('main a[href$="/writing/"]')
   await shot(p,'directory')
   await p.fill('#wr-search','9.5')
   assert.equal(await p.locator('[data-u]:visible').count(),connections.find(c=>c.id==='9.5').units.length)
-  await p.click('#unit-C17')
+  await openUnit(p,'#unit-C17')
   assert.equal(await p.inputValue('#wr-case'),'9.5')
   assert(!(await p.getAttribute('[data-back]','href')).includes('core/'))
   await go(p,'writing/')
@@ -74,7 +105,7 @@ try{
   const old=await p.evaluate(()=>localStorage.getItem('mc:v1:foundation-9.5'))
   assert.match(old,/older lab response/)
   await p.click('[data-mode=read]')
-  await p.click('#writing a[href*="c15/"]')
+  await openUnit(p,'#writing a[href*="c15/"]')
   assert.equal(await p.inputValue('#wr-case'),'9.5')
   assert((await p.getAttribute('[data-back]','href')).endsWith('/9.5/#writing'))
   await p.fill(saved('draft'),'SYNTHETIC PRIVATE first')
@@ -101,12 +132,13 @@ try{
   await p.reload()
   assert.equal(await p.inputValue(saved('draft')),'SYNTHETIC alternate')
   await p.locator('[data-back]').first().click()
+  await p.waitForLoadState()
   assert(p.url().endsWith('/9.5/#writing'))
   await p.click('[data-mode=lab]')
   assert.equal(await p.locator('textarea.note').first().inputValue(),'SYNTHETIC older lab response')
   assert.equal(await p.evaluate(()=>localStorage.getItem('mc:v1:foundation-9.5')),old)
   await go(p,'writing/')
-  await p.click('#unit-C15')
+  await openUnit(p,'#unit-C15')
   assert.equal(await p.inputValue(saved('feedback')),'SYNTHETIC PRIVATE peer')
   assert.equal(await p.inputValue(saved('mode')),'peer')
   assert(await p.isChecked(saved('check1')))
@@ -135,12 +167,12 @@ try{
   await p.waitForFunction(()=>document.querySelector('#wr-preview').textContent.includes('valid backup'))
   assert(!await p.isVisible('#wr-confirm'))
   await go(p,'writing/')
-  await p.click('#writing-resume')
+  await openUnit(p,'#writing-resume')
   assert.equal(await p.inputValue(saved('draft')),'SYNTHETIC PRIVATE first')
   const mobile=await pageFor(375,812)
   await go(mobile,'writing/')
   await shot(mobile,'phone-directory')
-  await mobile.click('#unit-C15')
+  await openUnit(mobile,'#unit-C15')
   await mobile.click('#wr-backups summary')
   await upload(mobile,backup.buffer)
   await mobile.click('#wr-confirm')
@@ -166,22 +198,22 @@ try{
   assert.equal(await p.evaluate(()=>JSON.parse(localStorage.getItem('mc:writing:last')).version),'main')
   await other.close()
   await go(p,'writing/')
-  await p.click('#writing-resume')
+  await openUnit(p,'#writing-resume')
   assert.equal(await p.inputValue(saved('draft')),'SYNTHETIC from tab B')
   await go(p,'writing/')
-  await p.click('.wr-open a[href*="r17"]')
+  await openUnit(p,'.wr-open a[href*="r17"]')
   assert.equal(await p.inputValue('#wr-case'),'results')
-  await p.click('.wr-side[href*="r18"]')
+  await openUnit(p,'.wr-side[href*="r18"]')
   assert.equal(await p.inputValue('#wr-case'),'results')
   for(const id of ['extend','new','results']){
     await go(p,'writing/')
-    await p.click('#research a[href$="?case='+id+'"]')
+    await openUnit(p,'#research a[href$="?case='+id+'"]')
     assert.equal(await p.inputValue('#wr-case'),id)
     await p.fill(saved('draft'),'SYNTHETIC '+id)
-    await p.locator('[data-sibling]').last().click()
+    await openUnit(p,p.locator('[data-sibling]').last())
     assert.equal(await p.inputValue('#wr-case'),id)
     assert.equal(await p.inputValue(saved('draft')),'')
-    await p.locator('[data-sibling]').first().click()
+    await openUnit(p,p.locator('[data-sibling]').first())
     assert.equal(await p.inputValue(saved('draft')),'SYNTHETIC '+id)
   }
   await go(p,'writing/r24/')
@@ -210,7 +242,8 @@ try{
   console.log('Synthetic drafts passed. Both entries, case switching, feedback, handoff, restore, storage errors, three research paths and four template downloads.')
   const routes=['','writing/',...units.map(u=>'writing/'+u.id.toLowerCase()+'/'),...connections.map(c=>'core/unit/'+c.id+'/#writing')]
   await Promise.all([p,mobile].map(async page=>{
-    for(const path of routes){
+    for(const [index,path] of routes.entries()){
+      if(live&&index%25===0)console.log('Page',index,'width',page.viewportSize().width)
       await go(page,path)
       await fit(page)
       if(path.startsWith('core/'))assert(await page.isVisible('#writing'),'missing bridge '+path)
@@ -233,4 +266,4 @@ try{
   }))
   assert.deepEqual(errors,[])
   console.log('Chromium '+browser.version()+'. '+routes.length+' pages at 1366 and 375 px. All 48 projection decks checked at both widths. No page or HTTP errors.')
-}finally{await browser.close();server.close()}
+}finally{await browser.close();server?.close()}

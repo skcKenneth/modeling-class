@@ -126,6 +126,8 @@ $('new').onclick=()=>{createVersion(cases.value,empty);field('title').focus()}
 $('copy-first').onclick=()=>{if(!field('revision').value){field('revision').value=field('draft').value;save()}}
 fields.forEach(f=>f.addEventListener('input',()=>save()))
 switchTo(params.get('case'),params.get('v'))
+$('loading').hidden=true
+$('editor').hidden=false
 window.addEventListener('beforeunload',event=>{
   if(pending.size){event.preventDefault();event.returnValue=true}
 })
@@ -220,6 +222,7 @@ function show(n){
   dialog.querySelector('[data-next]').disabled=pos===slides.length-1
   dialog.querySelector('.wr-stage').scrollTop=0
 }
+document.querySelector('[data-present]').disabled=false
 document.querySelector('[data-present]').onclick=()=>{show(0);dialog.showModal()}
 dialog.querySelector('[data-close]').onclick=()=>dialog.close()
 dialog.querySelector('[data-prev]').onclick=()=>show(pos-1)

@@ -123,7 +123,7 @@ def pages(u):
     notes+=r'\vfill\act{同伴意見與修訂理由 · Feedback and reasons for revising}\vspace{9mm}\linespace{9mm}\linespace{9mm}\linespace{1mm}\vfill'
     notes+=cmd('shead','完成初稿後再比較 · Compare after drafting')+cmd('quoteitem',esc(u['model']))
     papers=[p for p in PAPERS if uid in p['units']]
-    if papers:notes+=r'\vspace{3mm}{\small '+ ' \\enspace '.join(cmd('href',p['href'].split('#')[0],esc(p['label'])) for p in papers)+'}'
+    if papers:notes+=r'\vspace{3mm}{\small '+ ' \\enspace '.join(cmd('href',p['href'].split('#')[0],esc(p['label']+(' · 預印本 / preprint' if p.get('preprint') else ''))) for p in papers)+'}'
     return slides,notes
 
 def make(code,work):

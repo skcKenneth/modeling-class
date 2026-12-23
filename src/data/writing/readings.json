@@ -166,10 +166,10 @@
       "時間序列預測的簡單基準",
       "Are Transformers Effective for Time Series Forecasting?"
     ],
-    "where": "Fig. 2 · Table 2 · pp. 11121–11128",
+    "where": "預印本 · Preprint · Fig. 2 (p. 4) · Table 2 (p. 5)",
     "guide": [
-      "固定預測步數、資料集和指標才比較。先讀表註，區分本文重跑與引述的結果。",
-      "Hold the horizon, dataset and metric fixed. Read the footnote to distinguish reruns from cited results."
+      "正式出版版本見 AAAI 第 11121–11128 頁。固定預測步數、資料集和指標才比較。先讀表註，區分本文重跑與引述的結果。",
+      "The proceedings version spans pp. 11121–11128. Hold the horizon, dataset and metric fixed. Read the footnote to distinguish reruns from cited results."
     ],
     "units": [
       "R03",
@@ -184,7 +184,7 @@
       "R19",
       "R21"
     ],
-    "href": "https://www.scispace.com/pdf/are-transformers-effective-for-time-series-forecasting-1a3uunb4.pdf#page=4",
+    "href": "https://arxiv.org/pdf/2205.13504#page=5",
     "doi": "https://doi.org/10.1609/aaai.v37i9.26317",
     "preprint": "https://arxiv.org/abs/2205.13504"
   }

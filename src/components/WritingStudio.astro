@@ -10,7 +10,9 @@ const projects=contest?[['team','團隊賽題 · Team project']]:[['extend','延
 <section id="practice" data-unit={u.id} data-primary={primary}>
  <div class="wr-label">03　/　{u.id}　·　WRITING STUDIO</div>
  <h2>動筆與修訂<small lang="en">Draft and revise</small></h2>
+ <p id="wr-loading" role="status">正在開啟案例及讀取本機草稿… <small lang="en">Opening the case and checking for a saved draft…</small></p>
  <noscript>請啟用 JavaScript 儲稿，或下載講義離線練習。<small lang="en">Enable JavaScript to save, or use the printable notes.</small></noscript>
+ <div id="wr-editor" hidden>
  <div class="wr-cases">
   <label>選案例 · Case
    <select id="wr-case">
@@ -85,4 +87,5 @@ const projects=contest?[['team','團隊賽題 · Team project']]:[['extend','延
   <div id="wr-handoff" hidden><pre id="wr-text"></pre><div class="wr-links"><button id="wr-copy">複製 · Copy</button><button class="btn" id="wr-download">下載 · Save TXT ↓</button></div></div>
   <div class="wr-links"><b>合稿範本 · {track.title[1]}</b>{templates(track.slug).map(f=><a href={f.href} download={!f.href.endsWith('.pdf')}>{f.label} ↓</a>)}</div>
  </section>
+ </div>
 </section>

@@ -26,7 +26,7 @@ import '../../styles/writing.css'
   <a href="#library">範文精讀<small lang="en">Readings</small></a><a href="#templates">論文範本<small lang="en">Templates</small></a>
  </nav>
  <div class="wr-links"><a href={url('writing/course-guide.pdf')}>課程指南及 58 課對照表 · Course guide and lesson map (PDF) ↓</a></div>
- <div class="wr-filter"><label for="wr-search">找單元 · Find a unit</label><input id="wr-search" type="search" placeholder="摘要、C15、9.5、abstract" /><output id="wr-count" aria-live="polite">{units.length} / {units.length}</output></div>
+ <div class="wr-filter"><label for="wr-search">找單元 · Find a unit</label><input id="wr-search" type="search" disabled placeholder="摘要、C15、9.5、abstract" /><output id="wr-count" aria-live="polite">{units.length} / {units.length}</output></div>
  <p hidden id="wr-empty">試試課號或另一個關鍵詞。<small lang="en">Try a unit number or another keyword.</small></p>
  {tracks.map((t,i)=><section id={t.slug} class:list={['wr-track',{'wr-research':i===1}]}>
   <div class="wr-label">0{i+1}　/　{t.key}01 — {t.key}24</div>
@@ -86,6 +86,7 @@ import '../../styles/writing.css'
    document.getElementById('wr-empty')!.hidden=n!==0
  }
  field.oninput=update
+ field.disabled=false
  document.querySelectorAll<HTMLAnchorElement>('.wr-nav a').forEach(a=>a.onclick=()=>{field.value='';update()})
  window.addEventListener('pageshow',()=>{
   update()

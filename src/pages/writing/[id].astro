@@ -32,7 +32,7 @@ const slides=[
    <div class="wr-label">{code}　/　{ch.title.join(' · ')}</div>
    <h1><span>{id}</span> {u.title[0]}<small lang="en">{u.title[1]}</small></h1>
    <Duo v={u.aim}/>
-   <div class="actions"><a class="btn" href="#practice">動筆 · Write ↓</a><button type="button" data-present>課堂投影 · Present</button><a href="#edit">改句 · Revise ↓</a></div>
+   <div class="actions"><a class="btn" href="#practice">動筆 · Write ↓</a><button type="button" data-present disabled>課堂投影 · Present</button><a href="#edit">改句 · Revise ↓</a></div>
  </section>
  <div class="wr-layout">
   <aside class="wr-rail">
@@ -51,6 +51,7 @@ const slides=[
     <Duo v={u.read}/>
     <div class="wr-links">
      {readings.map(p=><a href={p.href} target="_blank" rel="noopener">{p.label} · {p.where} ↗</a>)}
+     {readings.filter(p=>p.preprint&&p.doi).map(p=><a target="_blank" rel="noopener" href={p.doi}>正式出版 · Publication DOI ↗</a>)}
      {id==='C06'&&<a href="https://www.afcd.gov.hk/english/publications/publications_others/files/AFCD_e1_2324.pdf#page=121" target="_blank" rel="noopener">漁護署原表 · AFCD p. 121 ↗</a>}
      {w&&<a target="_blank" rel="noopener" href={link('writing-0'+w)}>工坊 · W{w} ↗</a>}
      <a href={dir+'#library'}>出處及導讀 · Sources ↗</a>
