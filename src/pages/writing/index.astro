@@ -1,7 +1,7 @@
 ---
 import Shell from '../../components/Shell.astro'
 import {url,link} from '../../lib/course.mjs'
-import {chapterList,tracks,papers,unitLink,templates,packLink,units,paperLink,samplePdf} from '../../lib/writing.mjs'
+import {chapterList,tracks,papers,unitLink,templates,packLink,units,paperLink,samplePdf,soloLink,soloBook} from '../../lib/writing.mjs'
 import '../../styles/writing.css'
 ---
 <Shell title="論文寫作 · Paper writing">
@@ -13,6 +13,7 @@ import '../../styles/writing.css'
    <p>先用一句英文說清楚結果，再讓讀者從數據看懂你的判斷。<small lang="en">Start with a single sentence. Show how your evidence supports a decision.</small></p>
    <div class="actions"><a class="btn" href={unitLink('C01')}>從第一課開始 · Start C01 →</a><a href={unitLink('R17')+'?case=results'}>已有研究結果 · Start R17 →</a></div>
    <a id="writing-resume" hidden></a>
+   <div class="wr-links"><a href={soloLink('C01')}>由第一課開始，不顯示答案 · Start without answers →</a><a href={url('writing/solo-workbook.pdf')}>自修練習冊 · Workbook PDF ↓</a></div>
   </div>
   <a class="wr-example" href={unitLink('C15')}>
     <div class="eyebrow">C15　/　敏感度 · SENSITIVITY</div>
@@ -36,6 +37,7 @@ import '../../styles/writing.css'
   <p class="wr-tip">可沿用賽題或另選題目。已有可核對結果可直入 R17。完成真實研究與英文論文後，另評估投稿潛力。<small lang="en">Continue a contest project or start afresh. With results in hand, join R17. Finish an actual study and paper. Publication potential is assessed separately.</small></p>}
   <p>每課先試選一句，寫初稿，再根據意見修訂。用同一個專題名稱儲存分章稿，每四課合讀一次。<small lang="en">Try the opening question, draft and revise with feedback. Use one project title throughout. Read the sections together every four lessons.</small></p>
   <div class="wr-links">
+   <a href={soloBook(t.key)}>自修版與分章稿 · Answer-free practice →</a>
    <a href={paperLink(t.key)}>讀完整英文範文 · Read an annotated paper →</a>
    <a href={samplePdf(t.key)}>範文 · PDF ↓</a>
    <a href={paperLink(t.key)+'#portfolio'}>我的分章稿 · My project drafts →</a>
@@ -61,6 +63,16 @@ import '../../styles/writing.css'
     <div class="wr-links">{p.award&&<a href={p.award} target="_blank" rel="noopener">Outstanding · 官方紀錄 ↗</a>}
     {p.doi&&<a href={p.doi}>DOI ↗</a>}{p.preprint&&<a href={p.preprint}>預印本 · Preprint ↗</a>}{p.units.map(id=><a href={unitLink(id)}>{id}</a>)}</div></div>
   </div>)}
+  <details class="wr-trial">
+   <summary>完成後再看 · 一次由 C01 到 R24 的試做紀錄<small lang="en">After your attempt · Two papers from one simulated learner</small></summary>
+   <p>一名模擬學生只用站內教材及題設，先獨立寫競賽稿，再研究一項成本改變如何影響建議。請比較兩篇稿的研究問題、數表和結論。<small lang="en">One simulated learner used course materials to draft a contest paper and then investigate how a cost change affects the recommendation. Compare the questions, tables and conclusions.</small></p>
+   <p>這是 AI 模擬、自評及數值覆核的教學紀錄。沒有真實學生試教、隊友評閱、外部文獻綜述或投稿。<small lang="en">This is an AI simulation with self-review and calculation checks. No classroom trial, teammate review, external literature review or submission took place.</small></p>
+   <div class="wr-links">
+    <a href={url('writing/trial/competition.pdf')}>天象館售票 · Contest paper PDF</a>
+    <a href={url('writing/trial/research.pdf')}>改期成本 · Research article PDF</a>
+    <a href={url('writing/trial/papers.zip')} download>可編輯稿與重算表 · Source files and calculations ZIP ↓</a>
+   </div>
+  </details>
   <h3>寫作參考書 <small lang="en">Books to consult</small></h3>
   <p>Hilary Glasman-Deal · <cite>Science Research Writing</cite> (2010)<small>第 1–5 單元對照引言、方法、結果、討論及摘要的寫法。<span lang="en">Units 1–5 cover introductions, methods, results, discussion and abstracts.</span></small></p>
   <p>Wendy Laura Belcher · <cite>Writing Your Journal Article in Twelve Weeks</cite> (2nd ed., 2019)<small>由零起步讀第 0 週，已有初稿可看第 7–12 週與 Week X。<span lang="en">Use Week 0 for a new project and Weeks 7–12 plus Week X to revise.</span></small></p>

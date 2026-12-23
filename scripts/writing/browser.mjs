@@ -1,5 +1,6 @@
 // Tests run in fresh browser contexts. Every draft below is synthetic.
 import assert from 'node:assert/strict'
+import {independent} from './independent.mjs'
 import {chromium} from 'playwright-core'
 import {createServer} from 'node:http'
 import {readFile,stat,mkdir} from 'node:fs/promises'
@@ -63,6 +64,7 @@ try{
     if(process.env.EXPECTED_REVISION)assert.equal(release.revision,process.env.EXPECTED_REVISION)
     console.log('Testing live revision',release.revision)
   }
+  await independent({pageFor,go,fit,download,shot})
   // Reproduce a cold visit before the writing module has run. Never expose
   // editable default fields that a delayed restore would overwrite.
   const cold=await pageFor()

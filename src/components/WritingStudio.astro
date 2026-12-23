@@ -2,8 +2,8 @@
 import Duo from './WritingPair.astro'
 import Exhibit from './WritingExhibit.astro'
 import {unitPath} from '../lib/foundation.mjs'
-import {templates,exhibits,models,dataset,paperLink} from '../lib/writing.mjs'
-const {u,core,track,step}=Astro.props
+import {templates,exhibits,models,dataset,paperLink,soloBook} from '../lib/writing.mjs'
+const {u,core,track,step,solo=false}=Astro.props
 const contest=track.key==='C'
 const primary=u.id==='C15'?'9.5':'lesson'
 const projects=contest?[['team','團隊賽題 · Team project']]:[['extend','延伸賽題 · Extend a contest problem'],['new','新專題 · New research'],['results','已有成果 · Existing results']]
@@ -26,19 +26,26 @@ const projects=contest?[['team','團隊賽題 · Team project']]:[['extend','延
   <button id="wr-new">另開一稿 · New draft</button>
   <output id="wr-status" aria-live="polite"></output>
  </div>
+ <input type="hidden" data-save="choice" maxlength="1"/>
+ <details class="wr-edit-note" open={solo}>
+  <summary>保留改句練習 · Keep your sentence revision</summary>
+  <blockquote lang="en">{u.before}</blockquote>
+  <label>試改一句，再寫理由 · Rewrite it and give a reason<textarea data-save="edit" lang="en" rows="2"></textarea></label>
+  <small>選項與改句跟隨目前案例儲存，只收進私人備份。<span lang="en">Your choice and edit stay with this case and are included only in its private backup.</span></small>
+ </details>
  <div class="wr-practice-grid">
   <div>
    <div class="wr-brief">
     <div class="wr-label">寫作任務 · YOUR TASK</div>
     <div data-prompt={primary}><Duo v={u.task}/></div>
-    {['C23','C24','R17','R18','R19','R20'].includes(u.id)&&<details><summary>例題完整資料 · See all inputs</summary><Duo v={models[track.key].brief}/><a href={dataset(track.key)} download>資料 · CSV ↓</a></details>}
+    {!solo&&['C23','C24','R17','R18','R19','R20'].includes(u.id)&&<details><summary>例題完整資料 · See all inputs</summary><Duo v={models[track.key].brief}/><a href={dataset(track.key)} download>資料 · CSV ↓</a></details>}
     {core.map(c=><div data-core={c.id} hidden>
      {c.id!==primary&&<><Duo v={c.bridge}/><Duo v={u.aim}/></>}
      <a href={unitPath(c.id)+'#writing'}>建模 · {c.id} ↗</a>
     </div>)}
     <div id="wr-personal" hidden>
      <Duo v={step.build}/>
-     <a href={paperLink(track.key)+'#brief'}>同一題的完整資料 · Project brief ↗</a>
+     <a href={(solo?soloBook(track.key):paperLink(track.key))+'#brief'}>同一題的完整資料 · Project brief ↗</a>
      {contest&&<a href={unitPath('15.1')+'#task-15.1-capstone'}>天象館賽題 · Foundations 15.1 ↗</a>}
      <details><summary>課堂示範 · Example task</summary><Duo v={u.task}/></details>
     </div>
@@ -51,10 +58,10 @@ const projects=contest?[['team','團隊賽題 · Team project']]:[['extend','延
      <small>逐格替換 […]，再收起句框用自己的話重寫。<span lang="en">Replace each […]. Hide the frame and write it in your own words.</span></small>
      <button id="wr-starter">填入空白初稿 · Use in an empty draft</button>
     </details>
-    <details><summary>需要提示 · Hint</summary><Duo v={u.hint}/></details>
+    {!solo&&<details><summary>需要提示 · Hint</summary><Duo v={u.hint}/></details>}
    </div>
    <h3>核對重點<small lang="en">Use these questions in review</small></h3>
-   <small id="wr-adapt" hidden>示例取自課堂短題，請依選題調整。<span lang="en">Adapt the lesson example to your case.</span></small>
+   {!solo&&<small id="wr-adapt" hidden>示例取自課堂短題，請依選題調整。<span lang="en">Adapt the lesson example to your case.</span></small>}
    <div id="wr-class-checks">
    {u.checks.map((v,i)=><label class="wr-check"><input type="checkbox" data-save={'check'+i}/><span>{v[0]}<small lang="en">{v[1]}</small></span></label>)}
    </div>
@@ -65,11 +72,11 @@ const projects=contest?[['team','團隊賽題 · Team project']]:[['extend','延
      ['哪一句需要收窄？有沒有說明修訂理由？','Which claim needs a limit? Have you justified the revision?']
     ].map((v,i)=><label class="wr-check"><input type="checkbox" data-project-check={i}/><span>{v[0]}<small lang="en">{v[1]}</small></span></label>)}
    </div>
-   <details id="wr-compare"><summary>修訂後才對照 · Compare after revising</summary>
+   {!solo&&<details id="wr-compare"><summary>修訂後才對照 · Compare after revising</summary>
     {exhibits[u.id]&&<Exhibit id={u.id}/>}
     <blockquote lang="en">{u.model}</blockquote>
     <a href={paperLink(track.key)+'#part-'+(models[track.key].sections.findIndex(s=>s.units.includes(u.id))+1)}>放回整篇論文看 · Read in context ↗</a>
-   </details>
+   </details>}
    <details class="wr-backups" id="wr-backups"><summary>私人備份與還原 · Backup and restore</summary>
     <p>草稿只存在此瀏覽器。每份備份只含目前稿件，包括初稿和評語。轉裝置或清除資料前逐稿下載。<small lang="en">Drafts stay in this browser. Back up each version separately before switching devices or clearing data. The file includes private notes.</small></p>
     <button id="wr-export">下載本稿 · Save JSON</button>
@@ -110,7 +117,7 @@ const projects=contest?[['team','團隊賽題 · Team project']]:[['extend','延
   <button id="wr-prepare">預覽交接文字 · Preview handoff</button>
   <output id="wr-message" aria-live="polite"></output>
   <div id="wr-handoff" hidden><pre id="wr-text"></pre><div class="wr-links"><button id="wr-copy">複製 · Copy</button><button class="btn" id="wr-download">下載 · Save TXT ↓</button></div></div>
-  <div class="wr-links"><b>合稿範本 · {track.title[1]}</b>{templates(track.slug).map(f=><a href={f.href} download={!f.href.endsWith('.pdf')}>{f.label} ↓</a>)}</div>
+  {!solo&&<div class="wr-links"><b>合稿範本 · {track.title[1]}</b>{templates(track.slug).map(f=><a href={f.href} download={!f.href.endsWith('.pdf')}>{f.label} ↓</a>)}</div>}
  </section>
  </div>
 </section>

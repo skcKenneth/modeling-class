@@ -1,0 +1,22 @@
+.wr .wr-chart{margin:1.4rem 0;padding:.25rem 0;border-block:1px solid var(--rule);min-width:0}
+.wr .wr-chart[open]{padding-bottom:1rem}
+.wr-chart summary{color:var(--ink);font-weight:650;padding:.6rem 0;cursor:pointer}
+.wr-chart summary span{font-weight:500}
+.wr-chart form{font-size:.94rem}
+.wr-chart .wr-chart-input{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(14rem,100%),1fr));align-items:end;gap:.75rem 1rem;margin:.65rem 0}
+.wr-chart label{min-width:0}
+.wr-chart p{margin:.65rem 0 .15rem;line-height:1.55}
+.wr-chart .wr-chart-rows{margin:.9rem 0 .35rem}
+.wr-chart .wr-chart-rows textarea,.wr-chart code{font:1rem/1.5 Consolas,"Microsoft JhengHei",monospace}
+.wr-chart code{display:block;border-left:2px solid var(--ink);padding:.1rem .8rem;margin:.3rem 0 .9rem;color:var(--sub)}
+.wr-chart-tools{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem;margin:1rem 0}
+.wr-chart-tools button{min-height:2.7rem}
+.wr-chart [aria-invalid=true],.wr-chart [data-chart-status][data-error]{color:#942127;border-color:#942127}
+.wr-chart [data-chart-status]{color:var(--second);font-weight:600}
+.wr-chart [data-chart-preview]{overflow-x:auto;max-width:100%;margin:.8rem 0;background:white;border:1px solid var(--rule);overscroll-behavior-inline:contain}
+.wr-chart [data-chart-preview] svg{display:block;max-width:none;margin:auto;height:auto}
+@media print{
+  .wr-chart form,.wr-chart>small,.wr-chart:not(:has(svg)){display:none}
+  .wr-chart [data-chart-preview]{border:0;overflow:visible;break-inside:avoid}
+  .wr-chart [data-chart-preview] svg{max-width:100%}
+}

@@ -1,0 +1,50 @@
+---
+import '../styles/writing-chart.css'
+const { id } = Astro.props
+const initial = id === 'R18' ? 'paired' : id === 'R15' || id === 'R' ? 'dots' : 'bars'
+---
+<details class="wr-chart" data-chart>
+  <summary>用自己的數據畫圖 <span lang="en">· Plot your data</span></summary>
+  <noscript>請啟用 JavaScript 在此頁畫圖。<span lang="en">Enable JavaScript to draw on this page.</span></noscript>
+  <form method="dialog" autocomplete="off" novalidate>
+    <div class="wr-chart-input">
+      <label>圖形 · Chart
+        <select name="kind">
+          <option value="bars" selected={initial === 'bars'}>棒形圖 · Bars</option>
+          <option value="dots" selected={initial === 'dots'}>分組點圖 · Grouped dots</option>
+          <option value="paired" selected={initial === 'paired'}>配對點圖 · Paired dots</option>
+        </select>
+      </label>
+      <label>參考線 · Reference line
+        <input name="reference" type="text" placeholder="可留空 · Optional" maxlength="32"/>
+      </label>
+    </div>
+    <p>每行填組名、數值，可加第二個數值。用逗號或 Tab 分隔。同組多筆就重複組名，圖上會逐筆保留。配對點只連同一行的兩個值。</p>
+    <small lang="en">Enter a group and one or two numbers per row. Separate columns with commas or tabs. Repeat a group to keep every observation. Paired dots connect the two values in each row.</small>
+    <label class="wr-chart-rows">資料列 · Data rows
+      <textarea name="rows" rows="5" spellcheck="false" autocapitalize="off" maxlength="16000"></textarea>
+    </label>
+    <small>格式例子（兩次量度樹高，米） · <span lang="en">Syntax example (two tree heights in metres)</span></small>
+    <code>Oak, 12.5, 14<br/>Elm, 10, 11.5</code>
+    <div class="wr-chart-input">
+      <label>橫軸 · X axis<input type="text" name="x" maxlength="60"/></label>
+      <label>縱軸及單位 · Y axis and units<input type="text" name="y" maxlength="60"/></label>
+      <label>系列一 · Series 1<input type="text" name="first" maxlength="40"/></label>
+      <label>系列二 · Series 2<input type="text" name="second" maxlength="40"/></label>
+    </div>
+    <small>兩列數值須分別命名。參考線填目標數值或 0，留空可略去。</small>
+    <small lang="en">Name both series if using two value columns. Enter a target or 0 for a reference line, or leave it blank.</small>
+    <div class="wr-chart-tools">
+      <button class="btn" type="submit" data-chart-draw disabled>畫圖 · Draw</button>
+      <button type="button" data-chart-save disabled>下載圖檔 · Save SVG</button>
+      <button type="button" data-chart-rows disabled>下載資料列 · Save rows</button>
+    </div>
+    <output role="status" data-chart-status></output>
+  </form>
+  <div data-chart-preview hidden tabindex="0" role="region" aria-label="圖表預覽 · Chart preview"></div>
+  <small>資料只留在此頁，不會隨草稿儲存。離開前下載圖檔及資料列。開啟 SVG 可單獨列印。寬圖可左右捲動。</small>
+  <small lang="en">Inputs stay on this page and are omitted from draft backups. Save the SVG and rows before leaving. Open the SVG to print it separately. Scroll sideways for a wide chart.</small>
+</details>
+<script>
+  import '../lib/writing-chart.js'
+</script>

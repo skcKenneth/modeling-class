@@ -2,10 +2,11 @@
 import Shell from '../../components/Shell.astro'
 import Duo from '../../components/WritingPair.astro'
 import Exhibit from '../../components/WritingExhibit.astro'
+import Support from '../../components/WritingSupport.astro'
 import Studio from '../../components/WritingStudio.astro'
 import {url,link} from '../../lib/course.mjs'
 import {unitPath} from '../../lib/foundation.mjs'
-import {chapterList,units,papers,unitLink,packLink,chapterOf,workshops,connections,contexts,steps,paperLink,models,exhibits} from '../../lib/writing.mjs'
+import {chapterList,units,papers,unitLink,packLink,chapterOf,workshops,connections,contexts,steps,paperLink,models,exhibits,soloLink} from '../../lib/writing.mjs'
 import '../../styles/writing.css'
 export function getStaticPaths(){return units.map((u,index)=>({params:{id:u.id.toLowerCase()},props:{u,index}}))}
 const {u,index}=Astro.props
@@ -40,7 +41,7 @@ const slides=[
    <div class="wr-label">{code}　/　{ch.title.join(' · ')}</div>
    <h1><span>{id}</span> {u.title[0]}<small lang="en">{u.title[1]}</small></h1>
    <Duo v={u.aim}/>
-   <div class="actions"><a class="btn" href="#practice">動筆 · Write ↓</a><button type="button" data-present disabled>課堂投影 · Present</button><a href="#edit">改句 · Revise ↓</a></div>
+   <div class="actions"><a class="btn" href="#practice">動筆 · Write ↓</a><button type="button" data-present disabled>課堂投影 · Present</button><a href="#edit">改句 · Revise ↓</a><a href={soloLink(id)} data-solo>不看答案試做 · Work without answers →</a></div>
  </section>
  <div class="wr-layout">
   <aside class="wr-rail">
@@ -90,6 +91,7 @@ const slides=[
     </section>
   </div>
  </div>
+ <Support id={id}/>
  <Studio u={u} core={core} track={ch.track} step={step}/>
  <section class="wr-transfer">
    <div class="wr-label">05　/　把這一課寫入全文 · BUILD ONE PAPER</div>

@@ -1,6 +1,7 @@
 // Explicit local opt-in. Never copy draft text or feedback into a download.
 const $=id=>document.getElementById('wr-'+id)
 const area=document.getElementById('portfolio')
+if(area){
 const rows=[...area.querySelectorAll('[data-part]')]
 const kind=$('kind'), title=$('title'), preview=$('selected')
 const initial=new URL(location.href).searchParams.get('case')
@@ -15,6 +16,7 @@ function selection(){
   }
   preview.textContent=snippets.join('\n\n')
   $('collect').disabled=!snippets.length
+  $('compose').disabled=!snippets.length
 }
 function render(){
   rows.forEach(row=>row.querySelector('input').checked=false)
@@ -99,7 +101,59 @@ $('collect').onclick=()=>{
   link.click()
   setTimeout(()=>URL.revokeObjectURL(link.href),20000)
 }
-window.addEventListener('pagehide',()=>toggle(false))
+const article=$('article'), message=$('writing-status')
+let unsaved=false
+function draw(){
+  const text=article.value.trim()
+  $('print').disabled=$('manuscript').disabled=!text
+  $('reading').replaceChildren()
+  message.textContent=''
+  for(const block of text.split(/(```[^\n]*\n[\s\S]*?\n```)|\n\s*\n/)){
+    if(!block?.trim())continue
+    const piece=block.trim()
+    const type=piece.startsWith('# ')?'h1':piece.startsWith('## ')?'h2':piece.startsWith('```')||piece.startsWith('|')?'pre':'p'
+    const node=document.createElement(type)
+    node.textContent=type==='pre'?piece.replace(/^```[^\n]*\n|\n```$/g,''):piece.replace(/^#{1,2} +/,'')
+    $('reading').append(node)
+  }
+}
+article.oninput=()=>{unsaved=!!article.value;draw()}
+$('compose').onclick=()=>{
+  $('paper-editor').open=true
+  if(article.value.trim()){
+    message.textContent='請先下載並清空現有全文。 · Save and clear this manuscript first.'
+  }else{
+    const parts=[]
+    for(const section of area.querySelectorAll('[data-sections]')){
+      const chosen=section.dataset.sections.split(' ').map(id=>rows.find(r=>r.dataset.part===id)).filter(r=>r.querySelector('input').checked)
+      if(!chosen.length)continue
+      parts.push('## '+section.querySelector('b').textContent,...chosen.map(r=>records.get(r.querySelector('select').value).body))
+    }
+    article.value=parts.join('\n\n')
+    article.oninput()
+  }
+  article.focus()
+}
+$('manuscript').onclick=()=>{
+  const a=document.createElement('a')
+  a.href=URL.createObjectURL(new Blob([article.value],{type:'text/markdown;charset=utf-8'}))
+  a.download=area.dataset.track+'-manuscript.md'
+  a.click()
+  unsaved=false
+  setTimeout(()=>URL.revokeObjectURL(a.href),20000)
+}
+$('print').onclick=()=>{
+  const copy=$('reading').cloneNode(true)
+  copy.id='wr-printed'
+  document.body.append(copy)
+  document.body.classList.add('wr-printing')
+  try{window.print()}finally{copy.remove();document.body.classList.remove('wr-printing')}
+}
+window.addEventListener('beforeunload',e=>{
+  if(unsaved){e.preventDefault();e.returnValue=true}
+})
+window.addEventListener('pagehide',()=>{toggle(false);$('paper-editor').open=false})
 window.addEventListener('storage',event=>{
   if(!$('collection').hidden&&(!event.key||event.key.startsWith('mc:writing:v1:')))load()
 })
+}

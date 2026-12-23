@@ -33,3 +33,9 @@ export const templates=slug=>[
  ['Word · DOCX',slug+'.docx'],['Overleaf · ZIP',slug+'-overleaf.zip'],['預覽 · PDF',slug+'.pdf']
 ].map(([label,file])=>({label,href:url('writing/templates/'+file)}))
 export const workshops={C01:1,C04:4,C05:1,C06:4,C12:3,C13:5,C14:3,C18:2,C20:4,C21:1,C22:5,C23:2,R16:3,R17:4,R18:5,R20:2}
+export const soloLink=id=>url('writing/solo/'+id.toLowerCase()+'/')
+export const soloBook=key=>soloLink(key==='C'?'competition':'research')
+export const outlines={
+ C:[['Summary','C18'],['Question and constraints','C01 C05 C08'],['Evidence and assumptions','C02 C03 C06'],['Model','C09 C10 C11'],['Results and checks','C04 C07 C12 C13 C14'],['Sensitivity and limits','C15 C16'],['Recommendation','C17'],['Memo','C19'],['Rerun instructions','C22'],['Editorial records','C20 C21 C23 C24']],
+ R:[['Question and motivation','R01 R19'],['Related work','R06 R07 R08'],['Design and data','R02 R03 R11'],['Methods and checks','R09 R10 R12 R17'],['Results','R13 R18'],['Discussion and limitations','R14 R15'],['Full draft and abstract','R20'],['Evidence log','R04 R05 R16'],['Submission practice and review','R21 R22 R23 R24']]
+}

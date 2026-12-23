@@ -192,3 +192,34 @@ body:has(#wr-project[open]){overflow:hidden}
  .wr-part{display:block}
  .wr-part aside,.wr-exhibit{break-inside:avoid}
 }
+.wr-solo-read{max-width:50rem;margin:1.8rem auto}
+.wr-solo-read .wr-quiz{margin-bottom:1.8rem}
+.wr-solo-read .wr-label{margin-top:1.5rem}
+.wr-support{margin:1.8rem 0;padding:1.3rem 0;border-bottom:1px solid var(--rule)}
+.wr-support li,.wr-assembly li{margin:.5rem 0}
+.wr-citation{overflow-wrap:anywhere;border-left:3px solid var(--accent);padding:.8rem;background:var(--pale)}
+.wr-query{background:var(--pale);padding:1rem}
+.wr-query ol{max-height:19rem;overflow:auto}
+.wr-outline .wr-links b{min-width:13rem}
+.wr-edit-note[open]{padding-bottom:1.4rem}
+.wr .wr-support summary,.wr .wr-edit-note summary{padding-block:.8rem}
+.wr .wr-brief a+a{margin-left:.5rem}
+@media print{
+ .wr-solo #practice{display:block}
+ .wr-solo #practice :is(.wr-cases,.wr-backups,.wr-share,.wr-fields,.wr-edit-note,button),.wr-query,.wr-solo #portfolio{display:none}
+ .wr-solo .wr-practice-grid{display:block}
+ .wr-solo .wr-transfer,.wr-solo .wr-brief,.wr-solo .wr-quiz{break-inside:avoid}
+}
+#wr-reading:not(:empty){background:#fff;padding:1.25rem;margin-block:1rem;overflow-wrap:anywhere}
+#wr-reading p,#wr-printed p{white-space:pre-wrap;font:1.08rem/1.55 Georgia,serif}
+#wr-reading pre{overflow-x:auto;max-width:100%}
+#wr-printed{display:none}
+@media print{
+ body.wr-printing>:not(#wr-printed){display:none!important}
+ body.wr-printing #wr-printed{display:block;color:black;overflow-wrap:anywhere}
+ #wr-printed :is(h1,h2){break-after:avoid;color:black}
+ #wr-printed h1{font-size:20pt}
+ #wr-printed h2{font-size:14pt;margin-top:1.2em}
+ #wr-printed p{orphans:3;widows:3;font-size:11pt}
+ #wr-printed pre{font:8pt/1.25 monospace;white-space:pre-wrap;break-inside:avoid}
+}

@@ -1,0 +1,76 @@
+---
+import Duo from './WritingPair.astro'
+import Chart from './WritingChart.astro'
+import {url} from '../lib/course.mjs'
+import {unitPath} from '../lib/foundation.mjs'
+import {dataset,soloLink,models} from '../lib/writing.mjs'
+const {id,solo=false}=Astro.props
+const hub=id.length===1
+const contest=id[0]==='C'
+const cap=unitPath('15.1')+'#task-15.1-capstone'
+const cite='https://skckenneth.github.io'+cap
+const table=contest&&(hub||['C06','C09','C10','C11','C12','C13','C14','C15','C16','C17','C18','C22','C23','C24'].includes(id))
+const inputs=hub||id==='C01'||id==='C05'||table||['R17','R18','R19','R20'].includes(id)
+const library=!contest&&(hub||['R05','R06','R07','R08','R09','R19'].includes(id))
+const outlet=!contest&&(hub||['R21','R22','R23','R24'].includes(id))
+const chart=hub||['C13','R15','R18'].includes(id)
+const independent=hub||['C20','C21','C22','C23','C24','R16','R20','R23','R24'].includes(id)
+---
+{(inputs||library||outlet||chart||independent)&&<section class="wr-support">
+ <div class="wr-label">可直接使用的材料 · WORK WITH YOUR OWN ANSWERS</div>
+ {inputs&&<details open={hub||id==='C06'||id==='R17'}>
+   <summary>{contest?'題目、來源與空白計算表 · Problem, source and worksheet':'用電練習的輸入及計算規則 · Forecast inputs and rules'}</summary>
+   <Duo v={models[id[0]].brief}/>
+   <div class="wr-links"><a href={dataset(id[0])} download>題設數據 · Inputs CSV ↓</a>
+   {contest&&<><a href={url('writing/data/attendance-worksheet.csv')} download>24 行空白計算表 · Blank worksheet ↓</a><a href={cap}>建模 15.1 原題 · Original task ↗</a></>}</div>
+   {contest?<><p>可引用題目資料。寫下課程名、單元、題名及網址，另記取用日期。自行計算的分數另標來源。<small lang="en">Cite the course, unit, problem title and URL. Record when you accessed it. Identify your calculations separately.</small></p>
+    <p class="wr-citation" lang="en">Mathematical Modeling, Unit 15.1, Planetarium mock contest. {cite}</p>
+    {table&&<ol>
+     <li>選一行。從售票數減去缺席人數，再按座位上限分配入座者。<small lang="en">Pick a row. Subtract absences from tickets sold, then seat arrivals up to capacity.</small></li>
+     <li>Pay 全退補。Move 先讓最多一人改期。核對入座、改期、退補三數之和等於到場人數。<small lang="en">Pay compensates everyone in excess. Move rebooks at most one first. Check that seated, rebooked and compensated counts sum to arrivals.</small></li>
+     <li>以票款減去兩項成本。每三行為一組，分別把每行淨分乘上該情境的機率，再加總。每組機率之和應為 1。<small lang="en">Subtract both costs from ticket revenue. For each block of three rows, multiply each net score by its probability and add the products. Check that the probabilities sum to one.</small></li>
+     <li>每組另找最多退補人數。改期取消只比較 Pay。測試新機率時先恢復改期，兩個機率欄分開計算。<small lang="en">Report the maximum compensation count for each block. With rebooking cancelled, compare only Pay. Reinstate rebooking before testing the second probability column.</small></li>
+    </ol>}
+   </>:<p>每法只用首 12 天中能找到相應舊讀數的日子。逐日計算「當日減舊讀數」，求這批差值的平均數及中位數，作兩個候選偏移量。固定候選值，用第 13–16 天選平均絕對誤差較低的一個。若平手先寫下處理規則。測試時，每天只用當時已知的實測值。<small lang="en">Within days 1–12, use only days with an available lag. Compute current minus lagged readings. Take the mean and median of those differences as two fixed candidates. On days 13–16 choose the candidate with lower mean absolute error, stating a tie rule in advance. At each test step use only earlier observations.</small></p>}
+ </details>}
+ {library&&<details open={id==='R05'}>
+  <summary>站內資料查找與引用練習 · Find and cite course evidence</summary>
+  <p>先練習記錄一次可重做的檢索。下方只搜尋課內題目及專題任務。輸入一個詞，例如「缺席」或 forecast。換詞再試，逐一寫下保留及排除理由。<small lang="en">Search course prompts and project tasks using a term such as “absence” or “forecast”. Try a second term. Record why you kept or excluded a result.</small></p>
+  <div class="wr-query" data-search-source={url('writing/data/course-index.json')}>
+   <label>檢索詞 · Query<input type="search" maxlength="100"/></label>
+   <div class="wr-links"><button type="button" data-find>搜尋課內題目 · Search</button><button type="button" data-log disabled>下載本次紀錄 · Save log ↓</button></div>
+   <output aria-live="polite"></output><ol></ol>
+  </div>
+  <p>網頁重載前先下載紀錄。可用課內兩份材料練習對讀，記下課號、觀察單位和限制。同一題目的兩個版本仍屬同一來源。<small lang="en">Download the log before reloading. Compare two course records by lesson, unit of observation and limit. Two versions of one task are still one source.</small></p>
+  <h3>只用網站如何練習<small lang="en">A course-only route</small></h3>
+  <p>選兩份可讀完的課內原始材料。若研究由天象館延伸，可比較下列兩項決策，記下「對象、選項、成本何時發生、證據位置、不可推論的事」。再用兩句英文說明哪項比較可以借用，哪個數值不可搬用。<small lang="en">Read two complete course tasks. For a planetarium extension, compare the two decisions below. Record the unit, options, when cost is incurred, source location and one limitation. In two sentences, explain which comparison transfers and which number cannot be reused.</small></p>
+  <ol>
+   <li><a href={cap}>15.1 · 天象館 / Planetarium</a>　每張票 9 點。改期每人 6 點，一場最多改期一人。先標出每人在甚麼情況才需要改期。<small lang="en">A ticket earns nine points. Rebooking costs six points per person for at most one visitor per show. Mark the event that triggers a rebooking.</small></li>
+   <li><a href={soloLink('C15')}>C15 · 義賣 / Bake sale</a>　現有四小時，每加租一小時須支付租金。找出題目中各時長的收益，記下租金的單位。<small lang="en">Four hours are available. Each extra hour incurs rent. Find the earnings at each duration and note the rental unit.</small></li>
+  </ol>
+  <p>R09 若不能重做發表論文，先用上一份課程稿的原始表格做內部基準。記錄版本、預期值、實得值和容差，註明這次只覆算自己的結果。<small lang="en">For R09, if a publication cannot be reproduced, use your earlier paper and input table as an internal baseline. Report versions, expectations, observations and tolerance. Describe this as a check of your own work.</small></p>
+  <h3>追查原作<small lang="en">Trace the published evidence</small></h3>
+  <ul>
+   <li><a href={soloLink('R02')}>R02</a>　同一尾魚可有多張相片。先找哪個編號必須保留在同一組。<small lang="en">One fish may have several images. Identify which ID should stay together.</small></li>
+   <li><a href={soloLink('R06')}>R06</a>　課內摘記列出 Bravata 表 3 的影像估重條件。查明預測的目標和誤差的單位。<small lang="en">The course note describes the image conditions in Bravata’s Table 3. Identify the prediction target and error unit.</small></li>
+   <li><a href={soloLink('R13')}>R13</a>　查看 Zeng 表 2 的 96 步練習資料。用相同預測期的兩行比較。<small lang="en">Read the 96-step exercise based on Zeng’s Table 2. Compare rows at the same horizon.</small></li>
+  </ul>
+  <p>只看過課內摘記，就引用該課並註明「原文待核」。要作學術主張或投稿，仍須檢索學術文獻、核對原文，引用原始來源。<small lang="en">Cite the lesson and mark “original unchecked” if you used course notes alone. For a scholarly claim or submission, search the research literature, read and cite the original sources.</small></p>
+ </details>}
+ {outlet&&<details open={id==='R21'||id==='R22'}>
+  <summary>暫時無法查閱官方指引 · Practise without a live call</summary>
+  <p>以下為兩個虛構練習選項。按讀者、證據及格式各寫一行，比較你的研究是否適合。兩者都不適合也可以。<small lang="en">These are fictional practice options. Compare audience, evidence and format with your work. You may rule both out.</small></p>
+  <p><b>A　方法會議 · Methods meeting</b><br/>面向檢驗新方法的研究員。交匿名稿和一頁重算附件。說明如何與基準公平比較。<small lang="en">Researchers testing new methods. Submit an anonymous paper with a one-page rerun appendix. Explain the baseline comparison.</small></p>
+  <p><b>B　實地研究期刊 · Field studies journal</b><br/>面向實務工作者。附地點和量度紀錄，說明許可及適用範圍。<small lang="en">Practitioners using field data. Include site records, measurements, permissions and the limits of transfer.</small></p>
+  <p>在紀錄標註「模擬」。真實選刊必須查官方最新規定，記下網址、日期及作者同意狀態。<small lang="en">Mark this as a simulation. For a real venue, check current official instructions and log the URL, date and author approvals.</small></p>
+ </details>}
+ {chart&&<Chart id={id}/>}
+ {independent&&<details>
+   <summary>只得一人時怎樣覆核 · Working alone</summary>
+   <p>先另存原稿。收起原計算，從原始數據重做一行。寫下質疑、原句、核對位置、修改和理由。標示「自評」，保留待他人覆核清單。<small lang="en">Save the original. Hide your working and rebuild one row from the inputs. Record a challenge, the old sentence, the evidence location, your revision and reason. Mark self-review. Keep external checks pending.</small></p>
+   <p>把擬議分工和實際貢獻分開。個人演練未完成團隊互評或投稿，請勿代同伴填寫。<small lang="en">Separate proposed roles from actual work. A solo rehearsal leaves team review and submission outstanding. Do not fill in a partner’s response.</small></p>
+ </details>}
+</section>}
+<script>
+ import '../lib/writing-search.js'
+</script>

@@ -1,0 +1,67 @@
+---
+import Duo from './WritingPair.astro'
+import {templates,chapterList,unitLink,soloLink,outlines} from '../lib/writing.mjs'
+const {track,solo=false}=Astro.props
+const {key,slug}=track
+const contest=key==='C'
+const cases=contest?[['team','團隊賽題 · Team project']]:[['new','新專題 · New study'],['extend','延伸賽題 · Extend'],['results','已有成果 · Existing results']]
+const chapters=chapterList.filter(c=>c.track.key===key)
+const unit=solo?soloLink:unitLink
+---
+ <section id="portfolio" data-track={key}>
+  <div class="wr-label">我的分章稿　/　MY PROJECT DRAFTS</div>
+  <h2>把修訂稿放在一起讀<small lang="en">Read your revisions together</small></h2>
+  <p>在每課選同一專題類別，填相同題名。這裏只會列出本機專題稿。先選題名，再逐課勾選要帶走的修訂稿。保留研究日誌及互評作私人紀錄。<small lang="en">Choose the same project type and title in each lesson. Only project drafts on this browser appear here. Select a title, then choose individual revisions. Keep logs and feedback private.</small></p>
+  <details open={solo} class="wr-outline">
+   <summary>全文次序與材料 · Plan the manuscript</summary>
+   <p>先按用途分組。每節只挑需要的版本，交稿前補題名、圖表、引用和參考文獻。檢索紀錄、整篇舊稿和評閱意見另存。<small lang="en">Choose passages by purpose. Add a title, figures, citations and references. Keep search logs, previous full drafts and review records separate.</small></p>
+   {outlines[key].map(([heading,ids])=><div class="wr-links" data-sections={ids}><b lang="en">{heading}</b>{ids.split(' ').map(id=><a href={unit(id)}>{id}</a>)}</div>)}
+  </details>
+  <button id="wr-reveal" disabled aria-expanded="false" aria-controls="wr-collection">查看本機稿件 · Show local drafts</button>
+  <div hidden id="wr-collection">
+   <div class="wr-cases">
+    <label>專題類別 · Project<select id="wr-kind">{cases.map(([value,title])=><option value={value}>{title}</option>)}</select></label>
+    <label>相同題名 · Matching title<select id="wr-title"></select></label>
+    <button id="wr-reload">重新讀取 · Reload</button>
+   </div>
+   <p id="wr-notice" role="status"></p>
+   {chapters.map(ch=><section class="wr-set">
+     <h3>{ch.code}　{ch.checkpoint.title[0]}<small lang="en">{ch.checkpoint.title[1]}</small></h3>
+     <Duo v={ch.checkpoint.test}/>
+     {ch.units.map(u=><div class="wr-pick" data-part={u.id}>
+      <a href={unit(u.id)}>{u.id}　{u.title[0]} ↗<small lang="en">{u.title[1]}</small></a>
+      <select aria-label={u.id+' 稿件 · Version'}></select>
+      <label class="wr-check"><input type="checkbox" disabled/>選用 · Include</label>
+     </div>)}
+   </section>)}
+   <h3>核對選段<small lang="en">Review the selection</small></h3>
+   <p>下方按課號排列，只包含所選修訂稿正文。另行補上引用、圖表及適用條件。下載前逐句核對內容和私隱。<small lang="en">The preview includes just the revisions in lesson order. Add sources, figures and conditions separately. Check the wording and privacy before saving.</small></p>
+   <pre id="wr-selected" lang="en"></pre>
+   <button id="wr-collect" class="btn" disabled>下載選段 · Save TXT ↓</button>
+   <button type="button" id="wr-compose" disabled>按章節次序編輯 · Edit in paper order</button>
+  </div>
+  <details id="wr-paper-editor">
+   <summary>整合全文與列印 · Assemble and print</summary>
+   <p>可從空白開始，或先在上方選取修訂稿，按「按章節次序編輯」。檢查重複內容、拼寫、引用和圖表，刪除工作紀錄。<small lang="en">Start from scratch or choose revisions above and use “Edit in paper order”. Remove duplicated material and working notes. Verify wording, citations and figures.</small></p>
+   <p class="wr-tip">此處只作臨時編輯。離開前下載全文。換題前另存及清空此處，分章稿不受影響。<small lang="en">This editor is temporary. Download before leaving. Save and clear it before assembling a different project. Section drafts remain separate.</small></p>
+   <label>英文全文 · Manuscript<textarea id="wr-article" rows="16" lang="en" autocomplete="off"></textarea></label>
+   <small>每段以空行分隔。用 # 標題和 ## 小節。列印只包括下方預覽，列印對話框可選 PDF。<span lang="en">Separate paragraphs with blank lines. Start the title with # and sections with ##. Print only the preview below. Select PDF in your browser’s print dialog.</span></small>
+   <div class="wr-links">
+    <button id="wr-manuscript" disabled>下載可編輯全文 · Save Markdown ↓</button>
+    <button id="wr-print" disabled>列印或另存 PDF · Print / PDF</button>
+   </div>
+   <output role="status" id="wr-writing-status"></output>
+   <div id="wr-reading" lang="en"></div>
+  </details>
+  <h3>由選段到全文<small lang="en">Turn passages into a paper</small></h3>
+  <ol class="wr-assembly">
+   <li>按上方次序把選段放進文件。同一段有幾個版本只留一個，刪去練習指示。<small lang="en">Arrange selected passages in manuscript order. Keep one version of each point and remove prompts.</small></li>
+   <li>重讀相鄰兩節。下一節第一句要接上上一節留下的問題，變量、單位、數據版本要一致。<small lang="en">Check each transition. Let the next section answer a question raised by the previous one. Align notation, units and data versions.</small></li>
+   <li>請另一人循正文重算一項結果，查核每個引用，再倒查摘要和結論。<small lang="en">Ask a reader to reproduce a result, check each citation and trace the summary and conclusions back to the evidence.</small></li>
+   <li>{contest?<>團隊合讀英文全文、核對題目交付要求和分工，答辯後修訂。<small lang="en">Review the complete English paper, deliverables and roles as a team. Revise after the defence.</small></>:<>用自己的研究證據完成英文全文，連同數據、程式或證明交導師核對。另行討論是否投稿。<small lang="en">Finish the English article using your own research. Have your mentor check the paper with the data, code or proofs. Discuss submission separately.</small></>}</li>
+  </ol>
+  <div class="wr-links">{!solo&&templates(slug).map(f=><a href={f.href}>{f.label} ↓</a>)}<a href="#brief">回到例題 · Back to the example ↑</a></div>
+ </section>
+<script>
+ import '../lib/writing-portfolio.js'
+</script>

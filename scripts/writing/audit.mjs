@@ -6,7 +6,7 @@ import {PDFDocument} from 'pdf-lib'
 import {base,url,link} from '../../src/lib/course.mjs'
 import {available,unitPath} from '../../src/lib/foundation.mjs'
 import {
-  units,contexts,chapterList,tracks,papers,connections,templates,packLink,unitLink,fromCore,steps,models,exhibits,paperLink,dataset,samplePdf
+  units,contexts,chapterList,tracks,papers,connections,templates,packLink,unitLink,fromCore,steps,models,exhibits,paperLink,dataset,samplePdf,soloLink,soloBook,outlines
 } from '../../src/lib/writing.mjs'
 
 const ids = ['C','R'].flatMap(t=>Array.from({length:24},(_,i)=>t+String(i+1).padStart(2,'0')))
@@ -195,6 +195,29 @@ export async function checkWriting({get=getFile,sourceOnly=false}={}){
     }
   }
   counts.templates=files.length
+  for(const path of ['competition.pdf','research.pdf','papers.zip']){
+    const download=url('writing/trial/'+path)
+    anchor(home,download,path)
+    const bytes=asset(download)
+    if(path.endsWith('.pdf'))assert((await PDFDocument.load(bytes)).getPageCount()>1)
+  }
+  const workbook=url('writing/solo-workbook.pdf')
+  anchor(home,workbook,'independent workbook')
+  counts.independentPages=(await PDFDocument.load(asset(workbook))).getPageCount()
+  assert.equal(counts.independentPages,50)
+  const search=JSON.parse(get('writing/data/course-index.json'))
+  assert.deepEqual(search.map(x=>x.id),ids)
+  const worksheet=get('writing/data/attendance-worksheet.csv').trim().split(/\r?\n/).slice(1).map(l=>l.split(','))
+  assert.equal(worksheet.length,24)
+  assert.equal(new Set(worksheet.map(r=>r.slice(0,3).join('-'))).size,24)
+  assert(worksheet.every(r=>r.length===12&&[3,4,5,6,7,9,11].every(i=>r[i]==='')))
+  for(const {key} of tracks){
+    anchor(home,soloBook(key),'independent directory')
+    const book=page(get,soloBook(key))
+    assert(book.includes('id="portfolio"')&&!book.includes('id="part-1"'))
+    assert.deepEqual(outlines[key].flatMap(([,items])=>items.split(' ')).sort(),ids.filter(id=>id[0]===key))
+    for(const id of ids.filter(id=>id[0]===key))anchor(book,soloLink(id),key+' practice')
+  }
   counts.slides=counts.notes=0
   const lessons=new Map()
   for(const ch of chapterList){
@@ -205,6 +228,15 @@ export async function checkWriting({get=getFile,sourceOnly=false}={}){
       const route=unitLink(u.id)
       const html=page(get,route)
       checkLessonText(html,u)
+      anchor(html,soloLink(u.id),u.id)
+      const practice=page(get,soloLink(u.id))
+      const i0=ids.indexOf(u.id)
+      anchor(practice,workbook+'#page='+(i0+2+Number(i0>=24)),u.id)
+      anchor(practice,soloBook(u.id[0])+'#portfolio',u.id)
+      assert(!/data-key=|id="wr-(?:compare|project|explain)"|\/writing\/(?:paper|packs)\//.test(practice),u.id+' answer leak')
+      for(const name of ['draft','revision','choice','edit'])assert(practice.includes('data-save="'+name+'"'),u.id+' '+name)
+      assert.deepEqual(search[i0].text,[...u.task,...steps[u.id].build])
+      assert.equal(search[i0].url,soloLink(u.id))
       lessons.set(u.id,html)
       anchor(home,route,'writing directory')
       assert(home.includes('id="unit-'+u.id+'"'),u.id+' directory entry')

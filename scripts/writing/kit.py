@@ -39,6 +39,8 @@ li{margin:.6em 0}ul{padding-inline-start:1.2rem}p{max-width:80ch}
 </style><header>數學建模班　/　Mathematical Modeling
 <h1>英文論文寫作<small lang="en">Writing a modeling paper</small></h1>
 <p>請先解壓整個教材包。從 C01 開始練英文，有研究結果可直入 R17。網站提供儲稿及互評功能。這份目錄可離線開啟教材。<small lang="en">Extract the whole folder. Start at C01 or bring existing results to R17. Use the website to save drafts and record feedback. The documents here work offline.</small></p>''',
+             doc('solo-workbook.pdf','無答案自修練習冊 · Independent workbook'),
+             doc('data/attendance-worksheet.csv','天象館空白計算表 · Planetarium worksheet'),
              doc('course-guide.pdf','課程指南與 58 課對照表 · Course guide and lesson map'),
              '<a href="#competition">比賽 · Competition</a><a href="#research">科研 · Research</a><a href="#sources">原文 · Readings</a></header>']
     for i,(slug,track,title,desc) in enumerate([
@@ -63,6 +65,8 @@ li{margin:.6em 0}ul{padding-inline-start:1.2rem}p{max-width:80ch}
             parts += ['</ul></details></article>']
         parts += ['</section>']
     parts += ['<section id="sources"><h2>指定閱讀 · Source papers</h2><p>閱讀原文須連線，部分文章或需機構權限。<small lang="en">Original articles require internet access. Some may require a subscription.</small></p>']
+    parts+=['<details><summary>完成後再看 · Simulated learner papers after practice</summary>',
+            doc('trial/papers.zip','兩份試做稿和重算檔 · Both papers and rerun files'),'</details>']
     for p in read('readings'):
         parts += [f'<article><b>{escape(p["label"])}　{escape(p["where"])}</b><br>',
                   f'<a href="{escape(p["href"])}">{escape(" · ".join(p["title"]))} ↗</a>']
@@ -72,7 +76,7 @@ li{margin:.6em 0}ul{padding-inline-start:1.2rem}p{max-width:80ch}
         parts += [f'<p>{escape(p["guide"][0])}<small lang="en">{escape(p["guide"][1])}</small></p></article>']
     html='\n'.join(parts+['</section></html>'])
     assert {link for link in re.findall('href="([^"]+)"', html) if not link.startswith(('#','https://'))} == set(files)
-    assert len(files)==47
+    assert len(files)==50
     files['00-START.html']=html.encode('utf-8')
     return files
 

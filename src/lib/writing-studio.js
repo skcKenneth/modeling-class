@@ -19,6 +19,8 @@ function valid(data) {
       || !data.fields || typeof data.saved!=='string' || !Number.isFinite(Date.parse(data.saved))) return false
   return fields.every(f=>{
     const v=data.fields[f.dataset.save]
+    if(v===undefined&&['choice','edit'].includes(f.dataset.save))return true
+    if(f.dataset.save==='choice')return ['','A','B'].includes(v)
     if(f.type==='checkbox') return typeof v==='boolean'
     if(typeof v!=='string') return false
     if(f.tagName==='SELECT') return hasOption(f,v)
@@ -95,7 +97,10 @@ function switchTo(caseId,version='main') {
   const record=read(key)
   invalid=record===false
   const data=record?record.fields:empty
-  for(const f of fields) f[f.type==='checkbox'?'checked':'value']=data[f.dataset.save]
+  for(const f of fields) f[f.type==='checkbox'?'checked':'value']=data[f.dataset.save]??empty[f.dataset.save]
+  for(const option of choices)option.setAttribute('aria-pressed',String(field('choice').value===(option.dataset.option==='0'?'A':'B')))
+  $('verdict').textContent=''
+  if($('explain'))$('explain').hidden=true
   refresh()
   if(invalid) notify('原檔無法讀取，會保留原檔。請另開一稿。 · Unreadable record preserved. Start a new draft.',true)
   else if(blocked||pending.has(key)) unsaved()
@@ -108,7 +113,7 @@ function switchTo(caseId,version='main') {
   $('class-checks').hidden=isProject
   $('project-checks').hidden=!isProject
   root.querySelector('[data-prompt]').hidden=cases.value!==primary
-  $('adapt').hidden=cases.value===primary
+  if($('adapt'))$('adapt').hidden=cases.value===primary
   document.querySelectorAll('[data-sibling],.wr-side,[data-folder]').forEach(a=>{
     const dest=new URL(a.href)
     if(isProject&&(a.hasAttribute('data-folder')||dest.pathname.split('/').at(-2)[0]===unit[0].toLowerCase())) dest.searchParams.set('case',cases.value)
@@ -117,6 +122,13 @@ function switchTo(caseId,version='main') {
     else dest.searchParams.delete('for')
     a.href=dest.href
   })
+  const solo=document.querySelector('[data-solo]')
+  if(solo){
+    const target=new URL(solo.href)
+    target.searchParams.set('case',cases.value)
+    target.searchParams.set('v',versions.value)
+    solo.href=target.href
+  }
   const url=new URL(location.href)
   url.searchParams.delete('for')
   url.searchParams.set('case',cases.value)
@@ -141,6 +153,12 @@ for(const option of choices){
   option.disabled=false
   option.onclick=()=>{
     choices.forEach(b=>b.setAttribute('aria-pressed',String(b===option)))
+    field('choice').value=option.dataset.option==='0'?'A':'B'
+    save()
+    if(!quiz.hasAttribute('data-key')){
+      $('verdict').textContent='已記下選擇，請解釋理由。 · Choice recorded. Explain your reasoning.'
+      return
+    }
     const right=option.dataset.option===quiz.dataset.key
     $('verdict').textContent=right?'選對了，試用自己的話解釋。 · Correct. Explain why in your own words.':'看看理由，再選一次。 · Read the explanation and try again.'
     $('explain').hidden=false
@@ -283,7 +301,9 @@ $('copy').onclick=async()=>{
 }
 
 // Only the published lesson is shown. Student work is never projected.
-const dialog=$('project'), slides=[...dialog.querySelectorAll('[data-slide]')]
+const dialog=$('project')
+if(dialog){
+const slides=[...dialog.querySelectorAll('[data-slide]')]
 let pos=0
 function show(n){
   pos=Math.max(0,Math.min(slides.length-1,n))
@@ -302,3 +322,4 @@ dialog.addEventListener('keydown',e=>{
   if(e.key==='ArrowRight'||e.key==='PageDown')show(pos+1)
   if(e.key==='ArrowLeft'||e.key==='PageUp')show(pos-1)
 })
+}
