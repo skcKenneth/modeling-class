@@ -149,7 +149,7 @@ for(const option of choices){
 $('starter').onclick=()=>{
   const draft=field('draft')
   if(draft.value)return
-  draft.value=$('frame').querySelector('div:not([hidden]) blockquote').textContent
+  draft.value=$($('topic-frame').hidden?'lesson-frame':'topic-frame').querySelector('blockquote').textContent
   save()
   const i=draft.value.indexOf('[…]')
   draft.focus()

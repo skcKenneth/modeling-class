@@ -276,6 +276,10 @@ try{
         assert(exercise,id+' feedback')
         await fit(page)
         if(page===p){
+          if(!await page.inputValue(saved('draft'))){
+            await page.locator('#wr-starter').evaluate(b=>b.click())
+            assert.equal(await page.inputValue(saved('draft')),step.frame)
+          }
           const project=id[0]==='C'?'team':'new'
           await page.locator('[data-project="'+project+'"]').evaluate(b=>b.click())
           assert.equal(await page.inputValue('#wr-case'),project)
