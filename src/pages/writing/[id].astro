@@ -1,0 +1,92 @@
+---
+import Shell from '../../components/Shell.astro'
+import Duo from '../../components/WritingPair.astro'
+import Studio from '../../components/WritingStudio.astro'
+import {url,link} from '../../lib/course.mjs'
+import {unitPath} from '../../lib/foundation.mjs'
+import {chapterList,units,papers,unitLink,packLink,chapterOf,workshops,connections,contexts} from '../../lib/writing.mjs'
+import '../../styles/writing.css'
+export function getStaticPaths(){return units.map((u,index)=>({params:{id:u.id.toLowerCase()},props:{u,index}}))}
+const {u,index}=Astro.props
+const {id}=u
+const code=chapterOf(id)
+const ch=chapterList.find(c=>c.code===code)
+const dir=url('writing/')
+const offset=index%4
+const core=connections.filter(c=>c.units.includes(id))
+const readings=papers.filter(p=>p.units.includes(id))
+const w=workshops[id]
+const slides=[
+ ['目標 · Aim',u.aim],['對象與準備 · Audience and preparation',contexts[id]],['指定閱讀 · Read',u.read],
+ ...u.ideas.map((pair,i)=>['拆解寫法 · Close reading 0'+(i+1),pair]),
+ ['英文表達 · Language focus',u.focus],['試改這一句 · Revise this sentence',u.before],
+ ['一種改法 · A possible revision',u.after],['修改理由 · Rationale',u.why],
+ ['英文寫作 · Draft in English',u.task],['提示 · Hint',u.hint],
+ ...u.checks.map((pair,i)=>['互評 · Peer review 0'+(i+1),pair]),['參考寫法 · Compare after revising',u.model]
+]
+---
+<Shell title={id+' · '+u.title.join(' · ')}>
+<article class:list={['wr',{'wr-research':id[0]==='R'}]}>
+ <div class="crumb"><a data-back href={dir+'#unit-'+id}>← 寫作目錄 · Writing directory</a><a href={dir+'#'+ch.track.slug}>{ch.track.title.join(' · ')}</a></div>
+ <section class="wr-heading">
+   <div class="wr-label">{code}　/　{ch.title.join(' · ')}</div>
+   <h1><span>{id}</span> {u.title[0]}<small lang="en">{u.title[1]}</small></h1>
+   <Duo v={u.aim}/>
+   <div class="actions"><a class="btn" href="#practice">動筆 · Write ↓</a><button type="button" data-present>課堂投影 · Present</button><a href="#edit">改句 · Revise ↓</a></div>
+ </section>
+ <div class="wr-layout">
+  <aside class="wr-rail">
+   <h3>本章教材<small lang="en">Chapter materials</small></h3>
+   <div class="wr-links"><a target="_blank" rel="noopener" href={packLink(code,'notes')+'#page='+(offset*3+1)}>講義 · Notes ↗</a>
+    <a target="_blank" rel="noopener" href={packLink(code,'beamer')+'#page='+(offset*14+1)}>投影片 · Beamer ↗</a>
+    <a href={packLink(code,'source')} download>原檔 · TeX ↓</a></div>
+   <h3>本章單元<small lang="en">In this chapter</small></h3>
+   {ch.units.map(item=><a class="wr-side" href={unitLink(item.id)} aria-current={item.id===id?'page':undefined}>{item.id}　{item.title[0]}<small lang="en">{item.title[1]}</small></a>)}
+   {core.length>0&&<><h3>建模課<small lang="en">Modeling lessons</small></h3>
+   <div class="wr-links">{core.map(c=><a href={unitPath(c.id)+'#writing'}>{c.id} ↗</a>)}</div></>}
+  </aside>
+  <div class="wr-lesson">
+    <div class="wr-label">01　/　閱讀前 · BEFORE READING</div>
+    <Duo v={contexts[id]}/>
+    <Duo v={u.read}/>
+    <div class="wr-links">
+     {readings.map(p=><a href={p.href} target="_blank" rel="noopener">{p.label} · {p.where} ↗</a>)}
+     {id==='C06'&&<a href="https://www.afcd.gov.hk/english/publications/publications_others/files/AFCD_e1_2324.pdf#page=121" target="_blank" rel="noopener">漁護署原表 · AFCD p. 121 ↗</a>}
+     {w&&<a target="_blank" rel="noopener" href={link('writing-0'+w)}>工坊 · W{w} ↗</a>}
+     <a href={dir+'#library'}>出處及導讀 · Sources ↗</a>
+    </div>
+    <h2>拆解寫法<small lang="en">Close reading</small></h2>
+    <p class="wr-aside">下列例句及練習是教學改寫。示例數據只供練習，引用原作或自行重算時須分別註明。
+    <small lang="en">These teaching examples are adaptations. Label illustrative data, published results and your own calculations separately.</small></p>
+    {u.ideas.map((p,i)=><div class="wr-idea"><b>0{i+1}</b><Duo v={p}/></div>)}
+    <section id="edit">
+     <div class="wr-label">02　/　英文表達 · LANGUAGE FOCUS</div>
+     <Duo v={u.focus}/>
+     <div class="wr-revise"><div class="wr-label">試改這一句 · TRY REVISING</div>
+      <blockquote lang="en">{u.before}</blockquote>
+      <details><summary>比較改寫 · Compare a revision</summary><blockquote lang="en">{u.after}</blockquote></details>
+      <details><summary>修改理由 · What changed?</summary><Duo v={u.why}/></details>
+     </div>
+    </section>
+  </div>
+ </div>
+ <Studio u={u} core={core} track={ch.track}/>
+ <nav class="wr-end" aria-label="相鄰單元 · Adjacent units">
+  {units[index-1]&&<a data-sibling href={unitLink(units[index-1].id)}>← {units[index-1].id}　{units[index-1].title[0]}<small lang="en">{units[index-1].title[1]}</small></a>}
+  <a data-back href={dir+'#unit-'+id}>寫作目錄<small lang="en">Directory</small></a>
+  {units[index+1]&&<a data-sibling href={unitLink(units[index+1].id)}>{units[index+1].id}　{units[index+1].title[0]} →<small lang="en">{units[index+1].title[1]}</small></a>}
+ </nav>
+ <dialog id="wr-project" aria-label="課堂投影 · Presentation">
+  <div class="wr-controls"><b>{id}　{u.title.join(' · ')}</b><button data-close>關閉 · Close ×</button></div>
+  <div class="wr-stage">
+   {slides.map(([title,value],i)=><section data-slide hidden={i!==0}><div class="wr-label">{title}</div>
+    {typeof value==='string'?<blockquote lang="en">{value}</blockquote>:<Duo v={value}/>}
+   </section>)}
+  </div>
+  <div class="wr-controls"><button data-prev>← 上頁 · Back</button><output aria-live="polite"></output><button data-next>下頁 · Next →</button></div>
+ </dialog>
+</article>
+</Shell>
+<script>
+ import '../../lib/writing-studio.js'
+</script>

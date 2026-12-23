@@ -323,8 +323,8 @@
       "Four simulated daily crate counts. Plot days horizontally and residuals in crates vertically. Draft a caption. Change the final forecast to 25 and identify which words need revision. How would a zero line appear in monochrome?"
     ],
     "check": [
-      "交一份可逐頁閱讀的個人論文初稿。每個摘要數字連回圖表及原始列。把一個最可能被質疑的判斷寫成反例問題，小心區分實測、推算和模擬。",
-      "Submit a complete personal draft. Trace each abstract number to a figure or table and a source row. Turn a vulnerable claim into a counterexample question. Distinguish observations, estimates and simulations."
+      "必修：交個人分章初稿、圖表與摘要。區分實測、推算和模擬。每個摘要數字要連回圖表與原始列，並提出一個可能推翻判斷的問題。選修：整合成個人全文。",
+      "Submit individual section drafts, figures and a summary. Separate observations, estimates and simulations. Trace each summary value to the figure and source row. Ask what might reverse a claim. A full individual paper is optional."
     ],
     "extension": [
       [
@@ -479,8 +479,8 @@
     ],
     "capstone": {
       "prompt": [
-        "模擬量測的 (長度厘米,重量克) 依次為 (2,12),(3,30),(4,48),(5,80),(6,112)。初稿宣稱立方模型總較好，但程式曾把全部五點拿來擬合。保留初稿，用首三點分別最小平方擬合 $W=aL^2$ 和 $W=bL^3$，另以最後訓練重量作基準。核對末兩點的 MAE 及最差誤差，將最後一筆實測改為 170 克另測。交可在新資料夾執行的資料、程式、預期輸出、兩語論文、修訂表和反例答辯。自測與真實同伴紀錄分開。",
-        "Simulated measurements (length cm, mass g) are (2,12),(3,30),(4,48),(5,80),(6,112). A draft claims the cubic always wins, but its code fitted all five points. Keep the draft. Use only the first three to fit $W=aL^2$ and $W=bL^3$ by least squares and use the last training mass as a baseline. Check MAE and worst error on the last two. Retest with the final observation changed to 170 g. Submit data, code and expected output runnable in a fresh folder, both language editions, revision log and counterexample defence. Separate self-tests from actual peer records."
+        "模擬量測的 (長度厘米,重量克) 依次為 (2,12),(3,30),(4,48),(5,80),(6,112)。初稿宣稱立方模型總較好，但程式曾把全部五點拿來擬合。保留初稿，用首三點分別最小平方擬合 $W=aL^2$ 和 $W=bL^3$，另以最後訓練重量作基準。核對末兩點的 MAE 及最差誤差，將最後一筆實測改為 170 克另測。交可重跑的資料、程式、預期輸出、結果段、互評修訂表和反例答辯。自測與同伴紀錄分開。兩語個人全文選修。",
+        "Simulated measurements (length cm, mass g) are (2,12),(3,30),(4,48),(5,80),(6,112). A draft claims the cubic always wins, but its code fitted all five points. Keep the draft. Use only the first three to fit $W=aL^2$ and $W=bL^3$ by least squares and use the last training mass as a baseline. Check MAE and worst error on the last two. Retest with the final observation changed to 170 g. Submit reproducible inputs, code, expected output, a results paragraph, peer review, revisions and a defence. Label self-tests separately. A bilingual individual paper is optional."
       ],
       "hint": [
         "先把擬合列和核對列用識別碼分開，兩個情境的擬合係數應相同。",
@@ -493,8 +493,8 @@
       "Three simulated masses. Horizontal indices 1, 2 and 3 represent A, B and C. Residuals are in kg. Run the embedded data online. Save as 13.3.py and run python 13.3.py --pack in an empty folder. Extract demo-13.3.zip and run python rerun.py --csv. Compare keyed rows against expected.csv."
     ],
     "check": [
-      "交初稿與定稿、逐條修訂理由、可分享資料、版本與指令、核對結果和個人答辯。請同伴在另一個空資料夾執行並保留原始回覆。未取得回覆時只記自測，標明尚待覆核。",
-      "Submit both drafts, reasons for each change, shareable data, versions and commands, comparison results and your defence. Ask a peer to run in another empty folder and keep the original response. Until then report only self-tests and mark peer review as pending."
+      "必修：交分章初稿與修訂稿、修訂理由、可分享資料、版本與指令、核對結果和個人答辯。請同伴在另一個空資料夾執行並保留原始回覆。未取得回覆時只記自測，標明尚待覆核。",
+      "Submit draft and revised sections, reasons for changes, shareable data, versions, commands, checks and your defence. Ask a peer to run in another empty folder and keep the original response. Until then report only self-tests and mark peer review as pending."
     ],
     "extension": [
       [

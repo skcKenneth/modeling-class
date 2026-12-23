@@ -1,0 +1,191 @@
+[
+  {
+    "label": "IMMC 2023 · 2023001",
+    "title": [
+      "土地規劃",
+      "Land allocation"
+    ],
+    "where": "§4.3.1 · Fig. 9–10",
+    "guide": [
+      "找出改變的限制，核對減排與收益的取捨。",
+      "Identify the constraint being varied and the trade-off between emissions and revenue."
+    ],
+    "units": [
+      "C15",
+      "R14"
+    ],
+    "href": "https://immchallenge.org/wp-content/uploads/2026/09/2023001-new.pdf#page=18",
+    "award": "https://immchallenge.org/2023-results/"
+  },
+  {
+    "label": "HiMCM 2023 A · 14632",
+    "title": [
+      "蒲公英擴散",
+      "Dandelion spread"
+    ],
+    "where": "pp. 1, 3–4, 8, 11–13",
+    "guide": [
+      "從摘要找出兩個任務，檢查假設與限制如何影響結論。",
+      "Identify both tasks in the summary. Relate assumptions and limitations to the conclusions."
+    ],
+    "units": [
+      "C03",
+      "C05",
+      "C08",
+      "C11",
+      "C16",
+      "C18"
+    ],
+    "href": "https://davidbarsoum.com/papers/himcm2023.pdf",
+    "award": "https://contest.comap.com/highschool/contests/himcm/2023_HiMCM_Results.pdf#page=2"
+  },
+  {
+    "label": "MCM 2023 B · 2318300",
+    "title": [
+      "保護區管理",
+      "Reserve management"
+    ],
+    "where": "p. 1 · §§3–4, 15",
+    "guide": [
+      "比較技術摘要和委員會報告，標示向讀者提出的行動。",
+      "Compare the technical summary with the committee report. Mark the requested actions."
+    ],
+    "units": [
+      "C07",
+      "C10",
+      "C18",
+      "C19"
+    ],
+    "href": "https://math.duke.edu/sites/math.duke.edu/files/documents/MCM-Outstanding-2023.pdf",
+    "award": "https://www.contest.comap.com/undergraduate/contests/mcm/contests/2023/results/2023_MCM_Problem_B_Results.pdf#page=2"
+  },
+  {
+    "label": "ICM 2007 C · 2052",
+    "title": [
+      "器官分配",
+      "Organ allocation"
+    ],
+    "where": "§§9–11",
+    "guide": [
+      "比較評估段和兩封信如何交代限制及後續工作。",
+      "Compare how the evaluation and the two letters describe limitations and future work."
+    ],
+    "units": [
+      "C17",
+      "C20",
+      "C24"
+    ],
+    "href": "https://services.math.duke.edu/news/awards/MCM2007rsw.pdf#page=21",
+    "award": "https://www.contest.comap.com/undergraduate/contests/mcm/contests/2007/results/ICMResults2007.pdf#page=2"
+  },
+  {
+    "label": "IMMC 2025 · 2025006",
+    "title": [
+      "全球聯賽 ‧ 足球",
+      "Global league · Football"
+    ],
+    "where": "pp. 1–2 · §3.1",
+    "guide": [
+      "找出賽程變數。比較摘要和決策信如何處理相同證據。",
+      "Identify the schedule variables. Compare how the summary and letter use the same evidence."
+    ],
+    "units": [
+      "C09",
+      "C19",
+      "C23"
+    ],
+    "href": "https://immchallenge.org/wp-content/uploads/2026/06/2025_paper_2025006.pdf",
+    "award": "https://immchallenge.org/2025-results/"
+  },
+  {
+    "label": "IMMC 2025 · 2025017",
+    "title": [
+      "全球聯賽 ‧ 排球",
+      "Global league · Volleyball"
+    ],
+    "where": "pp. 1–2 · §2.2",
+    "guide": [
+      "與足球方案對讀，分辨兩隊選取的準則和建議。",
+      "Read alongside the football paper. Compare the criteria and recommendations."
+    ],
+    "units": [
+      "C09",
+      "C19",
+      "C23"
+    ],
+    "href": "https://immchallenge.org/wp-content/uploads/2026/06/2025_paper_2025017.pdf",
+    "award": "https://immchallenge.org/2025-results/"
+  },
+  {
+    "label": "Jellyman et al. · 2013",
+    "title": [
+      "魚類的長度與重量",
+      "Does one size fit all?"
+    ],
+    "where": "Fig. 2",
+    "guide": [
+      "分清地點總重與個別魚重。若全文未能取閱，可對照下兩篇的測試單位。",
+      "Distinguish site totals from individual weights. If access is restricted, compare the test units in the next two papers."
+    ],
+    "units": [
+      "R02",
+      "R05",
+      "R07"
+    ],
+    "href": "https://doi.org/10.1080/00288330.2013.781510"
+  },
+  {
+    "label": "Bravata et al. · 2020",
+    "title": [
+      "從影像估計魚的長度、圍度和重量",
+      "Predicting fish measurements from images"
+    ],
+    "where": "Tables 1–3 · Fig. 8–10",
+    "guide": [
+      "核對同一尾魚的相片如何分組。影像估重的結果不能直接證明加入圍度有幫助。",
+      "Check how images of the same fish are grouped. Image-based results alone cannot establish the benefit of adding girth as an input."
+    ],
+    "units": [
+      "R02",
+      "R05",
+      "R06",
+      "R07",
+      "R11",
+      "R14",
+      "R15",
+      "R17",
+      "R18",
+      "R21"
+    ],
+    "href": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7487224/",
+    "doi": "https://doi.org/10.1002/ece3.6618"
+  },
+  {
+    "label": "Zeng et al. · AAAI 2023",
+    "title": [
+      "時間序列預測的簡單基準",
+      "Are Transformers Effective for Time Series Forecasting?"
+    ],
+    "where": "Fig. 2 · Table 2 · pp. 11121–11128",
+    "guide": [
+      "固定預測步數、資料集和指標才比較。先讀表註，區分本文重跑與引述的結果。",
+      "Hold the horizon, dataset and metric fixed. Read the footnote to distinguish reruns from cited results."
+    ],
+    "units": [
+      "R03",
+      "R06",
+      "R07",
+      "R08",
+      "R09",
+      "R13",
+      "R15",
+      "R17",
+      "R18",
+      "R19",
+      "R21"
+    ],
+    "href": "https://www.scispace.com/pdf/are-transformers-effective-for-time-series-forecasting-1a3uunb4.pdf#page=4",
+    "doi": "https://doi.org/10.1609/aaai.v37i9.26317",
+    "preprint": "https://arxiv.org/abs/2205.13504"
+  }
+]

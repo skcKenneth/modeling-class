@@ -1,0 +1,1490 @@
+[
+  {
+    "id": "R01",
+    "title": [
+      "由限制提出研究問題",
+      "Turn a limitation into a research question"
+    ],
+    "aim": [
+      "把一個未解決的限制改寫成可檢驗的英文問題，說明研究範圍和選題理由。",
+      "Turn an unresolved limitation into a testable question. Explain its scope and why it matters."
+    ],
+    "read": [
+      "重讀 C24 修訂紀錄或建模 12.1，再讀 Belcher 第 0 週。圈出一項仍欠證據的判斷。",
+      "Revisit your C24 revisions or Foundations 12.1 and Belcher, Week 0. Mark a claim that still needs evidence."
+    ],
+    "ideas": [
+      [
+        "比賽報告可能建議一個水箱容量，但只測過一種降雨次序。先另存原稿，圈出這項限制，問次序改變時建議會否改變。",
+        "A contest report may recommend a tank size after testing one rainfall sequence. Save the original report, mark this limitation and ask whether a different sequence would change the choice."
+      ],
+      [
+        "先界定可以改變的量。以課堂水箱題為例，保持六天總收水量、初始水量和每天需求不變，只調換收水的次序。",
+        "Define what may vary. In the classroom tank example, keep the six-day inflow total, initial storage and daily demand fixed. Change only the order of inflows."
+      ],
+      [
+        "選題理由要說明誰會用到答案。若另開專題，就由一項可取得的資料出發，找出它能夠回答的問題和不能支持的推論。",
+        "Explain who could use the answer. If you start a new project, identify an accessible dataset, a question it can answer and an inference it cannot support."
+      ]
+    ],
+    "focus": [
+      "用 Does 加原形動詞提出可回答的問題，用 when 或 under 指明條件。",
+      "Use does with a base verb to pose an answerable question. Use when or under to specify conditions."
+    ],
+    "before": "Can we improve water storage?",
+    "after": "Does the tank with the lowest shortage cost change when we reorder six daily inflows but hold demand fixed?",
+    "why": [
+      "修訂句指定比較準則和可變條件，即使兩種次序選出同一水箱，研究仍有答案。",
+      "The revision specifies a criterion and a change. Even if both sequences favour the same tank, the question has an answer."
+    ],
+    "task": [
+      "課堂例子有兩種午膳排隊安排，原模型只試過同時到達。另有分批到達情境。以平均等候時間為準寫研究問題和選題理由，再為自己的題目各寫一句。",
+      "A classroom model compares two lunch queues only under simultaneous arrivals. Staggered arrivals are also possible. Write a question and rationale about mean waiting time, then write both for your project."
+    ],
+    "hint": [
+      "說明沿用還是另開題目，保持總人數和服務速度不變。",
+      "State whether you extend or start a project. Hold pupil count and service rate fixed."
+    ],
+    "model": "Extending the lunch study, we ask whether staggered arrivals change which arrangement has the shorter mean wait at fixed enrolment and service rate. The answer could guide lunch scheduling.",
+    "checks": [
+      [
+        "有指出原題限制嗎？",
+        "Is the original limitation clear?"
+      ],
+      [
+        "能辨認比較條件嗎？",
+        "Can we identify the comparison?"
+      ],
+      [
+        "誰會用到答案？",
+        "Who could use the answer?"
+      ]
+    ]
+  },
+  {
+    "id": "R02",
+    "title": [
+      "一筆記錄代表甚麼？",
+      "What counts as one observation?"
+    ],
+    "aim": [
+      "分清記錄、分析單位和資料群組，讓結論指向正確的對象。",
+      "Distinguish records, units of analysis and groups so that conclusions refer to the right objects."
+    ],
+    "read": [
+      "對讀 Jellyman 等（2013）圖 2 和 Bravata 等（2020）表 2 及之前一段。如無法讀前者，用後者比較影像與個體。",
+      "Compare Jellyman et al. (2013), Figure 2, with Bravata et al. (2020), Table 2 and the preceding paragraph. If the former is unavailable, use the latter to compare images with individuals."
+    ],
+    "ideas": [
+      [
+        "假設課堂有十尾魚，每尾拍三張相片。資料表有三十列，但只量度了十尾魚。第二張相片增加了一個視角，沒有增加一尾魚。",
+        "Suppose a class photographs ten fish three times each. Its table contains thirty rows but covers ten fish. A second image adds a view of a fish, not another fish."
+      ],
+      [
+        "若研究要預測未見過的魚，便要按魚的編號分組，整組放入相同的資料分區。逐張相片隨機分配，可能讓同一尾魚出現在兩邊。",
+        "To predict the weight of unseen fish, group images by fish ID and assign each group to one partition. Random assignment by image could place the same fish on both sides."
+      ],
+      [
+        "Jellyman 等的圖 2 比較各地點的總重量。某地點的高估和低估可能抵消，總重接近實測值仍要另外核對逐尾誤差。",
+        "Jellyman et al. compare total weight by site in Figure 2. Overestimates and underestimates can cancel within a site. Individual errors need a separate check even when totals agree."
+      ]
+    ],
+    "focus": [
+      "用 per 指出分母，用 grouped by 解釋分組，再明說每次比較的單位。",
+      "Use per to name the denominator and grouped by to explain grouping. State the unit used for each comparison."
+    ],
+    "before": "We tested thirty fish.",
+    "after": "We analysed thirty images grouped by fish ID, with three images per fish and ten fish in total.",
+    "why": [
+      "修訂句區分相片數和個體數，讀者可以核對兩者的關係。",
+      "The revision distinguishes image count from individual count and shows how they relate."
+    ],
+    "task": [
+      "課堂觀測有六站，每站四天，每站每天一列。目標是估算每站四天的總客量。寫一行單位表及兩句分組說明，再列出自己研究的對應單位。",
+      "A classroom dataset covers six stations over four days, one row per station-day. Estimate four-day totals per station. Write one table row and two sentences on grouping, then identify the units in your study."
+    ],
+    "hint": [
+      "先數資料列，再數比較預測時有多少個總量。",
+      "Count rows first, then count the totals used for comparison."
+    ],
+    "model": "Records = 24 station-days, groups = 6 stations, outcome = four-day passenger total. We grouped records by station. Each comparison used one station total.",
+    "checks": [
+      [
+        "記錄數可重算嗎？",
+        "Can the record count be checked?"
+      ],
+      [
+        "有列出分組依據嗎？",
+        "Is the grouping key stated?"
+      ],
+      [
+        "結論對應哪個單位？",
+        "Which unit does the claim concern?"
+      ]
+    ]
+  },
+  {
+    "id": "R03",
+    "title": [
+      "甚麼結果會推翻主張？",
+      "What would overturn the claim?"
+    ],
+    "aim": [
+      "提出有比較對象、指標和測試條件的主張，預先寫下反對它的證據。",
+      "State a claim with a comparator, a metric and test conditions. Specify what would count against it."
+    ],
+    "read": [
+      "讀 Zeng 等（2023）的引言及 Belcher 第 2 週。找出作者質疑的比較，再寫出可以測試的版本。",
+      "Read the introduction in Zeng et al. (2023) and Belcher, Week 2. Identify a disputed comparison and restate it as a testable claim."
+    ],
+    "ideas": [
+      [
+        "把「新方法更準」拆成可以檢查的資料。用哪個舊方法作基準？估計哪個時間點？用哪批資料計算甚麼誤差？",
+        "Unpack the claim that a new method is more accurate. Which existing method is the baseline? How far ahead is the forecast? Which data and error measure will you use?"
+      ],
+      [
+        "例如用最後一次觀測值作預測，與三天平均值比較。平均絕對誤差把各次預測偏差取絕對值後再平均，數值越小越準。",
+        "For example, compare a forecast based on the last observation with a three-day mean. Mean absolute error (MAE) averages the absolute prediction errors. Smaller values indicate greater accuracy."
+      ],
+      [
+        "若主張只針對指定測試集，就預先說明平手和落敗如何處理。一次測試沒有勝出，仍可報告在這些條件下量得的差異。",
+        "For a claim about a fixed test set, define how to treat ties and losses in advance. Even without a win, report the difference measured under those conditions."
+      ]
+    ],
+    "focus": [
+      "用 We hypothesise that 標明預期，用 would 接動詞交代尚未觀察的反例。",
+      "Use “We hypothesise that” for an expectation and would plus a verb for a possible counterexample."
+    ],
+    "before": "Our method is clearly superior.",
+    "after": "We hypothesise that the three-day mean yields lower one-day MAE than the last observation on the reserved dates.",
+    "why": [
+      "修訂句保留研究假設的身分，沒有把尚未測試的想法當成發現。",
+      "The revision states a hypothesis and avoids reporting an untested idea as a finding."
+    ],
+    "task": [
+      "課堂比較用魚長的模型甲與另加圍度的模型乙。在同一批留出魚隻上，以克為單位比較 MAE。寫出乙較好的假設及何時不成立，再套用到自己研究。",
+      "In a classroom comparison, A uses length and B adds girth. Compare MAE in grams on the same held-out fish. State a hypothesis favouring B and its failure condition, then adapt both to your study."
+    ],
+    "hint": [
+      "將「較低」寫成嚴格的比較，想一想平手算不算勝出。",
+      "Make “lower” a strict comparison. Decide whether a tie counts as a win."
+    ],
+    "model": "We hypothesise that adding girth reduces MAE in grams on the held-out fish. An MAE for B equal to or above that for A would contradict the proposed advantage on this set.",
+    "checks": [
+      [
+        "有指明對手嗎？",
+        "Is the comparator named?"
+      ],
+      [
+        "指標與測試集清楚嗎？",
+        "Are the metric and test set clear?"
+      ],
+      [
+        "平手時結論如何？",
+        "What does a tie imply?"
+      ]
+    ]
+  },
+  {
+    "id": "R04",
+    "title": [
+      "一頁研究構想書",
+      "A one-page feasibility proposal"
+    ],
+    "aim": [
+      "用一頁交代問題、資料取得方法、可用工具、主要讀者及縮小研究範圍的方案。",
+      "Use one page to identify a question, data access, available tools, intended readers and a narrower design."
+    ],
+    "read": [
+      "重看建模 12.2 的市場原表及 Belcher 第 0、4 週。分開記下可用資料和讀者需要。",
+      "Revisit the market table in Foundations 12.2 and Belcher, Weeks 0 and 4. List available data and reader needs separately."
+    ],
+    "ideas": [
+      [
+        "從決策者需要的量開始。某市場每年處理多少魚貨，可以幫助規劃市場容量，但單靠這個數字無法確定海裡的魚群存量。",
+        "Start from the quantity a decision maker needs. Annual market throughput can inform capacity planning. That figure alone cannot establish how many fish remain in the sea."
+      ],
+      [
+        "為每項輸入寫上出處、年份、單位、取用條件和缺值。先用試算表重算一列，再判斷現有工具是否足以完成整個比較。",
+        "For each input, record the source, years, units, access conditions and missing values. Recalculate one row in a spreadsheet before deciding whether the tools can handle the full comparison."
+      ],
+      [
+        "若只取得年度總量，便把每月預測縮為年度比較。為檢查程式而產生的月份數據，須標明模擬來源，不能冒充實際觀察。",
+        "If only annual totals are available, narrow a monthly forecasting question to an annual comparison. Label any monthly data generated for testing code as simulated and keep them separate from observations."
+      ]
+    ],
+    "focus": [
+      "用 We can access 表示已確認的資料，用 If access is unavailable 交代後備設計。",
+      "Use “We can access” for confirmed data and “If access is unavailable” to introduce a fallback."
+    ],
+    "before": "We will obtain all data and model demand.",
+    "after": "We can access annual sales totals. If monthly records remain unavailable, we will compare annual totals only.",
+    "why": [
+      "讀者可以區分已具備的資料和有待取得的資料，並判斷研究是否仍可進行。",
+      "Readers can distinguish confirmed records from pending data and judge whether the study remains feasible."
+    ],
+    "task": [
+      "教學情境中，校車主任只有每月乘客總數及試算表，逐班紀錄待批。先寫研究範圍、工具和替代方案，再為自己的問題完成一頁構想書。",
+      "In a teaching case, a bus coordinator has monthly passenger totals and a spreadsheet. Trip logs await approval. Write the scope, tools and fallback, then produce a one-page proposal for your project."
+    ],
+    "hint": [
+      "寫明取得逐班紀錄前不能回答哪個問題。",
+      "Say which question must wait for the trip logs."
+    ],
+    "model": "We will compare monthly passenger totals in a spreadsheet for the bus coordinator. If trip logs become available, we will examine peak loads. Without those logs, we cannot identify overcrowded trips.",
+    "checks": [
+      [
+        "目標讀者需要甚麼？",
+        "What does the intended reader need?"
+      ],
+      [
+        "資料和工具可用嗎？",
+        "Are data and tools accessible?"
+      ],
+      [
+        "替代方案收窄了甚麼？",
+        "What does the fallback exclude?"
+      ]
+    ]
+  },
+  {
+    "id": "R05",
+    "title": [
+      "文獻檢索與篩選",
+      "Search for and screen studies"
+    ],
+    "aim": [
+      "建立可追查的檢索紀錄，找出原始研究和可能挑戰自己看法的證據。",
+      "Build a traceable search log that includes original studies and evidence that might challenge your view."
+    ],
+    "read": [
+      "參看 Belcher 第 5 週和建模 12.1。選一條引用，追查至原始文章及其結果表。",
+      "Use Belcher, Week 5 and Foundations 12.1. Follow one citation to the original article and its results table."
+    ],
+    "ideas": [
+      [
+        "拆出對象、方法和結果。先查 fish weight 和 length，再試 girth 或 mass，記錄新增研究。",
+        "Split the question into object, method and outcome. Search for fish weight and length, then try girth or mass. Note which studies each change adds."
+      ],
+      [
+        "讀題名只能初篩。打開方法和結果，核對研究量度的是體長、重量還是地點總量。把條件不符的文章列作背景或說明排除理由。",
+        "Titles support a first screen. Read methods and results to see whether an article measures length, weight or a site total. Record a reason for exclusion or retain the article for context."
+      ],
+      [
+        "沿參考文獻回到原始方法，再找引用該研究的後續工作。記錄檢索平台、日期、完整查詢、作者、年份和穩定連結，失敗的檢索也保留。",
+        "Trace a method back through the references, then look for later papers citing that study. Record the database, date, exact query, authors, year and stable link. Keep unsuccessful queries too."
+      ]
+    ],
+    "focus": [
+      "用 included because 和 excluded because 寫出一致的篩選理由。保留原文書目資料。",
+      "Use “included because” and “excluded because” to state consistent selection criteria. Retain the bibliographic record."
+    ],
+    "before": "We searched online and selected useful papers.",
+    "after": "We screened studies of individual fish weight and recorded whether they tested predictions on new fish.",
+    "why": [
+      "修訂句給出可核對的篩選準則。正式紀錄還需要檢索日期、平台、查詢和文章出處。",
+      "The revision gives a verifiable selection rule. A full log still needs a date, database, query and source details."
+    ],
+    "task": [
+      "以「只用魚長預測個體重量」為題。Jellyman 等圖 2 報告地點總重，Bravata 等表 3 用影像估重。判斷兩者能否直接回答，再為自己的題目記錄一次真實檢索。",
+      "Consider predicting individual weight from length alone. Jellyman et al., Figure 2 shows site totals. Bravata et al., Table 3 uses images. Screen both, then log a real search for your project."
+    ],
+    "hint": [
+      "分開檢查輸入和評估單位。沒有執行搜尋時，先把查詢標成計劃。",
+      "Check input and evaluation unit separately. Label any unrun query as planned."
+    ],
+    "model": "Planned query: “fish length” AND “weight prediction”. Jellyman et al. (2013), Figure 2 reports site totals. Bravata et al. (2020), Table 3 uses images. I would keep both for context and seek an individual, length-only comparison.",
+    "checks": [
+      [
+        "查詢和日期可追查嗎？",
+        "Can the query and date be traced?"
+      ],
+      [
+        "有查閱原始資料嗎？",
+        "Did you consult the original source?"
+      ],
+      [
+        "排除理由一致嗎？",
+        "Are exclusion reasons consistent?"
+      ]
+    ]
+  },
+  {
+    "id": "R06",
+    "title": [
+      "把論文讀成比較表",
+      "Build a study comparison table"
+    ],
+    "aim": [
+      "逐項記下資料、比較方法、指標、結果來源和限制，讓讀者找到每個數字。",
+      "Record the data, methods, metrics, provenance and limits so readers can locate each number."
+    ],
+    "read": [
+      "讀 Bravata 等的方法及表 2–3，再讀 Zeng 等表 2 的欄名和註腳。先看單位，後看數字。",
+      "Read Bravata et al., Methods and Tables 2–3, then the headings and footnote of Zeng et al., Table 2. Check units before values."
+    ],
+    "ideas": [
+      [
+        "Bravata 等表 1、3 的單目標估重測試用同一迴歸器。單張影像與九張影像預測值的平均，誤差分別為 28.6% 和 26.9%。",
+        "For single-target weight prediction, Bravata et al. used the same regressor. Test error was 28.6% for one image and 26.9% when predictions for nine images were averaged (Tables 1 and 3, mean absolute percentage error)."
+      ],
+      [
+        "再查誰做了計算。Zeng 等表 2 的星號標示作者實作的方法，其他數字取自前人的研究。同一張表可以包含不同來源的結果。",
+        "Check who did the calculation. In Zeng et al., Table 2, stars mark methods implemented by the authors. The other results come from earlier work. A single table can mix sources."
+      ],
+      [
+        "把限制留在數字旁邊。比較影像模型時要記錄預測目標和測試分組，預測時間序列時則要寫清資料集、預測步數及誤差種類。",
+        "Keep limits beside the numbers. For image models, note the target and test grouping. For a time series, specify the dataset, forecast horizon and error metric."
+      ]
+    ],
+    "focus": [
+      "用 report 引述原文，用 we calculated 說明自己的運算。兩者都要標出數字來源。",
+      "Use report for a published value and “we calculated” for your arithmetic. Locate the source numbers in each case."
+    ],
+    "before": "We ran every method in the table.",
+    "after": "Zeng et al. (2023, Table 2) mark their implementations with an asterisk and credit earlier work for the other results.",
+    "why": [
+      "原句把讀表當作親自重做。修訂句保留作者、表號和不同來源。",
+      "The draft claims experimental work on the basis of reading a table. The revision credits the authors, names the table and separates sources."
+    ],
+    "task": [
+      "用上述表 3 數字寫一列英文比較紀錄，算出兩者相差多少個百分點，補上一項不能推出的結論。再用相同欄位記錄自己的代表文獻。",
+      "Use the Table 3 values above to write a comparison row. Give the gap in percentage points and one unsupported inference. Repeat with a study from your project."
+    ],
+    "hint": [
+      "列出目標、測試集、方法、指標、原文數值和自行計算的差。",
+      "List the target, test set, methods, metric, reported values and your computed difference."
+    ],
+    "model": "Bravata et al. (2020), Table 3. Test set, single-target weight, mean absolute percentage error. One image 28.6%, average of nine predictions 26.9%. We calculate a gap of 1.7 percentage points. This comparison does not isolate the effect of girth.",
+    "checks": [
+      [
+        "數字可追溯到表格嗎？",
+        "Can each value be traced to a table?"
+      ],
+      [
+        "有區分引用和重算嗎？",
+        "Are reported values and recalculations distinct?"
+      ],
+      [
+        "百分點用得正確嗎？",
+        "Are percentage points used correctly?"
+      ]
+    ]
+  },
+  {
+    "id": "R07",
+    "title": [
+      "把文獻放在同一個問題下",
+      "Synthesize evidence around a question"
+    ],
+    "aim": [
+      "用一段英文連接兩項研究，說明分析單位或方法差異如何限制直接比較。",
+      "Connect two studies in a paragraph and explain how different units or methods limit direct comparison."
+    ],
+    "read": [
+      "對讀 Jellyman 圖 2、Bravata 表 3 和 Glasman-Deal 第 1.2 節。若首篇無法取閱，改看 Bravata 與 Zeng 各自的表 2。",
+      "Compare Jellyman, Figure 2, Bravata, Table 3 and Glasman-Deal, Section 1.2. If the first paper is unavailable, use Table 2 in both Bravata and Zeng."
+    ],
+    "ideas": [
+      [
+        "先用一個問題組織段落。例如，總重量估得準，能否說明逐尾估得準？按這個問題選取相關資料，讀者便知道為何要並列兩篇文章。",
+        "Organise the paragraph around a question. Does accurate total weight imply accurate individual weights? Select evidence that bears on the question so readers know why the studies appear together."
+      ],
+      [
+        "先改述原文各自量度的對象，再交代自己的判斷。某項研究使用地點總重，另一項由影像估重。輸入和檢驗單位都需要核對。",
+        "Paraphrase each study’s measurement before drawing your own inference. One reports site totals and another predicts weight from images. Check both inputs and evaluation units."
+      ],
+      [
+        "若改讀影像和時間序列兩文，可比較測試樣本如何界定。不同目標下的誤差數字不能直接排成名次，但分組方法仍可提供設計思路。",
+        "When reading the image and time-series papers, compare how each defines a test case. Their error values cannot rank methods across different targets, but their grouping choices can inform a design."
+      ]
+    ],
+    "focus": [
+      "用 whereas 連接兩個對等分句。下一句明說這項差異如何影響自己的判斷。",
+      "Join two parallel clauses with whereas. Explain the consequence for your interpretation in the next sentence."
+    ],
+    "before": "The papers disagree on which model is best.",
+    "after": "Jellyman et al. (2013, Fig. 2) compare site totals, whereas Bravata et al. (2020, Table 3) evaluate image-based predictions. These comparisons answer different questions.",
+    "why": [
+      "原句假設兩篇文章在相同條件下比較。修訂句把各自的研究範圍放在引文旁。",
+      "The draft assumes a common comparison. The revision puts the scope of each study beside its citation."
+    ],
+    "task": [
+      "以 Bravata 表 2 前一段的魚隻分組和 Zeng 表 2 的預測步數寫兩句對讀，說明為何不能直接比較誤差。再為自己題目的兩篇文章寫一段相關研究。",
+      "Contrast the grouping described just above Bravata’s Table 2 with the forecast horizons in Zeng, Table 2. In two sentences explain why the errors cannot be compared directly. Then synthesise two sources on your topic."
+    ],
+    "hint": [
+      "先比較甚麼算一個測試個案，再寫跨研究比較的限制。",
+      "Identify what counts as a test case before explaining the limit on comparison."
+    ],
+    "model": "Bravata et al. (2020, paragraph before Table 2) group images by fish, whereas Zeng et al. (2023, Table 2) report forecast errors at specified horizons. The targets and units differ, so the error values cannot rank the two approaches.",
+    "checks": [
+      [
+        "有一個共同問題嗎？",
+        "Is there a shared question?"
+      ],
+      [
+        "每個分句有出處嗎？",
+        "Is each source credited?"
+      ],
+      [
+        "有解釋比較界限嗎？",
+        "Is the limit on comparison explained?"
+      ]
+    ]
+  },
+  {
+    "id": "R08",
+    "title": [
+      "判斷研究缺口與貢獻",
+      "Test a proposed contribution"
+    ],
+    "aim": [
+      "區分已知結果、尚未回答的條件和自己的擬議貢獻，避免過大的新穎性聲稱。",
+      "Separate established findings, unresolved conditions and your proposed contribution. Avoid an unsupported claim of priority."
+    ],
+    "read": [
+      "參看 Belcher 第 6 週，對讀 Zeng 等的引言和結論。找出研究問題如何連到實際比較。",
+      "Read Belcher, Week 6 and the introduction and conclusion in Zeng et al. Trace the problem to the comparison the authors actually make."
+    ],
+    "ideas": [
+      [
+        "先把最接近的工作放在旁邊，逐項核對對象、方法、資料和指標。僅更換題目名稱或程式語言，通常不足以說明研究多回答了甚麼。",
+        "Compare your project with the closest study in population, method, data and metric. A different title or programming language alone seldom shows what additional question the research answers."
+      ],
+      [
+        "規劃貢獻時，把文獻覆蓋不到的條件寫得具體。若查到已有相同比較，就縮小到未檢驗的情境，或解釋獨立重現的理由。",
+        "Specify a condition the sources leave open. If an equivalent comparison exists, narrow the study to an untested setting or explain why an independent replication would be useful."
+      ],
+      [
+        "例如量度圍度需額外時間。即使平均誤差下降，也要問改善能否抵消量度成本。這是待檢驗的教學構想，仍要再查相關研究。",
+        "Measuring girth takes extra time. Even if average error falls, is the improvement worth the measurement cost? This is a classroom proposal. Its relevance still requires a literature check."
+      ]
+    ],
+    "focus": [
+      "用 among the studies reviewed 限定範圍，再用 we will test 提出下一步。",
+      "Use “among the studies reviewed” to delimit the evidence and “we will test” to introduce the next comparison."
+    ],
+    "before": "We are the first to study fish weight.",
+    "after": "Among the studies we reviewed, none assessed the time cost of this measurement protocol. We will test whether the error reduction justifies that cost.",
+    "why": [
+      "只有已完成相應檢索時才可採用這種說法。修訂句限定文獻範圍，亦留下待驗證的問題。",
+      "Use this wording only after the stated search. The revision bounds the literature claim and leaves a question to test."
+    ],
+    "task": [
+      "教學情境中，已查閱的兩份排隊報告只測試平日。提出週末研究的英文缺口和貢獻，並說明若找到週末研究會怎樣修改計劃。",
+      "In a teaching case, two queue studies cover weekdays only. Write a gap and proposed contribution about weekends. Say how finding a weekend study would alter the plan."
+    ],
+    "hint": [
+      "先說兩份報告涵蓋甚麼，再提出同條件比較及可能用到結果的人。",
+      "Describe the two reports, propose a matched comparison and identify a possible user."
+    ],
+    "model": "Both reports cover weekdays. We will compare the same queue arrangements on weekends to inform staffing. If a weekend comparison exists, we will check its arrival patterns before deciding whether a local replication is useful.",
+    "checks": [
+      [
+        "限定了檢索範圍嗎？",
+        "Is the search scope explicit?"
+      ],
+      [
+        "預期貢獻可以檢驗嗎？",
+        "Can the proposed contribution be tested?"
+      ],
+      [
+        "有重複研究時怎樣調整？",
+        "How would prior work change the plan?"
+      ]
+    ]
+  },
+  {
+    "id": "R09",
+    "title": [
+      "重現一項基準結果",
+      "Reproduce a baseline result"
+    ],
+    "aim": [
+      "選擇一項有資料可查的已發表結果，記錄重算步驟、差異及缺少的條件。",
+      "Select a published result with accessible inputs. Record the steps, discrepancies and any missing conditions."
+    ],
+    "read": [
+      "看 Zeng 等圖 2、表 2，再從自己的文獻挑一個有足夠資料可重做的簡單方法。",
+      "Read Figure 2 and Table 2 in Zeng et al. Choose a simple method from your own sources with enough information for a rerun."
+    ],
+    "ideas": [
+      [
+        "挑一項可以確定版本、資料分區和指標的結果。記下原表的位置、方法設定、預期數值和事先選定的容許誤差，才開始計算。",
+        "Choose a result with an identifiable version, data split and metric. Record the table location, method settings, expected value and a tolerance chosen before you calculate."
+      ],
+      [
+        "先在教學小例試算。觀測序列為 8、10、9，若每次用上一個值預測下一個值，後兩次的絕對誤差是 2 和 1，平均為 1.5。",
+        "Check a classroom example first. Given 8, 10 and 9, predict each new value with the preceding observation. The two absolute errors are 2 and 1, so their mean is 1.5."
+      ],
+      [
+        "小例只能核對程序。用原資料重跑後仍有差異，就先比對輸入筆數、排序和指標定義。若無法取得原分區，要寫明尚欠哪個核對。",
+        "The example checks the procedure. If the original data give a discrepancy, compare row counts, order and metric definitions. If the original split is unavailable, specify which check remains open."
+      ]
+    ],
+    "focus": [
+      "用 reproduced 表示實際重現。只驗算過例子時用 checked on an example，並交代未核實項目。",
+      "Reserve reproduced for a result you actually reproduced. Use “checked on an example” for a small test and identify what remains unverified."
+    ],
+    "before": "We reproduced the published table.",
+    "after": "We checked the last-value rule on three classroom observations. The published test split was unavailable, so the reported score remains unverified.",
+    "why": [
+      "修訂句準確說明已完成的核對和缺少的輸入，沒有把教學運算當成原實驗。",
+      "The revision identifies the completed check and the missing input. It keeps classroom arithmetic separate from the published experiment."
+    ],
+    "task": [
+      "教學對照紀錄 A1 用 6、8、7、10 逐步預測，參考 MAE 為 2.00，容差 0.01。重算後寫英文紀錄，再為自己的基準列版本、輸入、指令和結果。",
+      "Classroom record A1 uses last-value forecasts on 6, 8, 7, 10. Reference MAE is 2.00 with tolerance 0.01. Recalculate and report. Log the version, inputs, commands and result for your own baseline."
+    ],
+    "hint": [
+      "第一個值只作起點。列出三次預測，核對除數。",
+      "Use the first value only to start. List three predictions and check the denominator."
+    ],
+    "model": "For classroom record A1, forecasts of 6, 8 and 7 gave absolute errors of 2, 1 and 3. MAE was 2.00, matching the reference within 0.01. The check covers this sequence only.",
+    "checks": [
+      [
+        "輸入和規則可追查嗎？",
+        "Can readers trace the inputs and rule?"
+      ],
+      [
+        "有預先說明容差嗎？",
+        "Was the tolerance set in advance?"
+      ],
+      [
+        "重現範圍清楚嗎？",
+        "Is the scope of reproduction clear?"
+      ]
+    ]
+  },
+  {
+    "id": "R10",
+    "title": [
+      "交代模型和推導",
+      "Explain the model and its derivation"
+    ],
+    "aim": [
+      "由假設寫到公式，用一個小例核對時間、單位和與基準不同的步驟。",
+      "Connect assumptions to an equation. Check timing, units and the change from a baseline with a small example."
+    ],
+    "read": [
+      "參考建模 4.1 或 9.1 及 Glasman-Deal 第 2.3.3 節，標出方法段中定義、操作和理由的位置。",
+      "Read Foundations 4.1 or 9.1 and Glasman-Deal, Section 2.3.3. Mark where the method defines quantities, describes operations and gives reasons."
+    ],
+    "ideas": [
+      [
+        "教學水缸在一天開始時有 V 公升水，先流失其中比例 r，再補入 A 公升。把這個順序寫在方程前，讀者就知道流失量是 rV。",
+        "A classroom tank holds V litres at the start of a day. It loses a fraction r before A litres are added. State this order first so a reader can identify the loss as rV."
+      ],
+      [
+        "原有水量減去流失量，再加上補入量，得 V_next = (1 − r)V + A。比例 r 沒有單位，括號乘積和 A 都要用公升。",
+        "Subtract the loss and add the refill to get V_next = (1 − r)V + A. The fraction r is dimensionless. The product and A must both be in litres."
+      ],
+      [
+        "若基準先補水再流失，則補入的水也會流失一部分。把兩種次序各算一次，再以流失率為零作核對，並寫出不溢流的限制。",
+        "If the baseline refills first, some of the new water is lost too. Compare both sequences, check the case of zero loss and state the assumption that the tank does not overflow."
+      ]
+    ],
+    "focus": [
+      "用 because 交代理由，用 where 定義符號，用 assuming 指出推導適用的條件。",
+      "Use because for a reason, where for definitions and assuming for a condition of the derivation."
+    ],
+    "before": "We used the usual water formula.",
+    "after": "Assuming no overflow, we subtract the loss rV before adding A litres because the refill occurs after leakage.",
+    "why": [
+      "修訂句說明更新順序的物理理由。即使讀者未看程式，也知道哪一步需要核對。",
+      "The revision gives a physical reason for the update order. A reader can identify the step to check before seeing the code."
+    ],
+    "task": [
+      "教學例子初始 100 公升，流失 10%，補入 20 公升，不會溢流。寫兩種次序的計算和差異，再為自己的方程補一個邊界核對。",
+      "Start a classroom tank with 100 litres, a 10% loss and a 20-litre refill. Assume no overflow. Report both orders and the difference. Add a boundary check for your own equation."
+    ],
+    "hint": [
+      "追問補入的 20 公升是否也承受 10% 的流失。",
+      "Ask whether the new 20 litres also incur the 10% loss."
+    ],
+    "model": "Losing water first leaves 0.9 × 100 + 20 = 110 litres. Refilling first leaves 0.9 × 120 = 108 litres because 2 litres of the refill leak away. With zero loss, both orders give 120 litres.",
+    "checks": [
+      [
+        "符號和單位齊全嗎？",
+        "Are symbols and units defined?"
+      ],
+      [
+        "哪一步改變了？",
+        "Which step changed?"
+      ],
+      [
+        "邊界情況合理嗎？",
+        "Does the boundary case make sense?"
+      ]
+    ]
+  },
+  {
+    "id": "R11",
+    "title": [
+      "預先設計公平比較",
+      "Design a fair comparison"
+    ],
+    "aim": [
+      "寫出資料分區、共同測試條件和失敗準則，防止測試資訊影響模型選擇。",
+      "Specify the split, common test conditions and failure criteria. Keep test information out of model selection."
+    ],
+    "read": [
+      "讀 Bravata 等表 2 和之前一段，再讀建模 6.4。找出哪些觀測必須放在一起，哪些必須留到最後。",
+      "Read Bravata et al., Table 2 and the preceding paragraph, then Foundations 6.4. Identify observations that must stay together and those to reserve until the end."
+    ],
+    "ideas": [
+      [
+        "訓練集用來估計模型，驗證集用來比較設定，測試集用來評估定案後的表現。若看過測試結果再挑設定，就要另找獨立核對。",
+        "Fit the model on the training set, choose settings on the validation set and evaluate the final choice on the test set. Choosing settings after seeing test scores requires another independent check."
+      ],
+      [
+        "同一尾魚的多張相片要跟隨魚的編號分區。預測未來客量時則要按時間分隔，而且計算標準化參數時也只能用當時可取得的資料。",
+        "Keep all images of a fish in the same partition by ID. Use chronological splits for future passenger counts. Even scaling parameters must use only data available at prediction time."
+      ],
+      [
+        "兩個方法要在同一批樣本上用相同指標比較。若其中一個方法無法產生預測，先寫好如何報告失敗和覆蓋率，避免靜靜刪去難例。",
+        "Evaluate both methods on the same cases with the same metric. Specify how to report failed predictions and coverage in advance so that difficult cases do not quietly disappear."
+      ]
+    ],
+    "focus": [
+      "用 will 引出計劃中的操作。完成後再改為過去時，並註明任何偏離原定方案之處。",
+      "Use will for planned actions. Switch to past tense after execution and record any departures from the original plan."
+    ],
+    "before": "We will randomly divide all records.",
+    "after": "We will assign all views of each fish to one partition before comparing the two models on the same held-out fish.",
+    "why": [
+      "修訂句明確指出分區單位，讓讀者檢查兩個模型是否面對相同的測試。",
+      "The revision specifies the grouping unit and lets readers check whether both models face the same test."
+    ],
+    "task": [
+      "教學序列有 20 天。第 1–12 天訓練，第 13–16 天選設定，餘下四天逐日預測。用 MAE 比較甲乙，寫出分區、可見資訊和乙勝出的條件。",
+      "A classroom series spans 20 days. Fit on days 1–12, tune on 13–16 and forecast the final four days one day ahead. Compare A and B by MAE. State the split, information allowed and rule for B to win."
+    ],
+    "hint": [
+      "每次預測只能看到前一天及更早的觀測。若缺一個預測，如何避免偏袒？",
+      "Only earlier observations are visible. How will you avoid favouring a method with a missing forecast?"
+    ],
+    "model": "We will fit on days 1–12 and tune on days 13–16. Both methods will predict days 17–20 from earlier data only. B must have lower MAE to win. We will report any missing forecast and withhold a ranking if coverage is incomplete.",
+    "checks": [
+      [
+        "訓練和調參分開嗎？",
+        "Are fitting and tuning separate?"
+      ],
+      [
+        "兩法看見相同資料嗎？",
+        "Do both methods see the same data?"
+      ],
+      [
+        "缺失預測怎樣處理？",
+        "How are failed forecasts handled?"
+      ]
+    ]
+  },
+  {
+    "id": "R12",
+    "title": [
+      "從小試找出錯誤",
+      "Diagnose a pilot run"
+    ],
+    "aim": [
+      "分開記錄程式核對、數值設定和模型驗證，保留每次修正的原因。",
+      "Distinguish code checks, numerical settings and model validation. Record the reason for each change."
+    ],
+    "read": [
+      "讀建模 10.4、13.3 和 Glasman-Deal 第 2.2 節。看清計算步驟、時態和重跑條件。",
+      "Read Foundations 10.4 and 13.3 and Glasman-Deal, Section 2.2. Trace the calculation steps, verb tenses and conditions for rerunning."
+    ],
+    "ideas": [
+      [
+        "先挑一個可以手算答案的小例，列出預期輸出和單位。若程式與手算不符，先檢查資料讀入、索引和更新順序，再考慮調參。",
+        "Choose an example you can solve by hand and record the expected output and units. If the code disagrees, inspect inputs, indices and update order before tuning parameters."
+      ],
+      [
+        "簡單冷卻模型假設水溫從上方趨近室溫。若粗步長令計算溫度跌穿室溫，先縮步核對。步長改變影響運算，並沒有提供新的實測水溫。",
+        "A simple cooling model assumes water approaches room temperature from above. If a coarse step takes the computed temperature below room temperature, reduce the step. Changing the step does not supply a new measurement."
+      ],
+      [
+        "保存舊版、輸入、執行次序和新舊輸出。曾經用來修改程式或挑選設定的資料屬於開發過程，另留一批資料檢查正式預測。",
+        "Save the old version, inputs, command order and both outputs. Treat data used to revise the code or choose settings as development data. Reserve a separate set for final prediction checks."
+      ]
+    ],
+    "focus": [
+      "用 reproduced the calculation 表示重做運算，用 evaluated against measurements 說明與實測比較。",
+      "Use “reproduced the calculation” for a rerun and “evaluated against measurements” for a check against observations."
+    ],
+    "before": "The simulation was validated because the code ran.",
+    "after": "The revised calculation matched the hand check. We have yet to compare the simulation with independent measurements.",
+    "why": [
+      "修訂句分清程序正確和模型適用兩種問題，亦交代尚待完成的核對。",
+      "The revision separates computational correctness from model suitability and names the outstanding check."
+    ],
+    "task": [
+      "教學小試中，已知手算終值為 12 公升。版本一漏加最後的 2 公升，輸出 10，修正後版本二輸出 12。未有量測資料。寫重跑紀錄和下一步。",
+      "In a classroom pilot, the expected final volume is 12 litres. Version 1 omitted a final 2 litres and returned 10. Version 2 returned 12 after the fix. No observations are available. Report the rerun and next step."
+    ],
+    "hint": [
+      "找出第一個差異，說明改動和仍未完成的驗證。",
+      "Identify the first difference, the change and the validation still needed."
+    ],
+    "model": "Version 1 skipped the last 2-litre inflow and returned 10 litres. With the same inputs, version 2 included that inflow and matched the 12-litre hand check. We still need independent observations to assess the model.",
+    "checks": [
+      [
+        "能重做小例嗎？",
+        "Can a reader repeat the pilot?"
+      ],
+      [
+        "有記下差異原因嗎？",
+        "Is the discrepancy explained?"
+      ],
+      [
+        "尚欠哪種驗證？",
+        "Which validation is still missing?"
+      ]
+    ]
+  },
+  {
+    "id": "R13",
+    "title": [
+      "完成主要比較",
+      "Report the main comparison"
+    ],
+    "aim": [
+      "整理一張主結果表，用英文交代差異的方向、大小、尺度和測試範圍。",
+      "Prepare a main results table. Describe the direction, size, scale and scope of each difference in English."
+    ],
+    "read": [
+      "讀 Zeng 等（2023）表 2 和 Belcher 第 7 週。對照 Exchange 與 Electricity 的 96 步 MAE，核對列和欄。",
+      "Read Zeng et al. (2023), Table 2 and Belcher, Week 7. Locate the 96-step MAE entries for Exchange and Electricity."
+    ],
+    "ideas": [
+      [
+        "先固定資料集、步數和指標。Exchange 的 96 步預測中，Repeat 和 DLinear 的 MAE 為 0.196 和 0.203。",
+        "Fix the dataset, horizon and metric. On Exchange at 96 steps, the paper reports MAE of 0.196 for Repeat and 0.203 for DLinear."
+      ],
+      [
+        "以 DLinear 減 Repeat，差值為正 0.007，表示這一列的 DLinear 誤差較大。這是從已發表的數字相減所得，沒有重跑原模型。",
+        "Subtracting Repeat from DLinear gives a positive difference of 0.007. DLinear has the larger error in this row. This calculation uses published values without rerunning the models."
+      ],
+      [
+        "同表的 Electricity 在相同步數下卻有另一排序。按資料集分列，記下指標、來源及差值方向，避免把其中一列寫成普遍規律。",
+        "At the same horizon, Electricity gives a different ranking. Give each dataset its own row and record the metric, source and subtraction order. One row cannot establish a general ranking."
+      ]
+    ],
+    "focus": [
+      "用 lower by 交代差距，用 fell from 和 to 交代起點與終點。先說明指標越大還是越小越好。",
+      "Use “lower by” for a gap and “fell from” with “to” for endpoints. State whether higher or lower values are better."
+    ],
+    "before": "Repeat is better at forecasting.",
+    "after": "On Exchange at 96 steps, Repeat had lower MAE than DLinear by 0.007 (Zeng et al., 2023, Table 2).",
+    "why": [
+      "修訂句讓讀者核對方法、誤差、資料集和預測長度，避免超出原表的範圍。",
+      "The revision identifies both methods, the metric, dataset and horizon. It stays within the evidence in the table."
+    ],
+    "task": [
+      "原表 Electricity 的 96 步 MAE 為 Repeat 0.946、DLinear 0.237。寫一列英文比較，按 DLinear 減 Repeat 計算，並用兩個資料集交代排序。",
+      "For Electricity at 96 steps the paper gives MAE of 0.946 for Repeat and 0.237 for DLinear. Report one comparison row, subtract Repeat from DLinear and describe both rankings."
+    ],
+    "hint": [
+      "差值的正負如何連到「誤差較低」？保留原表出處。",
+      "How does the sign identify the lower error? Cite the table."
+    ],
+    "model": "Electricity, 96 steps, MAE. DLinear 0.237 and Repeat 0.946 give a difference of −0.709. DLinear had lower MAE on Electricity, whereas Repeat had lower MAE on Exchange (Zeng et al., 2023, Table 2).",
+    "checks": [
+      [
+        "取對了 MAE 欄嗎？",
+        "Is the MAE column correct?"
+      ],
+      [
+        "減法方向一致嗎？",
+        "Is the subtraction order consistent?"
+      ],
+      [
+        "有把結果限於兩列嗎？",
+        "Is the claim limited to these rows?"
+      ]
+    ]
+  },
+  {
+    "id": "R14",
+    "title": [
+      "分辨消融和敏感度",
+      "Separate ablation from sensitivity"
+    ],
+    "aim": [
+      "在相同個案中分辨移除組件和改變輸入的影響，界定可解釋的範圍。",
+      "Use matched cases to distinguish removing a component from varying an input. Delimit what each test can explain."
+    ],
+    "read": [
+      "重讀 Bravata 等表 3 及建模 9.5。列出比較中有甚麼改變，又有甚麼保持固定。",
+      "Revisit Bravata et al., Table 3 and Foundations 9.5. List what changed and what stayed fixed."
+    ],
+    "ideas": [
+      [
+        "消融測試保留同一批個案和評分方法，只移除要研究的組件。例如保留同一模型和訓練程序，分別在有和沒有圍度欄時重新擬合。",
+        "An ablation keeps the same cases and scoring rule while removing a component. For instance, refit the same model with the same training procedure, once with girth and once without it."
+      ],
+      [
+        "敏感度分析保留模型結構，改變某項輸入或參數。例如固定估重公式，讓圍度讀數增加半厘米，觀察估重誤差和決策有否改變。",
+        "A sensitivity analysis keeps the model structure and varies an input or parameter. Hold the weight formula fixed, raise girth readings by half a centimetre and inspect changes in error and decisions."
+      ],
+      [
+        "Bravata 等表 3 的單一和集成預測有助討論比較設計。該表沒有直接測試長度模型加入圍度這一改動，不能代替上述消融。",
+        "The single-model and ensemble predictions in Bravata et al., Table 3 help frame a comparison. The table does not directly test adding girth to a length model. That ablation requires its own evidence."
+      ]
+    ],
+    "focus": [
+      "用 holding ... fixed 指出控制項，再用 when we removed 或 when we varied 寫出改動。",
+      "State controls with “holding ... fixed”. Specify the change with “when we removed” or “when we varied”."
+    ],
+    "before": "The extra feature caused all of the improvement.",
+    "after": "With the test fish held fixed, MAE fell after we added girth and changed the fitting rule. The two changes remain confounded.",
+    "why": [
+      "兩項改動一起發生，就只能描述聯合差異。要分清來源，須補做逐項對照。",
+      "Two simultaneous changes support a combined comparison. Separate tests are needed to distinguish their effects."
+    ],
+    "task": [
+      "教學數據中，固定測試魚和擬合程序後，完整模型 MAE 為 6 克，移除圍度後為 8 克。完整模型的圍度讀數增加半厘米後為 9 克。寫出兩種測試的差異。",
+      "In a classroom dataset, with the same test fish and fitting procedure, full-model MAE is 6 g and removing girth gives 8 g. Raising girth readings by 0.5 cm in the full model gives 9 g. Contrast the tests."
+    ],
+    "hint": [
+      "兩個比較都從 6 克開始，分別指出模型改動和輸入改動。",
+      "Use 6 g as the reference for both comparisons. Name the model change and the input change."
+    ],
+    "model": "Removing girth raised MAE from 6 to 8 g in the ablation. Increasing girth readings by 0.5 cm raised full-model MAE from 6 to 9 g in the sensitivity test. Both results concern the same test fish.",
+    "checks": [
+      [
+        "兩次使用同一基準嗎？",
+        "Do both tests use the same baseline?"
+      ],
+      [
+        "移除了甚麼？",
+        "What was removed?"
+      ],
+      [
+        "哪項量度受擾動？",
+        "Which measurement was perturbed?"
+      ]
+    ]
+  },
+  {
+    "id": "R15",
+    "title": [
+      "找出失效情境",
+      "Investigate failures and uncertainty"
+    ],
+    "aim": [
+      "把平均誤差按情境拆開，畫出失效個案，準確交代樣本不足或未有定論的地方。",
+      "Break down average errors by setting, visualise failures and qualify conclusions when evidence is sparse."
+    ],
+    "read": [
+      "對照 Bravata 等圖 8–10、Zeng 等表 2 和建模 8.1。找出平均數沒有顯示的差異。",
+      "Compare Figures 8–10 in Bravata et al., Table 2 in Zeng et al. and Foundations 8.1. Look for variation hidden by averages."
+    ],
+    "ideas": [
+      [
+        "要看高估或低估，先決定殘差方向。若用實測值減預測值，正值表示低估。以實測重量為橫軸、殘差為縱軸，畫出零線。",
+        "Choose the residual sign before interpreting bias. With observed minus predicted weight, positive values indicate underestimation. Plot residuals against observed weight and draw a zero line."
+      ],
+      [
+        "教學例子中兩個殘差為正負 4 克。平均殘差是零，平均絕對誤差卻是 4 克。用前者說方向，用後者說大小，兩者回答不同問題。",
+        "In a classroom pair, residuals of +4 g and −4 g have mean zero but mean absolute error 4 g. The first statistic describes direction and the second describes magnitude."
+      ],
+      [
+        "分組後列出每組個案數。若只測了兩尾大魚，就算兩尾都被低估，也要保留抽樣限制。尚未看出差異，並不足以證明兩法相等。",
+        "Report the size of each group. Even if both large fish in a two-fish group are underestimated, acknowledge the sampling limit. A difference that remains unclear does not establish equivalence."
+      ]
+    ],
+    "focus": [
+      "用 in this sample 限定範圍，以 may 或 remains uncertain 交代未確定的解釋。",
+      "Use “in this sample” to bound the result. Use may or “remains uncertain” for an unresolved interpretation."
+    ],
+    "before": "The method always fails for large fish.",
+    "after": "The model underestimated both large fish in this sample. Whether this pattern extends to other large fish remains uncertain.",
+    "why": [
+      "讀者看得見個案數和偏差方向，亦知道還需要收集哪一類新觀測。",
+      "Readers see the number of cases and direction of error. They can identify which observations are still needed."
+    ],
+    "task": [
+      "教學殘差取實測減預測。小魚為 −1、1、0 克，大魚為 5、7 克。畫分組點圖和零線，寫兩句結果與限制，再替自己的資料找一個失效情境。",
+      "Classroom residuals are observed minus predicted. Small fish have −1, 1 and 0 g. Large fish have 5 and 7 g. Draw a grouped dot plot with a zero line. Write a result and a limitation. Find a failure case in your own data."
+    ],
+    "hint": [
+      "點的位置要保留正負號。指出有多少個案支持每項判斷。",
+      "Keep the signs on the plotted values. State how many cases support each observation."
+    ],
+    "model": "The three small-fish residuals ranged from −1 to 1 g, while the two large fish were underestimated by 5 and 7 g. Two large fish are too few to establish a general size effect.",
+    "checks": [
+      [
+        "零線與殘差方向清楚嗎？",
+        "Are zero and the sign defined?"
+      ],
+      [
+        "每組有多少個案？",
+        "How many cases are in each group?"
+      ],
+      [
+        "結論超越樣本嗎？",
+        "Does the claim exceed the sample?"
+      ]
+    ]
+  },
+  {
+    "id": "R16",
+    "title": [
+      "由論點追到證據",
+      "Trace a claim to its evidence"
+    ],
+    "aim": [
+      "把每項主要主張連到原始資料、程式或推導，安排獨立核對並記錄不吻合之處。",
+      "Link each major claim to data, code or a derivation. Arrange an independent check and record discrepancies."
+    ],
+    "read": [
+      "讀 Belcher 第 7–8 週及建模 13.3。選一項摘要數值，請同伴沿表格追到輸入。",
+      "Read Belcher, Weeks 7–8 and Foundations 13.3. Ask a peer to trace one value from the abstract through a table to its inputs."
+    ],
+    "ideas": [
+      [
+        "給每項主張一個編號，記下原句、條件、對應圖表、資料版本、計算步驟和限制。若屬理論結果，改列假設、關鍵推導及尚未證明的步驟。",
+        "Give each claim an ID and record its wording, conditions, figure or table, data version, computation and limits. For a theoretical result, list assumptions, key deductions and any unproved steps."
+      ],
+      [
+        "同伴只用可分享的輸入和說明重做一項比較，記下第一處差異。先比筆數和單位，再查分母、四捨五入及程式版本，保留原來輸出。",
+        "Have a peer repeat one comparison from shareable inputs and instructions. Record the first discrepancy. Check counts and units before denominators, rounding and code versions. Retain the original output."
+      ],
+      [
+        "自己在新資料夾重跑只能記作自測。若同伴尚未回覆，就列為待覆核。即使重算吻合，也要另查方法是否適用於題目以外的情境。",
+        "A rerun you perform in a clean folder is a self-check. Mark peer verification as pending until a response arrives. Matching values alone cannot establish applicability to new settings."
+      ]
+    ],
+    "focus": [
+      "用 recalculated 說明誰重算了甚麼，用 pending 或 unresolved 標記未完成的核對。",
+      "Use recalculated to name the person and quantity checked. Use pending or unresolved for outstanding checks."
+    ],
+    "before": "The results have been independently verified.",
+    "after": "I recalculated the headline difference from the saved table. Independent verification is pending.",
+    "why": [
+      "原句虛構了他人的核對。修訂句說明實際操作者、資料來源和進度。",
+      "The draft attributes a check to someone else. The revision names the actual checker, source and status."
+    ],
+    "task": [
+      "模擬稿稱誤差降低 25%。資料 v2 的表 1 列出 MAE 由 8 克降至 6 克。你已重算，同伴未回覆。寫一行證據紀錄，再請同伴檢查自己的主要比較。",
+      "A mock draft claims a 25% reduction. Table 1 of dataset v2 gives MAE of 8 g and 6 g. You recalculated it and await peer feedback. Write an evidence entry, then request a check of your own main comparison."
+    ],
+    "hint": [
+      "列出分母、原表、版本、核對者和核對狀態。",
+      "Identify the denominator, source table, version, checker and status."
+    ],
+    "model": "Claim 1. Table 1, v2. I recalculated the relative MAE reduction as (8 − 6) / 8 = 25% on the test set. This is a self-check. Peer review is pending.",
+    "checks": [
+      [
+        "可找到原始數字嗎？",
+        "Can the original values be found?"
+      ],
+      [
+        "有人實際重跑嗎？",
+        "Who actually reran the calculation?"
+      ],
+      [
+        "未解決事項已列明嗎？",
+        "Are unresolved items visible?"
+      ]
+    ]
+  },
+  {
+    "id": "R17",
+    "title": [
+      "寫清楚方法與資料",
+      "Write the Methods section"
+    ],
+    "aim": [
+      "用現有成果直接起稿，交代資料、模型、設定和評估程序，讓另一人能重做主要比較。",
+      "Start from existing results. Describe data, models, settings and evaluation so that another reader can repeat the main comparison."
+    ],
+    "read": [
+      "讀 Glasman-Deal 第 2 單元、Bravata 等的方法及 Zeng 等的 Experimental Settings。圈出各自的測試條件。",
+      "Read Glasman-Deal, Unit 2, the methods in Bravata et al. and Experimental Settings in Zeng et al. Mark their test conditions."
+    ],
+    "ideas": [
+      [
+        "已有研究成果可由本課開始。先攤開問題、最接近的方法、主要數據和限制，沿用既有的證據表。只在缺少資料或依據時回查相關單元。",
+        "If you already have results, start here. Set out the question, closest method, main data and limits. Reuse your existing evidence records and revisit earlier units only to fill gaps."
+      ],
+      [
+        "先寫資料來源、納入條件、量度單位和分區，再寫模型與基準的不同。若兩法共用清理程序，就交代一次，另列各自調整的參數。",
+        "Begin with source, inclusion rules, measurement units and partitions. Explain how the model differs from the baseline. Describe shared preprocessing once and identify settings specific to each method."
+      ],
+      [
+        "最後列評估次序、指標和重跑入口。理論文章可改列定義、假設、已知結果和證明依據，讓讀者逐步檢查每個結論的適用範圍。",
+        "End with evaluation order, metrics and rerun instructions. In a theoretical article, list definitions, assumptions, prior results and proof dependencies so readers can check each conclusion’s scope."
+      ]
+    ],
+    "focus": [
+      "用過去時交代已完成的操作。需要說明誰作出選擇時用主動語態，強調處理對象時才選被動語態。",
+      "Use the past tense for completed actions. Choose an active subject when responsibility matters and a passive form when the object deserves emphasis."
+    ],
+    "before": "The data were processed in a standard way.",
+    "after": "We split records by fish ID before fitting either model. All images of a given fish stayed in one partition.",
+    "why": [
+      "修訂句指出分組者、分組依據和操作次序，讓讀者檢查同一個體有否跨組。",
+      "The revision identifies the actor, grouping rule and order of operations. Readers can check whether a fish crossed partitions."
+    ],
+    "task": [
+      "課堂模擬資料 V1 有 20 天的用電量，單位為千瓦時。首 12 天擬合，其後 4 天調參，末 4 天比較兩法的單步 MAE。寫 Methods 短段，再按自己的重跑紀錄起稿。",
+      "Classroom file V1 contains 20 simulated days of electricity use in kWh. Fit on 12 days, tune on four and test two methods by one-step MAE on the last four. Draft a Methods paragraph and then use your own run record."
+    ],
+    "hint": [
+      "用實際日期或編號標記各分區。交代測試日前有哪些資料可用。",
+      "Label each partition with dates or indices. State what was visible before a test day."
+    ],
+    "model": "We used simulated daily electricity consumption from V1. We fitted both methods on days 1–12 and tuned them on days 13–16. For days 17–20 we predicted each day from earlier observations and compared MAE in kWh.",
+    "checks": [
+      [
+        "資料版本可識別嗎？",
+        "Is the data version identifiable?"
+      ],
+      [
+        "分區與操作次序清楚嗎？",
+        "Are the split and order clear?"
+      ],
+      [
+        "指標和單位相符嗎？",
+        "Do the metric and units agree?"
+      ]
+    ]
+  },
+  {
+    "id": "R18",
+    "title": [
+      "結果段與圖說互相配合",
+      "Connect results to a figure"
+    ],
+    "aim": [
+      "為主要比較寫圖說和結果段，明確指出證據、差值和目前無法判斷的部分。",
+      "Write a caption and results paragraph for a main comparison. Identify the evidence, difference and remaining uncertainty."
+    ],
+    "read": [
+      "讀 Glasman-Deal 第 3 單元、Bravata 等表 3 和 Zeng 等表 2。找出需要保留在圖說中的測試資訊。",
+      "Read Glasman-Deal, Unit 3, Table 3 in Bravata et al. and Table 2 in Zeng et al. Identify test details a caption should preserve."
+    ],
+    "ideas": [
+      [
+        "選圖前先說讀者要比較甚麼。想看兩法在同一日的誤差，可把每日兩點排在同一刻度。用點形或直接標籤區分方法，方便黑白閱讀。",
+        "Name the comparison before choosing a plot. To compare errors on the same day, place both points on a common scale. Distinguish methods with symbols or direct labels for monochrome reading."
+      ],
+      [
+        "圖說列明對象、期間、指標、單位及來源，指出數值越高還是越低越理想。若有誤差棒，說明它表示的量以及如何計算。",
+        "Name the population, period, metric, unit and source in the caption. Say whether higher or lower is preferable. If you draw error bars, define what they represent and how they were computed."
+      ],
+      [
+        "正文只挑最能回答問題的差異，指出證據位置和例外。相同的平均誤差可以來自很不相同的每日表現，保留個案資料有助核對。",
+        "In the text, select the difference that best answers the question. Locate the evidence and identify exceptions. Equal averages can hide very different daily performance, so retain case-level values."
+      ]
+    ],
+    "focus": [
+      "用 Figure 1 shows 指向圖中可見的內容，再用過去時報告已量得的差異。",
+      "Use “Figure 1 shows” to direct attention to visible evidence. Report measured differences in the past tense."
+    ],
+    "before": "The chart shows good performance.",
+    "after": "Figure 1 shows absolute forecast errors in kWh. Method B had a smaller error on three of the four test days.",
+    "why": [
+      "修訂句交代量度和勝出次數，讀者可逐日查圖。它沒有解釋尚未測試的原因。",
+      "The revision identifies the measure and the win count. Readers can check each day without being asked to accept an untested explanation."
+    ],
+    "task": [
+      "教學 V1 第 17–20 天的絕對誤差為甲 2、4、1、5，乙 1、2、3、2，單位為千瓦時。繪配對點圖，寫圖說和兩句結果。再為自己的主圖寫一段。",
+      "In classroom V1, absolute errors on days 17–20 are A (2, 4, 1, 5) and B (1, 2, 3, 2) in kWh. Draw paired dots. Write a caption and two results sentences, then draft a paragraph for your main figure."
+    ],
+    "hint": [
+      "先算兩法的平均，再找出一個與平均排序不同的日子。",
+      "Compute the two means and locate one day that reverses their ranking."
+    ],
+    "model": "Figure 1. Daily absolute errors in kWh on simulated days 17–20 (V1). Lower is better. Mean absolute error was 2 kWh for B and 3 kWh for A. On day 19, B had the larger error, 3 versus 1 kWh.",
+    "checks": [
+      [
+        "圖說可獨立閱讀嗎？",
+        "Can the caption stand alone?"
+      ],
+      [
+        "平均數可重算嗎？",
+        "Can the means be checked?"
+      ],
+      [
+        "有指出反例嗎？",
+        "Is the exception visible?"
+      ]
+    ]
+  },
+  {
+    "id": "R19",
+    "title": [
+      "引言與相關研究",
+      "Write the introduction and related work"
+    ],
+    "aim": [
+      "把讀者關心的問題、已有方法、研究缺口和實際完成的貢獻連成一條論證。",
+      "Connect the reader’s problem, existing methods, an evidence gap and the contribution actually delivered."
+    ],
+    "read": [
+      "讀 Glasman-Deal 第 1 單元、Belcher 第 5、6、10 週和 Zeng 等的引言。標出問題、基準和貢獻。",
+      "Read Glasman-Deal, Unit 1, Belcher, Weeks 5, 6 and 10 and the introduction in Zeng et al. Mark the problem, baseline and contribution."
+    ],
+    "ideas": [
+      [
+        "從需要作出的判斷開始。例如管理者要知道哪種預測適合某一時段。交代誤差如何影響這個決定，比籠統地說研究很重要更有用。",
+        "Begin with a judgement someone must make. A manager may need a forecast for a particular horizon. Explain how errors affect that decision instead of merely declaring the topic important."
+      ],
+      [
+        "按問題整理最接近的研究，把每項轉述連回原文的條件和表格。若原文比較多步預測，就不能把數值當作本地單步預測的結果。",
+        "Group the closest studies by question. Trace paraphrases to the original conditions and tables. A multi-step comparison cannot supply a result for a local one-step forecast."
+      ],
+      [
+        "將每項貢獻連到 R16 或既有的證據紀錄。若只完成一個場景，就把貢獻寫成該場景的對照，另列未完成的延伸。",
+        "Connect each contribution to R16 or your existing evidence record. If you studied one setting, present that comparison as your contribution and separate any work still planned."
+      ]
+    ],
+    "focus": [
+      "用 reported 引述某篇文章，用 remains unclear 指出有限範圍內的未知，再用 we compare 說明本文的工作。",
+      "Use reported for a specific source, “remains unclear” for a bounded uncertainty and “we compare” for this paper’s work."
+    ],
+    "before": "Previous research has failed to solve forecasting.",
+    "after": "Zeng et al. (2023, Table 2) reported different method rankings across datasets. The ranking for our local series remains unclear.",
+    "why": [
+      "修訂句把一項有出處的觀察和一個本地問題分開，沒有否定整個研究領域。",
+      "The revision separates a documented observation from a local question and avoids dismissing an entire field."
+    ],
+    "task": [
+      "以 R18 模擬用電例子為題。Zeng 等表 2 有 96 步比較，V1 則只有四個單步測試日。寫出引用、研究範圍和貢獻，再為自己的研究補引言與書目。",
+      "Use the R18 simulation. Table 2 in Zeng et al. includes 96-step comparisons. V1 has four one-step test days. Draft a citation, scope and contribution, then prepare your introduction and references."
+    ],
+    "hint": [
+      "先交代兩個預測長度的分別。只聲稱這次實際比較過的內容。",
+      "Explain the different horizons. Claim only the comparison you made."
+    ],
+    "model": "Zeng et al. (2023, Table 2) report 96-step forecasts for Electricity. Our classroom question concerns next-day demand. We compare two methods on four simulated test days and identify the day on which the average ranking reverses.",
+    "checks": [
+      [
+        "引文支持原句嗎？",
+        "Does the source support the sentence?"
+      ],
+      [
+        "缺口的範圍清楚嗎？",
+        "Is the gap bounded?"
+      ],
+      [
+        "貢獻有證據可查嗎？",
+        "Can the contribution be verified?"
+      ]
+    ]
+  },
+  {
+    "id": "R20",
+    "title": [
+      "由討論到完整初稿",
+      "Complete the first draft"
+    ],
+    "aim": [
+      "寫出討論和結論，再核對標題、摘要、關鍵詞及全文，讓每句核心判斷都有證據。",
+      "Write the discussion and conclusion, then audit the title, abstract, keywords and full text for support."
+    ],
+    "read": [
+      "讀 Glasman-Deal 第 4–5 單元及 Belcher 第 3、9–11 週。用自己的結果段作為討論起點。",
+      "Read Glasman-Deal, Units 4–5 and Belcher, Weeks 3 and 9–11. Start the discussion from your own results."
+    ],
+    "ideas": [
+      [
+        "討論要解釋結果如何回答問題、與前人研究是否相符，以及哪些原因仍待測試。若預測時間長度不同，先說明差異再討論可比性。",
+        "Explain how the result answers the question, where it fits earlier work and which explanations need testing. If horizons differ, state that difference before comparing outcomes."
+      ],
+      [
+        "結論回到研究能支持的最小判斷，再提出一個可驗證的延伸。例如四天平均較低，仍須在其他時段測試，才知道季節轉變時是否維持優勢。",
+        "Return to the narrowest supported conclusion and propose a testable extension. A lower four-day mean warrants checks in other periods before drawing conclusions about seasonal changes."
+      ],
+      [
+        "初稿齊備後寫標題、摘要和關鍵詞。逐句標出摘要所指的正文段落，反向檢查題名有沒有超出研究對象，刪去重複的背景。",
+        "Once the draft is complete, write the title, abstract and keywords. Match each abstract sentence to a passage in the paper. Check the title against the study population and remove repeated background."
+      ]
+    ],
+    "focus": [
+      "用 may reflect 引出可能原因，用 further tests are needed 說明下一項核對。觀察到的數值則直接報告。",
+      "Use “may reflect” for a possible explanation and “further tests are needed” for the next check. Report observed numbers directly."
+    ],
+    "before": "Our model will save energy in every school.",
+    "after": "Method B had lower mean error on four simulated days. Its effect on actual energy use remains unknown.",
+    "why": [
+      "預測誤差和節省用電是不同結果。修訂句保留已核對的數據，沒有作出未量度的承諾。",
+      "Forecast error and energy savings are different outcomes. The revision keeps the verified finding and avoids promising an unmeasured benefit."
+    ],
+    "task": [
+      "教學 V1 的四天模擬測試中，甲、乙的 MAE 是 3 和 2 千瓦時，乙有一天較差。寫題名、短摘要和關鍵詞。把自己的討論、結論和其餘章節整合成初稿。",
+      "In four simulated V1 test days, A and B had MAE of 3 and 2 kWh. B lost on one day. Draft a title, short abstract and keywords. Assemble your own discussion, conclusion and other sections into a first draft."
+    ],
+    "hint": [
+      "摘要要能回答比較甚麼、用甚麼資料、發現甚麼和仍欠甚麼。",
+      "Cover the comparison, data, finding and outstanding question in the abstract."
+    ],
+    "model": "Next-day electricity forecasts on four simulated days. We compared two methods on V1. MAE was 3 kWh for A and 2 kWh for B. B lost on one day. Wider testing is needed. Keywords include forecasting, simulation and absolute error.",
+    "checks": [
+      [
+        "摘要數字對得上正文嗎？",
+        "Do abstract values match the text?"
+      ],
+      [
+        "有分清發現和解釋嗎？",
+        "Are findings and explanations distinct?"
+      ],
+      [
+        "全文有回答原問題嗎？",
+        "Does the paper answer its question?"
+      ]
+    ]
+  },
+  {
+    "id": "R21",
+    "title": [
+      "選擇合適的會議或期刊",
+      "Choose a conference or journal"
+    ],
+    "aim": [
+      "根據研究問題、目標讀者和證據深度，比較一個會議與一份期刊的適合程度。",
+      "Compare a conference and a journal by research question, readership and depth of evidence."
+    ],
+    "read": [
+      "讀 Belcher 第 4 週，對照 Zeng 等的 AAAI 2023 會議紀錄與 Bravata 等在 Ecology and Evolution 的期刊紀錄。",
+      "Read Belcher, Week 4. Compare the AAAI 2023 record for Zeng et al. with the Ecology and Evolution record for Bravata et al."
+    ],
+    "ideas": [
+      [
+        "先寫一句話指明誰能利用你的發現。若重點是測試資料分法，讀者可能關注模型評估。若重點是魚類調查，讀者還需要了解採樣過程。",
+        "Name someone who could use the finding. A study on data splitting may interest readers evaluating models. A fish survey also needs to explain the sampling process to field researchers."
+      ],
+      [
+        "對照候選刊物和會議近年的同類論文。檢查它們提出的問題、證據類型和篇幅安排。曾經刊出相近題目的紀錄只是一項參考。",
+        "Read recent papers in each candidate venue. Compare their questions, evidence and use of space. A related publication is one clue to fit, not a guarantee of acceptance."
+      ],
+      [
+        "另開一欄記錄當屆正式徵稿或作者指引、類別、頁數、匿名、附件、費用及查閱日期。未核對的項目留待確認，切勿沿用舊稿的要求。",
+        "Record the current official call or author guide, track, length, anonymity, supplements, fees and access date. Leave unverified fields open. An older paper cannot establish current rules."
+      ]
+    ],
+    "focus": [
+      "用 may suit 指出可能適合的原因，再用 subject to 標示仍待核對的條件。",
+      "Use “may suit” for a reasoned possibility and “subject to” for a condition still to be checked."
+    ],
+    "before": "This famous conference will accept our paper.",
+    "after": "The methods track may suit our evaluation study, subject to checking the current call and space for validation details.",
+    "why": [
+      "修訂句用研究內容支持選擇，亦指出需要查閱哪份指引，沒有預測審稿結果。",
+      "The revision bases the choice on content and identifies a check without predicting a review outcome."
+    ],
+    "task": [
+      "假設會議甲讀者重視新評估方法，期刊乙讀者重視野外量度。研究用現有方法核對三個野外地點。寫暫選理由，再為自己的兩個真實候選項查官方指引。",
+      "Conference A values new methods. Journal B focuses on field measurement. Pick one for a study testing an established method at three field sites. Then check official guides for your two real candidates."
+    ],
+    "hint": [
+      "指出主要貢獻在哪裏。把「讀者適合」和「符合投稿規則」分開判斷。",
+      "Locate the contribution. Assess reader fit separately from submission eligibility."
+    ],
+    "model": "Journal B may suit this field comparison because its readers need evidence from multiple sites. The method itself is established. We still need to check the article type and current author instructions.",
+    "checks": [
+      [
+        "有說明讀者需要嗎？",
+        "What does the reader need?"
+      ],
+      [
+        "有比較兩個選項嗎？",
+        "Are both options considered?"
+      ],
+      [
+        "指引來源和日期齊全嗎？",
+        "Are the guide and access date recorded?"
+      ]
+    ]
+  },
+  {
+    "id": "R22",
+    "title": [
+      "整理投稿稿件和附件",
+      "Prepare files for submission"
+    ],
+    "aim": [
+      "把教學稿轉為目標格式，核對引用、作者資料及附件，按實際要求準備投稿信。",
+      "Adapt a teaching draft to a target format. Check citations, authorship information and files. Prepare a cover letter if requested."
+    ],
+    "read": [
+      "讀 Belcher 第 12 週及 R21 選定的官方作者指引。把每項需要核對的內容連到相應條文。",
+      "Read Belcher, Week 12 and the official author guide selected in R21. Link each check to its instruction."
+    ],
+    "ideas": [
+      [
+        "先保留完整原稿和來源，再用 Word 或 LaTeX 另存投稿版。轉換版面後逐一檢查公式、圖號、表格、引用和頁數，打開輸出的 PDF 看實際效果。",
+        "Keep the full draft and sources. Make a separate submission copy in Word or LaTeX. After reformatting, check equations, numbering, tables, citations and length in the exported PDF."
+      ],
+      [
+        "依官方指引逐項查作者貢獻、資料使用權、研究倫理及適用的工具披露。若要求匿名，還要檢查檔名、致謝、文件屬性和補充材料。",
+        "Check contributions, data permissions, research ethics and applicable tool disclosures against the official guide. If anonymity is required, inspect filenames, acknowledgements, document properties and supplements."
+      ],
+      [
+        "若須投稿信，指出文章題名、問題和讀者價值。對作者同意、倫理審批和資料共享的聲明要有真實依據，未確認就記入待辦清單。",
+        "If a cover letter is needed, identify the title, problem and value to readers. Claims about author approval, ethics clearance and data sharing need evidence. Track any missing confirmation."
+      ]
+    ],
+    "focus": [
+      "用 We submit 只限真正投稿的信件。課堂演練標明 Draft，待確認的聲明用 pending 記錄。",
+      "Reserve “We submit” for an actual submission. Label classroom practice as a draft and mark unconfirmed declarations as pending."
+    ],
+    "before": "All files and approvals are ready.",
+    "after": "The PDF passed the citation check. Author approval of the revised appendix is still pending.",
+    "why": [
+      "修訂句分開已通過的檢查和有待作者確認的事項，避免把準備工作寫成已完成投稿。",
+      "The revision separates a completed check from an outstanding author decision. It does not imply that submission has occurred."
+    ],
+    "task": [
+      "模擬指引要求匿名 PDF、一頁附件和短投稿信。草稿檔名含校名，附件兩頁，作者確認未齊。寫英文修改清單，再以真實指引檢查自己保存的文件，不要傳送。",
+      "A mock call asks for an anonymous PDF, a one-page appendix and a cover letter. The filename names the school, the appendix has two pages and approval is pending. List fixes, then audit your own files locally."
+    ],
+    "hint": [
+      "列出要修改的檔案、應重查的內容和仍未取得的確認。",
+      "Identify the files to change, checks to repeat and approval still needed."
+    ],
+    "model": "Rename the PDF and inspect its contents and metadata for identifying details. Reduce the appendix to one page and recheck citations. Draft the cover letter. Hold submission until all authors confirm the revised files.",
+    "checks": [
+      [
+        "查核依據是當期指引嗎？",
+        "Did you use current instructions?"
+      ],
+      [
+        "重新開啟 PDF 看過嗎？",
+        "Was the exported PDF reopened?"
+      ],
+      [
+        "待確認事項有列出嗎？",
+        "Are pending confirmations listed?"
+      ]
+    ]
+  },
+  {
+    "id": "R23",
+    "title": [
+      "模擬審稿與逐點回覆",
+      "Practise review and response"
+    ],
+    "aim": [
+      "分清審稿人的疑問和建議，逐點回答，提供證據、修改位置或保留原文的理由。",
+      "Separate a reviewer’s concern from a proposed remedy. Respond with evidence, a revision location or a reason to retain the text."
+    ],
+    "read": [
+      "讀 Belcher 的 Week X 第 380、385 頁，交換 R20 初稿。把課堂評語清楚標為模擬審稿。",
+      "Read Belcher, Week X, pages 380 and 385. Exchange R20 drafts and clearly label the comments as a simulated review."
+    ],
+    "ideas": [
+      [
+        "先按影響排序。若評語同時質疑資料分區和圖例顏色，先核對分區是否令結果失效，再處理圖例。列出每點要求及負責核對的人。",
+        "Prioritise comments by impact. If a reviewer questions the data split and a legend colour, first check whether the split invalidates the results. List each concern and who will investigate."
+      ],
+      [
+        "每點回覆先直接回答，然後提供證據、改動和位置。若建議超過資料能力，說明原因並縮窄聲稱。未完成的實驗要明確列為計劃。",
+        "Answer directly, then give evidence, the change and its location. If the data cannot support a suggested analysis, explain why and narrow the claim. Identify unperformed experiments as plans."
+      ],
+      [
+        "會議若只有簡短答辯，就按指定字數集中回應關鍵證據。期刊若要求修回，便列明原評語、回應和新稿位置。兩種做法均以實際指引為準。",
+        "For a short conference response, prioritise central evidence within the stated limit. If a journal requests a revision, connect each comment to a reply and a location in the revised text. Follow the actual instructions."
+      ]
+    ],
+    "focus": [
+      "用 We agree that 交代接受的理由，或用 We retained ... because 解釋保留原做法。再指出實際改動。",
+      "Use “We agree that” to explain agreement or “We retained ... because” to justify a choice. Then identify the actual change."
+    ],
+    "before": "Thank you. We fixed everything.",
+    "after": "We clarified the split in Methods, paragraph 2. All images of each fish stayed in one partition. This change explains the existing procedure.",
+    "why": [
+      "修訂句指向具體位置，說明改的是文字，亦回答了同一個體有否跨組的疑問。",
+      "The revision locates the edit and explains that it concerns wording. It answers whether the same individual crossed partitions."
+    ],
+    "task": [
+      "模擬評語問四個測試日能否代表全年。假設你已在討論第 3 段收窄結論，沒有全年資料。寫逐點回覆，再核對 R20 初稿中一項真實疑問。",
+      "A mock reviewer asks whether four test days represent a year. Suppose you narrowed the claim in Discussion, paragraph 3 and have no annual data. Draft a reply. Check one actual concern in your R20 draft."
+    ],
+    "hint": [
+      "先回答能否推廣，列出已做的修改及仍未執行的測試。",
+      "Address generalisation first. Name the completed edit and the test still to be done."
+    ],
+    "model": "Four test days cannot establish annual performance. We restricted the claim to those days in Discussion, paragraph 3. Testing seasonal variation would require further data, which we have not collected.",
+    "checks": [
+      [
+        "有直接回應疑問嗎？",
+        "Does the reply answer the concern?"
+      ],
+      [
+        "能找到改動位置嗎？",
+        "Can the edit be located?"
+      ],
+      [
+        "已做和擬做分清了嗎？",
+        "Are completed and planned tasks distinct?"
+      ]
+    ]
+  },
+  {
+    "id": "R24",
+    "title": [
+      "定稿、核對與投稿判斷",
+      "Audit the final paper and decide what follows"
+    ],
+    "aim": [
+      "完成英文研究論文和修訂紀錄，另按研究貢獻、證據和讀者需要評估投稿潛力。",
+      "Complete the English research paper and revision record. Separately assess publication potential by contribution, evidence and audience."
+    ],
+    "read": [
+      "對讀 Belcher 的 Week X、R16 或已有證據表與 R23 回覆。選一項修改，追查它影響的全部段落。",
+      "Compare Belcher, Week X, your R16 or existing evidence record and your R23 response. Trace one change through all affected sections."
+    ],
+    "ideas": [
+      [
+        "保留送評版和定稿。若更新了一個數字，就由原始列重算，依次核對圖表、正文、摘要、結論和回覆信。不要只改被圈出的那一句。",
+        "Preserve both the reviewed and final versions. Recalculate a changed value from its source rows and check figures, text, abstract, conclusion and response letter. Follow the change beyond the marked sentence."
+      ],
+      [
+        "另一位讀者可由一項主張追到數據、程式或證明。附上可分享的來源和操作說明，列明仍未核實的部分。即使沒有改善，也要交代測試範圍。",
+        "A second reader should be able to trace a claim to data, code or proof. Provide shareable sources, instructions and any outstanding checks. Report the tested scope even when a change offers no improvement."
+      ],
+      [
+        "課程評核看研究是否真正完成、論證是否可靠。另問發現為目標讀者增加甚麼知識、還欠哪些測試。具投稿潛力的作品再與老師討論。",
+        "Course assessment considers completed research and sound reasoning. Separately ask what readers would learn and which tests remain. Discuss promising submissions with the teacher."
+      ]
+    ],
+    "focus": [
+      "用 We found 陳述完成的研究，用 We recommend 或 We plan to 區分下一步決定和未做的研究。",
+      "Use “We found” for completed research. Distinguish a recommendation from future work with “We recommend” or “We plan to”."
+    ],
+    "before": "We proved the improvement and are ready to publish.",
+    "after": "We found no reduction in MAE on the reserved cases. We recommend checking whether this result extends to other periods before pursuing publication.",
+    "why": [
+      "修訂句保留未改善的結果和適用範圍，並指出投稿前最有價值的下一項核對。",
+      "The revision says where the new method failed to improve on the baseline. It identifies the next useful check before pursuing publication."
+    ],
+    "task": [
+      "教學稿原報甲 3、乙 2 千瓦時，複核後兩者 MAE 均為 3。列出要改的位置和投稿建議。正式交完整英文論文、研究紀錄和修訂說明，另列投稿判斷。",
+      "A mock draft gave A and B MAE of 3 and 2 kWh. A check puts both at 3. List edits and advise on submission. Hand in your English paper, research record and revision notes with a separate publication recommendation."
+    ],
+    "hint": [
+      "先刪去未獲支持的優勢聲稱，再分清本次平手和普遍等效。",
+      "Remove the unsupported advantage. Distinguish a tie here from general equivalence."
+    ],
+    "model": "Both methods had MAE of 3 kWh on the checked cases. Update the figures, results, abstract, conclusion and response letter. This tie does not establish equivalence. Review additional periods before making a publication decision.",
+    "checks": [
+      [
+        "改動已傳到所有位置嗎？",
+        "Did each change reach every section?"
+      ],
+      [
+        "限制和未解問題清楚嗎？",
+        "Are limits and open issues clear?"
+      ],
+      [
+        "完成課程和投稿分開嗎？",
+        "Is publication judged separately?"
+      ]
+    ]
+  }
+]

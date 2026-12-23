@@ -1,0 +1,1490 @@
+[
+  {
+    "id": "C01",
+    "title": [
+      "誰要作決定？",
+      "Who makes the decision?"
+    ],
+    "aim": [
+      "寫一句英文問題，指出誰可以選擇方案，以及誰在乎哪個結果。",
+      "Write one question naming the decision maker, the options and the outcome that matters."
+    ],
+    "read": [
+      "建模 1.1 午膳排隊、教材庫 W1。找出有權改變安排的人。",
+      "Read Foundations 1.1 on lunch queues and W1 in the library. Identify who can change the arrangement."
+    ],
+    "ideas": [
+      [
+        "十二位同學同時到達飯堂。校長可安排一條隊或兩條隊。同學關心的是何時取到飯。先分清作決定的人和受影響的人。",
+        "Twelve pupils arrive at lunch together. The principal can choose one queue or two. Pupils care about when they get their meals. Identify both the decision maker and the people affected."
+      ],
+      [
+        "把十二枚棋子分排兩行，每行只剩六枚。若仍然每分鐘派一份飯，最後一位同學仍要到第十二分鐘結束時才取到飯。",
+        "Split twelve counters into two equal lines. Each line now has six counters. If one meal is served at the end of each minute, the last pupil still gets lunch at minute twelve."
+      ],
+      [
+        "用讀者看得見的量代替「更好」。若目標是讓所有人及早取飯，就記下最後一份飯派出的時間，並在兩個方案下量度同一件事。",
+        "Replace “better” with a measure the reader can observe. To get everyone served sooner, record when the last meal is handed out. Use that same measure for both arrangements."
+      ]
+    ],
+    "focus": [
+      "用 Should 加決策者和原形動詞提出選擇。用 to 加動詞指出目的。",
+      "Use should with a subject and a base verb to pose a choice. Use to plus a verb to state the purpose."
+    ],
+    "before": "How can lunch be better?",
+    "after": "Should the principal use one queue or two to reduce the time until the last pupil gets lunch?",
+    "why": [
+      "第二句交代誰能改動安排、可選方案和計時終點，讀者可以據此設計比較。",
+      "The revision gives the reader two arrangements to compare, the person who can choose and the event that stops the clock."
+    ],
+    "task": [
+      "校工可開一個或兩個領書櫃枱。學生希望縮短每人的平均輪候時間。寫一句英文問題，讓校工知道要比較甚麼。",
+      "A caretaker can open one or two book collection desks. Pupils want a shorter average wait. Write one English question that tells the caretaker what to compare."
+    ],
+    "hint": [
+      "用 Should the caretaker open 起句，最後指出要縮短哪一個時間。",
+      "Begin with “Should the caretaker open” and end with the time measure."
+    ],
+    "model": "Should the caretaker open one book collection desk or two to reduce the average time pupils wait?",
+    "checks": [
+      [
+        "誰能選擇？",
+        "Who makes the choice?"
+      ],
+      [
+        "兩個選項都看得見嗎？",
+        "Are both options clear?"
+      ],
+      [
+        "寫的是平均輪候時間嗎？",
+        "Is the measure the average wait?"
+      ]
+    ]
+  },
+  {
+    "id": "C02",
+    "title": [
+      "數量、單位與倍數",
+      "Quantities, units and scale"
+    ],
+    "aim": [
+      "寫出原值、新值和倍數，說清楚改變的是長度還是面積。",
+      "State the original value, new value and scale factor. Specify whether length or area changes."
+    ],
+    "read": [
+      "建模 2.1 展板，Glasman-Deal §3.2.3。圈出數字所描述的量。",
+      "Read Foundations 2.1 on display boards and Glasman-Deal §3.2.3. Circle the quantity attached to each number."
+    ],
+    "ideas": [
+      [
+        "在方格紙上畫一塊長 3 cm、闊 2 cm 的小展板。每格佔一平方厘米。數出六格，便可解釋為何面積的單位要寫 cm²。",
+        "Draw a board 3 cm long and 2 cm wide on squared paper. Each square covers one square centimetre. Count six squares to explain the area unit cm²."
+      ],
+      [
+        "把長和闊都加倍，得到一塊 6 cm 乘 4 cm 的展板。面積由 6 cm² 變成 24 cm²。把 24 除以原值 6，才得到面積的倍數。",
+        "Double both dimensions to get a board measuring 6 cm by 4 cm. The area rises from 6 cm² to 24 cm². Divide 24 by the original area of 6 to find the area factor."
+      ],
+      [
+        "若每平方厘米的顏料用量固定，總用量才跟面積同倍增加。要估算邊框用料，便要比較周界，不能直接套用面積倍數。",
+        "Paint use scales with area if coverage stays constant. For the trim around the board, compare perimeters. The area factor would give the wrong estimate."
+      ]
+    ],
+    "focus": [
+      "from A to B 表示兩個端點，by 表示增量。one square centimetre 用單數，多於一便用複數。",
+      "Use from A to B for endpoints and by for the increase. Write one square centimetre but six square centimetres."
+    ],
+    "before": "The board got four times bigger.",
+    "after": "Both side lengths doubled. The area rose from 6 cm² to 24 cm², four times its original value.",
+    "why": [
+      "「變大」沒有指定量。第二句給出面積的兩個端點，讀者可以自行核對倍數。",
+      "“Bigger” leaves the measure open. The two area values let the reader check the factor."
+    ],
+    "task": [
+      "練習展板由 2 cm 乘 4 cm 放大至 6 cm 乘 12 cm。用兩句英文比較邊長和面積，並寫出面積增加了多少。",
+      "A practice board grows from 2 cm by 4 cm to 6 cm by 12 cm. Compare the side lengths and areas in two English sentences. Include the area increase."
+    ],
+    "hint": [
+      "先分別求兩塊展板的面積，再分清相減與相除回答的問題。",
+      "Find the two areas first. What does subtraction tell you? What does division tell you?"
+    ],
+    "model": "Each side tripled in length. The area rose from 8 cm² to 72 cm², an increase of 64 cm² that brought the area to nine times its original value.",
+    "checks": [
+      [
+        "寫清楚兩個面積嗎？",
+        "Are both areas given?"
+      ],
+      [
+        "長度和面積的單位正確嗎？",
+        "Are length and area units correct?"
+      ],
+      [
+        "有區分增量和倍數嗎？",
+        "Are the increase and the factor distinct?"
+      ]
+    ]
+  },
+  {
+    "id": "C03",
+    "title": [
+      "假設須經得起反例",
+      "Testing an assumption"
+    ],
+    "aim": [
+      "找出一個令預測失效的情境，改寫成有明確條件的英文句子。",
+      "Find a case that breaks a prediction and state the conditions under which the prediction holds."
+    ],
+    "read": [
+      "建模 1.3 借書，HiMCM 2023 第 14632 隊 §2.2。找出一項影響結果的假設。",
+      "Read Foundations 1.3 and HiMCM 2023 team 14632, §2.2. Pick an assumption that affects the outcome."
+    ],
+    "ideas": [
+      [
+        "借書櫃枱每分鐘最多處理四本書。十二人各借一本，三分鐘的上限剛好是十二本。上限只說明能力，沒有保證每分鐘都有人到達。",
+        "The desk can handle at most four books per minute. Twelve one-book loans fill its three-minute capacity. That limit tells us nothing about when the borrowers arrive."
+      ],
+      [
+        "試把十二人全部安排在第三分鐘開始時到達。前兩分鐘櫃枱空置，第三分鐘最多借出四本，至少八人仍在等。",
+        "Let all twelve arrive at the start of minute three. The desk sits idle for two minutes. It can issue at most four books in the last minute, leaving at least eight people waiting."
+      ],
+      [
+        "把「全部在開始時等候」和「每分鐘實際完成四次借書」寫進預測。再用三組各四人依次到達，檢查首個條件是否必須。",
+        "State that everyone is waiting at the start and four loans are completed each minute. Then consider three groups of four arriving a minute apart. Is the first condition necessary?"
+      ]
+    ],
+    "focus": [
+      "用 if 或 provided that 引出充分條件。只有證明條件不可缺少時才用 only if。",
+      "Introduce a sufficient condition with if or provided that. Reserve only if for a condition you can show is necessary."
+    ],
+    "before": "Twelve pupils will finish in three minutes.",
+    "after": "All twelve pupils can finish within three minutes if they are waiting at the start and the desk completes four loans each minute.",
+    "why": [
+      "修訂稿明確說出到達時間和實際服務量，排除了所有人遲到的反例。",
+      "The revision specifies arrival time and actual throughput, excluding the late-arrival counterexample."
+    ],
+    "task": [
+      "模擬派票站每分鐘最多派三張票。有人說兩分鐘內一定派完六張。以每人一張為準，寫一個反例及一個可行條件。",
+      "A simulated desk can issue at most three tickets per minute. Someone claims all six tickets will be issued in two minutes. Assuming one per person, give a counterexample and a sufficient condition."
+    ],
+    "hint": [
+      "把六人都推遲到第二分鐘才到達，再考慮甚麼安排可用盡容量。",
+      "Move all six arrivals to minute two, then consider how to use all available capacity."
+    ],
+    "model": "If all six people arrive at the start of minute two, at most three receive tickets by the deadline. All six can receive tickets in time provided that they queue before service begins and the desk issues three tickets each minute.",
+    "checks": [
+      [
+        "反例符合原有上限嗎？",
+        "Does the example respect the capacity limit?"
+      ],
+      [
+        "有說明截止時間前可完成多少嗎？",
+        "Is the number served by the deadline clear?"
+      ],
+      [
+        "改寫後排除了反例嗎？",
+        "Does the new condition exclude that example?"
+      ]
+    ]
+  },
+  {
+    "id": "C04",
+    "title": [
+      "把數字寫成一段論證",
+      "Building a paragraph from evidence"
+    ],
+    "aim": [
+      "用判斷、數字和理由組成一段英文，並指明讀者可核對的資料。",
+      "Build an English paragraph with a claim, numerical evidence and a reason. Tell the reader where to check it."
+    ],
+    "read": [
+      "建模 3.3 誤差圖、教材庫 W4、Glasman-Deal §1.2.2。留意句子如何轉折。",
+      "Read Foundations 3.3 on errors, W4 and Glasman-Deal §1.2.2. Notice how writers signal a change in direction."
+    ],
+    "ideas": [
+      [
+        "課堂模擬借書紀錄中，四天都預測借出十本，觀察值依次為八、十二、九、十一本。在每列用觀察值減預測值。",
+        "In the classroom simulation, the forecast is ten loans a day. The four observed counts are eight, twelve, nine and eleven. In each row, subtract the forecast from the observation."
+      ],
+      [
+        "四個帶正負號的誤差是 −2、2、−1、1 本，平均為零。若要交代每日偏差的大小，先取絕對值，平均便是 1.5 本。",
+        "The signed errors are −2, 2, −1 and 1 loans, averaging zero. For the size of a typical daily miss, take absolute values first. Their mean is 1.5 loans."
+      ],
+      [
+        "首句寫出每日預測有誤，再引用首兩天的相反誤差。末句解釋正負抵消的原因，讓讀者知道為何還要看絕對誤差。",
+        "Open with the daily misses. Cite the opposite errors on days one and two. Explain the cancellation so the reader sees why absolute errors matter."
+      ]
+    ],
+    "focus": [
+      "用 although 連接表面矛盾的事實。用 these errors 指向已列出的數字，避免含糊的 it。",
+      "Use although to connect apparently conflicting facts. Use these errors to refer to the listed values instead of an unclear it."
+    ],
+    "before": "The model is perfect because the mean error is zero.",
+    "after": "Although the mean signed error is zero, the forecast misses on all four days. The errors on days one and two cancel, as do those on days three and four.",
+    "why": [
+      "把整體平均和每日表現分開，讀者可按日查表，找出原句的推論漏洞。",
+      "Separating the average from daily performance lets the reader check each day and locate the flaw in the original claim."
+    ],
+    "task": [
+      "模擬表 A 中，三天的預測量都是 20 本，觀察量是 17、20、23 本。用英文寫短段落指出有多少天預測正確，並解釋平均帶符號誤差。",
+      "In simulated Table A, the forecast is 20 loans each day and observations are 17, 20 and 23. Write a paragraph reporting how many forecasts are exact and explaining the mean signed error."
+    ],
+    "hint": [
+      "先找出哪一天剛好借出 20 本。其餘兩天的誤差方向相同嗎？",
+      "Identify the day with exactly 20 loans. Do the other errors point in the same direction?"
+    ],
+    "model": "Table A shows an exact forecast only on day two. The signed errors on days one and three are −3 and 3 loans. These errors cancel, so the mean signed error is zero despite two daily misses.",
+    "checks": [
+      [
+        "首句有一個可核對的判斷嗎？",
+        "Is the opening claim testable?"
+      ],
+      [
+        "提到表號和指定日期嗎？",
+        "Are the table and days identified?"
+      ],
+      [
+        "解釋了平均值為何是零嗎？",
+        "Is the zero mean explained?"
+      ]
+    ]
+  },
+  {
+    "id": "C05",
+    "title": [
+      "把賽題拆成可回答的小問",
+      "Turning a brief into questions"
+    ],
+    "aim": [
+      "把每個任務配上讀者、答案形式和論文位置，找出容易遺漏的要求。",
+      "Match each task to its reader, expected answer and location in the paper. Check for missing requirements."
+    ],
+    "read": [
+      "比較 HiMCM 2023 第 14632 隊 §1.2 與首頁摘要，配合教材庫 W1，找出兩項任務。",
+      "Compare §1.2 with the summary of HiMCM 2023 team 14632. Use W1 to locate both tasks."
+    ],
+    "ideas": [
+      [
+        "蒲公英範文有兩個不同目的。第一項追蹤一株蒲公英在一公頃土地上一年內的擴散，第二項要評估外來物種對新環境的影響。",
+        "The dandelion paper has two aims. One tracks the spread of a single dandelion across one hectare over a year. The other assesses the impact of an introduced species in a new environment."
+      ],
+      [
+        "把任務動詞圈起來。預測擴散要有時間和範圍，評估影響要有可解釋的準則。即使畫了很好的擴散圖，也要另行說明如何判斷影響。",
+        "Circle the task verbs. Forecasting spread requires a time span and an area. Assessing impact requires an interpretable criterion. Even an excellent spread map needs a separate explanation of how impact is judged."
+      ],
+      [
+        "每項任務寫成一行，列明誰要答案、要決定甚麼、哪種證據足夠，以及到哪節找。完稿後沿表格由問題追到摘要中的答案。",
+        "Give each task a row with a reader, a decision, the evidence needed and a section to visit. Once the paper is complete, trace each question to its answer in the summary."
+      ]
+    ],
+    "focus": [
+      "用 How many 引出數量問題，用 Which 或 How should 引出選擇或評估準則。",
+      "Use how many for a quantity. Use which or how should for a choice or an assessment criterion."
+    ],
+    "before": "We study plants.",
+    "after": "How far will the plants spread in one year? Which measures should the park manager use to assess their impact?",
+    "why": [
+      "改寫將擴散範圍和影響準則分開，後者還交代了使用準則的人。",
+      "The revision separates the extent of spread from the choice of measures and names the person using them."
+    ],
+    "task": [
+      "模擬校長委託你預測未來五個上課日每天的午飯需求，再建議每天訂多少份以減少剩飯。寫兩行英文任務對照，列讀者、小問、證據及章節。",
+      "A mock brief asks you to forecast daily lunch demand for the next five school days and advise the principal on orders to reduce leftovers. Write two rows giving reader, question, evidence and section."
+    ],
+    "hint": [
+      "預測表回答第一問。讀者要比較訂購方案，還缺哪一項數據？",
+      "A forecast table answers the first question. What else would the reader need to compare orders?"
+    ],
+    "model": "Principal — How many meals will pupils request each day? Daily forecast table in Section 2. Principal — How many should we order each day? Estimated leftovers under alternative orders in Section 3.",
+    "checks": [
+      [
+        "兩個動詞都有對應問題嗎？",
+        "Does each verb have a question?"
+      ],
+      [
+        "證據能回答對應問題嗎？",
+        "Does the evidence answer that question?"
+      ],
+      [
+        "讀者可找到兩節嗎？",
+        "Can the reader locate both sections?"
+      ]
+    ]
+  },
+  {
+    "id": "C06",
+    "title": [
+      "資料從哪裏來？",
+      "Tracing data to their source"
+    ],
+    "aim": [
+      "分清原始紀錄、資料清理和自行推算，寫出可追查的來源說明。",
+      "Distinguish reported values, cleaning decisions and calculations in a traceable source note."
+    ],
+    "read": [
+      "建模 3.1 及 12.2、教材庫 W4。回看香港漁護署 2023–24 年度答覆 EEB(F)054(a) 第 121 頁。",
+      "Read Foundations 3.1 and 12.2 and W4. Check Hong Kong AFCD’s 2023–24 reply EEB(F)054(a), page 121."
+    ],
+    "ideas": [
+      [
+        "建模 12.2 引用的原表列出魚類統營處市場吞吐量。2018 年一格寫成「43 825」。保留原檔，在副本記錄欄名、年份和單位。",
+        "The table cited in Foundations 12.2 reports throughput at Fish Marketing Organization markets. Its 2018 entry reads “43 825”. Keep the original file and record the field, year and unit in a copy."
+      ],
+      [
+        "先查表格版面，確認空格用來分隔千位，才記成 43,825 噸。讓讀者分清整理數字的動作和原表報告的數量。",
+        "Check the table layout to confirm that the space groups thousands before recording 43,825 tonnes. Let the reader distinguish your formatting decision from the reported quantity."
+      ],
+      [
+        "市場交易紀錄的範圍有限。若要推算全部漁獲或海中仍有多少魚，還需其他資料。把原表的對象保留在改述句中。",
+        "Market transactions cover a limited population. Estimating the total catch or the fish remaining in the sea would require other data. Keep the population named in the original table when paraphrasing."
+      ]
+    ],
+    "focus": [
+      "用 reports 引述原表，用 we converted 或 we estimated 表示自己做過的處理。",
+      "Use reports for a source and we converted or we estimated for your own work."
+    ],
+    "before": "There were 43,825 tonnes of fish in the sea.",
+    "after": "The AFCD reply EEB(F)054(a), p. 121, reports 43,825 tonnes of throughput at Fish Marketing Organization markets in 2018.",
+    "why": [
+      "修訂保留年份和單位，並把結論限於該表可量度的市場交易。",
+      "The revision keeps the year and unit and limits the claim to market activity captured by the table."
+    ],
+    "task": [
+      "建模 3.1 的模擬計時卡 W1 有四行，分別是 0 秒、1 分鐘、空白和 120 秒。寫英文來源卡和短段，解釋換算、缺值處理及平均數。",
+      "Simulated timing card W1 in Foundations 3.1 lists 0 seconds, 1 minute, a blank and 120 seconds. Write a source note and a short paragraph explaining conversion, missing data and the mean."
+    ],
+    "hint": [
+      "區分有記錄的零與沒有記錄的空格，寫出分母。",
+      "Distinguish a recorded zero from a blank and give the denominator."
+    ],
+    "model": "Source — Foundations 3.1, simulated timing card W1, rows 1–4. We converted one minute to 60 seconds, kept the recorded zero and excluded the blank. The three recorded waits averaged 60 seconds. The wait in row 3 is unknown.",
+    "checks": [
+      [
+        "來源、位置和單位清楚嗎？",
+        "Are source, location and unit clear?"
+      ],
+      [
+        "解釋了保留零值的理由嗎？",
+        "Is the recorded zero accounted for?"
+      ],
+      [
+        "分母只包括已知值嗎？",
+        "Does the denominator count only known values?"
+      ]
+    ]
+  },
+  {
+    "id": "C07",
+    "title": [
+      "比較前先說明基準",
+      "Choosing a baseline"
+    ],
+    "aim": [
+      "寫出比較期與分母，解釋為何兩個百分比可以指向不同方向。",
+      "State the comparison period and denominator. Explain why two percentages can point in opposite directions."
+    ],
+    "read": [
+      "建模 3.2 餐盒、MCM 2023 B 第 2318300 隊首頁摘要。圈出比較的方案或時期。",
+      "Read Foundations 3.2 and the summary of MCM 2023 B team 2318300. Mark the alternatives or periods being compared."
+    ],
+    "ideas": [
+      [
+        "模擬餐盒價目表顯示去年同月 20 元、上月 24 元、本月 22 元。先固定同一款餐盒和同一貨幣，再問讀者想知道哪段時間的變化。",
+        "A simulated lunch price list shows $20 a year ago, $24 last month and $22 this month. Hold the product and currency fixed. Ask which period matters to the reader."
+      ],
+      [
+        "本月比上月便宜 2 元，以 24 元作分母，跌幅約 8.3%。本月比去年同月貴 2 元，以 20 元作分母，升幅是 10%。",
+        "The price fell by $2 from last month. Dividing by $24 gives about 8.3%. The price rose by $2 from a year ago. Dividing by $20 gives 10%."
+      ],
+      [
+        "把兩個比較分開寫，並說明哪個適合本次決策。若基準為零，相對變化無法用這個公式計算，改報帶有單位的絕對差。",
+        "Report the two comparisons separately and explain which one informs the decision. If the baseline is zero, the percentage change is undefined. Give the absolute difference with units."
+      ]
+    ],
+    "focus": [
+      "用 compared with 指出比較對象，用 per 指明每份或每人的基準，百分比變化要標明方向。",
+      "Use compared with to name the baseline and per to give a unit such as a meal or person. Give the direction of percentage changes."
+    ],
+    "before": "Lunch prices fell by 8.3%.",
+    "after": "At $22 per meal, the price fell by about 8.3% compared with last month but rose by 10% compared with the same month last year.",
+    "why": [
+      "寫出兩個比較期，便能解釋同一價格為何既可稱為加價，也可稱為減價。",
+      "Naming both periods explains how the same price can represent a rise and a fall."
+    ],
+    "task": [
+      "模擬單程車費去年同月 8 元、上月 12 元、本月 10 元。用英文寫兩項相對變化，再選一個適合解釋本月與上月開支差異的基準，假設乘車次數相同。",
+      "A simulated fare was $8 a year ago, $12 last month and $10 this month. Report both percentage changes and choose a baseline for explaining the change in monthly spending since last month. Assume equal trip counts."
+    ],
+    "hint": [
+      "每次都以較早時期的車費作分母，結果可四捨五入至小數一位。",
+      "Divide each difference by the earlier fare. Round to one decimal place if needed."
+    ],
+    "model": "At $10 per trip, the fare is about 16.7% lower than last month and 25% higher than a year ago. With trip counts fixed, the $12 fare is the relevant baseline for the change in spending since last month.",
+    "checks": [
+      [
+        "比較的是同一單位嗎？",
+        "Is the unit the same?"
+      ],
+      [
+        "兩個分母正確嗎？",
+        "Are the two denominators correct?"
+      ],
+      [
+        "有解釋選擇基準的理由嗎？",
+        "Is the baseline choice justified?"
+      ]
+    ]
+  },
+  {
+    "id": "C08",
+    "title": [
+      "寫三段短引言",
+      "A three-part introduction"
+    ],
+    "aim": [
+      "把背景、問題重述和擬用方法各寫成短段，清楚區分計劃與結果。",
+      "Draft a short paragraph each for context, the problem and the proposed approach. Separate plans from findings."
+    ],
+    "read": [
+      "HiMCM 2023 第 14632 隊 §§1.1–1.2，Glasman-Deal §§1.1–1.2。標出由背景轉到任務的位置。",
+      "Read HiMCM 2023 team 14632, §§1.1–1.2, and Glasman-Deal §§1.1–1.2. Mark the shift from background to task."
+    ],
+    "ideas": [
+      [
+        "背景只保留會改變決策的資料。以校園派飯為例，一句指出供應時間短而剩飯有成本，已足以引出訂購量的取捨。",
+        "Keep background that changes the decision. For school lunches, a short service window and the cost of leftovers are enough to motivate a choice of order size."
+      ],
+      [
+        "重述時先說明誰要作甚麼選擇，再交代時間範圍、限制和判斷準則。若只說「找出最佳方案」，讀者仍不知道要比較甚麼。",
+        "For the restatement, identify who chooses what, then give the time horizon, constraints and criterion. Simply promising the best plan leaves the reader without a comparison."
+      ],
+      [
+        "方法段把可用輸入連到答案。若只有歷史需求，先交代如何建立基準和保留資料核對。計算完成後才可以換成已驗證的結果。",
+        "Connect the available inputs to the answer. With historical demand, explain the baseline and the observations reserved for testing. Report findings only after doing the calculations."
+      ]
+    ],
+    "focus": [
+      "用現在式說明現有條件，we plan to 說明擬用方法。寫完研究再檢查動詞是否反映實際工作。",
+      "Use the present tense for current conditions and we plan to for proposed work. Revisit the verbs once the analysis is complete."
+    ],
+    "before": "We found the best order size using a powerful model.",
+    "after": "We plan to compare two order sizes using last week’s demand records and check the choice on a separate week.",
+    "why": [
+      "原句預先宣布成功。改寫交代比較對象、資料來源和核對方法，讀者知道工作進展到哪裏。",
+      "The original announces success too early. The revision identifies the comparison, data and planned check so the reader knows what remains to be done."
+    ],
+    "task": [
+      "模擬圖書館午休時段只有 15 分鐘。館長可開一個或兩個櫃枱，目標是縮短平均等候。已有十天到達和服務時間，尚未計算。寫三段短引言。",
+      "A mock library has 15 minutes at lunch. Its manager can open one or two desks to reduce mean waiting time. Ten days of arrival and service times are available. No analysis is complete. Draft three short paragraphs."
+    ],
+    "hint": [
+      "用 Background、Problem 和 Approach 檢查每段功能。方法段可把最後兩天留作核對。",
+      "Check the purpose of each paragraph against Background, Problem and Approach. Consider reserving the last two days for testing."
+    ],
+    "model": "Background — The library has a 15-minute lunch period in which to serve pupils. Problem — The manager must decide whether one or two desks would give a shorter mean wait. Approach — We plan to model arrivals and service using eight days of records and check our predictions on the remaining two days.",
+    "checks": [
+      [
+        "背景能引出決定嗎？",
+        "Does the context motivate a choice?"
+      ],
+      [
+        "時間和準則具體嗎？",
+        "Are the time limit and criterion specific?"
+      ],
+      [
+        "方法仍標為計劃嗎？",
+        "Does the method remain a proposal?"
+      ]
+    ]
+  },
+  {
+    "id": "C09",
+    "title": [
+      "符號表與限制式",
+      "Defining variables and constraints"
+    ],
+    "aim": [
+      "區分決策量、已知輸入和計算結果，寫一條單位相容的限制式。",
+      "Distinguish decisions, inputs and outputs. Write a constraint with consistent units."
+    ],
+    "read": [
+      "建模 9.1、IMMC 2025 第 2025017 隊 §2.2 和第 2025006 隊 §3.1。比較兩篇的符號說明。",
+      "Read Foundations 9.1 and compare the notation in IMMC 2025 team 2025017, §2.2, and team 2025006, §3.1."
+    ],
+    "ideas": [
+      [
+        "義賣可以選擇做多少批曲奇和蛋糕。用 x、y 表示批數，並說明能否製作半批。若只接整批訂單，兩者都是非負整數。",
+        "At a bake sale, choose the numbers of cookie and cake batches. Denote them by x and y. Say whether half batches are possible. Whole orders require nonnegative integers."
+      ],
+      [
+        "兩款食品每批都佔用焗爐一小時，焗爐只有四小時可用。把批數乘以每批工時，兩者相加便得到總工時，寫成 1x + 1y ≤ 4。",
+        "Each batch needs one oven hour. Four hours are available. Multiply the number of batches by the hours per batch and add the two terms. The time constraint is 1x + 1y ≤ 4."
+      ],
+      [
+        "若曲奇和蛋糕每批分別賺 3 元和 2 元，總盈利是 3x + 2y 元。這個值由批數決定。另列曲奇最多兩批、蛋糕最多三批。",
+        "Cookies earn $3 per batch and cakes earn $2. Total profit, 3x + 2y dollars, follows from the chosen batch counts. Record the separate limits of two cookie and three cake batches."
+      ]
+    ],
+    "focus": [
+      "用 let 引入決策量，用 where 解釋式內符號。分清 hours per batch 和 batches per hour。",
+      "Use let to introduce a decision variable and where to define a symbol in an expression. Distinguish hours per batch from batches per hour."
+    ],
+    "before": "Let x be cookies and y be cakes.",
+    "after": "The oven constraint is x + y ≤ 4, where x and y count whole batches of cookies and cakes, respectively. Each batch takes one hour.",
+    "why": [
+      "原句沒有說明按件還是按批計。改寫指出每批耗時，並把兩種食品依序連回符號。",
+      "The draft leaves open whether to count items or batches. The revision states the time per batch and pairs each symbol with its product."
+    ],
+    "task": [
+      "模擬印刷室有 30 分鐘。每張海報要 3 分鐘，每張傳單要 1 分鐘。用英文列出兩項符號、取值範圍和時間限制，舉一個可行組合。",
+      "A mock print room has 30 minutes. A poster takes 3 minutes and a leaflet takes 1 minute. Write two symbol entries, their domains and the time constraint in English. Give a feasible combination."
+    ],
+    "hint": [
+      "兩個符號都數整張成品。時間式的兩邊都要以分鐘計。",
+      "Count whole copies in both entries. Express both sides of the constraint in minutes."
+    ],
+    "model": "p — number of posters. f — number of leaflets. Both are nonnegative integers. The time constraint is 3p + f ≤ 30 minutes, with processing times in minutes per copy. Six posters and ten leaflets take 28 minutes.",
+    "checks": [
+      [
+        "符號次序清楚嗎？",
+        "Is the order of the symbols clear?"
+      ],
+      [
+        "有交代整數和非負嗎？",
+        "Are nonnegativity and integrality stated?"
+      ],
+      [
+        "例子符合時間上限嗎？",
+        "Does the example fit the time limit?"
+      ]
+    ]
+  },
+  {
+    "id": "C10",
+    "title": [
+      "跟着收支推導公式",
+      "Deriving an update from a balance"
+    ],
+    "aim": [
+      "把操作次序、起始值和量度時刻寫進遞推式前後的解釋。",
+      "Explain the order of operations, initial value and observation time around a recurrence."
+    ],
+    "read": [
+      "建模 4.1 水缸、MCM 2023 B 第 2318300 隊 §§3–4。找出假設怎樣影響模型中的一項。",
+      "Read Foundations 4.1 and MCM 2023 B team 2318300, §§3–4. Trace one assumption to a term in the model."
+    ],
+    "ideas": [
+      [
+        "設 V(t) 為第 t 天早上補水後的公升數，初值是 40 L。量度時刻要固定，否則兩次記錄的差異可能只是未補水和已補水的差別。",
+        "Let V(t) be the litres just after the morning refill on day t, starting with 40 L. A consistent observation time avoids mixing readings before and after a refill."
+      ],
+      [
+        "夜間漏掉當時水量的一成，剩下 0.9V(t)。翌晨補入 5 L，因此 V(t+1) = 0.9V(t) + 5。假設水缸不會溢出，首日更新得 41 L。",
+        "An overnight loss of 10% leaves 0.9V(t). The morning refill adds 5 L, giving V(t+1) = 0.9V(t) + 5. With no overflow, the first update gives 41 L."
+      ],
+      [
+        "若先補再漏，新增的五公升也會漏掉一成。由同樣的 40 L 出發，一輪後剩下 0.9 × 45 = 40.5 L。括號代表一次實際的次序改變。",
+        "If the refill comes first, the new five litres also lose 10%. Starting at the same 40 L gives 0.9 × 45 = 40.5 L after one cycle. Parentheses express a real change in timing."
+      ]
+    ],
+    "focus": [
+      "用 after 和 before 指定先後，用 leaving 或 giving 說明每一步留下的量。",
+      "Use after and before for timing. Use leaving or giving to describe the amount after each step."
+    ],
+    "before": "The next volume is easy to calculate.",
+    "after": "The tank loses 10% overnight, leaving 36 L from the initial 40 L. Refilling it with 5 L the next morning gives 41 L.",
+    "why": [
+      "把中間值寫在結果前面，讀者便能核對漏水按哪一個數量計算。",
+      "Giving the intermediate value lets the reader check which volume the loss applies to."
+    ],
+    "task": [
+      "練習水缸每輪先補 4 L，再流失當時水量的 25%，不會溢出。起點為 20 L。寫英文定義、遞推式和首輪結果，並解釋括號。",
+      "A practice tank receives 4 L and then loses 25% of its contents in each cycle. It never overflows. Starting from 20 L, define the state, write the update and explain the parentheses and first result."
+    ],
+    "hint": [
+      "先算流失前有多少公升。每輪終點應與下一輪起點相同。",
+      "Find the volume just before the loss. Each cycle ends where the next begins."
+    ],
+    "model": "Let V(t) be the volume in litres before refill t, with V(0) = 20. The tank retains 75% of the entire refilled volume, so V(t+1) = 0.75 × (V(t) + 4). The first refill gives 24 L and the loss leaves 18 L.",
+    "checks": [
+      [
+        "起始時刻有定義嗎？",
+        "Is the starting time defined?"
+      ],
+      [
+        "新增的水也計入流失嗎？",
+        "Does the loss include the refill?"
+      ],
+      [
+        "第一步可用手算核對嗎？",
+        "Can the first step be checked by hand?"
+      ]
+    ]
+  },
+  {
+    "id": "C11",
+    "title": [
+      "寫出別人可重做的方法",
+      "Writing a reproducible method"
+    ],
+    "aim": [
+      "寫清輸入、更新順序、停止準則和輸出，讓另一人可以重做小例。",
+      "Specify inputs, update order, a stopping rule and outputs so a reader can repeat a small example."
+    ],
+    "read": [
+      "HiMCM 2023 第 14632 隊 §2.7，Glasman-Deal §§2.2–2.3。追蹤一次模型更新。",
+      "Read HiMCM 2023 team 14632, §2.7, and Glasman-Deal §§2.2–2.3. Trace one model update."
+    ],
+    "ideas": [
+      [
+        "同一份到達紀錄可以有兩種解讀。先服務再加入新來的人，會令新來者至少等一輪。寫清楚誰可以在本輪接受服務。",
+        "An arrival record admits two interpretations. Serving before adding arrivals makes every newcomer wait at least one round. Specify who can receive service in the current round."
+      ],
+      [
+        "模擬空隊的三輪到達人數依次是 3、1、2。每輪先加入新來者，再服務最多兩人，輪末記下仍在等候的人數，依次為 1、0、0。",
+        "In a simulation, an empty queue receives 3, 1 and 2 arrivals in three rounds. Add arrivals first, then serve up to two people. Record the remaining queue after each round as 1, 0 and 0."
+      ],
+      [
+        "即使第二輪已清空，第三輪仍有新來者。停止準則是處理完最後一筆輸入。若只報輪末人數，還不能直接算出每人的等候時間。",
+        "Even though the queue clears in round two, there are more arrivals in round three. Stop after the final input. End-of-round counts alone do not determine individual waiting times."
+      ]
+    ],
+    "focus": [
+      "用 we 加動詞交代主動選擇，若重點在量度對象可用被動式。每個步驟都要有明確對象。",
+      "Use we and an action verb for a deliberate choice. Use the passive when the measured quantity matters most. Identify what each step acts on."
+    ],
+    "before": "A queue was simulated as usual.",
+    "after": "We added arrivals at the start of each round and served up to two people. Queue length was recorded after service for all three rounds.",
+    "why": [
+      "改寫把選擇的操作放在主動句，把量度時刻放在被動句，讀者可照次序重算。",
+      "The active clause names the chosen operations. The passive clause fixes the measurement time, allowing a reader to repeat the sequence."
+    ],
+    "task": [
+      "模擬小食部起初有一人等候，三輪分別再來 2、4、0 人，每輪先加入再服務最多三人。寫英文方法段，連同三個輪末人數交給同伴核對。",
+      "A simulated snack counter starts with one waiting customer. Add 2, 4 and 0 arrivals in three rounds, serving up to three after each addition. Write the method and give a peer all three end counts to check."
+    ],
+    "hint": [
+      "人數不能低於零。上一輪未獲服務的人會留到下一輪。",
+      "The count cannot fall below zero. Carry unserved customers into the next round."
+    ],
+    "model": "We started with one waiting customer. In each of three rounds, we added the next arrival count from (2, 4, 0), served up to three customers and carried the remainder forward. The queues after service were 0, 1 and 0.",
+    "checks": [
+      [
+        "有寫初值和全部輸入嗎？",
+        "Are the initial count and inputs stated?"
+      ],
+      [
+        "先到達還是先服務？",
+        "Is the event order clear?"
+      ],
+      [
+        "有列出三輪結果嗎？",
+        "Are all three end counts given?"
+      ]
+    ]
+  },
+  {
+    "id": "C12",
+    "title": [
+      "驗算可以證明甚麼？",
+      "What does a check establish?"
+    ],
+    "aim": [
+      "寫一段驗算紀錄，列明預期、實得和一項仍未核實的問題。",
+      "Record an expected value, an observed calculation and one question the check leaves open."
+    ],
+    "read": [
+      "建模 4.3 單車、5.5 搜尋步距、教材庫 W3。找出一項可預先計算的條件。",
+      "Read Foundations 4.3 on bicycles, 5.5 on search steps and W3. Find a condition you can evaluate in advance."
+    ],
+    "ideas": [
+      [
+        "模擬兩個單車站原有 30 和 60 輛。若單車只在兩站之間移動，沒有新增或移走，更新後合計仍應是 90 輛。先記下預期再執行。",
+        "Two simulated stations start with 30 and 60 bicycles. If bicycles move only between these stations and none enter or leave the system, the total should remain 90. Record this expectation first."
+      ],
+      [
+        "甲站保留八成，乙站保留六成。甲站有 24 輛留下，再收到乙站 24 輛。乙站留下 36 輛並收到 6 輛。48 加 42 確實等於 90。",
+        "A keeps 80% and B keeps 60%. A retains 24 bicycles and receives 24 from B. B retains 36 and receives 6. The new counts, 48 and 42, sum to 90."
+      ],
+      [
+        "若把站名調換，總數仍然正確。要核對流向，須另外比對各站數量。同理，搜尋網格上最好的尺寸也未必是連續範圍內的最佳值。",
+        "Swapping station labels still preserves the total. Check the individual counts to verify direction. Likewise, the best size on a search grid may miss a better value between grid points."
+      ]
+    ],
+    "focus": [
+      "用 if 指明驗算成立的前提，用 this check does not establish 說出仍然欠缺的證據。",
+      "Use if for the premise and this check does not establish for the remaining uncertainty."
+    ],
+    "before": "The model is correct because the sum is 90.",
+    "after": "The total remained at the expected 90 bicycles. This check confirms conservation for this update. It leaves the direction of each transfer untested.",
+    "why": [
+      "總量守恆只是一項測試。把已通過的條件和未測試的問題分開，便不會誇大驗算效力。",
+      "Conservation tests one property. Separating it from open questions prevents a broader claim than the check supports."
+    ],
+    "task": [
+      "練習從甲站 10 輛、乙站 20 輛開始。甲送出 3 輛到乙，乙送出 1 輛到甲。程式報告甲 12、乙 18。寫英文核對總數和各站數量，指出下一步。",
+      "Start a practice case with 10 bicycles at A and 20 at B. A sends 3 to B and B sends 1 to A. A program reports 12 at A and 18 at B. Check the total and both counts in English. Propose a next step."
+    ],
+    "hint": [
+      "逐站先減去送出量，再加入收到量。把懷疑的原因寫成待查事項。",
+      "For each station, subtract departures and add arrivals. Treat any suspected cause as a question to investigate."
+    ],
+    "model": "The reported total is 30 bicycles, as expected. A should have 10 − 3 + 1 = 8 and B should have 20 − 1 + 3 = 22. The reported counts of 12 and 18 fail this test. Check how the program assigns transfer directions.",
+    "checks": [
+      [
+        "預期值先算了嗎？",
+        "Were expected counts calculated independently?"
+      ],
+      [
+        "兩項測試分開報告嗎？",
+        "Are the two checks reported separately?"
+      ],
+      [
+        "有把可能原因留待查證嗎？",
+        "Is the suspected cause left open?"
+      ]
+    ]
+  },
+  {
+    "id": "C13",
+    "title": [
+      "讓圖說和正文分工",
+      "Making a figure speak"
+    ],
+    "aim": [
+      "寫能獨立閱讀的英文圖說，用正文解釋一項會影響判斷的差異。",
+      "Write a self-contained caption and explain one decision-relevant contrast in the text."
+    ],
+    "read": [
+      "建模 3.3、教材庫 W5 和 Glasman-Deal §3.3.3。找出讀者要從圖中比較的兩個量。",
+      "Read Foundations 3.3, W5 and Glasman-Deal §3.3.3. Identify two quantities the reader should compare."
+    ],
+    "ideas": [
+      [
+        "建模 3.3 的模擬借書量在四天內是 8、12、9、11 本，預測每天十本。若讀者關心偏差方向，直接畫觀察量減預測量，並標出零線。",
+        "Simulated loans in Foundations 3.3 range over four days with counts of 8, 12, 9 and 11 against forecasts of 10. For error direction, plot observed minus forecast counts and mark zero."
+      ],
+      [
+        "橫軸按日排列，縱軸以本為單位，正值代表預測偏低。圖說交代對象、時間、單位、差值方向和來源。用不同點形照顧黑白列印。",
+        "Put days on the horizontal axis and books on the vertical axis. Positive errors indicate underprediction. Name the subject, period, units, sign convention and source in the caption. Use distinct markers for monochrome copies."
+      ],
+      [
+        "正文只選關鍵對比。第二天和第四天都低估，第二天差兩本，第四天差一本。若要預留後備書本，當日短缺比四天平均更有用。",
+        "Select the contrast that matters. The forecast fell short by two books on day two and one on day four. For stocking spare copies, a daily shortfall matters more than the four-day average."
+      ]
+    ],
+    "focus": [
+      "用 Figure 1 shows 引出圖的用途，再以具體數值支持判斷。圖號不會因版面調動而失效。",
+      "Use Figure 1 shows to introduce the comparison, then support a claim with values. A figure number survives changes in layout."
+    ],
+    "before": "As seen below, the graph goes up and down.",
+    "after": "Figure 1 shows the largest underprediction on day two, when pupils borrowed two more books than forecast.",
+    "why": [
+      "用圖號、偏差方向和數值取代「上落」，讀者可以直接找到要檢查的點。",
+      "The figure number, error direction and size replace a vague description of movement and direct the reader to a specific point."
+    ],
+    "task": [
+      "模擬紀錄 Q 顯示週一至週三平均輪候時間依次為 6、9、5 分鐘，目標是每天最多 7 分鐘。畫圖加目標線，寫英文圖說和一句正文。",
+      "Simulated log Q gives daily mean waits of 6, 9 and 5 minutes from Monday to Wednesday. The target is at most 7 minutes each day. Draw a chart with the target line. Write a caption and a sentence of text."
+    ],
+    "hint": [
+      "圖說界定橫線和數據來源，正文指出超標的日子和差額。",
+      "Use the caption for the line and source. Give the day and amount above target in the text."
+    ],
+    "model": "Figure 1. Daily mean waiting time in minutes, Monday to Wednesday, from simulated log Q. The horizontal line marks the seven-minute target. Only Tuesday exceeded the target, by two minutes (Figure 1).",
+    "checks": [
+      [
+        "橫縱軸和單位齊全嗎？",
+        "Are both axes and units clear?"
+      ],
+      [
+        "圖說標明來源和目標線嗎？",
+        "Does the caption name the source and line?"
+      ],
+      [
+        "正文講出差額嗎？",
+        "Does the text quantify the gap?"
+      ]
+    ]
+  },
+  {
+    "id": "C14",
+    "title": [
+      "以同一批資料驗證",
+      "Testing on the same cases"
+    ],
+    "aim": [
+      "用英文說明資料分工，並以相同核對個案和指標比較兩個方法。",
+      "Explain how the data were split and compare two methods on the same test cases with the same metric."
+    ],
+    "read": [
+      "建模 6.4、13.1 和教材庫 W3。找出何時停止調整參數，何時打開核對資料。",
+      "Read Foundations 6.4, 13.1 and W3. Locate the point at which fitting ends and test data become available."
+    ],
+    "ideas": [
+      [
+        "以模擬速遞報價為例。用早期訂單設定模型，把最後兩張訂單留起。先固定模型、比較方法和評分準則，再查看這兩張的實際收費。",
+        "Consider simulated delivery quotes. Fit the model on earlier orders and reserve the final two. Fix the model, comparison method and scoring rule before inspecting the two actual charges."
+      ],
+      [
+        "若實際收費為 18 和 26 元，基準兩次都報 20 元，絕對誤差是 2 和 6 元。先逐項取絕對值才平均，平均絕對誤差為 4 元。",
+        "Suppose actual charges are $18 and $26. Quoting $20 both times gives baseline absolute errors of $2 and $6. Take absolute values before averaging. The mean absolute error is $4."
+      ],
+      [
+        "另一方法在相同兩單報 17 和 23 元，平均絕對誤差是 2 元。這兩單表現較好，若用它們再調參，下一次評估就需要新資料。",
+        "An alternative quotes $17 and $23 for the same orders, giving a mean absolute error of $2. It performs better on these cases. Further tuning on them would require fresh test data."
+      ]
+    ],
+    "focus": [
+      "用 held-out 描述未參與設定的資料。首次使用 MAE 時寫全名 mean absolute error 和單位。",
+      "Use held-out for data excluded from fitting. Define mean absolute error (MAE) at first use and give its units."
+    ],
+    "before": "The model works best on new orders.",
+    "after": "On two held-out orders, the model reduced mean absolute error from the baseline’s $4 to $2 per order.",
+    "why": [
+      "第二句列出測試個數、基準和指標。讀者能判斷證據有多有限。",
+      "The revision states the test size, baseline and metric, letting the reader judge the scope of the evidence."
+    ],
+    "task": [
+      "模擬魚重練習只用首三尾調參。另兩尾實重 100、140 g。基準都估 110 g，新法估 95、150 g。列小表並寫英文核對段，說明兩法的 MAE。",
+      "In a simulated fish study, fit on the first three fish only. Two others weigh 100 and 140 g. The baseline predicts 110 g twice and a new method gives 95 and 150 g. Tabulate both errors and write a paragraph comparing MAE."
+    ],
+    "hint": [
+      "表中每列放同一尾魚，分別列出兩法的絕對誤差。",
+      "Use one row per fish with separate columns for the two absolute errors."
+    ],
+    "model": "Absolute errors in grams (baseline, new method) were (10, 5) for fish 4 and (30, 10) for fish 5. After fitting on fish 1–3, the new method gave a mean absolute error (MAE) of 7.5 g on the two held-out fish, compared with 20 g for the baseline.",
+    "checks": [
+      [
+        "調參和核對樣本分開嗎？",
+        "Are fitting and test cases separate?"
+      ],
+      [
+        "兩法按同一批個案計分嗎？",
+        "Are both methods scored on the same cases?"
+      ],
+      [
+        "可以重算兩個 MAE 嗎？",
+        "Can the reader recompute both MAEs?"
+      ]
+    ]
+  },
+  {
+    "id": "C15",
+    "title": [
+      "敏感度與轉折點",
+      "Sensitivity and tipping points"
+    ],
+    "aim": [
+      "寫出一項限制改變時的額外收益，指出何時要改變建議。",
+      "Explain the extra gain from relaxing a constraint and identify when the recommendation changes."
+    ],
+    "read": [
+      "建模 9.5 義賣，IMMC 2023 第 2023001 隊 §4.3.1 圖 9–10。留意橫軸改動哪項限制。",
+      "Read Foundations 9.5 and IMMC 2023 team 2023001, §4.3.1, Figures 9–10. Identify the changing constraint on each horizontal axis."
+    ],
+    "ideas": [
+      [
+        "義賣限做兩批曲奇和三批蛋糕。每批佔用焗爐一小時，分別賺 3 元和 2 元。固定需求上限和單價，只改可用工時。",
+        "The sale allows at most two batches of cookies and three of cakes. Each takes one oven hour and earns $3 or $2 respectively. Hold demand limits and prices fixed while varying the hours available."
+      ],
+      [
+        "每次重新安排批次，先做較賺錢的曲奇。可用四、五、六小時時，扣額外租金前最多賺 10、12、12 元。比較相鄰兩列求增益。",
+        "Replan each time, making the more profitable cookies first. With four, five and six hours, the best earnings before extra rent are $10, $12 and $12. Subtract adjacent values to find each gain."
+      ],
+      [
+        "每多租一小時付 1.5 元。第五小時多賺 2 元，扣租後淨增 0.5 元。第六小時所有訂單已完成，再租反而少賺 1.5 元。",
+        "An extra hour costs $1.50. The fifth hour adds $2 before rent, a net gain of $0.50. The sixth loses $1.50 after rent because all orders can already be filled."
+      ]
+    ],
+    "focus": [
+      "用 as 描述變化，while 指出固定條件，within 限定有證據支持的範圍。",
+      "Use as for a change, while for a fixed condition and within to limit the range covered by the evidence."
+    ],
+    "before": "More oven time is always worth buying.",
+    "after": "As capacity rises from four to five hours, earnings rise by $2 while prices and demand limits stay fixed. At $1.50 per hour, rent the fifth hour only.",
+    "why": [
+      "原句把一次增益推廣至所有工時。修訂稿指出比較區間與租金，建議有明確界限。",
+      "The draft extends one gain to every hour. The revision specifies the interval and rental price so the advice has a clear boundary."
+    ],
+    "task": [
+      "沿用四、五、六小時的收益 10、12、12 元。現有四小時，額外租金改為每小時 2.20 元。寫英文建議，指出第五小時的收支平衡租金。",
+      "Use the earnings of $10, $12 and $12 at four, five and six hours. Start with four hours. Rent now costs $2.20 per extra hour. Advise the team in English and give the break-even rent for hour five."
+    ],
+    "hint": [
+      "先算第五小時增加的收益，再扣一小時租金。租金剛好等於增益時會怎樣？",
+      "Find the fifth hour’s extra earnings, then deduct one hour of rent. What if rent exactly equals the gain?"
+    ],
+    "model": "Keep the four-hour booking. With the same prices and demand limits, the fifth hour adds $2 before rent and loses $0.20 at the new rate. It breaks even at $2. The sixth hour earns nothing extra.",
+    "checks": [
+      [
+        "只改租金而保留原收益嗎？",
+        "Do the original earnings stay fixed?"
+      ],
+      [
+        "有分開增益與租金嗎？",
+        "Are extra earnings and rent separate?"
+      ],
+      [
+        "指出改選的臨界值嗎？",
+        "Is the break-even price explicit?"
+      ]
+    ]
+  },
+  {
+    "id": "C16",
+    "title": [
+      "證據支持多強的結論？",
+      "Calibrating a claim"
+    ],
+    "aim": [
+      "分清觀察、預測和可能原因，改寫一句超出證據的因果結論。",
+      "Separate observation, prediction and possible explanation. Revise a causal claim that exceeds the evidence."
+    ],
+    "read": [
+      "HiMCM 2023 第 14632 隊 §§4.2–4.4、Glasman-Deal §3.2.4。留意假設如何影響推論。",
+      "Read HiMCM 2023 team 14632, §§4.2–4.4, and Glasman-Deal §3.2.4. Trace how assumptions limit an inference."
+    ],
+    "ideas": [
+      [
+        "假設某校試驗表記載，星期一開一個櫃枱平均等八分鐘，星期二開兩個平均等五分鐘。現時只能描述兩天的觀察差異。",
+        "Suppose a school log records an eight-minute mean wait with one desk on Monday and five minutes with two desks on Tuesday. The log establishes a difference between the two days."
+      ],
+      [
+        "若星期二到達人數也較少，就不能單憑這兩個平均數分辨櫃枱和人流各佔多少影響。明確寫出另一種可能解釋。",
+        "If fewer people also arrived on Tuesday, the two averages cannot isolate how much of the difference came from staffing or traffic. Name an alternative explanation explicitly."
+      ],
+      [
+        "可以固定同一份到達紀錄，在模型內改變櫃枱數目。此時可報告模擬差異及其假設，仍須用其他日子的實際資料核對預測。",
+        "Replay one arrival record in a model with different desk counts. Report the simulated contrast and its assumptions. Check the prediction against actual observations on other days."
+      ]
+    ],
+    "focus": [
+      "用 recorded 表示紀錄，predicted 表示預測，may reflect 引入可能解釋。每句都要找得到相應證據。",
+      "Use recorded for a log, predicted for a model and may reflect for a possible explanation. Match each verb to its evidence."
+    ],
+    "before": "Opening another desk caused a three-minute reduction.",
+    "after": "The mean wait was three minutes shorter on Tuesday. The change may reflect both the extra desk and fewer arrivals.",
+    "why": [
+      "保留可計算的差值，交代同時改變的因素，避免把觀察差異全歸於一項措施。",
+      "The revision retains the measured difference and names concurrent changes, avoiding attribution to a single intervention."
+    ],
+    "task": [
+      "模擬紀錄顯示，借書提醒推出前後，逾期比例由 12% 降至 9%。同時借閱期由 7 天增至 10 天。改寫「提醒解決了逾期問題」，提出可作的比較。",
+      "In a simulated log, overdue loans fell from 12% to 9% after reminders began. The loan period also rose from 7 to 10 days. Revise “Reminders solved late returns” and suggest a comparison."
+    ],
+    "hint": [
+      "用百分點報告比例差異。設想兩組讀者借閱期相同，只有提醒安排不同。",
+      "Express the difference in percentage points. Consider two groups with the same loan period but different reminders."
+    ],
+    "model": "The overdue rate fell by three percentage points after the changes. Longer loan periods may also explain the decline. To isolate the effect of reminders, compare randomly assigned reminder and no-reminder groups with the same loan period.",
+    "checks": [
+      [
+        "報告的是百分點嗎？",
+        "Is the change in percentage points?"
+      ],
+      [
+        "寫出另一個可能原因嗎？",
+        "Is another explanation given?"
+      ],
+      [
+        "分清已觀察和擬進行的比較嗎？",
+        "Are observations separate from proposed tests?"
+      ]
+    ]
+  },
+  {
+    "id": "C17",
+    "title": [
+      "把限制寫成決策條件",
+      "Turning limitations into conditions"
+    ],
+    "aim": [
+      "用一項可核對的優點支持建議，再寫出會令建議失效的條件。",
+      "Support advice with a verifiable strength and identify a condition under which the advice would fail."
+    ],
+    "read": [
+      "ICM 2007 第 2052 隊 §§9–10、Glasman-Deal §4.3.3。向前追查每項評價的依據。",
+      "Read ICM 2007 team 2052, §§9–10, and Glasman-Deal §4.3.3. Trace each evaluation back to its evidence."
+    ],
+    "ideas": [
+      [
+        "在模擬雨天活動中，甲場地容納 60 人，租金 400 元。乙場地容納 90 人，租金 550 元。若有 50 人報名，兩者都符合容量要求。",
+        "For a simulated rainy-day event, Hall A holds 60 people for $400. Hall B holds 90 for $550. With 50 registrations, both halls meet the capacity requirement."
+      ],
+      [
+        "若目標是在容納所有人的前提下節省租金，甲比乙便宜 150 元。寫清這個差額比「甲的表現優秀」更容易讓讀者判斷。",
+        "If the aim is to minimise rent while admitting everyone, A saves $150 compared with B. The saving tells the reader more about the decision than a general claim of excellent performance."
+      ],
+      [
+        "當人數由 60 增至 61，甲立即失去可行性。若超過 90 人，兩個原有方案都不可行。把人數門檻寫在建議旁邊。",
+        "When attendance rises from 60 to 61, A becomes infeasible. Above 90 people neither option works. Put these thresholds beside the recommendation."
+      ]
+    ],
+    "focus": [
+      "用 as long as 交代適用條件，若讀者需要改選便用 switch to 說明替代行動。",
+      "Use as long as to state a condition and switch to for the alternative action."
+    ],
+    "before": "Hall A is always the best option.",
+    "after": "Book A for the 50 registrants to save $150. Switch to B if attendance rises to 61–90. Above 90, seek another venue.",
+    "why": [
+      "把可行性放在成本前面，讓讀者知道原建議何時仍適用，何時須重新找方案。",
+      "Checking feasibility before cost tells the reader when the recommendation holds and when to reconsider the options."
+    ],
+    "task": [
+      "模擬旅行有 38 人。小巴 40 座，租金 600 元。大巴 55 座，租金 820 元。只能租一輛，以全員有座和租金最低為準。寫英文建議並處理新增 5 人的情況。",
+      "A mock trip has 38 people. A 40-seat bus costs $600 and a 55-seat bus costs $820. Hire one bus at the lowest cost that seats everyone. Recommend a bus in English and address five additional passengers."
+    ],
+    "hint": [
+      "先說明原來可以節省多少，再用新總數核對兩款車。",
+      "Calculate the original saving, then check both capacities against the new headcount."
+    ],
+    "model": "Hire the 40-seat bus for 38 people. It seats everyone and saves $220. With five more passengers, the group would total 43. Switch to the 55-seat bus because the smaller one would fall three seats short.",
+    "checks": [
+      [
+        "有清楚排列限制和目標嗎？",
+        "Are the constraint and objective clear?"
+      ],
+      [
+        "節省金額有依據嗎？",
+        "Can the saving be checked?"
+      ],
+      [
+        "改選條件和行動吻合嗎？",
+        "Does the action fit the new condition?"
+      ]
+    ]
+  },
+  {
+    "id": "C18",
+    "title": [
+      "正文完成後才寫摘要",
+      "Writing the summary last"
+    ],
+    "aim": [
+      "用一段英文交代問題、方法、比較結果和建議，並把關鍵數字連回正文。",
+      "Summarise the problem, method, results and advice in one paragraph. Trace key numbers to the body."
+    ],
+    "read": [
+      "比較 MCM 2023 B 第 2318300 隊及 HiMCM 2023 第 14632 隊首頁摘要，配合教材庫 W2。",
+      "Compare the first-page summaries of MCM 2023 B team 2318300 and HiMCM 2023 team 14632 with W2."
+    ],
+    "ideas": [
+      [
+        "先把正文每項任務的答案摘出來，圈出比較對象和單位。若題目要作選擇，摘要就要讓人讀出所選方案和採用條件。",
+        "Extract an answer to each task from the body and circle the comparator and unit. When a choice is required, a reader should be able to recover the recommendation and its conditions from the summary."
+      ],
+      [
+        "模擬表 1 顯示，按相同 40 次到達比較，甲、乙平均等候時間分別是 8 和 6 分鐘。以甲作基準，乙少 2 分鐘，即減少 25%。",
+        "In simulated Table 1, plans A and B yield mean waits of 8 and 6 minutes with the same 40 arrivals. Relative to A, B saves 2 minutes per arrival, a reduction of 25%."
+      ],
+      [
+        "只保留會改變判斷的數字。另備核對表，記下每個數值的原始列和推算式。讀者即使沒有翻到表 1，也能理解摘要所說的比較。",
+        "Retain the numbers that matter to the decision. In a separate audit note, record each source row and calculation. The summary should make sense without opening Table 1."
+      ]
+    ],
+    "focus": [
+      "用 compared with 連回基準，以 under 限定模擬情境。把摘要中的技術名詞換成讀者可判斷的量。",
+      "Use compared with for the baseline and under for simulated conditions. Express technical results in measures the reader can evaluate."
+    ],
+    "before": "We used several models and obtained good results.",
+    "after": "With the same 40 simulated arrivals, plan B cut the mean wait from eight to six minutes compared with A. If waiting time is the sole criterion, choose B for this scenario.",
+    "why": [
+      "修訂稿交代量度對象和條件，並把結論限制在已測試的到達紀錄。",
+      "The revision identifies the measure and condition and confines the recommendation to the tested arrivals."
+    ],
+    "task": [
+      "模擬表 2 的甲、乙兩行顯示，同一批 50 張訂單中，甲遲交 10 張，乙遲交 6 張。成本未知。寫英文摘要和數字核對行，按遲交率提出建議。",
+      "In simulated Table 2, A delivers 10 of 50 orders late and B delivers 6 of the same 50 orders late. Costs are unknown. Write an English summary and a numerical audit line. Advise on the late delivery rate."
+    ],
+    "hint": [
+      "把兩個遲交率轉成百分比。核對行可以保留分數，摘要要讓人知道還未比較甚麼。",
+      "Convert both rates to percentages. Keep the fractions in the audit line and name the missing comparison in the summary."
+    ],
+    "model": "We compared two delivery plans on the same 50 simulated orders. Plan B had a late delivery rate of 12% versus 20% for A. Choose B if punctuality alone matters. Costs remain unknown. Audit — Table 2, A: 10/50 = 20%, B: 6/50 = 12%.",
+    "checks": [
+      [
+        "讀者能指出比較的兩項方案嗎？",
+        "Can the reader identify both plans?"
+      ],
+      [
+        "數字可追到表格和分母嗎？",
+        "Can the figures be traced to rows and denominators?"
+      ],
+      [
+        "有保留成本未知的限制嗎？",
+        "Is the cost limitation visible?"
+      ]
+    ]
+  },
+  {
+    "id": "C19",
+    "title": [
+      "向決策者寫建議信",
+      "Writing to a decision maker"
+    ],
+    "aim": [
+      "把技術摘要改寫成一封短英文信，先提出行動，再交代理由和重新評估的時機。",
+      "Turn a technical summary into a short English letter. Lead with the action, give a reason and say when to reconsider."
+    ],
+    "read": [
+      "對讀 IMMC 2025 第 2025006、2025017 隊首兩頁和 MCM 2023 第 2318300 隊 §15。觀察誰會讀到建議。",
+      "Read pages 1–2 of IMMC 2025 teams 2025006 and 2025017 and §15 of MCM 2023 team 2318300. Identify who will act on the advice."
+    ],
+    "ideas": [
+      [
+        "評委想知道你怎樣取得結果，籌委會則要知道現在可作甚麼決定。對讀摘要和信件，圈出從模型名詞改成行動動詞的地方。",
+        "Judges need to understand how you obtained the result. Organisers need to know what to do now. Compare the summary and letter and mark where model terms give way to actions."
+      ],
+      [
+        "沿用模擬場地例，甲場地租金 400 元、容量 60 人，乙場地租金 550 元、容量 90 人。給籌委會的信可先說明為 50 人預訂哪個場地。",
+        "Return to the simulated halls. A costs $400 for up to 60 people and B costs $550 for up to 90. Start the letter by telling the organisers which hall to book for 50 people."
+      ],
+      [
+        "信件和正文可以改變次序，但不可改動數值、比較對象或條件。若入場人數未定，交代何時覆核人數、由誰處理和如何改訂。",
+        "The letter can reorder the analysis while preserving figures, alternatives and conditions. If attendance is uncertain, identify when to check the count, who should check and how to change the booking."
+      ]
+    ],
+    "focus": [
+      "用 We recommend 加名詞或動名詞。用 please 加原形動詞交代收信人可以採取的下一步。",
+      "Follow we recommend with a noun or an -ing form. Follow please with a base verb for the reader’s next action."
+    ],
+    "before": "The optimiser returned the first feasible solution.",
+    "after": "Dear Organisers, we recommend booking Hall A for 50 people. It saves $150. Please check registrations before confirming and switch to B if the total reaches 61–90.",
+    "why": [
+      "改寫提供行動、節省金額和改訂條件，收信人不必先理解求解器的運作。",
+      "The revision gives an action, a saving and a switching rule that readers can use without learning how the solver works."
+    ],
+    "task": [
+      "模擬圖書館校長要決定是否試行第二個櫃枱。按同一批來訪者模擬，平均等候由 9 分鐘減至 6 分鐘。額外工資未明。寫一封英文短信，提出行動和覆核條件。",
+      "A principal is considering a trial of a second library desk. With the same simulated visitors, mean waiting time falls from 9 to 6 minutes. Extra wages are unknown. Write a short English letter proposing an action and a review condition."
+    ],
+    "hint": [
+      "分開短期試行和長期聘人。保留「模擬」一詞，指出現場應量度甚麼。",
+      "Separate a trial from permanent staffing. Keep the simulation label and name what to measure on site."
+    ],
+    "model": "Dear Principal, please check the staffing budget before testing a second library desk. Our simulation reduced the mean wait from nine to six minutes for the same visitors. We recommend a short trial if funds allow. Review actual waits and wages before extending it. Yours sincerely, The Modelling Team",
+    "checks": [
+      [
+        "首句有可執行的行動嗎？",
+        "Does the opening give an action?"
+      ],
+      [
+        "信件與模擬數據一致嗎？",
+        "Does the letter preserve the simulated figures?"
+      ],
+      [
+        "有列出覆核條件嗎？",
+        "Is the review condition explicit?"
+      ]
+    ]
+  },
+  {
+    "id": "C20",
+    "title": [
+      "保留可追查的修訂",
+      "Documenting a revision"
+    ],
+    "aim": [
+      "根據同伴指出的證據缺口，改寫一段英文，並解釋接受或保留原文的理由。",
+      "Revise an English passage in response to an evidence gap. Explain why you accepted a suggestion or retained the wording."
+    ],
+    "read": [
+      "建模 13.2–13.3、教材庫 W4、ICM 2007 第 2052 隊 §11。比較給不同讀者的解釋。",
+      "Read Foundations 13.2–13.3, W4 and ICM 2007 team 2052, §11. Compare explanations for different readers."
+    ],
+    "ideas": [
+      [
+        "同伴先用自己的話說出原段的判斷，再指出支持這句的表列。若兩人讀出不同結論，先核對量度對象及範圍，再討論用字。",
+        "Ask a peer to restate the claim and identify the supporting table row. If you infer different conclusions, check the measured quantity and scope before discussing word choice."
+      ],
+      [
+        "例如模擬表 3 只有兩天數據，甲每天分別等 8、5 分鐘，乙等 6、6 分鐘。乙的平均較短，但第二天較慢。把「每天」圈出並查第二列。",
+        "In simulated Table 3, waits are 8 and 5 minutes for A and 6 and 6 for B. B has the lower mean yet takes longer on day two. Circle “every day” and inspect the second row."
+      ],
+      [
+        "保留初稿、意見、修訂稿和修改理由。暫時未有同伴時，自己先扮演讀者並標明自測。等同伴實際閱讀後再補上真正的回饋。",
+        "Keep the draft, comments, revision and rationale. If no partner is available, read as a critic and label the record as a self-check. Add peer feedback only after a real review."
+      ]
+    ],
+    "focus": [
+      "用 we changed 說明改動，以 because 連到證據。不同意建議時，指出會被改錯的數值或範圍。",
+      "Use we changed to name the edit and because to connect it to evidence. When declining an edit, identify the value or scope it would misstate."
+    ],
+    "before": "B was faster every day.",
+    "after": "Across the two simulated days, B averaged 6 minutes compared with 6.5 for A. On day two, however, B took one minute longer.",
+    "why": [
+      "平均較快不保證每天較快。保留第二天的反例，可讓重視最差表現的讀者重新判斷。",
+      "A lower mean does not guarantee a shorter wait every day. Keeping the exception lets readers reconsider the decision if worst cases matter."
+    ],
+    "task": [
+      "模擬表 4 的兩次絕對誤差為甲 1、5 g，乙 3、3 g。初稿說乙的平均誤差較小。示例意見要求重算平均值。寫英文修訂句和回覆，另請同伴實際核對。",
+      "Simulated Table 4 lists absolute errors of 1 and 5 g for A and 3 and 3 g for B. A draft claims B has a lower mean. A sample comment asks for a recalculation. Revise and respond in English, then seek an actual peer check."
+    ],
+    "hint": [
+      "分別比較平均值和最大值。示例意見和真實回饋要分開保存。",
+      "Compare the mean and maximum separately. Store the sample comment separately from actual peer feedback."
+    ],
+    "model": "Revision — In simulated Table 4, both methods have a mean absolute error of 3 g. B has a smaller maximum error, 3 g versus 5 g. Response to the sample comment — We changed the claim because the two means are equal. An independent check is pending.",
+    "checks": [
+      [
+        "能找到舊句和新句嗎？",
+        "Can a reader find the old and new claims?"
+      ],
+      [
+        "回覆指出更改原因嗎？",
+        "Does the reply justify the edit?"
+      ],
+      [
+        "有區分示例和真實互評嗎？",
+        "Are sample and actual comments distinct?"
+      ]
+    ]
+  },
+  {
+    "id": "C21",
+    "title": [
+      "選題、分工與共同大綱",
+      "Choosing a topic and assigning roles"
+    ],
+    "aim": [
+      "根據可取得的證據選題，為同一份團隊論文列出每節的問題、主筆和覆核人。",
+      "Choose a topic from available evidence. Give each section of a team paper a question, writer and reviewer."
+    ],
+    "read": [
+      "建模 14.1–14.2、教材庫 W1。對讀選題卡和同伴的核對方式。",
+      "Read Foundations 14.1–14.2 and W1. Compare a topic card with the checks a teammate can perform."
+    ],
+    "ideas": [
+      [
+        "建模 14.1 的模擬考察有營地表和欠缺比例尺的樹照。先列每個題目缺少甚麼。能排出試行程，並不代表已有足夠資料估算隊伍相遇的機會。",
+        "The mock field trip in Foundations 14.1 supplies a campsite list and tree photos without scales. List gaps for each task. A trial itinerary alone cannot tell you the probability of groups meeting."
+      ],
+      [
+        "用建模 14.2 試分工。兩天借用請求有 80 和 20 宗，成功 80 和 8 宗。按請求計是 88%，按兩天的成功率平均則是 70%。先統一分母。",
+        "Rehearse with Foundations 14.2. Of 80 and 20 daily requests, 80 and 8 succeed. The rate per request is 88%, while the two daily rates average 70%. Agree on the denominator first."
+      ],
+      [
+        "短題先輪換主筆、重算和讀者三個角色。正式合稿時按專長分工，每節交代要回答甚麼、引用哪個輸出和誰會核對，再由另一人檢查全篇。",
+        "Rotate writer, calculator and reader roles in a short trial. For the full paper, assign by strength. Specify each section’s question, source output and reviewer. Arrange a separate check of the whole paper."
+      ]
+    ],
+    "focus": [
+      "用 will 加具名角色寫明責任。用 verify 加核對對象，避免只寫 help with the model。",
+      "Use will with a named role to assign responsibility. Give verify a specific object instead of promising to help with the model."
+    ],
+    "before": "Everyone will work on the results.",
+    "after": "The analyst will draft the results using the request-level rate. The editor will verify 88 successes out of 100 requests against the two daily rows.",
+    "why": [
+      "兩人有不同責任，覆核人亦知道應查閱哪兩列資料和哪個分母。",
+      "The two roles are distinct. The reviewer knows which rows and denominator to inspect."
+    ],
+    "task": [
+      "三人模擬隊只有借用紀錄和無比例尺的樹照。選擇估計每宗借用的成功率或每片葉子的面積，寫英文選題理由、方法和結果兩節的分工。",
+      "A mock team of three has only the loan records above and leaf photos without a scale. Choose between estimating success per request and area per leaf. Give a reason and assign writers and reviewers for Methods and Results."
+    ],
+    "hint": [
+      "用 A、B、C 表示隊員。各節覆核人要與主筆不同，並交代哪一項新資料可令隊伍重新考慮選題。",
+      "Use A, B and C as team members. Choose a different reviewer for each writer. Identify evidence that might reopen the topic choice."
+    ],
+    "model": "Choose requests because both daily totals and successes are available. A reference scale could reopen the leaf question. Methods — A will define the denominator and B will check it. Results — C will report the rate and A will verify the two daily counts.",
+    "checks": [
+      [
+        "選題建基於可用資料嗎？",
+        "Is the choice grounded in available data?"
+      ],
+      [
+        "各節有問題和負責人嗎？",
+        "Does each section have a purpose and an owner?"
+      ],
+      [
+        "覆核人知道要查甚麼嗎？",
+        "Does each reviewer know what to check?"
+      ]
+    ]
+  },
+  {
+    "id": "C22",
+    "title": [
+      "把模型交給隊友重算",
+      "Handing over a model"
+    ],
+    "aim": [
+      "交出資料版本、操作次序和關鍵中間值，讓同伴能找出第一個不同的數字。",
+      "Give a teammate the data version, operation order and key intermediate values so they can locate the first discrepancy."
+    ],
+    "read": [
+      "建模 14.3 雨水儲存、教材庫 W5。比對先溢後供與允許旁通兩種水流規則。",
+      "Read Foundations 14.3 and W5. Compare overflow before demand with a bypass that serves demand directly."
+    ],
+    "ideas": [
+      [
+        "模擬水箱容量五單位，起初有兩單位，當日收六單位，需求四單位。若先溢後供，八單位中有三單位溢出，供水後餘一單位。",
+        "A simulated tank holds five units. Starting with two, it receives six and must supply four. If overflow occurs first, three of the eight units spill. Meeting demand leaves one."
+      ],
+      [
+        "若可先直接供應四單位，便只餘四單位要儲存，沒有溢出。兩個結果都守恆。比較中間值，便能發現分歧來自何時檢查容量。",
+        "With a bypass, supply four units first. Four remain in storage with no spill. Both calculations conserve water. Comparing intermediate values reveals that the capacity check happens at different times."
+      ],
+      [
+        "在交接記錄列出資料版本、單位、初值、規則、輸出表列和預期值。接手者先獨立重算，記錄第一個偏差，再討論要修改程式還是說明。",
+        "Record the version, units, initial state, rule, output row and expected value. The recipient recalculates independently and logs the first difference before the team revises the code or explanation."
+      ]
+    ],
+    "focus": [
+      "用 before、after 和 at the end of 明確標示時間。分清 expected、reproduced 和 pending 三種狀態。",
+      "Mark timing with before, after and at the end of. Distinguish expected, reproduced and pending results."
+    ],
+    "before": "The file shows four units left.",
+    "after": "In the bypass simulation, we supplied four units before applying the five-unit cap. End-of-day storage was four units. A separate calculation is pending.",
+    "why": [
+      "第二句旁的次序說明能解釋兩種結果為何不同。待覆核的資料仍標示待辦。",
+      "The timing explains the difference between results. The handover also tells the reader that verification remains pending."
+    ],
+    "task": [
+      "用模擬紀錄 T1，容量 4 m³，初始 1 m³，首兩天收水 7、0 m³，每日需求 3 m³。先溢後供。寫英文交接段，列首日溢出、兩天結存及次日缺水，交隊友核對。",
+      "Use simulated record T1. Capacity is 4 m³ and initial storage is 1 m³. Inflows are 7 and 0 m³, with daily demand of 3 m³. Overflow comes first. Report day-one spill, both closing volumes and day-two shortage for a peer check."
+    ],
+    "hint": [
+      "第一天先把可用水量限制在四立方米。次日由前一日結存開始。",
+      "Apply the four-cubic-metre cap before supplying day one. Carry the closing volume into day two."
+    ],
+    "model": "T1 simulation, volumes in cubic metres. Apply the cap before demand. Day 1 starts at 1 and receives 7. Of the 8 available, 4 spill and 3 are supplied, leaving 1. With no inflow, day 2 ends empty and falls 2 short. Please verify both rows independently.",
+    "checks": [
+      [
+        "版本、單位和規則齊全嗎？",
+        "Are version, units and rule given?"
+      ],
+      [
+        "次日沿用首日結存嗎？",
+        "Does day two use the previous closing volume?"
+      ],
+      [
+        "核對狀態是否真實？",
+        "Is the review status accurate?"
+      ]
+    ]
+  },
+  {
+    "id": "C23",
+    "title": [
+      "合寫完整英文比賽論文",
+      "Assembling a team paper"
+    ],
+    "aim": [
+      "全隊用同一道賽題和同一版本的資料完成英文論文，逐項核對摘要、圖表和附件。",
+      "Complete an English paper using one brief and one data version. Check the summary, figures and supporting files."
+    ],
+    "read": [
+      "建模 15.1–15.2、教材庫 W2 和 W5，對讀 IMMC 2025 第 2025006 和 2025017 隊的目錄。",
+      "Read Foundations 15.1–15.2 and W2 and W5. Compare the contents pages of IMMC 2025 teams 2025006 and 2025017."
+    ],
+    "ideas": [
+      [
+        "全隊只選一道題。開啟同一份 Word 或 LaTeX 範本，把每項要求連到方法、結果和建議。各人可帶入核對過的段落，但須統一符號和輸入版本。",
+        "Choose one brief. In a shared Word or LaTeX template, link each requirement to a method, result and recommendation. Import checked passages and reconcile symbols and input versions."
+      ],
+      [
+        "建模 15.1 模擬天象館有十個座位。若售十一張票而無人缺席，就有一人未能入場。每張收九點，退補一人十八點，這個情境的淨分是 81 點。",
+        "The mock planetarium in Foundations 15.1 has ten seats. If eleven tickets are sold and everyone comes, one person cannot enter. At nine points per ticket and eighteen per compensation, this scenario earns 81 points."
+      ],
+      [
+        "切勿把單一情境寫成期望值。先逐列檢查缺席機會和退補人數，再計算加權平均。完成正文才寫中英摘要，由非作者核對表列、短箋和重跑包。",
+        "Separate a single scenario from the expected score. Check each absence probability and compensation count before weighting the rows. Write both summaries last. Ask a non-author to check the table, memo and rerun files."
+      ]
+    ],
+    "focus": [
+      "用 in this scenario 指特定情境，用 on average under 指定加權假設。在全文保留同一個指標名稱。",
+      "Use in this scenario for one case and on average under for a weighted result. Keep the name of each measure consistent throughout."
+    ],
+    "before": "Selling eleven tickets earns 81 points.",
+    "after": "With all eleven buyers present, the refund policy yields 81 points. This is one outcome. The expected score also accounts for absences.",
+    "why": [
+      "改寫限定到場情況和處理方案，讀者知道還要查哪些列才能重算平均值。",
+      "Naming attendance and policy tells the reader which other rows are needed to recompute the average."
+    ],
+    "task": [
+      "用建模 15.1 天象館綜合題完成英文團隊稿、館長短箋和重跑包。先在此試寫一段。售 11 張，全退補，缺席 0、1、3 人的機會為 0.35、0.40、0.25。列淨分與期望值。",
+      "Complete the Foundations 15.1 planetarium challenge as an English team paper, director’s memo and rerun package. Rehearse one paragraph here. With 11 tickets and full compensation, absence counts 0, 1 and 3 have probabilities 0.35, 0.40 and 0.25. Give net scores and their expectation."
+    ],
+    "hint": [
+      "缺席者不退款。其餘售票量、改期方案和情境測試按 15.1 原題逐一完成。下方只示範首段核對。",
+      "Absentees get no refund. Follow the full brief in 15.1 for other sales levels, rescheduling and stress tests. The example covers one check only."
+    ],
+    "model": "Excerpt — For eleven tickets, the three net scores are 81, 99 and 99 points. Weighting them by 0.35, 0.40 and 0.25 gives 92.7 points. At most one buyer needs compensation. We still need to compare this policy with rescheduling and other sales levels.",
+    "checks": [
+      [
+        "全文回答原題所有要求嗎？",
+        "Does the paper cover every task?"
+      ],
+      [
+        "兩語摘要與圖表一致嗎？",
+        "Do both summaries match the figures?"
+      ],
+      [
+        "另一人能重算關鍵結果嗎？",
+        "Can another person rerun a key result?"
+      ]
+    ]
+  },
+  {
+    "id": "C24",
+    "title": [
+      "答辯、修訂與新問題",
+      "Defending and revising a result"
+    ],
+    "aim": [
+      "回應質疑，保留送評與修訂版本，再從尚未解決的限制提出新問題。",
+      "Respond to a challenge, keep both versions and turn a remaining limitation into a new question."
+    ],
+    "read": [
+      "建模 15.3、ICM 2007 第 2052 隊 §10.3。選出一個可以用新資料追問的限制。",
+      "Read Foundations 15.3 and ICM 2007 team 2052, §10.3. Identify a limitation that new evidence could address."
+    ],
+    "ideas": [
+      [
+        "承接 C23 模擬天象館，若只能全退補，售十一張有 35% 機會要退補一人。期望淨分 92.7 點，比售十張穩得的 90 點高 2.7 點。",
+        "In the C23 simulation with full compensation only, selling eleven tickets brings a 35% chance of compensating one person. Its expected 92.7 points exceed the guaranteed 90 from ten tickets by 2.7."
+      ],
+      [
+        "若評審問全員到場的機會升高會怎樣，先回答原建議是否穩定。設這個機會為 p，售十一張得 99 − 18p 點。當 p 為 0.5，兩個方案打和。",
+        "If a reviewer asks about higher full attendance, answer whether the advice is stable. Let p be that probability. Eleven tickets give 99 − 18p points in expectation. At p = 0.5 both options tie."
+      ],
+      [
+        "把原稿另存，列出假設改動、受影響的表列和需修改的建議。記錄每人的貢獻。可以沿用原題研究，也可以另選一個有可靠資料的問題。",
+        "Save the submitted draft separately. List the changed assumption, affected rows and revised advice. Record individual contributions. Extend the problem or choose a different question with adequate evidence."
+      ]
+    ],
+    "focus": [
+      "用 under the revised assumption 回應新條件，用 we would test 提出尚未執行的研究。",
+      "Use under the revised assumption for the changed condition. Use we would test for research that remains to be done."
+    ],
+    "before": "Our plan is robust to changes.",
+    "after": "With full compensation only, eleven tickets outperform ten in expected points while the probability of full attendance is below 0.50. At 0.50 the plans tie.",
+    "why": [
+      "回覆限定兩個售票方案和評分準則，並指出建議改變的界線，沒有聲稱已排除其他情況。",
+      "The reply identifies the two policies and criterion and gives the switching point. It leaves other scenarios open."
+    ],
+    "task": [
+      "模擬評審把全員到場機會改為 0.60。只比較全退補下售十張和十一張。寫英文答覆、修改理由和下一個可檢驗問題。另存團隊稿兩版及個人貢獻紀錄。",
+      "A mock reviewer changes the probability of full attendance to 0.60. Compare only ten and eleven tickets with full compensation. Write a reply, a revision rationale and a testable follow-up. Keep both team drafts and individual records."
+    ],
+    "hint": [
+      "用新機會重算十一張的期望淨分，找出要改的句子。說明哪一批獨立資料可核對新假設。",
+      "Recompute the expected score for eleven tickets and identify the sentence to change. Specify independent data for testing the new assumption."
+    ],
+    "model": "Under the revised assumption, choose ten tickets. Eleven yield 99 − 18 × 0.60 = 88.2 expected points, below 90. We revised the recommendation because the ranking reversed. In an independent sample of eleven-ticket shows, is the proportion with full attendance above 50%?",
+    "checks": [
+      [
+        "是否直接回答評審？",
+        "Is the challenge answered directly?"
+      ],
+      [
+        "有指出哪個數字令結論改變嗎？",
+        "Is the decisive change identified?"
+      ],
+      [
+        "新問題仍標為待驗證嗎？",
+        "Is the follow-up clearly untested?"
+      ]
+    ]
+  }
+]

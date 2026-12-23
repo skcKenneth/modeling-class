@@ -1,0 +1,106 @@
+---
+import Shell from '../../components/Shell.astro'
+import {url,link} from '../../lib/course.mjs'
+import {chapterList,tracks,papers,unitLink,templates,packLink,units} from '../../lib/writing.mjs'
+import '../../styles/writing.css'
+---
+<Shell title="論文寫作 · Paper writing">
+<div class="wr">
+ <div class="crumb"><a href={url('')}>← 建模課程 · Modeling</a><span>PAPER WRITING　 /　01 — 02</span></div>
+ <section class="wr-open">
+  <div>
+   <h1>論文寫作<small lang="en">Writing a modeling paper</small></h1>
+   <p>先用一句英文說清楚結果，再讓讀者從數據看懂你的判斷。<small lang="en">Start with a single sentence. Show how your evidence supports a decision.</small></p>
+   <div class="actions"><a class="btn" href={unitLink('C01')}>從第一課開始 · Start C01 →</a><a href={unitLink('R17')+'?case=results'}>已有研究結果 · Start R17 →</a></div>
+   <a id="writing-resume" hidden></a>
+  </div>
+  <a class="wr-example" href={unitLink('C15')}>
+    <div class="eyebrow">C15　/　敏感度 · SENSITIVITY</div>
+    <span class="wr-cross" lang="en">More oven time is always worth buying.</span>
+    <span class="wr-demo" lang="en">At $1.50 per hour, rent <br/>the <em>fifth hour only.</em></span>
+    <span>每小時租金 1.50 元，為何只租第五小時？<small lang="en">Compare earnings with rent →</small></span>
+  </a>
+ </section>
+ <nav class="wr-nav" aria-label="寫作目錄 · Writing directory">
+  {tracks.map(t=><a href={'#'+t.slug}>{t.title[0]}<small lang="en">{t.title[1]}</small></a>)}
+  <a href="#library">範文精讀<small lang="en">Readings</small></a><a href="#templates">論文範本<small lang="en">Templates</small></a>
+ </nav>
+ <div class="wr-links"><a href={url('writing/course-guide.pdf')}>課程指南及 58 課對照表 · Course guide and lesson map (PDF) ↓</a></div>
+ <div class="wr-filter"><label for="wr-search">找單元 · Find a unit</label><input id="wr-search" type="search" placeholder="摘要、C15、9.5、abstract" /><output id="wr-count" aria-live="polite">{units.length} / {units.length}</output></div>
+ <p hidden id="wr-empty">試試課號或另一個關鍵詞。<small lang="en">Try a unit number or another keyword.</small></p>
+ {tracks.map((t,i)=><section id={t.slug} class:list={['wr-track',{'wr-research':i===1}]}>
+  <div class="wr-label">0{i+1}　/　{t.key}01 — {t.key}24</div>
+  <h2>{t.title[0]}<small lang="en">{t.title[1]}</small></h2>
+  <p>{t.objective[0]}<small lang="en">{t.objective[1]}</small></p>
+  {i===0?<p class="wr-tip">不需要程式基礎。第 13 章個人全文選修，團隊合寫完整英文稿。<small lang="en">No coding experience needed. The Chapter 13 solo paper is optional. Submit a full team paper.</small></p>:
+  <p class="wr-tip">可沿用賽題或另選題目。已有可核對結果可直入 R17。完成真實研究與英文論文後，另評估投稿潛力。<small lang="en">Continue a contest project or start afresh. With results in hand, join R17. Finish an actual study and paper. Publication potential is assessed separately.</small></p>}
+  {i===1&&<div class="wr-links"><a href={unitLink('R01')+'?case=extend'}>延伸賽題 · Extend a project → R01</a><a href={unitLink('R01')+'?case=new'}>另開專題 · New study → R01</a><a href={unitLink('R17')+'?case=results'}>已有成果 · Existing results → R17</a></div>}
+  {chapterList.filter(c=>c.track.key===t.key).map(ch=><section id={ch.code} class="wr-chapter">
+    <div class="wr-ch-head"><div class="wr-label">{ch.code}</div>
+     <h3>{ch.title[0]}<small lang="en">{ch.title[1]}</small></h3>
+     <div class="wr-links"><a href={packLink(ch.code,'notes')}>講義 · Notes ↓</a><a href={packLink(ch.code,'beamer')}>投影片 · Beamer ↓</a><a href={packLink(ch.code,'source')} download>TeX ↓</a></div>
+    </div>
+    {ch.units.map(u=><a href={unitLink(u.id)} class="wr-row" id={'unit-'+u.id} data-u={u.id} data-topics={u.read.join(' ')}>
+      <b>{u.id}</b><span>{u.title[0]}<small lang="en">{u.title[1]}</small></span><span>{u.aim[0]}<small lang="en">{u.aim[1]}</small></span><span class="wr-progress">↗</span>
+    </a>)}
+  </section>)}
+ </section>)}
+ <section id="library" class="wr-block">
+  <div class="wr-label">READING ROOM</div>
+  <h2>範文精讀<small lang="en">Read the evidence behind the claim</small></h2>
+  <p>先按指定位置閱讀，再核對數字和結論。歷屆得獎文章供分析寫法，請另查當屆規則。<small lang="en">Use the marked passages to check claims. Past winners illustrate writing choices. Check the current brief separately.</small></p>
+  {papers.map(p=><div class="wr-paper"><div><div class="wr-label">{p.label}</div><h3><a href={p.href} target="_blank" rel="noopener">{p.title[0]} ↗<small lang="en">{p.title[1]}</small></a></h3></div>
+   <div><b>{p.where}</b><p>{p.guide[0]}<small lang="en">{p.guide[1]}</small></p>
+    <div class="wr-links">{p.award&&<a href={p.award} target="_blank" rel="noopener">Outstanding · 官方紀錄 ↗</a>}
+    {p.doi&&<a href={p.doi}>DOI ↗</a>}{p.preprint&&<a href={p.preprint}>預印本 · Preprint ↗</a>}{p.units.map(id=><a href={unitLink(id)}>{id}</a>)}</div></div>
+  </div>)}
+  <h3>寫作參考書 <small lang="en">Books to consult</small></h3>
+  <p>Hilary Glasman-Deal · <cite>Science Research Writing</cite> (2010)<small>第 1–5 單元對照引言、方法、結果、討論及摘要的寫法。<span lang="en">Units 1–5 cover introductions, methods, results, discussion and abstracts.</span></small></p>
+  <p>Wendy Laura Belcher · <cite>Writing Your Journal Article in Twelve Weeks</cite> (2nd ed., 2019)<small>由零起步讀第 0 週，已有初稿可看第 7–12 週與 Week X。<span lang="en">Use Week 0 for a new project and Weeks 7–12 plus Week X to revise.</span></small></p>
+  <nav class="wr-links" aria-label="舊教材 · Earlier workshops">{[1,2,3,4,5].map(i=><a href={link('writing-0'+i)}>W{i} · {['架構 Structure','摘要 Summary','驗證 Checks','文字 Prose','圖表 Figures'][i-1]} ↗</a>)}</nav>
+ </section>
+ <section id="templates" class="wr-block"><div class="wr-label">MANUSCRIPTS</div><h2>論文範本<small lang="en">Choose one format for your team</small></h2>
+  <p>複製修訂稿到團隊文件，替換示例數據，移除教學提示。正式投稿或參賽前，核對當屆官方格式。<small lang="en">Move only the revised text into your shared document. Replace sample data, remove prompts and check official requirements.</small></p>
+  {tracks.map(t=><div class="wr-paper"><h3>{t.title[0]}<small lang="en">{t.title[1]}</small></h3>
+  <div class="wr-links">{templates(t.slug).map(f=><a class="wr-file" download={!f.href.endsWith('.pdf')} href={f.href}>{f.label} ↓</a>)}</div></div>)}
+ </section>
+</div>
+</Shell>
+<script>
+ import crosswalk from '../../data/writing/links.json'
+ const rows = [...document.querySelectorAll<HTMLAnchorElement>('[data-u]')]
+ const field=document.querySelector<HTMLInputElement>('#wr-search')!
+ const resume=document.querySelector<HTMLAnchorElement>('#writing-resume')!
+ const update=()=>{
+   let n=0
+   const q=field.value.toLowerCase().trim()
+   const core=crosswalk.find(item=>item.id===q)
+   for(const row of rows){
+     if(!row.dataset.path)row.dataset.path=row.pathname
+     row.href=row.dataset.path+(core?'?case='+core.id+'#practice':'')
+     row.hidden=core?!core.units.includes(row.dataset.u!):!(row.textContent+' '+row.dataset.topics).toLowerCase().includes(q)
+     if(!row.hidden)n++
+   }
+   document.querySelectorAll<HTMLElement>('.wr-chapter,.wr-track').forEach(s=>s.hidden=!s.querySelector('[data-u]:not([hidden])'))
+   document.getElementById('wr-count')!.textContent=n+' / '+rows.length
+   document.getElementById('wr-empty')!.hidden=n!==0
+ }
+ field.oninput=update
+ document.querySelectorAll<HTMLAnchorElement>('.wr-nav a').forEach(a=>a.onclick=()=>{field.value='';update()})
+ window.addEventListener('pageshow',()=>{
+  update()
+  resume.hidden=true
+  try{
+   const last=JSON.parse(localStorage.getItem('mc:writing:last')||'{}')
+   const keys=Object.keys(localStorage).filter(k=>k.startsWith('mc:writing:v1:'))
+   for(const row of rows){
+     row.querySelector('.wr-progress')!.textContent=keys.some(k=>k.startsWith('mc:writing:v1:'+row.dataset.u+':'))?'有稿 · Draft':'↗'
+     if(row.dataset.u===last.unit&&typeof last.caseId==='string'&&keys.includes('mc:writing:v1:'+last.unit+':'+last.caseId+(last.version&&last.version!=='main'?':'+last.version:''))){
+       resume.href=row.pathname+'?case='+encodeURIComponent(last.caseId)+'&v='+encodeURIComponent(last.version||'main')+'#practice'
+       resume.textContent='接續草稿 · Resume '+last.unit+' →';resume.hidden=false
+     }
+   }
+  }catch{}
+ })
+
+</script>

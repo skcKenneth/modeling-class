@@ -5,7 +5,7 @@ export const {chapters,refs,old}=data('foundation-map.json')
 export const stages=[
   ['建模入門','First steps','用一張圖和一段短程式說明你的決定。','Explain a decision with one figure and a short program.'],
   ['系統化建模方法','Methods','從問題選擇方法，推導、實作，再用另一種方法核對。','Choose a method, derive it, implement it and check it independently.'],
-  ['綜合建模實戰','Independent investigation','尋找真實資料，獨立完成論文並接受同伴覆核。','Find real data, write a paper and invite a peer to reproduce it.'],
+  ['綜合建模實戰','Independent investigation','用真實資料分章寫作，互評並修訂。個人全文選修。','Write and revise sections using real data and peer review. An individual paper is optional.'],
   ['競賽訓練','Contest practice','交換角色、合寫論文，為整個方案答辯。','Rotate roles, write together and defend the team’s recommendation.']
 ]
 export const units=chapters.flatMap(c=>c.units.map(u=>({...u,chapter:c.id,stage:c.stage})))

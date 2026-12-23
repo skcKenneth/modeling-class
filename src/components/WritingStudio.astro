@@ -1,0 +1,88 @@
+---
+import Duo from './WritingPair.astro'
+import {unitPath} from '../lib/foundation.mjs'
+import {templates} from '../lib/writing.mjs'
+const {u,core,track}=Astro.props
+const contest=track.key==='C'
+const primary=u.id==='C15'?'9.5':'lesson'
+const projects=contest?[['team','團隊賽題 · Team project']]:[['extend','延伸賽題 · Extend a contest problem'],['new','新專題 · New research'],['results','已有成果 · Existing results']]
+---
+<section id="practice" data-unit={u.id} data-primary={primary}>
+ <div class="wr-label">03　/　{u.id}　·　WRITING STUDIO</div>
+ <h2>動筆與修訂<small lang="en">Draft and revise</small></h2>
+ <noscript>請啟用 JavaScript 儲稿，或下載講義離線練習。<small lang="en">Enable JavaScript to save, or use the printable notes.</small></noscript>
+ <div class="wr-cases">
+  <label>選案例 · Case
+   <select id="wr-case">
+    <option value={primary}>本課練習 · Lesson {primary==='lesson'?'':primary}</option>
+    {core.filter(c=>c.id!==primary).map(c=><option value={c.id}>建模 · Modeling {c.id}</option>)}
+    {projects.map(([k,label])=><option value={k}>{label}</option>)}
+   </select>
+  </label>
+  <label>稿件 · Version<select id="wr-version"><option value="main">原稿 · Main</option></select></label>
+  <button id="wr-new">另開一稿 · New draft</button>
+  <output id="wr-status" aria-live="polite"></output>
+ </div>
+ <div class="wr-practice-grid">
+  <div>
+   <div class="wr-brief">
+    <div class="wr-label">寫作任務 · YOUR TASK</div>
+    <div data-prompt={primary}><Duo v={u.task}/></div>
+    {core.map(c=><div data-core={c.id} hidden>
+     {c.id!==primary&&<><Duo v={c.bridge}/><Duo v={u.aim}/></>}
+     <a href={unitPath(c.id)+'#writing'}>建模 · {c.id} ↗</a>
+    </div>)}
+    <div id="wr-personal" hidden>
+     <Duo v={u.aim}/>
+     <Duo v={contest?
+      ['在整篇論文中沿用同一賽題和同一版輸入。按你們的資料完成這一步，記下證據出處。','Use one problem and one input version throughout the team paper. Complete this step with your own data and record its source.']:
+      ['沿用你的研究問題與證據紀錄，列明已核實和待確認的部分。','Use your own research question and evidence log. Distinguish verified findings from open questions.']}/>
+     <details><summary>課堂示範 · Example task</summary><Duo v={u.task}/></details>
+    </div>
+    <details><summary>需要提示 · Hint</summary><Duo v={u.hint}/></details>
+   </div>
+   <h3>核對重點<small lang="en">Use these questions in review</small></h3>
+   <small id="wr-adapt" hidden>以下核對和示例取自本課，依選題調整。<span lang="en">Adapt the lesson checks and example to your case.</span></small>
+   {u.checks.map((v,i)=><label class="wr-check"><input type="checkbox" data-save={'check'+i}/><span>{v[0]}<small lang="en">{v[1]}</small></span></label>)}
+   <details><summary>修訂後才對照 · Compare after revising</summary><blockquote lang="en">{u.model}</blockquote></details>
+   <details class="wr-backups" id="wr-backups"><summary>私人備份與還原 · Backup and restore</summary>
+    <p>草稿只存在此瀏覽器。每份備份只含目前稿件，包括初稿和評語。轉裝置或清除資料前逐稿下載。<small lang="en">Drafts stay in this browser. Back up each version separately before switching devices or clearing data. The file includes private notes.</small></p>
+    <button id="wr-export">下載本稿 · Save JSON</button>
+    <label>預覽備份 · Preview backup<input id="wr-import" type="file" accept=".json,application/json"/></label>
+    <output id="wr-preview" aria-live="polite"></output>
+    <button hidden id="wr-confirm">保留原稿並匯入 · Import a copy</button>
+   </details>
+  </div>
+  <div class="wr-fields">
+   <label>題目或版本名稱 · Project or version title<input type="text" data-save="title" maxlength="100"/></label>
+   <label>1　英文初稿 · First draft<textarea rows="6" data-save="draft" lang="en"></textarea></label>
+   <div class="wr-count" id="wr-first"></div>
+   <label>2　核對方式 · Review type<select data-save="mode"><option value="pending">待互評 · Awaiting review</option><option value="self">自測 · Self-check</option><option value="peer">已互評 · Peer review</option></select></label>
+   <label>意見及待核對位置 · Feedback and evidence to check<textarea rows="3" data-save="feedback"></textarea></label>
+   <div class="wr-controls"><label for="wr-revision">3　修訂稿 · Revision</label><button id="wr-copy-first">由初稿開始 · Use first draft</button></div>
+   <textarea id="wr-revision" lang="en" rows="6" data-save="revision"></textarea>
+   <div class="wr-count" id="wr-final"></div>
+   <label>修改理由 · Why did you change it?<textarea rows="2" data-save="reason"></textarea></label>
+   <label>個人貢獻及分工 · Contributions and roles<textarea rows="2" data-save="roles"></textarea></label>
+   {u.id==='C24'&&<label>團隊稿 · Team paper<select data-save="team"><option value="preparing">準備中 · In progress</option><option value="assembled">已合稿 · Assembled</option><option value="defended">答辯後已修訂 · Revised after defence</option></select></label>}
+   {u.id==='R24'&&<>
+    <label class="wr-check"><input type="checkbox" data-save="paper"/>已完成研究、英文全文與證據檔案 · Study, article and evidence complete</label>
+    <label>導師意見 · Mentor recommendation<select data-save="advice"><option value="pending">待評估 · Pending</option><option value="more">補足證據 · More evidence needed</option><option value="consider">可準備投稿 · Consider submission</option><option value="shelve">暫緩 · Defer</option></select></label>
+    <label>投稿紀錄 · Submission record<select data-save="submission"><option value="none">未投稿 · Unsubmitted</option><option value="mock">只作模擬 · Simulation only</option><option value="sent">作者已另行投稿 · Submitted externally by authors</option></select></label>
+    <small>只作個人紀錄，網站不會投稿。 · Personal record only. This site sends nothing.</small>
+   </>}
+  </div>
+ </div>
+ <section class="wr-share">
+  <div class="wr-label">04　/　只交選定段落 · HANDOFF</div>
+  <p>先在修訂稿選取段落，再預覽交接文字。沒有選取時會用整份修訂稿。初稿、評語和分工保留在私人備份。<small lang="en">Select a passage in the revision, or use the entire revision. Check the preview before downloading. Drafts, feedback and roles stay private.</small></p>
+  <div class="wr-evidence">
+   <label>圖表或證據出處 · Source or figure<textarea data-save="source" rows="2"></textarea></label>
+   <label>適用條件 · Conditions<textarea data-save="conditions" rows="2"></textarea></label>
+  </div>
+  <button id="wr-prepare">預覽交接文字 · Preview handoff</button>
+  <output id="wr-message" aria-live="polite"></output>
+  <div id="wr-handoff" hidden><pre id="wr-text"></pre><div class="wr-links"><button id="wr-copy">複製 · Copy</button><button class="btn" id="wr-download">下載 · Save TXT ↓</button></div></div>
+  <div class="wr-links"><b>合稿範本 · {track.title[1]}</b>{templates(track.slug).map(f=><a href={f.href} download={!f.href.endsWith('.pdf')}>{f.label} ↓</a>)}</div>
+ </section>
+</section>

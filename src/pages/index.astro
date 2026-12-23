@@ -11,7 +11,7 @@ import {byUnit,unitPath} from '../lib/foundation.mjs'
 <h1>從問題出發<br/>用數學作決定。</h1>
 <p class="intro">Start with a question.<br/>Make a decision with mathematics.</p>
 <p>從第一行 Python 到一篇完整的建模論文，<br/>再揀一個你想深入研究的方向。<small>Write your first program, build a team paper and choose a field to explore.</small></p>
-<div class="actions"><a class="btn" href={url('core/')}>開始建模 · Start here →</a><a href={link('0.8')}>試做一題 · Try a lab ↗</a></div>
+<div class="actions"><a class="btn" href={url('core/')}>開始建模 · Start here →</a><a href={url('writing/')}>論文寫作 · Writing →</a><a href={link('0.8')}>試做一題 · Try a lab ↗</a></div>
 <a hidden id="resume"></a>
 </div>
 <a class="plate" href={link('0.8')} aria-label="20 米圍欄 Garden lab">
@@ -39,7 +39,8 @@ import {byUnit,unitPath} from '../lib/foundation.mjs'
 {[
 ['01','建模共同基礎','Foundations','四階段由校園問題到團隊模擬賽，按能力或課本找課。','Four stages from school decisions to a team contest. Browse by topic or textbook.','core/'],
 ['02','雙語教材庫','Bilingual library','27 個重編單元、原版講義和建模工坊。','27 redesigned units, original notes and workshops.','library/'],
-['03','手寫講義','Lecture notes','選擇課節、章冊或合訂本。上堂跟寫，課後重溫。','Write on a lesson, chapter or whole book. Save your work locally.','notes/']
+['03','手寫講義','Lecture notes','選擇課節、章冊或合訂本。上堂跟寫，課後重溫。','Write on a lesson, chapter or whole book. Save your work locally.','notes/'],
+['04','論文寫作','Paper writing','先練習英文段落，再完成比賽論文或研究稿。','From first drafts to competition papers and research articles.','writing/']
 ].map(([n,z,en,d,s,r])=><a href={url(r)}><b>{n}</b><h3>{z}<small>{en}</small></h3><span>{d}<small>{s}</small></span><strong>↗</strong></a>)}
 </section>
 <section class="aside"><h2>由基礎課出發 <small>Start with a core lesson</small></h2>

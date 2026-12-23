@@ -4,6 +4,7 @@ import assert from 'node:assert/strict'
 import {lessons,collections,base,index,colors,books,fmt,link,opt} from '../src/lib/course.mjs'
 import {loadPyodide} from 'pyodide'
 import {resolve,sep} from 'node:path'
+import {checkWriting} from './writing/audit.mjs'
 import {checkFoundation} from './foundation-audit.mjs'
 import {checkElectives,checkExperiment} from './elective-audit.mjs'
 const files=readdirSync('dist',{recursive:true}).filter(f=>statSync('dist/'+f).isFile()).map(f=>f.replaceAll('\\','/'))
@@ -85,5 +86,6 @@ write('dist/sitemap.xml','<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns=
 const foundation=await checkFoundation({get,pair,py,record})
 const counts={lessons:record.length,core:collections.core.length,units:books.length,prep:collections[0].length,sections:146,subsections:160,reviews:14,appendix:collections.appendix.length,bilingual,refs,snippets:snippets+foundation.snippets,pages:html.length,foundation}
 counts.electives=electives
+counts.writing=await checkWriting({get})
 write('dist/release.json',JSON.stringify({revision:process.env.GITHUB_SHA||'local',counts,lessons:record},null,2))
 console.log('Release checks passed',counts)

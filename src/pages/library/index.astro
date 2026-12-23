@@ -7,6 +7,7 @@ import {collections,legacy,names,url} from '../../lib/course.mjs'
 <Shell title="教材庫 · Library" chapter={1}><div class="heading"><div class="eyebrow">03　 /　 LIBRARY</div><h1>雙語教材庫<small>Bilingual library</small></h1>
 <p>每課均可閱讀、投影、做實驗，並附上原版中英文筆記及英文投影片。<small>Read, present or experiment. Each unit links to original Chinese and English notes and English slides.</small></p>
 <a href="#archive">直達原有工坊及教材 · Archive & workshops ↓</a></div>
+<p><a class="btn" href={url('writing/')}>論文寫作課程 · Paper writing →</a></p>
 <Search/>
 {['lecture','supplementary','writing'].map(k=><section><h2>{names[k][0]} <small>{names[k][1]}</small></h2><List items={collections[k]}/></section>)}
 <section id="archive"><h2>原有教材與工坊 <small>Original resources & workshops</small></h2>

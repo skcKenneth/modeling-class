@@ -1,5 +1,13 @@
 # 數學建模班 · Mathematical Modeling
 
+## 論文寫作 · Paper writing
+
+[課程指南及 58 課對照表 · Course guide and lesson map](public/writing/course-guide.pdf) · [教材建置與驗收 · Build and checks](docs/writing.md)
+
+由 C01 學寫第一句英文，C21–C24 合寫比賽論文。R01 可延伸賽題或另開研究，已有成果可由 R17 起稿。進入課程首頁的「論文寫作」，或從建模課直接開始。完整個人論文在第 13 章屬選修。
+
+Visit Writing from the home page or any foundation lesson. Start with English sentences in C01 and work towards a complete team paper. R01 begins an original investigation. R17 opens the article writing sequence for students with existing results. The Chapter 13 solo paper is optional.
+
 ## [手寫講義 · Lecture notes](https://skckenneth.github.io/modeling-class/notes/)
 
 共同基礎及五門選修共 401 節。每節可選繁中或英文的上堂留白版及課後版，亦可下載章冊和全科合訂本。鍵入課號或標題找課。上堂版保留無橫線的演算和繪圖空間。合訂本右上角的 TOC 可跳到書末目錄。
