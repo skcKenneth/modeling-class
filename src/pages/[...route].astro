@@ -22,7 +22,7 @@ const chapterPath=track?track.route+'#ch-'+chapter:book?'library/':group==='core
 const p=l.code.match(/^p\s*=\s*([-+.\deE]+)\s*(?:#.*)?$/m)?.[1]
 const labels=['模型與假設 · Model & assumptions','初稿或預測 · First draft or prediction','同儕回饋與證據 · Peer feedback & evidence','修訂稿與限制 · Revision & limitations']
 ---
-<Shell chapter={chapter} title={l.title.join(' · ')}>
+<Shell chapter={chapter} title={l.title.join(' · ')} brief={l.lead}>
 <div class="lesson" data-id={id} data-flavor={track?'elective':garden?'garden':lp?'lp':river?'river':'plain'}>
 <div class="crumb"><a href={url(chapterPath)}>← {l.label.join(' · ')}</a><a id="return" hidden></a><span>{id}</span></div>
 <div class="heading compact">

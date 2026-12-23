@@ -78,7 +78,7 @@ const umap={
  'G5-11.3-J-03':['506','https://files.eric.ed.gov/fulltext/ED221381.pdf','閱讀 · Reading']
 }[t.id]
 ---
-<Shell title={t.id+' · '+kinds[t.type]} chapter={Number(t.unit.split('.')[0])-1}>
+<Shell title={t.id+' · '+kinds[t.type]} chapter={Number(t.unit.split('.')[0])-1} brief={t.prompt}>
 <div class="crumb"><a href={url('core/practice/')}>← 課本改編題 · Textbook practice</a>
 <a href={practiceUnit(t.unit)}>{t.unit}　同課練習 · Related problems</a></div>
 <div class="eyebrow">{t.id.startsWith('G')?'GIORDANO':'姜 · JIANG'}　/　{kinds[t.type]}

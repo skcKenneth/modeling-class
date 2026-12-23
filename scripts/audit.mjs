@@ -1,3 +1,4 @@
+import {previewIndex} from './preview-index.mjs'
 import {readFileSync as read,writeFileSync as write,statSync,existsSync,readdirSync} from 'node:fs'
 import {createHash} from 'node:crypto'
 import assert from 'node:assert/strict'
@@ -87,5 +88,6 @@ const foundation=await checkFoundation({get,pair,py,record})
 const counts={lessons:record.length,core:collections.core.length,units:books.length,prep:collections[0].length,sections:146,subsections:160,reviews:14,appendix:collections.appendix.length,bilingual,refs,snippets:snippets+foundation.snippets,pages:html.length,foundation}
 counts.electives=electives
 counts.writing=await checkWriting({get})
+previewIndex(process.env.GITHUB_SHA||'local')
 write('dist/release.json',JSON.stringify({revision:process.env.GITHUB_SHA||'local',counts,lessons:record},null,2))
 console.log('Release checks passed',counts)

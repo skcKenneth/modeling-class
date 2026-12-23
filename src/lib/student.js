@@ -146,6 +146,17 @@ all('[data-down]').forEach(b=>b.onclick=()=>{
  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([file],{type:'application/octet-stream'}));a.download='model-'+id+'.'+ext;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)
 })
 sync();show(0);choose(location.hash.slice(1),false)
+// A link to the same lesson can switch the mode without a new page load.
+window.addEventListener('hashchange',()=>{
+ const dest=location.hash.slice(1)
+ if(['read','present','lab'].includes(dest)||!dest){
+  choose(dest||'read',false)
+  if(dest) $('.tabs').scrollIntoView({block:'start'})
+ }else if(mode!=='read'&&document.getElementById(dest)?.closest('#read')){
+  choose('read',false)
+  document.getElementById(dest).scrollIntoView({block:'start'})
+ }
+})
 if(work){
  const params=new URLSearchParams(location.search)
  const source=params.get('back'), task=params.get('review')

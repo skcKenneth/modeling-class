@@ -2,27 +2,52 @@
 import {url,base,palette} from '../lib/course.mjs'
 import '../styles/site.css'
 import 'katex/dist/katex.min.css'
-const {title,chapter=0}=Astro.props
+const {title,chapter=0,brief}=Astro.props
+const canonical=new URL(Astro.url.pathname,Astro.site)
+const isHome=canonical.pathname===base
+const image=new URL(url('images/share-home.png'),Astro.site)
+// Keep the public bilingual question as the preview. Omit exercise answers and private notes.
+function summary(value,limit){
+ const text=value.replaceAll('$','').replace(/\s+/g,' ').trim()
+ if(text.length<=limit)return text
+ const part=text.slice(0,limit)
+ const sentence=part.match(/^.*(?:[。！？]|[.!?](?=\s))/u)?.[0]
+ if(sentence&&sentence.length>=limit/3)return sentence
+ return part.replace(/[a-zA-Z0-9\\]+$/,'').trimEnd()+'…'
+}
+const description=brief?title+'　'+summary(brief[0],76)+' '+summary(brief[1],138):
+ isHome?'從校園問題開始，建立數學模型，在 Python 實驗室檢驗假設。 Explore real decisions through bilingual lessons and Python labs.':
+ title+'　數學建模班雙語教材與課堂活動。 Bilingual mathematical modeling resources and classroom activities.'
 ---
 <!doctype html>
 <html lang="zh-Hant">
 <head>
 <meta charset="utf-8" /><meta name="viewport" content="width=device-width,initial-scale=1"/>
 <title>{title} · 數學建模班</title>
-<meta name="description" content="由高中建模到最優化、常微分方程、動力系統、數值方法與空間建模。Five bilingual electives with interactive Python labs."/>
-<link rel="canonical" href={new URL(Astro.url.pathname,Astro.site)}/>
+<meta name="description" content={description}/>
+<link rel="canonical" href={canonical}/>
+<meta property="og:title" content={title+' · 數學建模班'}/>
+<meta property="og:description" content={description}/>
+<meta property="og:type" content="website"/>
+<meta property="og:url" content={canonical}/>
+<meta property="og:image" content={image}/>
+<meta name="twitter:card" content="summary_large_image"/>
 <link rel="icon" href={url('favicon.ico?v=kc20261220')} sizes="16x16 32x32 48x48 64x64"/>
 <link rel="icon" href={url('favicon-32x32.png?v=kc20261220')} sizes="32x32" type="image/png"/>
 <link rel="icon" href={url('favicon.svg?v=kc20261220')} type="image/svg+xml" sizes="any"/>
 <link rel="apple-touch-icon" href={url('apple-touch-icon.png?v=kc20261220')} sizes="180x180"/>
 </head>
 <body style={palette(chapter)} data-base={base}>
-<header><nav>
+<a class="skip-main" href="#main">跳至主要內容 · Skip to content</a>
+<header><nav aria-label="主要導覽 · Main navigation">
 <a class="brand" href={base}><img src={url('images/kc-fold.svg')} width="40" height="40" alt=""/><span>數學建模班<small>Mathematical Modeling</small></span></a>
 <div class="navlinks"><a href={url('core/')}>共同課程<small>Core</small></a><a href={url('#tracks')}>進階方向<small>Tracks</small></a><a href={url('library/')}>教材庫<small>Library</small></a></div>
-<a class="back" href="https://skckenneth.github.io/zh/">返回個人網誌 ↗<small>Back to blog</small></a>
+<div class="kc-tools">
+  <div><a href="/zh/">主站</a><a lang="en" href="/">Main site</a></div>
+  <div><a href="/zh/search/?site=modeling-class">搜尋</a><a lang="en" href="/search/?site=modeling-class">Search</a></div>
+</div>
 </nav></header>
-<main id="main"><slot /></main>
+<main id="main" tabindex="-1"><slot /></main>
 <footer><div>數學建模班　 /　 Mathematical Modeling</div><a href={url('library/')}>原有教材及工坊 · Archive & workshops ↗</a><a href="https://github.com/skcKenneth/modeling-class">GitHub ↗</a></footer>
 </body>
 </html>
