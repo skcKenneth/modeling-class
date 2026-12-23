@@ -142,3 +142,53 @@ body:has(#wr-project[open]){overflow:hidden}
  .wr-layout,.wr-open{display:block}
  .wr-idea,.wr-row,.wr-paper,.wr-revise{break-inside:avoid}
 }
+.wr blockquote,.wr-part>div>p{white-space:pre-line;overflow-wrap:anywhere}
+.wr-quiz,.wr-transfer,#portfolio{margin-top:1.75rem;padding:1.5rem 0;border-block:1px solid var(--rule)}
+.wr-quiz{margin-bottom:2rem}
+.wr-choice,.wr-present-choice{display:grid;gap:.7rem;grid-template-columns:repeat(2,minmax(0,1fr));margin:1rem 0}
+.wr-choice button{display:flex;text-align:left;align-items:baseline;gap:.7rem;line-height:1.55;white-space:normal;font-weight:500;background:white;color:#263638;padding:1rem;border-color:var(--rule)}
+.wr-choice button b,.wr-present-choice b,#wr-verdict,#wr-unfilled{color:var(--ink)}
+.wr-choice button:hover{border-color:var(--ink)}
+.wr-choice button[aria-pressed=true] b{background:var(--ink);color:white;padding:0 .4rem}
+.wr-choice button[aria-pressed=true]{box-shadow:inset 0 0 0 1px var(--ink);border-color:var(--ink);background:var(--pale)}
+.wr-choice small,.wr-brief small{display:block;margin-top:.4rem}
+#wr-starter{margin:.8rem 0}
+.wr-transfer .wr-links{margin-block:1.4rem}
+.wr .wr-checkpoint{border:0;margin:.5rem 1rem}
+.wr .wr-exhibit{margin:1rem auto;padding:.7rem;background:white;color:#24333b;width:100%;max-width:46rem}
+.wr-exhibit svg{display:block;width:100%;font:18px/1.2 system-ui,sans-serif}
+.wr-exhibit figcaption{padding:.3rem 0 .9rem;text-align:left;font-weight:600}
+.wr .wr-exhibit table{display:table;width:100%;min-width:0;table-layout:fixed;margin:0;font-variant-numeric:tabular-nums;font-size:.95em}
+.wr .wr-exhibit :is(td,th){padding:.5em .3em;font-size:1em;line-height:1.45;white-space:normal;overflow-wrap:anywhere;border-bottom:1px solid var(--rule);text-align:center}
+.wr-exhibit th{background:var(--paper);color:var(--ink)}
+.wr-stage>section{width:100%;min-width:0}
+.wr-stage .wr-duo,.wr-stage blockquote{font-size:clamp(1.15rem,min(2.45vw,4vh),4rem)}
+.wr-stage .wr-present-choice .wr-duo{font-size:clamp(1.1rem,min(2vw,3.1vh),3rem)}
+.wr-stage .wr-exhibit{max-width:min(100%,100vh);font-size:clamp(1rem,2.6vh,2.4rem)}
+.wr-sample .wr-heading h1{overflow-wrap:anywhere;max-width:28ch;font-size:clamp(2.25rem,5vw,4rem)}
+.wr-contents{display:block;columns:2;column-gap:2rem;margin:2rem 0}
+.wr-contents a{display:block;border-top:1px solid var(--rule);padding:.55rem 0;break-inside:avoid}
+.wr-part{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);gap:6%;border-top:2px solid var(--ink);padding:2rem 0}
+.wr-part h2,.wr-set h3,#portfolio h2{margin:.5rem 0 1rem}
+.wr-part>div>p,#wr-selected{font:1.2rem/1.7 Georgia,serif;color:#213138}
+.wr-part aside{border-left:1px solid var(--rule);padding-left:1.25rem;font-size:.94rem}
+.wr-set{margin:2.4rem 0}
+.wr-pick{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;gap:1.5rem;align-items:center;border-bottom:1px solid var(--rule);padding:.75rem 0}
+.wr-pick :is(select,label){font-size:.9rem}
+#wr-selected{white-space:pre-wrap;overflow-wrap:anywhere;background:white;padding:1rem;max-height:65vh;overflow:auto}
+#wr-selected:empty{display:none}
+.wr-assembly li{padding:.45rem 0}
+@media(max-width:850px){
+ .wr-part,.wr-choice,.wr-present-choice{grid-template-columns:minmax(0,1fr);gap:.8rem}
+ .wr-part aside{background:var(--pale);padding:1rem}
+ .wr-pick{grid-template-columns:minmax(0,1fr) auto;gap:.5rem}
+ .wr-pick a{grid-column:1/-1}
+ .wr-contents{columns:1}
+ .wr .wr-exhibit{padding:.3rem;font-size:.85rem}
+ .wr-set,.wr-cases label{min-width:0}
+}
+@media print{
+ #wr-collection,#wr-reveal,.wr-transfer button,.wr-contents{display:none}
+ .wr-part{display:block}
+ .wr-part aside,.wr-exhibit{break-inside:avoid}
+}

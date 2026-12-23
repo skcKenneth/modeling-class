@@ -286,22 +286,22 @@
       "The revision separates the extent of spread from the choice of measures and names the person using them."
     ],
     "task": [
-      "模擬校長委託你預測未來五個上課日每天的午飯需求，再建議每天訂多少份以減少剩飯。寫兩行英文任務對照，列讀者、小問、證據及章節。",
-      "A mock brief asks you to forecast daily lunch demand for the next five school days and advise the principal on orders to reduce leftovers. Write two rows giving reader, question, evidence and section."
+      "校長要預測未來五個上課日的午膳需求，再決定每日訂餐量。先滿足預計需求，才比較剩飯。寫兩行英文，列讀者、小問、證據及章節。",
+      "Forecast lunch demand for five school days. Help the principal order enough to cover forecast demand, then compare leftovers. Write two rows giving reader, question, evidence and section."
     ],
     "hint": [
       "預測表回答第一問。讀者要比較訂購方案，還缺哪一項數據？",
       "A forecast table answers the first question. What else would the reader need to compare orders?"
     ],
-    "model": "Principal — How many meals will pupils request each day? Daily forecast table in Section 2. Principal — How many should we order each day? Estimated leftovers under alternative orders in Section 3.",
+    "model": "Principal | How many meals will pupils request each day? | Daily demand forecasts | Section 2\nPrincipal | Which orders cover forecast demand with the least surplus? | Demand and surplus by option | Section 3",
     "checks": [
       [
         "兩個動詞都有對應問題嗎？",
         "Does each verb have a question?"
       ],
       [
-        "證據能回答對應問題嗎？",
-        "Does the evidence answer that question?"
+        "有先考慮供應是否足夠嗎？",
+        "Does the comparison first check whether orders cover demand?"
       ],
       [
         "讀者可找到兩節嗎？",
@@ -476,10 +476,10 @@
       "A mock library has 15 minutes at lunch. Its manager can open one or two desks to reduce mean waiting time. Ten days of arrival and service times are available. No analysis is complete. Draft three short paragraphs."
     ],
     "hint": [
-      "用 Background、Problem 和 Approach 檢查每段功能。方法段可把最後兩天留作核對。",
-      "Check the purpose of each paragraph against Background, Problem and Approach. Consider reserving the last two days for testing."
+      "每段先寫一句。第三段要講清楚十天資料打算怎樣分配，分法可以有別於示例。",
+      "Start with one sentence per paragraph. In paragraph three, explain how you plan to split the ten days. Other justified splits are possible."
     ],
-    "model": "Background — The library has a 15-minute lunch period in which to serve pupils. Problem — The manager must decide whether one or two desks would give a shorter mean wait. Approach — We plan to model arrivals and service using eight days of records and check our predictions on the remaining two days.",
+    "model": "The library serves pupils during a 15-minute lunch break.\n\nThe manager must decide whether one or two desks would give pupils a shorter mean wait.\n\nWe plan to model arrival and service times using the first eight days of records and check the predictions on the final two days.",
     "checks": [
       [
         "背景能引出決定嗎？",
@@ -541,7 +541,7 @@
       "兩個符號都數整張成品。時間式的兩邊都要以分鐘計。",
       "Count whole copies in both entries. Express both sides of the constraint in minutes."
     ],
-    "model": "p — number of posters. f — number of leaflets. Both are nonnegative integers. The time constraint is 3p + f ≤ 30 minutes, with processing times in minutes per copy. Six posters and ten leaflets take 28 minutes.",
+    "model": "Let p count posters and f count leaflets. Both must be nonnegative integers. In minutes, the time limit is 3p + f ≤ 30. Six posters and ten leaflets require 3 × 6 + 10 = 28 minutes, so the order fits.",
     "checks": [
       [
         "符號次序清楚嗎？",
@@ -789,7 +789,7 @@
       "圖說界定橫線和數據來源，正文指出超標的日子和差額。",
       "Use the caption for the line and source. Give the day and amount above target in the text."
     ],
-    "model": "Figure 1. Daily mean waiting time in minutes, Monday to Wednesday, from simulated log Q. The horizontal line marks the seven-minute target. Only Tuesday exceeded the target, by two minutes (Figure 1).",
+    "model": "Figure 1. Daily mean waiting time in minutes, Monday to Wednesday, from simulated log Q. The horizontal line marks the seven-minute target.\n\nOnly Tuesday exceeded the target, by two minutes (Figure 1).",
     "checks": [
       [
         "橫縱軸和單位齊全嗎？",
@@ -845,13 +845,13 @@
     ],
     "task": [
       "模擬魚重練習只用首三尾調參。另兩尾實重 100、140 g。基準都估 110 g，新法估 95、150 g。列小表並寫英文核對段，說明兩法的 MAE。",
-      "In a simulated fish study, fit on the first three fish only. Two others weigh 100 and 140 g. The baseline predicts 110 g twice and a new method gives 95 and 150 g. Tabulate both errors and write a paragraph comparing MAE."
+      "In a simulation, the first three fish were used for fitting. Two test fish weigh 100 and 140 g. The baseline predicts 110 g twice. A new method predicts 95 and 150 g. Tabulate absolute errors and compare MAE."
     ],
     "hint": [
       "表中每列放同一尾魚，分別列出兩法的絕對誤差。",
       "Use one row per fish with separate columns for the two absolute errors."
     ],
-    "model": "Absolute errors in grams (baseline, new method) were (10, 5) for fish 4 and (30, 10) for fish 5. After fitting on fish 1–3, the new method gave a mean absolute error (MAE) of 7.5 g on the two held-out fish, compared with 20 g for the baseline.",
+    "model": "The baseline and the new method were checked on the same two fish. Mean absolute error (MAE) fell from 20 g to 7.5 g. The test covers only these two fish.",
     "checks": [
       [
         "調參和核對樣本分開嗎？",
@@ -1099,7 +1099,7 @@
       "把兩個遲交率轉成百分比。核對行可以保留分數，摘要要讓人知道還未比較甚麼。",
       "Convert both rates to percentages. Keep the fractions in the audit line and name the missing comparison in the summary."
     ],
-    "model": "We compared two delivery plans on the same 50 simulated orders. Plan B had a late delivery rate of 12% versus 20% for A. Choose B if punctuality alone matters. Costs remain unknown. Audit — Table 2, A: 10/50 = 20%, B: 6/50 = 12%.",
+    "model": "We compared two delivery plans on the same 50 simulated orders. Plan B had a late delivery rate of 12% versus 20% for A. Choose B if punctuality alone matters. Costs remain unknown.\n\nAudit · Table 2 gives 6/50 = 12% for B and 10/50 = 20% for A.",
     "checks": [
       [
         "讀者能指出比較的兩項方案嗎？",
@@ -1161,7 +1161,7 @@
       "分開短期試行和長期聘人。保留「模擬」一詞，指出現場應量度甚麼。",
       "Separate a trial from permanent staffing. Keep the simulation label and name what to measure on site."
     ],
-    "model": "Dear Principal, please check the staffing budget before testing a second library desk. Our simulation reduced the mean wait from nine to six minutes for the same visitors. We recommend a short trial if funds allow. Review actual waits and wages before extending it. Yours sincerely, The Modelling Team",
+    "model": "Dear Principal,\n\nPlease check the staffing budget before testing a second library desk. For the same visitors, simulated mean waiting time fell from nine minutes to six. If funds allow, try a second desk and review actual waits and wages before extending the trial.\n\nYours sincerely,\nThe Modelling Team",
     "checks": [
       [
         "首句有可執行的行動嗎？",
@@ -1223,7 +1223,7 @@
       "分別比較平均值和最大值。示例意見和真實回饋要分開保存。",
       "Compare the mean and maximum separately. Store the sample comment separately from actual peer feedback."
     ],
-    "model": "Revision — In simulated Table 4, both methods have a mean absolute error of 3 g. B has a smaller maximum error, 3 g versus 5 g. Response to the sample comment — We changed the claim because the two means are equal. An independent check is pending.",
+    "model": "Revision — In simulated Table 4, both methods have a mean absolute error of 3 g. B has a smaller maximum error, 3 g versus 5 g.\n\nResponse to the sample comment — We changed the claim because the two means are equal. An independent check is pending.",
     "checks": [
       [
         "能找到舊句和新句嗎？",
@@ -1278,14 +1278,14 @@
       "The two roles are distinct. The reviewer knows which rows and denominator to inspect."
     ],
     "task": [
-      "三人模擬隊只有借用紀錄和無比例尺的樹照。選擇估計每宗借用的成功率或每片葉子的面積，寫英文選題理由、方法和結果兩節的分工。",
-      "A mock team of three has only the loan records above and leaf photos without a scale. Choose between estimating success per request and area per leaf. Give a reason and assign writers and reviewers for Methods and Results."
+      "模擬三人隊只有兩天的借用請求（80、20 宗，成功 80、8 宗）和無比例尺的樹照。選擇估計借用成功率或每片葉子面積，寫英文理由及兩節分工。",
+      "A team of three has loan requests (80 and 20, with 80 and 8 successes) and leaf photos without a scale. Choose a rate per request or area per leaf. Justify the choice and assign Methods and Results."
     ],
     "hint": [
       "用 A、B、C 表示隊員。各節覆核人要與主筆不同，並交代哪一項新資料可令隊伍重新考慮選題。",
       "Use A, B and C as team members. Choose a different reviewer for each writer. Identify evidence that might reopen the topic choice."
     ],
-    "model": "Choose requests because both daily totals and successes are available. A reference scale could reopen the leaf question. Methods — A will define the denominator and B will check it. Results — C will report the rate and A will verify the two daily counts.",
+    "model": "We can estimate success per request because both counts are known. A scale is missing from the leaf photos.\nMethods · A defines the denominator. B checks it.\nResults · C reports 88 successes in 100 requests. A verifies both daily counts.",
     "checks": [
       [
         "選題建基於可用資料嗎？",
@@ -1396,7 +1396,7 @@
       "Use in this scenario for one case and on average under for a weighted result. Keep the name of each measure consistent throughout."
     ],
     "before": "Selling eleven tickets earns 81 points.",
-    "after": "With all eleven buyers present, the refund policy yields 81 points. This is one outcome. The expected score also accounts for absences.",
+    "after": "If all eleven buyers arrive, compensating the one excess arrival leaves 81 points. The expected score also accounts for absences.",
     "why": [
       "改寫限定到場情況和處理方案，讀者知道還要查哪些列才能重算平均值。",
       "Naming attendance and policy tells the reader which other rows are needed to recompute the average."
@@ -1406,8 +1406,8 @@
       "Complete the Foundations 15.1 planetarium challenge as an English team paper, director’s memo and rerun package. Rehearse one paragraph here. With 11 tickets and full compensation, absence counts 0, 1 and 3 have probabilities 0.35, 0.40 and 0.25. Give net scores and their expectation."
     ],
     "hint": [
-      "缺席者不退款。其餘售票量、改期方案和情境測試按 15.1 原題逐一完成。下方只示範首段核對。",
-      "Absentees get no refund. Follow the full brief in 15.1 for other sales levels, rescheduling and stress tests. The example covers one check only."
+      "每票收 9 點，缺席不退，超額到場每人退補 18 點。用各情境機率乘淨分再相加。依 15.1 比較其餘政策，這裏先練一段。",
+      "Collect 9 points per ticket. Absentees get no refund. Deduct 18 per excess arrival. Multiply each score by its probability and add. Then compare all policies in 15.1."
     ],
     "model": "Excerpt — For eleven tickets, the three net scores are 81, 99 and 99 points. Weighting them by 0.35, 0.40 and 0.25 gives 92.7 points. At most one buyer needs compensation. We still need to compare this policy with rescheduling and other sales levels.",
     "checks": [
@@ -1471,7 +1471,7 @@
       "用新機會重算十一張的期望淨分，找出要改的句子。說明哪一批獨立資料可核對新假設。",
       "Recompute the expected score for eleven tickets and identify the sentence to change. Specify independent data for testing the new assumption."
     ],
-    "model": "Under the revised assumption, choose ten tickets. Eleven yield 99 − 18 × 0.60 = 88.2 expected points, below 90. We revised the recommendation because the ranking reversed. In an independent sample of eleven-ticket shows, is the proportion with full attendance above 50%?",
+    "model": "Under the revised assumption, choose ten tickets if compensation is the only option. Eleven yield 99 − 18 × 0.60 = 88.2 expected points, below 90. The ranking reversed. How often do all eleven buyers attend in an independent sample of shows?",
     "checks": [
       [
         "是否直接回答評審？",

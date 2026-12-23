@@ -1,0 +1,866 @@
+{
+  "R01": {
+    "gap": "學生懂得指出舊模型只試過一種情境，仍未必能由「好不好」寫出有固定比較準則的研究問題。",
+    "start": [
+      "把「快」改成可以量度的時間。兩人各等 2 和 6 分鐘，平均等候時間是 (2 + 6) ÷ 2 = 4 分鐘。先決定用平均還是最久。",
+      "Turn “fast” into a time you can measure. Two waits of 2 and 6 minutes give a mean of (2 + 6) ÷ 2 = 4 minutes. Choose the mean or the longest wait before comparing."
+    ],
+    "quiz": [
+      "圖書館比較兩種排班，想知道一般讀者輪候多久。已決定以每人平均分鐘數為準。哪個問題可直接回答？",
+      "A library compares two staffing plans using mean minutes waited per visitor. Which question uses its chosen measure?"
+    ],
+    "options": [
+      [
+        "哪個排班的隊伍最短？",
+        "Which plan has the shortest queue?"
+      ],
+      [
+        "哪個排班的平均輪候時間較短？",
+        "Which plan gives the shorter mean wait?"
+      ]
+    ],
+    "correct": 1,
+    "explain": [
+      "每人等候的分鐘數可以相加再除以人數。隊伍長度數的是人，單憑人數無法算出平均分鐘數。",
+      "Add the waiting times and divide by the number of visitors. Queue length counts people. Those counts alone cannot give the mean wait in minutes."
+    ],
+    "frame": "Does […] change when […] stays fixed but […] varies? This matters to […] because […].",
+    "coach": [
+      "先填一個結果，再填一項固定條件和一項改動。Does 已帶出單數，用 change 原形。第二句寫誰要據此作哪個選擇。",
+      "Name one outcome, a fixed condition and a change. With a singular subject, does carries the ending, so use change. Then name a reader and a decision."
+    ],
+    "build": [
+      "選定一個專題，給它一個題名。延伸賽題就摘出原稿限制，另開題目就記下可用資料。用英文寫問題和理由各一句，另列需要量度或證明的項目。",
+      "Name one project. Record a contest limitation or a source for a new topic. Write a question and a rationale in English, one sentence each. List what you need to measure or prove."
+    ],
+    "projectFrame": "Does […] change […] under […]? This matters because […]."
+  },
+  "R02": {
+    "gap": "由資料列跳到分析單位，未示範如何用編號把重複量度合成一個比較值。",
+    "start": [
+      "同一書架上午借出 4 本，下午借出 7 本。兩列都標書架 A。按書架編號歸在一起，得到一個全日總數 11 本。",
+      "Shelf A recorded 4 loans in the morning and 7 in the afternoon. Both rows carry the key A. Group them by shelf to get one daily total of 11 loans."
+    ],
+    "quiz": [
+      "兩個水箱各有三筆每小時流入量。若每個水箱比較一次三小時總流入量，有多少個總數可比？",
+      "Two tanks each have three hourly inflow records. If you compare one three-hour total per tank, how many totals do you have?"
+    ],
+    "options": [
+      [
+        "兩個總數",
+        "Two totals"
+      ],
+      [
+        "六個總數",
+        "Six totals"
+      ]
+    ],
+    "correct": 0,
+    "explain": [
+      "總共六列。把每個水箱的三列相加，就得到兩個總數。把六列逐一比較會改成比較每小時的流入量。",
+      "There are six rows. Sum three rows for each tank to get two totals. Comparing all six rows individually would change the outcome to hourly inflow."
+    ],
+    "frame": "Each row records […] per […]. We group rows by […] to compare […].",
+    "coach": [
+      "per 後填一個單位，用單數，如 per visit。by 後寫讓你找回同一組資料的欄名，如 tank ID。",
+      "After per, give a singular unit such as visit. After by, use the field that tells you which rows belong together, such as tank ID."
+    ],
+    "build": [
+      "沿用 R01，做一張英文資料表，列一筆實例、單位、分組編號和比較量。重算一組核對。理論題改列一個符合定義的例子和一個不符合的例子。",
+      "For R01, make an English table with an example row, unit, group key and target. Check one group by hand. For theory, give an example and a case excluded by the definition."
+    ],
+    "projectFrame": "Each row represents […]. Within group […], we compare […] with […]."
+  },
+  "R03": {
+    "gap": "學生可能懂得「較小較好」，但不會由原始預測算出絕對誤差，或把平手寫成優勢。",
+    "start": [
+      "實際有 8 人和 10 人，預測為 6 人和 11 人。兩次各相差 2 人和 1 人，忽略方向後平均為 1.5 人，這就是平均絕對誤差（MAE）。",
+      "Actual counts are 8 and 10. Forecasts are 6 and 11. The distances are 2 and 1, regardless of direction. Their average, 1.5 people, is the mean absolute error (MAE)."
+    ],
+    "quiz": [
+      "預先主張「乙的 MAE 嚴格低於甲」。同一批測試，兩者 MAE 都是 1.5 人。如何判定？",
+      "Your claim says B has strictly lower MAE than A. Both score 1.5 people on the same test cases. What is the verdict?"
+    ],
+    "options": [
+      [
+        "乙勝出，因為沒有更差。",
+        "B wins because it did no worse."
+      ],
+      [
+        "兩者平手，乙未達勝出條件。",
+        "The methods tie. B misses the win criterion."
+      ]
+    ],
+    "correct": 1,
+    "explain": [
+      "嚴格低於要求乙的數值小於 1.5。平手符合「不高於」，卻不符合事前寫下的「低於」。",
+      "Strictly lower requires a value below 1.5 for B. A tie satisfies “no higher than” but fails the stated “lower than” rule."
+    ],
+    "frame": "We expect […] to have lower […] than […] on […]. A value of […] or higher would contradict this prediction.",
+    "coach": [
+      "用 lower 加指標，再用 than 引出對照方法。第二句可填 the baseline score，事前不用猜一個分數。",
+      "After lower, name the metric. Use than to introduce the other method. Write “the baseline score” in the second sentence if its value is still unknown."
+    ],
+    "build": [
+      "為 R02 的比較量寫兩句英文，預先列出你的主張和足以推翻它的結果。說明平手怎樣處理。若主張對所有情況成立，描述一個足以推翻它的反例應符合甚麼條件。",
+      "Write your claim and a result that would defeat it in two English sentences using R02. Include ties. For a universal claim, describe what a counterexample would have to satisfy."
+    ],
+    "projectFrame": "We expect […]. Finding […] would contradict this claim."
+  },
+  "R04": {
+    "gap": "由三句可行性描述跳至整頁研究計劃，初學者缺乏段落順序和資料取得檢查。",
+    "start": [
+      "先畫四格，每格留一個問題。誰要知道甚麼？現有甚麼證據？如何比較？資料不足時還可以回答甚麼？把四格依次擴寫成段落。",
+      "Draw four boxes. Who needs to know what? What evidence is available? How will you compare? What can you still answer if access fails? Expand each box into a paragraph."
+    ],
+    "quiz": [
+      "你有 12 個月的圖書館入場總數，逐小時紀錄仍待批。目前可完成哪個比較？",
+      "You have twelve monthly library entry totals. Hourly logs await approval. Which comparison can you complete now?"
+    ],
+    "options": [
+      [
+        "比較三月和四月的入場總數。",
+        "Compare March and April entry totals."
+      ],
+      [
+        "找出全年最繁忙的一小時。",
+        "Identify the busiest hour of the year."
+      ]
+    ],
+    "correct": 0,
+    "explain": [
+      "每月都有一個可查總數。相同月總數可由多種逐小時分布組成，所以仍須另取逐小時資料才可找出高峰。",
+      "Each month has a recorded total. Many hourly patterns can yield the same monthly sum, so finding the peak hour requires the hourly records."
+    ],
+    "frame": "We have access to […]. If […] remains unavailable, we will limit our comparison to […].",
+    "coach": [
+      "用 have 表達已確認的事實。If 引出的條件用現在時，下一個分句才用 will 寫打算怎樣做。",
+      "Use have for confirmed access. Put the condition in the present tense after if. Use will in the next clause to explain the planned response."
+    ],
+    "build": [
+      "將 R01–R03 填進四格，寫成一頁英文構想書，補上資料出處、取用許可、工具和後備方法。未確認前只用已獲准的資料。理論題列出可用定理及較小的命題。",
+      "Use R01–R03 to draft one English page in four parts. Add sources, permission, tools and a fallback. Use only authorised inputs. For theory, list known results and a narrower claim."
+    ],
+    "projectFrame": "To investigate […], we need […]. If unavailable, we will […]."
+  },
+  "R05": {
+    "gap": "學生容易把擬用的關鍵詞當成做過的搜尋，亦未必會留下零結果和排除理由。",
+    "start": [
+      "開啟圖書館的論文搜尋頁，把研究對象和結果各寫成一個詞組。先試「bus」和「waiting time」。抄下實際輸入，再改一個詞另存一行。",
+      "Open a library article search. Pick terms for the subject and outcome, such as bus and waiting time. Copy exactly what you enter. Change one term and log the next search on a new row."
+    ],
+    "quiz": [
+      "你已寫下搜尋詞，但未按搜尋。表格的結果數該怎樣填？",
+      "You have written the search terms but have yet to run the search. What should the results field say?"
+    ],
+    "options": [
+      [
+        "擬進行，結果待查。",
+        "Planned. Results pending."
+      ],
+      [
+        "已檢索，零項結果。",
+        "Searched. Zero results."
+      ]
+    ],
+    "correct": 0,
+    "explain": [
+      "零項是執行搜尋後才可觀察的結果。未執行時標示 planned，執行後再填日期、平台和實際數目。",
+      "Zero is an observed count after a search. Mark an unrun query as planned. Once you run it, add the date, database and actual count."
+    ],
+    "frame": "On […], we searched […] for “[…]” and found […] records. We retained […] because […].",
+    "coach": [
+      "實際檢索後才用 searched。依次填日期、平台、逐字查詢和結果數。零項時改寫末句，交代下一個要試的詞。",
+      "Use searched after a real search. Fill in the date, database, exact query and count. For zero hits, replace the last sentence with the next term to try."
+    ],
+    "build": [
+      "按 R04 題目實際搜尋並保存英文紀錄，列日期、平台、查詢、結果數、處理理由。找兩篇可查原文，記作者、年份、題名及連結，另試一組可能推翻主張的詞。",
+      "Run an R04 search. Log date, platform, query, hits and decisions in English. Save authors, year, title and link for two accessible papers. Try terms that might challenge your claim."
+    ],
+    "projectFrame": "On […], we searched […] for “[…]” and retained […] because […]."
+  },
+  "R06": {
+    "gap": "第一次讀比較表的學生容易把百分點當作相對百分比，也未必看懂平均絕對百分比誤差。",
+    "start": [
+      "實重 50 克，估計 45 克。相差 5 克，佔實重 5 ÷ 50 = 10%。各筆實重為正時，把這些百分比平均，便得到平均絕對百分比誤差（MAPE）。",
+      "A 50 g fish is estimated at 45 g. The 5 g gap is 10% of its true weight. With positive weights, averaging these percentages gives mean absolute percentage error (MAPE)."
+    ],
+    "quiz": [
+      "某教學表的誤差率由 20% 降至 15%。兩個百分數直接相減，差多少個百分點？",
+      "An error rate in a practice table falls from 20% to 15%. What is the gap in percentage points?"
+    ],
+    "options": [
+      [
+        "25 個百分點",
+        "25 percentage points"
+      ],
+      [
+        "5 個百分點",
+        "5 percentage points"
+      ]
+    ],
+    "correct": 1,
+    "explain": [
+      "20 − 15 = 5，單位是百分點。只有再除以原值 20，才得到相對降幅 25%。寫作時要交代選用哪個量。",
+      "Subtract 15 from 20 to get 5 percentage points. Dividing that gap by the original 20 gives a relative fall of 25%. Say which quantity you report."
+    ],
+    "frame": "[…] reported […] and […] in Table […]. We calculated a difference of […] percentage points.",
+    "coach": [
+      "首格用作者和年份。若表中兩個數字以克表示，便把末尾單位改成 grams。核對表頭和註腳才動筆。",
+      "Start with authors and year. If the table reports two values in grams, change the last unit to grams. Check the column heading and footnote before drafting."
+    ],
+    "build": [
+      "用 R05 兩篇原文各填一列英文比較表，列頁碼或表號、對象、方法、指標、數值、限制。把自行重算另列。理論題以假設、結論和原證明位置替代數值欄。",
+      "Write two English rows from R05. Give page or table, target, method, metric, values and limits. Separate your arithmetic. For theory, record hypotheses, conclusion and proof location."
+    ],
+    "projectFrame": "For […], […] reported […] in […]. This comparison is limited by […]."
+  },
+  "R07": {
+    "gap": "學生即使懂得並列兩篇文章，仍可能只抄兩句摘要，忽略讀者究竟可從比較中得出甚麼。",
+    "start": [
+      "改述時先遮住原句，保留對象、動作、範圍。把「每天記下 3 號站的總客量」改寫為「研究按日統計一個車站的客量」，再回看原文補上站號及引用。",
+      "Cover the source sentence. Keep the subject, action and scope. Restate “logged daily totals at Stop 3” as “counted passengers each day at one stop”. Restore the stop ID and citation."
+    ],
+    "quiz": [
+      "兩份教學紀錄分別報告「每程 8 人」和「每天 30 人」。沒有每天班次。哪一句可放在兩項資料之後？",
+      "Practice reports give 8 riders per trip and 30 per day. Trips per day are unknown. Which sentence follows from both reports?"
+    ],
+    "options": [
+      [
+        "第二份紀錄的每程人數較多。",
+        "The second report shows more riders per trip."
+      ],
+      [
+        "要比較每程人數，還欠第二份紀錄的班次。",
+        "A per-trip comparison requires the second report’s trip count."
+      ]
+    ],
+    "correct": 1,
+    "explain": [
+      "每天總人數除以當天班次才得到每程平均人數。30 和 8 的分母不同，直接排大小會使讀者誤解。",
+      "Divide daily riders by the number of trips to obtain riders per trip. Ranking 30 against 8 directly mixes two denominators."
+    ],
+    "frame": "[…] measured […], whereas […] measured […]. This difference limits […] because […].",
+    "coach": [
+      "在 whereas 兩邊各寫一句有主語和動詞的話，把作者年份放在相關分句。最後一句提出你自己的推論。",
+      "Give each side of whereas a subject and a verb. Put the author and year beside each source claim. Use the last sentence for your inference."
+    ],
+    "build": [
+      "沿用 R06 的兩列資料，以共同問題開段。用自己的英文各述一項有出處的觀察，再寫這個差異怎樣影響你的研究設計。逐句對回原文，檢查有否擴大範圍。",
+      "Open an English paragraph with one question from R06. Paraphrase one cited finding per source and explain how their difference shapes your design. Check each claim against its source."
+    ],
+    "projectFrame": "Both studies address […], but they differ in […]. We therefore […]."
+  },
+  "R08": {
+    "gap": "知道要避免「首次」仍不足以選好研究缺口，學生需要練習先找可能已有答案的文獻再收窄計劃。",
+    "start": [
+      "在 R06 表多加一欄「已測條件」。文獻只測晴天，就先記「雨天未在此文測試」。再用 rain 和同一方法名稱搜尋，看看別篇是否已回答。",
+      "Add a “conditions tested” column to R06. If a paper covers dry days, write “rain untested here”. Search again with rain and the method name to see whether another paper fills the gap."
+    ],
+    "quiz": [
+      "你擬測夜間客量。新找到一篇比較相同方法、同一城市夜間客量的文章。下一步哪個做法有助確認貢獻？",
+      "You plan to study night ridership. A new paper compares the same methods at night in your city. Which step helps assess your contribution?"
+    ],
+    "options": [
+      [
+        "核對時段及評分方法，重寫仍未回答的問題。",
+        "Check the hours and scoring rule. Rewrite the open question."
+      ],
+      [
+        "沿用原來的「首個夜間研究」標題。",
+        "Keep the original “first night study” title."
+      ]
+    ],
+    "correct": 0,
+    "explain": [
+      "已有夜間研究會推翻原來的首次聲稱。核對具體條件後，才知道是否仍有資料缺口，或值得用另一批資料重做。",
+      "A night study already exists. Check the precise conditions to see whether a gap remains or a replication with fresh data would be useful."
+    ],
+    "frame": "The studies we checked cover […]. We will test […] to help […] decide […].",
+    "coach": [
+      "用現在時寫已查文獻的範圍。把尚未執行的比較寫作 will test，若是重做則直接說 we will repeat。",
+      "Use the present tense for the scope of the sources. Use will test for a planned comparison. Say we will repeat when replication is the aim."
+    ],
+    "build": [
+      "把 R07 段落接到你的研究問題。重查最接近的一篇，寫三句英文交代已知、仍欠的證據和你會提供的比較或證明。若答案已有，修訂 R04 並留存舊版。",
+      "Connect R07 to your question. Recheck the closest paper. Write three English sentences on the known result, missing evidence and your test or proof. Revise R04 if needed and keep the old plan."
+    ],
+    "projectFrame": "Previous work established […]. It remains unclear whether […]. We test […]."
+  },
+  "R09": {
+    "gap": "學生初見容差未必懂得怎樣判定是否吻合，亦容易把自己輸入碰巧相近的結果當成重現。",
+    "start": [
+      "容差是開始前訂下的可接受差距。目標 4.00，容差 0.02，若規則是差距不超過 0.02，則 3.98 到 4.02 都在範圍內，兩端也算。",
+      "A tolerance is a gap allowed in advance. For a target of 4.00 and a maximum gap of 0.02, results from 3.98 to 4.02 qualify, including both endpoints."
+    ],
+    "quiz": [
+      "原表是 5.00，容差 0.01。你用另一批資料計得 5.00。哪個紀錄準確？",
+      "A paper reports 5.00 with a tolerance of 0.01. You obtained 5.00 on a different dataset. Which record is accurate?"
+    ],
+    "options": [
+      [
+        "我們已重現原表結果。",
+        "We reproduced the published result."
+      ],
+      [
+        "新資料得到相同數值，原表仍待核對。",
+        "The new data gave the same value. The original result remains unchecked."
+      ]
+    ],
+    "correct": 1,
+    "explain": [
+      "兩數相減為零，仍需核對輸入。資料不同時，分數可以碰巧一樣。應保留新測試的紀錄，再找原資料和設定。",
+      "The numerical gap is zero, but the inputs differ. Scores can coincide by chance. Keep the new test record and look for the original data and settings."
+    ],
+    "frame": "Using […] with […], we obtained […]. The reference was […]. The remaining discrepancy is […].",
+    "coach": [
+      "在 using 後寫輸入版本，with 後寫方法及設定。若未能重跑，改用 We could not rerun … because … 填明欠缺的條件。",
+      "After using, identify the inputs and version. After with, give the method and settings. If blocked, write “We could not rerun … because …” and name the missing item."
+    ],
+    "build": [
+      "從 R06 選一項基準並實際重做。用英文附出處、輸入、操作、容差、預期值和實得值。欠資料就記錄缺口並改選可重算基準。理論題重推一個已知特例。",
+      "Repeat a baseline from R06. Log source, inputs, steps, tolerance, target and output in English. If blocked, name the gap and find a checkable baseline. For theory, rederive a known case."
+    ],
+    "projectFrame": "Using the published […] with […], we expected […] and obtained […]."
+  },
+  "R10": {
+    "gap": "初學者可能照抄更新式而未理解每項何時出現，也不知道邊界核對要代入哪個值。",
+    "start": [
+      "先用一句話定義符號。若水缸每次流失 10%，便把百分數除以 100 得 r = 0.10。流失後保留的比例是 1 − r = 0.90。",
+      "Define each symbol in words. For a 10% loss, divide the percentage by 100 to get r = 0.10. The fraction left after the loss is 1 − r = 0.90."
+    ],
+    "quiz": [
+      "假設水缸不溢流，加入量為零，原有 40 公升而流失一半。交換「流失」和「補水」次序，會怎樣？",
+      "Assume no overflow. The tank starts at 40 litres, loses half its water and receives zero refill. What happens if you reverse the order?"
+    ],
+    "options": [
+      [
+        "兩種次序均剩 20 公升。",
+        "Both orders leave 20 litres."
+      ],
+      [
+        "先補水會剩 40 公升。",
+        "Refilling first leaves 40 litres."
+      ]
+    ],
+    "correct": 0,
+    "explain": [
+      "零補入量不會改變水量，兩種次序仍須扣掉 40 的一半。保留 40 公升等於漏了流失步驟。",
+      "A zero refill leaves the volume unchanged. Either order still removes half of 40. Keeping 40 would skip the loss step."
+    ],
+    "frame": "We first […] because […]. When […] equals zero, the equation reduces to […].",
+    "coach": [
+      "because 後寫一個有動詞的理由。選一個在題目中容許為零的量，再用 reduces to 寫出代入後較簡單的式子。",
+      "Follow because with a clause containing a verb. Set a quantity to zero only if allowed. Use reduces to for the simpler expression you obtain."
+    ],
+    "build": [
+      "沿用 R09，寫英文方法小節。先定義輸入和單位，再從一項假設解釋關鍵一步，手算一個可行邊界值。理論題寫出前提、推論和每一步用到的依據。",
+      "Extend R09 into an English methods subsection. Define inputs and units, justify a step from an assumption and check a valid boundary case. For theory, justify each deduction from its premises."
+    ],
+    "projectFrame": "Given […] and assuming […], we obtain […] because […]."
+  },
+  "R11": {
+    "gap": "學生有了訓練、驗證、測試的詞彙，仍可能在逐日預測時偷看當日觀測，或測完才挑最有利的設定。",
+    "start": [
+      "預測明天用電時，先把明天及之後的數字蓋住。寫下預測再揭開明天的實測值。次日可用今天新揭開的讀數，調好的設定保持不變。",
+      "For a next-day forecast, cover tomorrow’s value and all later ones. Record a prediction before uncovering the value. You may use it for the next forecast while keeping the chosen settings fixed."
+    ],
+    "quiz": [
+      "規則容許逐日更新已見的讀數，測試期內設定固定。預測第 9 天前，最近可見的是哪一天的完整用電量？",
+      "The rules allow daily updates of observed values with settings fixed during testing. Before predicting day 9, which full day of use is the latest available?"
+    ],
+    "options": [
+      [
+        "第 8 天。",
+        "Day 8."
+      ],
+      [
+        "第 9 天。",
+        "Day 9."
+      ]
+    ],
+    "correct": 0,
+    "explain": [
+      "第 8 天已經結束。第 9 天的全日總量正是要預測的答案，先把它放進平均值會令測試失去意義。",
+      "Day 8 has ended. The full total for day 9 is the answer being predicted. Including it in an average beforehand would invalidate the test."
+    ],
+    "frame": "Before predicting […], both methods may use […]. We will rank them only if […].",
+    "coach": [
+      "用 before 加動詞的 ing 形式，寫清預測目標。把缺一項預測時要做的事也寫下，避免測試後才改規則。",
+      "Use before with an -ing form to name the prediction task. Write down what happens if a forecast is missing so the rule is clear before testing."
+    ],
+    "build": [
+      "先保存英文測試計劃，列 R09 基準與 R10 方法的共同輸入、留出規則、評分、平手和失敗處理。理論題先寫適用範圍和證明策略，列出要排查的反例。",
+      "Save an English plan for R09 and R10. Fix common inputs, held-out cases, scoring, ties and failures. For theory, state the domain and proof strategy and list possible counterexamples."
+    ],
+    "projectFrame": "Before testing, we fixed […] and agreed to treat […] as a tie."
+  },
+  "R12": {
+    "gap": "版本一漏加的答案已寫在題內，學生未有機會練習從中間值定位第一個錯誤。",
+    "start": [
+      "把手算和程式輸出並排列出。例如手算 4、7、9，程式 4、6、8。查第二步為何只加了 2。手算加了 3，末步差 1 可能由上一步帶來。",
+      "Compare hand values 4, 7, 9 and outputs 4, 6, 8. Check the second step. The program adds 2 where the hand calculation adds 3. The final gap may be inherited."
+    ],
+    "quiz": [
+      "手算依次為 2、5、8、11，程式印出 2、5、7、10。首先應檢查哪次更新？",
+      "Hand values are 2, 5, 8, 11. The program prints 2, 5, 7, 10. Which update should you inspect first?"
+    ],
+    "options": [
+      [
+        "第三個值到第四個值。",
+        "The update from the third value to the fourth."
+      ],
+      [
+        "第二個值到第三個值。",
+        "The update from the second value to the third."
+      ]
+    ],
+    "correct": 1,
+    "explain": [
+      "第二個值仍是 5，第三個值首次由應有的 8 變成 7。末步兩邊都加 3，先查末步會錯過差異的起點。",
+      "Both second values equal 5. The third is 7 where 8 was expected. Both final updates add 3, so checking only that step would miss the first mismatch."
+    ],
+    "frame": "The first mismatch occurred at […]. After […], the output […]. We still need to check […].",
+    "coach": [
+      "用 at 接步號。若每步均吻合，可改以 All steps matched … 起句，然後交代尚未用甚麼獨立資料核對。",
+      "Use at with a step number. If each value agrees, start with “All steps matched …” and name the independent check still needed."
+    ],
+    "build": [
+      "按 R11 用開發資料做小試，寫英文表逐步比對預期及實得值。若有修正，保留兩版再重跑。未解決的差異須說明。理論題逐步查特例，標明待證步驟。",
+      "Pilot R11 on development data. Log expected and actual steps in English. Save both versions and rerun any fix. Flag unresolved gaps. For theory, check a case and mark unproved steps."
+    ],
+    "projectFrame": "In a pilot check, we expected […]. We found […], so […]."
+  },
+  "R13": {
+    "gap": "課堂示範由已發表表格做減法，學生可能未真正執行自己的正式比較，或把兩種方法的差值方向倒轉。",
+    "start": [
+      "先把減法寫在欄名「乙減甲」。若甲每次平均錯 5 人，乙錯 3 人，填 3 − 5 = −2 人。負號表明乙的誤差較小，差距大小是 2 人。",
+      "Label a column “B minus A”. If A misses by 5 people on average and B by 3, enter 3 − 5 = −2 people. The sign tells you B has lower error. The gap is 2 people."
+    ],
+    "quiz": [
+      "某站甲的 MAE 是 1.2 分鐘，乙是 1.5 分鐘。「乙減甲」欄和文字如何配對？",
+      "At one stop A has MAE of 1.2 minutes and B has 1.5. Which entry and sentence agree with the heading “B minus A”?"
+    ],
+    "options": [
+      [
+        "差值為 +0.3 分鐘，乙的誤差較高。",
+        "The difference is +0.3 minutes. B has higher error."
+      ],
+      [
+        "差值為 −0.3 分鐘，乙的誤差較低。",
+        "The difference is −0.3 minutes. B has lower error."
+      ]
+    ],
+    "correct": 0,
+    "explain": [
+      "按欄名算 1.5 − 1.2 = +0.3。負值來自把減法倒轉，會讓讀者以為乙的預測更準。",
+      "The heading requires 1.5 − 1.2 = +0.3. Reversing the subtraction yields a negative entry and makes B appear more accurate."
+    ],
+    "frame": "On […], […] had […] error than […] by […]. The comparison covers […].",
+    "coach": [
+      "先看差值符號再填 higher 或 lower，by 後填差距的大小和單位。若沒有差距，改寫為 The two methods tied on …。",
+      "Choose higher or lower from the sign. After by, give the size of the gap and its unit. For equal values, write “The two methods tied on …”."
+    ],
+    "build": [
+      "按已定的 R11 計劃完成正式比較，保留失敗紀錄。用英文列出主表、方向和樣本數，另寫兩句結果，平手或落敗也要報告。理論題提交證明或反例，列明未證之處。",
+      "Run the R11 comparison and log failures. Make an English table with sample size and direction. Report ties or losses in two result sentences. For theory, give a proof or counterexample and flag gaps."
+    ],
+    "projectFrame": "For […] cases, […] compared with […] under the same […]."
+  },
+  "R14": {
+    "gap": "看得懂消融和敏感度的名稱，仍未必知道移除輸入與保留該欄並填零，可能是兩項不同的操作。",
+    "start": [
+      "以車程模型為例，刪去雨量欄再重估參數，是移除一項資料。保留原公式，把雨量由 3 改成 0 毫米，則是在原模型中嘗試另一個輸入。",
+      "For a travel model, drop the rain column and refit to remove an input. Keeping the equation and changing rain from 3 to 0 mm tests a different value in the same model."
+    ],
+    "quiz": [
+      "同一批車程，固定已擬合的公式，將每筆距離增加 1 公里再算誤差。這是在測甚麼？",
+      "For the same journeys, keep the fitted formula and add 1 km to every distance before recalculating error. What does this test?"
+    ],
+    "options": [
+      [
+        "移除距離欄的效果。",
+        "The effect of removing distance."
+      ],
+      [
+        "對距離讀數變化的敏感度。",
+        "Sensitivity to a change in recorded distance."
+      ]
+    ],
+    "correct": 1,
+    "explain": [
+      "每次仍使用距離，只調整讀數。要測移除距離欄的影響，須另建不使用距離的版本，再在相同車程上評分。",
+      "The formula still uses distance. Only the readings change. To study removal, prepare a version that omits distance and score it on the same journeys."
+    ],
+    "frame": "With […] fixed, changing […] from […] to […] changed […] by […].",
+    "coach": [
+      "先指明固定的是個案、公式還是評分方法。若兩項因素同時改變，寫明兩者，限制因果解釋。",
+      "Name the cases, formula or scoring rule held fixed. If two factors changed together, identify both and limit the causal interpretation."
+    ],
+    "build": [
+      "從 R13 選一項結果，只改一個因素再算。用英文並列原值、改後值和控制項，標示預定或事後探索。理論題嘗試放寬一個假設，重查哪一步仍成立。",
+      "Vary one factor from R13. Give both values and controls in English. Label planned or exploratory work. For theory, relax one assumption and recheck which steps still hold."
+    ],
+    "projectFrame": "Changing only […] shifted […] from […] to […]."
+  },
+  "R15": {
+    "gap": "學生需要從一對實測值和預測值學起，才知道點圖中零線兩側各表示甚麼，避免把相差方向畫反。",
+    "start": [
+      "一次預測為 12 克，實測為 9 克。按「實測減預測」得 −3 克。畫一條水平零線，將這一點畫在零線下方 3 格，每格 1 克。",
+      "A prediction is 12 g and the observation is 9 g. Observed minus predicted is −3 g. Draw a horizontal zero line. Place the dot three divisions below it at 1 g per division."
+    ],
+    "quiz": [
+      "實測為 11 克，預測為 8 克。縱軸是實測減預測，數值向上增加。這一點應放在哪裏？",
+      "An observation is 11 g and the prediction is 8 g. The vertical axis shows observed minus predicted and increases upwards. Where does the dot belong?"
+    ],
+    "options": [
+      [
+        "零線下方 3 克，表示高估。",
+        "3 g below zero, indicating overestimation."
+      ],
+      [
+        "零線上方 3 克，表示低估。",
+        "3 g above zero, indicating underestimation."
+      ]
+    ],
+    "correct": 1,
+    "explain": [
+      "11 − 8 = +3。預測比實測輕，所以低估。把點放在下方是用了相反的減法次序。",
+      "11 − 8 = +3. The predicted weight is too low. A dot below zero would use the reverse subtraction order."
+    ],
+    "frame": "Among […] cases, […] showed […]. With only […] observations, […] remains uncertain.",
+    "coach": [
+      "把個案數放在結論旁。若未找到失效個案，寫 no failures were observed，補上查過的範圍。",
+      "Put counts beside your claim. If no failures appeared, use “no failures were observed” and specify the range examined."
+    ],
+    "build": [
+      "查 R13–R14 的個別紀錄，畫有單位的分組圖，保留異常點。寫兩句英文交代一項例外和仍欠的證據。理論題展示適用邊界與超出範圍後的情形。",
+      "Inspect R13–R14 cases. Plot groups with units and retain unusual points. Give an exception and missing evidence in English. For theory, examine the boundary and what happens outside it."
+    ],
+    "projectFrame": "Most […] showed […]. One exception was […], which suggests checking […]."
+  },
+  "R16": {
+    "gap": "核對百分比時常把新值放在分母。只保存最終百分數也會令同伴無法追查計算步驟。",
+    "start": [
+      "原來平均錯 10 人，改後錯 8 人，少了 2 人。以原來的 10 人為分母，相對減幅是 2 ÷ 10 = 20%。若原誤差是零，直接報告相差多少人。",
+      "An error drops from 10 to 8 people, a fall of 2. Use the original 10 as the denominator to obtain 2 ÷ 10 = 20%. If the original error is zero, report the difference in people."
+    ],
+    "quiz": [
+      "誤差由 5 分鐘降至 4 分鐘。重算相對於原誤差的減幅，哪一行可放入證據表？",
+      "Error falls from 5 to 4 minutes. Which row calculates the reduction relative to the original error?"
+    ],
+    "options": [
+      [
+        "相對減幅為 (5 − 4) ÷ 5 = 20%。",
+        "Relative reduction = (5 − 4) ÷ 5 = 20%."
+      ],
+      [
+        "相對減幅為 (5 − 4) ÷ 4 = 25%。",
+        "Relative reduction = (5 − 4) ÷ 4 = 25%."
+      ]
+    ],
+    "correct": 0,
+    "explain": [
+      "減少的 1 分鐘佔原來 5 分鐘的五分之一。除以 4 用了改後的誤差，回答了另一個問題。",
+      "The minute saved is one fifth of the original five minutes. Dividing by four uses the revised error and answers a different question."
+    ],
+    "frame": "Claim […] follows from […] in version […]. […] recalculated it using […]. The independent check is […].",
+    "coach": [
+      "寫出是哪個人完成哪一步，別用被動語態遮去核對者。把尚未解決的差異標作 unresolved。",
+      "Name who completed each step. Avoid hiding the checker in a passive sentence. Mark outstanding discrepancies as unresolved."
+    ],
+    "build": [
+      "為 R13–R15 每項主要主張寫一行英文證據表，列原句、來源位置、資料版本、運算或證明和限制。請同伴重做一項，留下實際回覆或註明仍待覆核。",
+      "Log each R13–R15 claim in English with wording, source location, version, calculation or proof and limits. Ask a peer to check one. Keep the reply or mark it pending."
+    ],
+    "projectFrame": "The claim […] rests on […] in version […]. It applies only when […]."
+  },
+  "R17": {
+    "gap": "直接由研究成果跳入的學生未必有證據表，也未必知道怎樣把「加上偏移量」寫成另一人可重算的步驟。",
+    "start": [
+      "偏移量是加在舊讀數上的修正值。假設訓練時三次日增量為 5、1、0。排序後是 0、1、5，中間的 1 是中位數，平均數則為 6 ÷ 3 = 2。",
+      "An offset is a correction added to an earlier reading. Suppose three daily changes are 5, 1 and 0. Sorting gives 0, 1, 5. The middle value, 1, is the median. The mean is 6 ÷ 3 = 2."
+    ],
+    "quiz": [
+      "另一個練習已選定中位數偏移量。三次日增量是 0、1、5 千瓦時。昨天用電 7 千瓦時，按昨天用電量加偏移量，今天預測多少？",
+      "A separate exercise uses the median of daily changes of 0, 1 and 5 kWh as its offset. Yesterday’s use was 7 kWh. What do you predict by adding the offset to yesterday’s value?"
+    ],
+    "options": [
+      [
+        "預測為 9 千瓦時。",
+        "The forecast is 9 kWh."
+      ],
+      [
+        "預測為 8 千瓦時。",
+        "The forecast is 8 kWh."
+      ]
+    ],
+    "correct": 1,
+    "explain": [
+      "把中位數 1 加到 7 就得到 8。加上平均數 2 才得到 9。寫出採用哪個統計量，讀者才可重算。",
+      "Adding the median of 1 to 7 gives 8. Adding the mean of 2 would give 9. Name the statistic so readers can repeat the calculation."
+    ],
+    "frame": "We used […] from […]. For each […], we computed […] using […]. We evaluated […] against […].",
+    "coach": [
+      "用三個過去式動詞 used、computed、evaluated 分段整理已完成的步驟。未執行的程序另列為計劃。",
+      "Use the past-tense verbs used, computed and evaluated to organise completed steps. List procedures still planned separately."
+    ],
+    "build": [
+      "從這課開始就先備問題、資料或假設、比較依據及結果。用 R16 或自備紀錄寫英文方法節，列來源、操作和評估。請讀者重做一步。V1 只作練習。",
+      "Joining here? Bring your question, inputs or assumptions, baseline and results. Use R16 or your log to write Methods in English. Ask a reader to redo one step. V1 is for practice only."
+    ],
+    "projectFrame": "We used […] from […]. We applied […] and evaluated […] against […]."
+  },
+  "R18": {
+    "gap": "配對點圖的要求沒有先示範一對點怎樣對應同一天，容易把勝出天數和平均誤差混為一談。",
+    "start": [
+      "為一天畫一行，橫軸標示誤差及單位。甲 4、乙 2 千瓦時，就在 4 畫圓、2 畫三角。圖例說明形狀代表哪個方法。次日沿用相同刻度。",
+      "Give each day one row on a horizontal error scale. For A at 4 and B at 2 kWh, draw a circle at 4 and a triangle at 2. Label the shapes in a key. Reuse the scale on the next row."
+    ],
+    "quiz": [
+      "三天的絕對誤差為甲 2、2、2，乙 1、1、7，單位相同。哪個方法的平均誤差較低？",
+      "Absolute errors over three days are A (2, 2, 2) and B (1, 1, 7) in the same units. Which method has the lower mean error?"
+    ],
+    "options": [
+      [
+        "甲的平均誤差較低。",
+        "A has lower mean error."
+      ],
+      [
+        "乙的平均誤差較低。",
+        "B has lower mean error."
+      ]
+    ],
+    "correct": 0,
+    "explain": [
+      "甲平均為 6 ÷ 3 = 2，乙平均為 9 ÷ 3 = 3。乙在兩天勝出，第三天的大誤差卻改變了平均排序。",
+      "A averages 6 ÷ 3 = 2. B averages 9 ÷ 3 = 3. B wins on two days, yet its large third error changes the ranking by the mean."
+    ],
+    "frame": "Figure […] shows […] in […]. Across […], […] had a lower mean. On […], the ordering reversed.",
+    "coach": [
+      "圖說用 shows，報告觀察用過去式。只在有反向個案時保留末句，否則換成實際觀察到的範圍。",
+      "Use shows in the caption and past tense for observations. Keep the final sentence only if there was a reversal. Otherwise give the observed range."
+    ],
+    "build": [
+      "用 R17 的實際數據製作主圖和英文圖說，補上結果段，指出差值、例外和限制。逐點對回原表。理論題用命題、證明與具體例子組成結果節。",
+      "Use the data from R17 for a main figure and English caption. Report the gap, exceptions and limits. Check each dot against its source. For theory, give the claim, proof and an example."
+    ],
+    "projectFrame": "Figure […] shows […] for […]. The difference was […], except […]."
+  },
+  "R19": {
+    "gap": "引言示例附有文內引註，初學者仍欠由文內作者和年份找回完整書目、核實原表的步驟。",
+    "start": [
+      "拿一張來源卡，把作者姓氏和年份放在轉述句旁。按原文記下作者、年份、篇名、會議或期刊、頁碼和永久連結。試從文內引註找到書目，再打開原表。",
+      "Put surname and year beside a paraphrase. Copy authors, year, title, venue, pages and a stable link from the source into a reference entry. Follow the citation back to the original table."
+    ],
+    "quiz": [
+      "虛構教材有兩份報告。Lee（2020）報告車程，Lee（2022）表 3 報告票價。哪個引註能讓讀者核對票價？",
+      "Two fictional reports by Lee cover travel time in 2020 and fares in Table 3 in 2022. Which citation leads a reader to the fares?"
+    ],
+    "options": [
+      [
+        "Lee（2020，表 3）",
+        "Lee (2020, Table 3)"
+      ],
+      [
+        "Lee（2022，表 3）",
+        "Lee (2022, Table 3)"
+      ]
+    ],
+    "correct": 1,
+    "explain": [
+      "2022 年的書目才指向票價報告。作者相同，年份寫錯便會把讀者帶到車程報告。核對年份後再逐格核對數值。",
+      "The 2022 reference leads to the fares. The same surname with the wrong year leads to travel times. Check the year and then match the specific table entry."
+    ],
+    "frame": "[…] ([…], Table […]) reported […]. Whether […] remains unclear. We examine […].",
+    "coach": [
+      "用 reported 交代前人的發現。用 Whether 引出尚待回答的完整子句，把最後一句留給本文真正完成的工作。",
+      "Use reported for the earlier finding. Follow whether with a subject and verb. Reserve the last sentence for work completed in this paper."
+    ],
+    "build": [
+      "用 R07–R08 或自備文獻寫三段英文引言，交代讀者需要、相關研究和缺口、本文貢獻。把貢獻對回 R18，逐一核對引文和參考書目。",
+      "Use R07–R08 or your sources for three English paragraphs on reader need, prior work and gap, and contribution. Match your contribution to R18. Check each citation against the references."
+    ],
+    "projectFrame": "Although […] is known, […] remains unclear. Here we […]."
+  },
+  "R20": {
+    "gap": "寫完各節後，學生仍可能把新推測寫成原因，欠缺由結果跨到討論、再回到原研究問題的練習。",
+    "start": [
+      "把一句觀察寫在紙中央。「午後錯得較多。」左邊寫支持它的圖號，右邊寫一個待查的原因和查法，例如記錄各時段人流，再比較相近人流下的誤差。",
+      "Write “Errors rose in the afternoon” in the centre. Put its figure number on the left. On the right, propose a reason and a test, such as comparing times with similar visitor counts."
+    ],
+    "quiz": [
+      "教學資料只記早、午兩次誤差，分別為 2 分鐘和 5 分鐘。沒有記錄天氣。哪一句可放在討論？",
+      "A practice log has errors of 2 minutes in the morning and 5 at noon. It has no weather observations. Which discussion sentence is justified?"
+    ],
+    "options": [
+      [
+        "中午多錯 3 分鐘。要探討雨量影響，還需天氣紀錄。",
+        "Error rose by 3 minutes at noon. Testing a rainfall explanation requires weather records."
+      ],
+      [
+        "中午下雨使誤差增加了 3 分鐘。",
+        "Rain at noon caused the 3-minute increase in error."
+      ]
+    ],
+    "correct": 0,
+    "explain": [
+      "5 − 2 = 3 分鐘，可以直接報告。單看誤差無法知道有沒有下雨，須把雨量寫成待查的解釋，另設比較。",
+      "The increase is 5 − 2 = 3 minutes. Error alone cannot reveal whether it rained. Present rain as a possible explanation and plan a separate test."
+    ],
+    "frame": "Our results suggest […] under […]. To distinguish […] from […], we would need […].",
+    "coach": [
+      "用 under 限定結論適用的條件。若有兩個可能原因，說明還缺甚麼證據才能分辨。",
+      "Use under to bound your conclusion. If two explanations remain possible, say what evidence would distinguish them."
+    ],
+    "build": [
+      "把 R19 引言、R17 方法、R18 結果及圖表合成英文初稿。對照文獻寫討論，結論回答原問題。加書目、題名、摘要和關鍵詞。逐句核對摘要，移除課堂例題。",
+      "Join R19, R17 and R18 with figures in English. Discuss prior work and answer your question in the conclusion. Add references, title, abstract and keywords. Verify the abstract. Remove practice text."
+    ],
+    "projectFrame": "Our results suggest […] under […]. They leave […] unresolved."
+  },
+  "R21": {
+    "gap": "初次查看徵稿頁容易把「會議收這類主題」誤當作「手上的稿件符合這一個投稿類別」。",
+    "start": [
+      "在同一個徵稿頁找兩個小標題。Topics 告訴你讀者關心甚麼。Submission types 列出可交哪類文章。把每類的篇幅限制寫在類別名稱旁。",
+      "Find two headings in a call for papers. Topics tell you what readers care about. Submission types list the kinds of work invited. Write each length limit beside its category."
+    ],
+    "quiz": [
+      "模擬會議列明短文最多 4 頁、長文最多 8 頁，兩類均含書目。你的稿件正文 4 頁、書目 1 頁。單看篇幅可選哪類？",
+      "A mock call allows 4 pages for short papers and 8 for full papers, both including references. You have 4 pages of text and 1 page of references. Which limit do you meet?"
+    ],
+    "options": [
+      [
+        "兩類均符合。",
+        "Both categories."
+      ],
+      [
+        "只符合長文的篇幅限制。",
+        "Only the full paper limit."
+      ]
+    ],
+    "correct": 1,
+    "explain": [
+      "合共 5 頁，超出短文限制。把書目排除才會算成 4 頁。下一步還要看長文所要求的研究深度。",
+      "Five pages exceed the short paper limit. Counting only the text would miss the reference page. Check the depth of research required for a full paper next."
+    ],
+    "frame": "[…] may suit readers who […]. The […] category requires […]. We still need to verify […].",
+    "coach": [
+      "讓 who 引出讀者會怎樣使用發現，另起一句引述有出處的硬性要求。",
+      "Use who to explain how readers might use the result. Give each sourced requirement in a separate sentence."
+    ],
+    "build": [
+      "按 R20 實際內容製作英文對照表，比較一個會議與一份期刊的讀者、類別、近作和要求。附官方連結及查閱日期。寫暫選理由和仍待核實的事項。",
+      "For R20, compare one conference and one journal in an English table. Include readers, category, recent work, rules, official links and access dates. Explain a tentative choice and open checks."
+    ],
+    "projectFrame": "We favour […] for this study because […]. We still need to verify […]."
+  },
+  "R22": {
+    "gap": "學生可能只看排版是否匿名，忽略輸出後的文件屬性仍可能載有作者資料，也未必懂得將投稿信寫成草稿。",
+    "start": [
+      "另存一份練習用 PDF，開啟閱讀器的文件屬性，找 Author 欄。若欄內仍有姓名，按匿名要求處理來源檔，重新輸出再檢查。",
+      "Save a practice PDF. Open document properties in your reader and locate Author. If a name remains, follow the anonymity rules in the source file, export again and inspect the new copy."
+    ],
+    "quiz": [
+      "一份模擬指引要求主稿和附件均匿名。主稿已查，附件的 Author 欄仍有真名。哪個步驟可核實問題已解決？",
+      "A mock guide requires anonymity for both paper and supplement. The paper passes. The supplement still names the author in its properties. Which step checks the fix?"
+    ],
+    "options": [
+      [
+        "清除副本作者資料，再開啟輸出的附件檢查。",
+        "Remove author details in a copy and inspect the exported supplement again."
+      ],
+      [
+        "把附件改名，再檢查檔名。",
+        "Rename the supplement and inspect the filename again."
+      ]
+    ],
+    "correct": 0,
+    "explain": [
+      "檔名和文件屬性分開儲存。改檔名仍會留下 Author 欄。檢查最後要交的副本，保留具名原稿。",
+      "The filename and document properties are stored separately. Renaming leaves the Author field intact. Verify the final copy and keep the named original."
+    ],
+    "frame": "Draft only. Dear Editor, our manuscript “[…]” examines […]. Readers interested in […] may use […] to […].",
+    "coach": [
+      "把 may use 接到具體發現和用途。信內每項聲明都要有紀錄支持。",
+      "Follow may use with a finding and a concrete use. Check every declaration against your records."
+    ],
+    "build": [
+      "另存 R20 副本，按 R21 指引核對 PDF 和附件。寫英文信稿及檔案清單，另記作者確認、權限、倫理與披露的實際狀態。只作本機演練。",
+      "Save a copy of R20. Inspect the PDF and files against R21. Draft an English letter and file list. Record the status of author approval, permissions, ethics and disclosures. Keep it local."
+    ],
+    "projectFrame": "Dear Editor, our manuscript examines […]. It may interest your readers because […]."
+  },
+  "R23": {
+    "gap": "初學者容易把「已改」當作回覆，沒有展示原句、改後句與核實位置，讀者難以追查實際改動。",
+    "start": [
+      "把一則評語分成兩欄。「圖中單位不清，請改用秒。」左欄寫「欠單位」，右欄寫「建議用秒」。先查原表的單位，才決定是否換算。",
+      "Split a comment into two columns. For “Units unclear. Please use seconds,” put “missing unit” on the left and “use seconds” on the right. Check the source units before deciding on conversion."
+    ],
+    "quiz": [
+      "原表為 2 分鐘，圖上只寫 2。你接受模擬審稿人改用秒的建議。哪個回覆與正確的改動一致？",
+      "A source table gives 2 minutes. The plot shows 2 without a unit. You accept a mock reviewer’s suggestion to use seconds. Which reply describes a correct edit?"
+    ],
+    "options": [
+      [
+        "我們保留圖中的 2，並把單位標為秒。",
+        "We retained 2 in the plot and labelled it in seconds."
+      ],
+      [
+        "我們把圖中的值換算成 120，並標明單位為秒。",
+        "We converted the plotted value to 120 and labelled it in seconds."
+      ]
+    ],
+    "correct": 1,
+    "explain": [
+      "每分鐘有 60 秒，2 分鐘應改為 120 秒。只改標籤會把時長縮短 60 倍。回覆再補上圖號，方便核對。",
+      "There are 60 seconds per minute. Two minutes become 120 seconds. Relabelling 2 would shrink the duration by a factor of 60. Add the figure number to the reply."
+    ],
+    "frame": "We checked […]. In […], we changed “[…]” to “[…]” because […].",
+    "coach": [
+      "引號內逐字抄出修改前後的短句。決定保留原文時，直接指出支持它的證據。",
+      "Quote the old and new wording exactly. If you retain a passage, identify the evidence for keeping it."
+    ],
+    "build": [
+      "請同伴對 R20 提一項疑問，獨自演練則標明自評。保存舊稿，在副本修訂，逐點用英文記評語、證據、回覆、頁段位置及仍待處理的問題。",
+      "Ask a peer to question R20 or label a solo review as self-review. Preserve the old draft. Revise a copy. Log each comment, evidence, reply, page and paragraph, and open issue in English."
+    ],
+    "projectFrame": "The reader asked […]. We checked […] and revised […] in Section […]."
+  },
+  "R24": {
+    "gap": "修訂後只搜尋舊數字會漏掉題名和摘要裏仍然暗示勝出的用語。學生也容易把零改善當作課程失敗。",
+    "start": [
+      "把更正分成數值和文字兩次搜尋。若「少 2 分鐘」改為「沒有差距」，再搜 faster、saves 和 advantage。逐句重讀，保留仍有證據支持的用法。",
+      "Check numbers and words separately. If “2 minutes less” becomes “no difference”, also search for faster, saves and advantage. Read each match in context and keep usages still supported."
+    ],
+    "quiz": [
+      "另一份教學稿修正後，兩種路線在同一批行程均平均 12 分鐘。哪個題名符合現有證據？",
+      "In a separate practice paper both routes now average 12 minutes on the same journeys. Which title fits the evidence?"
+    ],
+    "options": [
+      [
+        "受測行程中兩條路線的平均時間相同",
+        "Equal Mean Times for Two Routes on the Tested Journeys"
+      ],
+      [
+        "兩條路線在每一程所需時間相同",
+        "Identical Times for Two Routes on Every Journey"
+      ]
+    ],
+    "correct": 0,
+    "explain": [
+      "平均值相同仍可有逐程差異。例如兩程各用 10、14 分鐘，平均與兩程各 12 分鐘相同。題名須保留平均與測試範圍。",
+      "Equal averages allow different journeys. Times of 10 and 14 minutes have the same mean as 12 and 12. Keep the word mean and the tested scope in the title."
+    ],
+    "frame": "Our evidence supports […]. We recommend […] because […].",
+    "coach": [
+      "不用句框再寫一次。讓導師看出已完成的發現和仍須決定的下一步。",
+      "Rewrite without the frame. Let your mentor identify the completed finding and the decision still open."
+    ],
+    "build": [
+      "交自己的完整英文論文、可分享的研究紀錄、證據表及 R23 修訂對照。重查每項主張，包括沒有改善的結果。另寫英文投稿建議，說明值得投稿或暫緩的原因，交導師討論。",
+      "Hand in your full English paper, shareable log, evidence table and R23 edits. Recheck all claims, including negative results. Tell your mentor in English why to pursue or defer submission."
+    ],
+    "projectFrame": "We recommend […] because […]. Before submission, we still need to verify […]."
+  }
+}

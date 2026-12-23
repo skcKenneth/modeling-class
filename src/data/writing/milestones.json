@@ -1,0 +1,122 @@
+[
+  {
+    "title": [
+      "寫成一段",
+      "A first paragraph"
+    ],
+    "test": [
+      "圈出決策者、選項和量度單位，再把一句主張、一個數字和一句解釋連起來。遮住數字，請同伴說出還缺哪項證據。",
+      "Identify the decision maker, options and units. Link a claim, a number and its meaning. Hide the number and ask a reader what evidence is missing."
+    ]
+  },
+  {
+    "title": [
+      "交代問題和依據",
+      "Problem and sources"
+    ],
+    "test": [
+      "交一份任務對照表、一張來源卡及三段引言。逐項標出資料如何支持問題，未完成的分析要寫成計劃。",
+      "Hand in a task map, source record and three opening paragraphs. Trace each question to data. Mark unfinished analysis as planned."
+    ]
+  },
+  {
+    "title": [
+      "讓同伴重算",
+      "A repeatable model"
+    ],
+    "test": [
+      "交符號表、一條從假設推到結果的算式及英文步驟。請另一人只看步驟重算一列，再核對一個極端情境。",
+      "Provide symbols, a derivation and instructions. Ask someone to recompute one row from the instructions, then check an extreme case."
+    ]
+  },
+  {
+    "title": [
+      "以圖表支持判斷",
+      "Results with limits"
+    ],
+    "test": [
+      "交一幅有單位的圖、圖說和結果段。讀者要能由圖表查到結論，並指出哪個改動會令建議失效。",
+      "Submit a labelled figure, caption and results paragraph. A reader should trace the claim to the display and identify a change that would overturn it."
+    ]
+  },
+  {
+    "title": [
+      "照顧兩類讀者",
+      "Two audiences"
+    ],
+    "test": [
+      "分別交摘要和建議信。讓同伴從摘要追查一個數值，再從信件找出行動條件。保留個人初稿、評語與修改理由。",
+      "Submit a summary and a letter. Ask a partner to trace a number and find the condition for action. Keep your draft, feedback and reason for revision."
+    ]
+  },
+  {
+    "title": [
+      "交付團隊全文",
+      "A complete team paper"
+    ],
+    "test": [
+      "交一篇完整英文團隊稿、兩語摘要、題目指定附件及可重跑檔案。由非作者核對，答辯後修訂。個人分章稿另存。",
+      "Submit the English team paper, both summaries, required attachments and rerun files. A second reader checks the work. Revise after defence and retain individual pieces."
+    ]
+  },
+  {
+    "title": [
+      "提出可驗證的問題",
+      "A feasible proposal"
+    ],
+    "test": [
+      "一頁交代問題、資料單位、現有方法、成功準則和可能推翻主張的結果。資料不足時收窄範圍。",
+      "Use one page for the question, observation unit, existing method, decision rule and a result that would contradict your claim. Narrow the scope if evidence is missing."
+    ]
+  },
+  {
+    "title": [
+      "從文獻定位研究",
+      "A defensible gap"
+    ],
+    "test": [
+      "交檢索紀錄及文獻比較表。先把兩個來源放在同一問題下，再寫一段有出處的研究缺口，交代自己會增加甚麼證據。",
+      "Submit a search log and comparison table. Connect two sources to one question. Cite them when defining the gap and say what evidence you will add."
+    ]
+  },
+  {
+    "title": [
+      "先試再定比較方法",
+      "A checked design"
+    ],
+    "test": [
+      "交一項可重做的基準、推導、比較計劃及小試紀錄。先定測試條件，再看結果。理論題則保留命題、假設與邊界例。",
+      "Hand in a baseline check, derivation, comparison plan and pilot record. Specify the test before seeing results. For theory, provide a claim, assumptions and boundary cases."
+    ]
+  },
+  {
+    "title": [
+      "核對研究證據",
+      "Evidence and failures"
+    ],
+    "test": [
+      "保留主要比較、例外、未能判斷之處及可追查紀錄。任何數字都要回到資料或計算，理論主張要回到證明。",
+      "Keep the main comparison, exceptions, unknowns and evidence log. Trace every number to data or a calculation and every theoretical claim to a proof."
+    ]
+  },
+  {
+    "title": [
+      "由證據寫成全文",
+      "A full first draft"
+    ],
+    "test": [
+      "先寫方法和結果，再寫引言、相關工作、討論與結論。最後寫題名摘要，核對每條引文和每項主要主張。",
+      "Draft methods and results first. Add the introduction, related work, discussion and conclusion. Finish the title and abstract. Verify every citation and central claim."
+    ]
+  },
+  {
+    "title": [
+      "完成研究與修訂",
+      "A revised article"
+    ],
+    "test": [
+      "交自己的完整英文研究論文、可核實的證據及逐點回覆。負面結果也可成立。由導師另評投稿潛力，毋須投稿或獲接納才算完成。",
+      "Deliver your own English article, verifiable evidence and point-by-point response. A negative result can be valid. Mentor advice on publication is a separate decision."
+    ]
+  }
+]

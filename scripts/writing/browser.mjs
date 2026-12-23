@@ -5,7 +5,7 @@ import {createServer} from 'node:http'
 import {readFile,stat,mkdir} from 'node:fs/promises'
 import {resolve,sep,extname} from 'node:path'
 import {base} from '../../src/lib/course.mjs'
-import {connections,units} from '../../src/lib/writing.mjs'
+import {connections,units,models,tracks,steps} from '../../src/lib/writing.mjs'
 const dir=resolve(process.env.WRITING_DIST||'dist')
 const mime={'.html':'text/html; charset=utf-8','.css':'text/css','.js':'text/javascript','.mjs':'text/javascript','.json':'application/json','.svg':'image/svg+xml','.pdf':'application/pdf','.woff2':'font/woff2','.png':'image/png','.wasm':'application/wasm'}
 const live=process.env.PUBLIC_URL
@@ -146,7 +146,8 @@ try{
   await p.locator('#practice').scrollIntoViewIfNeeded()
   await shot(p,'studio')
   await p.click('[data-present]')
-  for(let i=0;i<10;i++)await p.keyboard.press('ArrowRight')
+  const taskSlide=await p.locator('[data-slide]').evaluateAll(slides=>slides.findIndex(s=>s.textContent.includes('Draft in English')))
+  for(let i=0;i<taskSlide;i++)await p.keyboard.press('ArrowRight')
   assert.match(await p.locator('[data-slide]:visible').innerText(),/2.20/)
   assert.doesNotMatch(await p.locator('#wr-project').innerText(),/PRIVATE/)
   await shot(p,'presentation')
@@ -178,9 +179,10 @@ try{
   await mobile.click('#wr-confirm')
   assert.equal(await mobile.inputValue(saved('feedback')),'SYNTHETIC PRIVATE peer')
   await mobile.click('[data-present]')
-  for(let i=0;i<16;i++){
+  const total=await mobile.locator('[data-slide]').count()
+  for(let i=0;i<total;i++){
     await fit(mobile)
-    if(i<15)await mobile.click('[data-next]')
+    if(i<total-1)await mobile.click('[data-next]')
   }
   await mobile.click('[data-close]')
   await go(mobile,'writing/c15/#practice')
@@ -240,21 +242,73 @@ try{
     await denied.close()
   }
   console.log('Synthetic drafts passed. Both entries, case switching, feedback, handoff, restore, storage errors, three research paths and four template downloads.')
-  const routes=['','writing/',...units.map(u=>'writing/'+u.id.toLowerCase()+'/'),...connections.map(c=>'core/unit/'+c.id+'/#writing')]
+  const samplePages=tracks.map(t=>'writing/paper/'+t.slug+'/')
+  const routes=['','writing/',...samplePages,...units.map(u=>'writing/'+u.id.toLowerCase()+'/'),...connections.map(c=>'core/unit/'+c.id+'/#writing')]
   await Promise.all([p,mobile].map(async page=>{
     for(const [index,path] of routes.entries()){
       if(live&&index%25===0)console.log('Page',index,'width',page.viewportSize().width)
       await go(page,path)
       await fit(page)
       if(path.startsWith('core/'))assert(await page.isVisible('#writing'),'missing bridge '+path)
-      if(path.startsWith('writing/')&&path!=='writing/'){
+      if(samplePages.includes(path)){
+        assert.equal(await page.locator('.wr-part').count(),11)
+        assert(!await page.isVisible('#wr-collection'))
+        await page.click('#wr-reveal')
+        await fit(page)
+        await page.click('#wr-reveal')
+      }
+      if(/^writing\/[cr]\d\d\/$/.test(path)){
         assert(await page.inputValue('#wr-case'))
         assert(!(await page.locator('.wr-revise details[open], .wr-brief details[open]').count()))
+        const id=path.split('/')[1].toUpperCase()
+        const step=steps[id]
+        assert(!await page.isVisible('#wr-explain'))
+        const exercise=await page.evaluate(correct=>{
+          const choices=document.querySelectorAll('[data-option]')
+          choices[1-correct].click()
+          const retry=document.querySelector('#wr-verdict').textContent.includes('try again')
+          choices[correct].click()
+          const feedback=!document.querySelector('#wr-explain').hidden&&document.querySelector('#wr-verdict').textContent.includes('Correct')
+          document.querySelector('#wr-compare').open=true
+          document.querySelector('#wr-frame').open=true
+          return retry&&feedback
+        },step.correct)
+        assert(exercise,id+' feedback')
+        await fit(page)
+        if(page===p){
+          const project=id[0]==='C'?'team':'new'
+          await page.locator('[data-project="'+project+'"]').evaluate(b=>b.click())
+          assert.equal(await page.inputValue('#wr-case'),project)
+          await page.evaluate(()=>{
+            const field=document.querySelector('[data-save=draft]')
+            field.value=''
+            field.dispatchEvent(new Event('input'))
+            document.querySelector('#wr-starter').click()
+          })
+          assert.equal(await page.inputValue(saved('draft')),step.projectFrame)
+          assert(await page.isDisabled('#wr-starter'))
+          await page.evaluate(({id,body})=>{
+            const input=(key,text)=>{
+              const f=document.querySelector('[data-save='+key+']')
+              f.value=text
+              f.dispatchEvent(new Event('input'))
+            }
+            input('title','Synthetic project '+id[0])
+            input('feedback','PRIVATE feedback '+id)
+            input('revision',body)
+            document.querySelector('[data-project-check]').click()
+          },{id,body:models[id[0]].sections.find(s=>s.units.includes(id)).text})
+          assert(await page.isChecked(saved('check0')))
+          if(id==='C01'||id==='R18'){
+            await page.locator('.wr-quiz').scrollIntoViewIfNeeded()
+            await shot(page,id+'-quiz')
+          }
+        }
         await page.click('[data-present]')
         const overflow=await page.evaluate(()=>{
           const stage=document.querySelector('.wr-stage')
           const found=[]
-          for(let n=0;n<16;n++){
+          for(let n=0;n<document.querySelectorAll('[data-slide]').length;n++){
             if(stage.scrollWidth>stage.clientWidth+1 || (window.innerWidth>1000&&stage.scrollHeight>stage.clientHeight+1))found.push(n+1)
             document.querySelector('[data-next]').click()
           }
@@ -264,6 +318,45 @@ try{
       }
     }
   }))
+  for(const {key,slug} of tracks){
+    const project=key==='C'?'team':'new'
+    await go(p,'writing/'+key.toLowerCase()+'01/?case='+project)
+    assert(await p.isChecked('[data-project-check="0"]'))
+    await p.click('#wr-new')
+    await p.fill(saved('title'),'Different')
+    await p.fill('#wr-revision','PRIVATE unrelated project')
+    await p.click('#wr-prepare')
+    await p.fill('#wr-revision','[…]')
+    await p.click('#wr-prepare')
+    assert(!await p.isVisible('#wr-handoff'))
+    await p.locator('[data-folder]').first().click()
+    await p.click('#wr-reveal')
+    assert.equal(await p.inputValue('#wr-kind'),project)
+    await p.selectOption('#wr-title','Different')
+    assert.equal(await p.locator('[data-part] input:enabled').count(),0)
+    await p.selectOption('#wr-title','Synthetic project '+key)
+    assert.equal(await p.locator('[data-part] input:enabled').count(),24)
+    await p.locator('[data-part] input').evaluateAll(boxes=>boxes.forEach(b=>b.click()))
+    const contents=units.filter(u=>u.id[0]===key).map(u=>models[key].sections.find(s=>s.units.includes(u.id)).text).join('\n\n')
+    const combined=await download(p,'#wr-collect')
+    assert.equal(combined.buffer.toString(),contents)
+    assert.doesNotMatch(contents,/PRIVATE/)
+    await p.selectOption('#wr-title','Different')
+    assert.equal(await p.textContent('#wr-selected'),'')
+    await openUnit(p,'[data-part="'+key+'02"] a')
+    assert.equal(await p.inputValue(saved('title')),'Different')
+    assert(!p.url().includes('Different'))
+    assert.equal(await p.inputValue('#wr-revision'),'')
+    assert.notEqual(await p.inputValue('#wr-version'),'main')
+    await p.fill(saved('draft'),'Second topic only')
+    await p.selectOption('#wr-version','main')
+    assert.equal(await p.inputValue(saved('title')),'Synthetic project '+key)
+    assert(await p.inputValue('#wr-revision'))
+    await go(p,'writing/paper/'+slug+'/')
+    await p.locator('#part-7').scrollIntoViewIfNeeded()
+    await shot(p,slug+'-paper')
+  }
+  console.log('48 quizzes, frames, project sheets and two 24-revision exports OK. Other titles and feedback excluded.')
   assert.deepEqual(errors,[])
   console.log('Chromium '+browser.version()+'. '+routes.length+' pages at 1366 and 375 px. All 48 projection decks checked at both widths. No page or HTTP errors.')
 }finally{await browser.close();server?.close()}

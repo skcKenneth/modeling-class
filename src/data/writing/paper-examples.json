@@ -1,0 +1,424 @@
+{
+  "C": {
+    "title": "How many tickets should a ten-seat planetarium sell?",
+    "brief": [
+      "建模 15.1 模擬賽題。天象館有 10 席，可預售 10 至 13 張票，每張收 9 點。缺席不退款。各售票量下，缺席 0、1、3 人的機會依次為 0.35、0.40、0.25。超出座位者每人退補 18 點，或先讓最多一人改期，代價 6 點，其餘退補。比較各方案的期望淨分和最壞退補人數。分開測試改期場取消及機會改為 0.60、0.25、0.15。交論文、館長短箋、分工及重算資料。",
+      "Mock contest, Foundations 15.1. A planetarium has 10 seats and can sell 10 to 13 tickets at 9 points each. Absentees receive no refund. At each sales level, 0, 1 or 3 buyers stay away with probabilities 0.35, 0.40 and 0.25. Compensate every excess arrival at 18 points each or first rebook at most one person for 6 points and compensate the rest. Compare expected net scores and the largest compensation counts. Test cancellation of rebooking and a change to probabilities 0.60, 0.25 and 0.15 separately. Supply a paper, a memo, a role plan and rerun materials."
+    ],
+    "sections": [
+      {
+        "heading": "Executive summary",
+        "units": [
+          "C04",
+          "C18",
+          "C23"
+        ],
+        "text": "We recommend selling 12 tickets if the planetarium can rebook one visitor. This plan scores 97.2 points on average under the original attendance assumptions. At most one visitor needs compensation. Without rebooking, the best limit falls to 11 tickets, with 92.7 expected points. These choices depend on how often every buyer attends.",
+        "note": [
+          "先報售 12 張的條件、收益和最壞退補人數，再交代改期場取消後的選擇。定稿前回到表 1 逐項核數。",
+          "Lead with the condition, the 12-ticket decision and its downside. Check both headline scores against Table 1 after writing the body."
+        ]
+      },
+      {
+        "heading": "The director’s decision",
+        "units": [
+          "C01",
+          "C05",
+          "C08"
+        ],
+        "text": "The director must set one ticket limit before attendance is known. Selling more tickets can fill otherwise empty seats, but a full house can leave paying visitors outside. We ask which limit maximizes expected net points under each policy and how many people might need compensation. We then check how the answers change if the backup show is cancelled or full attendance becomes more likely.",
+        "note": [
+          "由館長必須預先定售票量這個難題起筆，再把每項交付要求變成一個可回答的問題。",
+          "Start with the director’s decision. Turn each requested output into a question that the results will answer."
+        ]
+      },
+      {
+        "heading": "Inputs and assumptions",
+        "units": [
+          "C02",
+          "C03",
+          "C06"
+        ],
+        "text": "We use the simulated conditions in the contest brief [1]. All tickets offered are sold. Each buyer takes one seat if admitted. The same absence probabilities apply at all four sales levels. Ticket receipts remain in the account, and the 18-point payment includes any refund. When rebooking is available, one excess visitor will accept it. If nobody accepts, the compensation-only policy applies.",
+        "note": [
+          "分清題目提供的數據和自行加入的假設。退補 18 點已含退款，不能再扣一次票價。若無人願意改期，應轉用另一方案。",
+          "Separate supplied inputs from assumptions. The 18 points already include the refund. State what to do if no visitor accepts rebooking."
+        ]
+      },
+      {
+        "heading": "From arrivals to points",
+        "units": [
+          "C09",
+          "C10",
+          "C11"
+        ],
+        "text": "Let n be the number of tickets sold and a the number of absentees. The number of excess arrivals is x = max(0, n − a − 10). Under policy F, everyone in excess receives compensation, so the rebooking count r is zero. Under policy R, r = min(1, x). The compensation count is c = x − r. The net score is 9n − 6r − 18c. For each policy and limit we multiply each of the three scores by its probability and add the products. We also retain the largest c.",
+        "note": [
+          "依次定義超額人數、改期和退補，再寫淨分。先固定售票量，逐個情境計分，最後才按機會加權。",
+          "Define excess arrivals, rebookings and compensation in that order. Fix the ticket limit before weighting the three possible scores."
+        ]
+      },
+      {
+        "heading": "Checking one row",
+        "units": [
+          "C12",
+          "C14",
+          "C22"
+        ],
+        "text": "Under F, 11 sales bring in 99 points. With zero absences, 10 visitors enter and one receives compensation, leaving 81 points. With one or three absences, everyone present enters and the score stays at 99. The expected score is 0.35 × 81 + 0.40 × 99 + 0.25 × 99 = 92.7. An independent calculation gives the same value by subtracting the expected payment, 0.35 × 18, from 99.",
+        "note": [
+          "想像 100 場中有 35 場得 81 點，其餘 65 場得 99 點。把總分除以 100 就得到期望值。兩種算法相符只核對了算術，真實機會仍待查證。",
+          "Imagine 35 shows scoring 81 and 65 scoring 99. Divide the total by 100 to see what the expected score means. The two routes check the arithmetic. Actual probabilities still need evidence."
+        ]
+      },
+      {
+        "heading": "Results for all eight plans",
+        "units": [
+          "C07",
+          "C13",
+          "C23"
+        ],
+        "text": "Table 1 shows that F reaches its highest base score at 11 tickets, whereas R peaks at 12. Each winning plan compensates at most one person. Under R, the advantage of 12 over 11 tickets is only 0.3 points, and 11 eliminates compensation at the cost of a possible rebooking. With 12 tickets and no absences, ten visitors enter, one is rebooked and one receives compensation.",
+        "table": [
+          [
+            "Sold",
+            "Policy",
+            "Base",
+            "Revised",
+            "Max c"
+          ],
+          [
+            "10",
+            "F",
+            "90.0",
+            "90.0",
+            "0"
+          ],
+          [
+            "11",
+            "F",
+            "92.7",
+            "88.2",
+            "1"
+          ],
+          [
+            "12",
+            "F",
+            "88.2",
+            "81.9",
+            "2"
+          ],
+          [
+            "13",
+            "F",
+            "83.7",
+            "75.6",
+            "3"
+          ],
+          [
+            "10",
+            "R",
+            "90.0",
+            "90.0",
+            "0"
+          ],
+          [
+            "11",
+            "R",
+            "96.9",
+            "95.4",
+            "0"
+          ],
+          [
+            "12",
+            "R",
+            "97.2",
+            "92.1",
+            "1"
+          ],
+          [
+            "13",
+            "R",
+            "92.7",
+            "85.8",
+            "2"
+          ]
+        ],
+        "caption": "Table 1. Expected net points for the original and revised attendance probabilities in [1]. F compensates all excess visitors. R first rebooks one if needed. Max c counts the most visitors compensated across possible outcomes.",
+        "note": [
+          "表格列全八個方案，正文只選出各組最高值和最接近的取捨。留意免退補仍然可能有人需要改期。",
+          "Show all eight plans in the table. Use the prose for the two maxima and the close trade-off. Zero compensation can still mean one rebooking."
+        ]
+      },
+      {
+        "heading": "Two separate changes",
+        "units": [
+          "C15",
+          "C16",
+          "C17"
+        ],
+        "text": "If the backup show is cancelled before sales open, only F remains. Under the original probabilities, sell 11. In a separate test, changing the probabilities of 0, 1 and 3 absences to 0.60, 0.25 and 0.15 shifts the best limits to 10 under F and 11 under R. Their expected scores are 90.0 and 95.4 points, with zero compensation in both cases.",
+        "note": [
+          "改期場取消和機會改變是兩個獨立測試。每次指明改了甚麼，並把新建議連回表中相應一欄。",
+          "Treat cancellation and the new probabilities as separate tests. Name the change before reporting the new winning row."
+        ]
+      },
+      {
+        "heading": "Limitations and recommendation",
+        "units": [
+          "C03",
+          "C16",
+          "C17"
+        ],
+        "text": "These scores give no separate weight to the inconvenience of missing the original show. They also assume that increasing the sales limit leaves attendance behaviour unchanged. Until show records can test this assumption, the director should use the 12-ticket plan only with a confirmed backup seat and the original probabilities. If avoiding compensation is essential, 11 tickets with rebooking offer a safer choice under those conditions.",
+        "note": [
+          "結論說明 12 張的適用條件。把未量度的不便寫成限制，再說明館方若重視免退補，可以怎樣改選。",
+          "State when the 12-ticket result applies. Connect an unmeasured inconvenience to an alternative decision criterion."
+        ]
+      },
+      {
+        "heading": "Source and rerun instructions",
+        "units": [
+          "C06",
+          "C11",
+          "C21",
+          "C22"
+        ],
+        "text": "[1] Mathematical Modeling, Foundations 15.1, simulated planetarium challenge. The brief above contains all inputs. For each of the eight rows in Table 1, make three lines for 0, 1 and 3 absences. Check that admissions plus r plus c equal arrivals. Reweight the same lines for the revised column. A team can assign one person to prepare the 24 lines, another to recompute both maxima from the brief, and a third to reconcile the table, summary and memo.",
+        "note": [
+          "這是分工建議和重算步驟。實作時另交包含 24 列的資料檔、計算式、實際分工及非作者的核對記錄。",
+          "This is a proposed division of work. Supply the 24-row file, formulas, actual contributions and a second reader’s check with your own paper."
+        ]
+      },
+      {
+        "heading": "Memo to the director",
+        "units": [
+          "C19",
+          "C23"
+        ],
+        "text": "Dear Director, please confirm a seat at the backup show before offering 12 tickets. If all buyers arrive, arrange one transfer and budget 18 points for the remaining visitor. If the backup seat is unavailable, limit sales to 11 under the original attendance assumptions. Record attendance and accepted transfers at each show. Review the limit before the next sales period if attendance shifts towards the revised scenario in Table 1.",
+        "note": [
+          "館長需要的是開售前做甚麼、滿座時怎樣處理、何時再檢查。短箋沿用正文數字，省去代數。",
+          "Give the director a pre-sale check, a full-house action and a review trigger. Retain the paper’s numbers and leave out the algebra."
+        ]
+      },
+      {
+        "heading": "Response to a mock reviewer",
+        "units": [
+          "C20",
+          "C24"
+        ],
+        "text": "You asked whether 11 tickets still beat 10 under F when the probability p of full attendance reaches 0.60. Ten tickets score 90. Eleven give 99 − 18p, so they tie at p = 0.50. At 0.60, eleven give 88.2 points. We therefore qualify the 11-ticket advice in the memo by specifying the original attendance assumptions. We would test whether more than half of comparable 11-ticket shows fill every booking.",
+        "note": [
+          "這是 C24 的兩方案答辯附頁，只比較全退補的 10 與 11 張。全題結論仍須查八行。保留前後稿，另列已改句子和待驗問題。",
+          "This C24 reply compares only 10 and 11 under F. The full decision uses all eight rows. Keep both drafts and identify the revised sentence and the open question."
+        ]
+      }
+    ]
+  },
+  "R": {
+    "title": "Next-day electricity forecasts from one-day and four-day lags in a simulated series",
+    "brief": [
+      "V1 是為重現 R17–R20 誤差而構造的教學數列，並非實地數據。按日用電量（kWh）依次為 19, 19, 20, 20 / 21, 20, 20, 20 / 21, 20, 20, 20 / 21, 20, 20, 20 / 22, 18, 17, 22。甲用前一天、乙用四天前的數值，加上首 12 天相應差值的平均數或中位數。第 13–16 天選偏移量，第 17–20 天比較逐日預測的平均絕對誤差。R24 另有假設更正情境。",
+      "V1 is a teaching series constructed to reproduce the R17–R20 errors. The 20 simulated daily readings in kWh are 19, 19, 20, 20 / 21, 20, 20, 20 / 21, 20, 20, 20 / 21, 20, 20, 20 / 22, 18, 17, 22. A uses yesterday’s value and B uses the value four days earlier. Add the mean or median of the corresponding differences on days 1–12. Select the offset on days 13–16 and compare one-day forecasts by mean absolute error on days 17–20. R24 considers a separate hypothetical correction."
+    ],
+    "sections": [
+      {
+        "heading": "Abstract",
+        "units": [
+          "R16",
+          "R20"
+        ],
+        "text": "How much does the choice of an earlier observation affect a next-day forecast? We compared two simple rules on a constructed 20-day electricity series. After selecting offsets on four validation days, we tested both rules on the final four days. Mean absolute error was 3 kWh using yesterday’s reading and 2 kWh using the reading four days earlier. The second rule had a larger error on day 19. The constructed example illustrates how a lower average can coexist with a daily reversal.",
+        "note": [
+          "首句提出比較，接着交代模擬資料和測試範圍。把兩個平均數與第 19 天的例外一併寫入摘要。",
+          "Open with a comparison. Name the simulation and test period, then report both means and the day 19 exception."
+        ]
+      },
+      {
+        "heading": "Keywords",
+        "units": [
+          "R20"
+        ],
+        "text": "Electricity use, one-step forecasting, mean absolute error, simulation",
+        "note": [
+          "由題名、方法和誤差指標選詞。simulation 讓搜尋文獻的讀者知道這是模擬。",
+          "Choose terms from the title, method and metric. Include simulation so readers can identify the type of evidence."
+        ]
+      },
+      {
+        "heading": "Introduction and related work",
+        "units": [
+          "R01",
+          "R05",
+          "R06",
+          "R07",
+          "R08",
+          "R19"
+        ],
+        "text": "A manager planning tomorrow’s electricity use needs a forecast for a single day. Hyndman and Athanasopoulos [1, section 5.2] describe forecasts based on the latest observation and on a matching position in an earlier cycle. Zeng et al. [2, Table 2] compare methods on the Electricity dataset over horizons including 96 steps. Their comparison leaves open a different question in our teaching series. Does looking back four days instead of one reduce next-day error, and does the same rule win every day?",
+        "note": [
+          "第一項來源解釋選方法的理由。第二項來源的 96 步與本例的一步不同。這是本例要查的問題，不能據此宣稱研究首創。",
+          "The first source motivates the rules. The second concerns a different horizon. Identify a local question without claiming a new research field."
+        ]
+      },
+      {
+        "heading": "Data and evaluation design",
+        "units": [
+          "R02",
+          "R03",
+          "R04",
+          "R11",
+          "R17"
+        ],
+        "text": "V1 contains one simulated electricity reading per day in kilowatt-hours (kWh). We constructed the series to illustrate a particular error pattern and retained all 20 readings. We used days 1–12 to fit candidate offsets, days 13–16 to select one offset for each rule and days 17–20 to compare the selected rules. Before predicting each day we could use only earlier readings. We favored B if its mean absolute error (MAE) was lower than A’s on the same four test days.",
+        "note": [
+          "說清楚每筆資料代表一天。按時間先擬合、再選設定、最後比較。測試日期有留起，但數列按教學目標構造，不能充當獨立實地證據。",
+          "Define the observation and the order of the three splits. The test dates are held back during fitting, but the constructed series cannot establish performance in the field."
+        ]
+      },
+      {
+        "heading": "Forecast rules and fitting",
+        "units": [
+          "R09",
+          "R10",
+          "R12",
+          "R17"
+        ],
+        "text": "A lag is a distance back in time. Rule A used a lag of one day and B used four. For each lag we subtracted the earlier reading from the current reading wherever both fell within days 1–12. This gave 11 differences for A and eight for B. Each forecast equalled the earlier reading plus a fixed offset. The candidate offsets were the mean and median of the training differences. For A these were 1/11 and 0 kWh. For B they were 3/8 and 0 kWh.",
+        "note": [
+          "乙的首個差值是第 5 天減第 1 天，即 21 − 19 = 2。八個差值排序後為 0、0、0、0、0、0、1、2。平均數是總和除以 8，中位數是中間兩個數的平均。",
+          "For B, day 5 minus day 1 gives 21 − 19 = 2. The sorted differences are 0, 0, 0, 0, 0, 0, 1, 2. Divide their sum by eight for the mean. Average the two middle values for the median."
+        ]
+      },
+      {
+        "heading": "Selecting the offsets",
+        "units": [
+          "R11",
+          "R12",
+          "R17"
+        ],
+        "text": "We took the absolute difference between each forecast and its observed value and averaged these differences to obtain MAE. On days 13–16 the median offset gave A an MAE of 0.50 kWh, compared with about 0.55 kWh for the mean offset. B scored 0 and 0.375 kWh respectively. We therefore kept the zero offset for both rules throughout the test. As each new reading became available, we updated the observation used by the rule without changing its offset.",
+        "note": [
+          "選設定時只用第 13–16 天。兩法都選偏移量 0。預測用的舊觀測會更新，但偏移量不再改。",
+          "Use only days 13–16 to choose the offsets. Both are zero. Distinguish using a new past observation from changing a fitted setting."
+        ]
+      },
+      {
+        "heading": "Test results",
+        "units": [
+          "R13",
+          "R15",
+          "R16",
+          "R18"
+        ],
+        "text": "The errors in Table 1 summed to 12 kWh for A and 8 kWh for B. Dividing each sum by four gave MAEs of 3 and 2 kWh respectively. Figure 1 shows that B had the smaller error on three days. On day 19, A used the day 18 reading of 18 kWh, whereas B used 20 kWh from day 15. The actual value was 17 kWh, giving errors of 1 and 3 kWh.",
+        "table": [
+          [
+            "Day",
+            "Actual",
+            "A",
+            "B",
+            "Error A",
+            "Error B"
+          ],
+          [
+            "17",
+            "22",
+            "20",
+            "21",
+            "2",
+            "1"
+          ],
+          [
+            "18",
+            "18",
+            "22",
+            "20",
+            "4",
+            "2"
+          ],
+          [
+            "19",
+            "17",
+            "18",
+            "20",
+            "1",
+            "3"
+          ],
+          [
+            "20",
+            "22",
+            "17",
+            "20",
+            "5",
+            "2"
+          ]
+        ],
+        "caption": "Table 1. Simulated V1 readings, next-day forecasts A and B, and absolute errors for days 17–20. All quantities except the day number are in kWh.",
+        "figure": "Figure 1. Absolute next-day forecast errors in kWh for rules A and B on each simulated test day in V1. Each pair of points refers to the same day. Lower values indicate smaller errors.",
+        "note": [
+          "表格保存計算細節，圖說解釋點和單位，正文指出平均差距與反例。第 19 天兩個預測分別取自第 18 和第 15 天。",
+          "Use the table for the arithmetic, the caption for the marks and units, and the paragraph for the main contrast and exception. Trace day 19 to days 18 and 15."
+        ]
+      },
+      {
+        "heading": "Discussion and limitations",
+        "units": [
+          "R14",
+          "R15",
+          "R20",
+          "R23"
+        ],
+        "text": "The four-day pattern repeated exactly from day 5 through day 16. This explains B’s zero validation error and makes the choice of data important. The four-day averages conceal a day-specific trade-off. Using the largest error instead of MAE still favored B, with 3 kWh against A’s 5 kWh, but a planner concerned only with day 19 would have preferred A. Four constructed days give little guidance about other seasons or operating conditions.",
+        "note": [
+          "先用重複的四日模式解釋驗證誤差為零。再改看最大誤差，核對排序是否改變。最後交代短期模擬資料的限制。",
+          "Explain the zero validation error using the repeated block. Change the metric to check the ranking and identify the limits of four simulated days."
+        ]
+      },
+      {
+        "heading": "Conclusion and next test",
+        "units": [
+          "R08",
+          "R20",
+          "R23",
+          "R24"
+        ],
+        "text": "On these four simulated days, using the observation from four days earlier reduced MAE by 1 kWh relative to using the previous day. Before advising a manager, we would fix the two rules and compare them on a new series covering both ordinary days and holidays. Any claim about energy savings would require a separate measurement of actual consumption after a decision.",
+        "note": [
+          "只為本例四天作結論。下一步安排獨立資料測試，並把節能成效這個未量度的問題留待另行研究。",
+          "Conclude for the four days studied. Propose a fresh test and separate forecasting accuracy from the unmeasured effect on energy use."
+        ]
+      },
+      {
+        "heading": "Data availability and reproduction",
+        "units": [
+          "R09",
+          "R16",
+          "R22",
+          "R24"
+        ],
+        "text": "The following blocks list all V1 readings in time order, four days per block, in kWh.\n19, 19, 20, 20 / 21, 20, 20, 20 / 21, 20, 20, 20 / 21, 20, 20, 20 / 22, 18, 17, 22.\nTo reproduce Table 1, fit and select the offsets as described above. For each day from 17 to 20, look back one and four rows, add the selected offset, and compare each forecast with that day’s reading.",
+        "note": [
+          "保留原數列、版本與重算步驟。R24 的更正題另有假設，不能把那個平手結果混入 V1 的摘要。",
+          "Retain the series, version and rerun steps. R24 uses a separate hypothetical correction. Keep its tie out of the V1 abstract."
+        ]
+      },
+      {
+        "heading": "References",
+        "units": [
+          "R05",
+          "R06",
+          "R19",
+          "R21",
+          "R22"
+        ],
+        "text": "[1] R. J. Hyndman and G. Athanasopoulos. Forecasting: Principles and Practice, 3rd edition, section 5.2. OTexts. https://otexts.com/fpp3/toolbox.html\n[2] A. Zeng, M. Chen, L. Zhang and Q. Xu (2023). Are Transformers Effective for Time Series Forecasting? Proceedings of the AAAI Conference on Artificial Intelligence, 37(9), 11121–11128. https://doi.org/10.1609/aaai.v37i9.26317",
+        "note": [
+          "[1] 是預測方法教材，[2] 是會議論文。核對文內編號、作者次序、節號及表號。對外投稿時按所選刊物或會議重新排版。",
+          "Reference [1] is a methods text and [2] a conference paper. Match each number to its in-text citation. Adapt the formatting to the selected venue."
+        ]
+      }
+    ]
+  }
+}

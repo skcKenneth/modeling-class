@@ -1,8 +1,9 @@
 ---
 import Duo from './WritingPair.astro'
+import Exhibit from './WritingExhibit.astro'
 import {unitPath} from '../lib/foundation.mjs'
-import {templates} from '../lib/writing.mjs'
-const {u,core,track}=Astro.props
+import {templates,exhibits,models,dataset,paperLink} from '../lib/writing.mjs'
+const {u,core,track,step}=Astro.props
 const contest=track.key==='C'
 const primary=u.id==='C15'?'9.5':'lesson'
 const projects=contest?[['team','團隊賽題 · Team project']]:[['extend','延伸賽題 · Extend a contest problem'],['new','新專題 · New research'],['results','已有成果 · Existing results']]
@@ -30,23 +31,45 @@ const projects=contest?[['team','團隊賽題 · Team project']]:[['extend','延
    <div class="wr-brief">
     <div class="wr-label">寫作任務 · YOUR TASK</div>
     <div data-prompt={primary}><Duo v={u.task}/></div>
+    {['C23','C24','R17','R18','R19','R20'].includes(u.id)&&<details><summary>例題完整資料 · See all inputs</summary><Duo v={models[track.key].brief}/><a href={dataset(track.key)} download>資料 · CSV ↓</a></details>}
     {core.map(c=><div data-core={c.id} hidden>
      {c.id!==primary&&<><Duo v={c.bridge}/><Duo v={u.aim}/></>}
      <a href={unitPath(c.id)+'#writing'}>建模 · {c.id} ↗</a>
     </div>)}
     <div id="wr-personal" hidden>
-     <Duo v={u.aim}/>
-     <Duo v={contest?
-      ['在整篇論文中沿用同一賽題和同一版輸入。按你們的資料完成這一步，記下證據出處。','Use one problem and one input version throughout the team paper. Complete this step with your own data and record its source.']:
-      ['沿用你的研究問題與證據紀錄，列明已核實和待確認的部分。','Use your own research question and evidence log. Distinguish verified findings from open questions.']}/>
+     <Duo v={step.build}/>
+     <a href={paperLink(track.key)+'#brief'}>同一題的完整資料 · Project brief ↗</a>
+     {contest&&<a href={unitPath('15.1')+'#task-15.1-capstone'}>天象館賽題 · Foundations 15.1 ↗</a>}
      <details><summary>課堂示範 · Example task</summary><Duo v={u.task}/></details>
     </div>
+    <details id="wr-frame"><summary>拆句練習 · Sentence support</summary>
+     <div id="wr-lesson-frame"><blockquote lang="en">{step.frame}</blockquote><Duo v={step.coach}/></div>
+     <div id="wr-topic-frame" hidden>
+      <blockquote lang="en">{step.projectFrame}</blockquote>
+      <small>用自己的選題改寫主語、動詞和比較對象。按任務補足後續句子。<span lang="en">Adapt the subject, verb and comparison to your study. Add the remaining sentences the task calls for.</span></small>
+     </div>
+     <small>逐格替換 […]，再收起句框用自己的話重寫。<span lang="en">Replace each […]. Hide the frame and write it in your own words.</span></small>
+     <button id="wr-starter">填入空白初稿 · Use in an empty draft</button>
+    </details>
     <details><summary>需要提示 · Hint</summary><Duo v={u.hint}/></details>
    </div>
    <h3>核對重點<small lang="en">Use these questions in review</small></h3>
-   <small id="wr-adapt" hidden>以下核對和示例取自本課，依選題調整。<span lang="en">Adapt the lesson checks and example to your case.</span></small>
+   <small id="wr-adapt" hidden>示例取自課堂短題，請依選題調整。<span lang="en">Adapt the lesson example to your case.</span></small>
+   <div id="wr-class-checks">
    {u.checks.map((v,i)=><label class="wr-check"><input type="checkbox" data-save={'check'+i}/><span>{v[0]}<small lang="en">{v[1]}</small></span></label>)}
-   <details><summary>修訂後才對照 · Compare after revising</summary><blockquote lang="en">{u.model}</blockquote></details>
+   </div>
+   <div id="wr-project-checks" hidden>
+    {[
+     ['有沒有用自己的題目與版本完成本課指定部分？','Does the section use the same problem and input version?'],
+     ['同伴能否找到每項證據的原始位置或推導？','Can a partner locate each source or derivation?'],
+     ['哪一句需要收窄？有沒有說明修訂理由？','Which claim needs a limit? Have you justified the revision?']
+    ].map((v,i)=><label class="wr-check"><input type="checkbox" data-project-check={i}/><span>{v[0]}<small lang="en">{v[1]}</small></span></label>)}
+   </div>
+   <details id="wr-compare"><summary>修訂後才對照 · Compare after revising</summary>
+    {exhibits[u.id]&&<Exhibit id={u.id}/>}
+    <blockquote lang="en">{u.model}</blockquote>
+    <a href={paperLink(track.key)+'#part-'+(models[track.key].sections.findIndex(s=>s.units.includes(u.id))+1)}>放回整篇論文看 · Read in context ↗</a>
+   </details>
    <details class="wr-backups" id="wr-backups"><summary>私人備份與還原 · Backup and restore</summary>
     <p>草稿只存在此瀏覽器。每份備份只含目前稿件，包括初稿和評語。轉裝置或清除資料前逐稿下載。<small lang="en">Drafts stay in this browser. Back up each version separately before switching devices or clearing data. The file includes private notes.</small></p>
     <button id="wr-export">下載本稿 · Save JSON</button>
@@ -59,7 +82,9 @@ const projects=contest?[['team','團隊賽題 · Team project']]:[['extend','延
    <label>題目或版本名稱 · Project or version title<input type="text" data-save="title" maxlength="100"/></label>
    <label>1　英文初稿 · First draft<textarea rows="6" data-save="draft" lang="en"></textarea></label>
    <div class="wr-count" id="wr-first"></div>
+   <small id="wr-unfilled" hidden>請用具體資料替換 […]。 · Replace the remaining […] with your own details.</small>
    <label>2　核對方式 · Review type<select data-save="mode"><option value="pending">待互評 · Awaiting review</option><option value="self">自測 · Self-check</option><option value="peer">已互評 · Peer review</option></select></label>
+   <small>先指出原句，再問一個證據問題。若未收到意見，保留待互評。<span lang="en">Quote one phrase and ask what supports it. Keep “Awaiting review” until a reader replies.</span></small>
    <label>意見及待核對位置 · Feedback and evidence to check<textarea rows="3" data-save="feedback"></textarea></label>
    <div class="wr-controls"><label for="wr-revision">3　修訂稿 · Revision</label><button id="wr-copy-first">由初稿開始 · Use first draft</button></div>
    <textarea id="wr-revision" lang="en" rows="6" data-save="revision"></textarea>

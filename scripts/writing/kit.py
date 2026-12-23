@@ -45,6 +45,8 @@ li{margin:.6em 0}ul{padding-inline-start:1.2rem}p{max-width:80ch}
         ('competition','C','建模比賽論文 · Competition papers','個人分章練習，團隊完成英語論文。<small lang="en">Practise each section individually and submit one English paper as a team.</small>'),
         ('research','R','科研與學術論文 · Research articles','延伸賽題或另開專題。寫出可核對的英文研究論文，再與導師討論投稿。<small lang="en">Extend a contest problem or start a new study. Complete a verifiable paper and discuss submission separately.</small>')]):
         parts += [f'<section id="{slug}"><h2>{title}</h2><p>{desc}</p>',
+                  doc(slug+'-example.pdf','英文範文導讀 · Annotated paper'),
+                  doc('data/'+('planetarium' if i==0 else 'energy-v1')+'.csv','練習數據 · CSV'),
                   doc('templates/'+slug+'.docx','論文範本 · Word'),
                   doc('templates/'+slug+'-overleaf.zip','Overleaf · ZIP'),
                   doc('templates/'+slug+'.pdf','預覽 · PDF'),
@@ -70,7 +72,7 @@ li{margin:.6em 0}ul{padding-inline-start:1.2rem}p{max-width:80ch}
         parts += [f'<p>{escape(p["guide"][0])}<small lang="en">{escape(p["guide"][1])}</small></p></article>']
     html='\n'.join(parts+['</section></html>'])
     assert {link for link in re.findall('href="([^"]+)"', html) if not link.startswith(('#','https://'))} == set(files)
-    assert len(files)==43
+    assert len(files)==47
     files['00-START.html']=html.encode('utf-8')
     return files
 

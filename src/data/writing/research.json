@@ -101,7 +101,7 @@
     ],
     "task": [
       "課堂觀測有六站，每站四天，每站每天一列。目標是估算每站四天的總客量。寫一行單位表及兩句分組說明，再列出自己研究的對應單位。",
-      "A classroom dataset covers six stations over four days, one row per station-day. Estimate four-day totals per station. Write one table row and two sentences on grouping, then identify the units in your study."
+      "A classroom dataset covers six stations over four days, one row per station-day. The target is a four-day passenger total for each station. Write one table row and two sentences on grouping, then identify the units in your study."
     ],
     "hint": [
       "先數資料列，再數比較預測時有多少個總量。",
@@ -228,8 +228,8 @@
       "In a teaching case, a bus coordinator has monthly passenger totals and a spreadsheet. Trip logs await approval. Write the scope, tools and fallback, then produce a one-page proposal for your project."
     ],
     "hint": [
-      "寫明取得逐班紀錄前不能回答哪個問題。",
-      "Say which question must wait for the trip logs."
+      "以一頁交代讀者的決定、問題、資料權限、方法和比較準則，再寫什麼情況會改用後備方案。",
+      "On one page give the decision, question, data access, method and comparison rule. Finish with the condition for switching to your fallback."
     ],
     "model": "We will compare monthly passenger totals in a spreadsheet for the bus coordinator. If trip logs become available, we will examine peak loads. Without those logs, we cannot identify overcrowded trips.",
     "checks": [
@@ -290,10 +290,10 @@
       "Consider predicting individual weight from length alone. Jellyman et al., Figure 2 shows site totals. Bravata et al., Table 3 uses images. Screen both, then log a real search for your project."
     ],
     "hint": [
-      "分開檢查輸入和評估單位。沒有執行搜尋時，先把查詢標成計劃。",
-      "Check input and evaluation unit separately. Label any unrun query as planned."
+      "在學術資料庫試搜兩個概念。記下日期、平台、檢索式、結果數、論文識別碼、所讀圖表和取捨理由。尚未查證的項目填「待查」。",
+      "Try two concepts in a scholarly database. Log date, platform, query, hit count, paper identifier, table or figure and decision. Mark unchecked items as pending."
     ],
-    "model": "Planned query: “fish length” AND “weight prediction”. Jellyman et al. (2013), Figure 2 reports site totals. Bravata et al. (2020), Table 3 uses images. I would keep both for context and seek an individual, length-only comparison.",
+    "model": "Planned query — “fish length” AND “weight prediction”. Jellyman et al. (2013, Fig. 2) report site totals. Bravata et al. (2020, Table 3) use images. I would retain both for context and look for a length-only comparison on individual fish.",
     "checks": [
       [
         "查詢和日期可追查嗎？",
@@ -414,8 +414,8 @@
       "Contrast the grouping described just above Bravata’s Table 2 with the forecast horizons in Zeng, Table 2. In two sentences explain why the errors cannot be compared directly. Then synthesise two sources on your topic."
     ],
     "hint": [
-      "先比較甚麼算一個測試個案，再寫跨研究比較的限制。",
-      "Identify what counts as a test case before explaining the limit on comparison."
+      "先用自己的話講兩篇研究如何分組，再對照原文核對意思。作者與年份放在相關句旁，文末補題名、刊物及 DOI，別把原句換幾個字就當作改寫。",
+      "Close the articles and explain the grouping in your own words. Check against the papers. Cite author and year by each claim and put the title, venue and DOI in the references."
     ],
     "model": "Bravata et al. (2020, paragraph before Table 2) group images by fish, whereas Zeng et al. (2023, Table 2) report forecast errors at specified horizons. The targets and units differ, so the error values cannot rank the two approaches.",
     "checks": [
@@ -534,7 +534,7 @@
       "The revision identifies the completed check and the missing input. It keeps classroom arithmetic separate from the published experiment."
     ],
     "task": [
-      "教學對照紀錄 A1 用 6、8、7、10 逐步預測，參考 MAE 為 2.00，容差 0.01。重算後寫英文紀錄，再為自己的基準列版本、輸入、指令和結果。",
+      "教學對照紀錄 A1 的序列為 6、8、7、10，每次用上一個觀測值預測下一個，參考 MAE 為 2.00，容差 0.01。重算後寫英文紀錄，再為自己的基準列版本、輸入、指令和結果。",
       "Classroom record A1 uses last-value forecasts on 6, 8, 7, 10. Reference MAE is 2.00 with tolerance 0.01. Recalculate and report. Log the version, inputs, commands and result for your own baseline."
     ],
     "hint": [
@@ -782,14 +782,14 @@
       "The revision identifies both methods, the metric, dataset and horizon. It stays within the evidence in the table."
     ],
     "task": [
-      "原表 Electricity 的 96 步 MAE 為 Repeat 0.946、DLinear 0.237。寫一列英文比較，按 DLinear 減 Repeat 計算，並用兩個資料集交代排序。",
-      "For Electricity at 96 steps the paper gives MAE of 0.946 for Repeat and 0.237 for DLinear. Report one comparison row, subtract Repeat from DLinear and describe both rankings."
+      "96 步 MAE 按 Repeat、DLinear 排列。Electricity 為 0.946、0.237，Exchange 為 0.196、0.203。用英文列比較表，算後者減前者，說明兩列排名。",
+      "At 96 steps, MAE for Repeat and DLinear was 0.946 and 0.237 on Electricity, 0.196 and 0.203 on Exchange. Make a table, subtract Repeat from DLinear and interpret both rankings."
     ],
     "hint": [
       "差值的正負如何連到「誤差較低」？保留原表出處。",
       "How does the sign identify the lower error? Cite the table."
     ],
-    "model": "Electricity, 96 steps, MAE. DLinear 0.237 and Repeat 0.946 give a difference of −0.709. DLinear had lower MAE on Electricity, whereas Repeat had lower MAE on Exchange (Zeng et al., 2023, Table 2).",
+    "model": "DLinear had lower MAE on Electricity, whereas Repeat had lower MAE on Exchange at 96 steps (Zeng et al., 2023, Table 2). We calculated these differences from the published values.",
     "checks": [
       [
         "取對了 MAE 欄嗎？",
@@ -1030,14 +1030,14 @@
       "The revision identifies the actor, grouping rule and order of operations. Readers can check whether a fish crossed partitions."
     ],
     "task": [
-      "課堂模擬資料 V1 有 20 天的用電量，單位為千瓦時。首 12 天擬合，其後 4 天調參，末 4 天比較兩法的單步 MAE。寫 Methods 短段，再按自己的重跑紀錄起稿。",
-      "Classroom file V1 contains 20 simulated days of electricity use in kWh. Fit on 12 days, tune on four and test two methods by one-step MAE on the last four. Draft a Methods paragraph and then use your own run record."
+      "V1 有 20 天模擬用電量。甲用前一天，乙用四天前的值，再加偏移量。首 12 天擬合，接着 4 天選偏移量，末 4 天比單步 MAE。寫英文方法段，再用自己的紀錄起稿。",
+      "V1 has 20 simulated days. A uses a one-day lag and B a four-day lag, each plus an offset. Fit on 12 days, select offsets on four and compare one-step MAE on four. Write Methods, then draft your own."
     ],
     "hint": [
-      "用實際日期或編號標記各分區。交代測試日前有哪些資料可用。",
-      "Label each partition with dates or indices. State what was visible before a test day."
+      "每種方法先用首 12 天內的配對，算當天減較早一天的差值，分別試平均數和中位數作偏移。用第 13–16 天的 MAE 選擇，然後固定。",
+      "Form differences within days 1–12, subtracting the lagged value from the current value. Try their mean and median as offsets. Choose by MAE on days 13–16, then freeze the choice."
     ],
-    "model": "We used simulated daily electricity consumption from V1. We fitted both methods on days 1–12 and tuned them on days 13–16. For days 17–20 we predicted each day from earlier observations and compared MAE in kWh.",
+    "model": "On simulated V1, A used yesterday’s demand and B the value four days earlier. For each lag we fitted mean and median differences on days 1–12. Lower MAE on days 13–16 selected a zero median offset for both. We compared one-step MAE in kWh on days 17–20, updating observed inputs daily.",
     "checks": [
       [
         "資料版本可識別嗎？",
@@ -1099,7 +1099,7 @@
       "先算兩法的平均，再找出一個與平均排序不同的日子。",
       "Compute the two means and locate one day that reverses their ranking."
     ],
-    "model": "Figure 1. Daily absolute errors in kWh on simulated days 17–20 (V1). Lower is better. Mean absolute error was 2 kWh for B and 3 kWh for A. On day 19, B had the larger error, 3 versus 1 kWh.",
+    "model": "Figure 1. Daily absolute errors in kWh on simulated days 17–20 (V1). Each pair compares A and B on the same day. Lower is better.\n\nMean absolute error was 2 kWh for B and 3 kWh for A. On day 19, B had the larger error, 3 versus 1 kWh.",
     "checks": [
       [
         "圖說可獨立閱讀嗎？",
@@ -1216,14 +1216,14 @@
       "Forecast error and energy savings are different outcomes. The revision keeps the verified finding and avoids promising an unmeasured benefit."
     ],
     "task": [
-      "教學 V1 的四天模擬測試中，甲、乙的 MAE 是 3 和 2 千瓦時，乙有一天較差。寫題名、短摘要和關鍵詞。把自己的討論、結論和其餘章節整合成初稿。",
-      "In four simulated V1 test days, A and B had MAE of 3 and 2 kWh. B lost on one day. Draft a title, short abstract and keywords. Assemble your own discussion, conclusion and other sections into a first draft."
+      "V1 教學例的甲、乙 MAE 分別為 3、2 千瓦時，乙在第 19 天較差。先寫討論和結論，再寫題名、短摘要和關鍵詞。把自己各節整合成完整英文稿。",
+      "In V1, A and B had MAE of 3 and 2 kWh. B lost on day 19. Draft a discussion and conclusion, then a title, abstract and keywords. Assemble every section of your own English paper."
     ],
     "hint": [
       "摘要要能回答比較甚麼、用甚麼資料、發現甚麼和仍欠甚麼。",
       "Cover the comparison, data, finding and outstanding question in the abstract."
     ],
-    "model": "Next-day electricity forecasts on four simulated days. We compared two methods on V1. MAE was 3 kWh for A and 2 kWh for B. B lost on one day. Wider testing is needed. Keywords include forecasting, simulation and absolute error.",
+    "model": "Discussion. The smaller mean for B may reflect a repeated pattern. Its larger error on day 19 warrants a closer look.\nConclusion. B had the lower four-day MAE. Test a longer period next.\n\nOne-day forecasts on simulated demand\nWe compared two methods on four V1 days. MAE was 3 kWh for A and 2 kWh for B. B lost on one day.\nKeywords — forecasting, simulation, absolute error",
     "checks": [
       [
         "摘要數字對得上正文嗎？",
@@ -1340,14 +1340,14 @@
       "The revision separates a completed check from an outstanding author decision. It does not imply that submission has occurred."
     ],
     "task": [
-      "模擬指引要求匿名 PDF、一頁附件和短投稿信。草稿檔名含校名，附件兩頁，作者確認未齊。寫英文修改清單，再以真實指引檢查自己保存的文件，不要傳送。",
-      "A mock call asks for an anonymous PDF, a one-page appendix and a cover letter. The filename names the school, the appendix has two pages and approval is pending. List fixes, then audit your own files locally."
+      "模擬指引要求匿名 PDF、一頁附件和短投稿信。檔名含校名，附件兩頁，作者未確認。列修改清單及兩句英文信稿。用真實指引核對自己的文件，毋須傳送。",
+      "A mock call asks for an anonymous PDF, one appendix page and a letter. Fix a school name in the filename, two appendix pages and pending approval. Draft two letter sentences. Check your own files locally."
     ],
     "hint": [
       "列出要修改的檔案、應重查的內容和仍未取得的確認。",
       "Identify the files to change, checks to repeat and approval still needed."
     ],
-    "model": "Rename the PDF and inspect its contents and metadata for identifying details. Reduce the appendix to one page and recheck citations. Draft the cover letter. Hold submission until all authors confirm the revised files.",
+    "model": "Remove identifiers from the file and its metadata. Condense the appendix and recheck citations. Await all authors’ approval.\n\nDraft only\nDear Editor,\nOur paper compares two next-day forecasts on four simulated days. The contrast between mean and daily errors may interest readers evaluating short tests.",
     "checks": [
       [
         "查核依據是當期指引嗎？",
@@ -1464,8 +1464,8 @@
       "The revision says where the new method failed to improve on the baseline. It identifies the next useful check before pursuing publication."
     ],
     "task": [
-      "教學稿原報甲 3、乙 2 千瓦時，複核後兩者 MAE 均為 3。列出要改的位置和投稿建議。正式交完整英文論文、研究紀錄和修訂說明，另列投稿判斷。",
-      "A mock draft gave A and B MAE of 3 and 2 kWh. A check puts both at 3. List edits and advise on submission. Hand in your English paper, research record and revision notes with a separate publication recommendation."
+      "另一份獨立練習稿原報甲 3、乙 2 千瓦時，複核後兩者 MAE 均為 3，與 V1 無關。列出改動和投稿建議。交自己的英文全文、研究紀錄、修訂說明及投稿判斷。",
+      "In a separate exercise, unrelated to V1, a check changes MAE from 3 and 2 to 3 kWh for both methods. List edits and advise on submission. Submit your own article, research log, revisions and recommendation."
     ],
     "hint": [
       "先刪去未獲支持的優勢聲稱，再分清本次平手和普遍等效。",

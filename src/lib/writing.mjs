@@ -2,6 +2,13 @@ import {readFileSync} from 'node:fs'
 import {url} from './course.mjs'
 
 const read = name => JSON.parse(readFileSync('src/data/writing/'+name+'.json','utf8').replace(/^\uFEFF/,''))
+export const steps={...read('competition-steps'),...read('research-steps')}
+export const milestones=read('milestones')
+export const exhibits=read('exhibits')
+export const models=read('paper-examples')
+export const paperLink=key=>url('writing/paper/'+(key==='C'?'competition':'research')+'/')
+export const samplePdf=key=>url('writing/'+(key==='C'?'competition':'research')+'-example.pdf')
+export const dataset=key=>url('writing/data/'+(key==='C'?'planetarium':'energy-v1')+'.csv')
 export const contexts = read('context')
 export const papers = read('readings')
 export const connections = read('links')
@@ -19,7 +26,7 @@ export const chapterOf = id => id[0] + Math.ceil(Number(id.slice(1))/4)
 export const chapterList = syllabus.map((title,i)=>{
  const track=tracks[Number(i>=6)]
  const code=track.key+(1+i%6)
- return {code,title,track,units:units.filter(u=>chapterOf(u.id)===code)}
+ return {code,title,track,checkpoint:milestones[i],units:units.filter(u=>chapterOf(u.id)===code)}
 })
 export const packLink=(code,kind)=>url('writing/packs/'+code+'-'+kind+(kind==='source'?'.zip':'.pdf'))
 export const templates=slug=>[

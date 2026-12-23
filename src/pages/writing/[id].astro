@@ -1,10 +1,11 @@
 ---
 import Shell from '../../components/Shell.astro'
 import Duo from '../../components/WritingPair.astro'
+import Exhibit from '../../components/WritingExhibit.astro'
 import Studio from '../../components/WritingStudio.astro'
 import {url,link} from '../../lib/course.mjs'
 import {unitPath} from '../../lib/foundation.mjs'
-import {chapterList,units,papers,unitLink,packLink,chapterOf,workshops,connections,contexts} from '../../lib/writing.mjs'
+import {chapterList,units,papers,unitLink,packLink,chapterOf,workshops,connections,contexts,steps,paperLink,models,exhibits} from '../../lib/writing.mjs'
 import '../../styles/writing.css'
 export function getStaticPaths(){return units.map((u,index)=>({params:{id:u.id.toLowerCase()},props:{u,index}}))}
 const {u,index}=Astro.props
@@ -16,13 +17,20 @@ const offset=index%4
 const core=connections.filter(c=>c.units.includes(id))
 const readings=papers.filter(p=>p.units.includes(id))
 const w=workshops[id]
+const step=steps[id]
+const model=models[id[0]]
+const related=model.sections.findIndex(s=>s.units.includes(id))+1
+const sample=paperLink(id[0])
 const slides=[
- ['目標 · Aim',u.aim],['對象與準備 · Audience and preparation',contexts[id]],['指定閱讀 · Read',u.read],
+ ['目標 · Aim',u.aim],['對象與準備 · Audience and preparation',contexts[id]],
+ ['先弄懂 · Start here',step.start],['試選一項 · Make a choice',step.quiz,'question'],
+ ['比較理由 · Check your reasoning',step.explain,'answer'],['指定閱讀 · Read',u.read],
  ...u.ideas.map((pair,i)=>['拆解寫法 · Close reading 0'+(i+1),pair]),
  ['英文表達 · Language focus',u.focus],['試改這一句 · Revise this sentence',u.before],
  ['一種改法 · A possible revision',u.after],['修改理由 · Rationale',u.why],
- ['英文寫作 · Draft in English',u.task],['提示 · Hint',u.hint],
- ...u.checks.map((pair,i)=>['互評 · Peer review 0'+(i+1),pair]),['參考寫法 · Compare after revising',u.model]
+ ['英文寫作 · Draft in English',u.task],['試填句子 · Build a sentence',step.frame],['用字 · Word choice',step.coach],['提示 · Hint',u.hint],
+ ...u.checks.map((pair,i)=>['互評 · Peer review 0'+(i+1),pair]),...(exhibits[id]?[['讀圖表 · Read the display',null,'exhibit']]:[]),['參考寫法 · Compare after revising',u.model],
+ ['寫入同一篇論文 · Return to your paper',step.build],['專題句框 · Project sentence',step.projectFrame],['章末核對 · Chapter review',ch.checkpoint.test]
 ]
 ---
 <Shell title={id+' · '+u.title.join(' · ')}>
@@ -37,18 +45,29 @@ const slides=[
  <div class="wr-layout">
   <aside class="wr-rail">
    <h3>本章教材<small lang="en">Chapter materials</small></h3>
-   <div class="wr-links"><a target="_blank" rel="noopener" href={packLink(code,'notes')+'#page='+(offset*3+1)}>講義 · Notes ↗</a>
-    <a target="_blank" rel="noopener" href={packLink(code,'beamer')+'#page='+(offset*14+1)}>投影片 · Beamer ↗</a>
+   <div class="wr-links"><a target="_blank" rel="noopener" href={packLink(code,'notes')+'#page='+(offset*5+1)}>講義 · Notes ↗</a>
+    <a target="_blank" rel="noopener" href={packLink(code,'beamer')+'#page='+(offset*20+1)}>投影片 · Beamer ↗</a>
     <a href={packLink(code,'source')} download>原檔 · TeX ↓</a></div>
+   <a class="wr-side" href={sample+'#part-'+related}>看這一節怎樣放進全文<small lang="en">Find this section in a paper ↗</small></a>
+   <a class="wr-side" data-folder href={sample+'#portfolio'}>我的分章稿<small lang="en">My project drafts ↗</small></a>
    <h3>本章單元<small lang="en">In this chapter</small></h3>
    {ch.units.map(item=><a class="wr-side" href={unitLink(item.id)} aria-current={item.id===id?'page':undefined}>{item.id}　{item.title[0]}<small lang="en">{item.title[1]}</small></a>)}
    {core.length>0&&<><h3>建模課<small lang="en">Modeling lessons</small></h3>
    <div class="wr-links">{core.map(c=><a href={unitPath(c.id)+'#writing'}>{c.id} ↗</a>)}</div></>}
   </aside>
   <div class="wr-lesson">
-    <div class="wr-label">01　/　閱讀前 · BEFORE READING</div>
+    <div class="wr-label">01　/　第一步 · START HERE</div>
+    <Duo v={step.start}/>
+    <section class="wr-quiz" data-key={step.correct} aria-label="試一試 · Quick check">
+     <div class="wr-label">試選一項 · MAKE A CHOICE</div>
+     <Duo v={step.quiz}/>
+     <div class="wr-choice">{step.options.map((v,i)=><button type="button" disabled aria-pressed="false" data-option={i}><b>{i?'B':'A'}</b><span>{v[0]}<small lang="en">{v[1]}</small></span></button>)}</div>
+     <div aria-live="polite"><b id="wr-verdict"></b><div hidden id="wr-explain"><Duo v={step.explain}/></div></div>
+    </section>
+    <h3>閱讀前<small lang="en">Before reading</small></h3>
     <Duo v={contexts[id]}/>
     <Duo v={u.read}/>
+    <small>暫時找不到原文？先跟下方例子練習。引述前要讀回原作。<span lang="en">If a source is unavailable, use the lesson example first. Read the original before citing it.</span></small>
     <div class="wr-links">
      {readings.map(p=><a href={p.href} target="_blank" rel="noopener">{p.label} · {p.where} ↗</a>)}
      {readings.filter(p=>p.preprint&&p.doi).map(p=><a target="_blank" rel="noopener" href={p.doi}>正式出版 · Publication DOI ↗</a>)}
@@ -71,7 +90,21 @@ const slides=[
     </section>
   </div>
  </div>
- <Studio u={u} core={core} track={ch.track}/>
+ <Studio u={u} core={core} track={ch.track} step={step}/>
+ <section class="wr-transfer">
+   <div class="wr-label">05　/　把這一課寫入全文 · BUILD ONE PAPER</div>
+   <Duo v={step.build}/>
+   <blockquote lang="en">{step.projectFrame}</blockquote>
+   <div class="wr-links">
+    {id[0]==='C'?<button data-project="team">寫賽題稿 · Team draft →</button>:<>
+      <button data-project="extend">延伸賽題 · Extend</button>
+      <button data-project="new">新研究 · New study</button>
+      <button data-project="results">已有成果 · Existing study</button></>}
+    <a href={sample+'#part-'+related}>找出範文對應段落 · Read the section ↗</a>
+    <a data-folder href={sample+'#portfolio'}>整合分章稿 · Collect drafts ↗</a>
+   </div>
+   <details open={offset===3}><summary>{ch.code}　{ch.checkpoint.title.join(' · ')}</summary><Duo v={ch.checkpoint.test}/></details>
+ </section>
  <nav class="wr-end" aria-label="相鄰單元 · Adjacent units">
   {units[index-1]&&<a data-sibling href={unitLink(units[index-1].id)}>← {units[index-1].id}　{units[index-1].title[0]}<small lang="en">{units[index-1].title[1]}</small></a>}
   <a data-back href={dir+'#unit-'+id}>寫作目錄<small lang="en">Directory</small></a>
@@ -80,8 +113,10 @@ const slides=[
  <dialog id="wr-project" aria-label="課堂投影 · Presentation">
   <div class="wr-controls"><b>{id}　{u.title.join(' · ')}</b><button data-close>關閉 · Close ×</button></div>
   <div class="wr-stage">
-   {slides.map(([title,value],i)=><section data-slide hidden={i!==0}><div class="wr-label">{title}</div>
-    {typeof value==='string'?<blockquote lang="en">{value}</blockquote>:<Duo v={value}/>}
+   {slides.map(([title,value,kind],i)=><section data-slide hidden={i!==0}><div class="wr-label">{title}</div>
+    {kind==='exhibit'?<Exhibit id={id}/>:typeof value==='string'?<blockquote lang="en">{value}</blockquote>:<Duo v={value}/>}
+    {kind==='question'&&<div class="wr-present-choice">{step.options.map((v,j)=><div><b>{j?'B':'A'}</b><Duo v={v}/></div>)}</div>}
+    {kind==='answer'&&<p class="wr-label">✓ {step.correct?'B':'A'}　{step.options[step.correct][1]}</p>}
    </section>)}
   </div>
   <div class="wr-controls"><button data-prev>← 上頁 · Back</button><output aria-live="polite"></output><button data-next>下頁 · Next →</button></div>

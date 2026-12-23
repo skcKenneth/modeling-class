@@ -6,7 +6,7 @@ import {PDFDocument} from 'pdf-lib'
 import {base,url,link} from '../../src/lib/course.mjs'
 import {available,unitPath} from '../../src/lib/foundation.mjs'
 import {
-  units,contexts,chapterList,tracks,papers,connections,templates,packLink,unitLink,fromCore
+  units,contexts,chapterList,tracks,papers,connections,templates,packLink,unitLink,fromCore,steps,models,exhibits,paperLink,dataset,samplePdf
 } from '../../src/lib/writing.mjs'
 
 const ids = ['C','R'].flatMap(t=>Array.from({length:24},(_,i)=>t+String(i+1).padStart(2,'0')))
@@ -23,7 +23,10 @@ function validateRefs(list,label){
 function checkLessonText(html,u){
   const text=html.replace(/<[^>]+>/g,' ').replaceAll('&lt;','<').replaceAll('&gt;','>')
     .replaceAll('&quot;','"').replaceAll('&#39;',"'").replace(/\s+/g,' ')
-  for(const [key,content] of Object.entries({...u,context:contexts[u.id]})){
+  const {gap,correct,...learn}=steps[u.id]
+  assert(html.includes('data-key="'+correct+'"'),u.id+' incorrect answer key')
+  assert(!text.includes(gap),u.id+' teacher note in student lesson')
+  for(const [key,content] of Object.entries({...u,context:contexts[u.id],...learn})){
     for(const s of [content].flat(2)){
       assert(text.includes(s.replace(/\s+/g,' ')),u.id+' incomplete or stale '+key+' text')
     }
@@ -72,13 +75,39 @@ function checkSource(){
   }
   assert.deepEqual(units.map(u=>u.id),ids)
   assert.deepEqual(Object.keys(contexts).sort(),ids)
+  assert.deepEqual(Object.keys(steps).sort(),ids)
+  for(const [id,e] of Object.entries(exhibits)){
+    assert(ids.includes(id))
+    pair(e.title,id+' exhibit')
+    assert(e.rows.length>1&&e.rows.every(row=>row.length===e.rows[0].length),id+' malformed table')
+  }
+  for(const {key} of tracks){
+    const paper=models[key]
+    pair(paper.brief,key+' example brief')
+    assert.deepEqual([...new Set(paper.sections.flatMap(s=>s.units))].sort(),ids.filter(id=>id[0]===key))
+    for(const part of paper.sections){
+      validateRefs(part.units,part.heading)
+      requireText(part.text,/[a-zA-Z]/,part.heading)
+      pair(part.note,part.heading)
+    }
+  }
   assert.equal(chapterList.length,12)
   for(const ch of chapterList){
+    pair(ch.checkpoint.title,ch.code+' checkpoint')
+    pair(ch.checkpoint.test,ch.code+' review')
     pair(ch.title,ch.code+' title')
     assert.equal(ch.units.length,4,ch.code)
   }
   assert.deepEqual(chapterList.flatMap(ch=>ch.units.map(u=>u.id)),ids)
   for(const u of units){
+    const step=steps[u.id]
+    for(const k of ['start','quiz','explain','coach','build'])pair(step[k],u.id+' '+k)
+    requireText(step.gap,/\p{Script=Han}/u,u.id+' learner review')
+    requireText(step.projectFrame,/\[…\]/,u.id+' project frame')
+    requireText(step.frame,/\[…\]/,u.id+' sentence frame')
+    assert([0,1].includes(step.correct)&&step.options.length===2,u.id+' quiz')
+    step.options.forEach(p=>pair(p,u.id+' choice'))
+    for(const i of [0,1])assert.notEqual(step.options[0][i],step.options[1][i])
     pair(contexts[u.id],u.id+' audience')
     for(const k of ['title','aim','read','focus','why','task','hint'])pair(u[k],u.id+' '+k)
     for(const k of ['ideas','checks']){
@@ -96,7 +125,7 @@ function checkSource(){
   }
   assert.equal(connections.find(c=>c.id==='9.5').units[0],'C15')
   const teams = checkReadings(pair)
-  return {units:units.length,chapters:chapterList.length,core:connections.length,
+  return {units:units.length,quizzes:Object.keys(steps).length,exhibits:Object.keys(exhibits).length,chapters:chapterList.length,core:connections.length,
     bridges:connections.flatMap(c=>c.units).length,readings:papers.length,teams,pairs}
 }
 
@@ -112,14 +141,14 @@ function asset(href){
 }
 
 async function checkPack(get,ch,home){
-  const items=ch.units.map(u=>({...u,context:contexts[u.id]}))
+  const items=ch.units.map(u=>({...u,context:contexts[u.id],step:steps[u.id],exhibit:exhibits[u.id]??null}))
   const chapter=ch.title
   const selected=items.map(u=>u.id)
   const relevant=papers.filter(p=>p.units.some(id=>selected.includes(id)))
   const manifest=JSON.parse(get('writing/packs/'+ch.code+'.json'))
   assert.equal(manifest.chapter,ch.code)
   assert.deepEqual(manifest.units,selected)
-  assert.equal(manifest.sha256,hash(JSON.stringify({items,chapter,papers:relevant})),'Recompile writing pack '+ch.code)
+  assert.equal(manifest.sha256,hash(JSON.stringify({items,chapter,papers:relevant,checkpoint:ch.checkpoint})),'Recompile writing pack '+ch.code)
   for(const kind of ['beamer','notes','source']){
     const href=packLink(ch.code,kind)
     anchor(home,href,'writing directory')
@@ -127,7 +156,7 @@ async function checkPack(get,ch,home){
     if(kind==='source')continue
     const pages=(await PDFDocument.load(bytes)).getPageCount()
     assert.equal(pages,manifest[kind],href)
-    assert.equal(pages,kind==='beamer'?56:12,href)
+    assert.equal(pages,kind==='beamer'?80:20,href)
   }
   return manifest
 }
@@ -149,6 +178,22 @@ export async function checkWriting({get=getFile,sourceOnly=false}={}){
   const files=tracks.flatMap(t=>templates(t.slug).map(f=>f.href))
   assert.equal(new Set(files).size,6)
   for(const href of files){anchor(home,href,'writing directory');asset(href)}
+  counts.examples={}
+  for(const {key} of tracks){
+    const route=paperLink(key)
+    const html=page(get,route)
+    anchor(home,route,key)
+    anchor(home,route+'#portfolio',key)
+    anchor(html,dataset(key),key)
+    const path=dataset(key).slice(base.length)
+    assert.equal(hash(read('dist/'+path)),hash(read('public/'+path)))
+    anchor(html,samplePdf(key),key)
+    counts.examples[key]=(await PDFDocument.load(asset(samplePdf(key)))).getPageCount()
+    for(const [index,part] of models[key].sections.entries()){
+      assert(html.includes('id="part-'+(index+1)+'"')&&html.includes(part.heading),part.heading)
+      part.units.forEach(id=>anchor(html,unitLink(id),part.heading))
+    }
+  }
   counts.templates=files.length
   counts.slides=counts.notes=0
   const lessons=new Map()
@@ -164,7 +209,10 @@ export async function checkWriting({get=getFile,sourceOnly=false}={}){
       anchor(home,route,'writing directory')
       assert(home.includes('id="unit-'+u.id+'"'),u.id+' directory entry')
       assert(html.includes('data-unit="'+u.id+'"'),u.id+' wrong writing studio')
-      for(const id of ['practice','wr-project','wr-export','wr-import','wr-handoff']){
+      const key=u.id[0]
+      anchor(html,paperLink(key)+'#part-'+(1+models[key].sections.findIndex(s=>s.units.includes(u.id))),u.id)
+      anchor(html,paperLink(key)+'#portfolio',u.id)
+      for(const id of ['wr-explain','wr-frame','wr-starter','wr-project-checks','practice','wr-project','wr-export','wr-import','wr-handoff']){
         assert(html.includes('id="'+id+'"'),u.id+' missing '+id)
       }
       for(const p of papers.filter(p=>p.units.includes(u.id)))anchor(html,p.href,u.id)

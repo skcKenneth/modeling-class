@@ -1,0 +1,32 @@
+---
+import {exhibits} from '../lib/writing.mjs'
+const {id}=Astro.props
+const {plot,rows,title}=exhibits[id]
+const items=rows.slice(1)
+const number=s=>Number(s.replace('−','-'))
+const max=plot==='wait'?10:plot==='fish'?8:6
+const ticks=plot==='fish'?[-2,0,2,4,6,8]:plot==='power'?[0,1,2,3,4,5,6]:[0,2,4,6,8,10]
+const x=i=>66+(i+.5)*450/items.length
+const y=n=>208-(n-ticks[0])*152/(max-ticks[0])
+const ref=plot==='wait'?7:0
+---
+<figure class="wr-exhibit">
+ <figcaption>{title[0]}<small lang="en">{title[1]}</small></figcaption>
+ {plot?<svg viewBox="0 0 548 252" role="img" aria-label={title.join(' · ')+' — '+rows.map(row=>row.join(', ')).join(' / ')}>
+  <text x="25" y="27">{plot==='wait'?'Mean wait (min)':plot==='fish'?'Observed − predicted (g)':'Absolute error (kWh)'}</text>
+  {ticks.map(t=><g><path d={'M66 '+y(t)+'H516'} stroke="#d4dddb"/><text x="54" y={y(t)+6} text-anchor="end">{t}</text></g>)}
+  {plot!=='power'&&<path d={'M66 '+y(ref)+'H516'} stroke="#79314a" stroke-dasharray="6 4" stroke-width="2"/>}
+  {plot==='wait'&&<text x="510" y={y(7)-6} fill="#79314a" text-anchor="end">Target 7</text>}
+  {plot==='power'&&<g><circle cx="372" cy="21" r="6" fill="#0b6563"/><text x="384" y="27">A</text><path d="M447 14l7 7 -7 7 -7 -7Z" fill="#852d49"/><text x="462" y="27">B</text></g>}
+  {items.map(([label,...values],i)=><g>
+   <text x={x(i)} y="238" text-anchor="middle">{plot==='power'?'Day ':''}{label}</text>
+   {plot==='wait'?<g><rect x={x(i)-23} y={y(number(values[0]))} width="46" height={y(0)-y(number(values[0]))} fill="#146e6a"/><text x={x(i)} y={y(number(values[0]))+21} text-anchor="middle" fill="white">{values[0]}</text></g>:
+    plot==='fish'?values.filter(v=>v!=='—').map(v=><circle cx={x(i)} cy={y(number(v))} r="6.5" fill="#0b6563" stroke="white" stroke-width="1.6"/>):
+     <g>
+      <line x1={x(i)} x2={x(i)} y1={y(number(values[0]))} y2={y(number(values[1]))} stroke="#7c8889" stroke-width="2"/>
+      <circle cx={x(i)} cy={y(number(values[0]))} r="7" fill="#0b6563"/>
+      <path transform={'translate('+x(i)+' '+y(number(values[1]))+')'} d="M0 -8L8 0 0 8 -8 0Z" fill="#852d49"/>
+     </g>}
+  </g>)}
+ </svg>:<table lang="en"><thead><tr>{rows[0].map(t=><th scope="col">{t}</th>)}</tr></thead><tbody>{items.map(row=><tr>{row.map(v=><td>{v}</td>)}</tr>)}</tbody></table>}
+</figure>

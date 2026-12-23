@@ -1,7 +1,7 @@
 ---
 import Shell from '../../components/Shell.astro'
 import {url,link} from '../../lib/course.mjs'
-import {chapterList,tracks,papers,unitLink,templates,packLink,units} from '../../lib/writing.mjs'
+import {chapterList,tracks,papers,unitLink,templates,packLink,units,paperLink,samplePdf} from '../../lib/writing.mjs'
 import '../../styles/writing.css'
 ---
 <Shell title="論文寫作 · Paper writing">
@@ -34,6 +34,12 @@ import '../../styles/writing.css'
   <p>{t.objective[0]}<small lang="en">{t.objective[1]}</small></p>
   {i===0?<p class="wr-tip">不需要程式基礎。第 13 章個人全文選修，團隊合寫完整英文稿。<small lang="en">No coding experience needed. The Chapter 13 solo paper is optional. Submit a full team paper.</small></p>:
   <p class="wr-tip">可沿用賽題或另選題目。已有可核對結果可直入 R17。完成真實研究與英文論文後，另評估投稿潛力。<small lang="en">Continue a contest project or start afresh. With results in hand, join R17. Finish an actual study and paper. Publication potential is assessed separately.</small></p>}
+  <p>每課先試選一句，寫初稿，再根據意見修訂。用同一個專題名稱儲存分章稿，每四課合讀一次。<small lang="en">Try the opening question, draft and revise with feedback. Use one project title throughout. Read the sections together every four lessons.</small></p>
+  <div class="wr-links">
+   <a href={paperLink(t.key)}>讀完整英文範文 · Read an annotated paper →</a>
+   <a href={samplePdf(t.key)}>範文 · PDF ↓</a>
+   <a href={paperLink(t.key)+'#portfolio'}>我的分章稿 · My project drafts →</a>
+  </div>
   {i===1&&<div class="wr-links"><a href={unitLink('R01')+'?case=extend'}>延伸賽題 · Extend a project → R01</a><a href={unitLink('R01')+'?case=new'}>另開專題 · New study → R01</a><a href={unitLink('R17')+'?case=results'}>已有成果 · Existing results → R17</a></div>}
   {chapterList.filter(c=>c.track.key===t.key).map(ch=><section id={ch.code} class="wr-chapter">
     <div class="wr-ch-head"><div class="wr-label">{ch.code}</div>
@@ -43,6 +49,7 @@ import '../../styles/writing.css'
     {ch.units.map(u=><a href={unitLink(u.id)} class="wr-row" id={'unit-'+u.id} data-u={u.id} data-topics={u.read.join(' ')}>
       <b>{u.id}</b><span>{u.title[0]}<small lang="en">{u.title[1]}</small></span><span>{u.aim[0]}<small lang="en">{u.aim[1]}</small></span><span class="wr-progress">↗</span>
     </a>)}
+    <details class="wr-checkpoint"><summary>{ch.checkpoint.title.join(' · ')}</summary><p>{ch.checkpoint.test[0]}<small lang="en">{ch.checkpoint.test[1]}</small></p><a href={paperLink(t.key)+'#portfolio'}>查看分章稿 · Check drafts ↗</a></details>
   </section>)}
  </section>)}
  <section id="library" class="wr-block">

@@ -1,0 +1,92 @@
+---
+import Shell from '../../../components/Shell.astro'
+import Duo from '../../../components/WritingPair.astro'
+import Exhibit from '../../../components/WritingExhibit.astro'
+import {url} from '../../../lib/course.mjs'
+import {unitPath} from '../../../lib/foundation.mjs'
+import {tracks,chapterList,unitLink,templates,models,dataset,samplePdf} from '../../../lib/writing.mjs'
+import '../../../styles/writing.css'
+export function getStaticPaths(){
+ return tracks.map(track=>({params:{track:track.slug},props:{track}}))
+}
+const {track}=Astro.props
+const {key,slug}=track
+const sample=models[key]
+const contest=key==='C'
+const cases=contest?[['team','團隊賽題 · Team project']]:[['new','新專題 · New study'],['extend','延伸賽題 · Extend'],['results','已有成果 · Existing results']]
+const chapters=chapterList.filter(c=>c.track.key===key)
+---
+<Shell title={sample.title}>
+<article class:list={['wr','wr-sample',{'wr-research':!contest}]}>
+ <div class="crumb"><a href={url('writing/')+'#'+slug}>← {track.title.join(' · ')}</a><a href="#portfolio">我的分章稿 · My drafts ↓</a></div>
+ <section class="wr-heading">
+  <div class="wr-label">英文範文導讀　/　ANNOTATED TEACHING EXAMPLE</div>
+  <h1 lang="en">{sample.title}</h1>
+  <p>先讀左欄英文，再看旁註。每讀完一節，試找出作者用了哪項證據。這是原創教學短文，數據只供練習。<small lang="en">Read each section before the margin note. Which evidence supports the claim? This short paper uses illustrative data for teaching.</small></p>
+  <div class="actions"><a class="btn" href="#part-1">讀全文 · Read the paper ↓</a><a href={samplePdf(key)}>雙語導讀 · PDF ↓</a><a href={dataset(key)} download>例題數據 · CSV ↓</a></div>
+ </section>
+ <section id="brief">
+  <h2>先看題目與數據<small lang="en">Problem and inputs</small></h2>
+  <Duo v={sample.brief}/>
+  <p class="wr-tip">{contest?<><a href={unitPath('15.1')+'#task-15.1-capstone'}>開啟建模 15.1 賽題 ↗</a>　先試賣 11 張票。全員到場便多一人。若能改期，淨分是 11 × 9 − 6 = 93。其餘兩種情境各得多少分？<small lang="en">Open Foundations 15.1. Sell 11 tickets. If everyone comes, rebooking one person leaves 93 points. Work out the two other scores before taking the weighted average.</small></>:<>先算第 17 天。兩個偏移量都是零，甲用第 16 天的 20，乙用第 13 天的 21。實際用量是 22，各自差多少？<small lang="en">Try day 17 with both selected offsets equal to zero. A uses 20 from day 16 and B uses 21 from day 13. Compare each with 22. Then try the remaining days.</small></>}</p>
+ </section>
+ <nav class="wr-contents" aria-label="範文各節 · Paper sections">
+  {sample.sections.map((s,i)=><a href={'#part-'+(i+1)}>{String(i+1).padStart(2,'0')}　{s.heading}</a>)}
+ </nav>
+ {sample.sections.map((s,i)=><section class="wr-part" id={'part-'+(i+1)}>
+   <div lang="en">
+    <div class="wr-label">{String(i+1).padStart(2,'0')}　/　{String(sample.sections.length)}</div>
+    <h2>{s.heading}</h2>
+    <p>{s.text}</p>
+    {s.table&&<figure class="wr-exhibit">
+      <figcaption>{s.caption}</figcaption>
+      <table><thead><tr>{s.table[0].map(t=><th scope="col">{t}</th>)}</tr></thead>
+      <tbody>{s.table.slice(1).map(row=><tr>{row.map(v=><td>{v}</td>)}</tr>)}</tbody></table>
+    </figure>}
+    {s.figure&&<><Exhibit id="R18"/><p>{s.figure}</p></>}
+   </div>
+   <aside><div class="wr-label">讀者筆記 · READER’S NOTE</div>
+    <Duo v={s.note}/>
+    <div class="wr-links">{s.units.map(id=><a href={unitLink(id)}>{id} ↗</a>)}</div>
+   </aside>
+ </section>)}
+ <section id="portfolio" data-track={key}>
+  <div class="wr-label">我的分章稿　/　MY PROJECT DRAFTS</div>
+  <h2>把修訂稿放在一起讀<small lang="en">Read your revisions together</small></h2>
+  <p>在每課選同一專題類別，填相同題名。這裏只會列出本機專題稿。先選題名，再逐課勾選要帶走的修訂稿。保留研究日誌及互評作私人紀錄。<small lang="en">Choose the same project type and title in each lesson. Only project drafts on this browser appear here. Select a title, then choose individual revisions. Keep logs and feedback private.</small></p>
+  <button id="wr-reveal" disabled aria-expanded="false" aria-controls="wr-collection">查看本機稿件 · Show local drafts</button>
+  <div hidden id="wr-collection">
+   <div class="wr-cases">
+    <label>專題類別 · Project<select id="wr-kind">{cases.map(([value,title])=><option value={value}>{title}</option>)}</select></label>
+    <label>相同題名 · Matching title<select id="wr-title"></select></label>
+    <button id="wr-reload">重新讀取 · Reload</button>
+   </div>
+   <p id="wr-notice" role="status"></p>
+   {chapters.map(ch=><section class="wr-set">
+     <h3>{ch.code}　{ch.checkpoint.title[0]}<small lang="en">{ch.checkpoint.title[1]}</small></h3>
+     <Duo v={ch.checkpoint.test}/>
+     {ch.units.map(u=><div class="wr-pick" data-part={u.id}>
+      <a href={unitLink(u.id)}>{u.id}　{u.title[0]} ↗<small lang="en">{u.title[1]}</small></a>
+      <select aria-label={u.id+' 稿件 · Version'}></select>
+      <label class="wr-check"><input type="checkbox" disabled/>選用 · Include</label>
+     </div>)}
+   </section>)}
+   <h3>核對選段<small lang="en">Review the selection</small></h3>
+   <p>下方按課號排列，只包含所選修訂稿正文。另行補上引用、圖表及適用條件。下載前逐句核對內容和私隱。<small lang="en">The preview includes just the revisions in lesson order. Add sources, figures and conditions separately. Check the wording and privacy before saving.</small></p>
+   <pre id="wr-selected" lang="en"></pre>
+   <button id="wr-collect" class="btn" disabled>下載選段 · Save TXT ↓</button>
+  </div>
+  <h3>由選段到全文<small lang="en">Turn passages into a paper</small></h3>
+  <ol class="wr-assembly">
+   <li>按上方目錄把選段放進範本。同一段有幾個版本只留一個，刪去練習指示。<small lang="en">Use the paper’s contents to arrange passages in a template. Keep one version of each point and remove prompts.</small></li>
+   <li>重讀相鄰兩節。下一節第一句要接上上一節留下的問題，變量、單位、數據版本要一致。<small lang="en">Check each transition. Let the next section answer a question raised by the previous one. Align notation, units and data versions.</small></li>
+   <li>請另一人循正文重算一項結果，查核每個引用，再倒查摘要和結論。<small lang="en">Ask a reader to reproduce a result, check each citation and trace the summary and conclusions back to the evidence.</small></li>
+   <li>{contest?<>團隊合讀英文全文、核對題目交付要求和分工，答辯後修訂。<small lang="en">Review the complete English paper, deliverables and roles as a team. Revise after the defence.</small></>:<>用自己的研究證據完成英文全文，連同數據、程式或證明交導師核對。另行討論是否投稿。<small lang="en">Finish the English article using your own research. Have your mentor check the paper with the data, code or proofs. Discuss submission separately.</small></>}</li>
+  </ol>
+  <div class="wr-links">{templates(slug).map(f=><a href={f.href}>{f.label} ↓</a>)}<a href="#brief">回到例題 · Back to the example ↑</a></div>
+ </section>
+</article>
+</Shell>
+<script>
+ import '../../../lib/writing-portfolio.js'
+</script>

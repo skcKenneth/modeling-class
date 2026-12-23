@@ -48,7 +48,15 @@ function unsaved() {
   notify('未能儲存，請立即下載備份。 · Unsaved. Download a backup now.',true)
 }
 function count(s) {return (s.trim().match(/\S+/g)||[]).length+' 詞 · words'}
+const projectChecks = [...root.querySelectorAll('[data-project-check]')]
+projectChecks.forEach((box,i)=>box.oninput=()=>{
+  field('check'+i).checked=box.checked
+  save()
+})
 function refresh() {
+  projectChecks.forEach((box,i)=>box.checked=field('check'+i).checked)
+  $('starter').disabled=!!field('draft').value
+  $('unfilled').hidden=!field('draft').value.includes('[…]')
   $('first').textContent=count(field('draft').value)
   $('final').textContent=count(field('revision').value)
   $('copy-first').disabled=!field('draft').value.trim()||!!field('revision').value
@@ -95,15 +103,22 @@ function switchTo(caseId,version='main') {
   root.querySelectorAll('[data-core]').forEach(el=>el.hidden=el.dataset.core!==cases.value)
   const isProject=['extend','new','results','team'].includes(cases.value)
   $('personal').hidden=!isProject
+  $('lesson-frame').hidden=isProject
+  $('topic-frame').hidden=!isProject
+  $('class-checks').hidden=isProject
+  $('project-checks').hidden=!isProject
   root.querySelector('[data-prompt]').hidden=cases.value!==primary
   $('adapt').hidden=cases.value===primary
-  document.querySelectorAll('[data-sibling],.wr-side').forEach(a=>{
+  document.querySelectorAll('[data-sibling],.wr-side,[data-folder]').forEach(a=>{
     const dest=new URL(a.href)
-    if(isProject&&dest.pathname.split('/').at(-2)[0]===unit[0].toLowerCase()) dest.searchParams.set('case',cases.value)
+    if(isProject&&(a.hasAttribute('data-folder')||dest.pathname.split('/').at(-2)[0]===unit[0].toLowerCase())) dest.searchParams.set('case',cases.value)
     else dest.searchParams.delete('case')
+    if(dest.searchParams.has('case')&&!a.hasAttribute('data-folder'))dest.searchParams.set('for',unit+':'+versions.value)
+    else dest.searchParams.delete('for')
     a.href=dest.href
   })
   const url=new URL(location.href)
+  url.searchParams.delete('for')
   url.searchParams.set('case',cases.value)
   if(versions.value==='main') url.searchParams.delete('v')
   else url.searchParams.set('v',versions.value)
@@ -120,12 +135,67 @@ if(from) document.querySelectorAll('[data-back]').forEach(a=>{
   a.href=from.querySelector('a').href
   a.textContent='← 返回建模 · Back to '+from.dataset.core
 })
+const quiz=document.querySelector('.wr-quiz')
+const choices=[...quiz.querySelectorAll('[data-option]')]
+for(const option of choices){
+  option.disabled=false
+  option.onclick=()=>{
+    choices.forEach(b=>b.setAttribute('aria-pressed',String(b===option)))
+    const right=option.dataset.option===quiz.dataset.key
+    $('verdict').textContent=right?'選對了，試用自己的話解釋。 · Correct. Explain why in your own words.':'看看理由，再選一次。 · Read the explanation and try again.'
+    $('explain').hidden=false
+  }
+}
+$('starter').onclick=()=>{
+  const draft=field('draft')
+  if(draft.value)return
+  draft.value=$('frame').querySelector('div:not([hidden]) blockquote').textContent
+  save()
+  const i=draft.value.indexOf('[…]')
+  draft.focus()
+  if(i>=0)draft.setSelectionRange(i,i+3)
+}
+document.querySelectorAll('[data-project]').forEach(b=>b.onclick=()=>{
+  if(cases.value!==b.dataset.project)switchTo(b.dataset.project)
+  root.scrollIntoView()
+  field('title').focus({preventScroll:true})
+})
 cases.onchange=()=>switchTo(cases.value)
 versions.onchange=()=>switchTo(cases.value,versions.value)
 $('new').onclick=()=>{createVersion(cases.value,empty);field('title').focus()}
 $('copy-first').onclick=()=>{if(!field('revision').value){field('revision').value=field('draft').value;save()}}
 fields.forEach(f=>f.addEventListener('input',()=>save()))
 switchTo(params.get('case'),params.get('v'))
+// Follow an existing local project without putting a private title into the URL.
+// When another topic already occupies the main slot, preserve it and use a copy.
+function followProject(){
+  const hint=params.get('for')
+  if(!hint||$('personal').hidden||params.has('v')||blocked)return
+  const match=/^([CR]\d\d):(main|v[a-z0-9-]+)$/.exec(hint)
+  if(!match||match[1][0]!==unit[0])return
+  const [,id,version]=match
+  const source='mc:writing:v1:'+id+':'+cases.value+(version==='main'?'':':'+version)
+  let title
+  try{
+    const data=JSON.parse(localStorage.getItem(source))
+    if(data.schema!==1||data.unit!==id||data.caseId!==cases.value||data.version!==version)return
+    title=data.fields.title.trim()
+  }catch{return}
+  if(title.length>field('title').maxLength)return
+  if(!invalid&&field('title').value.trim()===title)return
+  for(const v of versions.options){
+    const record=read(recordKey(cases.value,v.value))
+    if(record&&record.fields.title.trim()===title){switchTo(cases.value,v.value);return}
+  }
+  if(read(key)===null){
+    field('title').value=title
+    notify('同一專題，動筆後自動儲存。 · Same project. Start writing to save.')
+  }else{
+    createVersion(cases.value,{...empty,title},false)
+    if(!pending.has(key))notify('已另開同題副本，原稿保留。 · New project copy. Original preserved.')
+  }
+}
+followProject()
 $('loading').hidden=true
 $('editor').hidden=false
 window.addEventListener('beforeunload',event=>{
@@ -196,6 +266,7 @@ $('prepare').onclick=()=>{
   const body=(el.selectionStart===el.selectionEnd?el.value:el.value.slice(el.selectionStart,el.selectionEnd)).trim()
   $('handoff').hidden=true
   if(!body){$('message').textContent='請先寫修訂稿。 · Write a revision first.';return}
+  if(body.includes('[…]')){$('message').textContent='先填好 […]。 · Fill in […] before sharing.';return}
   const text=[body]
   for(const [name,label] of [['source','Source'],['conditions','Conditions']]){
     const value=field(name).value.trim()
