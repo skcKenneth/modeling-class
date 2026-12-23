@@ -19,7 +19,7 @@ function valid(data) {
       || !data.fields || typeof data.saved!=='string' || !Number.isFinite(Date.parse(data.saved))) return false
   return fields.every(f=>{
     const v=data.fields[f.dataset.save]
-    if(v===undefined&&['choice','edit'].includes(f.dataset.save))return true
+    if(v===undefined&&(['choice','edit'].includes(f.dataset.save)||f.hasAttribute('data-note')))return true
     if(f.dataset.save==='choice')return ['','A','B'].includes(v)
     if(f.type==='checkbox') return typeof v==='boolean'
     if(typeof v!=='string') return false
@@ -80,6 +80,10 @@ function save(updateLast=true) {
   } catch {pending.add(key);unsaved()}
 }
 function switchTo(caseId,version='main') {
+  if($('keywords')){
+    $('keywords').value=''
+    $('keywords').oninput()
+  }
   cases.value=hasOption(cases,caseId)?caseId:primary
   const stem=prefix+cases.value+':'
   const keys=new Set(cache.keys())
@@ -106,10 +110,20 @@ function switchTo(caseId,version='main') {
   else if(blocked||pending.has(key)) unsaved()
   else notify(record?'已還原 · Restored':'尚未動筆 · Ready')
   root.querySelectorAll('[data-core]').forEach(el=>el.hidden=el.dataset.core!==cases.value)
-  const isProject=['extend','new','results','team'].includes(cases.value)
+  const isProject=['extend','new','results','team','other'].includes(cases.value)
   $('personal').hidden=!isProject
   $('lesson-frame').hidden=isProject
-  $('topic-frame').hidden=!isProject
+  const alternate=cases.value==='other'
+  const original=alternate||cases.value==='new'||cases.value==='results'
+  $('topic-frame').hidden=!isProject||alternate
+  document.querySelectorAll('[data-default-project]').forEach(el=>el.hidden=alternate)
+  document.querySelectorAll('[data-alternate-project]').forEach(el=>el.hidden=!alternate)
+  document.querySelectorAll('[data-demo-input]').forEach(el=>el.hidden=original)
+  $('notebook').hidden=!isProject
+  if($('other')){
+    $('other').hidden=!alternate
+    $('other-frame').hidden=!alternate
+  }
   $('class-checks').hidden=isProject
   $('project-checks').hidden=!isProject
   root.querySelector('[data-prompt]').hidden=cases.value!==primary
@@ -167,7 +181,7 @@ for(const option of choices){
 $('starter').onclick=()=>{
   const draft=field('draft')
   if(draft.value)return
-  draft.value=$($('topic-frame').hidden?'lesson-frame':'topic-frame').querySelector('blockquote').textContent
+  draft.value=$(cases.value==='other'?'other-frame':$('topic-frame').hidden?'lesson-frame':'topic-frame').querySelector('blockquote').textContent
   save()
   const i=draft.value.indexOf('[…]')
   draft.focus()
@@ -183,6 +197,14 @@ versions.onchange=()=>switchTo(cases.value,versions.value)
 $('new').onclick=()=>{createVersion(cases.value,empty);field('title').focus()}
 $('copy-first').onclick=()=>{if(!field('revision').value){field('revision').value=field('draft').value;save()}}
 fields.forEach(f=>f.addEventListener('input',()=>save()))
+if($('keywords'))$('keywords').oninput=()=>{
+  const query=$('keywords').value.trim()
+  for(const [id,base] of [['scholar','https://scholar.google.com/scholar'],['crossref','https://search.crossref.org/']]){
+    const link=new URL(base)
+    if(query)link.searchParams.set('q',query)
+    $(id).href=link.href
+  }
+}
 switchTo(params.get('case'),params.get('v'))
 // Follow an existing local project without putting a private title into the URL.
 // When another topic already occupies the main slot, preserve it and use a copy.

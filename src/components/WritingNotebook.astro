@@ -1,0 +1,32 @@
+---
+import notes from '../data/writing/study-log.json'
+import Duo from './WritingPair.astro'
+import {url} from '../lib/course.mjs'
+const {id}=Astro.props
+const item=notes[id]
+const research=!!item
+const lookup=['R05','R06','R07','R08','R09','R19','R21'].includes(id)
+const label=item?.label||['題設、計算或檔案位置、待查之處','Given inputs, working or file location and open questions']
+const page=Number(id.slice(1))+(research?24:0)
+---
+<details id="wr-notebook" hidden open={research}>
+ <summary>私人紀錄 · {item?.title.join(' · ')||'賽題筆記 · Contest notes'}</summary>
+ {item&&<Duo v={item.help}/>}
+ {id==='R22'&&<details><summary>逐頁驗收 · Check the actual PDF</summary>
+  <p>用另一個閱讀器打開匯出的 PDF。逐頁核對圖表邊界、符號、頁碼和連結。按指引檢查檔案屬性、作者欄及補充檔有否暴露身份。保留核對日期和頁碼。<small lang="en">Open the exported PDF in another viewer. Check figures, symbols, pages and links. Inspect metadata, author fields and supplements against the anonymity rules. Log dates and pages.</small></p>
+  <p>另查官方 AI 使用條文。分清語言校對、撰寫內容和詮釋結果。若有禁止項目，即使披露也要暫停投稿。<small lang="en">Check official AI rules for proofreading, drafting and interpretation separately. If a use is prohibited, stop even if it was disclosed.</small></p>
+ </details>}
+ {lookup&&<details>
+  <summary>找原作，核對 DOI · Find and verify papers</summary>
+  <p>只輸入可公開的關鍵詞。例如先搜「bus delay prediction」，再換成「arrival time estimation baseline」。同一篇的預印本和正式版合併記錄。<small lang="en">Enter public keywords only. Try “bus delay prediction”, then “arrival time estimation baseline”. Merge preprint and journal versions of one study.</small></p>
+  <label>公開關鍵詞 · Public keywords<input type="search" maxlength="250" id="wr-keywords" autocomplete="off"/></label>
+  <small>按連結才傳送關鍵詞。草稿及私人紀錄不會傳送。搜尋後自行記下檢索式。<span lang="en">Only the link sends your keywords. Drafts and notes stay here. Copy the query into your log.</span></small>
+  <div class="wr-links">
+   <a id="wr-scholar" href="https://scholar.google.com/" target="_blank" rel="noopener noreferrer">Google Scholar ↗</a>
+   <a id="wr-crossref" href="https://search.crossref.org/" target="_blank" rel="noopener noreferrer">Crossref ↗</a>
+  </div>
+ </details>}
+ <label>{label.join(' · ')}<textarea data-save="note" data-note rows="4"></textarea></label>
+ <small>每課另存，收進私人備份。合稿時可另下載紀錄。<span lang="en">Saved per lesson in your private backup. Export notes separately from the draft collection.</span></small>
+ <a href={url('writing/project-notes.pdf')+'#page='+page}>本課紀錄紙 · Print this sheet ↓</a>
+</details>

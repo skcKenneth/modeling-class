@@ -42,6 +42,12 @@ import '../../styles/writing.css'
    <a href={samplePdf(t.key)}>範文 · PDF ↓</a>
    <a href={paperLink(t.key)+'#portfolio'}>我的分章稿 · My project drafts →</a>
   </div>
+  <div class="wr-tip">
+   {i===0?<><a href={soloLink('C01')+'?case=other'}>換一條賽題，從 C01 寫到附件 · Another contest →</a>
+    <p>自選賽題有獨立的 24 組任務和英文句框。每課先做短練習，再轉到「自選賽題」，填同一題名。<small lang="en">Work through 24 prompts and English sentence frames. Do the lesson exercise first, then select Another contest and use one title throughout.</small></p></>:<><a href={soloLink('R01')+'?case=new'}>另開研究，建立私人研究紀錄 · Start a study and evidence log →</a>
+    <p>用原始文獻檢驗自己的想法，從第一課起保留選題、查證、實驗和選刊決定。<small lang="en">Test your idea against primary sources. Keep decisions about the question, evidence, experiments and venue from the first lesson.</small></p></>}
+   <a href={url('writing/project-notes.pdf')}>換題與研究紀錄 · Project sheets PDF ↓</a>
+  </div>
   {i===1&&<div class="wr-links"><a href={unitLink('R01')+'?case=extend'}>延伸賽題 · Extend a project → R01</a><a href={unitLink('R01')+'?case=new'}>另開專題 · New study → R01</a><a href={unitLink('R17')+'?case=results'}>已有成果 · Existing results → R17</a></div>}
   {chapterList.filter(c=>c.track.key===t.key).map(ch=><section id={ch.code} class="wr-chapter">
     <div class="wr-ch-head"><div class="wr-label">{ch.code}</div>

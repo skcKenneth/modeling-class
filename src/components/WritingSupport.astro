@@ -1,5 +1,7 @@
 ---
 import Duo from './WritingPair.astro'
+import MaskLab from './WritingMaskLab.astro'
+import PairsLab from './WritingPairsLab.astro'
 import Chart from './WritingChart.astro'
 import {url} from '../lib/course.mjs'
 import {unitPath} from '../lib/foundation.mjs'
@@ -16,9 +18,26 @@ const outlet=!contest&&(hub||['R21','R22','R23','R24'].includes(id))
 const chart=hub||['C13','R15','R18'].includes(id)
 const independent=hub||['C20','C21','C22','C23','C24','R16','R20','R23','R24'].includes(id)
 ---
-{(inputs||library||outlet||chart||independent)&&<section class="wr-support">
+{(['R02','R10','R11','R12','R13','R14'].includes(id)||inputs||library||outlet||chart||independent)&&<section class="wr-support">
  <div class="wr-label">可直接使用的材料 · WORK WITH YOUR OWN ANSWERS</div>
- {inputs&&<details open={hub||id==='C06'||id==='R17'}>
+ {['R11','R12','R13'].includes(id)&&<MaskLab/>}
+ {['R09','R10','R11','R12','R13','R14','R15','R16','R18','R'].includes(id)&&<PairsLab/>}
+ {['R10','R12','R16'].includes(id)&&<details>
+   <summary>從觀察到證明 · From a pattern to a proof</summary>
+   <p>先把「每次都一樣」改成精確命題。寫明允許哪些輸入、平手怎樣處理，以及比較的是選擇還是分數。相同平均可能掩蓋逐例差異。<small lang="en">Specify inputs, ties and whether the claim concerns decisions or scores. Equal averages can conceal different outcomes on individual cases.</small></p>
+   <p>假設只有一個名額，按分數選最高者。兩人同得 8 分時，按姓名或報名順序可選出不同人。兩種規則的分數都等於最大值，所以都達到任何選法的上界。<small lang="en">With one place and two top scores of 8, alphabetical and arrival order may select different people. Both attain the largest score, an upper bound for any selection.</small></p>
+   <p>先找所有規則都不能超越的界，再構造能達界的規則。分開列零值、平手及最短輸入。若只檢查有限例子，請寫清仍欠哪一步。<small lang="en">Find a bound for every rule, then construct a rule that attains it. Cover zeros, ties and shortest inputs. After finite tests, list any open proof steps.</small></p>
+ </details>}
+ {id==='R09'&&<details><summary>原文算式看不懂時 · Decode an unfamiliar formula</summary>
+  <p>先查符號和底數。log₂(8) 是「2 的幾次方等於 8」，答案是 3。計算機只有 ln 鍵時用 ln(8) ÷ ln(2)。將原文每一項拆成試算表一欄，最後才相加和取近似值。<small lang="en">Check each symbol and the base. Since 2³ = 8, log₂(8) is 3. A calculator can use ln(8) ÷ ln(2). Put each term in its own column, sum, then round.</small></p>
+ </details>}
+ {['R02','R05','R06','R07','R11','R13'].includes(id)&&<details open={id==='R07'}>
+  <summary>對讀原作前的資料 · Source notes for comparison</summary>
+  <p><a href="https://doi.org/10.1002/ece3.6618" target="_blank" rel="noreferrer">Bravata et al. (2020), §2.2 ↗</a>　表 2 上方記載，共 6,246 張分拆影像，639 張用於測試。來自同一合成影像的相片分配到同一資料集或同一折。表 2 本身按魚種列合成影像數。<small lang="en">Above Table 2, 639 of 6,246 extracted images were test images. Each composite stayed together across splits and folds. Table 2 counts composites by species.</small></p>
+  {['R06','R07','R13'].includes(id)&&<p><a href="https://arxiv.org/pdf/2205.13504#page=5" target="_blank" rel="noreferrer">Zeng et al., preprint, Table 2 ↗</a>　預測誤差用 MSE 和 MAE。ILI 預測 24、36、48、60 步，其餘資料集為 96、192、336、720 步。<small lang="en">Forecast errors use MSE and MAE. Horizons are 24, 36, 48 and 60 for ILI and 96, 192, 336 and 720 elsewhere.</small></p>}
+  <small>這是課程摘記。未讀原文先引用課號，列出日後要覆核的表註。<span lang="en">These are course notes. Until you read the original, cite the unit and list table notes to verify.</span></small>
+ </details>}
+ {inputs&&<details data-demo-input open={hub||id==='C06'||id==='R17'}>
    <summary>{contest?'題目、來源與空白計算表 · Problem, source and worksheet':'用電練習的輸入及計算規則 · Forecast inputs and rules'}</summary>
    <Duo v={models[id[0]].brief}/>
    <div class="wr-links"><a href={dataset(id[0])} download>題設數據 · Inputs CSV ↓</a>

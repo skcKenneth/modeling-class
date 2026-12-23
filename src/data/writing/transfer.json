@@ -1,0 +1,266 @@
+{
+  "C01": {
+    "task": [
+      "從原題找出誰要決定甚麼。列出選項、限制和題目沒有給出的資料。",
+      "Identify the decision maker and the choice. List the options, constraints and missing inputs."
+    ],
+    "help": [
+      "比例沒有長度單位。12 × 6 cm 和 24 × 12 cm 的板長寬比都是 2。若物件大小固定，要另給板的尺度，並標明是假設還是題設。",
+      "A ratio has no length unit. Both a 12 × 6 cm board and a 24 × 12 cm board have a length-to-width ratio of 2. For fixed-size objects, specify the board size and label it as assumed or given."
+    ],
+    "frame": "[…] needs to choose […] subject to […]. The brief leaves […] unspecified."
+  },
+  "C02": {
+    "task": [
+      "列出數量、符號、單位和來源。由已知量算出所需數值，再代回驗算。",
+      "List quantities, symbols, units and sources. Calculate a missing quantity and substitute it back to check."
+    ],
+    "help": [
+      "面積用平方單位。由圓面積 A = πr² 得半徑 r = √(A/π)，直徑是 2r。用未經四捨五入的值計算，最後才取近似值。",
+      "Use square units for area. From the circle area A = πr², obtain the radius r = √(A/π) and diameter 2r. Round only the final result."
+    ],
+    "frame": "We express […] in […]. Substituting […] back into […] gives […]."
+  },
+  "C03": {
+    "task": [
+      "選一項可能改變決策的假設，寫出理由、反例和重算方法。",
+      "Justify one assumption that could change the decision. Describe a counterexample and a rerun."
+    ],
+    "help": [
+      "面積比只給數量上界。兩個邊長 3 的正方形總面積為 18，小於 5 × 4，但邊與外框平行時仍放不下。畫出位置，檢查重疊、邊界和間隙。",
+      "Area gives an upper bound. Two 3 × 3 squares occupy 18 of 20 square units yet cannot fit in a 5 × 4 rectangle with sides parallel to its edges. Draw placements and check overlap, boundaries and gaps."
+    ],
+    "frame": "We assume […] because […]. If […] fails, we will recompute […] using […]."
+  },
+  "C04": {
+    "task": [
+      "用第一組數字寫一段比較。交代數字代表甚麼，能支持哪一項推論。",
+      "Build a paragraph from your first comparison. Explain what the numbers represent and what inference they support."
+    ],
+    "help": [
+      "若未能直接量度目標，可選一個替代指標。例如由距離推斷步行時間時，須說明步速相同的假設。再列出一項日後需要的實測。",
+      "A proxy stands in for a measurement. Using distance to compare walking times assumes equal walking speeds. Name a measurement that could test your assumption."
+    ],
+    "frame": "Under […], […] changed from […] to […]. This suggests […] if […]."
+  },
+  "C05": {
+    "task": [
+      "圈出原題每個指令動詞。逐項列小問、輸出、核對方法及文稿位置，包括指定附件。",
+      "Circle each instruction verb. Map it to a question, output, check and location in your paper. Include required attachments."
+    ],
+    "help": [
+      "「找一個可行方案」只需展示它符合所有限制。「找最佳方案」還要排除更好的選擇。若只比較部分方案，寫明搜尋範圍。",
+      "A feasible example must meet every constraint. An optimality claim also requires ruling out better alternatives. If you test a subset, state the search range."
+    ],
+    "frame": "To address […], Section […] compares […] using […]. The accompanying […] provides […]."
+  },
+  "C06": {
+    "task": [
+      "將題設、外來公式、自選數值和計算結果分開記錄。各舉一項並標明出處。",
+      "Separate given inputs, borrowed formulas, chosen settings and calculated results. Give a source for one example of each that applies."
+    ],
+    "help": [
+      "沒有數據表也可建參數表。記原題年份、題號、頁碼及取用日期。外來公式另記原文位置、適用條件及你改動的地方。",
+      "Build a parameter table even without a dataset. Record the year, problem, page and access date. For borrowed formulas, note the original location, conditions and changes."
+    ],
+    "frame": "[…] comes from […]. We chose […] to represent […] and calculated […] using […]."
+  },
+  "C07": {
+    "task": [
+      "選一個讀者能手算的基準方案。列出與候選方案比較時須保持相同的條件。",
+      "Choose a baseline a reader can work out by hand. List the conditions you will hold fixed across alternatives."
+    ],
+    "help": [
+      "逐項比對原料、時間、可用資料和限制。若某方案用得更多，先用相同資源重算，再解釋差距。",
+      "Check materials, time, available information and constraints. If one option uses more, rerun with equal resources before explaining the difference."
+    ],
+    "frame": "We compare […] against […] while holding […] fixed. Both options use […]."
+  },
+  "C08": {
+    "task": [
+      "分三小段寫背景、實際取捨和比較方法。每段先寫一句核心句。",
+      "Introduce the context, practical trade-off and comparison in three short paragraphs. Start each with one main sentence."
+    ],
+    "help": [
+      "遇到陌生學科，先查一個能量度的定義及其單位。例如研究受熱時，分清溫度和熱量。指出模型預測哪個量、需要甚麼實測來核對。",
+      "For an unfamiliar field, look up one measurable definition and its unit. In a heating study, distinguish temperature from heat energy. Name the predicted quantity and the observation needed to test it."
+    ],
+    "frame": "[…] matters to […]. Improving […] may reduce […]. We compare […] by estimating […]."
+  },
+  "C09": {
+    "task": [
+      "分開可選變量和固定參數。用式子表示一個限制，檢查兩端的取值是否可行。",
+      "Separate decisions from fixed parameters. Write one constraint as an equation or inequality and check both endpoints."
+    ],
+    "help": [
+      "改變形狀前先找不變量。把 10 × 6 的長方形標籤改成寬 5，保持面積須將長改為 12。再核對能否放入原有容器。",
+      "Find the invariant before changing shape. A 10 × 6 rectangular label narrowed to 5 must be 12 long to keep its area. Recheck whether it fits the container."
+    ],
+    "frame": "Let […] denote […]. Feasible choices satisfy […] because […]."
+  },
+  "C10": {
+    "task": [
+      "由起始量逐步推導一條關係式，解釋每項增加或扣減的原因。",
+      "Derive one relation from a starting quantity. Explain each addition or subtraction."
+    ],
+    "help": [
+      "幾何也可用收支平衡。保留面積等於原面積減去切除部分，每塊只扣一次。半徑 r 的圓角把 r² 換成 πr²/4。每個角扣兩者之差，再倒算外框尺寸。",
+      "Use a balance in geometry too. Subtract each removed piece once from the original area. A rounded corner replaces r² with πr²/4. Deduct the difference per corner, then solve for the outer dimensions."
+    ],
+    "frame": "Starting from […], we subtract […] and add […] to obtain […]. This balance preserves […]."
+  },
+  "C11": {
+    "task": [
+      "按次序寫出輸入、運算、停止條件和平手規則。用最小例子示範如何手算。",
+      "Give inputs, operations, stopping conditions and tie rules in order. Show a tiny hand calculation."
+    ],
+    "help": [
+      "遇到積分，先試用小格近似。若求加權平均，兩格數值 2、8，權重 2、1，平均為 (2 × 2 + 1 × 8)/(2 + 1) = 4。權重按機理或文獻定。跨界小格可先按中心歸類，再把邊長減半，檢查差距。",
+      "Approximate an integral with small cells first. For a weighted mean, two values 2 and 8 with weights 2 and 1 yield (2 × 2 + 1 × 8)/(2 + 1) = 4. Base weights on a mechanism or source. Classify boundary cells by their centres, halve the spacing and compare."
+    ],
+    "frame": "For each […], we calculate […] and repeat until […]. We break ties by […]."
+  },
+  "C12": {
+    "task": [
+      "分開檢查計算與現實是否吻合。各寫預期值、實得值或尚缺的資料。",
+      "Check the calculation and its agreement with reality separately. For each, give the expectation, result or missing evidence."
+    ],
+    "help": [
+      "將網格間距減半，核對同一輸出和排名。兩次接近只表示結果對這次細化較穩定。要判斷模型能否反映實際情況，另找量測作比較。",
+      "Halve grid spacing and compare the same output and ranking. Agreement indicates stability under this refinement. Compare with measurements to assess how well the model describes reality."
+    ],
+    "frame": "We expected […] and obtained […]. This checks […]. Testing […] still requires […]."
+  },
+  "C13": {
+    "task": [
+      "選一張能回答原題的圖。用圖說交代讀圖方法，在正文解釋一組差異。",
+      "Choose a figure that answers the brief. Explain how to read it in the caption and interpret one contrast in the text."
+    ],
+    "help": [
+      "標明兩軸的量和單位、圖例、固定條件與來源。無單位的指標要說明方向。從原始表格找回一個點，核對其座標。",
+      "Label both axes, units, series, fixed conditions and source. For a dimensionless score, say which direction is preferable. Trace one plotted point to its source row."
+    ],
+    "frame": "Figure […] shows […] at […] compared with […] under […]. The difference matters because […]."
+  },
+  "C14": {
+    "task": [
+      "用同一批情境逐對比較方案。若合併指標，列出方向、尺度、分母和權重。",
+      "Compare alternatives in matched cases. For a combined score, give each metric’s direction, scale, denominator and weight."
+    ],
+    "help": [
+      "先將不同單位的量轉成可比較的分數。例如各自除以固定的正參考值，再把方向調成愈高愈好。改用另一個合理分母，檢查排名會否改變。",
+      "Put unlike quantities on comparable scales. For example, divide each by a fixed positive reference and orient both scores so higher is better. Check the ranking with another defensible denominator."
+    ],
+    "frame": "On the same cases, […] leads on […] but trails on […]. We scale […] by […] because […]."
+  },
+  "C15": {
+    "task": [
+      "每次改一個參數，寫出保持不變的量。找出推薦改變的位置或未見改變的測試範圍。",
+      "Vary one parameter at a time and list what stays fixed. Locate a change in the recommendation or give the tested range with no change."
+    ],
+    "help": [
+      "若兩項權重為 p 和 1 − p，先試 p = 0 和 1。令兩方案得分相等求交點，再查交點兩側和其餘方案。改變長寬比時另說明是否固定面積。",
+      "For weights p and 1 − p, start with p = 0 and 1. Equate rival scores to locate a crossing. Check both sides and all other contenders. When varying aspect ratio, specify whether area stays fixed."
+    ],
+    "frame": "With […] fixed, we varied […] from […] to […]. The preferred option […] over this range."
+  },
+  "C16": {
+    "task": [
+      "圈出可能過強的動詞。為結論補上搜尋範圍、量測限制或樣本條件。",
+      "Mark overstrong verbs. Qualify conclusions by search range, measurement limits or sample conditions."
+    ],
+    "help": [
+      "分清測試中的最佳值、已證明的上界和實測結果。若只有替代指標，就寫該指標的變化，把實際效果留待量度。",
+      "Separate the best tested value, a proven upper bound and an observation. If you have only a proxy, report its change and leave the practical effect for measurement."
+    ],
+    "frame": "Among the […] tested, […] achieved […] under […]. Further evidence would be needed to claim […]."
+  },
+  "C17": {
+    "task": [
+      "將一項限制改寫成決策條件，指定何時改用後備方案和誰來核對。",
+      "Turn a limitation into a decision rule with a trigger, fallback and responsible reader."
+    ],
+    "help": [
+      "把「需要更多資料」改成一項可行的低成本量測。寫明哪個結果會使你改變建議。",
+      "Replace a vague request for more data with a low-cost measurement. Say which finding would change your advice."
+    ],
+    "frame": "Use […] when […]. If […], ask […] to check […] before switching to […]."
+  },
+  "C18": {
+    "task": [
+      "正文完成後才寫摘要。逐問核對結果、比較數字和適用限制。",
+      "Write the summary after the main text. Cover each question with results, numerical comparisons and limits."
+    ],
+    "help": [
+      "把每個數字反查到正文的圖表或推導位置。解釋首次出現的符號。刪去沒有出現在正文的主張。",
+      "Trace each number to a plotted point, row or derivation. Define symbols on first use. Remove claims absent from the main text."
+    ],
+    "frame": "We evaluated […] using […]. Relative to […], […] changed by […] under […]. We recommend […] if […]."
+  },
+  "C19": {
+    "task": [
+      "依原題指定的文體、讀者和篇幅另寫附件。若無指定，試寫一封簡短建議信。",
+      "Match the required format, reader and length of any attachment. If none is specified, practise writing a short advisory letter."
+    ],
+    "help": [
+      "廣告要有讀者利益、可信數字和適用限制。信件要有收件人和行動建議。轉為 PDF 核對實際頁數。",
+      "Give an advert a benefit, a credible number and a limit. Give a letter a recipient and an action. Export a PDF to check the page count."
+    ],
+    "frame": "For […], choose […] when […]. Before using it, check […]."
+  },
+  "C20": {
+    "task": [
+      "保留一個原句、質疑、修訂和支持證據。說明是自評還是同伴意見。",
+      "Keep an original sentence, a challenge, a revision and supporting evidence. Identify self-review or peer feedback."
+    ],
+    "help": [
+      "一人試作時收起舊計算，從原始數值重做一行。數字若有改動，同步查摘要、圖說和附件是否沿用舊值。",
+      "Working alone, put the original calculations aside and rebuild one row from raw values. After a change, search the summary, captions and attachment for outdated numbers."
+    ],
+    "frame": "The phrase […] implied […]. Because […] only supports […], we revised it to […]."
+  },
+  "C21": {
+    "task": [
+      "確認選題和共同大綱。為每項交付物指定主筆、核對者和交接檔案。",
+      "Confirm the topic and outline. Assign a writer, checker and handoff file to each deliverable."
+    ],
+    "help": [
+      "讓未參與計算的人重做一行。尚未有人覆核就標記待辦，把預計分工和實際貢獻分開記錄。",
+      "Ask someone outside the calculation to reconstruct one row. Mark any outstanding check as pending. Separate planned roles from actual contributions."
+    ],
+    "frame": "[…] will prepare […] from […]. […] will independently check […] using […]."
+  },
+  "C22": {
+    "task": [
+      "從空白資料夾開始列重算步驟。寫明版本、輸入、指令或算式，並附一行預期輸出。",
+      "Describe a rerun from an empty folder. List versions, inputs, commands or formulas and one expected output row."
+    ],
+    "help": [
+      "使用試算表時標明輸入格、第一條公式、複製方向和輸出格。若重算不符，先比對單位和四捨五入的時機。",
+      "For a spreadsheet, label input cells, first formula, fill direction and output cells. If results differ, check units and when rounding occurs."
+    ],
+    "frame": "Starting with […], run […] to produce […]. Verify […] against […]."
+  },
+  "C23": {
+    "task": [
+      "按原題重新排列分章稿，補過渡句、圖表、來源、指定附件和所需聲明。",
+      "Order the drafts around the brief. Add transitions, figures, sources, required attachments and disclosures."
+    ],
+    "help": [
+      "為每項要求記下對應頁碼和支持檔案。刪去課號，統一符號、單位和圖表編號。檢查正文是否引用每張圖。",
+      "Map each requirement to a page and evidence file. Remove lesson codes. Harmonise symbols, units and numbering. Check that the text refers to every figure."
+    ],
+    "frame": "Section […] uses […] from Section […] to answer […]. This comparison informs […]."
+  },
+  "C24": {
+    "task": [
+      "提出最有力的反例，重算或收窄結論。把尚未核實的假設轉為新問題。",
+      "Raise the strongest objection. Rerun or narrow the conclusion. Turn an unchecked assumption into a new question."
+    ],
+    "help": [
+      "若未能實測某個設定，試較大和較小值，記錄會改變選擇的條件。標明模擬答辯，按該屆規則核對最終 PDF、附件、匿名和頁數。",
+      "If you cannot measure a setting, test larger and smaller values and record when the choice changes. Label mock defences. Check the final PDF, attachments, anonymity and page count against the event rules."
+    ],
+    "frame": "When […] changes, […]. We therefore limit our recommendation to […]. A follow-up test could measure […]."
+  }
+}

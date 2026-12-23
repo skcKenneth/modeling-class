@@ -39,6 +39,7 @@ li{margin:.6em 0}ul{padding-inline-start:1.2rem}p{max-width:80ch}
 </style><header>數學建模班　/　Mathematical Modeling
 <h1>英文論文寫作<small lang="en">Writing a modeling paper</small></h1>
 <p>請先解壓整個教材包。從 C01 開始練英文，有研究結果可直入 R17。網站提供儲稿及互評功能。這份目錄可離線開啟教材。<small lang="en">Extract the whole folder. Start at C01 or bring existing results to R17. Use the website to save drafts and record feedback. The documents here work offline.</small></p>''',
+             doc('project-notes.pdf','換題與研究紀錄 · Project sheets'),
              doc('solo-workbook.pdf','無答案自修練習冊 · Independent workbook'),
              doc('data/attendance-worksheet.csv','天象館空白計算表 · Planetarium worksheet'),
              doc('course-guide.pdf','課程指南與 58 課對照表 · Course guide and lesson map'),
@@ -76,7 +77,7 @@ li{margin:.6em 0}ul{padding-inline-start:1.2rem}p{max-width:80ch}
         parts += [f'<p>{escape(p["guide"][0])}<small lang="en">{escape(p["guide"][1])}</small></p></article>']
     html='\n'.join(parts+['</section></html>'])
     assert {link for link in re.findall('href="([^"]+)"', html) if not link.startswith(('#','https://'))} == set(files)
-    assert len(files)==50
+    assert len(files)==51
     files['00-START.html']=html.encode('utf-8')
     return files
 

@@ -1,0 +1,338 @@
+{
+  "R01": {
+    "title": [
+      "由模糊興趣到可比較問題",
+      "From interest to a comparison"
+    ],
+    "help": [
+      "寫一句「對哪群對象，在甚麼限制下，哪個方法比甚麼方法改善哪個量」。先寫一項會令這個問題無法回答的資料缺口。",
+      "Name the population, constraint, method, alternative and outcome in one question. Identify one missing input that would prevent an answer."
+    ],
+    "label": [
+      "研究對象、決策、可用資料",
+      "Population, decision and available data"
+    ]
+  },
+  "R02": {
+    "title": [
+      "定義分母",
+      "Define the denominator"
+    ],
+    "help": [
+      "由原檔畫到一個分析單位。例子是同一人十次量度，這是一人、十行資料。畫出刪除規則，逐步記錄剩餘數量。",
+      "Trace one unit back to raw rows. Ten readings on one person give ten rows but one person. Count what remains after each filter."
+    ],
+    "label": [
+      "原始行數、排除原因、單位與分組",
+      "Raw rows, exclusions, units and groups"
+    ]
+  },
+  "R03": {
+    "title": [
+      "寫下失敗條件",
+      "Name a failure condition"
+    ],
+    "help": [
+      "預先寫出無差異、反方向及估不到三種結果各代表甚麼。找一個最小反例，看看指標能否識別它。",
+      "Interpret a tie, a loss and an unavailable estimate before you see results. Try the smallest counterexample your metric should detect."
+    ],
+    "label": [
+      "主張、反例、會改變判斷的觀測",
+      "Claim, counterexample and decisive observation"
+    ]
+  },
+  "R04": {
+    "title": [
+      "小規模可行性",
+      "Check feasibility"
+    ],
+    "help": [
+      "打開一份原始檔，從欄名、單位和缺值代碼重算一行。檢查使用範圍。敏感資料要先確認許可，勿貼在這裏。",
+      "Open one source file. Decode names, units and missing values. Rebuild one row. Check permission before handling sensitive data. Keep it out of this log."
+    ],
+    "label": [
+      "資料版本、權限、手算結果、待補技術",
+      "Version, permissions, hand check and skills needed"
+    ]
+  },
+  "R05": {
+    "title": [
+      "用三組詞找原作",
+      "Search by three concepts"
+    ],
+    "help": [
+      "將對象、操作和指標各寫兩個英文同義詞。先搜兩組，再加第三組。讀最接近研究的參考文獻及後續引用，另搜可能推翻想法的做法。",
+      "Write two synonyms each for the object, action and metric. Search two groups, then add the third. Follow references and citing papers. Search for methods that could overturn your idea."
+    ],
+    "label": [
+      "平台、日期、完整檢索式、看過和保留的數量、排除理由",
+      "Index, date, exact query, counts screened and kept, exclusion reason"
+    ]
+  },
+  "R06": {
+    "title": [
+      "逐行核對來源",
+      "Verify each source"
+    ],
+    "help": [
+      "每篇另起一行。按 DOI 對題名與作者，開啟原文，找支持句子的頁碼、表格或公式。只有摘要就標示，別推測方法細節。",
+      "Use one row per study. Match title and authors to the DOI. Locate a page, table or equation in the original. Mark abstract-only access and leave unread details open."
+    ],
+    "label": [
+      "作者、年份、DOI 或網址、閱讀範圍、位置、可支持的主張",
+      "Authors, year, DOI or URL, access depth, locator and supported claim"
+    ]
+  },
+  "R07": {
+    "title": [
+      "對讀最相近的兩篇",
+      "Compare the two closest studies"
+    ],
+    "help": [
+      "把觀察單位、可用資訊、比較方法、評分方式放在同一表。標記不能直接比較的一格，再寫一個共同點和一個分歧。",
+      "Align units, available information, methods and metrics. Mark one incompatible cell. State one agreement and one difference."
+    ],
+    "label": [
+      "來源 A 和 B、共同前提、衝突、適用界線",
+      "Sources A and B, shared premise, conflict and boundary"
+    ]
+  },
+  "R08": {
+    "title": [
+      "檢查研究增量",
+      "Test the contribution"
+    ],
+    "help": [
+      "先假設別人做過同一件事。用對方的術語再搜。若已有相同方法，改問新條件是否改變結果，或把研究定位為重做驗證。",
+      "Assume someone has done it. Search with their terminology. If the method exists, test a consequential new condition or frame a replication."
+    ],
+    "label": [
+      "最近似工作、相同處、新證據、可能重複之處",
+      "Closest work, overlap, new evidence and duplication risk"
+    ]
+  },
+  "R09": {
+    "title": [
+      "重做一個基準",
+      "Rebuild one baseline"
+    ],
+    "help": [
+      "先抄下原文目標值與位置、輸入版本及容許誤差，再照方法重算。換過資料或條件要稱為改用新資料的實作。",
+      "Record the published target, locator, input version and tolerance before rerunning. Label applications to different inputs as implementations on new data."
+    ],
+    "label": [
+      "原目標、實得值、差距、無法取得的檔案",
+      "Target, observed value, discrepancy and unavailable files"
+    ]
+  },
+  "R10": {
+    "title": [
+      "由算式到可以檢查的步驟",
+      "Make each operation checkable"
+    ],
+    "help": [
+      "把一句算法拆成讀入、決策、計分三步。用三個值手算，測全相同、空集合、端點和平手。",
+      "Separate input, decision and scoring. Hand-compute three values. Test constant cases, empty sets, endpoints and ties."
+    ],
+    "label": [
+      "手算過程、預期結果、程式位置",
+      "Worked trace, expected output and code location"
+    ]
+  },
+  "R11": {
+    "title": [
+      "結果出來前留底",
+      "Freeze the comparison"
+    ],
+    "help": [
+      "先下載私人備份並保留日期。列主要比較、完整規則、平手處理、種子和排除項。決策時遮住測試答案，計分時才打開。",
+      "Save a dated private backup before inspecting outcomes. Specify a primary comparison, rules, ties, seeds and exclusions. Hide test labels until scoring."
+    ],
+    "label": [
+      "原定分析、凍結日期、檔名與後續修訂",
+      "Planned analysis, freeze date, filename and amendments"
+    ]
+  },
+  "R12": {
+    "title": [
+      "先跑一小組",
+      "Pilot a small subset"
+    ],
+    "help": [
+      "用一組可手算的資料核對每一步，包括預期不改善的例子。若看了結果才改規則，標記探索性，另留未看過的資料作檢查。",
+      "Trace a hand-sized pilot including a case with no expected gain. Label outcome-driven changes exploratory. Reserve untouched data for a further check."
+    ],
+    "label": [
+      "預期、實得、錯誤原因、修正及影響",
+      "Expected, observed, cause, correction and impact"
+    ]
+  },
+  "R13": {
+    "title": [
+      "列分母與增益",
+      "Count units and gains"
+    ],
+    "help": [
+      "誤差愈小愈好時，改善量等於基準減新值。R13 開首用相反次序，請寫明欄名。列勝、和、負及原單位差異。分別按案例及按組平均。",
+      "For errors, gain is baseline minus candidate. Label the opposite sign in the opening exercise. Count wins, ties and losses. Compare averages across cases and groups."
+    ],
+    "label": [
+      "主結果、單位、分母、基準和差值",
+      "Result, units, denominator, reference and difference"
+    ]
+  },
+  "R14": {
+    "title": [
+      "分清兩種改動",
+      "Separate two changes"
+    ],
+    "help": [
+      "先移除一個步驟，再恢復原方法只改一個假設。記錄哪項在分析後才加入。",
+      "Remove one step. Separately keep the method intact and vary one assumption. Flag checks added after analysis."
+    ],
+    "label": [
+      "移除步驟、改動條件、排名改變",
+      "Step removed, condition varied and rank changes"
+    ]
+  },
+  "R15": {
+    "title": [
+      "找失敗情境",
+      "Find failure cases"
+    ],
+    "help": [
+      "最壞情況的保證與事後平均不同。找一個輸給簡單方法的例子。重疊視窗不可當成獨立樣本，逐組重算。",
+      "A worst-case guarantee and an average outcome answer different questions. Trace a loss to a simple alternative. Recompute by group when windows overlap."
+    ],
+    "label": [
+      "失敗案例、相依組別、未量度的不確定性",
+      "Loss case, dependent groups and unmeasured uncertainty"
+    ]
+  },
+  "R16": {
+    "title": [
+      "回到原檔",
+      "Trace the result"
+    ],
+    "help": [
+      "由摘要數字找到表格、輸出欄、程式或試算表公式及原始資料。請另一人重建，未完成就註明。",
+      "Trace one abstract number to a table, output field, code or formula and raw rows. Have a reader reconstruct it. Flag pending checks."
+    ],
+    "label": [
+      "句子、檔案、列名、重算者及狀態",
+      "Sentence, file, column, verifier and status"
+    ]
+  },
+  "R17": {
+    "title": [
+      "寫可重做的方法",
+      "Write reproducible methods"
+    ],
+    "help": [
+      "按次序寫資料版本、缺值、篩選、分組、比較和計分。舉一例說明決策時知道甚麼。",
+      "Order data version, missing values, filters, grouping, comparison and scoring. Illustrate exactly what the decision maker knows."
+    ],
+    "label": [
+      "可重做的步驟及尚欠的參數",
+      "Reproducible steps and missing parameters"
+    ]
+  },
+  "R18": {
+    "title": [
+      "由數據到圖說",
+      "Build a caption"
+    ],
+    "help": [
+      "重算圖上一點。交代單位、樣本數、線條、誤差線和缺值。另寫圖不能證明的事。",
+      "Rebuild one point. Explain units, counts, lines, uncertainty marks and omissions. State a limit."
+    ],
+    "label": [
+      "圖號、資料行、圖說、推論限制",
+      "Figure, source row, caption and inference limit"
+    ]
+  },
+  "R19": {
+    "title": [
+      "將文獻放回引言",
+      "Position the work"
+    ],
+    "help": [
+      "由讀者的困難開始。指出兩項原作各處理哪一步，再說你多測了哪個條件。找不到相同文章仍不可聲稱全球首創。",
+      "Explain the practical issue, what two sources addressed and which additional condition you test. An unsuccessful search cannot establish priority."
+    ],
+    "label": [
+      "前作、精確差異、原文位置、尚未排除的研究",
+      "Prior findings, precise difference, locator and possible overlap"
+    ]
+  },
+  "R20": {
+    "title": [
+      "合讀完整稿",
+      "Read the full draft"
+    ],
+    "help": [
+      "合稿後核對研究問題、方法、結果、討論、限制、結論和引用。最後補題名與摘要。保留有日期的原稿。",
+      "Check question, methods, results, discussion, limitations, conclusion and citations. Write title and abstract last. Preserve a dated draft."
+    ],
+    "label": [
+      "初稿版本、仍欠證據的句子、修訂順序",
+      "Version, unsupported lines and revision order"
+    ]
+  },
+  "R21": {
+    "title": [
+      "從官方指引選刊",
+      "Check venue guidance"
+    ],
+    "help": [
+      "選真實會議分軌或期刊文章類型。讀官方範圍與兩篇近作，找一項可能直接退稿的原因。查費用、日期、匿名和篇幅。",
+      "Choose a real track or article type. Read its official scope and two recent articles. Identify a desk-rejection risk. Check costs, dates, anonymity and length."
+    ],
+    "label": [
+      "官方網址、查閱日、同類論文、相符和不相符處",
+      "Official URL, date, comparable papers, fit and mismatch"
+    ]
+  },
+  "R22": {
+    "title": [
+      "整理檔案",
+      "Prepare a review package"
+    ],
+    "help": [
+      "從空白資料夾重做主表。查作者同意、資料授權、倫理、工具披露和匿名檔案屬性。受限制資料附取得步驟。",
+      "Rebuild the main table in a clean folder. Check author approval, licences, ethics, tool disclosure and metadata for blind review. Explain access to restricted inputs."
+    ],
+    "label": [
+      "檔案清單、執行指令、驗收值、待確認事項",
+      "Manifest, command, check value and permissions"
+    ]
+  },
+  "R23": {
+    "title": [
+      "回應最強質疑",
+      "Answer an objection"
+    ],
+    "help": [
+      "提出可能推翻結論的質疑。逐項寫回應、重算結果和新頁碼。模擬與真實意見分開。",
+      "Raise a criticism that could reverse the conclusion. Pair each response with a check and a revised locator. Separate mock comments from real reviews."
+    ],
+    "label": [
+      "質疑、證據、原文與修訂位置",
+      "Objection, evidence, original and revised locators"
+    ]
+  },
+  "R24": {
+    "title": [
+      "決定下一步",
+      "Decide what follows"
+    ],
+    "help": [
+      "分開評估全文完整、結果可靠、與前作有差異和符合投稿規則。列證據、最大障礙和能改變決定的測試。交導師覆核。",
+      "Assess completeness, reliability, contribution and venue rules separately. Give evidence, the largest obstacle and a test that could change the decision. Seek mentor review."
+    ],
+    "label": [
+      "保留、補證或考慮投稿的理由和負責人",
+      "Reason to hold, strengthen or consider submission and owner"
+    ]
+  }
+}

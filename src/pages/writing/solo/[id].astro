@@ -2,6 +2,7 @@
 import Shell from '../../../components/Shell.astro'
 import Duo from '../../../components/WritingPair.astro'
 import Studio from '../../../components/WritingStudio.astro'
+import variants from '../../../data/writing/transfer.json'
 import Support from '../../../components/WritingSupport.astro'
 import Portfolio from '../../../components/WritingPortfolio.astro'
 import {url} from '../../../lib/course.mjs'
@@ -17,7 +18,7 @@ const title=u?u.id+' · '+u.title.join(' · '):track.title.join(' · ')
 const step=u&&steps[u.id]
 const core=u&&connections.filter(c=>c.units.includes(u.id))
 const ch=u&&chapterList.find(c=>c.code===chapterOf(u.id))
-const projects=key==='C'?[['team','寫賽題稿 · Team draft']]:[['extend','延伸賽題 · Extend'],['new','新研究 · New study'],['results','已有成果 · Existing results']]
+const projects=key==='C'?[['team','天象館 · Team draft'],['other','自選賽題 · Another contest']]:[['extend','延伸賽題 · Extend'],['new','新研究 · New study'],['results','已有成果 · Existing results']]
 ---
 <Shell title={title+' · 自修版'}>
  <article class:list={['wr','wr-solo',{'wr-research':key==='R'}]}>
@@ -27,7 +28,7 @@ const projects=key==='C'?[['team','寫賽題稿 · Team draft']]:[['extend','延
    <h1>{u&&<span>{u.id}　</span>}{(u||track).title[0]}<small lang="en">{(u||track).title[1]}</small></h1>
    <Duo v={(u||track)[u?'aim':'objective']}/>
    <p>不顯示答案、改寫示範或完成稿。沿用一般版的本機草稿。<small lang="en">This page omits answer keys, worked revisions and sample papers. Both views share local drafts.</small></p>
-   <div class="wr-links">{u?<><a href="#practice">動筆 · Write ↓</a><a href={book+'#brief'}>題目及數據 · Inputs</a><a href="#transfer">寫入專題 · Project ↓</a><a href={url('writing/solo-workbook.pdf')+'#page='+(index+2+Number(index>=24))}>本課練習紙 · Print ↓</a></>:<><a href={soloLink(track.entry)}>開始 · Start {track.entry} →</a>{key==='R'&&<a href={soloLink('R17')+'?case=results'}>已有成果 · Start R17 →</a>}</>}</div>
+   <div class="wr-links">{u?<><a href="#practice">動筆 · Write ↓</a><a data-demo-input href={book+'#brief'}>例題數據 · Example inputs</a><a href="#transfer">寫入專題 · Project ↓</a><a href={url('writing/solo-workbook.pdf')+'#page='+(index+2+Number(index>=24))}>本課練習紙 · Print ↓</a></>:<><a href={soloLink(track.entry)}>開始 · Start {track.entry} →</a>{key==='R'&&<a href={soloLink('R17')+'?case=results'}>已有成果 · Start R17 →</a>}</>}</div>
   </section>
   {u?<div>
    <section class="wr-solo-read">
@@ -48,7 +49,8 @@ const projects=key==='C'?[['team','寫賽題稿 · Team draft']]:[['extend','延
    <Studio u={u} core={core} track={track} step={step} solo/>
    <section class="wr-transfer" id="transfer">
     <div class="wr-label">05　/　同題續寫 · CONTINUE YOUR PAPER</div>
-    <Duo v={step.build}/>
+    <div data-default-project><Duo v={step.build}/></div>
+    {key==='C'&&<div hidden data-alternate-project><Duo v={variants[u.id].task}/></div>}
     <div class="wr-links">{projects.map(([code,label])=><button data-project={code}>{label} →</button>)}<a data-folder href={book+'#portfolio'}>合讀分章稿 · Read together</a></div>
     <details open={index%4===3}><summary>{ch.checkpoint.title.join(' · ')}</summary><Duo v={ch.checkpoint.test}/></details>
    </section>

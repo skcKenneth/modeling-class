@@ -6,8 +6,32 @@ const rows=[...area.querySelectorAll('[data-part]')]
 const kind=$('kind'), title=$('title'), preview=$('selected')
 const initial=new URL(location.href).searchParams.get('case')
 if([...kind.options].some(option=>option.value===initial))kind.value=initial
+function updatePlan(){
+  const attachment=area.querySelector('[data-sections="C19"] b')
+  if(attachment)attachment.textContent=kind.value==='other'?'Required attachment':'Memo'
+  area.querySelectorAll('[data-sections] a,.wr-row[id]').forEach(link=>{
+    link.href=link.pathname+'?case='+kind.value
+  })
+  document.querySelectorAll('a.wr-row[id]').forEach(link=>link.href=link.pathname+'?case='+kind.value)
+}
+if(initial===kind.value)updatePlan()
+kind.addEventListener('change',updatePlan)
 const records=new Map()
+function selectedNotes(){
+  return rows.filter(r=>r.querySelector('input').checked).map(r=>records.get(r.querySelector('select').value)).filter(d=>d?.note.trim())
+}
+$('notes').onclick=()=>{
+  const notes=selectedNotes()
+  if(!notes.length)return
+  const link=document.createElement('a')
+  const body=notes.map(d=>[d.unit,d.name,d.saved,d.note].join('\n')).join('\n\n')
+  link.href=URL.createObjectURL(new Blob([body],{type:'text/plain;charset=utf-8'}))
+  link.download=area.dataset.track+'-private-notes.txt'
+  link.click()
+  setTimeout(()=>URL.revokeObjectURL(link.href),20000)
+}
 function selection(){
+  $('notes').disabled=!selectedNotes().length
   const snippets=[]
   for(const row of rows){
     if(!row.querySelector('input').checked)continue
@@ -62,7 +86,7 @@ function load(){
            !Number.isFinite(Date.parse(data.saved)))throw Error()
         const name=data.fields.title.trim(),body=data.fields.revision.trim()
         if(name.length>100||!rows.some(row=>row.dataset.part===unit))throw Error()
-        records.set(key,{unit,name,body,version,saved:data.saved})
+        records.set(key,{unit,name,body,version,saved:data.saved,note:typeof data.fields.note==='string'?data.fields.note:''})
         names.add(name)
       }catch{unreadable++}
     }

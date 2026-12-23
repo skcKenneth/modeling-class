@@ -1,0 +1,37 @@
+<details class="wr-pairs">
+ <summary>不用寫程式，先試配對比較 · Paired comparison lab</summary>
+ <p>假設數值愈小愈好。每行輸入組別、案例編號、基準值、新值，用半形逗號隔開，毋須標題。每個組別內的編號須唯一。<small lang="en">Lower is better. Enter group, case ID, baseline and candidate in four comma-separated columns without a header. Use unique IDs within each group.</small></p>
+ <p>先手算第一行。這裏的「改善量」用基準減新值，正數表示改善。R13 開首練習的「新值減基準」是相反數。下面是虛構的等候時間（分鐘）。先估按每人和按每間店平均會否選出同一方案。<small lang="en">Gain is baseline minus candidate. A positive gain favours the candidate. The opening R13 exercise uses the opposite sign. Predict the result of weighting customers or shops equally using the fictional wait times in minutes.</small></p>
+ <label>配對資料 · Matched rows<textarea rows="5" spellcheck="false" data-pairs>{'A,1,8,6\nA,2,6,4\nA,3,5,3\nB,1,3,7'}</textarea></label>
+ <label>預期行數 · Expected cases<input type="number" value="4" min="1" step="1" data-expected/></label>
+ <div class="wr-links"><button type="button" data-run-pairs>逐組核算 · Check pairs</button><button type="button" disabled data-download-pairs>輸入及結果 · Save log ↓</button></div>
+ <output aria-live="polite"></output>
+ <p>窗長 k，只在長度 n 的序列內滑動，共有 max(0, n − k + 1) 個起點。逐月用實際日數加總，二月要查閏年。重疊視窗會共用觀測值。<small lang="en">A window of length k has max(0, n − k + 1) starts inside n positions. Sum actual calendar lengths month by month, checking leap days. Overlapping windows share observations.</small></p>
+ <small>只在此頁記憶體運算，離開前下載。計算器不驗證兩個方法是否真的用過相同資料，也不作顯著性檢定。<span lang="en">Local calculation only. Download before leaving. Check matching yourself. These summaries provide no significance test.</span></small>
+</details>
+<style>
+  .wr-pairs output { display:block; white-space:pre-wrap; overflow-wrap:anywhere; font-variant-numeric:tabular-nums }
+  .wr-pairs textarea { font-family:monospace }
+  .wr-pairs input { max-width:8rem; margin-left:.5rem; padding:.4rem }
+</style>
+<script>
+ import {compare} from '../lib/writing-pairs.mjs'
+ for(const lab of document.querySelectorAll('.wr-pairs')){
+  const find=selector=>lab.querySelector(selector)
+  const input=find('[data-pairs]'), expected=find('[data-expected]'), output=find('output')
+  const save=find('[data-download-pairs]')
+  lab.oninput=()=>{save.disabled=true;output.textContent=''}
+  find('[data-run-pairs]').onclick=()=>{
+   save.disabled=true
+   try{output.textContent=compare(input.value,Number(expected.value));save.disabled=false}
+   catch(e){output.textContent=e.message}
+  }
+  save.onclick=()=>{
+   const link=document.createElement('a')
+   link.href=URL.createObjectURL(new Blob([input.value,'\n\n',output.textContent],{type:'text/plain;charset=utf-8'}))
+   link.download='paired-comparison.txt'
+   link.click()
+   setTimeout(()=>URL.revokeObjectURL(link.href),20000)
+  }
+ }
+</script>

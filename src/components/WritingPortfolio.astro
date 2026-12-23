@@ -4,7 +4,7 @@ import {templates,chapterList,unitLink,soloLink,outlines} from '../lib/writing.m
 const {track,solo=false}=Astro.props
 const {key,slug}=track
 const contest=key==='C'
-const cases=contest?[['team','團隊賽題 · Team project']]:[['new','新專題 · New study'],['extend','延伸賽題 · Extend'],['results','已有成果 · Existing results']]
+const cases=contest?[['team','天象館 · Team project'],['other','自選賽題 · Another contest']]:[['new','新專題 · New study'],['extend','延伸賽題 · Extend'],['results','已有成果 · Existing results']]
 const chapters=chapterList.filter(c=>c.track.key===key)
 const unit=solo?soloLink:unitLink
 ---
@@ -36,6 +36,10 @@ const unit=solo?soloLink:unitLink
    </section>)}
    <h3>核對選段<small lang="en">Review the selection</small></h3>
    <p>下方按課號排列，只包含所選修訂稿正文。另行補上引用、圖表及適用條件。下載前逐句核對內容和私隱。<small lang="en">The preview includes just the revisions in lesson order. Add sources, figures and conditions separately. Check the wording and privacy before saving.</small></p>
+   <details><summary>另存私人紀錄 · Export private notes separately</summary>
+    <p>按上面勾選的版本匯出題名和私人紀錄，另作個人留底。請勿與正文一同交出。<small lang="en">Export title and notes for checked versions. Keep this file private and separate from the paper.</small></p>
+    <button id="wr-notes" disabled>私人紀錄 · Private notes TXT ↓</button>
+   </details>
    <pre id="wr-selected" lang="en"></pre>
    <button id="wr-collect" class="btn" disabled>下載選段 · Save TXT ↓</button>
    <button type="button" id="wr-compose" disabled>按章節次序編輯 · Edit in paper order</button>

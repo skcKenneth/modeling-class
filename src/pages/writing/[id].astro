@@ -2,6 +2,7 @@
 import Shell from '../../components/Shell.astro'
 import Duo from '../../components/WritingPair.astro'
 import Exhibit from '../../components/WritingExhibit.astro'
+import variants from '../../data/writing/transfer.json'
 import Support from '../../components/WritingSupport.astro'
 import Studio from '../../components/WritingStudio.astro'
 import {url,link} from '../../lib/course.mjs'
@@ -95,10 +96,11 @@ const slides=[
  <Studio u={u} core={core} track={ch.track} step={step}/>
  <section class="wr-transfer">
    <div class="wr-label">05　/　把這一課寫入全文 · BUILD ONE PAPER</div>
-   <Duo v={step.build}/>
-   <blockquote lang="en">{step.projectFrame}</blockquote>
+   <div data-default-project><Duo v={step.build}/>
+   <blockquote lang="en">{step.projectFrame}</blockquote></div>
+   {id[0]==='C'&&<div hidden data-alternate-project><Duo v={variants[id].task}/><blockquote lang="en">{variants[id].frame}</blockquote></div>}
    <div class="wr-links">
-    {id[0]==='C'?<button data-project="team">寫賽題稿 · Team draft →</button>:<>
+    {id[0]==='C'?<><button data-project="team">天象館 · Team draft →</button><button data-project="other">自選賽題 · Another contest →</button></>:<>
       <button data-project="extend">延伸賽題 · Extend</button>
       <button data-project="new">新研究 · New study</button>
       <button data-project="results">已有成果 · Existing study</button></>}

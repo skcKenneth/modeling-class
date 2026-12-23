@@ -211,7 +211,7 @@ try{
   assert.equal(await p.inputValue('#wr-case'),'results')
   for(const id of ['extend','new','results']){
     await go(p,'writing/')
-    await openUnit(p,'#research a[href$="?case='+id+'"]')
+    await openUnit(p,'#research a:not([href*="/solo/"])[href$="?case='+id+'"]')
     assert.equal(await p.inputValue('#wr-case'),id)
     await p.fill(saved('draft'),'SYNTHETIC '+id)
     await openUnit(p,p.locator('[data-sibling]').last())

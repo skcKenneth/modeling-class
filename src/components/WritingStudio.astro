@@ -1,4 +1,6 @@
 ---
+import variants from '../data/writing/transfer.json'
+import Notebook from './WritingNotebook.astro'
 import Duo from './WritingPair.astro'
 import Exhibit from './WritingExhibit.astro'
 import {unitPath} from '../lib/foundation.mjs'
@@ -6,7 +8,7 @@ import {templates,exhibits,models,dataset,paperLink,soloBook} from '../lib/writi
 const {u,core,track,step,solo=false}=Astro.props
 const contest=track.key==='C'
 const primary=u.id==='C15'?'9.5':'lesson'
-const projects=contest?[['team','團隊賽題 · Team project']]:[['extend','延伸賽題 · Extend a contest problem'],['new','新專題 · New research'],['results','已有成果 · Existing results']]
+const projects=contest?[['team','天象館 · Team project'],['other','自選賽題 · Another contest']]:[['extend','延伸賽題 · Extend a contest problem'],['new','新專題 · New research'],['results','已有成果 · Existing results']]
 ---
 <section id="practice" data-unit={u.id} data-primary={primary}>
  <div class="wr-label">03　/　{u.id}　·　WRITING STUDIO</div>
@@ -44,13 +46,24 @@ const projects=contest?[['team','團隊賽題 · Team project']]:[['extend','延
      <a href={unitPath(c.id)+'#writing'}>建模 · {c.id} ↗</a>
     </div>)}
     <div id="wr-personal" hidden>
+     {contest&&<div id="wr-other" hidden>
+      <Duo v={variants[u.id].task}/>
+      <div class="wr-tip"><Duo v={variants[u.id].help}/></div>
+      <details><summary>沒有題目？試一份原題 · Try a contest brief</summary>
+       <a href="https://www.comap.org/component/zoo/?element=71992483-3d3b-47dc-a146-3c901bdea04f&format=raw&item_id=3415&method=download&task=callelement#page=1" rel="noreferrer" target="_blank">COMAP · 2013 MCM A · The Ultimate Brownie Pan ↗</a>
+       <small>先讀原題，記下題給條件、自訂條件及另交文件。每課沿用同一題名。<span lang="en">Read the brief. List givens, choices and extra deliverables. Keep the same project title each lesson.</span></small>
+      </details>
+     </div>}
+     <div data-default-project>
      <Duo v={step.build}/>
-     <a href={(solo?soloBook(track.key):paperLink(track.key))+'#brief'}>同一題的完整資料 · Project brief ↗</a>
+     <a href={(solo?soloBook(track.key):paperLink(track.key))+'#brief'}>{contest?'天象館資料 · Project brief ↗':'課堂練習資料 · Course examples ↗'}</a>
      {contest&&<a href={unitPath('15.1')+'#task-15.1-capstone'}>天象館賽題 · Foundations 15.1 ↗</a>}
+     </div>
      <details><summary>課堂示範 · Example task</summary><Duo v={u.task}/></details>
     </div>
     <details id="wr-frame"><summary>拆句練習 · Sentence support</summary>
      <div id="wr-lesson-frame"><blockquote lang="en">{step.frame}</blockquote><Duo v={step.coach}/></div>
+     {contest&&<div id="wr-other-frame" hidden><blockquote lang="en">{variants[u.id].frame}</blockquote></div>}
      <div id="wr-topic-frame" hidden>
       <blockquote lang="en">{step.projectFrame}</blockquote>
       <small>用自己的選題改寫主語、動詞和比較對象。按任務補足後續句子。<span lang="en">Adapt the subject, verb and comparison to your study. Add the remaining sentences the task calls for.</span></small>
@@ -87,6 +100,7 @@ const projects=contest?[['team','團隊賽題 · Team project']]:[['extend','延
   </div>
   <div class="wr-fields">
    <label>題目或版本名稱 · Project or version title<input type="text" data-save="title" maxlength="100"/></label>
+   <Notebook id={u.id}/>
    <label>1　英文初稿 · First draft<textarea rows="6" data-save="draft" lang="en"></textarea></label>
    <div class="wr-count" id="wr-first"></div>
    <small id="wr-unfilled" hidden>請用具體資料替換 […]。 · Replace the remaining […] with your own details.</small>
