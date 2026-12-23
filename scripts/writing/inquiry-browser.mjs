@@ -66,6 +66,31 @@ try{
     return p.textContent(where)
   }
   for(const page of [await pageFor(375,812),p]){
+    for(const path of ['','core/','writing/','core/inquiry/']){
+      await go(page,path)
+      await fit(page)
+      const steps=await page.locator('.course-path a').evaluateAll(links=>links.map(a=>a.pathname+a.hash))
+      assert.deepEqual(steps,['core/#foundations','core/inquiry/','writing/#competition','writing/#research'].map(route=>base+route))
+      if(path==='core/'){
+        assert.equal(await page.locator('#archive + .listing > a').count(),8)
+        assert.equal(await page.locator('.unit-row:visible').count(),58)
+        await page.click('a[href="#archive"]')
+        await page.click('#archive a[href="#foundations"]')
+        await page.fill('#unit-filter','xyz_no_match')
+        assert.equal(await page.locator('.unit-row:visible').count(),0)
+        await page.fill('#unit-filter','')
+        assert.equal(await page.locator('.unit-row:visible').count(),58)
+        await go(page,path)
+      }
+      if(path==='writing/'){
+        await page.fill('#wr-search','xyz_no_match')
+        await page.click('.course-path a[href$="#research"]')
+        await page.waitForSelector('#research:visible')
+        assert.equal(await page.inputValue('#wr-search'),'')
+        await go(page,path)
+      }
+      await shot(page,'route-'+page.viewportSize().width+'-'+(path.split('/').at(-2)||'home'))
+    }
     for(const path of pages){
       await go(page,path)
       await page.evaluate(()=>document.querySelectorAll('.iq details,#fieldwork details').forEach(d=>d.open=true))

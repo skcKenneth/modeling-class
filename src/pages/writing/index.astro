@@ -1,55 +1,48 @@
 ---
 import Shell from '../../components/Shell.astro'
+import CoursePath from '../../components/CoursePath.astro'
 import {url,link} from '../../lib/course.mjs'
 import {chapterList,tracks,papers,unitLink,templates,packLink,units,paperLink,samplePdf,soloLink,soloBook} from '../../lib/writing.mjs'
 import '../../styles/writing.css'
 ---
 <Shell title="論文寫作 · Paper writing">
 <div class="wr">
- <div class="crumb"><a href={url('')}>← 建模課程 · Modeling</a><span>PAPER WRITING　 /　01 — 02</span></div>
+ <CoursePath current="writing"/>
  <section class="wr-open">
   <div>
    <h1>論文寫作<small lang="en">Writing a modeling paper</small></h1>
-   <p>先用一句英文說清楚結果，再讓讀者從數據看懂你的判斷。<small lang="en">Start with a single sentence. Show how your evidence supports a decision.</small></p>
-   <div class="actions"><a class="btn" href={unitLink('C01')}>從第一課開始 · Start C01 →</a><a href={unitLink('R17')+'?case=results'}>已有研究結果 · Start R17 →</a></div>
-   <div class="wr-links"><a href={url('core/inquiry/')}>補學推導、編程與科研 · 19 modeling exercises ↗</a></div>
-   <a id="writing-resume" hidden></a>
-   <div class="wr-links"><a href={soloLink('C01')}>由第一課開始，不顯示答案 · Start without answers →</a><a href={url('writing/solo-workbook.pdf')}>自修練習冊 · Workbook PDF ↓</a></div>
+   <p>先用一句英文寫出結果，逐章完成比賽論文（C01–C24），再延伸賽題或另開研究（R01–R24）。<small lang="en">Start with one sentence about your results. Build a competition paper in C01–C24, then extend it or start a new study in R01–R24.</small></p>
+   <div class="actions"><a class="btn" href={unitLink('C01')}>從 C01 開始 · Start C01 →</a><a id="writing-resume" hidden></a></div>
+   <div class="wr-links"><a href={soloLink('C01')}>無答案自修 · Practise without answers</a><a href={unitLink('R17')+'?case=results'}>已有結果 · Have results? R17 →</a></div>
   </div>
   <a class="wr-example" href={unitLink('C15')}>
     <div class="eyebrow">C15　/　敏感度 · SENSITIVITY</div>
     <span class="wr-cross" lang="en">More oven time is always worth buying.</span>
     <span class="wr-demo" lang="en">At $1.50 per hour, rent <br/>the <em>fifth hour only.</em></span>
-    <span>每小時租金 1.50 元，為何只租第五小時？<small lang="en">Compare earnings with rent →</small></span>
+    <span>每小時租金 1.50 元，為何只租第五小時？<small lang="en">At $1.50 per hour, why rent only the fifth hour? →</small></span>
   </a>
  </section>
- <nav class="wr-nav" aria-label="寫作目錄 · Writing directory">
-  {tracks.map(t=><a href={'#'+t.slug}>{t.title[0]}<small lang="en">{t.title[1]}</small></a>)}
-  <a href="#library">範文精讀<small lang="en">Readings</small></a><a href="#templates">論文範本<small lang="en">Templates</small></a>
- </nav>
- <div class="wr-links"><a href={url('writing/course-guide.pdf')}>課程指南及 58 課對照表 · Course guide and lesson map (PDF) ↓</a></div>
- <div class="wr-filter"><label for="wr-search">找單元 · Find a unit</label><input id="wr-search" type="search" disabled placeholder="摘要、C15、9.5、abstract" /><output id="wr-count" aria-live="polite">{units.length} / {units.length}</output></div>
+ <div class="directory-tools" id="directory">
+  <div class="wr-filter"><label for="wr-search">找單元 · Find a unit</label><input id="wr-search" type="search" disabled placeholder="摘要、C15、9.5、abstract" /><output id="wr-count" aria-live="polite">{units.length} / {units.length}</output></div>
+  <nav aria-label="寫作資源 · Writing resources">
+   <a href="#tools">自修及下載<small lang="en">Practice &amp; PDFs</small></a>
+   <a href="#library">範文精讀<small lang="en">Readings</small></a>
+   <a href="#templates">論文範本<small lang="en">Templates</small></a>
+  </nav>
+ </div>
  <p hidden id="wr-empty">試試課號或另一個關鍵詞。<small lang="en">Try a unit number or another keyword.</small></p>
  {tracks.map((t,i)=><section id={t.slug} class:list={['wr-track',{'wr-research':i===1}]}>
-  <div class="wr-label">0{i+1}　/　{t.key}01 — {t.key}24</div>
-  <h2>{t.title[0]}<small lang="en">{t.title[1]}</small></h2>
-  <p>{t.objective[0]}<small lang="en">{t.objective[1]}</small></p>
-  {i===0?<p class="wr-tip">不需要程式基礎。第 13 章個人全文選修，團隊合寫完整英文稿。<small lang="en">No coding experience needed. The Chapter 13 solo paper is optional. Submit a full team paper.</small></p>:
-  <p class="wr-tip">可沿用賽題或另選題目。已有可核對結果可直入 R17。完成真實研究與英文論文後，另評估投稿潛力。<small lang="en">Continue a contest project or start afresh. With results in hand, join R17. Finish an actual study and paper. Publication potential is assessed separately.</small></p>}
-  <p>每課先試選一句，寫初稿，再根據意見修訂。用同一個專題名稱儲存分章稿，每四課合讀一次。<small lang="en">Try the opening question, draft and revise with feedback. Use one project title throughout. Read the sections together every four lessons.</small></p>
-  <div class="wr-links">
-   <a href={soloBook(t.key)}>自修版與分章稿 · Answer-free practice →</a>
-   <a href={paperLink(t.key)}>讀完整英文範文 · Read an annotated paper →</a>
-   <a href={samplePdf(t.key)}>範文 · PDF ↓</a>
-   <a href={paperLink(t.key)+'#portfolio'}>我的分章稿 · My project drafts →</a>
+  <div class="level">
+   <div><div class="wr-label">寫作 {i+1} / 2　·　{t.key}01–{t.key}24</div>
+    <h2>{t.title[0]}<small lang="en">{t.title[1]}</small></h2>
+   </div>
+   <div><p>{t.objective[0]}<small lang="en">{t.objective[1]}</small></p>
+    <div class="wr-links">
+     <a href={paperLink(t.key)+'#portfolio'}>我的分章稿 · My drafts →</a>
+     <a href={soloBook(t.key)}>無答案自修 · Answer-free practice →</a>
+    </div>
+   </div>
   </div>
-  <div class="wr-tip">
-   {i===0?<><a href={soloLink('C01')+'?case=other'}>換一條賽題，從 C01 寫到附件 · Another contest →</a>
-    <p>自選賽題有獨立的 24 組任務和英文句框。每課先做短練習，再轉到「自選賽題」，填同一題名。<small lang="en">Work through 24 prompts and English sentence frames. Do the lesson exercise first, then select Another contest and use one title throughout.</small></p></>:<><a href={soloLink('R01')+'?case=new'}>另開研究，建立私人研究紀錄 · Start a study and evidence log →</a>
-    <p>用原始文獻檢驗自己的想法，從第一課起保留選題、查證、實驗和選刊決定。<small lang="en">Test your idea against primary sources. Keep decisions about the question, evidence, experiments and venue from the first lesson.</small></p></>}
-   <a href={url('writing/project-notes.pdf')}>換題與研究紀錄 · Project sheets PDF ↓</a>
-  </div>
-  {i===1&&<div class="wr-links"><a href={unitLink('R01')+'?case=extend'}>延伸賽題 · Extend a project → R01</a><a href={unitLink('R01')+'?case=new'}>另開專題 · New study → R01</a><a href={unitLink('R17')+'?case=results'}>已有成果 · Existing results → R17</a></div>}
   {chapterList.filter(c=>c.track.key===t.key).map(ch=><section id={ch.code} class="wr-chapter">
     <div class="wr-ch-head"><div class="wr-label">{ch.code}</div>
      <h3>{ch.title[0]}<small lang="en">{ch.title[1]}</small></h3>
@@ -60,10 +53,43 @@ import '../../styles/writing.css'
     </a>)}
     <details class="wr-checkpoint"><summary>{ch.checkpoint.title.join(' · ')}</summary><p>{ch.checkpoint.test[0]}<small lang="en">{ch.checkpoint.test[1]}</small></p><a href={paperLink(t.key)+'#portfolio'}>查看分章稿 · Check drafts ↗</a></details>
   </section>)}
+  <nav class="wr-links step-links" aria-label={t.title.join(' · ')}>
+   <a href="#directory">↑ 找單元 · Find a unit</a>
+   {i===0?<a href="#research">下一步，科研論文 · Next, research articles →</a>:<a href="#competition">↑ 回到比賽論文 · Competition papers</a>}
+  </nav>
  </section>)}
+ <section id="tools" class="wr-block">
+  <h2>自修與專題工具<small lang="en">Independent practice and project tools</small></h2>
+  <p>每課先選一句，寫初稿，再按意見修訂。用同一個專題名稱儲存分章稿，每四課合讀一次。<small lang="en">Choose a sentence, draft and revise with feedback. Save your drafts under one project title and read them together every four lessons.</small></p>
+  <div class="wr-paper">
+   <h3>自選賽題<small lang="en">Choose your own competition problem</small></h3>
+   <div>
+    <p>毋須編程基礎。第 13 章的個人全文屬選修，團隊要合寫完整英文稿。每課先做短練習，再選「自選賽題」，按 24 組任務和英文句框逐步寫作。<small lang="en">No coding experience is needed. The Chapter 13 solo paper is optional. Write a full English paper as a team. After each exercise, select Another contest to work through 24 prompts and sentence frames.</small></p>
+    <div class="wr-links"><a href={soloLink('C01')+'?case=other'}>C01 · 自選賽題自修 · Another contest without answers →</a></div>
+   </div>
+  </div>
+  <div class="wr-paper">
+   <h3>開展研究<small lang="en">Start a research project</small></h3>
+   <div>
+    <p>用原始文獻檢驗想法，記錄選題、查證、實驗和選刊決定。完成實際研究和英文論文後，再評估投稿潛力。<small lang="en">Check your idea against primary sources. Record decisions about the question, evidence, experiments and venue. Assess publication potential after completing the study and paper.</small></p>
+    <div class="wr-links"><a href={unitLink('R01')+'?case=extend'}>R01 · 延伸賽題 · Extend a project →</a><a href={unitLink('R01')+'?case=new'}>R01 · 另開專題 · New study →</a><a href={soloLink('R01')+'?case=new'}>R01 · 自修研究紀錄 · Independent study log →</a></div>
+   </div>
+  </div>
+  <div class="wr-paper">
+   <h3>下載教材<small lang="en">Course PDFs</small></h3>
+   <div class="wr-links">
+    <a href={url('writing/course-guide.pdf')}>課程指南及 58 課對照表 · Guide and 58-lesson map ↓</a>
+    <a href={url('writing/solo-workbook.pdf')}>自修練習冊 · Workbook ↓</a>
+    <a href={url('writing/project-notes.pdf')}>換題與研究紀錄 · Project sheets ↓</a>
+   </div>
+  </div>
+ </section>
  <section id="library" class="wr-block">
   <div class="wr-label">READING ROOM</div>
   <h2>範文精讀<small lang="en">Read the evidence behind the claim</small></h2>
+  {tracks.map(t=><div class="wr-paper"><h3>{t.title[0]}<small lang="en">{t.title[1]}</small></h3>
+   <div class="wr-links"><a href={paperLink(t.key)}>讀英文註解範文 · Read the annotated paper →</a><a href={samplePdf(t.key)}>範文 · Paper PDF ↓</a></div>
+  </div>)}
   <p>先按指定位置閱讀，再核對數字和結論。歷屆得獎文章供分析寫法，請另查當屆規則。<small lang="en">Use the marked passages to check claims. Past winners illustrate writing choices. Check the current brief separately.</small></p>
   {papers.map(p=><div class="wr-paper"><div><div class="wr-label">{p.label}</div><h3><a href={p.href} target="_blank" rel="noopener">{p.title[0]} ↗<small lang="en">{p.title[1]}</small></a></h3></div>
    <div><b>{p.where}</b><p>{p.guide[0]}<small lang="en">{p.guide[1]}</small></p>
@@ -90,8 +116,50 @@ import '../../styles/writing.css'
   {tracks.map(t=><div class="wr-paper"><h3>{t.title[0]}<small lang="en">{t.title[1]}</small></h3>
   <div class="wr-links">{templates(t.slug).map(f=><a class="wr-file" download={!f.href.endsWith('.pdf')} href={f.href}>{f.label} ↓</a>)}</div></div>)}
  </section>
+ <div class="wr-links"><a href={url('')}>← 建模課程 · Modeling</a></div>
 </div>
 </Shell>
+<style>
+ .wr-open{margin:1.6rem 0 2rem}
+ .wr-open h1{font-size:clamp(2.3rem,4vw,3.4rem)}
+ .wr-open p{max-width:34rem}
+ .wr-open .actions{margin:1.1rem 0 .7rem}
+ .wr-open .wr-links,#writing-resume,.level :is(h2,p){margin:0}
+ .wr-example{padding-block:1.8rem}
+ .directory-tools,.step-links{display:flex;align-items:center;justify-content:space-between;gap:1.3rem}
+ .directory-tools{padding-block:.85rem;border-block:1px solid var(--rule)}
+ .directory-tools nav{gap:clamp(1rem,3vw,2.4rem);font-weight:600;font-size:.95rem;line-height:1.5}
+ .wr-filter{flex:1;margin:0;font-size:.94rem}
+ .wr-track{margin-top:2.2rem}
+ .level{display:grid;grid-template-columns:1fr 1.65fr;align-items:start;gap:1.5rem}
+ .level .wr-links{margin:.55rem 0 0}
+ .level h2{margin-top:.25rem}
+ .wr-chapter{margin:1.3rem 0 2rem}
+ @media(max-width:980px){
+  .directory-tools{display:grid;gap:.7rem}
+  .directory-tools nav{justify-content:space-between}
+  .wr-filter input{max-width:none}
+ }
+ @media(max-width:900px){
+  .wr-open{margin:1.2rem 0;gap:1.2rem}
+  .wr-example{padding-block:1.1rem;gap:.6rem}
+  .wr-demo br{display:none}
+  .level{grid-template-columns:1fr;gap:.75rem}
+  .wr-track{margin-top:1.5rem}
+ }
+ @media(max-width:480px){
+  .directory-tools nav{font-size:.86rem;gap:.45rem}
+  .wr-open .wr-links{gap:.35rem}
+  .wr-example{padding-right:.75rem}
+  .wr-demo{font-size:1.38rem}
+ }
+ @media(max-height:780px) and (min-width:901px){
+  .wr-open{margin-bottom:1.35rem}
+  .wr-open h1{font-size:2.7rem}
+  .wr-open p{margin:.7rem 0}
+  .wr-track{margin-top:1.5rem}
+ }
+</style>
 <script>
  import crosswalk from '../../data/writing/links.json'
  const rows = [...document.querySelectorAll<HTMLAnchorElement>('[data-u]')]
@@ -113,7 +181,11 @@ import '../../styles/writing.css'
  }
  field.oninput=update
  field.disabled=false
- document.querySelectorAll<HTMLAnchorElement>('.wr-nav a').forEach(a=>a.onclick=()=>{field.value='';update()})
+ document.querySelectorAll<HTMLAnchorElement>('.course-path a,.step-links a').forEach(a=>{
+   if(a.pathname===location.pathname && ['#competition','#research'].includes(a.hash)){
+     a.addEventListener('click',()=>{field.value='';update()})
+   }
+ })
  window.addEventListener('pageshow',()=>{
   update()
   resume.hidden=true

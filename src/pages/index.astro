@@ -1,5 +1,6 @@
 ---
 import Shell from '../components/Shell.astro'
+import CoursePath from '../components/CoursePath.astro'
 import TrackDirectory from '../components/TrackDirectory.astro'
 import {link,url} from '../lib/course.mjs'
 import {byUnit,unitPath} from '../lib/foundation.mjs'
@@ -33,6 +34,10 @@ import {byUnit,unitPath} from '../lib/foundation.mjs'
 </svg>
 <div><b>FIG. 01</b>　20 米圍欄 · The garden problem　↗</div>
 </a>
+</section>
+<section aria-label="學習次序 · Learning path">
+ <div class="eyebrow">由建模到論文　/　LEARNING PATH</div>
+ <CoursePath/>
 </section>
 <TrackDirectory id="tracks"/>
 <section class="paths"><div class="eyebrow">RESOURCES</div><h2>共同基礎與教材 <small>Foundations and resources</small></h2>

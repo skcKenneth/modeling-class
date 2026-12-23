@@ -1,38 +1,32 @@
 ---
 import {palette,url} from '../lib/course.mjs'
 import {available,chapters,stages,byUnit,unitPath,refs,legacyItems} from '../lib/foundation.mjs'
-import {chaptersOnly,chapterParts} from '../lib/practice.mjs'
+import {chaptersOnly} from '../lib/practice.mjs'
 import '../styles/foundation.css'
 ---
 <section class="foundation" id="foundations">
 <div class="course-intro">
- <div><div class="eyebrow">01　/　FOUNDATIONS</div>
- <h2>建模共同基礎<small lang="en">Foundations of mathematical modeling</small></h2>
- <p>從校園裡的一個決定出發，學會選模型、寫程式及核對假設，最後合寫一篇競賽論文。無需微積分或程式基礎。
- <small lang="en">Start with a decision at school. Choose a model, write code, check assumptions and work towards a team paper. No calculus or coding experience needed.</small></p>
- <p>兩本書正文共 {refs.length} 節，題庫收錄 {chaptersOnly.length} 組改編題及 {chapterParts} 個分題。按課次選練習，或用原書節號查找。<small lang="en">Explore {refs.length} textbook sections, {chaptersOnly.length} adapted problems and {chapterParts} parts from the main chapters. Choose a lesson or look up a section.</small></p>
- <div class="actions">{available[0]&&<a href={unitPath(available[0].id)} class="btn">從頭開始 · Start →</a>}
- <a href={url('foundation/start/guided-start.ipynb')} download="guided-start.ipynb">第一次用 Jupyter · First notebook ↓</a>
- <a href={url('core/books/')}>按原書找課 · Book index ↗</a>
- <a href={url('writing/')}>論文寫作 · Paper writing →</a>
- <a href={url('core/practice/')}>課本改編題 · Textbook practice ↗</a></div>
- <aside class="inquiry">
-  <h3>由手算到獨立研究<small lang="en">Build your own investigation</small></h3>
-  <p>七課 Python、六課推導、六課科研練習。先在瀏覽器核對小例子，再用自己的輸入寫兩篇英文稿。<small lang="en">Seven coding, six derivation and six research lessons. Check small examples in your browser before writing two papers.</small></p>
-  <div class="actions"><a href={url('core/inquiry/')}>練習次序 · Guided route →</a><a href={url('core/inquiry/#work')}>專題實驗室 · Project lab</a></div>
- </aside>
+ <div>
+ <h1>建模共同基礎<small lang="en">Foundations of mathematical modeling</small></h1>
+ <p>第一次學建模，從 1.1 開始。跟著四個階段，從校園問題學會選模型、寫程式和核對結果。無需微積分或編程經驗。
+ <small lang="en">Begin with 1.1. Follow four stages from a school decision to a tested model. No calculus or coding experience needed.</small></p>
+ <div class="actions">{available[0]&&<a href={unitPath(available[0].id)} class="btn">開始 1.1 · Start →</a>}
+ <a href={url('core/inquiry/')}>準備寫論文？先做實作 · Guided practice →</a></div>
  <a id="last-core" hidden></a>
+ <div class="actions"><a href="#resources">教材下載 · Downloads ↓</a><a href="#archive">原有八課與舊稿 · Previous lessons ↓</a></div>
  </div>
  <nav aria-label="四階段 Four stages" class="stage-chart">
  {stages.map(([z,en],i)=><a href={'#stage-'+(i+1)} style={palette(chapters.find(c=>c.stage===i+1).id-1)}>
- <b>0{i+1}</b><span>{z}<small lang="en">{en}</small></span><span aria-hidden="true">↓</span></a>)}
+ <b>{'ABCD'[i]}</b><span>{z}<small lang="en">{en}</small></span><span aria-hidden="true">↓</span></a>)}
  </nav>
 </div>
 <div class="filters"><label class="search">⌕ <input type="search" id="unit-filter" aria-label="搜尋課程 Search units" placeholder="課名、主題或節號 · Search units"/></label>
-<a href="#archive">重開舊課與草稿 · Previous lessons ↑</a></div>
+<a href={url('core/books/')}>按原書找課 · Book index ({refs.length}) ↗</a>
+<a href={url('core/practice/')}>改編題 · Practice ({chaptersOnly.length}) ↗</a>
+<a href={url('writing/')}>論文寫作 · Writing →</a></div>
 <output aria-live="polite" id="unit-status">{available.length} / 58 個單元可閱讀 · Units available</output>
 {stages.map(([zh,en,out,goal],i)=><section class="stage-block" id={'stage-'+(i+1)}>
- <h2><span class="eyebrow">STAGE　0{i+1}</span>{zh} <small lang="en">{en}</small></h2>
+ <h2><span class="eyebrow">STAGE　{'ABCD'[i]}</span>{zh} <small lang="en">{en}</small></h2>
  <p>{out}<small lang="en">{goal}</small></p>
  {chapters.filter(ch=>ch.stage===i+1).map(ch=><section class="course-section" style={palette(ch.id-1)}>
  <h3><b>{String(ch.id).padStart(2,'0')}</b>{ch.title[0]}<small lang="en">{ch.title[1]}</small></h3>

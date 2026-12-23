@@ -1,5 +1,7 @@
 .course-intro,.course-section{display:grid;gap:clamp(2rem,7vw,6rem)}
-.course-intro{grid-template-columns:1.2fr 1fr;align-items:center;padding:3.5rem 0 2rem}
+.course-intro{grid-template-columns:1.2fr 1fr;align-items:center;padding:1rem 0 2rem}
+.course-intro h1{font-size:clamp(2.1rem,3.8vw,3.1rem)}
+.course-intro h1 small{font-size:.55em}
 .course-intro h2{margin-top:.35em}
 .course-intro h2 small{font-size:.62em}
 #foundations{scroll-margin-top:1.25rem}

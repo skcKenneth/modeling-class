@@ -1,5 +1,6 @@
 ---
 import Shell from '../../../components/Shell.astro'
+import CoursePath from '../../../components/CoursePath.astro'
 import Sources from '../../../components/InquiryReading.astro'
 import Practice from '../../../components/InquiryPractice.astro'
 import {groups,route,inquiryLink} from '../../../lib/inquiry.mjs'
@@ -10,21 +11,20 @@ import '../../../styles/inquiry.css'
 const project={id:'project',code:'',starter:'',practice:['先用一個小例子核對，再放大到完整輸入。每次變動只改一個條件。','Start with a hand-sized case. Scale up to full inputs. Change one condition at a time.'],check:['記下資料版本、程式及預期行數。遇到結果矛盾，先保存舊稿，定位第一處差異，修正後重新執行。','Record input version, code and expected count. Preserve a failed attempt. Locate the first discrepancy, correct it and run again.'],frame:'For […], we expected […]. The program returned […]. This checks […].'}
 ---
 <Shell title="由手算到獨立研究 · Independent modeling">
+<CoursePath current="inquiry"/>
 <div class="iq">
- <div class="crumb"><a href={url('core/#foundations')}>← 建模班 · Foundations</a><a href={url('writing/')}>論文寫作 · Writing ↗</a></div>
- <div class="eyebrow">建模實作　/　INDEPENDENT MODELING</div>
  <h1>由手算到獨立研究<small lang="en">From a hand check to a paper</small></h1>
- <p>識四則運算就可以開始。跟次序讀推導、試跑例子，再換一組數字獨立做。先寫預期，最後用一句英文說清楚證據支持到哪裏。<small lang="en">Start with basic arithmetic. Read the derivation, run the example and try a fresh problem. Predict first. Finish with one English sentence that your evidence supports.</small></p>
+ <p>懂四則運算便可從 P1 開始。順序做四組練習，先手算，再跑程式，最後用英文解釋結果。有專題的同學可直接到實驗室。<small lang="en">With basic arithmetic, start at P1. Follow the four groups in order. Predict, run and explain in English. Already working on a project? Go straight to the lab.</small></p>
  <div class="actions"><a class="btn" href={inquiryLink('P1')}>開始練習 · Start P1 →</a><a href="#sources">題目及資料 · Briefs ↓</a><a href="#work">專題實驗室 · Project lab ↓</a><a href={url('inquiry/practice-book.pdf')}>雙語練習冊 · Printable PDF ↓</a></div>
  <div class="iq-sequence">{groups.map(([z,en,ids],index)=><section>
-  <h2>0{index+1}　{z}<small lang="en">{en}</small></h2>
+  <h2>{'ABCD'[index]}　{z}<small lang="en">{en}</small></h2>
   {route.filter(t=>ids.split(' ').includes(t.id)).map(t=><div class="iq-row" id={t.id}>
    <b>{t.id}</b><a href={inquiryLink(t.id)}>{t.title[0]}<small lang="en">{t.title[1]}</small></a>
    <a href={unitPath(t.unit)+'#fieldwork'}>{t.unit} ↗</a>
   </div>)}
  </section>)}</div>
  <aside class="iq-call">P　編程 · Programming　／　M　數學推導 · Derivations　／　G　研究指導 · Research
- <p>每個步驟寫一行「我做了甚麼、根據哪一課、自己怎樣核對」。未學過的技術先記為待學，回到對應的建模課，或先縮小問題。<small lang="en">For every step, name the action, lesson and check. Log unfamiliar techniques, revisit the linked unit or narrow the question.</small></p></aside>
+ <p>右邊的數字連到建模基礎課。每個步驟寫一行「我做了甚麼、根據哪一課、自己怎樣核對」。未學過的技術先記為待學，回到對應的建模課，或先縮小問題。<small lang="en">Numbers on the right link to foundation lessons. For every step, name the action, lesson and check. Log unfamiliar techniques, revisit the linked unit or narrow the question.</small></p></aside>
  <div class="iq-grid"><div><Sources/>
  <h2>把結果寫成英文<small lang="en">Write up your findings</small></h2>
  <p>在下列自修版選用同一個題名。先做短題，再寫專題稿。按原題要求檢查頁數與附件。只有自己參與時要標明自評。<small lang="en">Use a consistent title in the answer-free lessons. Complete the short task, then the project. Check the brief for length and attachments. Label solo reviews.</small></p>

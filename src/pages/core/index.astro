@@ -2,6 +2,7 @@
 import Shell from '../../components/Shell.astro'
 import List from '../../components/List.astro'
 import CoreDirectory from '../../components/CoreDirectory.astro'
+import CoursePath from '../../components/CoursePath.astro'
 import {collections,url} from '../../lib/course.mjs'
 import TrackDirectory from '../../components/TrackDirectory.astro'
 import {available} from '../../lib/foundation.mjs'
@@ -10,22 +11,25 @@ const notebookCount=1+available.length+groups.filter(t=>t.notebook).length
 const mainCount=1+available.length+chaptersOnly.filter(t=>t.notebook).length
 ---
 <Shell title="共同課程 · Core">
-<div class="heading" id="archive">
-<div class="eyebrow">01　 /　 CORE</div>
-<h1>建模基礎<small lang="en">Modeling basics</small></h1>
-<p>原有八課可繼續練習及匯入舊稿。新版由零開始學 Python，附雙語講義、投影片和實驗。
-<small lang="en">Continue with the original eight lessons and your saved drafts, or learn Python from scratch with bilingual notes, slides and labs.</small></p>
+<CoursePath current="core"/>
+<CoreDirectory/>
+<section class="aside" id="resources">
+<h2>教材與下載<small lang="en">Resources and downloads</small></h2>
 <div class="actions">
- <a class="btn" href="#foundations">新版 {available.length} 課 · New course ↓</a>
- <a href={url('core/inquiry/')}>手算、Python 和科研 · 19 guided tasks →</a>
+ <a href={url('foundation/start/guided-start.ipynb')} download="guided-start.ipynb">第一次用 Jupyter · First notebook ↓</a>
  <a id="download-main" download="foundation-notebooks.zip" href={url('foundation/foundation-notebooks.zip')}>正文課程 {mainCount} 份實驗 · {mainCount} course notebooks ↓</a>
+ <a href={url('inquiry/practice-book.pdf')}>推導、程式與研究實作 · Practice book ↓</a>
 </div>
+</section>
+<div class="aside" id="archive">
+<h2>原有八課與舊稿<small lang="en">Previous lessons and saved work</small></h2>
+<p>在下方選回當時的課節匯入舊稿。<small lang="en">Select your original lesson below to import saved work.</small></p>
+<a href="#foundations">返回 {available.length} 課 · Back to foundations ↑</a>
 <details class="extra"><summary>另存含選讀附錄的舊版 · Optional archive with appendices</summary>
  <a id="download-notebooks" download="modeling-notebooks.zip" href={url('foundation/modeling-notebooks.zip')}>下載 {notebookCount} 份實驗 · Jupyter ZIP ↓</a>
 </details>
 </div>
 <List items={collections.core}/>
-<CoreDirectory/>
 <section class="aside"><h2>整理參賽作品 <small>Build your portfolio</small></h2>
 <p>個人保留模型圖、假設表、手算核對、程式與圖表、修改前後的結論。團隊另交完整論文、來源清單、分工與重跑記錄。<small>Keep your model sketch, assumptions, hand check, code, plot and two drafts. Teams add a paper, sources, responsibilities and a rerun log.</small></p>
 </section><TrackDirectory/></Shell>
