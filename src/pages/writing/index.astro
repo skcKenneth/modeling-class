@@ -37,6 +37,11 @@ import '../../styles/writing.css'
     <h2>{t.title[0]}<small lang="en">{t.title[1]}</small></h2>
    </div>
    <div><p>{t.objective[0]}<small lang="en">{t.objective[1]}</small></p>
+    {i===1&&<nav class="wr-links" aria-label="研究起點 · Research entry">
+     <a href={unitLink('R01')+'?case=extend'}>R01 · 延伸賽題 · Extend a project →</a>
+     <a href={unitLink('R01')+'?case=new'}>R01 · 另開專題 · New study →</a>
+     <a href={unitLink('R17')+'?case=results'}>R17 · 已有結果 · Existing results →</a>
+    </nav>}
     <div class="wr-links">
      <a href={paperLink(t.key)+'#portfolio'}>我的分章稿 · My drafts →</a>
      <a href={soloBook(t.key)}>無答案自修 · Answer-free practice →</a>
@@ -72,7 +77,7 @@ import '../../styles/writing.css'
    <h3>開展研究<small lang="en">Start a research project</small></h3>
    <div>
     <p>用原始文獻檢驗想法，記錄選題、查證、實驗和選刊決定。完成實際研究和英文論文後，再評估投稿潛力。<small lang="en">Check your idea against primary sources. Record decisions about the question, evidence, experiments and venue. Assess publication potential after completing the study and paper.</small></p>
-    <div class="wr-links"><a href={unitLink('R01')+'?case=extend'}>R01 · 延伸賽題 · Extend a project →</a><a href={unitLink('R01')+'?case=new'}>R01 · 另開專題 · New study →</a><a href={soloLink('R01')+'?case=new'}>R01 · 自修研究紀錄 · Independent study log →</a></div>
+    <div class="wr-links"><a href={soloLink('R01')+'?case=new'}>R01 · 自修研究紀錄 · Independent study log →</a></div>
    </div>
   </div>
   <div class="wr-paper">
