@@ -1,5 +1,13 @@
 # 數學建模班 · Mathematical Modeling
 
+## [初三自學路線 · First project](https://skckenneth.github.io/modeling-class/core/start/)
+
+用名牌、圓環、等候紀錄和天象館試做建模，然後在[陌生題實驗室](https://skckenneth.github.io/modeling-class/core/transfer/)自選方法，最後寫出有圖和來源的建議。可下載[雙語自修冊](public/foundation/junior-guide.pdf)及[歷屆題自測表](public/transfer/contest-record.txt)。自查紀錄只存本機，文字理由須自行覆核。
+
+Follow the six steps from a first decision to a written recommendation. Practise with new briefs, record a method before comparing, and reproduce one row without seeing the answer. Self-checks are local records. They do not certify mastery or independent peer review.
+
+After regenerating the foundation review PDFs, run `python scripts/review-pages.py` with Poppler installed. After editing the junior exercises, run `node scripts/junior-book.mjs`. To check the student flow, run `npm run build` and `npm run test:self-study` with Playwright Chromium installed or `CHROMIUM_PATH` set.
+
 ## 論文寫作 · Paper writing
 
 [課程指南及 58 課對照表 · Course guide and lesson map](public/writing/course-guide.pdf) · [教材建置與驗收 · Build and checks](docs/writing.md)

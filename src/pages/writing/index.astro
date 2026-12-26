@@ -45,6 +45,8 @@ import '../../styles/writing.css'
     <div class="wr-links">
      <a href={paperLink(t.key)+'#portfolio'}>我的分章稿 · My drafts →</a>
      <a href={soloBook(t.key)}>無答案自修 · Answer-free practice →</a>
+     {i===0&&<><a href={soloBook('C')+'#wr-paper-editor'}>合稿、加圖及列印 · Illustrate and print →</a>
+     <a href={soloBook('C')+'#wr-rerun'}>交換重算題 · Exchange a check →</a></>}
     </div>
    </div>
   </div>
@@ -71,6 +73,13 @@ import '../../styles/writing.css'
    <div>
     <p>毋須編程基礎。第 13 章的個人全文屬選修，團隊要合寫完整英文稿。每課先做短練習，再選「自選賽題」，按 24 組任務和英文句框逐步寫作。<small lang="en">No coding experience is needed. The Chapter 13 solo paper is optional. Write a full English paper as a team. After each exercise, select Another contest to work through 24 prompts and sentence frames.</small></p>
     <div class="wr-links"><a href={soloLink('C01')+'?case=other'}>C01 · 自選賽題自修 · Another contest without answers →</a></div>
+   </div>
+  </div>
+  <div class="wr-paper">
+   <h3>試交一頁圖文稿<small lang="en">Rehearse a one-page handoff</small></h3>
+   <div>
+    <p>先畫一張有單位的圖，寫一句比較，補上圖說和數據出處。另交一行重算題給同伴，再核對第一個不同的數字。<small lang="en">Plot a labelled figure. Write one comparison, add a caption and cite the inputs. Have a teammate recompute one row and trace the first difference.</small></p>
+    <div class="wr-links"><a href={soloBook('C')+'#wr-paper-editor'}>製作圖文稿 · Assemble a paper →</a><a href={soloBook('C')+'#wr-rerun'}>重算紀錄 · Rerun log →</a><a href={paperLink('C')+'#wr-worked'}>看天象館示範 · Worked example →</a></div>
    </div>
   </div>
   <div class="wr-paper">

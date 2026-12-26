@@ -1,0 +1,66 @@
+.tr-lab{--ink:#70233e;--second:#116465;--paper:#f1e9e5;--stroke:#d9ceca}
+.tr-lab :is(h1,h2,h3){letter-spacing:0;text-wrap:balance}
+.tr-lab h1{font-size:clamp(2rem,4vw,3.5rem)}
+.tr-lab h2{font-size:clamp(1.5rem,2.8vw,2.2rem);margin:.5em 0}
+.tr-lab h2 small{display:block;margin:.3rem 0}
+.tr-lab h3{font-size:1.38rem;margin:0 0 .85em}
+.tr-lab h3 small{font-size:.76em}
+.tr-lab h1 small{font-size:.58em}
+.tr-lab p{margin:.7rem 0;max-width:86ch}
+.tr-lab p small{margin-top:.22rem}
+.tr-lab .actions{gap:.85rem 1.3rem}
+.tr-lab .tr-actions a span{display:block;font-weight:400;font-size:.93em}
+.tr-lab :is(section,article){scroll-margin-top:1rem}
+.tr-lab :is(.tr-demo,.tr-two,.tr-form,.tr-end){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.2rem clamp(1.5rem,4vw,3.4rem)}
+.tr-lab .tr-demo{margin:2.5rem 0;padding:2rem 0;border-top:1px solid var(--stroke)}
+.tr-demo .tr-experiment{background:#e8efed;padding:1.5rem;border-top:3px solid var(--second)}
+.tr-demo .tr-experiment h3{color:var(--second)}
+.tr-experiment input[type=range]{width:100%;accent-color:var(--second);display:block;margin:1rem 0;height:1.2rem}
+.tr-lab output{display:block;font-size:.9rem;line-height:1.6;font-weight:600;color:var(--second)}
+.tr-lab #retake-read{font-size:1.04rem;font-variant-numeric:tabular-nums}
+.tr-lab .tr-brief{border-top:3px solid var(--ink);padding:2rem 0 1rem;margin-bottom:3.2rem}
+.tr-lab .tr-two{margin:1rem 0 1.6rem}
+.tr-lab .tr-target{background:var(--paper);padding:1rem;margin-top:1rem}
+.tr-evidence{font-size:.94rem;line-height:1.55}
+.tr-evidence table{width:100%;font-variant-numeric:tabular-nums;text-align:center;border-collapse:collapse;margin-bottom:.8rem}
+.tr-evidence caption{text-align:left;font-weight:600;color:var(--ink);margin-bottom:.5rem}
+.tr-evidence :is(td,th){border-bottom:1px solid var(--stroke);padding:.5rem}
+.tr-evidence thead{background:#e8efed;color:#184d4f}
+.tr-evidence .tr-download{text-decoration:underline}
+.tr-evidence .tr-road{display:flex;flex-wrap:wrap;gap:.5rem 1rem;justify-content:space-between;border-block:1px solid var(--stroke);padding:.8rem 0}
+.tr-road b{color:var(--ink)}
+.tr-lab .tr-form{padding:1.35rem 1.6rem;background:white;border-top:2px solid var(--second)}
+.tr-lab label{display:block;font-weight:600;font-size:.95rem;line-height:1.6;margin:.9rem 0}
+.tr-lab textarea,.tr-lab input[type=number]{display:block;width:100%;font:inherit;font-size:1rem;font-weight:400;padding:.6em .7em;margin-top:.45rem;background:#fffdf8;border:1px solid #959da1;border-radius:3px;resize:vertical}
+.tr-lab textarea:read-only{background:#f2f5f3}
+.tr-lab .tr-advice,.tr-lab .tr-check details{font-size:.9rem}
+.tr-lab [data-probe-message]{margin-top:.65rem}
+.tr-lab .tr-form details,.tr-lab [data-step]{padding:.6rem .9rem;background:#eef5f2}
+.tr-lab .tr-form summary{line-height:1.45}
+.tr-lab .tr-form [data-retry]{color:var(--ink)}
+.tr-lab .tr-end{padding:1.1rem 1.6rem;background:#ede9e3}
+.tr-lab .tr-end small{margin-top:.4rem}
+.tr-lab .tr-end .control{margin:.7rem 0 0}
+.tr-lab .adjacent{gap:1.2rem;flex-wrap:wrap}
+.tr-on-paper{display:none}
+@media(max-width:800px){
+  .tr-lab :is(.tr-demo,.tr-two,.tr-form,.tr-end){grid-template-columns:minmax(0,1fr);gap:1rem}
+  .tr-lab :is(.tr-experiment,.tr-form,.tr-end){padding:1rem}
+  .tr-evidence :is(td,th){padding:.4rem .25rem}
+  .tr-lab .tr-brief{margin-bottom:1.5rem}
+  .tr-lab .tr-actions{align-items:stretch;flex-direction:column}
+  .tr-lab .tr-actions a{text-align:center;text-wrap:balance}
+}
+@media print{
+  @page{margin:14mm}
+  .tr-lab>:not(.tr-brief),.tr-lab .tr-form,.tr-lab .tr-end,.tr-lab .tr-download{display:none}
+  .tr-lab .tr-brief{break-before:page;border:none;margin:0;padding:0;line-height:1.4}
+  .tr-lab .tr-brief:first-of-type{break-before:auto}
+  .tr-lab .tr-two{display:block;margin:.3em 0}
+  .tr-lab,.tr-lab .tr-evidence{font-size:10.5pt}
+  .tr-lab h2{font-size:16pt}
+  .tr-lab .tr-target{padding:0;margin-top:.6em}
+  .tr-evidence :is(td,th){padding:3pt}
+  .tr-lab .tr-on-paper{display:block}
+  .tr-lab .tr-on-paper p{min-height:22mm;border-bottom:1px solid #999;break-inside:avoid}
+}

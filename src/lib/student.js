@@ -1,5 +1,6 @@
 import {journal} from './task-journal.js'
 import {plotExperiment} from './elective-plot.js'
+import {explainPython} from './python-feedback.mjs'
 const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)]
 const {id,flavor}=$('.lesson').dataset, code=$('#code'),original=code.value, param=$('#p'),notes=all('.note'),checks=all('[data-check]'),run=$('#run'),stop=$('#stop'),result=$('#result'),chart=$('#chart'),slider=$('#slider'),sides=$('#sides')
 const key='mc:v1:'+id, routes=JSON.parse($('#routes').textContent),from=new URLSearchParams(location.search).get('from')
@@ -131,7 +132,16 @@ run.onclick=()=>{
  save();chart.hidden=true;stop.disabled=false;run.disabled=true;result.textContent='正在載入及執行 · Loading and running Python…'
  try{
  worker??=new Worker(document.body.dataset.base+'python-worker.mjs',{type:'module'})
- worker.onmessage=({data})=>{finish(!!data.error);result.textContent=data.error?(data.out||'')+'執行失敗 · Run failed\n'+data.error+'\n'+retry:'本次輸出 · Current output\n'+(data.out||'沒有文字輸出 · No text output');if(!data.error)plot(data.out)}
+ worker.onmessage=({data})=>{
+  finish(!!data.error)
+  const text=data.out||''
+  if(data.error){
+   result.textContent='執行失敗 · Run failed\n'+explainPython(data.error,code.value)+'\n'+retry+(text?'\n\n中斷前的輸出 · Output before the error\n'+text:'')
+   return
+  }
+  result.textContent='本次輸出 · Current output\n'+(text||'沒有文字輸出。用 print(2 + 3) 試印一個值，再印出你的變數。 · No text output. Try print(2 + 3), then print your variable.')
+  plot(text)
+}
  worker.onerror=e=>{finish();result.textContent='載入失敗 · Load failed. '+retry}
  timeout=setTimeout(()=>{finish();result.textContent='已逾時 · Timed out. '+retry},90000)
  worker.postMessage(code.value)
@@ -158,6 +168,13 @@ window.addEventListener('hashchange',()=>{
  }
 })
 if(work){
+ // The exercise starts in a template area and moves into the reading panel.
+ const anchor=document.getElementById(location.hash.slice(1))
+ if(anchor?.matches('[data-task]')&&anchor.closest('#read')){
+  const fold=anchor.closest('details')
+  if(fold)fold.open=true
+  requestAnimationFrame(()=>anchor.scrollIntoView({block:'start'}))
+ }
  const params=new URLSearchParams(location.search)
  const source=params.get('back'), task=params.get('review')
  const card=all('[data-type="later"]').find(el=>el.dataset.task===task)

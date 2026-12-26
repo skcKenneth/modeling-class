@@ -58,7 +58,7 @@ function scale(values) {
   return {ticks, position:n => (b - n/step)/(b-a)}
 }
 
-function chart(data, availableWidth) {
+function chart(data, availableWidth, referenceTitle) {
   const {groups,kind,x,y,columns,names,ref} = data
   const bars = kind === 'bars'
   const values = [...groups.values()].flat(2)
@@ -75,7 +75,7 @@ function chart(data, availableWidth) {
   const base = bands.reduce((sum,g) => sum+g.width,0)
   const key = names.map(name => ({name,width:measure(name)+55}))
   if (ref !== null) {
-    const name = '參考線 / Reference '+format(ref)
+    const name = referenceTitle+' '+format(ref)
     key.push({name,width:measure(name)+68})
   }
   const width = Math.max(Math.min(620,availableWidth),left+base+20,measure(x)+50,left+measure(y)+30,...key.map(k=>k.width+30))
@@ -188,7 +188,7 @@ for (const container of document.querySelectorAll('[data-chart]')) {
     clear()
     try {
       const data=read(form)
-      preview.append(chart(data,container.clientWidth-2))
+      preview.append(chart(data,container.clientWidth-2,container.closest('#wr-figures')?'Reference':'參考線 / Reference'))
       preview.hidden=false
       save.disabled=false
       const rows=data.count, groups=data.groups.size

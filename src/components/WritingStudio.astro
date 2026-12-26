@@ -1,9 +1,11 @@
 ---
 import variants from '../data/writing/transfer.json'
+import contestChecks from '../data/writing/contest-checks.json'
 import Notebook from './WritingNotebook.astro'
 import Duo from './WritingPair.astro'
 import Exhibit from './WritingExhibit.astro'
 import {unitPath} from '../lib/foundation.mjs'
+import {url} from '../lib/course.mjs'
 import {templates,exhibits,models,dataset,paperLink,soloBook} from '../lib/writing.mjs'
 const {u,core,track,step,solo=false}=Astro.props
 const contest=track.key==='C'
@@ -48,8 +50,19 @@ const projects=contest?[['team','天象館 · Team project'],['other','自選賽
     <div id="wr-personal" hidden>
      {contest&&<div id="wr-other" hidden>
       <Duo v={variants[u.id].task}/>
+      {u.id==='C01'&&<details>
+       <summary>一句通順的英文有沒有答錯題？ · Can a fluent question miss the point?</summary>
+       <Duo v={['館長只想縮短借書等候時間，可增設櫃台或延長開放。試改下面的問題，並指出你仍欠哪個數字。','A librarian wants shorter waits and can add a desk or extend opening hours. Rewrite this question and name one missing input.']}/>
+       <blockquote lang="en">Which option will attract the most readers?</blockquote>
+       {!solo&&<details><summary>先改後對照 · Compare after rewriting</summary>
+        <blockquote lang="en">Should the librarian add a desk or extend opening hours to reduce mean waiting time per borrower?</blockquote>
+        <Duo v={['人數和等候時間是不同目標。若用平均值，說明分母，並查問借書者何時到達。','Attendance differs from waiting time. Define the denominator for the mean and ask when borrowers arrive.']}/>
+       </details>}
+      </details>}
       <div class="wr-tip"><Duo v={variants[u.id].help}/></div>
       <details><summary>沒有題目？試一份原題 · Try a contest brief</summary>
+       <a href={unitPath('15.1')+'#task-15.1-capstone'}>站內模擬賽 · Mock contest ↗</a>
+       <a href={url('core/transfer/')}>站內陌生題 · New problems on this site ↗</a>
        <a href="https://www.comap.org/component/zoo/?element=71992483-3d3b-47dc-a146-3c901bdea04f&format=raw&item_id=3415&method=download&task=callelement#page=1" rel="noreferrer" target="_blank">COMAP · 2013 MCM A · The Ultimate Brownie Pan ↗</a>
        <small>先讀原題，記下題給條件、自訂條件及另交文件。每課沿用同一題名。<span lang="en">Read the brief. List givens, choices and extra deliverables. Keep the same project title each lesson.</span></small>
       </details>
@@ -79,6 +92,11 @@ const projects=contest?[['team','天象館 · Team project'],['other','自選賽
    {u.checks.map((v,i)=><label class="wr-check"><input type="checkbox" data-save={'check'+i}/><span>{v[0]}<small lang="en">{v[1]}</small></span></label>)}
    </div>
    <div id="wr-project-checks" hidden>
+    {contest&&<div data-alternate-project hidden class="wr-tip">
+     <b>{u.id}　用原題覆核 · Check against your brief</b>
+     {contestChecks[u.id].map((v,i)=><label class="wr-check"><input type="checkbox" data-save={'transferCheck'+i} data-transfer-check/><span>{v[0]}<small lang="en">{v[1]}</small></span></label>)}
+     <small>自評只記錄你做過的核對。請在修改理由寫出證據位置。 · These checks are self-reported. Record where you found the evidence in your revision note.</small>
+    </div>}
     {[
      ['有沒有用自己的題目與版本完成本課指定部分？','Does the section use the same problem and input version?'],
      ['同伴能否找到每項證據的原始位置或推導？','Can a partner locate each source or derivation?'],
@@ -98,7 +116,8 @@ const projects=contest?[['team','天象館 · Team project'],['other','自選賽
     <button hidden id="wr-confirm">保留原稿並匯入 · Import a copy</button>
    </details>
   </div>
-  <div class="wr-fields">
+  <div class="wr-fields" id="wr-first-draft">
+   {u.id==='C01'&&<p>如已有另一題的草稿，先<a href="#wr-case">另開一稿</a>。寫好修訂稿，複製到<a id="wr-to-paper" href={url('writing/solo/competition/#wr-paper-editor')}>圖文稿</a>再加入證據和圖表。<small lang="en">If a different draft is here, use New draft above. Copy your revision into the illustrated paper, then add evidence and a figure.</small></p>}
    <label>題目或版本名稱 · Project or version title<input type="text" data-save="title" maxlength="100"/></label>
    <Notebook id={u.id}/>
    <label>1　英文初稿 · First draft<textarea rows="6" data-save="draft" lang="en"></textarea></label>
@@ -128,6 +147,10 @@ const projects=contest?[['team','天象館 · Team project'],['other','自選賽
    <label>圖表或證據出處 · Source or figure<textarea data-save="source" rows="2"></textarea></label>
    <label>適用條件 · Conditions<textarea data-save="conditions" rows="2"></textarea></label>
   </div>
+  {contest&&['C13','C20','C21','C22','C23','C24'].includes(u.id)&&<div class="wr-links">
+   <a href={(solo?soloBook('C'):paperLink('C'))+'#wr-paper-editor'}>加圖及印全文 · Illustrate and print →</a>
+   <a href={(solo?soloBook('C'):paperLink('C'))+'#wr-rerun'}>交換重算題 · Exchange a check →</a>
+  </div>}
   <button id="wr-prepare">預覽交接文字 · Preview handoff</button>
   <output id="wr-message" aria-live="polite"></output>
   <div id="wr-handoff" hidden><pre id="wr-text"></pre><div class="wr-links"><button id="wr-copy">複製 · Copy</button><button class="btn" id="wr-download">下載 · Save TXT ↓</button></div></div>

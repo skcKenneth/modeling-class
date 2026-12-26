@@ -1,0 +1,152 @@
+---
+import Shell from '../../../components/Shell.astro'
+import RouteRisk from '../../../components/RouteRisk.astro'
+import {url} from '../../../lib/course.mjs'
+import {briefs} from '../../../data/transfer.mjs'
+import '../../../styles/transfer.css'
+const prompts=[
+ ['goal','誰要決定甚麼？甚麼條件不能違反？','Who decides what? Which limits must hold?'],
+ ['rule','你的比較方法和理由。留下一行算式及單位。','Give your rule and reason. Show one calculation with units.'],
+ ['choice','先選一個方案，指出一個你自行作出的假設。','Pick a plan and name one assumption you added.']
+]
+const revisions=[
+ ['rival','另一個合理方法會怎樣選？','How would another defensible rule decide?'],
+ ['change','只改一個條件，重算並解釋是否改選。','Change one condition, recalculate and explain whether you switch.'],
+ ['revision','哪一步需要修正或保留？用數據向決策者解釋限制。','Which step did you change or keep? Explain the limits to the decision maker with evidence.'],
+ ['english','用英文寫出決策問題。帶到 C01 繼續修改。','Write the decision question in English. Take it to C01 for revision.']
+]
+---
+<Shell title="陌生題實驗室 · Unfamiliar problems">
+<div class="tr-lab">
+  <div class="crumb"><a href={url('core/')}>← 建模基礎 · Foundations</a><span>建模實作　/　Independent modeling</span></div>
+  <h1>換一道題，你會怎樣選？<small lang="en">How would you decide on a new problem?</small></h1>
+  <p>先試小例，再揀一題。先保留自己的方法，才打開核對。兩題各有獨立草稿，全部資料均為教學模擬。只需紙筆或計算機。<small lang="en">Try the example, then pick a brief. Save your own approach before comparing. Each brief has a separate draft. All data are simulated. Use paper or a calculator.</small></p>
+  <div class="actions tr-actions">
+    <a href="#demo">小例 · Example ↓</a>
+    <a href="#route-risk">看圖估算 · Map exercise ↓</a>
+    {briefs.map(t=><a class="btn" href={'#'+t.id}>{t.n}　{t.title[0]} <span lang="en">{t.title[1]}</span></a>)}
+    <a href="#own">歷屆題自測 · Unseen problem ↓</a>
+    <button type="button" data-print>列印空白題紙 · Print blank briefs</button>
+  </div>
+  <noscript>如未啟用 JavaScript，請列印兩題並在紙上作答。互動核對及儲存需要 JavaScript。<small lang="en">Print the briefs and work on paper if JavaScript is off. Interactive checks and saving require JavaScript.</small></noscript>
+  <section id="demo" class="tr-demo">
+    <div>
+      <div class="eyebrow">起步　/　Worked example</div>
+      <h2>哪間錄音室較可靠？<small lang="en">Which recording room is more reliable?</small></h2>
+      <p>上月 A 室錄音 150 次，被打斷 9 次。B 室錄音 80 次，被打斷 6 次。每次最多被打斷一次。B 室的中斷總數較少，但兩室的機會一樣多嗎？<small lang="en">Last month room A had 9 interruptions in 150 recordings and B had 6 in 80. Each recording had at most one interruption. B had fewer interruptions, but did it have as many recordings?</small></p>
+      <p>按每次錄音計，A 為 9 ÷ 150 = 6%，B 為 6 ÷ 80 = 7.5%。若中斷率不變，未來各錄 200 次，預期 A 有 12 次、B 有 15 次中斷。<small lang="en">Per recording, A had 9 ÷ 150 = 6% and B had 6 ÷ 80 = 7.5%. At unchanged rates, expect 12 interruptions in A and 15 in B per 200 future recordings.</small></p>
+    </div>
+    <div class="tr-experiment">
+      <h3>中斷後一定要重錄嗎？<small lang="en">Does every interruption force a retake?</small></h3>
+      <p>假設 B 每兩次中斷有一次須重錄，即預期 15 × 50% = 7.5 次。試改 A 的假設，找出打和的位置。<small lang="en">Assume half the interruptions in B require a retake, giving 15 × 50% = 7.5 expected retakes. Change A’s assumption to find a tie.</small></p>
+      <label for="retake">A 中斷後須重錄的比例 · Retake share after interruption in A</label>
+      <input type="range" id="retake" min="0" max="100" step="2.5" value="50"/>
+      <output for="retake" id="retake-read" aria-live="polite">12 × 50% = 6　·　A 較少 / Fewer in A</output>
+      <details><summary>怎樣找出分界？ · Find the tie</summary>
+        <p>7.5 ÷ 12 = 62.5%。若 A 的比例高於 62.5%，雖然 A 的中斷率較低，B 的預期重錄次數反而較少。<small lang="en">7.5 ÷ 12 = 62.5%. Above that share in A, B has fewer expected retakes even though A has a lower interruption rate.</small></p>
+      </details>
+      <p>重錄比例沒有實測。預期值可以有小數。下次記下哪些中斷要重錄，才可以檢查你的假設。<small lang="en">Retake shares are unobserved. Expected counts can be fractional. Log which interruptions require a retake to test your assumption.</small></p>
+    </div>
+  </section>
+  <RouteRisk/>
+  {briefs.map(t=>
+  <article class="tr-brief" id={t.id} data-version={t.version} data-brief={t.title.join(' / ')}>
+    <div class="eyebrow">{t.n}　/　獨立挑戰 · Independent brief　{t.version}</div>
+    <h2>{t.title[0]}<small lang="en">{t.title[1]}</small></h2>
+    <div class="tr-two">
+      <div>
+        <p>{t.story[0]}<small lang="en">{t.story[1]}</small></p>
+        <p>{t.notes[0]}<small lang="en">{t.notes[1]}</small></p>
+        <p class="tr-target">{t.deliver[0]}<small lang="en">{t.deliver[1]}</small></p>
+      </div>
+      <div class="tr-evidence">
+        <table>
+          <caption>模擬數據 · Simulated data　{t.version}</caption>
+          <thead><tr>{t.headers.map(([z,e])=><th scope="col">{z}<small lang="en">{e}</small></th>)}</tr></thead>
+          <tbody>{t.rows.map(([name,...values])=><tr><th scope="row">{name}</th>{values.map(v=><td>{v}</td>)}</tr>)}</tbody>
+        </table>
+        {t.roads&&<><p>{t.extra[0]}<small lang="en">{t.extra[1]}</small></p><div class="tr-road">{t.roads.map(([name,v])=><div><b>{name}</b>　{v}</div>)}</div></>}
+        {t.file&&<><a class="tr-download" href={url(t.file)} download>下載原表 · Download CSV ↓</a>
+        <p>{t.fileTip[0]}<small lang="en">{t.fileTip[1]}</small></p></>}
+      </div>
+    </div>
+    <div class="tr-on-paper">
+      <p>我的選擇、算式及假設 · My choice, calculation and assumption</p>
+      <p>另一個方法與改變條件後的結果 · Alternative rule and changed conditions</p>
+      <p>核對後的修訂與英文問題 · Revision after checking and question in English</p>
+      <small>模擬數據 · Simulated data　／　回到網站核對 · Return to check　{url('core/transfer/')+'#'+t.id}</small>
+    </div>
+    <div class="tr-form">
+      <section>
+        <h3>一　先記下自己的想法<small lang="en">Keep a first attempt</small></h3>
+        {prompts.map(([key,z,e])=><label>{z}<small lang="en">{e}</small><textarea rows={key==='rule'?3:2} data-note={key}></textarea></label>)}
+        <p class="tr-advice" data-original>保留後初稿會鎖定。核對後另寫修訂，初稿不會被覆蓋。<small lang="en">Saving locks the first attempt. Write revisions separately after checking.</small></p>
+        <div class="control"><button data-lock class="btn" type="button">保留初稿 · Keep first attempt</button><output data-phase aria-live="polite"></output></div>
+        <div data-prompts>
+          <button type="button" data-hint>我卡住了 · Show a hint</button>
+          {t.hints.map(([z,e],i)=><p hidden data-step={i}>{i+1}　{z}<small lang="en">{e}</small></p>)}
+        </div>
+      </section>
+      <section class="tr-check">
+        <h3>二　先算一行，再比較<small lang="en">Check one line, then compare</small></h3>
+        <div data-gate>
+          <p>寫下初步決定、算式和假設，再按「保留初稿」。如果卡住，先看第一個提示。<small lang="en">Record the decision, calculation and assumption, then keep the first attempt. The first hint is available now.</small></p>
+          <div class="tr-target">
+            <b>鎖定前，試讀自己的建議 · Read it back</b>
+            <p>我選＿＿，因為我最重視＿＿。我用表中的＿＿算出＿＿。如果＿＿改變，我就要重算。<small lang="en">I choose … because I prioritise … . Using … from the table, I calculated … . If … changes, I will recalculate.</small></p>
+            <p>稍後的數字核對只檢查其中一行。整個方案是否有說服力，要看你怎樣解釋取捨。<small lang="en">The check covers only one line. Explain your trade-offs to make the whole case convincing.</small></p>
+          </div>
+        </div>
+        <div data-review hidden>
+          <label>{t.question[0]}<small lang="en">{t.question[1]}</small>
+            <input type="number" step="any" inputmode="decimal" data-probe data-expected={t.expected}/>
+          </label>
+          <button type="button" data-test>核對這一行 · Check this line</button>
+          <output data-probe-message aria-live="polite"></output>
+          <p data-retry hidden>{t.retry[0]}<small lang="en">{t.retry[1]}</small></p>
+          <details hidden data-anchor>
+            <summary>對照兩種取捨 · Compare two approaches</summary>
+            {t.compare.map(([z,e])=><p>{z}<small lang="en">{e}</small></p>)}
+            <div class="actions">{t.links.map(([id,z,e])=><a href={url('core/unit/'+id+'/')}>{id} {z} · {e} ↗</a>)}</div>
+          </details>
+          <p class="tr-advice">可保留與對照不同的建議。只要說明你的目標、限制和證據，再找出一個可能令你改選的條件。<small lang="en">Your recommendation can differ. Justify the goal, constraints and evidence, and find a condition that could change your choice.</small></p>
+          {revisions.map(([key,z,e])=><label>{z}<small lang="en">{e}</small><textarea rows="2" data-note={key} lang={key==='english'?'en':undefined}></textarea></label>)}
+        </div>
+      </section>
+    </div>
+    <div class="tr-end">
+      <div>
+        <output data-save role="status">只存本機 · Local only</output>
+        <div class="control">
+          <button type="button" data-download>下載紀錄 · Save TXT ↓</button>
+          <button type="button" data-copy hidden>複製英文問題 · Copy question</button><output data-copy-status aria-live="polite"></output>
+        </div>
+      </div>
+      <div>
+        <a href={url('writing/solo/c01/?case=other#wr-first-draft')}>C01　自選賽題 · Draft in English →</a>
+        <small>複製後貼入初稿。若已有文字，先「另開一稿」。C01–C24 沿用同一題名。<span lang="en"> Paste into your first draft. If occupied, choose “New draft” first. Keep the same title through C01–C24.</span></small>
+      </div>
+    </div>
+  </article>)}
+  <section id="own" class="tr-end">
+    <div>
+      <h2>第一次讀歷屆題<small lang="en">Your first unseen contest problem</small></h2>
+      <p>用一份未讀過的公開題目和原附件。先關上本頁小例，自己決定哪些量要算、怎樣比較，保留第一稿。每個小問都要找到對應證據。<small lang="en">Use a past problem and its attachments that you have never read. Close the examples. Choose what to measure and compare. Save your first attempt and match evidence to each requirement.</small></p>
+      <a class="tr-download" href={url('transfer/contest-record.txt')} download>下載雙語空白紀錄 · Blank bilingual record ↓</a>
+    </div>
+    <div>
+     <h3>何時需要再做？<small lang="en">When to try again</small></h3>
+     <p>若只能照例題代數，先回去試另一個比較方法。若改一個假設就改選方案，寫出轉折點和需要再收集的資料。若不能重現一行，就保留「待核對」。<small lang="en">If you only substituted numbers into an example, try a second rule. If one assumption changes your decision, report the threshold and the data you need. Leave any row you cannot repeat unchecked.</small></p>
+     <p>讀清該屆題面和規則，逐項核對語言、頁限、附件、可用資源及引用。獨自重算後，仍須另做團隊演練。<small lang="en">Check the actual prompt and rules for language, page limits, attachments, permitted resources and citations. Rehearse as a team after checking alone.</small></p>
+     <a href={url('writing/solo/competition/?case=other#wr-rerun')}>試交接一行 · Test a handoff →</a>
+    </div>
+  </section>
+  <div class="adjacent">
+    <a href="#demo">↑ 重看小例 · Review example</a>
+    <a href={url('core/unit/15.1/#task-15.1-capstone')}>天象館團隊模擬賽 · Team contest →</a>
+  </div>
+</div>
+<script>
+  import '../../../lib/transfer.js'
+</script>
+</Shell>

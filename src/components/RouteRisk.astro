@@ -1,0 +1,80 @@
+---
+import {url} from '../lib/course.mjs'
+---
+<section id="route-risk">
+ <div class="eyebrow">看圖計算　／　From a map to a prediction</div>
+ <h2>陶藝展要不要開側廊？<small lang="en">Should the ceramics exhibition open a side corridor?</small></h2>
+ <p>同一批 20 人各拿一件陶器到 Q 登記。每人只走指定路徑。主辦方想減少破損，但側廊有一個窄彎 Y。圖上每格 2 米，灰色是不能穿過的儲物室。兩圖保留出發點、登記處、件數及時段。<small lang="en">Each of 20 visitors carries one piece to check-in Q along the marked route. The organiser wants to reduce breakage. The side corridor has a tight turn at Y. Each square is 2 m. The grey storeroom is blocked. Both plans keep origins, desk, volume and time fixed.</small></p>
+ <details><summary>只有報名表，怎樣估計兩組人數？ · Estimate arrivals from sign-ups</summary>
+  <p>模擬原表 EX-1。首行是標題，第 2、3 行分別是 S 和 T 的報名數 10、15，兩班座位上限 12、30。末行「共 25」是總計，不能再加。<small lang="en">Simulated EX-1. After a header, rows 2 and 3 show 10 and 15 sign-ups for S and T with 12 and 30 available places. Exclude the total row of 25.</small></p>
+  <p>按報名數，T 較多。按滿額比例，S 的 10/12 高於 T 的 15/30。要估計搬運量，先假設兩組出席率相同，用報名數分配 20 人，S 有 20 × 10/25 = 8 人，T 有 12 人。核對總數及各組上限。若實到是 10 和 10，重算下方兩圖。<small lang="en">T has more sign-ups, but S has higher occupancy (10/12 versus 15/30). For the carrying load, assume equal attendance rates. Allocate 20 by sign-ups, giving S 8 and T 12. Check the total and capacities. Try actual counts of 10 and 10 later.</small></p>
+ </details>
+ <div class="plans">
+  {['A','B'].map((plan,i)=><figure>
+    <figcaption><b>{plan}</b>　{i?'開側廊 · Detour':'共用通道 · Shared route'}</figcaption>
+    <svg viewBox="0 0 320 212" role="img" aria-label={i?'S 到 X，T 到 Y，兩組到 Q · S via X, T via Y to Q':'S 和 T 經 X 到 Q · Both groups via X to Q'}>
+     <defs><pattern id={'tile-'+plan} width="40" height="40" x="20" y="26" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" stroke="#b4c3c4" fill="none"/></pattern></defs>
+     <rect x="20" y="26" width="280" height="160" fill={'url(#tile-'+plan+')'} stroke="#627477"/>
+     <rect x="140" y="106" width="80" height="40" fill="#d4d8d7"/>
+     <path d="M60 66H260" stroke="#175b58" stroke-width="5" fill="none"/>
+     <path d={i?'M60 146V186H260V66':'M60 146H100V66H260'} fill="none" stroke="#9a462b" stroke-width="3" stroke-dasharray="8 5"/>
+     <path d="M179 58l12 8-12 8z" fill="#175b58"/>
+     <path d={i?'M252 147l8-12 8 12z':'M92 116l8-12 8 12z'} fill="#9a462b"/>
+     {[[60,66,'S  8'],[60,146,'T  12'],[100,66,'X'],[260,66,'Q'],...(i?[[260,186,'Y']]:[])].map(([x,y,t])=><g>
+       <circle cx={x} cy={y} r="4" fill="white" stroke="#182f40" stroke-width="2"/>
+       <text x={x} y={t==='Y'?y+20:y-12} text-anchor="middle">{t}</text>
+     </g>)}
+     <text x="160" y="19" text-anchor="middle">2 m</text><path d="M140 17v6h40v-6" stroke="currentColor" fill="none"/>
+    </svg>
+    <p>{i?'T→Y→Q 走 18 米。經 X 有 8 人，經 Y 有 12 人。':'T→X→Q 走 14 米。經 X 有 20 人，經 Y 有 0 人。'}<small lang="en">{i?'T walks 18 m. 8 pass X and 12 pass Y.':'T walks 14 m. All 20 pass X. None pass Y.'}</small></p>
+  </figure>)}
+ </div>
+ <div class="risk-work">
+  <div>
+   <h3>把回堵算進去<small lang="en">Account for the queue</small></h3>
+   <p>每批 Q 可辦 16 人，剩 4 人。假設前 3 人可在登記區內等，超過 3 人便堵到 X，令下一批經 X 的碰撞機會由 5% 升至 10%。兩批人數相同，開始前清空更早的輪候者。<small lang="en">Q processes 16 of the previous 20, leaving 4. Space for 3 means a longer queue spills back to X. Assume it raises the next group’s contact chance at X from 5% to 10%. The previous group started with an empty queue.</small></p>
+   <p>每次碰撞有 20% 機會破損，每件最多碰撞一次。A 的預期碰撞數是 20 × 10% = 2，預期破損 2 × 20% = 0.4 件。這是同樣情境重複多次的平均。<small lang="en">Each contact breaks a piece with probability 20%, with at most one contact per piece. A expects 20 × 10% = 2 contacts and 2 × 20% = 0.4 broken pieces on average over repeated events.</small></p>
+  </div>
+  <div class="tr-experiment">
+   <h3>先猜哪個方案好<small lang="en">Predict before comparing</small></h3>
+   <p>B 要分開計算。只有 8 人過 X，另外 12 人經 Y。先用 Y 的碰撞率 7% 試算，再找兩圖打和的位置。<small lang="en">In B, count 8 passages at X and 12 at Y separately. Start with a 7% contact chance at Y. Find the tie.</small></p>
+   <label for="desk-rate">上一批辦妥人數 · Processed last time</label>
+   <input type="range" id="desk-rate" min="14" max="20" value="16"/>
+   <label for="turn-rate">Y 的碰撞率 · Contact chance at Y</label>
+   <input type="range" id="turn-rate" min="0" max="20" value="7"/>
+   <button type="button" id="risk-try">對照計算 · Compare</button>
+   <output id="risk-scores" aria-live="polite"></output>
+   <p>只把辦妥人數升至 17，看看哪個方案較好。所有概率均為假設。實地要分路段記錄通過、碰撞和破損數，才能檢查模型。<small lang="en">Raise only the desk count to 17 and compare. All probabilities are assumptions. Check against passages, contacts and breakages recorded by segment.</small></p>
+  </div>
+ </div>
+ <details><summary>收起示範，再畫第三個方案 · Draw a third plan without the example</summary>
+   <p>在方格紙畫同一場地。保留兩組起點、Q、比例、障礙物及 20 件作品，自選一個新走法。標上方向、圖例和風險點。說明哪些概率仍可沿用。用同一批人及同一登記速度比較三圖，再改一個假設。<small lang="en">Keep both starts, Q, scale, obstruction and 20 pieces on squared paper. Draw a new route with arrows, a key and risk points. Justify any probability you reuse. Compare all three with the same group and desk rate, then vary one assumption.</small></p>
+   <p>自查時逐項填「題目要求｜計算或資料來源｜圖號｜稿件頁碼」。有空格就先補證據。拍下自己的圖，放到<a href={url('writing/solo/competition/?case=other#wr-paper-editor')}>圖文稿</a>。<small lang="en">For each requirement, record the calculation or source, figure number and manuscript page. Fill any gaps. Photograph your drawings and add them to the paper.</small></p>
+ </details>
+</section>
+<style>
+ #route-risk{margin:2rem 0 3rem;border-top:2px solid var(--ink);padding-top:1.3rem}
+ #route-risk details{margin:1rem 0;padding:.85rem;background:#eef5f2}
+ .plans,.risk-work{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.6rem;margin-block:1rem}
+ figure{margin:0;background:white;padding:.9rem 1.15rem;border:1px solid var(--line)}
+ svg{display:block;width:min(100%,390px);margin:auto;font:600 14px Georgia,serif;fill:var(--ink)}
+ figcaption b{font:italic 1.6rem Georgia}
+ #risk-scores{white-space:pre-line;font-size:1rem;overflow-wrap:anywhere}
+ @media(max-width:730px){.plans,.risk-work{grid-template-columns:minmax(0,1fr);gap:.8rem}}
+</style>
+<script>
+ const desk=document.querySelector('#desk-rate'),turn=document.querySelector('#turn-rate')
+ const trial=document.querySelector('#risk-try'),result=document.querySelector('#risk-scores')
+ function showRisk(){
+   const served=desk.valueAsNumber,y=turn.valueAsNumber,q=20-served,x=q>3?10:5
+   desk.setAttribute('aria-valuetext',String(served))
+   turn.setAttribute('aria-valuetext',y+'%')
+   const inputs='Q '+served+'　·　Y '+y+'%'
+   if(!trial.hidden){result.textContent=inputs;return}
+   const a=20*x/500,b=(8*x+12*y)/500
+   result.textContent=inputs+'\n剩餘 · Waiting '+q+'　X '+x+'%\nA　20 × '+x+'% × 0.2 = '+a+'\nB　(8 × '+x+'% + 12 × '+y+'%) × 0.2 = '+b+'\n'+(a===b?'打和 · Tie':a<b?'A 較少破損 · Fewer breaks in A':'B 較少破損 · Fewer breaks in B')
+ }
+ desk.oninput=turn.oninput=showRisk
+ trial.onclick=()=>{trial.hidden=true;showRisk()}
+ showRisk()
+</script>

@@ -19,7 +19,7 @@ function valid(data) {
       || !data.fields || typeof data.saved!=='string' || !Number.isFinite(Date.parse(data.saved))) return false
   return fields.every(f=>{
     const v=data.fields[f.dataset.save]
-    if(v===undefined&&(['choice','edit'].includes(f.dataset.save)||f.hasAttribute('data-note')))return true
+    if(v===undefined&&(['choice','edit'].includes(f.dataset.save)||f.hasAttribute('data-note')||f.hasAttribute('data-transfer-check')))return true
     if(f.dataset.save==='choice')return ['','A','B'].includes(v)
     if(f.type==='checkbox') return typeof v==='boolean'
     if(typeof v!=='string') return false
@@ -111,6 +111,11 @@ function switchTo(caseId,version='main') {
   else notify(record?'已還原 · Restored':'尚未動筆 · Ready')
   root.querySelectorAll('[data-core]').forEach(el=>el.hidden=el.dataset.core!==cases.value)
   const isProject=['extend','new','results','team','other'].includes(cases.value)
+  if($('to-paper')){
+    const link=new URL($('to-paper').href)
+    link.searchParams.set('case',cases.value==='other'?'other':'team')
+    $('to-paper').href=link.href
+  }
   $('personal').hidden=!isProject
   $('lesson-frame').hidden=isProject
   const alternate=cases.value==='other'
@@ -238,6 +243,7 @@ function followProject(){
 followProject()
 $('loading').hidden=true
 $('editor').hidden=false
+if(location.hash==='#wr-first-draft')requestAnimationFrame(()=>$('first-draft').scrollIntoView({block:'start'}))
 window.addEventListener('beforeunload',event=>{
   if(pending.size){event.preventDefault();event.returnValue=true}
 })

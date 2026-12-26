@@ -1,0 +1,53 @@
+---
+import {url} from '../lib/course.mjs'
+import {cues,probes} from '../lib/review-prompts.mjs'
+import pages from '../data/review-pages.json'
+const {unit,task}=Astro.props
+const guide=cues[Number(unit.split('.')[0])-1]
+const check=probes[task]??[]
+const links=pages[task].map((page,i)=>{
+ const lang=i?'en':'zh'
+ return {page,lang,href:url('notes/?id=core-'+unit+'&edition=study&lang='+lang+'&page='+page)}
+})
+---
+<details class="revision">
+ <summary>對照課後版，再修訂 · Compare and revise</summary>
+ <div class="reflect">
+  <p>保留初稿，按題號 <b>{task}</b> 對照下列頁面。另開分頁，核對後回來記錄。
+   <small lang="en">Keep your first attempt. Find the same exercise ID on the review page, then return here. Opens in a new tab.</small>
+  </p>
+  <div class="review-links">{links.map(({lang,href,page})=>
+    <a href={href} target="_blank" rel="noopener" data-review={lang}>{lang==='zh'?'繁中課後版 · 第 '+page+' 頁 ↗':'English review · p. '+page+' ↗'}</a>
+  )}</div>
+  {check.length>0&&<div class="number-check">
+    <b>獨立重算 · Recalculate</b>
+    <small>只填數字，省略單位及 %。 · Enter numbers without units or %.</small>
+    {check.map(([question,expected,hint])=><label>{question}
+      <input inputmode="decimal" type="text" maxlength="32" data-probe={expected} data-advice={hint} autocomplete="off"/>
+    </label>)}
+    <button type="button" data-verify>核對數字 · Check values</button>
+    <output aria-live="polite" data-probe-msg></output>
+   </div>}
+  <p>{guide[0]}<small lang="en">{guide[1]}</small></p>
+  <label>記下第一個改動及原因。若相同，寫出另一個驗算方法。
+    <small lang="en">Explain the first change. If you agree, show another way to verify it.</small>
+    <textarea rows="3" data-attempt="revision"></textarea>
+  </label>
+ </div>
+</details>
+<div class="task-foot">
+ <label><input type="checkbox" data-attempt="complete"/> 我已對照並記錄 · Reviewed by me</label>
+ <button class="task-lab" data-switch="lab" data-target={task}>到實驗室 · Try in lab ↗</button>
+</div>
+<small data-review-state aria-live="polite"></small>
+<style>
+.reflect{border-left:3px solid var(--tone);padding:.1rem 0 .2rem 1rem;margin:.5rem 0 1rem}
+.reflect p{margin:.5rem 0}.review-links{display:flex;gap:.5rem 1.25rem;flex-wrap:wrap;margin:.5rem 0 1rem}
+.review-links a{font-weight:600;text-decoration:underline;text-underline-offset:3px}
+.number-check{background:#f8f6f0;padding:.95rem;margin-bottom:1rem}
+.number-check label{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.6rem;margin:.7rem 0}
+.number-check input{width:6rem;padding:.3rem;border:1px solid #8b948c;border-radius:3px}
+.number-check input[aria-invalid=true]{border:2px solid #983b23}
+.number-check output{display:block;margin-top:.5rem;color:var(--ink)}
+[data-review-state]{margin:.55rem 0 0}
+</style>

@@ -1,0 +1,242 @@
+{
+  "C01": [
+    [
+      "圈出英文句子中的決策者、可選行動和可量度的目標。三者都能指回原題嗎？",
+      "Circle the decision maker, actions and measurable objective in your English sentence. Can you trace each to the brief?"
+    ],
+    [
+      "指出一個不能改的限制和一個題目沒有給的量。你有沒有標明另加的假設？",
+      "Identify a fixed constraint and a missing quantity. Did you label any assumption you added?"
+    ]
+  ],
+  "C02": [
+    [
+      "代入一組數值後，等式兩邊的單位相同嗎？",
+      "After substituting numbers, do both sides have the same units?"
+    ],
+    [
+      "把結果代回原條件，能還原已知量嗎？",
+      "Does substituting the result back recover the given value?"
+    ]
+  ],
+  "C03": [
+    [
+      "若假設不成立，哪一步計算首先需要更改？",
+      "Which calculation first changes if the assumption fails?"
+    ],
+    [
+      "只改此假設再算一次，建議會變嗎？",
+      "Change just this assumption. Does your recommendation change?"
+    ]
+  ],
+  "C04": [
+    [
+      "比較的兩個數量有相同分母與時段嗎？",
+      "Do the numbers cover the same denominator and time period?"
+    ],
+    [
+      "刪去形容詞後，差值與單位能支持這句話嗎？",
+      "Remove the adjectives. Do the difference and units support the sentence?"
+    ]
+  ],
+  "C05": [
+    [
+      "原題每個指令動詞都有一段回應或一張圖嗎？",
+      "Can you match every task verb to a passage or figure?"
+    ],
+    [
+      "另交文件的讀者、頁數和位置都列清了嗎？",
+      "Did you list each extra deliverable, its reader, length and location?"
+    ]
+  ],
+  "C06": [
+    [
+      "任選一個數字，能指出是題給、假設、引用還是計算嗎？",
+      "Can you classify one number as given, assumed, cited or calculated?"
+    ],
+    [
+      "若換一行原始數據，你知道哪項結果要重算嗎？",
+      "If one input row changes, which output needs to be recomputed?"
+    ]
+  ],
+  "C07": [
+    [
+      "讀者能手算一行基準嗎？",
+      "Could a reader reproduce a baseline row by hand?"
+    ],
+    [
+      "兩方案是否共用相同的輸入、限制和評分方法？",
+      "Did both alternatives use identical inputs, constraints and scoring rules?"
+    ]
+  ],
+  "C08": [
+    [
+      "背景段是否交代誰會採用結果？",
+      "Does the opening name the person who will act on the result?"
+    ],
+    [
+      "方法段的比較指標能回答前段的取捨嗎？",
+      "Does the metric in the methods paragraph address the trade-off you introduced?"
+    ]
+  ],
+  "C09": [
+    [
+      "哪些量要在得知結果前選定？",
+      "Which decisions must be fixed before seeing the outcome?"
+    ],
+    [
+      "在限制的邊界與剛超過邊界各試一次，判定是否正確？",
+      "Test a value on the boundary and one just beyond it. Is each classified correctly?"
+    ]
+  ],
+  "C10": [
+    [
+      "式中每項增加或減少哪個量？",
+      "Which quantity increases or decreases in each term?"
+    ],
+    [
+      "把變動設為零，結果能回到起始量嗎？",
+      "If the changes vanish, do you recover the starting amount?"
+    ]
+  ],
+  "C11": [
+    [
+      "輸入剛好打和時會選哪一項？",
+      "What happens when two alternatives tie?"
+    ],
+    [
+      "按步驟手算一輪，下一輪用的是新值還是舊值？",
+      "Trace one iteration. Does the next use the new value or the old one?"
+    ]
+  ],
+  "C12": [
+    [
+      "有一個不靠同一程式得出的預期值嗎？",
+      "Do you have an expected value obtained independently of the program?"
+    ],
+    [
+      "哪些真實觀測仍然欠缺？沒有觀測時有否收窄結論？",
+      "What observations are missing? Have you limited your claim accordingly?"
+    ]
+  ],
+  "C13": [
+    [
+      "圖軸或圖例可辨認組別、單位與條件嗎？",
+      "Do axes or keys identify groups, units and conditions?"
+    ],
+    [
+      "正文有按圖號指出一個可由原表重算的差異嗎？",
+      "Does the text refer to the figure number and explain a difference traceable to the source table?"
+    ]
+  ],
+  "C14": [
+    [
+      "比較兩列時，情境編號有逐一配對嗎？",
+      "Are the scenario IDs paired across the two columns?"
+    ],
+    [
+      "若改變分母或權重，有沒有交代排名是否反轉？",
+      "Does the ranking reverse with a different denominator or weighting?"
+    ]
+  ],
+  "C15": [
+    [
+      "你只改了一項輸入，並固定了其他設定嗎？",
+      "Did you vary just one input while holding all others fixed?"
+    ],
+    [
+      "轉折點兩側都驗算了嗎？若沒有轉折，測過哪個範圍？",
+      "Have you checked both sides of the switch? If none, what range did you test?"
+    ]
+  ],
+  "C16": [
+    [
+      "讀者會否把模擬值當作觀測值？",
+      "Could a reader mistake simulations for observations?"
+    ],
+    [
+      "有否把「最佳」限定在真正比較過的方案和條件內？",
+      "Is “best” limited to the alternatives and conditions actually tested?"
+    ]
+  ],
+  "C17": [
+    [
+      "甚麼可觀測的情況會觸發後備方案？",
+      "Which observed event triggers the fallback?"
+    ],
+    [
+      "誰核對觸發條件？他當時已有所需資料嗎？",
+      "Who checks the trigger, and is the information available at that time?"
+    ]
+  ],
+  "C18": [
+    [
+      "摘要每個數字都能在正文找到相同的單位與版本嗎？",
+      "Can you locate every summary number with the same unit and version in the paper?"
+    ],
+    [
+      "讀者只看摘要，能指出取捨及一個適用限制嗎？",
+      "Can a reader identify the trade-off and a limitation from the summary alone?"
+    ]
+  ],
+  "C19": [
+    [
+      "附件的讀者、文體和篇幅符合原題嗎？",
+      "Does the attachment match the requested audience, format and length?"
+    ],
+    [
+      "不用讀推導，收件人能說出要做的事和代價嗎？",
+      "Can the recipient state the action and cost without reading the derivation?"
+    ]
+  ],
+  "C20": [
+    [
+      "保留了被質疑的原句和修訂後的句子嗎？",
+      "Did you keep the challenged sentence and its revision?"
+    ],
+    [
+      "意見來自自己還是他人？哪一項證據令你改寫？",
+      "Whose feedback was it? Which evidence prompted the revision?"
+    ]
+  ],
+  "C21": [
+    [
+      "每份交件都有人負責和另一人核對嗎？",
+      "Is there a writer and a different checker for every deliverable?"
+    ],
+    [
+      "只有自己時，哪些擬議職責仍待真人完成？",
+      "If working alone, which proposed roles still need a teammate?"
+    ]
+  ],
+  "C22": [
+    [
+      "重算者能只憑版本、輸入和步驟獨立重算一行嗎？",
+      "Can another reader recompute a row from the version, inputs and procedure alone?"
+    ],
+    [
+      "差距若超出容差，第一個不同的中間值在哪裏？",
+      "If the difference exceeds tolerance, which intermediate value first diverges?"
+    ]
+  ],
+  "C23": [
+    [
+      "逐項對照原題，摘要、正文、圖表與另交文件齊全嗎？",
+      "Does the paper include the summary, sections, figures and attachments the brief calls for?"
+    ],
+    [
+      "打開匯出檔，圖說、來源、頁數和文中圖號都正確嗎？",
+      "Open the export. Are captions, sources, page count and figure references correct?"
+    ]
+  ],
+  "C24": [
+    [
+      "最有力的反例推翻哪一句？",
+      "Which claim does your strongest counterexample challenge?"
+    ],
+    [
+      "重算後是改建議還是縮窄條件？下一步最需要哪筆數據？",
+      "After recalculation, did you change or narrow your advice? What data would help next?"
+    ]
+  ]
+}

@@ -1,5 +1,7 @@
 ---
 import Duo from './WritingPair.astro'
+import Figures from './WritingFigures.astro'
+import Rerun from './WritingRerun.astro'
 import {templates,chapterList,unitLink,soloLink,outlines} from '../lib/writing.mjs'
 const {track,solo=false}=Astro.props
 const {key,slug}=track
@@ -11,6 +13,7 @@ const unit=solo?soloLink:unitLink
  <section id="portfolio" data-track={key}>
   <div class="wr-label">我的分章稿　/　MY PROJECT DRAFTS</div>
   <h2>把修訂稿放在一起讀<small lang="en">Read your revisions together</small></h2>
+  {contest&&<nav class="wr-links"><a href="#wr-paper-editor">製作圖文稿 · Illustrate a paper ↓</a><a href="#wr-rerun">交換重算題 · Exchange a check ↓</a></nav>}
   <p>在每課選同一專題類別，填相同題名。這裏只會列出本機專題稿。先選題名，再逐課勾選要帶走的修訂稿。保留研究日誌及互評作私人紀錄。<small lang="en">Choose the same project type and title in each lesson. Only project drafts on this browser appear here. Select a title, then choose individual revisions. Keep logs and feedback private.</small></p>
   <details open={solo} class="wr-outline">
    <summary>全文次序與材料 · Plan the manuscript</summary>
@@ -50,13 +53,16 @@ const unit=solo?soloLink:unitLink
    <p class="wr-tip">此處只作臨時編輯。離開前下載全文。換題前另存及清空此處，分章稿不受影響。<small lang="en">This editor is temporary. Download before leaving. Save and clear it before assembling a different project. Section drafts remain separate.</small></p>
    <label>英文全文 · Manuscript<textarea id="wr-article" rows="16" lang="en" autocomplete="off"></textarea></label>
    <small>每段以空行分隔。用 # 標題和 ## 小節。列印只包括下方預覽，列印對話框可選 PDF。<span lang="en">Separate paragraphs with blank lines. Start the title with # and sections with ##. Print only the preview below. Select PDF in your browser’s print dialog.</span></small>
+   {contest&&<Figures solo={solo}/>}
    <div class="wr-links">
-    <button id="wr-manuscript" disabled>下載可編輯全文 · Save Markdown ↓</button>
+    <button id="wr-manuscript" disabled>{contest?'只下載文字 · Text only (Markdown) ↓':'下載可編輯全文 · Save Markdown ↓'}</button>
+    {contest&&<button class="btn" type="button" id="wr-html" disabled>圖文離線版 · Save offline HTML ↓</button>}
     <button id="wr-print" disabled>列印或另存 PDF · Print / PDF</button>
    </div>
    <output role="status" id="wr-writing-status"></output>
    <div id="wr-reading" lang="en"></div>
   </details>
+  {contest&&<Rerun/>}
   <h3>由選段到全文<small lang="en">Turn passages into a paper</small></h3>
   <ol class="wr-assembly">
    <li>按上方次序把選段放進文件。同一段有幾個版本只留一個，刪去練習指示。<small lang="en">Arrange selected passages in manuscript order. Keep one version of each point and remove prompts.</small></li>

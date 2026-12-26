@@ -5,6 +5,8 @@ import {sources,lookup,fromCore} from '../../../lib/writing.mjs'
 import Pair from '../../../components/Pair.astro'
 import Projection from '../../../components/projection/Projection.astro'
 import Revisit from '../../../components/Revisit.astro'
+import ReviewStep from '../../../components/ReviewStep.astro'
+import {bridges} from '../../../data/junior.mjs'
 import {groups,practicePath,practiceUnit} from '../../../lib/practice.mjs'
 import {url,link,lessons,byId} from '../../../lib/course.mjs'
 import TrackDirectory from '../../../components/TrackDirectory.astro'
@@ -13,6 +15,7 @@ import {byUnit,available,refs,legacyItems,chapters,taskNames,tasks,keyFor,unitPa
 import '../../../styles/foundation.css'
 export function getStaticPaths(){return available.map(u=>({params:{id:u.id}}))}
 const id=Astro.params.id,l=byUnit[id],pos=available.findIndex(u=>u.id===id)
+const bridge=bridges.find(b=>b.units.includes(id))
 const extraLabs=groups.filter(t=>t.unit===id&&t.notebook)
 const mainPractice=groups.some(t=>t.unit===id&&!t.appendix)
 const unit=available[pos],ch=chapters[unit.chapter-1],all=tasks(l),n=l.concepts.length
@@ -106,6 +109,11 @@ const labels=['模型與假設 · Model & assumptions','初稿或預測 · First
 </style>
 <nav class="tabs" aria-label="學習模式 Study mode">{[['read','電子教科書','Read'],['present','課堂投影','Present'],['lab','實驗室','Lab']].map(([mode,z,e],i)=><button data-mode={mode} aria-pressed={i===0?'true':'false'}>{z}<small lang="en">{e}</small></button>)}</nav>
 <section id="read" class="panel">
+<div class="actions">
+ <a href={url('core/start/#trail')}>初三自學路線 · First project ↗</a>
+ {bridge&&<a href={url('core/start/#'+bridge.id)}>手算起步　{bridge.title[0]} · {bridge.title[1]} ↗</a>}
+ {unit.chapter>=12&&<a href={url('core/transfer/')}>自己選方法 · New challenges ↗</a>}
+</div>
 <Pair pair={l.lead}/>
 {mainPractice&&<a class="practice-link" href={practiceUnit(id)}>同課改編題 · Related textbook practice →</a>}
 <div class="study-nav"><a href="#example">例題與練習 · Examples ↓</a><a href="#independent">獨立練習 · Practice ↓</a>{drills.length>0&&<a href="#fieldwork">研究實作 · Apply ↓</a>}<a href="#writing">英文寫作 · Writing ↓</a><button data-switch="lab">Python ↗</button></div>
@@ -116,6 +124,8 @@ const labels=['模型與假設 · Model & assumptions','初稿或預測 · First
 <div class="reason"><h3>為何成立？<small>Justify each step</small></h3>{l.proof.map(p=><Pair pair={p}/>)}</div>
 {l.extension?.length>0&&<details class="extra"><summary>延伸閱讀 · Explore further</summary>{l.extension.map(p=><Pair pair={p}/>)}</details>}
 <h2 id="example">例題與練習 <small>Examples and practice</small></h2>
+<p>先寫下判斷，再打開「對照課後版，再修訂」。找出第一次不同的地方，保留錯因。自查紀錄不代表老師已評分。
+ <small lang="en">Write your attempt first. Open Compare and revise. Find the first difference and keep your correction. Self-review is not a grade.</small></p>
 {l.concepts.map((c,i)=><section class="concept-block">
  <div class="example"><h3>{i+1}　{c.name[0]}<small lang="en">{c.name[1]}</small></h3><Pair pair={c.example}/></div>
  <div data-slot={all[i].id}></div>
@@ -204,10 +214,7 @@ const labels=['模型與假設 · Model & assumptions','初稿或預測 · First
  <Pair pair={t.prompt}/>
  <label>先寫低你的判斷 · Record your first attempt<textarea rows="3" data-attempt="initial"></textarea></label>
  <details class="task-hint"><summary>提示 · Hint</summary><Pair pair={t.hint}/></details>
- <details class="revision"><summary>修訂與核對 · Revise and check</summary>
- <label>哪一步需要改？如何檢查？ · What changed and how did you check?<textarea rows="3" data-attempt="revision"></textarea></label></details>
- <div class="task-foot"><label><input type="checkbox" data-attempt="complete"/> 我已核對 · Checked</label>
- <button class="task-lab" data-switch="lab" data-target={t.id}>到實驗室 · Try in lab ↗</button></div>
+ <ReviewStep unit={id} task={t.id}/>
 </section>)}
 </div>
 <section id="backups">

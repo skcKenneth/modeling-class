@@ -1,0 +1,45 @@
+<details id="wr-rerun">
+ <summary>交換一行重算題 · Check one row with a teammate</summary>
+ <p>先約定要核對哪一格。主筆保留自己的數值，只交輸入和步驟。覆核者另算後交回紀錄。沒有同伴時選「自測」，不要代填他人意見。<small lang="en">Agree on one value. Keep the original result private. Send only inputs and steps. A reviewer returns an independent calculation. If working alone, mark a self-check.</small></p>
+ <p class="wr-tip">練習情境　6 張桌每張 4 位，有 21 人。要核對的是空位數，單位是席。先求總位數，才扣除使用量。座位要剛好對上，容差填 0。<small lang="en">Practice with six tables of four and 21 guests. Find the unused seats by computing capacity first. Use seats as the unit and zero tolerance for an exact count.</small></p>
+ <p>想試模擬賽，可下載下方題目，在第 2 步載入。先保留四欄人數，最後才核對淨分。<small lang="en">For a mock contest, download the task below and load it in step 2. Record all four counts before comparing net scores.</small></p>
+ <button id="wr-task-example" type="button">15.1　下載天象館盲算題 · Planetarium task JSON ↓</button>
+ <fieldset>
+  <legend>1　主筆出題 · Set a check</legend>
+  <label>題名、版本、數據位置 · Title, version and row<input type="text" id="wr-row-id" maxlength="160" placeholder="Capacity v1 / Table 1 / Row A"/></label>
+  <label>只寫輸入、步驟和所求量 · Inputs, steps and required value only<textarea rows="3" id="wr-method" maxlength="2500"></textarea></label>
+  <div class="wp-grid">
+   <label>單位 · Unit<input type="text" id="wr-unit" maxlength="80"/></label>
+   <label>容許的絕對差 · Absolute tolerance<input type="text" id="wr-tolerance" maxlength="48" inputmode="decimal" value="0"/></label>
+  </div>
+  <div class="wr-links"><button id="wr-issue" type="button">下載題目 · Save task JSON</button></div>
+  <small>題目只含本框的四欄。保留同一檔案，待收到回覆時再次載入。<span lang="en">Only these four fields go into the task. Keep a copy to reopen when the reply arrives.</span></small>
+  <output id="wr-issue-status" role="status"></output>
+ </fieldset>
+ <fieldset>
+  <legend>2　覆核者獨立重算 · Recompute independently</legend>
+  <label>載入題目 · Load task JSON<input type="file" id="wr-open-task" accept=".json,application/json"/></label>
+  <output id="wr-task-status" role="status"></output>
+  <label>本次身分 · Working as<select id="wr-role">
+   <option value="self">自測，待同伴覆核 · Self-check, peer check pending</option>
+   <option value="peer">我在覆核隊友的計算 · Reviewing a teammate’s work</option>
+  </select></label>
+  <label>計算過程及中間值 · Working and intermediate values<textarea rows="3" id="wr-working" maxlength="2500"></textarea></label>
+  <label>本次重算值 · Recomputed value<input type="text" id="wr-observed" maxlength="48" inputmode="decimal"/></label>
+  <div class="wr-links"><button type="button" id="wr-reply">下載回覆 · Save reply JSON</button></div>
+  <small>回覆包含題目、身分選擇、過程和重算值。選項是個人聲明，網站不會驗證身分或代為傳送。<span lang="en">The reply contains the task, declared role, working and result. This tool does not verify identities or send files.</span></small>
+  <output id="wr-reply-status" role="status"></output>
+ </fieldset>
+ <fieldset>
+  <legend>3　交叉核對 · Compare results</legend>
+  <p>主筆在第 2 步載入自己保存的題目，再在這裏載入回覆。自測可直接用上方重算值。<small lang="en">The writer reopens the saved task in step 2 and loads the reply here. For a self-check use your calculation above.</small></p>
+  <label>載入回覆 · Load reply JSON<input type="file" id="wr-open-reply" accept=".json,application/json"/></label>
+  <output id="wr-load-status" role="status"></output>
+  <label>主筆原值 · Original value<input type="text" id="wr-expected" maxlength="48" inputmode="decimal"/></label>
+  <button id="wr-compare-row" type="button">核對差距 · Compare values</button>
+  <output id="wr-rerun-status" role="status"></output>
+  <label>記下第一個差異、修改或待核對處 · First difference, action or pending check<textarea id="wr-action" rows="3" maxlength="2500"></textarea></label>
+  <button type="button" id="wr-row-log" disabled>另存重算紀錄 · Save separate TXT log</button>
+  <small>本頁不自動儲存，離開前先下載。重算紀錄不進論文。<span lang="en">Save before leaving. The rerun log stays separate from the paper.</span></small>
+ </fieldset>
+</details>

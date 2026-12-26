@@ -16,6 +16,7 @@ const project={id:'project',code:'',starter:'',practice:['先用一個小例子�
  <h1>由手算到獨立研究<small lang="en">From a hand check to a paper</small></h1>
  <p>懂四則運算便可從 P1 開始。順序做四組練習，先手算，再跑程式，最後用英文解釋結果。有專題的同學可直接到實驗室。<small lang="en">With basic arithmetic, start at P1. Follow the four groups in order. Predict, run and explain in English. Already working on a project? Go straight to the lab.</small></p>
  <div class="actions"><a class="btn" href={inquiryLink('P1')}>開始練習 · Start P1 →</a><a href="#sources">題目及資料 · Briefs ↓</a><a href="#work">專題實驗室 · Project lab ↓</a><a href={url('inquiry/practice-book.pdf')}>雙語練習冊 · Printable PDF ↓</a></div>
+ <div class="actions"><a href={url('core/start/')}>初三自學路線 · First project →</a><a href={url('core/transfer/')}>沒有指定方法的新題 · Choose your own method →</a></div>
  <div class="iq-sequence">{groups.map(([z,en,ids],index)=><section>
   <h2>{'ABCD'[index]}　{z}<small lang="en">{en}</small></h2>
   {route.filter(t=>ids.split(' ').includes(t.id)).map(t=><div class="iq-row" id={t.id}>

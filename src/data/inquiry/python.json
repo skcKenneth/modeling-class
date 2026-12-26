@@ -42,10 +42,10 @@
       "Make rings from 52 cm of ribbon. Each ring has radius 2 cm and needs 1 extra cm for its join. Use the starter variables. Store length including the join in loop, whole rings in count and leftover cm in left. Print the count and remainder."
     ],
     "starter": "import math\nribbon = 52\nradius = 2\njoin = 1\n# 一個圓環連接頭 · length of one ring with join\n# loop =\n# 整環數和餘長 · whole rings and remainder\n# count =\n# left =\n# print(...)",
-    "tests": "assert round(loop, 6) == 13.566371\nassert count == math.floor(count)\nassert 0 <= left < loop\nassert round(count * loop + left, 6) == ribbon",
+    "tests": "assert ribbon in (52, 20) and radius == 2 and join == 1, \"本題只換絲帶長度 52 或 20，半徑 2，接頭 1。 · Use ribbon 52 or 20, radius 2 and join 1.\"\nassert abs(loop - 13.566370614359172) < 0.000001, \"先核對一個環的用量。接頭只加一次。 · Check one ring. Add the join only once.\"\nassert count == math.floor(ribbon / loop), \"先用總長除以單環用量，再用 math.floor 只取完整的環。 · Divide total length by length per ring and keep whole rings with math.floor.\"\nassert 0 <= left < loop, \"餘長要非負，而且不夠多做一個環。 · Check that the remainder is nonnegative and too short for another ring.\"\nassert abs(count * loop + left - ribbon) < 0.000001, \"整環用量加餘長應等於總長。最後顯示時才四捨五入。 · Check used length plus remainder against ribbon. Round only for display.\"",
     "check": [
-      "把整環用量和餘長加回，應等於原長。餘長要足夠小，不能多做一個。只改 ribbon 為 20 再自測。",
-      "The length used plus the remainder should recover the original. The remainder must be too small for another ring. Try changing only ribbon to 20."
+      "把 # loop = 整行換成指令，先核對單環長度。整環用量加餘長應等於總長，餘長不能再做一個。另試 20 cm。",
+      "Replace the # loop = line with an assignment. Check one ring first. Used length plus the remainder should recover the total. The remainder cannot cover another ring. Try 20 cm."
     ],
     "frame": "We converted […] into […] and rounded only when reporting […].",
     "writing": [
@@ -101,7 +101,7 @@
       "Complete choose(a, b, tolerance) for two nonnegative walking times. Return 'tie' when the gap is at most the nonnegative tolerance. Otherwise return the faster option 'A' or 'B'. Predict (7, 9, 2) and (7, 9, 1) first."
     ],
     "starter": "def choose(a, b, tolerance):\n    # 加入分支 · Add the branches here\n    return 'pending'\n\nprint(choose(7, 9, 2))\nprint(choose(7, 9, 1))",
-    "tests": "assert choose(7, 9, 2) == 'tie'\nassert choose(7, 9, 1) == 'A'\nassert choose(9, 7, 1) == 'B'\nassert choose(0, 0, 0) == 'tie'",
+    "tests": "assert choose(7, 9, 2) == 'tie', \"差距剛好等於容差時仍是平手。 · The gap equals the tolerance. Return a tie.\"\nassert choose(7, 9, 1) == 'A', \"7 分鐘比 9 分鐘快，差距超過 1 分鐘。 · At tolerance 1, 7 minutes beats 9.\"\nassert choose(9, 7, 1) == 'B', \"交換兩個時間後，較快的是 B。 · Swap the times. B should win.\"\nassert choose(0, 0, 0) == 'tie', \"試兩個零及零容差。 · Try equal zero times with zero tolerance.\"\nassert choose(9, 7, 3) == 'tie', \"差距小於容差時，次序不影響平手。 · A gap below tolerance gives a tie in either order.\"\nassert choose(3.5, 3, 0.25) == 'B', \"有小數時也要保留原值。 · Keep decimal values when comparing 3.5 and 3.\"",
     "check": [
       "交換 a、b。平手應保持平手，其他答案應交換。若只見 pending，檢查 return 的位置。",
       "Swap a and b. Ties should remain ties and other answers should switch. If you only see pending, check the position of return."
@@ -165,7 +165,7 @@
       "Complete corner(n) for the fraction where x < 0.5 and y < 0.5 on a unit sheet with origin at bottom left. Use two loops for positive integer n. Exclude centres on the boundary. Compare n = 2, 3 and 4."
     ],
     "starter": "def corner(n):\n    hits = 0\n    # 計算各格中心和命中數 · Visit centres and count hits\n    # 將下行換成比例 · Return the fraction\n    return -1\n\nfor n in [2, 3, 4]:\n    print(n, corner(n))",
-    "tests": "assert corner(1) == 0\nassert corner(2) == 0.25\nassert abs(corner(3) - 1 / 9) < 0.000001\nassert corner(4) == 0.25",
+    "tests": "assert corner(1) == 0, \"一格的中心剛好在界線上。 · A single centre lies on the boundary.\"\nassert corner(2) == 0.25, \"畫 2 × 2 格，只計左下角。 · Draw a 2 × 2 grid. Only the lower left counts.\"\nassert abs(corner(3) - 1 / 9) < 0.000001, \"3 × 3 格中有五格中心在 x 或 y 的中線上，全不計。 · Exclude the central row and column of the 3 × 3 grid.\"\nassert corner(4) == 0.25, \"4 × 4 格中有 4 格入選。 · Four of the sixteen cells count.\"\nassert abs(corner(5) - 4 / 25) < 0.000001, \"換成 5 × 5，只計左下的 2 × 2 格。 · On a 5 × 5 grid, count only the lower-left 2 × 2.\"",
     "check": [
       "畫 3 × 3 格逐格標出中心。若結果大於 1，檢查分母是否為全部格數。",
       "Mark the centres on a 3 × 3 sketch. If the fraction exceeds 1, check whether the denominator counts all cells."
@@ -221,14 +221,14 @@
     ],
     "code": "text = \"\"\"room,period,count,values\nA,am,3,1 2.5 1\nB,pm,2,NA 6\nC,pm,2,0 2\"\"\"\nrows = text.strip().splitlines()\nprint(rows[0], rows[1])\nfor row in rows[1:]:\n    cols = row.split(',')\n    assert len(cols) == 4\n    items = cols[3].split()\n    assert len(items) == int(cols[2])\n    label = cols[0] + '-' + cols[1]\n    if 'NA' in items:\n        print(label, 'missing')\n        continue\n    total = 0\n    for item in items:\n        total = total + float(item)\n    print(label, total)",
     "practice": [
-      "完成 means(text)。標題後每行是「代號,讀數個數,空格分隔的讀數」。個數是正整數，假定欄數正常。檢查個數，略去含 NA 的行，按原順序回傳各完整行的平均值列表。",
-      "Complete means(text). After the header each valid row contains a code, a positive count and space-separated readings. Assume three columns. Check each count, skip rows containing NA and return a list of complete row means in input order."
+      "完成 means(text)。標題後每行是「代號,讀數個數,空格分隔的讀數」。個數是正整數，固定三欄。先數讀數，NA 也佔一格。筆數不符或含 NA 就略過該行，按原順序回傳各有效行的平均值列表。",
+      "Complete means(text). Each row after the header has three columns, a code, a positive count and space-separated readings. Count NA as one entry. Skip a row if the count is wrong or it contains NA. Return the valid row means in order."
     ],
     "starter": "def means(text):\n    answer = []\n    # 拆行、核對、逐行取平均 · Parse, check and average each row\n    return answer\n\nsample = \"\"\"id,n,values\nA,2,2 5\nB,2,1 NA\nC,3,0 3 6\"\"\"\nprint(means(sample))",
-    "tests": "assert means(\"\"\"id,n,values\nA,2,2 5\nB,2,1 NA\nC,3,0 3 6\"\"\") == [3.5, 3]\nassert means(\"\"\"id,n,values\nB,1,NA\"\"\") == []\nassert means(\"\"\"id,n,values\nC,1,0\nD,1,1.25\"\"\") == [0, 1.25]",
+    "tests": "assert means(\"id,n,values\\nA,2,2 5\\nB,2,1 NA\\nC,3,0 3 6\") == [3.5, 3], \"A 和 C 應保留，B 有 NA。記得每行重設總和。 · Keep A and C. Skip B with NA. Reset the sum for each row.\"\nassert means(\"id,n,values\\nB,1,NA\") == [], \"只有 NA 時應回傳空列表。 · Skip the row with only NA.\"\nassert means(\"id,n,values\\nC,1,0\\nD,1,1.25\") == [0, 1.25], \"零是有效讀數，小數要保留。 · Keep a true zero and preserve decimals.\"\nassert means(\"id,n,values\\nB,3,1 3\") == [], \"B,3,1 3 報稱三筆，實際只有兩筆。先檢查 len，再算平均。 · B declares three but has two. Check len before averaging.\"\nassert means(\"id,n,values\\nA,2,1 3\\nB,1,3 7\\nC,1,0\\nD,2,2\\nE,3,1 2 3\") == [2, 0, 2], \"B 多一筆，D 少一筆。略過這兩行並保留 A、C、E。 · B has an extra value and D is short. Keep A, C and E in order.\"\nassert means(\"id,n,values\\nA,2,1  3\\nB,2,NA 1\") == [2], \"連續空格只作分隔。用 split() 拆讀數。 · Consecutive spaces separate values. Try split().\"",
     "check": [
-      "用同一小表記下讀入、略去、保留行數，檢查後兩者之和。若遇 ValueError，先印出無法轉換的文字。",
-      "Count rows read, skipped and kept. Check that the last two counts sum to the first. On ValueError, print the token that failed to convert."
+      "B,2,1 3 平均是 2。B,3,1 3 要略過，改用 if 和 continue 處理。核對保留及略去的行數之和。",
+      "B,2,1 3 has mean 2. Skip B,3,1 3 using if and continue. Check that kept and skipped rows add up to the input count."
     ],
     "frame": "We checked […] rows, excluded […] for […] and retained […] for analysis.",
     "writing": [
@@ -282,7 +282,7 @@
       "Complete streak(scores, limit) for the longest run of consecutive games scoring at least limit. Try [5, 5, 0, 7, 8, 9] with a threshold of 5, then 8."
     ],
     "starter": "def streak(scores, limit):\n    # 記錄兩種長度 · Track the two lengths\n    return -1\n\nprint(streak([5, 5, 0, 7, 8, 9], 5))",
-    "tests": "assert streak([], 5) == 0\nassert streak([5, 5, 0, 7, 8, 9], 5) == 3\nassert streak([5, 5, 0, 7, 8, 9], 8) == 2\nassert streak([6, 6, 0], 6) == 2\nassert streak([0, 1], 2) == 0",
+    "tests": "assert streak([], 5) == 0, \"空列表應回傳 0。 · An empty list has streak 0.\"\nassert streak([5, 5, 0, 7, 8, 9], 5) == 3, \"中間的零令連勝中斷。 · The zero breaks the streak.\"\nassert streak([5, 5, 0, 7, 8, 9], 8) == 2, \"改門檻後最後兩場達標。 · Only the last two scores reach 8.\"\nassert streak([6, 6, 0], 6) == 2, \"最長段在開首，記住最大值。 · Keep the longest run even when it comes first.\"\nassert streak([0, 1], 2) == 0, \"全部未達標，最大長度應為 0。 · No matches qualify. Return 0.\"\nassert streak([5, 5, 5], 5) == 3, \"每場剛好達標，長度等於列表長度。 · Every score meets the limit. Count the full list.\"\nassert streak([0, 1, 1, 0], 1) == 2, \"中段連續兩場達標。 · Look for the two qualifying scores in the middle.\"",
     "check": [
       "空列表、全部達標、全部失敗、最長段在首端或末端都要試。錯誤時在迴圈內印出每次的分數和兩個長度。",
       "Try an empty list, all successes, all failures and the longest run at either end. When a test fails, print the score and both lengths inside the loop."
@@ -337,7 +337,7 @@
       "Complete windows(s, k). Return the list of strings masked at each consecutive start in order. k is positive. Return an empty list when the window cannot fit. Include only masked strings. Draw the rows for 'ABCD', k = 2."
     ],
     "starter": "def windows(s, k):\n    rows = []\n    # 加入每個新視窗 · Append each new window\n    return rows\n\nprint(windows('ABCD', 2))",
-    "tests": "assert windows('ABCD', 2) == ['??CD', 'A??D', 'AB??']\nassert windows('A', 2) == []\nassert windows('AB', 2) == ['??']\nassert windows('ABA', 1) == ['?BA', 'A?A', 'AB?']",
+    "tests": "assert windows('ABCD', 2) == ['??CD', 'A??D', 'AB??'], \"檢查 ABCD 遮兩格時的三個起點。 · ABCD has three starts for a two-letter window.\"\nassert windows('A', 2) == [], \"遮蔽放不下，回傳空列表。 · No window fits. Return an empty list.\"\nassert windows('AB', 2) == ['??'], \"全段剛好放下一次。 · The window fits exactly once.\"\nassert windows('ABA', 1) == ['?BA', 'A?A', 'AB?'], \"只遮一格，每個位置都要試。 · Mask one character at every position.\"\nassert windows('', 1) == [], \"空字串不容納任何正長度視窗。 · No window fits an empty string.\"\nassert windows('ABCDE', 3) == ['???DE', 'A???E', 'AB???'], \"遮三格時仍要保留原本字串長度。 · Preserve length when hiding three characters.\"",
     "check": [
       "逐行檢查原長不變，兩端的起點都出現。另造兩個只有隱藏部分不同的輸入。可見部分相同時，同一確定規則應選同一位置。",
       "Check the original length and the first and last starts. Make two inputs differing only inside a mask. With identical visible data a deterministic rule should select the same position."
@@ -397,7 +397,7 @@
       "Complete report(groups) for nonempty groups of matched order times [old, new] in whole minutes. Return [wins, ties, losses, mean gain with equal group weights]. Add an assertion to check the total case count."
     ],
     "starter": "def report(groups):\n    # 設全體計數，逐組核對 · Set totals and check each group\n    return []\n\nsample = [[[8, 7], [4, 4], [3, 1]], [[2, 5]]]\nprint(report(sample))",
-    "tests": "assert report([[[8, 7], [4, 4], [3, 1]], [[2, 5]]]) == [2, 1, 1, -1]\nassert report([[[2, 2]]]) == [0, 1, 0, 0]\nassert report([[[5, 3]], [[3, 2]]]) == [2, 0, 0, 1.5]",
+    "tests": "assert report([[[8, 7], [4, 4], [3, 1]], [[2, 5]]]) == [2, 1, 1, -1], \"兩組平均為 1 和 −3，各佔一半。 · Group means are 1 and −3. Give each half the weight.\"\nassert report([[[2, 2]]]) == [0, 1, 0, 0], \"原用時等於新用時，要算和。 · Equal times count as a tie.\"\nassert report([[[5, 3]], [[3, 2]]]) == [2, 0, 0, 1.5], \"計算改善量時用原用時減新用時。 · Subtract new time from old to find the gain.\"\nassert report([[[8, 7], [4, 4], [3, 1]], [[2, 5], [2, 5]]]) == [2, 1, 2, -1], \"將第二組重複一次，負數增加，組平均不變。 · Duplicating the second group’s rows changes losses but preserves its mean.\"\nassert report([[[1, 3]], [[3, 3]], [[7, 2]]]) == [1, 1, 1, 1], \"三組各佔三分之一。 · Give each of the three groups one third.\"",
     "check": [
       "把某一組所有案例重複一次。該組平均及各組等重平均應不變，但個別勝和負次數可能改變。",
       "Duplicate every case within one group. Its mean and the equal-group mean should stay fixed while win, tie or loss counts may change."

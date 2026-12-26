@@ -13,20 +13,46 @@ const {t}=Astro.props
   <p>兩份草稿分開儲存。切換前先確認已儲存，或下載備份。<small lang="en">The two drafts are saved separately. Check the save status or download a backup before switching.</small></p>
  </>}
  <Duo v={t.practice}/>
+ {t.id==='P1'&&<div class="ring-intro">
+  <b>先試一個環 · Start with one ring</b>
+  <Duo v={['預計一個環連接頭會用多少厘米？先寫估計，再在下面找出 # loop =。刪去整行，從行首寫 loop = 和你的算式，按「核對一個環」。','Estimate the length for one ring including its join. Record it, then replace the entire # loop = line below. Start at the left margin with loop = and your expression. Press “Check one ring”.']}/>
+ </div>}
  <label>先寫預期和手算過程 · Prediction and hand check<textarea rows="4" data-field="work"></textarea></label>
  {t.code!==undefined&&<>
+  {t.id==='P1'&&<>
+   <details>
+    <summary>第一行怎樣從註解變成指令？ · Turn a comment into a calculation</summary>
+    <Duo v={['# 讓 Python 跳過該行。直徑是半徑的兩倍，圓周是直徑乘圓周率。試把下面這一行寫進程式。接頭只加一次。','Python skips a line starting with #. Double the radius for the diameter. Multiply it by π for the circumference. Try the line below. Add the join once.']}/>
+    <pre><code>loop = 2 * math.pi * radius + join</code></pre>
+   </details>
+   <details>
+    <summary>算到一個環後，怎樣處理餘長？ · Find the leftover length</summary>
+    <Duo v={['先用 ribbon 除以 loop，再用 math.floor 取整環數 count。用總長減去 count 個環的用量，把差存入 left。最後用 print(count, left) 顯示兩個值。','Divide ribbon by loop. Use math.floor to get the whole count. Subtract the length of count rings from ribbon and store the remainder in left. Finish with print(count, left).']}/>
+   </details>
+  </>}
+  {t.id==='P4'&&<details>
+   <summary>兩行只差一個字，為何結果不同？ · One digit changes what counts</summary>
+   <pre><code>{'B,2,1 3\nB,3,1 3'}</code></pre>
+   <Duo v={['第一行報稱有兩筆，實際有兩筆，平均是 2。第二行報稱有三筆，但只有兩筆，要略過該行。例子用 assert 在錯誤時停下。練習要求繼續讀下一行，試用 if 和 continue。','The first row declares two values and has two. Its mean is 2. The second declares three but has two. Skip it. The example stops at a failed assert. Here you need to keep reading, so try if and continue.']}/>
+  </details>}
   <label>在瀏覽器寫 Python · Python in this browser<textarea data-field="code" lang="en" rows={t.id==='project'?16:10} spellcheck="false" autocapitalize="off">{t.starter}</textarea></label>
   {t.id==='project'&&<>
    <label><input type="checkbox" data-field="load"/> 載入觀測，程式中用 OBS 讀取 · Load observations as OBS</label>
    <small>OBS 是 CSV 字串。先試 print(OBS.splitlines()[0])。下載程式時會附所選資料。<span lang="en">OBS is CSV text. Try printing its header. A downloaded script includes the data if selected.</span></small>
   </>}
   <div class="actions">
+   {t.id==='P1'&&<button id="iq-loop">核對一個環 · Check one ring</button>}
    <button id="iq-run" class="btn">執行 · Run</button>
    {t.tests&&<button id="iq-test">核對練習 · Test my code</button>}
    <button id="iq-stop" disabled>停止 · Stop</button>
    <button id="iq-python">下載 · Python ↓</button>
   </div>
   <pre id="iq-output" role="status" aria-live="polite">準備好後按執行。 · Ready when you are.</pre>
+  {t.id==='P1'&&<div class="ring-transfer">
+   <b>換一個長度 · Try a new length</b>
+   <Duo v={['完成 52 cm 後，先估計 20 cm 可做幾個環，在下方記下預測。按鈕只改執行用的副本，草稿仍保留 52 cm。用整環用量加餘長驗算。','After testing 52 cm, predict the number of rings for 20 cm and record it below. The button changes only a copy. Your draft keeps 52 cm. Check the total length used plus the remainder.']}/>
+   <button id="iq-transfer">用副本試 20 cm · Test a 20 cm copy</button>
+  </div>}
   {t.id==='project'&&<>
    <button id="iq-log" disabled>下載輸出 · Save output (.txt) ↓</button>
    <small>長輸出只預覽首尾。上限為四百萬個字元。轉頁前請下載輸出，超限時請分批執行。
@@ -44,6 +70,12 @@ const {t}=Astro.props
  <small>同一瀏覽器每課或每個專題欄位保留一份。另開題目前先下載，紀錄包含私人草稿。<span lang="en">One local record per lesson or project slot. Download before starting another topic. Records include private notes.</span></small>
  <a href={inquiryLink()+'#sources'}>題目、數據及文獻 · Briefs, data and readings ↗</a>
 </section>
+<style>
+ .ring-intro,.ring-transfer{border-left:3px solid var(--second);padding:.15rem 0 .15rem .9rem;margin:1.1rem 0}
+ .ring-intro b,.ring-transfer b{color:var(--second)}
+ #iq-transfer{font-weight:600;color:var(--second);text-decoration:underline;text-underline-offset:.2em}
+ #iq-loop{font-weight:650;color:var(--second)}
+</style>
 <script>
  import '../lib/inquiry-studio.js'
 </script>

@@ -1,0 +1,56 @@
+未見過的賽題　／　Unseen contest problem
+題名與版本　Problem and version ______________________________
+題面與附件出處　Prompt and attachment sources ______________________________
+先獨自完成第一部分，不看示範。留一份初稿。請勿輸入個人資料。
+Try part 1 alone with the prompt and attachments. Save a copy. Omit personal data.
+
+1　我的初稿　／　My first attempt
+誰要作甚麼決定？哪些條件不能改？　Who decides what? What cannot change?
+
+哪句原文支持這個目標？　Where does the prompt specify this objective?
+
+逐小問寫出需要交的成果。　List the requested outputs for each part.
+
+我選用甚麼量、單位和比較方向？為甚麼？　What measure, units and direction will I use? Why?
+
+原表哪幾行可用？哪些要排除？　Which source rows will I use or exclude? Why?
+
+哪些數是題目提供、自己算出或另作假設？　Separate given data, derived quantities and assumptions.
+
+我的算法及一行可手算的例子　My method and one worked row
+
+給決策者的英文建議和適用範圍　Recommendation in English and its limits
+
+2　保留初稿才開始核對　／　Review after saving part 1
+改用另一個合理指標，結論相同嗎？　Compare with a second defensible measure.
+
+用相同輸入比較兩個方案。逐一寫出每一步如何影響下一步和結果。
+Use identical inputs for both plans. Trace each step to the next and to the outcome.
+
+用極端數值或總量守恆查錯。　Test an extreme input or a conserved total.
+
+一次只改一項假設。改到哪裏會轉變決定？　Vary one assumption. Where does the decision change?
+
+甚麼觀察可以推翻我的假設？　What observation could disprove my assumption?
+
+第一個要修改的地方及理由　First revision and reason
+
+3　交件前逐行填表　／　Submission check
+按該屆題本及規則抄下要求，可自行加行。　Use the actual prompt and rules. Add rows as needed.
+題號  |  要求  |  資料來源或運算  |  圖表或附件  |  最終檔頁碼  |  尚欠
+Part  |  Task  |  Source or calculation  |  Figure or file  |  Final page  |  Gap
+______|________|_________________________|__________________|______________|________
+______|________|_________________________|__________________|______________|________
+______|________|_________________________|__________________|______________|________
+______|________|_________________________|__________________|______________|________
+
+交件語言、頁數算法、字體、檔案、匿名、引用、工具使用與申報要求
+Language, page counting, type size, file rules, anonymity, citations, tools and disclosures
+
+已打開匯出檔逐頁查過圖號、標示、單位、來源及正文引用？　Checked figures, labels, units, sources and references in the exported file?
+
+交接只給題設、輸入、版本及步驟，讓接手人獨立報數。　Give the reviewer the prompt, inputs, version and steps. Withhold the answer.
+自測／待同伴覆核／已由同伴重算　Self-check / peer check pending / peer rerun
+重算值、第一個分歧、改動及受影響頁碼　Rerun result, first disagreement, revision and affected pages
+
+下次換題，我會獨立保留哪一個步驟？　Which step will I repeat independently next time?

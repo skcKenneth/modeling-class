@@ -1,5 +1,6 @@
 ---
 import Shell from '../../../components/Shell.astro'
+import {url} from '../../../lib/course.mjs'
 import Duo from '../../../components/WritingPair.astro'
 import Practice from '../../../components/InquiryPractice.astro'
 import {route,inquiryLink} from '../../../lib/inquiry.mjs'
@@ -16,6 +17,7 @@ const {t,index}=Astro.props
  <h1>{t.title[0]}<small lang="en">{t.title[1]}</small></h1>
  <Duo v={t.goal}/>
  <div class="actions"><a href="#work">試做 · Practice ↓</a><a href={inquiryLink()+'#work'}>專題實驗室 · Project lab ↗</a></div>
+ <a href={url('core/start/#trail')}>↩ 初三自學路線 · First project</a>
  <div class="iq-grid">
  <div>
  <ol>{t.steps.map(s=><li><Duo v={s}/></li>)}</ol>

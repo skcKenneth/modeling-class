@@ -1,0 +1,75 @@
+---
+import Chart from './WritingChart.astro'
+import {dataset} from '../lib/writing.mjs'
+const {solo}=Astro.props
+---
+<section id="wr-figures" aria-labelledby="wr-figure-title">
+ <h3 id="wr-figure-title">圖表與正文<small lang="en">Figures in the manuscript</small></h3>
+ {!solo&&<details id="wr-worked">
+  <summary>15.1　一頁圖文稿與重算示範 · One-page example and review</summary>
+  <p>想試盲算，先在<a href="#wr-rerun">交接練習</a>下載天象館題目。核對後，在空白編輯器按下方按鈕，查看預覽並下載圖文離線版。<small lang="en">For a blind attempt, first get the planetarium task in the handoff panel. After checking, try the button in an empty editor and save the offline page.</small></p>
+  <button type="button" id="wr-example"
+   data-rows={'Pay, 72\nMove, 84'} data-x="Policy" data-y="Net score (points)"
+   data-text={'# A full house at the planetarium\n\nWith 12 tickets sold and no absences, two people cannot sit. Paying both leaves 12 × 9 − 2 × 18 = 72 points. Moving one to the next show leaves 12 × 9 − 6 − 18 = 84 points. Figure 1 shows the 12-point gain.\n\nThis gain requires one available seat at a later show. The comparison covers one attendance scenario. A sales recommendation still needs the other scenarios and their probabilities.'}
+   data-legend="Net score in points with 12 arrivals and 10 seats. Pay compensates both extra visitors. Move rebooks one."
+   data-origin="Foundations 15.1, planetarium.csv, base row with absent = 0. Scores calculated above.">在空白稿試做此頁 · Load in an empty editor</button>
+  <output role="status" id="wr-example-status"></output>
+  <a href={dataset('C')} download>核對輸入 · Check inputs (CSV) ↓</a>
+  <p>示範自測紀錄（另存）　假設初稿把兩人都改期，得 96 分。依次核對到場、入座、改期、退補。首兩欄都是 12、10，第三欄應為 1，餘下 1 人退補。重算得 84，須修正圖、正文及摘要，再請隊友覆核。<small lang="en">Example private self-check. A draft rebooked both visitors and scored 96. Arrivals and seating agree at 12 and 10. The first difference is rebooking, capped at one. Compensate the other visitor. Revise the figure, text and summary to reflect 84. Peer review is pending.</small></p>
+ </details>}
+ <div class="wr-tip">
+  <b>先試一頁 · Make a trial page</b>
+  <p>在正文用一段英文交代兩個數值的差別，寫出 Figure 1。用下方畫圖工具輸入兩行，例如 East, 14 和 West, 18。橫軸用 Desk，縱軸用 Books shelved (books)。這是練習數據。<small lang="en">Write a comparison in a paragraph and mention Figure 1. Try two rows of practice data, East, 14 and West, 18. Set the axes to Desk and Books shelved (books).</small></p>
+  <p>按「畫圖」，再按「加入圖表」。寫圖說及出處後，檢查預覽。圖會跟在首次提及它的段落下方。繼續寫下一段便可加入 Figure 2。<small lang="en">Draw, then choose “Insert chart”. Add a caption and source. Each figure follows its first mention in a paragraph. Use Figure 2 for your next figure.</small></p>
+ </div>
+ <Chart id="C"/>
+ <div class="wr-links">
+  <button type="button" id="wr-insert-chart">加入圖表 · Insert chart</button>
+  <label>或選本機圖檔 · Or choose PNG / JPEG<input id="wr-picture" type="file" accept="image/png,image/jpeg"/></label>
+ </div>
+ <small>每次加入的是圖表副本，重畫後請更新舊圖。圖像留在本機。每張原圖最多 8 MB，長邊會縮至最多 2,000 像素。請用自製或已獲准的圖片。<span lang="en">Figures are snapshots. Replace a figure after redrawing. Images stay local. Use your own or permitted images up to 8 MB, resized to at most 2,000 px per side.</span></small>
+ <output id="wr-image-status" role="status"></output>
+ <div id="wr-image-list"></div>
+ <template id="wr-image-card">
+  <fieldset>
+   <legend></legend>
+   <div class="wp-grid">
+    <img alt="" />
+    <div>
+     <label>英文圖說，含條件與單位 · Caption, conditions and units<textarea rows="2" lang="en" data-caption maxlength="900"></textarea></label>
+     <label>資料來源、版本及行號 · Source, version and rows<input type="text" lang="en" data-source maxlength="450"/></label>
+     <div class="wr-links">
+      <button type="button" data-replace>換成上方圖表 · Replace with chart</button>
+      <label>替換圖檔 · Replace image<input type="file" data-replace-file accept="image/png,image/jpeg"/></label>
+      <button type="button" data-remove>移除末圖 · Remove last figure</button>
+     </div>
+    </div>
+   </div>
+  </fieldset>
+ </template>
+ <output id="wr-figure-status" aria-live="polite"></output>
+ <div class="wr-links">
+  <button type="button" id="wr-backup-paper">可編輯圖文稿 · Save editable JSON</button>
+  <label>在空白編輯器重開 · Reopen in an empty editor<input type="file" id="wr-open-paper" accept=".json,application/json"/></label>
+ </div>
+ <small>圖文稿包含正文、已加入的圖片、圖說和來源，沒有收錄分章草稿、畫圖輸入或重算紀錄。請另存原始數據。<span lang="en">The editable file holds only the manuscript, inserted images, captions and sources. Save raw chart data separately. Section drafts and rerun notes stay out.</span></small>
+ <output id="wr-file-status" role="status"></output>
+</section>
+<style is:global>
+ #wr-figures,#wr-rerun{margin:1.8rem 0 1rem;border-top:1px solid var(--rule);padding-top:.8rem}
+ #wr-figures fieldset,#wr-rerun fieldset{min-width:0;margin:1rem 0;padding:1rem;border:1px solid var(--rule)}
+ #wr-figures legend,#wr-rerun legend{padding:0 .45rem;font-weight:650;color:var(--ink)}
+ #wr-figures :is(label,button),#wr-rerun :is(label,button){min-width:0;overflow-wrap:anywhere}
+ #wr-figures input[type=file],#wr-rerun input[type=file]{display:block;max-width:100%;width:100%;font-size:.92rem}
+ #wr-figures output,#wr-rerun output{display:block;font-weight:600;color:var(--second);white-space:pre-line;overflow-wrap:anywhere;margin:.75rem 0}
+ #wr-figures output[data-problem],#wr-rerun output[data-problem]{color:#8a2435}
+ .wp-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(16rem,100%),1fr));gap:.85rem;align-items:start}
+ .wp-grid>*{min-width:0}
+ .wp-grid img{width:100%;max-height:18rem;object-fit:contain}
+ #wr-figures label+label,#wr-rerun label+label{margin-top:.65rem}
+ .wr-paper-figure{break-inside:avoid;margin:1.4em auto;color:#1c2d39}
+ .wr-paper-figure img{display:block;width:auto;max-width:100%;max-height:115mm;margin:auto;object-fit:contain}
+ .wr-paper-figure figcaption{margin:.5em 0;font:1rem/1.45 Georgia,serif;overflow-wrap:anywhere}
+ .wr-paper-figure cite{display:block;font-style:normal}
+ @media print{body.wr-printing #wr-printed p,body.wr-printing #wr-printed figcaption{font-size:12pt}}
+</style>

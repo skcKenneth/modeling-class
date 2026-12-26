@@ -11,6 +11,7 @@
     "test:inquiry": "node scripts/writing/inquiry-browser.mjs",
     "test:electives": "node scripts/elective-browser.mjs",
     "test:notes": "node scripts/notes-reader-test.mjs",
+    "test:self-study": "node scripts/python-feedback-test.mjs && node scripts/junior-browser.mjs && node scripts/transfer-check.mjs && node scripts/writing/paper-tools.mjs",
     "preview": "astro preview"
   },
   "engines": {

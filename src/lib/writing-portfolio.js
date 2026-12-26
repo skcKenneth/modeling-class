@@ -1,4 +1,5 @@
 // Explicit local opt-in. Never copy draft text or feedback into a download.
+import {mountPaperTools} from './writing-paper-tools.js'
 const $=id=>document.getElementById('wr-'+id)
 const area=document.getElementById('portfolio')
 if(area){
@@ -127,6 +128,7 @@ $('collect').onclick=()=>{
 }
 const article=$('article'), message=$('writing-status')
 let unsaved=false
+const tools=$('figures')&&mountPaperTools($,draw,dirty=>{unsaved=dirty})
 function draw(){
   const text=article.value.trim()
   $('print').disabled=$('manuscript').disabled=!text
@@ -140,11 +142,12 @@ function draw(){
     node.textContent=type==='pre'?piece.replace(/^```[^\n]*\n|\n```$/g,''):piece.replace(/^#{1,2} +/,'')
     $('reading').append(node)
   }
+  tools?.illustrate()
 }
-article.oninput=()=>{unsaved=!!article.value;draw()}
+article.oninput=()=>{unsaved=!!article.value||!!tools?.hasImages();draw()}
 $('compose').onclick=()=>{
   $('paper-editor').open=true
-  if(article.value.trim()){
+  if(article.value.trim()||tools?.hasImages()){
     message.textContent='請先下載並清空現有全文。 · Save and clear this manuscript first.'
   }else{
     const parts=[]
@@ -163,7 +166,7 @@ $('manuscript').onclick=()=>{
   a.href=URL.createObjectURL(new Blob([article.value],{type:'text/markdown;charset=utf-8'}))
   a.download=area.dataset.track+'-manuscript.md'
   a.click()
-  unsaved=false
+  if(!tools?.hasImages())unsaved=false
   setTimeout(()=>URL.revokeObjectURL(a.href),20000)
 }
 $('print').onclick=()=>{
