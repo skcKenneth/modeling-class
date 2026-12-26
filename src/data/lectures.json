@@ -523,8 +523,8 @@
       "Demand changes to $112-2P$ while supply stays fixed. Find the new price and quantity, then decide whether p=0.5 gives convergence."
     ],
     "hint": [
-      "先求交點，再檢查每次相對新均衡的偏差倍數。",
-      "Find the crossing, then examine the multiplier of deviation from the new equilibrium."
+      "先用新需求減原供應，改寫程式最後一行的超額需求式，再改 p。求交點，檢查每次相對新均衡的偏差倍數。",
+      "Subtract the original supply from the new demand. Update excess demand on the last line before changing p. Find the crossing and check the error multiplier."
     ]
   }
 ]

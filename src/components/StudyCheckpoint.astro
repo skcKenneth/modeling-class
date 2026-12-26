@@ -1,0 +1,31 @@
+---
+import {url} from '../lib/course.mjs'
+---
+<section id="checkpoint" class="study">
+ <div class="sp-title"><h2>收起提示，換你作決定<small lang="en">Decide on your own</small></h2>
+ <a href={url('transfer/path/essentials.pdf')}>選冊第 4 頁 · Collection p. 4 ↓</a></div>
+ <div class="sp-test">
+  <div>
+   <p>學校要印場刊。兩台機器在不同日子各跑一天。校長說 B 較好。先寫一個支持和一個反對的理由，再用數字檢查。<small lang="en">Two printers ran on different days for a school programme. The principal prefers B. Give a reason for and against, then check with numbers.</small></p>
+   <table><caption>教學模擬資料 · Simulated data</caption><thead><tr><th>機器 · Printer</th><th>訂單 · Orders</th><th>交付 · Delivered</th></tr></thead>
+   <tbody><tr><th>A</th><td>40</td><td>36</td></tr><tr><th>B</th><td>60</td><td>48</td></tr></tbody></table>
+   <label>我的初稿，附單位和理由<small lang="en">First decision, with units and reasons</small><textarea rows="3" data-jr="print-plan" maxlength="1200"></textarea></label>
+   <button type="button" id="sp-begin">保留初稿，再換條件 · Keep and retry →</button>
+   <output id="sp-state" role="status"></output>
+   <div id="sp-edit" hidden><small>初稿及修訂只存於本機。要重做，請先下載原紀錄。<span lang="en">Saved on this device only. Download your notes before editing the original.</span></small>
+    <div class="jr-tools"><button type="button" data-log>先下載 · Download</button><button type="button" id="sp-unlock">解鎖初稿 · Unlock draft</button></div>
+   </div>
+  </div>
+  <div id="sp-retry" hidden>
+   <p>校方更正了 B 的訂單數，應為 50 份。交付數不變。若目標是交付比例最高，你會否改選？<small lang="en">B actually received 50 orders. Deliveries stay the same. Would your choice for the highest fulfilment rate change?</small></p>
+   <div class="sp-values">{[['a','原 A','Original A'],['b','原 B','Original B'],['new','更正 B','Revised B']].map(([key,z,e])=>
+    <label>{z} %<small lang="en">{e} %</small><input data-jr={'print-'+key} inputmode="decimal" maxlength="12" /></label>)}</div>
+   <div class="jr-tools"><button type="button" id="sp-verify">核對百分比 · Check rates</button><a href="#share">回到借書題 · Review</a></div>
+   <output role="status" id="sp-result"></output>
+   <label>用一句英文修訂建議。還要固定哪個條件，才可公平比較機器？<small lang="en">Revise the advice in English. What else should be held constant for a fair test?</small><textarea rows="3" data-jr="print-revision" maxlength="1200"></textarea></label>
+   <div class="jr-tools"><button type="button" data-log>保存初稿和修訂 · Save notes</button><a href={url('writing/?evidence=pair#evidence')}>帶兩行算式試寫 · Compare my results →</a></div>
+   <small>只核對數字，理由留給同伴或自己覆核。 · Only the rates are checked. Review the reasons separately.</small>
+  </div>
+  <div id="sp-closed"><b>先自己做 · Start alone</b><p>核對前只用原表。先圈出「較好」是指甚麼，再看資料能支持到哪一步。<small lang="en">Use only the original table first. Say what “better” means and how far the data support your claim.</small></p></div>
+ </div>
+</section>

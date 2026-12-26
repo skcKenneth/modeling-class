@@ -210,8 +210,8 @@
       "Add one slot in each of two distinct minutes. Compare all pairs on total and peak."
     ],
     "hint": [
-      "四選二共有六組。",
-      "There are six pairs."
+      "四選二共有六組。示例把兩個名額加在同一分鐘。練習要改分配規則，每到選中的兩分鐘之一，只多服務一人。",
+      "There are six pairs. The example adds two slots in one minute. Change the rule to serve just one extra person in each selected minute."
     ]
   },
   {

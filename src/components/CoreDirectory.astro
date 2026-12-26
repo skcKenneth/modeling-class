@@ -13,19 +13,21 @@ import '../styles/foundation.css'
  <div class="actions">{available[0]&&<a href={unitPath(available[0].id)} class="btn">開始 1.1 · Start →</a>}
  <a href={url('core/inquiry/')}>準備寫論文？先做實作 · Guided practice →</a></div>
  <a id="last-core" hidden></a>
- <p>只有初中數學基礎？先試六步自學路線，遇到新方法再回來選課。
- <small lang="en">New to modeling? Start with six steps and come back for the methods you need.</small></p>
- <div class="actions"><a href={url('core/start/')}>初三自學路線 · First project →</a><a href={url('core/transfer/')}>換一道新題 · New challenges →</a><a href={url('core/contest/')}>完整賽題 · Contest workshop →</a></div>
- <p><a href={url('core/team/')}>三人建模工作室 · Team workshop →</a>　<a href={url('core/team/#atlas')}>世界時鐘 · World clocks →</a></p>
- <p><a href={url('core/calendar/')}>排程、臨時改期和延誤比較 · Calendar lab →</a></p>
- <div class="actions"><a href="#resources">教材下載 · Downloads ↓</a><a href="#archive">原有八課與舊稿 · Previous lessons ↓</a></div>
+ <div class="actions"><a href={url('core/start/#path')}>按需要選起點 · Choose a task →</a><a href={url('library/#packs')}>學生分冊 · Workbooks →</a></div>
+ <details><summary>已有題目 · Work on your project</summary>
+  <div class="actions"><a href={url('core/transfer/')}>試新題 · New challenges →</a><a href={url('core/contest/')}>完整賽題 · Contest workshop →</a></div>
+  <div class="actions"><a href={url('core/team/')}>三人合作 · Teams →</a><a href={url('core/team/#atlas')}>世界時鐘 · World clocks →</a><a href={url('core/calendar/')}>排程改期 · Calendar lab →</a></div>
+ </details>
+ <div class="actions"><a href="#resources">全部下載 · Downloads ↓</a><a href="#archive">原有八課與舊稿 · Previous lessons ↓</a></div>
  </div>
  <nav aria-label="四階段 Four stages" class="stage-chart">
  {stages.map(([z,en],i)=><a href={'#stage-'+(i+1)} style={palette(chapters.find(c=>c.stage===i+1).id-1)}>
  <b>{'ABCD'[i]}</b><span>{z}<small lang="en">{en}</small></span><span aria-hidden="true">↓</span></a>)}
  </nav>
 </div>
-<div class="filters"><label class="search">⌕ <input type="search" id="unit-filter" aria-label="搜尋課程 Search units" placeholder="課名、主題或節號 · Search units"/></label>
+<p>已有任務？搜尋情境或方法，例如「水缸」、「排程」或「殘差」。每課開首可重溫先備例題，或直接試做綜合題。
+<small lang="en">Search for a setting or method such as tank, scheduling or residuals. Each lesson lets you review earlier examples or try the challenge directly.</small></p>
+<div class="filters"><label class="search">⌕ <input type="search" id="unit-filter" aria-label="搜尋課程 Search units" placeholder="情境、方法或節號 · Search units"/></label>
 <a href={url('core/books/')}>按原書找課 · Book index ({refs.length}) ↗</a>
 <a href={url('core/practice/')}>改編題 · Practice ({chaptersOnly.length}) ↗</a>
 <a href={url('writing/')}>論文寫作 · Writing →</a></div>
@@ -37,7 +39,7 @@ import '../styles/foundation.css'
  <h3><b>{String(ch.id).padStart(2,'0')}</b>{ch.title[0]}<small lang="en">{ch.title[1]}</small></h3>
  <div>{ch.units.map(u=>{
  const info=byUnit[u.id],links=legacyItems(u.id)
- const find=[...ch.title,u.id,...u.title,...(info?.title||[]),...refs.filter(r=>r.unit===u.id).flatMap(r=>[r.book+r.section,...r.title])].join(' ')
+ const find=[...ch.title,u.id,...u.title,...(info?[...info.title,...info.lead,...info.concepts.flatMap(c=>c.name),...info.capstone.prompt]:[]),...refs.filter(r=>r.unit===u.id).flatMap(r=>[r.book+r.section,...r.title])].join(' ')
  return <div data-unit-search={find} id={'unit-'+u.id} class="unit-row">
  {info?<a href={unitPath(u.id)} class="unit-link"><b>{u.id}</b><span>{info.title[0]}<small lang="en">{info.title[1]}</small></span><span>→</span></a>:
  <div class="unit-link pending"><b>{u.id}</b><span>{u.title[0]}<small lang="en">{u.title[1]}</small></span><small>編寫中<br/>In progress</small></div>}

@@ -1,0 +1,71 @@
+.study{--pine:#195652;--wine:#74203a;scroll-margin-top:1rem}
+.study a:not(.btn){color:var(--pine);text-decoration:underline;text-underline-offset:3px}
+.sp-title,.sp-foot,.sp-pickup{display:flex;align-items:center;justify-content:space-between;gap:.9rem;flex-wrap:wrap}
+.study .sp-title{margin:.75rem 0 1.25rem}
+.study h2{margin:0}
+.study h2 small{margin:.25rem 0 0;display:block}
+.sp-title>a,.sp-foot a{font-size:.92rem}
+.sp-fork{display:grid;grid-template-columns:minmax(0, .83fr) minmax(0,1.4fr);border-block:1px solid var(--line)}
+.sp-fork nav{display:grid;grid-template-columns:minmax(0,1fr);align-items:stretch}
+.study .sp-fork nav a{display:flex;align-items:center;justify-content:space-between;padding:.75rem 1rem;gap:.7rem;text-decoration:none;line-height:1.35;border-left:4px solid transparent}
+.sp-fork nav a+a{border-top:1px solid var(--line)}
+.sp-fork nav small{font-size:.83rem}
+.sp-fork nav a:hover{background:#eeeae1}
+.sp-fork nav a[aria-current]{background:#e5efe9;border-left-color:var(--pine);font-weight:bold}
+.sp-fork nav a[aria-current] small{color:var(--pine)}
+.sp-fork nav a:focus-visible{outline-offset:-3px}
+.sp-page{display:grid;align-content:center;background:white}
+.sp-page article{scroll-margin-top:1rem;padding:clamp(1rem,3vw,2rem);border-left:1px solid var(--line)}
+.sp-page article:focus{outline-offset:-3px}
+.sp-page h3{margin:.5rem 0 1rem;font-size:1.6rem}
+.sp-page .eyebrow{color:var(--wine)}
+.sp-page p{margin:.5rem 0}
+.sp-evidence{border-left:3px solid var(--pine);margin:1rem 0 1.25rem;padding-left:1rem;font-size:.95rem}
+.sp-evidence b{color:var(--pine)}
+.study .sp-foot{justify-content:flex-start;margin-top:1rem;gap:.7rem 1.75rem}
+.study .jr-tools{margin:.5rem 0;font-size:.93rem}
+.jr-head .jr-tools{margin:.9rem 0}.jr-path li{scroll-margin-top:1.5rem}
+.jr-path li:target{background:#f1f4ed}
+.sp-test{display:grid;grid-template-columns:1fr 1fr;align-items:start;gap:2rem}
+.sp-test>div{min-width:0}
+.sp-test p:first-child{margin-top:0}
+.sp-test label,.sp-test textarea,.sp-test output{display:block}
+.sp-test table{border-collapse:collapse;width:100%;margin-bottom:1rem;font-size:.9rem}
+.sp-test caption{text-align:left;font-size:.84rem;color:var(--sub)}
+.sp-test th,.sp-test td{padding:.36rem;text-align:left;border-bottom:1px solid var(--line)}
+.sp-test thead,.sp-pickup{background:#e8f0ed}
+.sp-test textarea,.sp-values input{border:1px solid #7f938f;background:white;color:#193432;padding:.5rem;width:100%;margin:.45rem 0}
+.sp-values,.sp-versions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.9rem}
+.sp-values input[aria-invalid=true]{border:2px solid var(--wine)}
+.sp-test output:not(:empty){font-size:.95rem;color:var(--pine);margin:.8rem 0}
+#sp-closed,#sp-retry{background:#f2eee6;padding:1.3rem;border-left:3px solid var(--wine)}
+.sp-shelf{margin:2rem 0 3rem;padding-top:1.2rem;border-top:1px solid var(--line)}
+.sp-pickup{padding:1.3rem 1.45rem;margin-bottom:1.3rem}
+.sp-pickup>div:first-child{flex:1 1 30rem}
+.sp-pickup>div:last-child{display:grid;gap:.55rem}
+.sp-pickup p,.sp-versions p{margin:.4rem 0 0;font-size:.95rem}
+.sp-headings,.sp-row{display:grid;grid-template-columns:1.25fr .65fr 1fr 1fr;gap:.85rem;align-items:start;padding:.9rem 0;border-bottom:1px solid var(--line)}
+.sp-row details{margin:0;font-size:.9rem}
+.sp-row small{font-size:.85rem}
+.sp-row details a{display:block;margin:.45rem 0}
+.sp-headings{font-size:.85rem;color:var(--sub)}
+.sp-number{color:var(--wine);font:italic 1.3rem Georgia,serif}.sp-number small{display:none}
+.sp-versions{gap:1.65rem}
+.sp-versions>div{border-top:2px solid var(--pine);padding:.8rem 0}
+.sp-versions a{display:block;margin-top:.65rem;font-weight:600}
+.sp-versions details{margin:.55rem 0 0;font-size:.92rem}
+.sp-versions summary{cursor:pointer}
+@media(max-width:750px){
+ .sp-test,.sp-fork,.sp-versions{grid-template-columns:minmax(0,1fr);gap:.8rem}
+ .sp-fork nav{grid-template-columns:repeat(2,minmax(0,1fr));font-size:.92rem}
+ .study .sp-fork nav a{padding:.55rem .55rem;gap:.25rem;border-bottom:1px solid var(--line);border-top:0}
+ .sp-fork nav small{font-size:.78rem}
+ .sp-page article{border:0}
+ .sp-headings{display:none}
+ .sp-row{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);font-size:.92rem}
+ .sp-number small{display:inline;font:normal .82rem Arial;margin-right:.3rem}
+ .sp-pickup,#sp-retry{padding:.95rem}
+ .sp-values{gap:.4rem}.sp-values label{font-size:.87rem}
+ .sp-test table{font-size:.8rem}
+}
+@media print{.sp-fork nav,.sp-foot{display:none}.sp-fork{display:block}}

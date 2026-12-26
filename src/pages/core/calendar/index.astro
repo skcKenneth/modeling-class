@@ -1,24 +1,20 @@
 ---
 import Shell from '../../../components/Shell.astro'
+import CalendarSteps from '../../../components/CalendarSteps.astro'
 import {url} from '../../../lib/course.mjs'
 import '../../../styles/contest.css'
 import '../../../styles/calendar-lab.css'
 const jobs='A 2 T - 0\nB 1 T+P - 0\nC 1 T A+B 0'
 const days='T *\nP 2 4 6'
-const hand=`for a in range(1, 4):
-    for b in [2, 4, 6]:
-        if b > 4 or b in [a, a + 1]:
-            continue
-        print(a, b)`
 const nav=[['hand','紙上試排','By hand'],['lab','核對原表','Baseline'],['repair','收到消息','Repair'],['risk','找遺漏','Compare'],['write','交給隊友','Report']]
 ---
 <Shell title="排程實驗室 · Calendar lab">
 <div class="ct cal">
- <div class="crumb"><a href={url('core/team/')}>← 三人工作室 · Team workshop</a><span>9.3　/　9.5</span></div>
+ <div class="crumb"><a href={url('core/team/')}>← 三人工作室 · Team workshop</a><a href={url('core/start/#path')}>自學路線 · Self-study path</a><span>9.3　/　9.5</span></div>
  <div class="ct-head">
   <div><h1>同一天停工，<br/>為何有時不遲交？<small lang="en">Will a one-day closure delay delivery?</small></h1>
   <p>學生會印製展板。全組 T 製作底板 A 要連續兩天，印圖 B 要一天，另需印機 P。兩件做好，下一天起可用一天裝嵌 C。每件工作都要全組到齊。<small lang="en">Team T needs two consecutive days for board A and one day with printer P for graphic B. Assembly C takes one day after both jobs. Every job needs the whole team.</small></p>
-  <div class="cal-links"><a href="#hand">先拿紙試排 · Try on paper →</a><a href={url('transfer/calendar-workbook.pdf')}>雙語練習冊 · Workbook ↓</a></div></div>
+  <div class="cal-links"><a href="#hand">先拿紙試排 · Try on paper →</a><a href={url('transfer/calendar-student.pdf')}>雙語練習冊學生版（無答案） · Student workbook without answers ↓</a><a href={url('transfer/calendar-workbook.pdf')}>雙語練習冊全冊（末頁含答案） · Full workbook with answers on the last page ↓</a></div></div>
   <div class="ct-question"><b>最早哪一天可交？ · Earliest finish?</b>
   <p>全組七天都在。印機只在第 2、4、6 天可用。下面是一張可行表。<small lang="en">The team is free all week. The printer is available on days 2, 4 and 6. Here is one plan.</small></p>
   <div class="cal-strip">{['A','A','·','B','C','·','·'].map((v,i)=><span class:list={{ink:v==='B',work:v!=='·'}}><small>D{i+1}</small>{v}</span>)}</div>
@@ -32,12 +28,11 @@ const nav=[['hand','紙上試排','By hand'],['lab','核對原表','Baseline'],[
   <tbody>{[1,2,3].map(a=><tr><th>D{a}</th>{[2,4,6].map(b=><td><button data-pair={a+','+b} aria-pressed="false">{a}, {b}</button></td>)}</tr>)}</tbody></table>
   <div class="ct-tools"><button data-calc id="cal-check">查一格 · Check one cell</button></div><div role="status" id="cal-hint" class="ct-result"></div></div>
   <div><p>長 d 天，最後一天為 a＋d−1。起點和終點合規仍要查中間每一天。限期改短後，要重查每一份可用日期。<small lang="en">For d days the last date is a + d − 1. Check every day in between too. A shorter deadline applies to every calendar.</small></p>
-  <details><summary>手算後才看 · From cells to loops</summary>
-  <p>剩 (1,4)、(2,4)、(3,2)。每個 a 試齊所有 b。遇到逾期或同日用人，continue 就跳過該格。<small lang="en">Only (1,4), (2,4) and (3,2) survive. For each a, try every b. Skip dates outside the window or already occupied.</small></p>
-  <pre>{hand}</pre>
-  <a href={url('core/unit/2.3/#lab')}>試改期限和迴圈 · Try the code →</a></details></div>
+  <p>先試左上角 (1, 2)。在紙上圈出 A 要用全組的兩天，再看 B 那天誰能印圖。這格要留還是劃掉？<small lang="en">Start at (1, 2). Circle both days when A needs the team. Who is free to print on B’s day? Keep the pair or cross it out?</small></p>
+  <div class="cal-links"><a href="#lab">不用寫程式，直接加 C · Add C without coding →</a><a href="#code">選做雙層迴圈 · Try nested loops ↓</a></div></div>
  </div>
  </section>
+ <CalendarSteps />
  <section id="lab" class="ct-section"><header><b>02</b><h2>加回裝嵌，三人用同一張表<small lang="en">Add assembly and agree on the inputs</small></h2></header>
  <p>七天內找最早完工日。先估有幾個最快排法，再按核對。每件工作必須連續，同一份資源同日只能供一件工作用。不同人手可並行。<small lang="en">Predict how many plans finish earliest within seven days. Jobs cannot split. Each resource serves one job per day. Separate teams can work in parallel.</small></p>
  <div id="cal-inputs">
@@ -99,7 +94,7 @@ const nav=[['hand','紙上試排','By hand'],['lab','核對原表','Baseline'],[
  <p lang="en">“The printer is safe.”</p><p>收到消息時間不明，亦沒有說試過甚麼。<small lang="en">When was the team warned? Which failures were tested?</small></p>
  <p lang="en">“We could still deliver on day 5 in all seven one-day printer tests with advance notice. Learning on day 3 about the day 4 closure moved delivery to day 7. We would confirm the booking before work starts.”</p>
  </details>
- <div class="ct-tools"><a href={url('core/unit/9.3/')}>整數排程 · Scheduling →</a><a href={url('core/unit/9.5/')}>改變條件 · Sensitivity →</a><a href={url('writing/solo/competition/?case=other#wr-paper-editor')}>合寫英文論文 · Write the paper →</a></div>
+ <div class="ct-tools"><a href={url('core/unit/9.3/')}>整數排程 · Scheduling →</a><a href={url('core/unit/9.5/')}>改變條件 · Sensitivity →</a><a href={url('writing/#evidence')}>用試算支持結論 · Support a claim with evidence →</a><a href={url('writing/solo/competition/?case=other#wr-paper-editor')}>合寫英文論文 · Write the paper →</a></div>
  </section>
 </div>
 </Shell>

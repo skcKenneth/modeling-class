@@ -1,0 +1,46 @@
+兩種增長模型的保留樣本比較 · Comparing two growth models on held-out observations
+
+打開同目錄的 comparison.csv。這 41 筆合成資料來自工坊預設實驗（種子 2026），每半天一筆。
+第 0 至 8 日（含第 8 日）的 17 筆用來校準。第 8.5 至 20 日的 24 筆留作評分。
+
+Open comparison.csv in this folder. The default workshop run (seed 2026) has 41 synthetic
+observations at half-day intervals. Fit only the 17 rows from day 0 through day 8 inclusive.
+Score both models on the remaining 24 rows, from day 8.5 through day 20.
+
+欄位 · Columns
+A  time_day             時間（天） · Time in days
+B  synthetic_truth      生成資料的無噪聲曲線 · Noise-free generating curve
+C  observation          評分用的帶噪聲觀測 · Noisy observation used for scoring
+D  calibration          1 校準、0 保留 · 1 for calibration, 0 for held-out
+E  prediction           預設學生模型（Logistic） · Default student model (logistic)
+F  baseline_prediction  工坊參照 Logistic · Workshop reference logistic fit
+G  logistic_prediction  與 F 相同，明示模型名稱 · Explicitly named copy of F
+H  exponential_prediction  另行擬合的指數模型 · Separately fitted exponential model
+
+原版 baseline.csv 保留 A 至 F 欄。預設執行時 E 與 F 相同，修改學生公式後可以不同。
+The archived baseline.csv has columns A to F. E and F agree for the default run and may
+differ if a learner edits the model. Use G and H for the two-model comparison.
+
+試算表驗算 · Spreadsheet check
+先確認 D18 = 1、D19 = 0，再在兩個空白儲存格輸入以下公式。請保留原來的行序及精度。
+Check D18 = 1 and D19 = 0. Keep the original row order and precision. In two empty cells enter
+
+Logistic      =SQRT(SUMXMY2(C19:C42,G19:G42)/COUNT(C19:C42))
+Exponential   =SQRT(SUMXMY2(C19:C42,H19:H42)/COUNT(C19:C42))
+
+兩個保留樣本 RMSE 應分別約為 12.679488 與 657.164449 個體。請用 C 欄觀測評分。
+Expected held-out RMSE values are about 12.679488 and 657.164449 individuals, respectively.
+Score against observations in C. At day 20 the exponential prediction exceeds 1,822
+individuals while the observation is about 118. Its squared error weighs heavily in RMSE.
+第 20 日的指數預測超過 1,822 個體，觀測約為 118。如此大的誤差平方會顯著拉高 RMSE。
+
+重建預測 · Reconstructing predictions
+兩個模型均固定初值為 5，使用校準觀測做非線性最小平方法擬合。下列參數只適用於預設資料。
+Both fits fix the initial value at 5 and use nonlinear least squares on the calibration
+observations. These fitted parameters apply only to the default data.
+
+G2  =101.64629958172789/(1+(101.64629958172789/5-1)*EXP(-0.36128253384367837*A2))
+H2  =5*EXP(0.29493728229188304*A2)
+
+複製公式至第 42 行。這次比較只說明這組合成資料在指定時段的預測表現。
+Fill down through row 42. This comparison is specific to this synthetic run and time window.

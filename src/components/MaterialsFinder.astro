@@ -1,0 +1,53 @@
+---
+import {url} from '../lib/course.mjs'
+import {sections,sectionCounts} from '../lib/materials.mjs'
+---
+<section id="catalogue" data-src={url('library/catalogue.json')} data-base={url('')}>
+ <h2>全站找教材<small lang="en">Find a lesson, exercise or workshop</small></h2>
+ <p>按科目和課號一起找。共同基礎 1.1 講決策，最優化 1.1 是另一課。選「課後版」可核對手寫講義。<small lang="en">Numbers repeat across courses. Choose a subject as well as a number. Use the review edition to check your notes.</small></p>
+ <form id="mat-controls">
+  <label>關鍵詞或題號 · Search<input id="mat-q" type="search" placeholder="例如 1.1、P3、C01、diffusion" autocomplete="off" maxlength="100"/></label>
+  <label>範圍 · Subject<select id="mat-area"><option value="">全部 · All subjects</option>
+  {Object.entries(sections).map(([k,[z,e]])=><option value={k}>{z} · {e} ({sectionCounts[k]})</option>)}</select></label>
+  <label>手寫講義 · Notes<select id="mat-notes">
+   <option value="zh-class">中文上堂版 · Class</option><option value="zh-study">中文課後版 · Review</option>
+   <option value="en-class">English · In class</option><option value="en-study">English · Review</option>
+  </select></label>
+  <button type="reset">重設 · Reset</button>
+ </form>
+ <div id="mat-picks">
+  {[
+   ['core','1.1','讀題與決策 · Decisions'],['iq','P3','迴圈 · Loops'],['C','C01','開始寫作 · Writing'],['opt','','最優化 · Optimization'],['problems','','習題 · Exercises'],['workshop','','工坊 · Labs']
+  ].map(([k,q,label])=><button type="button" data-group={k} data-word={q}>{label}</button>)}
+ </div>
+ <p id="mat-count" role="status">正在載入目錄 · Loading…</p>
+ <div id="mat-results"></div>
+ <div id="mat-nav" hidden><button id="mat-prev" type="button">← 上一頁 · Previous</button><span></span><button id="mat-next" type="button">下一頁 · Next →</button></div>
+ <p class="mat-reading">題庫可查題號、分題號或題幹開首。<a href={url('core/practice/')}>搜尋完整題幹 · Search full problems</a>　<a href={url('notes/')}>手寫整章及合訂本 · Chapter and book notes</a></p>
+</section>
+<script>
+ import {initMaterials} from '../lib/materials-search.js'
+ initMaterials()
+</script>
+<style>
+ #catalogue{border-block:1px solid var(--line);padding:1.6rem 0;scroll-margin-top:1rem}
+ h2{margin:0}
+ #mat-controls{display:grid;grid-template-columns:1.05fr 1.2fr .83fr auto;align-items:end;gap:1rem;background:#f3f1ea;padding:1rem}
+ input,select,button{font:inherit;color:inherit;box-sizing:border-box;border:1px solid #85867b;border-radius:3px;padding:.56rem;background:white}
+ input,select{display:block;width:100%;min-width:0;margin-top:.3rem;font-size:1rem}
+ label{min-width:0;font-size:.9rem}
+ button{cursor:pointer}
+ button:hover,button:focus-visible{background:#e3efea}button:disabled{opacity:.55;cursor:default}
+ #mat-picks{display:flex;flex-wrap:wrap;gap:.45rem 1rem;margin-top:.85rem}
+ #mat-picks button{border:0;background:transparent;padding:.25rem 0;text-decoration:underline;text-underline-offset:4px;color:#15504d;font-size:.91rem}
+ #mat-count,.mat-reading{font-size:.93rem}
+ #mat-results :global(article){display:grid;grid-template-columns:1fr 2.25fr 1.45fr;gap:.85rem;align-items:start;border-top:1px solid var(--line);padding:1rem 0;overflow-wrap:anywhere}
+ #mat-results :global(article>div:first-child){color:#732342;font-size:.91rem}
+ #mat-results :global(article>a){font-weight:600}
+ #mat-results :global(small){display:block;margin-top:.2rem;font-size:.9rem;font-weight:400}
+ #mat-results :global(article>div:last-child){display:flex;gap:.45rem .95rem;flex-wrap:wrap;font-size:.89rem}
+ #mat-results :global(article>div:last-child a){color:#14534f;text-decoration:underline;text-underline-offset:3px}
+ #mat-nav:not([hidden]){display:flex;align-items:center;gap:.7rem;justify-content:space-between;padding:.8rem 0;border-top:1px solid var(--line)}
+ @media(max-width:920px){#mat-controls{grid-template-columns:1fr 1fr}}
+ @media(max-width:640px){#mat-controls,#mat-results :global(article){grid-template-columns:minmax(0,1fr);gap:.65rem}#mat-nav{font-size:.85rem}#mat-nav button{padding:.45rem .22rem}}
+</style>

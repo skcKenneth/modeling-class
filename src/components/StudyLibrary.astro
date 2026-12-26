@@ -1,0 +1,47 @@
+---
+import {pathBooks,variants,pocket,totalSheets} from '../data/study-path.mjs'
+import {url} from '../lib/course.mjs'
+import '../styles/study-path.css'
+---
+<section class="study sp-shelf" id="packs">
+ <div class="sp-title">
+  <h2>先選任務，再取教材<small lang="en">Find a workbook by task</small></h2>
+  <a href={url('core/start/#path')}>不知道從哪裏開始？ · Choose a starting point →</a>
+ </div>
+ <div class="sp-pickup">
+  <div>
+   <b>第一次做，用一份選冊就夠。<small lang="en">Start with one short collection.</small></b>
+   <p>先做第 2 至 4 頁。每頁上方是選冊頁碼，頁底和題內引用沿用原冊。需要更多練習才下載分冊。<small lang="en">Try pages 2–4. The top number follows the collection. Footers and references use original page numbers. Download a section for extra practice.</small></p>
+  </div>
+  <div><a class="btn" href={url(pocket)}>學生選冊 · {totalSheets} pages ↓</a><a href="#stargazing">三人共用一題 · Team task ↓</a></div>
+ </div>
+ <div class="sp-headings"><span>任務及網上課 · Task</span><span>選冊頁 · Pages</span><span>學生分冊 · Student PDF</span><span>核對 · Review</span></div>
+ {pathBooks.map(b=><div class="sp-row">
+  <a href={url('core/start/#pick-'+b.key)}>{b.name[0]}<small lang="en">{b.name[1]} →</small></a>
+  <span class="sp-number"><small>選冊 · {b.pages.length===1?'p.':'pp.'}</small>{b.sheet}</span>
+  <a href={url(b.extract)}>{b.label[0]}　{b.pick.length} 頁<small lang="en">{b.label[1]} · {b.pick.length} pages ↓</small></a>
+  <details><summary>{b.check?'完成再看 · Check':'原冊 · Original'}</summary>
+   <a href={url(b.source+'.pdf')}>{b.check?'原冊答案第 '+b.check+' 頁':'完整教材'}<small lang="en">{b.check?'Checks on pp. '+b.check:'Full book'} ↗</small></a>
+   <small>選用原頁 · Source pp. {b.select?b.select.join(', '):'1–'+b.range}</small>
+  </details>
+ </div>)}
+ <p>學生分冊保留例子和提示，抽起末頁參考答案。需要原表時直接下載。<small lang="en">Student sections keep examples and prompts. End-of-book keys stay in the original books. Use these files for the data exercises.</small></p>
+ <div class="sp-foot"><a href={url('foundation/jr-wait-01-v1.csv')} download>等候原表 · Waiting times CSV ↓</a><a href={url('writing/data/attendance-worksheet.csv')} download>天象館空表 · Attendance CSV ↓</a><a href={url('transfer/contest-record.txt')} download>賽題紀錄 · Contest notes TXT ↓</a></div>
+</section>
+<section class="study sp-shelf" id="stargazing">
+ <div class="sp-title"><h2>校園觀星日<small lang="en">Stargazing Day</small></h2><a href={url('core/team/#ideas')}>網上交換提案 · Share proposals →</a></div>
+ <p>每人選一個版本。先只發第 1 頁，各自寫好才取第 2 頁。三人可用不同版本，題目相同。若獨自練習，標明自查。<small lang="en">Choose one version per person. Hand out page 1 first. Use page 2 after everyone has written independently. All versions share the same task. Mark solo checks as self-reviews.</small></p>
+ <div class="sp-versions">{variants.map(([id,z,e,desc,en])=><div>
+   <b>{z} · {e}</b>
+   <p>{desc}<small lang="en">{en}</small></p>
+   <a href={url('transfer/path/'+id+'-first.pdf')}>第 1 頁 · First draft ↓</a>
+   <details><summary>交初稿後 · After drafting</summary>
+    <a href={url('transfer/path/'+id+'-review.pdf')}>第 2 頁 · Peer review ↓</a>
+    <a href={url('transfer/path/'+id+'.pdf')}>合印兩頁 · Both pages ↓</a>
+   </details>
+ </div>)}</div>
+ <div class="sp-foot">
+  <a href={url('writing/?evidence=pair#evidence')}>用自己的數字修訂英文 · Revise with your results →</a>
+  <a href={url('transfer/path/exit.pdf')}>收起前兩頁，獨立做離堂題 · Put both pages away, then try the exit task ↓</a>
+ </div>
+</section>

@@ -1,0 +1,33 @@
+.wr #evidence{margin:0;border-top:2px solid var(--ink);font-size:.95rem}
+#evidence>summary{padding:.8rem .1rem}
+#evidence[open]>summary{font:600 clamp(1.12rem,2vw,1.5rem)/1.5 var(--serif)}
+#evidence fieldset{padding:0;margin:0;border:0;min-width:0}
+#evidence :is(legend,h3){padding:0;margin:0 0 .8rem;color:var(--ink);font:600 1.2rem/1.4 var(--serif)}
+#evidence :is(p,label){margin:.65rem 0 .25rem}
+#evidence :is(select,button,output){font-size:.9rem}
+#evidence :is(button,output:not(:empty),textarea+small){margin:.65rem 0}
+#evidence output{display:block;white-space:pre-line;color:var(--second);font-weight:600}
+#evidence #ev-warning{color:var(--ink)}
+#evidence .ev-tools{display:flex;flex-wrap:wrap;align-items:center;gap:.45rem .8rem}
+#evidence .ev-tools>a{margin-right:auto;font-weight:600}
+#evidence .ev-tools :is(select,label,button){width:auto;margin:0}
+#evidence .ev-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.4rem 5%;margin:1rem 0;padding:1.2rem 0 .4rem;border-top:1px solid var(--rule)}
+#evidence table{width:100%;margin:.8rem 0;border-collapse:collapse;table-layout:fixed;background:white;line-height:1.25;font-variant-numeric:tabular-nums}
+#evidence caption{text-align:left;color:var(--ink);padding:0 0 .45rem;font-weight:600}
+#evidence :is(td,th){padding:.45rem 0;text-align:center;border:1px solid var(--rule)}
+#evidence th{background:var(--pale);font-size:.88em}
+#evidence .failure{color:var(--ink);font-weight:700}
+#evidence .ev-counts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.6rem}
+#evidence .ev-counts label{display:flex;flex-direction:column}
+#evidence .ev-counts small{margin-bottom:auto}
+#evidence input[type=number]{width:100%;background:white}
+#evidence :is(:disabled,textarea:read-only){opacity:1;color:inherit}
+#evidence :is(input:disabled,select:disabled,textarea:read-only){background:#f5f2ea}
+#evidence .ev-foot{border-top:1px solid var(--rule);padding-block:.35rem .9rem}
+#evidence .ev-foot p{margin-top:.15rem}
+@media(max-width:800px){
+ #evidence .ev-pair{grid-template-columns:minmax(0,1fr)}
+ #evidence .ev-tools>a{flex-basis:100%}
+ #evidence .ev-tools label{flex-basis:100%}
+ #evidence table{font-size:.9rem}
+}

@@ -2,6 +2,7 @@
 import Shell from '../components/Shell.astro'
 import Pair from '../components/Pair.astro'
 import ElectiveReading from '../components/ElectiveReading.astro'
+import OptimizationCheck from '../components/OptimizationCheck.astro'
 import {trackByKey,stages} from '../lib/electives.mjs'
 import {old,anchor} from '../lib/foundation.mjs'
 import {byId,pages,url,link,opt,index,collections,lessons} from '../lib/course.mjs'
@@ -35,6 +36,7 @@ const labels=['模型與假設 · Model & assumptions','初稿或預測 · First
 <section id="read" class="panel">
 <Pair pair={l.lead}/>
 {track&&<ElectiveReading lesson={l}/>}
+{l.route.startsWith(opt)&&<OptimizationCheck lesson={l}/>}
 {old[id]&&<div class="see">新課程對照 · Find this topic in Foundations　{old[id].map(uid=><a href={anchor(uid)}>共同基礎 · Foundations {uid} ↗</a>)}</div>}
 {!track&&l.related.length>0&&<div class="see">延伸與先修 · Connections　{l.related.map(k=><a href={link(k)+'?from='+id}>{k}　{byId[k].title.join(' · ')} ↗</a>)}</div>}
 {book&&<details><summary>原有學習目標 · Original learning goals</summary><Pair pair={[book.objectives['zh-Hant'].join('、'),book.objectives.en.join(' · ')]}/></details>}
@@ -47,6 +49,7 @@ const labels=['模型與假設 · Model & assumptions','初稿或預測 · First
 <div class="practice"><h3>獨立練習 · Independent practice</h3><Pair pair={l.exercise}/><details><summary>需要提示 · Show a hint</summary><Pair pair={l.hint}/></details></div>
 {id.endsWith('.review')&&<p>用原書重溫方法並自選習題。Choose further reading and practice in your book.<br/>參考文獻 · References　p. {index[chapter+'.references'].page} / PDF {index[chapter+'.references'].pdf}　練習 · Problems　p. {index[chapter+'.problems'].page} / PDF {index[chapter+'.problems'].pdf}</p>}
 {book&&<section><h3>原檔 · Original files</h3><div class="actions">{Object.entries(book.documents).map(([k,d])=><a href={url('resources/mathematical-modeling-lecture-materials/'+d.file)}>{({notes_en:'English notes',notes_zh_hant:'繁中講義',slides_en:'English slides'})[k]} · {d.pages} pp. ↓</a>)}</div>
+<p>原冊與網頁可能用不同例子。寫下共用的方法，再分別標明資料、單位及假設。<small lang="en">The examples may differ. Identify the shared method and keep each example’s data, units and assumptions separate.</small></p>
 {book.further_reading.map(r=><p><a href={r.url}>{r.title['zh-Hant']} · {r.title.en} ↗</a></p>)}</section>}
 <button class="btn" data-switch="lab">動手實驗 · Open the lab →</button>
 {track&&<div class="see">延伸選讀 · Explore further
@@ -72,7 +75,7 @@ const labels=['模型與假設 · Model & assumptions','初稿或預測 · First
 {writing&&<div class="checks"><h3>配對主張與證據 · Match claims to evidence</h3><p>單日模擬輪候時間由 8 分鐘降至 6 分鐘。<small>A one-day simulation reduced waiting time from 8 to 6 minutes.</small></p>
 <select id="claim" aria-label="主張 Claim"><option value="">選出可支持的主張 · Select a warranted claim</option><option value="a">每日必定縮短 · Faster every day</option><option value="b">該情境減少四分之一 · A quarter less in this scenario</option></select><output id="feedback"/></div>}
 <p>先預測，再執行示例。只改一項輸入，記錄差異及可行範圍。程式在此瀏覽器運行，首次載入需時。<small>Predict, run the example, then change one input. Explain the difference and valid range. Python loads in your browser on first use.</small></p>
-{p!==undefined&&!garden&&!river&&!lp&&<label class="param">參數 · Parameter p <input type="number" step="any" id="p" value={p}/></label>}
+{id==='writing-04'?<label class="param">選一句 · Draft p <select id="p"><option value="1">1 · It always works.</option><option value="2">2 · The test suggests a decrease.</option></select></label>:p!==undefined&&!garden&&!river&&!lp&&<label class="param">參數 · Parameter p <input type="number" step="any" id="p" value={p}/></label>}
 <label class="code">Python<textarea id="code" rows={Math.min(22,l.code.split('\n').length+2)} spellcheck="false">{l.code}</textarea></label>
 <div class="control"><button class="btn" id="run">執行 · Run ▷</button><button id="stop" disabled>停止 · Stop</button><button id="reset">重設例子 · Reset code</button><button data-down="py">Python ↓</button><button data-down="ipynb">Notebook ↓</button></div>
 {track&&<div id="chart" hidden></div>}

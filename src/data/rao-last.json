@@ -1105,7 +1105,7 @@
     ],
     "code": "p = 4\n# p · 位移上限 · displacement limit\nfor A,B,u in [(3,2,4.2),(4,2,3.8),(4,3,3.5)]:\n    print(4*A+B,u/max(.01,p)-1,u<=p)",
     "exercise": [
-      "在 $U=2,\\Delta T_m=5,Q=80$ 時，若 $U$ 下跌 20%，面積需求增加幾多個百分點的原面積？",
+      "在 $U=2,\\Delta T_m=5,Q=80$ 時，若 $U$ 下跌 20%，所需面積比原來增加百分之幾？",
       "For $U=2,\\Delta T_m=5,Q=80$, what percentage increase in area follows a 20% drop in $U$?"
     ],
     "hint": [

@@ -6,7 +6,7 @@ const pages=[]
 const p=(z,e)=>'<p>'+z+'<small>'+e+'</small></p>'
 const ask=(z,e,n=2)=>'<div class="q">'+p(z,e)+'<i></i>'.repeat(n)+'</div>'
 function add(z,e,href,body){
- pages.push('<section><header>初三建模　/　INDEPENDENT PAPER　　<a href="'+site+href+'">站內工具 · Workshop ↗</a></header><main><h1>'+z+'<small>'+e+'</small></h1>'+body+'</main><footer>數學建模班　／　保留第一次作答　·　Keep the first attempt　　0'+(pages.length+1)+'</footer></section>')
+ pages.push('<section><header>數學建模　/　INDEPENDENT PAPER　　<a href="'+site+href+'">站內工具 · Workshop ↗</a></header><main><h1>'+z+'<small>'+e+'</small></h1>'+body+'</main><footer>數學建模班　／　保留第一次作答　·　Keep the first attempt　　0'+(pages.length+1)+'</footer></section>')
 }
 add('一題有幾個讀者？','Who needs an answer?','core/contest/#read',
 p('先用下列校園例子練習，再用第 6、7 頁做一份未讀過的題目。第 8 頁才有核對。所有校園數字都是教學假設。','Practise with the school cases. Use pages 6 and 7 for an unseen problem. Check page 8 last. School data are simulated.')+

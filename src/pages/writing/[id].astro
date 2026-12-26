@@ -22,6 +22,7 @@ const w=workshops[id]
 const step=steps[id]
 const model=models[id[0]]
 const related=model.sections.findIndex(s=>s.units.includes(id))+1
+const parts=model.sections.flatMap((s,i)=>s.units.includes(id)?[{heading:s.heading,n:i+1}]:[])
 const sample=paperLink(id[0])
 const slides=[
  ['目標 · Aim',u.aim],['對象與準備 · Audience and preparation',contexts[id]],
@@ -104,7 +105,7 @@ const slides=[
       <button data-project="extend">延伸賽題 · Extend</button>
       <button data-project="new">新研究 · New study</button>
       <button data-project="results">已有成果 · Existing study</button></>}
-    <a href={sample+'#part-'+related}>找出範文對應段落 · Read the section ↗</a>
+    {parts.map(s=><a href={sample+'#part-'+s.n}>範文 §{s.n} · {s.heading} ↗</a>)}
     <a data-folder href={sample+'#portfolio'}>整合分章稿 · Collect drafts ↗</a>
    </div>
    <details open={offset===3}><summary>{ch.code}　{ch.checkpoint.title.join(' · ')}</summary><Duo v={ch.checkpoint.test}/></details>

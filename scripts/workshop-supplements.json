@@ -1,0 +1,12 @@
+[
+  {
+    "path": "resources/modeling-workshop/population-inference/comparison.csv",
+    "bytes": 4866,
+    "sha256": "fb333aafdba69a803ce7d8e1cfc889366565f17ce9d8e4f88eb849d417d91642"
+  },
+  {
+    "path": "resources/modeling-workshop/population-inference/comparison.txt",
+    "bytes": 3042,
+    "sha256": "bb9c835c69b98458952cda6db2eefce24354dff9f6a8a5df88943c59115d945a"
+  }
+]

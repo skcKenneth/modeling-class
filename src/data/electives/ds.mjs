@@ -8,7 +8,7 @@ const chapter = (title, prep, lessons, code) => ({ title, prep, lessons, code })
 
 export default [
   chapter(t`先分清狀態、規則和時間¦State, rule and time`,
-    t`高中函數、坐標圖及 Python 迴圈。¦Secondary school functions, coordinate graphs and Python loops.`, [
+    t`能代入函數、讀坐標圖及跟着 Python 迴圈更新數值。¦Evaluate a function, read a graph and trace a Python loop.`, [
     lesson(t`入貨的一刻與流動的每一刻¦Weekly deliveries and continuous inflow`,
       t`星期一的庫存表和水缸的液位計都記錄存量。甚麼時候可以問「半週後有多少」？¦A Monday inventory and a tank gauge both record stocks. When can we ask how much remains half a week later?`,
       t`令 $x_n$ 為第 $n$ 週收貨後的件數。每週用去 3 件再補 8 件，貨量充足時 $x_{n+1}=x_n+5$。週內的用量分布尚未指定。¦Let $x_n$ count items just after delivery in week $n$. Use three and add eight each week. With sufficient stock, $x_{n+1}=x_n+5$. We have yet to specify when items are used.`,

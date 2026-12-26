@@ -1,3 +1,4 @@
+import {checkpoint} from './study-check.js'
 const $=s=>document.querySelector(s), all=s=>[...document.querySelectorAll(s)]
 const service=$('#service'), split=$('#split')
 function showQueue(){
@@ -33,6 +34,11 @@ function progress(){
  }
  $('#jr-count').textContent=done+' / 6　有紀錄 · Recorded'
  $('.jr-status progress').value=done
+ const resume=$('#jr-return')
+ const step=all('.jr-path li').findIndex(r=>!r.classList.contains('recorded'))+1
+ resume.hidden=!done
+ resume.href=step?'#step-'+step:'#checkpoint'
+ resume.textContent=step?'第 '+step+' 步尚未記錄 · Next blank step '+step+' →':'已有六筆紀錄，自己再試 · Try the independent check →'
 }
 function persist(){
  progress()
@@ -44,6 +50,7 @@ try{
  for(const f of fields)if(typeof data?.[f.dataset.jr]==='string')f.value=data[f.dataset.jr].slice(0,f.maxLength)
 }catch{failed()}
 progress()
+checkpoint()
 for(const f of fields)f.addEventListener('input',persist)
 for(const trial of all('.jr-try')){
  const input=trial.querySelector('input'),out=trial.querySelector('output'),reason=trial.querySelector('.jr-reason')
@@ -65,9 +72,9 @@ for(const trial of all('.jr-try')){
 for(const btn of all('[data-log]'))btn.onclick=()=>{
  const lines=['我的建模紀錄 · My modeling journal',location.origin+location.pathname]
  for(const f of fields){
-   const name=f.closest('li')?.querySelector('h3')||f.closest('.jr-bridge').querySelector('summary')
+   const name=f.closest('li')?.querySelector('h3')||f.closest('.jr-bridge')?.querySelector('summary')||$('#checkpoint h2')
    const label=f.labels[0]
-   lines.push('',name.innerText,label.innerText,f.value||'—')
+   lines.push('',name.textContent.trim(),label.textContent.trim(),f.value||'—')
  }
  const link=document.createElement('a')
  link.href=URL.createObjectURL(new Blob([lines.join('\n')],{type:'text/plain;charset=utf-8'}))

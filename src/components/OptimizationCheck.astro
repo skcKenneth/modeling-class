@@ -1,0 +1,17 @@
+---
+import Pair from './Pair.astro'
+import {checks} from '../data/electives/optimization-guide.mjs'
+import {link} from '../lib/course.mjs'
+const {lesson}=Astro.props
+const key=lesson.id.split('.')[0]
+---
+<aside class="check">
+ <b>本章自檢 · Chapter check</b>
+ <Pair pair={checks[key]}/>
+ <a href="#example">先核對例題 · Check the example</a>
+ {Number(key)>0&&!lesson.id.endsWith('.review')&&<a href={link(key+'.review')}>章末任務 · Chapter task →</a>}
+</aside>
+<style>
+.check{border-left:3px solid var(--ink);padding:.3rem 1rem;margin:1rem 0;font-size:.96rem}
+.check :global(.pair){margin:.3rem 0}.check a{display:inline-block;margin-right:1rem}
+</style>

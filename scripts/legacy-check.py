@@ -21,6 +21,14 @@ ap.add_argument("--live-hub", action="store_true", help="verify the hub after cu
 args = ap.parse_args()
 manifest = json.loads((ROOT / "docs/migration-manifest.json").read_bytes())
 records = {d["path"]: d for d in manifest["entries"]}
+original_paths = set(records)
+# Course-only additions have their own pinned inventory. The hub still serves
+# the original downloads and the historical migration manifest stays intact.
+supplements = json.loads((ROOT / "scripts/workshop-supplements.json").read_bytes())
+for item in supplements:
+    if item["path"] in records:
+        raise ValueError("Supplement would replace an archive entry: " + item["path"])
+    records[item["path"]] = item
 routes = manifest["redirects"]
 tree = args.tree.resolve()
 links = 0
@@ -145,7 +153,8 @@ for slug in lab["slugs"]:
     need(f"/teaching/modeling-workshop/{slug}/" in routes, slug)
 validate_records(lecture, book["collections"] + book["datasets"])
 validate_records(workshop, lab["assets"])
-print(f"Archive OK. {len(records)} files, {len(routes)} pages, {links} links, 27 units, 6 workshops.")
+print(f"Archive OK. {len(original_paths)} files, {len(routes)} pages, {links} links, 27 units, 6 workshops. "
+      f"Verified {len(supplements)} course supplements.")
 if args.hub:
     def read_hub(path):
         return (args.hub / path[1:] / ("index.html" if path.endswith("/") else "")).read_text("utf8")
@@ -153,7 +162,7 @@ if args.hub:
     for route in routes:
         test_stub(route, read_hub(route))
     for key, record in records.items():
-        if key.startswith("resources/"):
+        if key in original_paths and key.startswith("resources/"):
             need(sha((args.hub / key).read_bytes()) == record.get("sourceSha256", record["sha256"]), key)
     print("Local hub OK. Both languages, all old page routes and 139 original downloads.")
 if args.live:

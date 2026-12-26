@@ -5,8 +5,8 @@ import pde from '../data/electives/pde.mjs'
 import {readingList} from '../data/electives/readings.mjs'
 
 export const stages = [
-  ['自主先修','Bridge'],['高中入門','Foundations'],
-  ['本科應用','Undergraduate applications'],['研究型建模','Research projects']
+  ['補足先備','Bridge'],['建立模型','Build a model'],
+  ['推導與核對','Derive and verify'],['獨立探究','Investigate']
 ]
 export const modes = [['建模','Model'],['推導','Derive'],['實驗','Experiment']]
 export const lessonID = (key,c,s=1) => key+'-'+String(c).padStart(2,'0')+'-'+s
@@ -15,14 +15,14 @@ export const tracks = [
     key:'ode', slug:'differential-equations', title:['常微分方程建模','Differential Equations'], color:3,
     question:['清水流入水缸，要多久才洗得乾淨？','How long will it take to flush a tank?'],
     scope:['由收支、冷卻與振動建立方程，用觀測分辨不同機制。','Build balances and oscillators, then use measurements to distinguish competing mechanisms.'],
-    chapters:ode, core:['10.3','10.5'], first:2,
+    chapters:ode, core:['10.1','10.3','10.5'], first:2,
     goals:[
       ['畫出流入與流出，用單位和收支建立方程。','Draw the flows. Build an equation from a balance and check the units.'],
       ['以解析特例或另一算法核對預測，交出殘差圖。','Check predictions against a special solution or a second method. Plot the residuals.'],
       ['列出假設和關鍵推導，附可重跑程式，設計能推翻原判斷的測試。','State assumptions and key steps. Supply runnable code and a test that could overturn your conclusion.']
     ],
-    paths:[['水缸與量測','Tanks & sensors',[1,2,4,6,9,10,12]],['避震與振動','Vibration & damping',[1,5,'4.2',7,8,11,12]]],
-    needs:[[],[0],[1],[1],[2],[1],[2,4],[5,'4.2'],[5],[4],[6,9],[5,8],[10,11]]
+    paths:[['水缸與量測','Tanks & sensors',[1,2,4,6,9,10,12]],['避震與振動','Vibration & damping',[1,5,'4.2',7,8,11]],['增長有上限嗎？','Limits to growth',[1,3]]],
+    needs:[[],[0],[1],[1],[2],[1],[2,4],[5,'4.2'],[5],[4],[6,9],[5,8],[2,10,11]]
   },
   {
     key:'ds', slug:'dynamical-systems', title:['動力系統','Dynamical Systems'], color:7,
@@ -34,7 +34,7 @@ export const tracks = [
       ['分類一個平衡點，指出判據的條件與一個反例。','Classify an equilibrium. Give the conditions for your test and a counterexample.'],
       ['交出可重跑的參數掃描、解析判據和替代解釋。單一軌跡不足以證明全局穩定或混沌。','Supply a reproducible parameter sweep, an analytical test and a competing explanation. One trajectory cannot prove global stability or chaos.']
     ],
-    paths:[['離散與倍週期','Maps & period doubling',[1,2,4,10,11]],['連續系統與簇發','Flows & bursting',[0,3,4,5,6,7,8,9,12]]],
+    paths:[['離散與倍週期','Maps & period doubling',[1,2,4,'10.1','10.2',11]],['連續系統與簇發','Flows & bursting',[0,3,4,5,6,7,8,9,12]],['辨認分岔','Identifying bifurcations',[0,3,4,5,6,8,10]]],
     needs:[[],[0],[1],[0],[1,3],[3],[4,5],[5,6],[3,6],[6,7],[2,6,8],[2,10],[5,7,8]]
   },
   {
@@ -47,7 +47,7 @@ export const tracks = [
       ['交出參考解、誤差圖及相同輸入和精度要求下的計算成本表。','Give a reference solution, error plot and cost table at matching inputs and accuracy targets.'],
       ['由定理假設預測一個失效區域，另用獨立算例核對，列出精度、環境與重跑方法。','Predict one failure region from the theorem assumptions and check an independent case. Report precision, environment and rerun instructions.']
     ],
-    paths:[['資料與矩陣','Data & matrices',[0,1,2,5,6,9,10]],['動態模擬','Time stepping',[0,1,3,4,5,7,8,11,12]]],
+    paths:[['資料與矩陣','Data & matrices',[0,1,2,5,6,9,10]],['動態模擬','Time stepping',[0,1,2,3,4,5,7,8,11,12]]],
     needs:[[],[0],[0],[0,1],[1,2],[1],[2,5],[0],[3,7],[5],[5,6],[1,7,8],[5,8,11]]
   },
   {

@@ -1,0 +1,144 @@
+---
+import {url} from '../lib/course.mjs'
+import {soloLink,soloBook} from '../lib/writing.mjs'
+import {calendar,solve,sweep} from '../lib/calendar-lab.mjs'
+import '../styles/writing-evidence.css'
+
+// Keep the visible cells and the counting exercise on the same calendar as the lab.
+const model=calendar(7,'A 2 T - 0\nB 1 T+P - 0\nC 1 T A+B 0','T *\nP 2 4 6')
+const baseline=solve(model)
+const runs=['late','early'].map(policy=>({
+ policy, cases:sweep(model,baseline,1,policy==='late').cases
+}))
+const next=soloBook('C')+'?case=other#wr-paper-editor'
+---
+<details id="evidence">
+ <summary>從試算寫兩句英文 · Turn a test result into two sentences</summary>
+ <div class="ev-tools">
+  <a href={url('core/start/#path')}>← 建模自學路線 · Learning path</a>
+  <label for="ev-log">本分頁紀錄 · Tab records</label>
+  <select id="ev-log" disabled></select>
+  <button type="button" id="ev-new" disabled>另開一份 · New</button>
+ </div>
+ <small id="ev-save" role="status">不用填姓名。只在這個分頁暫存，關閉前請下載。 · Omit names. Download before closing this tab.</small>
+ <noscript>請在紙上完成練習。開啟 JavaScript 才能核對數字和下載紀錄。 · Work on paper. Enable JavaScript to check counts and download records.</noscript>
+ <fieldset id="ev-sheet" disabled>
+  <div class="ev-pair">
+   <fieldset id="ev-data">
+    <legend>1　讀一組試算 · Read one set of tests</legend>
+    <label for="ev-case">選數據形式 · Choose the evidence</label>
+    <select id="ev-case" data-ev="source">
+     <option value="late">展板 · 停用當朝才知 / On the day</option>
+     <option value="early">展板 · 第一天已知 / Before work on D1</option>
+     <option value="own">自己的試驗次數 / My own trial counts</option>
+     <option value="pair">比較兩個方案 / Compare two options</option>
+    </select>
+    <div id="ev-lab">
+     <p>原表第 5 天交，最遲第 7 天。每格只停用一天全組人手 T 或印機 P。已開始的工作不能改期。<small lang="en">The team planned to finish on D5, with a D7 deadline. Each cell removes either the team (T) or printer (P) for one day. Jobs already started stay fixed.</small></p>
+     {runs.map(({policy,cases})=><table data-run={policy} hidden={policy!=='late'}>
+      <caption>{policy==='late'?'停用當朝才知 · Same-day notice':'第 1 天已知 · Advance notice on D1'}</caption>
+      <thead><tr><th scope="col">停用<br/>Loss</th>{Array.from({length:model.end},(_,i)=><th scope="col">D{i+1}</th>)}</tr></thead>
+      <tbody>{model.resources.map(id=><tr>
+       <th scope="row">{id}</th>
+       {cases.filter(row=>row.resource===id).map(row=>
+        <td class:list={{failure:row.delay===null}} data-delay={row.delay??'X'}>{row.delay??'X'}{row.off?'*':''}</td>)}
+      </tr>)}</tbody>
+     </table>)}
+     <p>數字是比原表遲了幾天。0 是準時，X 是期限內無解，* 是原已停用。每格都算一次。<small lang="en">Numbers are days after D5. Zero means on time. X means no plan by D7. * marks a day already off. Count every cell once.</small></p>
+     <a href={url('core/calendar/#risk')}>重做展板試算 · Repeat the tests ↗</a>
+    </div>
+    <div id="ev-own" hidden>
+     <label>來源、每次測甚麼、怎樣算達標
+      <small lang="en">Source, one trial and the target it must meet</small>
+      <textarea id="ev-context" rows="3" maxlength="600" data-ev="context"></textarea>
+     </label>
+     <label>何時得知變動？如不適用，寫明固定條件。
+      <small lang="en">When was the change known? If timing does not apply, state a fixed condition.</small>
+      <textarea id="ev-notice" rows="2" maxlength="400" data-ev="notice"></textarea>
+     </label>
+    </div>
+    <div id="ev-pair" hidden>
+     <p>用場刊、觀星日或自己的例子。先選同一指標，寫明單位及比較條件。若用百分比，列出各自的分母。<small lang="en">Use the printers, Stargazing Day or your own case. Name one measure, unit and condition. For percentages include each denominator.</small></p>
+     <label>來源、指標、單位與假設<small lang="en">Source, measure, unit and assumption</small>
+      <textarea id="ev-metric" data-ev="metric" rows="2" maxlength="600"></textarea>
+     </label>
+     <label>第一個方案和算式<small lang="en">First option and calculation</small>
+      <textarea id="ev-left" data-ev="left" rows="2" maxlength="400"></textarea>
+     </label>
+     <label>第二個方案和算式<small lang="en">Second option and calculation</small>
+      <textarea id="ev-right" data-ev="right" rows="2" maxlength="400"></textarea>
+     </label>
+    </div>
+    <div class="ev-counts" id="ev-trials">
+     <label>全部測試<small lang="en">All trials</small><input id="ev-total" data-ev="total" type="number" min="1" step="1" inputmode="numeric"/></label>
+     <label>達標<small lang="en">Met target</small><input id="ev-hit" data-ev="hit" type="number" min="0" step="1" inputmode="numeric"/></label>
+     <label>無解 X<small lang="en">No plan</small><input id="ev-x" data-ev="x" type="number" min="0" step="1" inputmode="numeric"/></label>
+    </div>
+    <button id="ev-check" type="button">核對次數 · Check counts</button>
+    <output id="ev-count" role="status"></output>
+   </fieldset>
+   <div>
+    <h3>2　先自己寫 · Draft on your own</h3>
+    <div id="ev-compare-prompt" hidden>
+     <p>先說用同一指標量出的差距，再說甚麼條件改變會令你改選。<small lang="en">State the difference using one measure, then say when you would switch.</small></p>
+     <details><summary>需要開頭？ · Sentence starter</summary><p lang="en">Under […], we chose […] because […] compared with […]. We would reconsider if […].</p></details>
+    </div>
+    <div id="ev-count-prompt">
+    <p>第一句交代通知時間、多少次達標、共試了多少次。第二句交代無解次數和建議。測試次數能代表真實機率嗎？<small lang="en">Give the notice rule and how many trials met the target out of all tests. Then report any failures and suggest an action. Do these counts tell you how likely an event is?</small></p>
+    <details>
+     <summary>需要開頭？ · Sentence starters</summary>
+     <p lang="en">With […], we met […] in […] out of […] tests. We found no feasible plan in […] tests, so we suggest […].</p>
+     <small>如無 X，可用 “All tests had a feasible plan.” 有解仍可能遲交。 · A feasible plan can still finish late.</small>
+    </details>
+    </div>
+    <label for="ev-draft">英文初稿 · First draft</label>
+    <textarea id="ev-draft" data-ev="draft" rows="5" lang="en" maxlength="2000"></textarea>
+    <button id="ev-lock" class="btn" type="button">保留初稿，開始覆核 · Keep draft and review →</button>
+    <small>只核對例題次數和欄位。英文由你和同伴覆核。保留後要重寫初稿，可另開一份。<span lang="en">The page checks example counts and required fields. You and your reader check the English. Start a new record to try another draft.</span></small>
+    <output id="ev-warning" role="status"></output>
+   </div>
+  </div>
+  <div id="ev-review" hidden>
+   <div class="ev-pair">
+    <div>
+     <h3>3　質疑一句 · Challenge one phrase</h3>
+     <label for="ev-mode">覆核方式 · Review type</label>
+     <select id="ev-mode" data-ev="mode">
+      <option value="">待覆核 · Awaiting review</option>
+      <option value="peer">已收到同伴意見 · Peer feedback received</option>
+      <option value="self">自行核對，未經同伴覆核 · Self-check only</option>
+     </select>
+     <p>請同伴引述原句追問。獨自練習就選自查。兩個方案的單位和條件相同嗎？若按次數比較，分母有沒有漏掉無解？<small lang="en">Ask a partner to question one phrase. Working alone? Mark a self-check. Are the units and conditions comparable? For trial counts, did you include failures in the total?</small></p>
+     <label>原句片段和質疑 · Phrase and question
+      <textarea id="ev-question" data-ev="question" rows="3" maxlength="1000"></textarea>
+     </label>
+    </div>
+    <div>
+     <h3>4　回應質疑 · Revise and explain</h3>
+     <label>英文修訂稿 · Revised text
+      <textarea id="ev-revision" data-ev="revision" rows="5" lang="en" maxlength="2000"></textarea>
+     </label>
+     <label>改了或保留了哪些字？哪一格支持你？
+      <small lang="en">Which words did you change or keep? Cite a cell or source.</small>
+      <textarea id="ev-reason" data-ev="reason" rows="3" maxlength="1000"></textarea>
+     </label>
+     <button id="ev-copy" class="btn" type="button">只複製修訂稿 · Copy revision only</button>
+     <output id="ev-result" role="status"></output>
+    </div>
+   </div>
+  </div>
+  <div class="ev-foot">
+   <button type="button" id="ev-export">下載本份私人紀錄 · Private notes TXT ↓</button>
+   <p>下一步，C01 用一句話寫出誰要作決定。已有問題就把修訂稿貼入全文的結果段。本站不會自動填入舊稿。<small lang="en">Next, name the decision maker in C01. Have a question already? Paste the revision into Results in the paper editor. Existing drafts stay separate.</small></p>
+   <nav class="wr-links" aria-label="練習後續 · After the exercise">
+    <a id="ev-c01" href={soloLink('C01')+'?case=other#practice'}>C01 · 自選題自修 · Independent practice →</a>
+    <a id="ev-paper" href={next}>整合全文 · Paper editor →</a>
+    <a href="#directory">找其他課 · Find another lesson ↓</a>
+   </nav>
+  </div>
+ </fieldset>
+</details>
+<script>
+ import {mountEvidence} from '../lib/writing-evidence.js'
+ mountEvidence()
+</script>

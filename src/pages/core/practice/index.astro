@@ -2,9 +2,9 @@
 import Shell from '../../../components/Shell.astro'
 import {url,palette,fmt} from '../../../lib/course.mjs'
 import {groups,chaptersOnly,chapterParts,kinds,practicePath} from '../../../lib/practice.mjs'
-import {units} from '../../../lib/foundation.mjs'
+import {units,byUnit,unitPath} from '../../../lib/foundation.mjs'
 import '../../../styles/foundation.css'
-const mapped=units.filter(u=>groups.some(t=>t.unit===u.id))
+const mapped=units.filter(u=>byUnit[u.id])
 ---
 <Shell title="課本改編題 · Textbook practice">
 <div class="crumb"><a href={url('core/')}>← 共同基礎 · Foundations</a><a href={url('core/books/')}>按書找課 · Book index ↗</a></div>
@@ -19,10 +19,14 @@ const mapped=units.filter(u=>groups.some(t=>t.unit===u.id))
 <div class="filters">
 <label class="search">⌕ <input type="search" id="find" placeholder="題號、主題 · ID or topic" aria-label="搜尋題庫 Search problems"/></label>
 <select id="unit" aria-label="課次 Lesson"><option value="">所有課次 · All lessons</option>
-{mapped.map(u=><option value={u.id}>{u.id}　{u.title.join(' · ')}</option>)}</select>
+{mapped.map(u=><option value={u.id} data-path={unitPath(u.id)}>{u.id}　{byUnit[u.id].title.join(' · ')}{!groups.some(t=>t.unit===u.id)&&' · 課內題 In-class only'}</option>)}</select>
 <select id="kind" aria-label="題型 Type"><option value="">所有題型 · All types</option>
 {Object.entries(kinds).filter(([k])=>groups.some(t=>t.type===k)).map(([k,v])=><option value={k}>{v}</option>)}</select>
 <output id="total" aria-live="polite"></output>
+</div>
+<div id="unit-actions" class="actions" hidden>
+ <a id="review-examples">重溫例題 · Review examples →</a>
+ <a id="review-challenge">試做本課綜合題 · Try the unit challenge →</a>
 </div>
 <div class="list">{groups.map(t=><a class="item" hidden={t.appendix} data-collection={t.appendix?'archive':'main'} href={practicePath(t)} style={palette(Number(t.unit.split('.')[0])-1)}
 data-unit={t.unit} data-type={t.type} data-ids={[t,...t.parts].map(s=>s.id.toLowerCase()).join(' ')}
@@ -54,8 +58,14 @@ kind.value=params.get('kind')||''
 const rows=[...document.querySelectorAll('.item')]
 const preset=params.get('collection')
 scope.value=['main','archive','all'].includes(preset)?preset:
- (/^g5-[a-z]/i.test(q.value.trim())||unit.value&&!rows.some(el=>el.dataset.unit===unit.value&&el.dataset.collection==='main')?'archive':'main')
+ (/^g5-[a-z]/i.test(q.value.trim())||unit.value&&rows.some(el=>el.dataset.unit===unit.value)&&!rows.some(el=>el.dataset.unit===unit.value&&el.dataset.collection==='main')?'archive':'main')
 function filter(){
+ const path=unit.selectedOptions[0]?.dataset.path
+ document.getElementById('unit-actions').hidden=!path
+ if(path){
+  document.getElementById('review-examples').href=path+'#example'
+  document.getElementById('review-challenge').href=path+'#task-'+unit.value+'-capstone'
+ }
  let count=0
  const needle=q.value.toLowerCase().trim()
  // A problem can cite a different chapter in its prompt. ID searches use the assigned numbers.
@@ -80,7 +90,7 @@ scope.addEventListener('input',()=>{
  sync()
 })
 unit.addEventListener('input',()=>{
- if(unit.value&&!offers(unit.value,scope.value))scope.value=offers(unit.value,'main')?'main':'archive'
+ if(unit.value&&offers(unit.value,'all')&&!offers(unit.value,scope.value))scope.value=offers(unit.value,'main')?'main':'archive'
  sync()
 })
 kind.addEventListener('input',sync)

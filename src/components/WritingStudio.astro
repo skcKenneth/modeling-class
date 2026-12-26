@@ -1,15 +1,22 @@
 ---
 import variants from '../data/writing/transfer.json'
+import practiceMap from '../data/writing/practice-map.json'
 import contestChecks from '../data/writing/contest-checks.json'
 import Notebook from './WritingNotebook.astro'
 import Duo from './WritingPair.astro'
 import Exhibit from './WritingExhibit.astro'
 import {unitPath} from '../lib/foundation.mjs'
 import {url} from '../lib/course.mjs'
-import {templates,exhibits,models,dataset,paperLink,soloBook} from '../lib/writing.mjs'
+import {templates,exhibits,models,dataset,paperLink,soloBook,soloLink,unitLink,lookup} from '../lib/writing.mjs'
 const {u,core,track,step,solo=false}=Astro.props
 const contest=track.key==='C'
 const primary=u.id==='C15'?'9.5':'lesson'
+const [prep,zh,en]=practiceMap[u.id]
+const mappedChecks=[
+ ['能在原題找到對象、條件和比較準則嗎？','Can you trace the subject, conditions and criterion to this brief?'],
+ ['同伴能用原始紀錄重算或核對這句嗎？','Can a peer verify the sentence from the original records?'],
+ ['有寫明結論的適用範圍或仍欠的資料嗎？','Did you state the scope or missing evidence?']
+]
 const projects=contest?[['team','天象館 · Team project'],['other','自選賽題 · Another contest']]:[['extend','延伸賽題 · Extend a contest problem'],['new','新專題 · New research'],['results','已有成果 · Existing results']]
 ---
 <section id="practice" data-unit={u.id} data-primary={primary}>
@@ -43,11 +50,19 @@ const projects=contest?[['team','天象館 · Team project'],['other','自選賽
     <div class="wr-label">寫作任務 · YOUR TASK</div>
     <div data-prompt={primary}><Duo v={u.task}/></div>
     {!solo&&['C23','C24','R17','R18','R19','R20'].includes(u.id)&&<details><summary>例題完整資料 · See all inputs</summary><Duo v={models[track.key].brief}/><a href={dataset(track.key)} download>資料 · CSV ↓</a></details>}
-    {core.map(c=><div data-core={c.id} hidden>
-     {c.id!==primary&&<><Duo v={c.bridge}/><Duo v={u.aim}/></>}
+    {core.map(c=><div data-core={c.id} class:list={{'wr-mapped':c.id!==primary}} hidden>
+     {c.id!==primary&&<><Duo v={c.bridge}/>
+      <p>用建模 {c.id} 的原題寫英文。借用本課的寫法，換回原題的對象、數字和單位。<small lang="en">Write in English using the brief, values and units from Modeling {c.id}. Adapt the writing technique to this case.</small></p>
+      <div class="wr-tip"><Duo v={[zh,en]}/></div>
+      <details><summary>由證據起句 · Start with evidence</summary><blockquote lang="en">For […], the record in […] shows […]. This supports […] under […].</blockquote><small>仍未有數據時，改寫為待檢驗的問題。 · If evidence is pending, frame a question to test.</small></details>
+     </>}
      <a href={unitPath(c.id)+'#writing'}>建模 · {c.id} ↗</a>
     </div>)}
     <div id="wr-personal" hidden>
+     <div class="wr-tip">
+      <Duo v={[zh,en]}/>
+      {prep&&<a class="wr-side" href={(solo?soloLink:unitLink)(prep)+'#practice'}>補做 · Revisit {prep}　{lookup[prep].title.join(' · ')} ↗</a>}
+     </div>
      {contest&&<div id="wr-other" hidden>
       <Duo v={variants[u.id].task}/>
       {u.id==='C01'&&<details>
@@ -84,12 +99,12 @@ const projects=contest?[['team','天象館 · Team project'],['other','自選賽
      <small>逐格替換 […]，再收起句框用自己的話重寫。<span lang="en">Replace each […]. Hide the frame and write it in your own words.</span></small>
      <button id="wr-starter">填入空白初稿 · Use in an empty draft</button>
     </details>
-    {!solo&&<details><summary>需要提示 · Hint</summary><Duo v={u.hint}/></details>}
+    {!solo&&<details class="wr-short-hint"><summary>需要提示 · Hint</summary><Duo v={u.hint}/></details>}
    </div>
    <h3>核對重點<small lang="en">Use these questions in review</small></h3>
    {!solo&&<small id="wr-adapt" hidden>示例取自課堂短題，請依選題調整。<span lang="en">Adapt the lesson example to your case.</span></small>}
    <div id="wr-class-checks">
-   {u.checks.map((v,i)=><label class="wr-check"><input type="checkbox" data-save={'check'+i}/><span>{v[0]}<small lang="en">{v[1]}</small></span></label>)}
+   {u.checks.map((v,i)=><label class="wr-check"><input type="checkbox" data-save={'check'+i}/><span class="wr-short-check">{v[0]}<small lang="en">{v[1]}</small></span><span class="wr-mapped-check">{mappedChecks[i][0]}<small lang="en">{mappedChecks[i][1]}</small></span></label>)}
    </div>
    <div id="wr-project-checks" hidden>
     {contest&&<div data-alternate-project hidden class="wr-tip">
@@ -103,7 +118,7 @@ const projects=contest?[['team','天象館 · Team project'],['other','自選賽
      ['哪一句需要收窄？有沒有說明修訂理由？','Which claim needs a limit? Have you justified the revision?']
     ].map((v,i)=><label class="wr-check"><input type="checkbox" data-project-check={i}/><span>{v[0]}<small lang="en">{v[1]}</small></span></label>)}
    </div>
-   {!solo&&<details id="wr-compare"><summary>修訂後才對照 · Compare after revising</summary>
+   {!solo&&<details id="wr-compare"><summary>修訂後對照課堂短題 · Compare the lesson example after revising</summary>
     {exhibits[u.id]&&<Exhibit id={u.id}/>}
     <blockquote lang="en">{u.model}</blockquote>
     <a href={paperLink(track.key)+'#part-'+(models[track.key].sections.findIndex(s=>s.units.includes(u.id))+1)}>放回整篇論文看 · Read in context ↗</a>
@@ -158,3 +173,8 @@ const projects=contest?[['team','天象館 · Team project'],['other','自選賽
  </section>
  </div>
 </section>
+<style>
+ .wr-mapped-check,
+ #practice:has(.wr-mapped:not([hidden])) :is(.wr-short-check,#wr-frame,.wr-short-hint){display:none}
+ #practice:has(.wr-mapped:not([hidden])) .wr-mapped-check{display:block}
+</style>

@@ -8,7 +8,7 @@ const q=(z,e,n=2)=>'<div class="q">'+p(z,e)+'<i></i>'.repeat(n)+'</div>'
 const table=(head,rows)=>'<table><thead><tr>'+head.map(x=>'<th>'+x+'</th>').join('')+'</tr></thead><tbody>'+rows.map(row=>'<tr>'+row.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')+'</tbody></table>'
 function page(z,e,step,body){
  const num=pages.length+1
- pages.push('<section><header>初三建模　／　TEAM WORKSHOP　　 <a href="'+site+'#'+step+'">站內工具 · Open the activity ↗</a></header><main><h1>'+z+'<small lang="en">'+e+'</small></h1>'+body+'</main><footer>三人一隊　／　保留原稿　·　Keep your first draft<span>0'+num+' / 08</span></footer></section>')
+ pages.push('<section><header>數學建模　／　TEAM WORKSHOP　　 <a href="'+site+'#'+step+'">站內工具 · Open the activity ↗</a></header><main><h1>'+z+'<small lang="en">'+e+'</small></h1>'+body+'</main><footer>三人一隊　／　保留原稿　·　Keep your first draft<span>0'+num+' / 08</span></footer></section>')
 }
 page('先分開做，一人一張','One proposal each','ideas',
 p('影印本頁三份。各人先用同一份題目，獨自寫好才交換。可用自己的題目或以下練習。最後一頁有對照。','Make three copies. Each person starts from the same brief and writes alone before sharing. Use your own problem or the exercise below. Checks are on the last page.')+

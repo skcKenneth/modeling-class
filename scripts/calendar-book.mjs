@@ -25,7 +25,7 @@ function table(head, rows, kind = '') {
 function page(zh, en, ...blocks) {
   const num = pages.length+1
   pages.push(`<section>
-    <header><b>初三建模　/　校刊編輯室</b><span lang="en">SCHOOL MAGAZINE</span>
+    <header><b>數學建模　/　校刊編輯室</b><span lang="en">SCHOOL MAGAZINE</span>
       <a href="${site}">網上活動 · Online activity</a></header>
     <main><h1>${bi(zh,en)}</h1>${blocks.join('')}</main>
     <footer>${num===6?'參考答案 · Answer key':'模擬資料 · Fictional data　 /　 第 6 頁另印 · Print p. 6 separately'}

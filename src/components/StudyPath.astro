@@ -1,0 +1,66 @@
+---
+import {pathBooks,pocket,totalSheets} from '../data/study-path.mjs'
+import {url} from '../lib/course.mjs'
+import '../styles/study-path.css'
+---
+<section id="path" class="study">
+ <div class="sp-title">
+  <h2>我應該由哪裏開始？<small lang="en">Choose your next task</small></h2>
+  <a href={url(pocket)}>雙語學生選冊 · {totalSheets} pages ↓</a>
+ </div>
+ <p>只選現在需要的一項。想從頭練習完整流程，可跟下方的<a href="#trail">六步路線</a>。<small lang="en">Choose one task for now. To practise the full process, follow the six steps below.</small></p>
+ <div class="sp-fork">
+  <nav aria-label="按目前進度選擇 · Choose your starting point">
+   {pathBooks.map(b=><a href={'#pick-'+b.key} data-pick={b.key} aria-controls={'pick-'+b.key}>
+    <span>{b.need[0]}<small lang="en">{b.need[1]}</small></span><span aria-hidden="true">→</span>
+   </a>)}
+  </nav>
+  <div class="sp-page" aria-live="polite">
+   {pathBooks.map(b=><article id={'pick-'+b.key} data-guide={b.key}>
+    <div class="eyebrow">學生選冊　/　{b.pages.length===1?'P.':'PP.'} {b.sheet}</div>
+    <h3>{b.name[0]}<small lang="en">{b.name[1]}</small></h3>
+    <p>{b.action[0]}<small lang="en">{b.action[1]}</small></p>
+    <div class="sp-evidence"><b>做完留下甚麼？ · Keep</b><p>{b.evidence[0]}<small lang="en">{b.evidence[1]}</small></p></div>
+    <div class="jr-tools">
+     <a class="btn" href={url(b.open[0])}>{b.open[1]} · {b.open[2]} →</a>
+     <a href={url(b.next[0])}>{b.next[1]} · {b.next[2]} ↗</a>
+    </div>
+   </article>)}
+  </div>
+ </div>
+ <div class="sp-foot"><a href="#trail">由頭做完整專題 · Six steps ↓</a><a href={url('library/#packs')}>分冊及原版 · Find a workbook →</a><a href={url('library/#stargazing')}>三人同題分層練習 · Team practice →</a></div>
+</section>
+<script>
+ const root=document.getElementById('path')
+ if(root){
+  const tabs=Array.from(root.querySelectorAll('a[data-pick]'))
+  const pages=Array.from(root.querySelectorAll('[data-guide]'))
+  const chosen=()=>tabs.find(a=>a.hash===location.hash)
+  function show(a){
+   tabs.forEach(t=>t===a?t.setAttribute('aria-current','location'):t.removeAttribute('aria-current'))
+   pages.forEach(p=>p.hidden=p.id!==a.hash.slice(1))
+  }
+  const jump=()=>{
+   const a=chosen()
+   if(!a)return
+   show(a)
+   const target=matchMedia('(max-width: 750px)').matches?root.querySelector('.sp-page'):root
+   target.scrollIntoView({block:'start'})
+  }
+  show(chosen()||tabs[0])
+  if(chosen())requestAnimationFrame(jump)
+  window.addEventListener('hashchange',jump)
+  for(const a of tabs)a.addEventListener('click',e=>{
+   if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return
+   e.preventDefault()
+   if(a.hash!==location.hash)history.pushState(null,'',a.hash)
+   show(a)
+   if(matchMedia('(max-width: 750px)').matches||e.detail===0){
+    const target=root.querySelector('article:not([hidden])')
+    target.tabIndex=-1
+    target.focus({preventScroll:true})
+    target.scrollIntoView({block:'start'})
+   }
+  })
+ }
+</script>

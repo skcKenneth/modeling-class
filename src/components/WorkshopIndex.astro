@@ -1,0 +1,34 @@
+---
+import {url} from '../lib/course.mjs'
+import {unitPath} from '../lib/foundation.mjs'
+const rows=[
+ ['mixing-tank','混合槽','Mixing tank','10.4','先檢查質量平衡，再把步長減半，看看結果有多大改變。','Balance mass first. Halve the step and compare the results.'],
+ ['population-inference','種群資料','Population inference','6.4','只用截至第 8 日（含當日）的 17 筆資料校準。用往後同一批 24 筆觀測，比較兩個模型。','Fit through day 8 inclusive using 17 observations. Test both models on the same 24 later observations.'],
+ ['sir-dynamics','傳播模型','SIR dynamics','10.4','確認三組人數非負、合計不變，再比較不同介入日。','Check nonnegative counts and a constant total before comparing intervention dates.'],
+ ['agent-simulation','代理人模擬','Agent simulation','7.2','先手算一個小格子的鄰居比例。用同一初始狀態，改變更新順序。','Check a neighbourhood by hand. Change the update order while keeping the starting state.'],
+ ['resource-allocation','資源分配','Resource allocation','9.3','列出頂點。若產品不能切開，用整數逐一查核，看看建議會否改變。','List the vertices. Check whole items separately and see if the recommendation changes.'],
+ ['diffusion','擴散','Diffusion','7.5','先確定邊界條件。在週期邊界下，檢查總量，再改變網格。','Check boundary conditions. Under periodic boundaries, verify the total before changing the grid.']
+]
+const folder='resources/modeling-workshop/population-inference/'
+---
+<section id="workshops">
+ <h2>六個實驗，如何選？<small lang="en">Which workshop fits your question?</small></h2>
+ <p>先用一個小例子寫下預測。完成工坊後，留時間讓同伴用相同輸入重跑。這些實驗用模擬資料。<small lang="en">Predict one small case. Leave time for a partner to rerun the same inputs. The workshops use simulated data.</small></p>
+ {rows.map(([id,z,e,u,zh,en])=><div class="wi">
+  <div><a href={url('legacy/zh/teaching/modeling-workshop/'+id+'/')}>{z} ↗</a><br/><a href={url('legacy/teaching/modeling-workshop/'+id+'/')}>{e} ↗</a></div>
+  <div>{zh}<small lang="en">{en}</small>
+   {id==='population-inference'&&<aside>
+    原表的基準欄是另一組 Logistic 預測。比較指數模型請取下列新表。<small lang="en">The original baseline column is a reference logistic prediction. Use the comparison file for the exponential model.</small>
+    <a href={url(folder+'comparison.csv')} download>雙模型表 · Comparison CSV ↓</a>　<a href={url(folder+'comparison.txt')}>重算說明 · Recheck →</a>
+   </aside>}
+  </div>
+  <a href={unitPath(u)}>溫習 · Unit {u} →</a>
+ </div>)}
+</section>
+<style>
+ .wi{display:grid;grid-template-columns:1fr 2.6fr .82fr;gap:1rem;border-top:1px solid var(--line);padding:1rem 0}
+ .wi a{color:#195652;text-decoration:underline;text-underline-offset:3px}
+ .wi small{display:block;font-size:.92em}
+ aside{margin-top:.5rem;border-left:3px solid #7a1e3a;padding:.5rem .75rem;font-size:.91rem}
+ @media(max-width:720px){.wi{grid-template-columns:1fr;gap:.6rem}}
+</style>

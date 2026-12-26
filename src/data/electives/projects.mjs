@@ -5,19 +5,19 @@ const project = (chapters, title, question, baseline, test, evidence) =>
 
 export default {
   ode: [
-    project([1, 4, 10],
+    project([1, 4, 6, 10],
       t`量度設計與溫度預測¦Temperature measurements and prediction`,
       t`同樣只有十二次讀數，集中量表面或分給表面與核心，哪種安排較能預測環境改變後的核心溫度？¦With twelve readings, does sampling the surface alone or splitting readings between surface and core better predict core temperature after an ambient change?`,
       t`先重現單一冷卻曲線。加入核心與表面之間的熱交換，指定兩個已知熱容量和初溫。以固定室溫產生模擬讀數，分別估計內外兩個換熱係數。¦Reproduce a single cooling curve. Add core-to-surface exchange with known heat capacities and initial temperatures. Generate synthetic readings at constant room temperature and estimate the internal and external transfer coefficients for each design.`,
       t`用相同噪聲幅度重複試驗。把室溫突然降低 8°C 的完整過程留作測試，禁止重新估計。另試核心與表面幾乎同溫的情境。¦Repeat at the same noise level. Reserve the entire response to an 8°C drop in room temperature for testing without refitting. Also test an almost isothermal object.`,
       t`交出兩個熱收支式、取樣時刻、參數誤差面及留出殘差圖。說明哪種誤差足以改變量測建議。¦Submit both heat balances, sampling times, parameter error surfaces and held-out residual plots. State what error would change the measurement recommendation.`),
-    project([6, 2, 4, 12],
+    project([2, 4, 6, 12],
       t`同量清水的沖洗決策¦Flushing with a fixed water budget`,
       t`清水只流經第一室。把大流量安排在前段或後段，能否令兩室更早同時達標？¦Clean water passes only through chamber one. Can an early or late high-flow interval bring both chambers below target sooner?`,
       t`先以兩個 10 L 水室核對封閉交換的總質量。再在第一室加入等量清水流入和混合液流出，兩室初濃度均為 1 g/L。基準為每分鐘 2 L，持續 20 分鐘。¦Check mass in two sealed 10 L chambers with exchange. Add equal clean inflow and mixed outflow to chamber one, starting both at 1 g/L. Use 2 L/min for 20 minutes as baseline.`,
       t`每段 10 分鐘，比較先 3 後 1 和先 1 後 3 L/min。把交換流量減半，另與完全混勻的 20 L 單室對照。¦Use ten-minute intervals and compare 3 then 1 against 1 then 3 L/min. Halve the exchange rate and compare with a fully mixed 20 L tank.`,
       t`列出用水量、質量殘差、最慢水室和兩室均低於 0.25 g/L 至終點的最早時間。保留逾時方案，檢查改變門檻會否反轉排序。¦Tabulate water use, mass residual, slower chamber and earliest time both stay under 0.25 g/L until the end. Retain missed deadlines and check for rank reversal under a new threshold.`),
-    project([11, 5],
+    project([5, 11],
       t`線性振動模型的適用範圍¦Range of a linear vibration model`,
       t`擺從靜止釋放，初始角度在甚麼範圍內可以用線性模型預測週期？¦For a pendulum released from rest, which starting angles allow a linear period prediction?`,
       t`固定無量綱時間和零阻尼，先以線性回復力重現 $2\pi$ 週期。預先設定相對週期誤差容限，例如 1%。¦Fix dimensionless time and zero damping. Recover period $2\pi$ with a linear restoring force. Set a relative period error tolerance in advance, for example 1%.`,
@@ -25,7 +25,7 @@ export default {
       t`列出線性基準殘差、非線性週期的縮步差及模型誤差。報告通過與未通過的相鄰角度，說明取樣如何限制結論。¦Report the linear residual, nonlinear period change on refinement and model error. Give neighbouring passing and failing angles and explain the limit imposed by sampling.`)
   ],
   ds: [
-    project([9, 6],
+    project([6, 9],
       t`擾動後的穩定範圍¦Stability after a disturbance`,
       t`對同一個軟化彈簧，哪些初值有回復保證，哪些只有有限時間內回復的觀察？¦For the same softening spring, which starts have guaranteed recovery and which only show recovery over a finite window?`,
       t`取阻尼 0.5，求原點的線性特徵根。再由能量導數和不變集推導中央勢阱內的保證區域，逐條列出假設。¦Set damping to 0.5 and find the linear eigenvalues at zero. Derive a certified region inside the central well using the energy derivative and invariant set, listing the assumptions.`,
@@ -37,7 +37,7 @@ export default {
       t`先由三次開關方程的平衡和零斜率條件求兩個摺點。由兩端穩定支出發，以首次輸出換號定義觀測跳變。¦Use equilibrium and zero-slope conditions to locate both folds of the cubic switch. Start on stable branches at opposite ends and define observed jumps by first sign change.`,
       t`交叉比較間距 0.04、0.02、0.01 和停留時間 4、16、64。再用只有單一平衡的 $\dot x=s-x$ 作對照，另將積分步長減半。¦Cross spacings 0.04, 0.02 and 0.01 with dwell times 4, 16 and 64. Use the single-equilibrium control $\dot x=s-x$ and independently halve the integration step.`,
       t`每次報告跳變區間、與摺點的距離及未跳變紀錄。分開討論取樣解析度、動態延遲和真正的多穩態。¦Report jump brackets, distances from folds and absent jumps. Discuss sampling resolution, dynamic delay and genuine multistability separately.`),
-    project([12, 7, 8],
+    project([7, 8, 12],
       t`快慢轉換與放電成因¦Fast–slow transitions and spike origins`,
       t`只給放電時間，能否分辨脈衝驅動的積分發放模型與有內部慢回饋的振子？¦Can spike times alone distinguish a pulse-driven integrate-and-fire model from an oscillator with internal slow feedback?`,
       t`先跑振子，記錄放電、慢變量與轉換時刻。另由積分發放解析式選擇矩形脈衝的高度與寬度，只以首兩串放電調整脈衝。¦Run the oscillator and record spikes, slow variable and transition times. Choose rectangular pulse height and width from the integrate-and-fire solution, fitting only the first two bursts.`,
@@ -45,7 +45,7 @@ export default {
       t`交出放電時間圖、每串數目、串間距和相圖。先訂時間容差，再列出不能區分的案例及一種能進一步區分的觀測。¦Supply spike rasters, counts per burst, interburst gaps and phase plots. Prespecify a timing tolerance and report any indistinguishable cases plus one additional discriminating observation.`)
   ],
   nm: [
-    project([8, 3, 7],
+    project([3, 7, 8],
       t`沖洗時限與事件定位¦Flushing deadlines and event location`,
       t`濃度近似已經很準確，首次低於門檻的時間是否也足夠準確？¦When concentration is accurate, is the predicted first threshold crossing accurate enough?`,
       t`用 $C(t)=e^{-kt}$ 作參考，取 $k=0.5$ 和門檻 0.1。比較首次低於門檻的網格時間與步內線性插值時間。¦Use $C(t)=e^{-kt}$ with $k=0.5$ and threshold 0.1 as reference. Compare first below-threshold grid time with within-step linear interpolation.`,
@@ -57,7 +57,7 @@ export default {
       t`用十二個感測器估計 $y=a+bx$，真值取 $a=1,b=2$。比較均勻分布於 $[0,1]$ 和集中於中點的佈置，兩者共用相同噪聲樣本及 QR 解法。¦Estimate $y=a+bx$ with twelve sensors and truth $a=1,b=2$. Compare uniform placement on $[0,1]$ with a central cluster using paired noise samples and the same QR solver.`,
       t`逐步縮窄佈置寬度，先預測哪個奇異值會變小。另以靠近左端的佈置檢查推論，保留重合量測造成的秩虧情形。¦Narrow the layout and predict which singular value will shrink. Check with a separate left-edge cluster, retaining rank-deficient cases from coincident measurements.`,
       t`固定隨機種子，列出條件數、係數誤差及保留位置 $x=0.5,1.2$ 的預測誤差分布，分開解讀內插與外推。¦Fix a random seed. Report condition numbers, coefficient errors and prediction error distributions at reserved positions $x=0.5,1.2$. Interpret interpolation and extrapolation separately.`),
-    project([12, 7, 8],
+    project([7, 8, 11, 12],
       t`剛性與達標成本¦Stiffness and the cost of accuracy`,
       t`快模態越來越快時，在同一輸出精度下哪一種步進方法成本最低？¦As the fast mode accelerates, which time integrator costs least at a common output accuracy?`,
       t`以衰減率 1 和 $p$、初值各為 1 的兩個模態為基準。固定輸出時間 0.1、0.5、1 和最大絕對誤差 0.002，對照解析指數解。¦Use two modes starting at one with decay rates 1 and $p$. Fix outputs at 0.1, 0.5 and 1 and maximum absolute error 0.002 against exact exponentials.`,
@@ -65,7 +65,7 @@ export default {
       t`預設步數上限，列明函數次數、線性求解、拒步、運行環境與重複計時。只在達標組別排名，並列出所有失敗和超支設定。¦Set a step budget. Report evaluations, linear solves, rejected steps, environment and repeated timings. Rank qualifying runs and list every failure and budget overrun.`)
   ],
   pde: [
-    project([11, 1, 6],
+    project([1, 6, 11],
       t`局部沖洗與最慢位置¦Local flushing and the last cell to clear`,
       t`全槽平均達標時，哪裏仍有染料？若要求每格都達標，需要改變多少流量？¦Where does dye remain when the mean clears? How must flow change if every cell has to pass?`,
       t`在單位方槽關閉源項和邊界通量，先用非均勻濃度查總量。再由左側送清水、右側等量排出，固定初始分布和側壁無流條件。¦Disable sources and boundary fluxes in a unit square tank and verify total mass for nonuniform concentrations. Then feed clean water on the left with equal outflow on the right, keeping the initial profile and sealed side walls fixed.`,
@@ -77,7 +77,7 @@ export default {
       t`用相同長度、截面和初溫 60°C，側面隔熱，兩端接 20°C 熱庫。以共同單位指定兩組模擬材料的熱導率與體積熱容量 $(4,2)$、$(1,1)$，先比較棒心降至 30°C 的時間。¦Fix length, area, initial temperature 60°C, insulated sides and 20°C reservoirs at both ends. Assign synthetic conductivity and volumetric heat capacity pairs $(4,2)$ and $(1,1)$ in common units. Compare times for the centre to reach 30°C.`,
       t`先在同一物理區域以 20、40、80 格核對收斂，再換成有限換熱，掃描兩端共同的換熱係數。每組保持穩定步長並獨立縮步。¦Check convergence on the same physical domain with 20, 40 and 80 cells. Then switch to finite exchange and vary the common transfer coefficient at both ends. Use stable steps and refine time independently.`,
       t`交出端點熱通量、熱收支誤差、另一求解法的核對值與排序圖。排序差小於估計數值誤差時標為未定。¦Submit end heat fluxes, heat balance errors, a second solver check and a ranking plot. Flag rankings as unresolved when differences fall within estimated numerical error.`),
-    project([12, 5, 9],
+    project([5, 9, 12],
       t`圖樣辨識與模態增長¦Pattern identification and modal growth`,
       t`最早放大的空間波形，能否由均勻平衡的線性化預測？¦Can linearization about the homogeneous equilibrium predict the earliest growing spatial wave?`,
       t`先在週期環以單一餘弦波核對純擴散衰減率。再查無擴散反應的穩定性，逐個允許波數計算反應擴散矩陣的最大特徵值實部。¦On a periodic ring verify the pure diffusion decay rate of one cosine. Then test reaction stability without diffusion and compute the largest eigenvalue real part of the reaction–diffusion matrix at each allowed wavenumber.`,

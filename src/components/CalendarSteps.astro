@@ -1,0 +1,61 @@
+---
+import {url} from '../lib/course.mjs'
+import {pairCode, printerDays, assemblyLines} from '../lib/calendar-steps.js'
+import '../styles/calendar-steps.css'
+---
+<details id="code" class="ct-section cal-steps">
+ <summary>選做　把九格變成兩個迴圈 <small lang="en">Optional · From nine cells to two loops</small></summary>
+ <p>先在<a href="#hand">紙上那張表</a>試一格，再按「下一行」。遇到 <code>for</code> 就取下一個日子。外圈固定 A 的開始日，內圈由左至右試齊 B 的日子，才往下移一行。<small lang="en">Try one cell <a href="#hand">by hand</a>, then choose Next line. Each <code>for</code> takes the next date. Hold A’s start fixed while trying every B date across the row. Only then move down.</small></p>
+ <div class="ct-grid">
+  <div>
+   <pre tabindex="0" aria-label="兩件工作的 Python 程式 · Python for two jobs"><code id="cal-python">{pairCode(4)}</code></pre>
+   <div class="ct-tools">
+    <button type="button" id="cal-step-back">上一步 · Back</button>
+    <button type="button" id="cal-step-next" data-calc>下一行 · Next line</button>
+    <button type="button" id="cal-step-cell">下一格 · Next cell</button>
+    <button type="button" id="cal-step-reset">從頭看 · Restart</button>
+   </div>
+   <div role="status" aria-atomic="true" class="ct-result" id="cal-step-hint"></div>
+  </div>
+  <div>
+   <table id="cal-step-grid">
+    <caption>這次試到哪一格？ · Which cell are we testing?</caption>
+    <thead><tr><th scope="col">a ＼ b</th>{printerDays.map(b=><th scope="col">D{b}</th>)}</tr></thead>
+    <tbody></tbody>
+   </table>
+   <p>× 超出期限　T 同日要全組　✓ 印出配對<small lang="en">× Past deadline　T Same team needed　✓ Pair printed</small></p>
+   <p><code>if</code> 的條件成立，才執行下面多縮排一層的指令。<code>continue</code> 只跳過這一格。看 (1, 2)、(1, 4) 和 (1, 6) 各走到哪一行，再對照紙上的記號。<small lang="en">The indented line under <code>if</code> runs only when the condition is true. <code>continue</code> skips just this cell. Trace (1, 2), (1, 4) and (1, 6). Where does each go? Compare with your marks.</small></p>
+  </div>
+ </div>
+ <h3>改一個數，會剩多少格？<small lang="en">Change one number. How many pairs survive?</small></h3>
+ <p>先估 D4，再把第一行的 <code>last</code> 改成 3 或 5。A 要連做兩天，最遲可從哪天開始？印機哪幾天仍可用？這裏只改 A、B 的練習。<small lang="en">Predict for D4, then set <code>last</code> on line 1 to 3 or 5. When can A start and still fit both days? Which printer dates remain? This changes only the A and B exercise.</small></p>
+ <form id="cal-guess" class="ct-tools" novalidate>
+  <label>最後一天 · Last day
+   <select id="cal-step-last">{[3,4,5,6,7].map(n=><option value={n} selected={n===4}>D{n}</option>)}</select>
+  </label>
+  <label>我估有幾格可行 · Predicted pairs
+   <input id="cal-step-guess" type="number" min="0" required step="1" inputmode="numeric" autocomplete="off"/>
+  </label>
+  <button type="submit" data-calc>核對預測 · Check prediction</button>
+ </form>
+ <div role="status" aria-atomic="true" class="ct-result" id="cal-step-result"></div>
+ <h3>在 Python 試一次<small lang="en">Run it in Python</small></h3>
+ <p>上面是逐行圖解。到 2.3 選「例題」，先下載原稿備份。編輯器會自動保存。貼上八行程式，每深入一層留四個空格，按「執行」。把 <code>last</code> 改回 4，逐行數清輸出的配對。<small lang="en">The trace above illustrates the steps. In 2.3 choose Worked examples and download a backup first. The editor autosaves. Paste all eight lines, keeping four spaces per level. Press Run. Set <code>last</code> back to 4, run again and count the printed pairs.</small></p>
+ <div class="ct-tools">
+  <button type="button" id="cal-step-copy">複製八行 · Copy eight lines</button>
+  <a href={url('core/unit/2.3/#lab')} target="_blank" rel="noopener">開啟 2.3 編輯器 · Open editor ↗</a>
+  <span id="cal-copy-note" role="status"></span>
+ </div>
+ <details>
+  <summary>再加 C，八件工作要寫八層嗎？ · Add C. Do eight jobs need eight loops?</summary>
+  <p>把 <code>last</code> 改成 7。A 在 a＋1 完成，B 在 b 完成。兩者較遲那天的翌日，才可開始裝嵌。把第八行 <code>print(a, b)</code> 換成以下兩行，保留開頭的空格。<small lang="en">Set <code>last</code> to 7. A ends on a + 1 and B on b. Assembly can start the day after the later finish. Replace line 8 with these two lines, keeping their leading spaces.</small></p>
+  <pre tabindex="0" aria-label="替換第八行 · Replace line eight"><code>{assemblyLines}</code></pre>
+  <p><code>range</code> 不包括右端，所以寫 <code>last + 1</code> 才能試到最後一天。每行輸出是一張完整表。圈出最小的 c，再數有多少行同樣快。<small lang="en"><code>range</code> stops before its upper bound. Use <code>last + 1</code> to include the last day. Each output line is a complete plan. Circle the smallest c and count the ties.</small></p>
+  <p>工作多時，把規則寫成下一步的工作表。每次只讀一行，試一個開始日，查前置工作和每天的人手、設備。合規就記下佔用的日子，沿用同一套檢查來排下一件。走不通就撤回上一件，試它的下一個日子。這樣加一件工作只要多填一行。<small lang="en">For more jobs, use the table in step 2. Read one row, try a start and check prerequisites, staff and equipment on every day. Mark occupied dates and repeat the same checks for the next job. If stuck, undo the last job and try its next start. Each extra job takes one more row.</small></p>
+ </details>
+ <a href="#lab">加回 C，核對完整表 · Add C and check full plans →</a>
+</details>
+<script>
+ import {mountCalendarSteps} from '../lib/calendar-steps.js'
+ mountCalendarSteps()
+</script>

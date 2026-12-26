@@ -1,0 +1,32 @@
+.cal details.cal-steps{border-block:1px solid var(--line);margin:.4rem 0 1.4rem;scroll-margin-top:1.2rem}
+.cal-steps>summary{font-size:1.18rem}
+.cal-steps>summary small{display:inline-block;margin-left:.5rem}
+.cal-steps .ct-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.cal-steps table{font-variant-numeric:tabular-nums;table-layout:fixed}
+.cal-steps caption{font-weight:600;text-align:left;color:var(--lake);padding-bottom:.6rem}
+.cal-steps :is(th,td){text-align:center}
+.cal-steps td[aria-current=step]{background:var(--wine);color:white;outline:2px solid var(--wine);outline-offset:1px}
+.cal .cal-steps pre{white-space:pre;overflow:auto;margin:.4rem 0;padding:.6rem;line-height:1.65;font-size:clamp(.84rem,3.4vw,1rem)}
+.cal-steps code{font-family:Consolas,monospace}
+#cal-python{display:block;min-width:max-content;padding-left:2em}
+#cal-python [data-line]{position:relative}
+#cal-python [data-line]::before{content:attr(data-line);position:absolute;left:-1.65em;color:var(--sub);user-select:none}
+#cal-python .on-line{color:white;background:var(--wine);outline:2px solid var(--wine)}
+#cal-python .on-line::before{color:var(--wine);font-weight:bold}
+.cal-steps .ct-tools{gap:.55rem}
+.cal-steps .ct-tools button{padding:.46rem .65rem}
+.cal-steps #cal-step-hint{min-height:6.5rem}
+.cal-steps .ct-grid button{font-size:.9rem}
+.cal-steps #cal-guess{align-items:flex-end}
+.cal-steps #cal-guess label{margin:0}
+.cal-steps #cal-step-guess{width:100%}
+.cal-steps h3{margin-top:1.5rem}
+@media(max-width:1160px){
+ .cal-steps .ct-grid .ct-tools{display:grid;grid-template-columns:1fr 1fr}
+ .cal-steps .ct-grid button{padding-inline:.2rem}
+}
+@media(max-width:820px){
+ .cal-steps .ct-grid{grid-template-columns:minmax(0,1fr);gap:0}
+ .cal-steps>summary small{display:block;margin:0}
+ .cal-steps #cal-step-hint{min-height:8.5rem}
+}

@@ -1,19 +1,22 @@
 ---
 import Shell from '../../../components/Shell.astro'
+import StudyPath from '../../../components/StudyPath.astro'
+import StudyCheckpoint from '../../../components/StudyCheckpoint.astro'
 import {bridges,milestones} from '../../../data/junior.mjs'
 import {url} from '../../../lib/course.mjs'
 import '../../../styles/junior.css'
 ---
-<Shell title="初三自學路線 · First modeling project">
+<Shell title="建模自學路線 · First modeling project">
 <div class="jr">
- <div class="crumb"><a href={url('core/')}>← 共同基礎 · All lessons</a><span>初三自學　/　FIRST PROJECT</span></div>
+ <div class="crumb"><a href={url('core/')}>← 共同基礎 · All lessons</a><span>建模入門　/　FIRST PROJECT</span></div>
  <div class="jr-head">
   <div>
    <h1>第一次做建模<small lang="en">Your first modeling project</small></h1>
    <p>只需紙筆和瀏覽器。由一個校園決定開始，完成一次計算，換一道題，再用英文說明建議。遇到新數學才選讀下面的小練習。
    <small lang="en">Start with a school decision, check a calculation, then try a new question and write a recommendation. Use the maths below when needed. All you need is paper and a browser.</small></p>
-   <div class="actions"><a class="btn" href={url(milestones[0][5])}>先試名牌題 · Try 1.1 →</a><a href="#maths">補一個概念 · Maths ↓</a></div>
-   <a href={url('foundation/junior-guide.pdf')} class="jr-book">下載雙語自修冊 · Printable workbook ↓</a>
+   <div class="actions"><a class="btn" href="#path">按需要選任務 · Choose a task ↓</a><a href="#trail">完整六步 · Full project ↓</a></div>
+   <div class="jr-tools"><a class="jr-book" href="#maths">補一個概念 · Maths ↓</a><a href="#checkpoint">獨立試算 · Check yourself ↓</a></div>
+   <a href="#trail" id="jr-return" class="jr-book" hidden></a>
   </div>
   <div class="jr-demo">
     <b>先猜一猜　/　Try a prediction</b>
@@ -30,22 +33,25 @@ import '../../../styles/junior.css'
     <small>兩隊起初各六人，輪流取飯，沒有新來者。<span lang="en"> Two lines of six take turns. No new arrivals.</span></small>
   </div>
  </div>
+ <StudyPath/>
  <section id="trail">
   <h2>六步做完一次<small lang="en">Six steps to a first draft</small></h2>
-  <p>每步先試做，回來記下證據。需要重讀時可從任一步開始。<small lang="en">Try each task, then return to record your evidence. Revisit any step.</small></p>
+  <p>這六步用不同例子練習完整流程。先試做，再回來記下證據。計數只表示留下紀錄，請自行查核內容。<small lang="en">Practise the full process on several examples. Return after each task. The count tracks notes, not correctness.</small></p>
   <div class="jr-status"><output id="jr-count" aria-live="polite"></output><progress max="6" value="0" aria-label="已有紀錄的步驟 · Steps with evidence"></progress><span id="jr-save" role="status">只存本機 · Local only</span></div>
   <ol class="jr-path">
-   {milestones.map(([id,z,e,task,en,route,bridge],i)=><li>
+   {milestones.map(([id,z,e,task,en,route,bridge],i)=><li id={'step-'+(i+1)}>
     <div class="jr-k">{String(i+1).padStart(2,'0')}</div>
     <div>
      <h3><a href={url(route)}>{z} ↗<small lang="en">{e}</small></a></h3>
      <a class="jr-go" href={url(route)}>{id}　前往 · Open →</a>
-     {bridge&&<a class="jr-go" href={'#'+bridge}>用小例試算 · Try a smaller case</a>}
+     {i===1?<a class="jr-go" href={url('core/inquiry/p1/#work')}>先估一個圓環 · Estimate one ring</a>:bridge&&<a class="jr-go" href={'#'+bridge}>用小例試算 · Try a smaller case</a>}
     </div>
     <div>
      <p>{task}<small lang="en">{en}</small></p>
      {i===0&&<p>寫下初稿，打開「對照課後版，再修訂」，看同一題號。若算錯，指出第一個不同的數。<small lang="en">Keep the draft. Open Compare and revise, match the exercise ID and find the first difference.</small></p>}
      {i===1&&<a href={url('core/unit/2.2/')}>先學變數 · Variables in 2.2 ↗</a>}
+     {i===1&&<a class="jr-go" href={url('core/calendar/#code')}>看雙層迴圈 · Trace two loops ↗</a>}
+     {i===2&&<a href="#checkpoint">獨立選指標 · Check a decision ↓</a>}
      {i===3&&<div id="tickets">
       <div class="jr-tools"><a href={url('core/unit/7.1/')}>7.1 概率 · Probability ↗</a><a href={url('writing/data/attendance-worksheet.csv')} download>24 行空白表 · CSV ↓</a></div>
       <details><summary>第一行怎樣算？ · Work one row</summary>
@@ -55,7 +61,9 @@ import '../../../styles/junior.css'
       </details>
      </div>}
      {i===4&&<a href={url('core/transfer/#route-risk')}>由路線估計損壞 · Estimate damage from a map ↗</a>}
+     {i===4&&<a href={url('library/#stargazing')}>三人共用一題 · Team exercise ↗</a>}
      {i===5&&<>
+       <a href={url('writing/#evidence')}>先把數字寫成兩句英文 · Start with two sentences ↗</a>
        <p>在 C01 輸入題名，貼入英文初稿並修訂。複製修訂句到圖文稿，或按「查看本機稿件」，選自選賽題、核對題名，再勾選修訂稿。<small lang="en">In C01, name your project, paste the first draft and revise. Copy the revision into the paper or open local drafts, select Another contest, check the title and select the revision.</small></p>
        <div class="jr-tools"><a href={url('writing/solo/competition/?case=other#wr-paper-editor')}>圖文稿 · Illustrated paper ↗</a><a href={url('writing/solo/competition/?case=other#wr-rerun')}>交接 · Handover ↗</a><a href={url('writing/paper/competition/#wr-worked')}>交稿後看示範 · See an example after writing ↗</a></div>
      </>}
@@ -71,9 +79,9 @@ import '../../../styles/junior.css'
   <button type="button" data-log>下載我的自修紀錄 · Save notes (.txt)</button>
   <h3>完成六步後，試寫整篇論文<small lang="en">Ready for a full paper?</small></h3>
   <div class="jr-tools"><a class="btn" href={url('core/contest/')}>拆解歷屆題 · Contest workshop →</a><a href={url('writing/solo/competition/?case=other#wr-team')}>團隊換手 · Rehearse with a team ↗</a></div>
-  <p><a href={url('core/team/')}>三人提案、世界時鐘、合作驗算 · Team proposals, clocks and cross-checks →</a></p>
-  <p><a href={url('core/calendar/')}>工作會撞期？從九格手算開始重排 · Scheduling and delays without code →</a></p>
+  <p><a href={url('core/team/')}>三人提案及覆核 · Team workshop →</a>　<a href={url('core/calendar/')}>排程與改期 · Calendar lab →</a></p>
  </section>
+ <StudyCheckpoint/>
  <section id="maths">
   <h2>由手算走到新數學<small lang="en">From arithmetic to a new method</small></h2>
   <p>以下都是教學模擬數據。先用表格處理，再做變式。需要時打開圖解或提示，最後檢查你的解釋。<small lang="en">These data are simulated. Start with the table, then change the situation. Open support as needed and check your reasoning at the end.</small></p>
@@ -102,7 +110,11 @@ import '../../../styles/junior.css'
       </div>)}
       <label>{b.extend[0]}<small lang="en">{b.extend[1]}</small><textarea rows="3" maxlength="1600" data-jr={b.id+'-why'}></textarea></label>
       <details><summary>延伸核對 · Check your reasoning</summary>{b.reasoning[0]}<small lang="en">{b.reasoning[1]}</small></details>
-      <a href="#trail">回到六步路線 · Back to your project ↑</a>
+      <div class="jr-tools">
+       {b.id==='share'&&<a href="#checkpoint">換一題，自己選指標 · Try the printer case →</a>}
+       {b.id==='stock'&&<a href={url('core/inquiry/p1/')}>換一道圓環題學 Python · Try a new problem with rings →</a>}
+       <a href="#trail">回到六步路線 · Back to your project ↑</a>
+      </div>
      </div>
     </div>
   </details>)}

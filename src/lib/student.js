@@ -49,9 +49,12 @@ function finish(kill=true){
  stop.disabled=true;run.disabled=!valid
 }
 function stale(){if(!stop.disabled)finish();result.textContent='輸入已更改，請重跑 · Input changed. Run again.';chart.hidden=true}
+function paramValue(){
+ return param.tagName==='SELECT'?(param.value?Number(param.value):NaN):param.valueAsNumber
+}
 function draw(){
  if(!param)return
- let p=param.valueAsNumber
+ let p=paramValue()
  const river=flavor==='river', lp=flavor==='lp',P=river?200:20,m=sides?.value==='3'?1:2
  valid=Number.isFinite(p)&&(!slider||lp||(p>0&&p<P/2))
  run.disabled=!valid||!stop.disabled
@@ -82,7 +85,7 @@ function draw(){
 const matcher=/^p\s*=\s*([-+.\deE]+)[ \t]*(?:#.*)?$/m
 function update(){
  stale();draw()
- if(param&&Number.isFinite(param.valueAsNumber)){
+ if(param&&Number.isFinite(paramValue())){
  if(matcher.test(code.value))code.value=code.value.replace(matcher,'p = '+param.value)
  else code.value='p = '+param.value+'\n'+code.value
  if(sides)code.value=code.value.replace(/^sides = [34]$/m,'sides = '+sides.value)

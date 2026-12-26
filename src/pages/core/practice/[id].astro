@@ -11,6 +11,7 @@ export function getStaticPaths(){return groups.map(t=>({params:{id:t.id},props:{
 const {t}=Astro.props
 const entries=[t,...t.parts]
 const lesson=byUnit[t.unit]
+const backToGroup=practiceUnit(t.unit)+(t.appendix?'&collection=archive':'')
 const dynamics=/^G5-11\./.test(t.id)
 const linear=t.id.startsWith('G5-11.7-P-')
 const demo=linear?(t.notebook?t.id:'G5-11.7-P-'+({
@@ -80,7 +81,7 @@ const umap={
 ---
 <Shell title={t.id+' · '+kinds[t.type]} chapter={Number(t.unit.split('.')[0])-1} brief={t.prompt}>
 <div class="crumb"><a href={url('core/practice/')}>← 課本改編題 · Textbook practice</a>
-<a href={practiceUnit(t.unit)}>{t.unit}　同課練習 · Related problems</a></div>
+<a href={backToGroup}>{t.unit}　同課練習 · Related problems</a></div>
 <div class="eyebrow">{t.id.startsWith('G')?'GIORDANO':'姜 · JIANG'}　/　{kinds[t.type]}
 {t.id.startsWith('G5-A-MCM-')&&<span>　/　選讀附錄 A　{t.id.split('-')[3]} · Optional contest archive</span>}
 {t.id.startsWith('G5-B.1-')?'　/　選讀附錄 B.1 · Optional Appendix B.1':''}
@@ -156,7 +157,7 @@ const umap={
 </details>
 </section>)}
 </article>
-<div class="actions"><a href="#bank">↑ 返回題目 · Problem</a><a href={practiceUnit(t.unit)}>同課練習 · More from this lesson →</a></div>
+<div class="actions"><a href="#bank">↑ 返回題目 · Problem</a><a href={backToGroup}>同課練習 · More from this lesson →</a><a href={unitPath(t.unit)+'#example'}>重溫例題 · Review examples →</a></div>
 </Shell>
 <style>
 .practice-lab{margin:1.5rem 0;padding:1rem 1.25rem;border-inline-start:3px solid var(--tone);background:var(--paper)}

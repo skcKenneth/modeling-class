@@ -14,12 +14,11 @@ const inputs=[
 <Shell title="三人建模工作室 · Team workshop">
 <div class="ct tw">
  <div class="crumb"><a href={url('core/contest/')}>← 獨立解題 · Contest workshop</a><span>TEAM WORKSHOP</span></div>
- <p><a href={url('core/calendar/')}>要排工作和應付停工？用同一份日曆互相覆核 · Compare schedules and disruptions →</a></p>
  <div class="ct-head">
   <div><h1>三個人，怎樣揀模型？<small lang="en">Choosing a model together</small></h1>
   <p>各自寫一個方法，再交換試算。就算三人答案一樣，也要試一個會令大家改變想法的例子。<small lang="en">Work alone first. Exchange the calculations. Even if all three agree, try a case that could change your minds.</small></p>
   <a href="#ideas">寫我的第一張提案 → <span lang="en">Start a proposal</span></a>
-  <p><a href={url('transfer/team-workbook.pdf')}>雙語小組實作冊 · Team workbook ↓</a></p></div>
+  <p><a href={url('transfer/path/team.pdf')}>學生用頁 · Student pages ↓</a>　<a href={url('transfer/team-workbook.pdf')}>全冊含答案 · Full book with checks ↓</a></p></div>
   <div class="ct-question"><b>先猜一猜 · Try it first</b>
   <p>合唱排練兩日。甲方案每天分別有 4 和 0 人出席，乙方案有 2 和 2 人。兩個方案一樣好嗎？<small lang="en">A choir rehearses twice. Four singers come on one day and none on the other, or two on each day. Are these plans equally good?</small></p>
   <div class="singers" aria-hidden="true">{[4,0,2,2].map(n=><div>{[0,1,2,3].map(j=><i class:list={{present:j<n}}></i>)}</div>)}</div>
@@ -30,6 +29,9 @@ const inputs=[
  <p>只用代號。不輸入姓名、住址或真實行程。檔案留在你的裝置，離開前下載。<small lang="en">Use aliases. Omit personal information and real itineraries. Files stay on this device. Download them before leaving.</small></p>
  <section class="ct-section" id="ideas">
   <header><b>01</b><h2>分開試，先不看答案<small lang="en">Start independently</small></h2></header>
+  <p><a href={url('library/#stargazing')}>沒有題目？三人同做觀星日 · Try Stargazing Day together →</a></p>
+  <p>三人先各寫一行。A 把題設交給 B，B 交給 C，C 交給 A。只給輸入和規則，暫時收起自己的數字。若題目是排程，另查共用的人手。<small lang="en">Each person writes one row. Pass the inputs and rule from A to B, B to C and C to A. Withhold the result. For a schedule, check shared staff as well.</small></p>
+  <a href={url('core/calendar/')}>試排日曆 · Calendar lab →</a>
   <div class="ct-fields">
    <label>共同題名 · Project<input id="tc-title" maxlength="85"/></label>
    <label>同一題本版本 · Brief version<input id="tc-version" maxlength="30" value="v1"/></label>
@@ -129,7 +131,7 @@ const inputs=[
    <li>摘要最後寫。用不同顏色標出原題事實、網站時鐘及自訂假設。<small lang="en">Write the summary last. Mark prompt facts, clock data and assumptions in separate colours.</small></li>
   </ol>
   <p class="ct-question" lang="en">Our first rule tied ___ with ___. We then compared ___ using the same ___. Under ___ we would choose ___. We would change this advice if ___.</p>
-  <div class="ct-tools"><a href={url('writing/solo/competition/?case=other#wr-team')}>交題重算 · Send a check ↗</a><a href={url('writing/solo/competition/?case=other#wr-paper-editor')}>合成整篇 · Assemble the paper ↗</a></div>
+  <div class="ct-tools"><a href={url('writing/solo/competition/?case=other#wr-team')}>交題重算 · Send a check ↗</a><a href={url('writing/#evidence')}>修訂英文論證 · Revise a claim ↗</a><a href={url('writing/solo/competition/?case=other#wr-paper-editor')}>合成整篇 · Assemble the paper ↗</a></div>
  </section>
 </div>
 </Shell>

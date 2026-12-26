@@ -15,6 +15,7 @@ const {t}=Astro.props
  <Duo v={t.practice}/>
  {t.id==='P1'&&<div class="ring-intro">
   <b>先試一個環 · Start with one ring</b>
+  <Duo v={['手算用 π 約 3.14。先算直徑，再乘 π，最後只加一次接頭。程式用 math.pi，兩者的餘長可能略有不同。','Use 3.14 for π on paper. Multiply the diameter by π and add the join once. With math.pi in the program, the remainder may differ slightly.']}/>
   <Duo v={['預計一個環連接頭會用多少厘米？先寫估計，再在下面找出 # loop =。刪去整行，從行首寫 loop = 和你的算式，按「核對一個環」。','Estimate the length for one ring including its join. Record it, then replace the entire # loop = line below. Start at the left margin with loop = and your expression. Press “Check one ring”.']}/>
  </div>}
  <label>先寫預期和手算過程 · Prediction and hand check<textarea rows="4" data-field="work"></textarea></label>

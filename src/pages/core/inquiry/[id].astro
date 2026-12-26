@@ -17,7 +17,7 @@ const {t,index}=Astro.props
  <h1>{t.title[0]}<small lang="en">{t.title[1]}</small></h1>
  <Duo v={t.goal}/>
  <div class="actions"><a href="#work">試做 · Practice ↓</a><a href={inquiryLink()+'#work'}>專題實驗室 · Project lab ↗</a></div>
- <a href={url('core/start/#trail')}>↩ 初三自學路線 · First project</a>
+ <a href={url('core/start/#trail')}>↩ 建模自學路線 · First project</a>
  <div class="iq-grid">
  <div>
  <ol>{t.steps.map(s=><li><Duo v={s}/></li>)}</ol>

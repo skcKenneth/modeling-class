@@ -1,7 +1,8 @@
 ---
 import {url,link} from '../lib/course.mjs'
 import {stages,modes,trackByKey,lessonID,chapterStart} from '../lib/electives.mjs'
-import {unitPath} from '../lib/foundation.mjs'
+import {evidence} from '../data/electives/guide.mjs'
+import {unitPath,byUnit} from '../lib/foundation.mjs'
 import Pair from './Pair.astro'
 const {lesson:l}=Astro.props,t=trackByKey[l.group],chapter=t.chapters[l.chapter]
 const reading=Object.groupBy(chapter.refs,r=>r.key)
@@ -9,13 +10,18 @@ const reading=Object.groupBy(chapter.refs,r=>r.key)
 <nav class="chapter-bar" aria-label="同章課節 Chapter lessons">
  {modes.map((pair,i)=><a aria-current={i===l.slot?'page':undefined} href={link(lessonID(t.key,l.chapter,i+1))}>{l.chapter}.{i+1}　{pair[0]} <span lang="en">{pair[1]}</span></a>)}
 </nav>
+<div class="waypoint">
+ <b>本章自檢 · Chapter check</b>
+ <Pair pair={evidence[t.key][l.chapter]}/>
+ {l.slot<2?<a href={link(lessonID(t.key,l.chapter,l.slot+2))}>{l.slot===0?'下一步，推導預測 · Derive a prediction':'下一步，核對預測 · Test the prediction'} →</a>:<button data-switch="lab">重跑本章實驗 · Run the chapter lab →</button>}
+</div>
 <details class="reading" id="reading">
  <summary>先修與原書對照 · Prerequisites and readings</summary>
  <div class="source">{stages[chapter.stage].join(' · ')}　 /　{chapter.title.join(' · ')}</div>
  <Pair pair={chapter.prep}/>
  <nav class="shortcuts">
   {t.needs[l.chapter].map(n=><a href={link(chapterStart(t.key,n))}>{t.key.toUpperCase()} {n} · {t.chapters[parseInt(n)].title.join(' · ')} ↗</a>)}
-  {t.core.map(id=><a href={unitPath(id)}>共同基礎 · Foundations {id} ↗</a>)}
+  {t.core.map(id=><a href={unitPath(id)}>共同基礎 · Foundations {id}　{byUnit[id].title.join(' · ')} ↗</a>)}
  </nav>
  <p>下列為本章的延伸閱讀，印刷頁和 PDF 頁序以所列版本為準。例題及實驗使用課程自編情境。<small lang="en">Chapter reading in the editions below. PDF positions start at the first leaf. Worked examples and experiments use original teaching scenarios.</small></p>
  {Object.entries(reading).map(([k,refs])=><div class="book-row">
@@ -28,6 +34,8 @@ const reading=Object.groupBy(chapter.refs,r=>r.key)
  <a href={url(t.route+'#projects')}>本科研習題目 · Research projects →</a>
 </details>
 <style>
+.waypoint{border-left:3px solid var(--ink);padding:.3rem 1rem;margin:1rem 0;font-size:.96rem}
+.waypoint :global(.pair){margin:.3rem 0}
 .chapter-bar,.shortcuts{display:flex;flex-wrap:wrap;gap:.5rem 1.4rem}
 .chapter-bar{margin-bottom:1rem}
 .chapter-bar a,.shortcuts a{font-size:.9rem;padding:.4rem 0}

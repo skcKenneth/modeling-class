@@ -65,9 +65,9 @@ const routes=[
  <h2>把同一條問題帶到五科 <small lang="en">Five ways to investigate</small></h2>
  {routes.map(([id,z,e,q,en])=><a class="way" href={link(id)}><b>{z}<small lang="en">{e}</small></b><span>{q}<small lang="en">{en}</small></span><strong>↗</strong></a>)}
  <h2>交出甚麼證據？ <small lang="en">What would convince you?</small></h2>
- <Pair pair={['高中入門　假設兩個模型分別報告 19.8 和 20.2 分鐘。這是假設例子。兩個建議相同嗎？列出還要核對的資料。','Foundations　Suppose two models report 19.8 and 20.2 minutes. These are hypothetical values. Do their recommendations agree? List what you would check.']}/>
- <Pair pair={['本科應用　交出固定流量的步長比較表。以解析解核對最慢一室的達標時間，說明只看平均值會漏掉甚麼。','Undergraduate　Tabulate results at fixed flow. Check the last crossing against the exact solution and explain what the average hides.']}/>
- <Pair pair={['研究型建模　分開檢查時間步、交換率及混合假設。用濃度誤差推算時間誤差之前，先在越界附近給出斜率絕對值的正下界。若時間範圍跨過期限，提出最能縮窄範圍的量測。','Research　Separate time-step, exchange-rate and mixing effects. Bound the absolute slope away from zero near the crossing before translating concentration error into timing error. If the interval straddles the deadline, propose a measurement to narrow it.']}/>
+ <Pair pair={['判讀結果　假設兩個模型分別報告 19.8 和 20.2 分鐘。這是假設例子。兩個建議相同嗎？列出還要核對的資料。','Interpret results　Suppose two models report 19.8 and 20.2 minutes. These are hypothetical values. Do their recommendations agree? List what you would check.']}/>
+ <Pair pair={['核對算法　交出固定流量的步長比較表。以解析解核對最慢一室的達標時間，說明只看平均值會漏掉甚麼。','Check the method　Tabulate results at fixed flow. Check the last crossing against the exact solution and explain what the average hides.']}/>
+ <Pair pair={['獨立探究　分開檢查時間步、交換率及混合假設。用濃度誤差推算時間誤差之前，先在越界附近給出斜率絕對值的正下界。若時間範圍跨過期限，提出最能縮窄範圍的量測。','Investigate　Separate time-step, exchange-rate and mixing effects. Bound the absolute slope away from zero near the crossing before translating concentration error into timing error. If the interval straddles the deadline, propose a measurement to narrow it.']}/>
  <div class="actions"><a href={url('courses/differential-equations/#project-2')}>延伸專題 · Fixed-budget project →</a><a href={unitPath('13.1')}>回到驗證與敏感度 · Validation →</a></div>
 </Shell>
 <script>

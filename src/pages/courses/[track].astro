@@ -5,12 +5,13 @@ import TrackFigure from '../../components/TrackFigure.astro'
 import {tracks,stages,trackByKey,chapterStart,modes,lessonID} from '../../lib/electives.mjs'
 import {url,palette,link} from '../../lib/course.mjs'
 import {unitPath,byUnit} from '../../lib/foundation.mjs'
+import {entry,evidence} from '../../data/electives/guide.mjs'
 import projects from '../../data/electives/projects.mjs'
 export function getStaticPaths(){
   return tracks.map(t=>({params:{track:t.slug},props:{key:t.key}}))
 }
 const t=trackByKey[Astro.props.key],{key,chapters}=t
-const words=(ch,n,l,i)=>[lessonID(key,n,i+1),n+'.'+(i+1),...ch.title,...l.title,...modes[i],...l.lead,...l.steps.flat(),...ch.refs.flatMap(r=>[r.author,r.title,r.key,r.section])].join(' ')
+const words=(ch,n,l,i)=>[lessonID(key,n,i+1),n+'.'+(i+1),...ch.title,...ch.prep,...evidence[key][n],...l.exercise,...l.title,...modes[i],...l.lead,...l.steps.flat(),...ch.refs.flatMap(r=>[r.author,r.title,r.key,r.section])].join(' ')
 const fields=[['question','研究問題','Question'],['baseline','基準模型','Baseline'],['test','對照與壓力測試','Comparison and stress test'],['evidence','提交證據','Evidence to submit']]
 ---
 <Shell title={t.title.join(' · ')} chapter={t.color}>
@@ -19,6 +20,7 @@ const fields=[['question','研究問題','Question'],['baseline','基準模型',
  <div class="heading compact">
   <h1>{t.title[0]}<small lang="en">{t.title[1]}</small></h1>
   <p>{t.question[0]}{t.scope[0]}<small lang="en">{t.question[1]} {t.scope[1]}</small></p>
+  <Pair pair={entry[key]}/>
   <div class="actions">
    <a class="btn" href={link(lessonID(key,t.first))}>從案例開始 · Try a case →</a>
    <a href="#ch-0">先修 · Bridge ↓</a><a href="#projects">專題 · Projects ↓</a>
@@ -28,16 +30,16 @@ const fields=[['question','研究問題','Question'],['baseline','基準模型',
 </div>
 <aside class="routes">
  <h2>按問題選讀 <small lang="en">Suggested routes</small></h2>
- <p>按章號跳讀，或在下方逐節選擇。各科可以獨立修讀。<small lang="en">Follow a chapter sequence or choose individual lessons below. No other elective is required.</small></p>
+ <p>整數展開一章，小數直達一節。每章先畫模型，再推導預測，最後用實驗核對。<small lang="en">Whole numbers open chapters. Decimal numbers open lessons. Sketch a model, derive a prediction, then test it in the lab.</small></p>
  {t.paths.map(([zh,en,seq])=><div class="route"><b>{zh}<small lang="en">{en}</small></b><nav>{seq.map(n=><a href={typeof n==='string'?link(chapterStart(key,n)):'#ch-'+n} title={chapters[parseInt(n)].title.join(' · ')}>{n}</a>)}</nav></div>)}
- {key==='ds'&&<p>離散路線在第 10 章只需讀倍週期部分。<small lang="en">For the discrete route, focus on period doubling in Chapter 10.</small></p>}
- <div class="route"><b>重溫共同基礎<small lang="en">Review Foundations</small></b><nav>{t.core.map(id=><a href={unitPath(id)}>{id} ↗</a>)}</nav></div>
+ {key==='ds'&&<p>離散路線只讀 10.1、10.2 的倍週期部分，然後到第 11 章。<small lang="en">On the discrete route, read the period-doubling parts of 10.1 and 10.2, then go to Chapter 11.</small></p>}
+ <div class="route"><b>重溫共同基礎<small lang="en">Review Foundations</small></b><nav>{t.core.map(id=><a href={unitPath(id)}>{id}　{byUnit[id].title[0]} ↗<small lang="en">{byUnit[id].title[1]}</small></a>)}</nav></div>
  <a href={url('cases/flushing/')}>共用案例 · The flushing challenge ↗</a>
 </aside>
 <section id="catalog">
  <h2>課程目錄 <small lang="en">39 lessons · 13 experiments</small></h2>
  <label class="search">⌕ <input type="search" id="filter" placeholder="問題、方法、書名或課號 · Find a lesson" aria-label="搜尋本課程 Search course"/></label>
- <nav class="levels" aria-label="選擇程度 Filter level">{[['全部','All'],...stages].map(([zh,en],i)=><button data-level={i-1} aria-pressed={i===0?'true':'false'}>{zh}<small lang="en">{en}</small></button>)}</nav>
+ <nav class="levels" aria-label="按任務篩選 Filter by task">{[['全部','All'],...stages].map(([zh,en],i)=><button data-level={i-1} aria-pressed={i===0?'true':'false'}>{zh}<small lang="en">{en}</small></button>)}</nav>
  <output aria-live="polite" id="matches"></output>
  {stages.map(([zh,en],level)=><section data-stage={level}>
   <h3>{zh} <small lang="en">{en}</small></h3>
@@ -46,6 +48,7 @@ const fields=[['question','研究問題','Question'],['baseline','基準模型',
     <summary><b>{String(n).padStart(2,'0')}</b><span>{ch.title[0]}<small lang="en">{ch.title[1]}</small></span><span class="chips">{modes.map(([zh])=><em>{zh}</em>)}</span></summary>
     <div class="inset">
       <div class="prep">先修 · Before starting</div><Pair pair={ch.prep}/>
+      <div class="prep">本章自檢 · Chapter check</div><Pair pair={evidence[key][n]}/>
       <div class="listing">{ch.lessons.map((l,i)=><a data-find={words(ch,n,l,i)} href={link(lessonID(key,n,i+1))}>
        <b>{n}.{i+1}　{modes[i][0]}</b><span>{l.title[0]}<small lang="en">{l.title[1]}</small></span>
        <em>{modes[i][1]}</em><strong>→</strong></a>)}</div>

@@ -2,20 +2,29 @@
 import Shell from '../../../components/Shell.astro'
 import List from '../../../components/List.astro'
 import Search from '../../../components/Search.astro'
+import Pair from '../../../components/Pair.astro'
+import {routes,checks} from '../../../data/electives/optimization-guide.mjs'
+import {unitPath} from '../../../lib/foundation.mjs'
 import {index,colors,palette,link,collections,url} from '../../../lib/course.mjs'
 ---
 <Shell title="最優化 · Optimization">
 <div class="crumb"><a href={url('#tracks')}>← 五大選修 · Electives</a><a href={url('cases/flushing/')}>共用案例 · Flushing ↗</a></div>
 <div class="heading compact"><div class="eyebrow">OPT　 /　 14 CHAPTERS</div>
 <h1>最優化<small>Optimization</small></h1>
-<p>按自己的步伐選讀先修課，或直接進入原書。毋須登入、測驗或老師批准。<small>Choose any prerequisite or start the book directly. No login, test or approval required.</small></p>
+<p>你能寫出決策量、限制和目標嗎？能的話，選一項任務。若仍在摸索，試用 20 米圍欄找最大面積。<small>Can you name the decisions, limits and objective? Choose a task below. To practise, find the largest area enclosed by 20 metres of fencing.</small></p>
 <div class="actions"><a class="btn" href={link('0.1')}>先修課 · Start Chapter 0 →</a><a href={link('1.1')}>直達第 1 章 · Go to Chapter 1 ↗</a></div>
 </div>
+<section class="tasks">
+ <h2>按任務選讀 <small lang="en">Choose a task</small></h2>
+ {routes.map(([zh,en,ids])=><div><b>{zh}<small lang="en">{en}</small></b><nav>{ids.map(id=><a href={link(id)}>{id} →</a>)}</nav></div>)}
+ <a href={unitPath('9.1')}>重溫決策量與線性限制 · Review linear constraints ↗</a>
+</section>
 <p>章節對照 · Reading companion<br/><cite>Singiresu S. Rao, Engineering Optimization: Theory and Practice, 4th ed., Wiley, 2009.</cite></p>
 <Search/>
 {colors.map(([n,sw,c,z,e,q,en],i)=><details open={i===0} class="chapter" id={'ch-'+i} style={palette(i)} data-ch>
 <summary><b>{String(i).padStart(2,'0')}</b><div>{z}<small>{e}</small></div><span class="chips" title={sw}>{c.split(' ').map(t=><i style={'background:#'+t}/>)}</span></summary>
 <div class="inset"><p>{q}<small>{en}</small></p>
+<b>本章自檢 · Chapter check</b><Pair pair={checks[i]}/>
 {i>0&&<p>原書 · Book　{index[i].en}　p. {index[i].page} / PDF {index[i].pdf}</p>}
 <List items={collections[i]}/>
 {i>0&& <p>參考文獻 · References　p. {index[i+'.references'].page} / PDF {index[i+'.references'].pdf}<br/>練習 · Problems　p. {index[i+'.problems'].page} / PDF {index[i+'.problems'].pdf}</p>}</div>
@@ -29,3 +38,8 @@ import {index,colors,palette,link,collections,url} from '../../../lib/course.mjs
 function jump(){let d=document.getElementById(location.hash.slice(1));if(d?.tagName==='DETAILS'){d.open=true;d.scrollIntoView()}}
 jump();addEventListener('hashchange',jump)
 </script>
+<style>
+.tasks{border-block:1px solid var(--line);padding:1rem 0}
+.tasks h2{margin:0}.tasks div,.tasks nav{display:flex;align-items:center;flex-wrap:wrap;gap:.65rem}
+.tasks div{margin:1rem 0}.tasks b{min-width:min(100%,16rem)}.tasks nav a{border:1px solid var(--line);padding:.2rem .55rem}
+</style>

@@ -268,8 +268,8 @@
       "The same readings occur at minutes 0, 1, 4. Re-estimate."
     ],
     "hint": [
-      "第二段長三分鐘。",
-      "The second interval spans three minutes."
+      "示例的 p 只代表等長間隔。把讀數時間存為 [0, 1, 4]，每段另算相鄰時間之差，再乘兩端流量的平均。",
+      "The example uses one common step p. Store [0, 1, 4] as times. Multiply each time difference by the average of its two flow rates."
     ]
   },
   {
@@ -535,7 +535,7 @@
       "「它一定較快」改為「在需求固定的模擬中，方案 B 的預測中位時間為 4 分鐘，方案 A 為 6 分鐘。需求急升時的表現仍待評估。」",
       "Replace “It is always faster” with “Under fixed simulated demand, predicted median time was four minutes for B and six for A. Performance during surges remains untested.”"
     ],
-    "code": "p = 1\ndrafts=[\"It always works.\",\"The test suggests a decrease.\"]\ns=drafts[int(p)-1]\nprint(s,[w for w in [\"always\",\"proves\",\"never\"] if w in s.lower()])",
+    "code": "p = 1\ndrafts=[\"It always works.\",\"The test suggests a decrease.\"]\nif p not in (1, 2):\n    print('請選 1 或 2 · Choose 1 or 2')\nelse:\n    s=drafts[int(p)-1]\n    print(s,[w for w in [\"always\",\"proves\",\"never\"] if w in s.lower()])",
     "exercise": [
       "將「結果證明每個人都有好處」改寫為有範圍的雙語結論，唯一資料是 20 人平均等候少 1 分鐘。",
       "Revise “Results prove everyone benefits” bilingually. The only evidence is a one-minute mean reduction among 20 people."

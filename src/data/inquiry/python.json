@@ -20,8 +20,8 @@
         "Use +, -, * and / for arithmetic. Square a length with side ** 2. Evaluate parentheses, powers, multiplication and division, then addition and subtraction. Work left to right for products and quotients. Write 3 * side for three times the length."
       ],
       [
-        "先寫 import math 才可用 math.sqrt(36) 求平方根，或用 math.pi 代表圓周率。math.floor(3.8) 取不大於 3.8 的最大整數。",
-        "Begin with import math to use math.sqrt(36) for a square root and math.pi for π. math.floor(3.8) gives the largest integer no greater than 3.8."
+        "手算可用 π 約 3.14。先寫 import math，再用 math.pi 取圓周率，math.sqrt(36) 求平方根。math.floor(3.8) 取不大於 3.8 的最大整數。",
+        "Use 3.14 for π on paper. After import math, use math.pi for π and math.sqrt(36) for a square root. math.floor(3.8) gives the largest integer at most 3.8."
       ],
       [
         "print('cm', side) 會顯示文字和數值。文字要用成對直引號。round(side, 2) 取至兩位小數，只在展示時用。保留原值計算可放多少件。",

@@ -5,7 +5,7 @@ const lesson = (title, lead, steps, example, exercise, hint) =>
 export default [
   {
     title: ['用圖表讀懂變化率', 'Reading rates of change from graphs and tables'],
-    prep: ['高中函數、比例及基本 Python，可回看共同基礎 10.1。', 'School functions, ratios and basic Python. Review Common Foundations 10.1 if needed.'],
+    prep: ['能代入函數、換算比例及修改 Python 變數。讀圖可重溫共同基礎 10.1。', 'Substitute values into a function, convert ratios and edit a Python variable. Review Foundations 10.1 for graphs.'],
     lessons: [
       lesson(
         ['水位讀數和水泵流量', 'Water levels and pump rates'],
