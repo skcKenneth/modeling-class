@@ -1,5 +1,66 @@
+---
+import {url} from '../lib/course.mjs'
+const roles=[
+ ['model','M　建模','Model','定義指標和限制，提出會改變選擇的條件。','Define the measure, constraints and a condition that changes the choice.'],
+ ['compute','P　計算','Compute','標出數據行號和單位，列出手算或重跑步驟。','Trace rows and units. Give hand calculations or rerun steps.'],
+ ['write','W　寫作','Write','找出每個小問的答案位置，核對文字及數字。','Locate an answer for each question. Check the wording and values.']
+]
+const items=[
+ ['summary','摘要','Summary','p. 1, sentence 2'],
+ ['figure','圖表與圖說','Figure or table and caption','p. 3, Fig. 1 and caption'],
+ ['decision','建議及限制','Recommendation and limit','p. 5, choice if demand rises'],
+ ['letter','給決策者的信或附件','Letter or attachment','p. 6, closing paragraph']
+]
+---
+<details id="wr-team" class="handover">
+ <summary>由分工到交稿 · Rehearse a team handoff</summary>
+ <p>先各自寫下決策、限制和一行試算，再交換看法。只用代號 A、B、C。獨自練習時換位重做，在第 2 步選「自測」。<small lang="en">Start separately. Each person writes a decision, a constraint and one trial calculation. Compare drafts. Use aliases A, B and C only. On your own, switch roles and select Self-check in step 2.</small></p>
+ <div class="wr-links">
+  <button type="button" id="wr-team-sample">用 14.2 試一次 · Try the lending example</button>
+  <a href="#wr-open-task">收到隊友的題目？ · Open a teammate’s task ↓</a>
+  <a href="#wr-team-sync">已有重算結果 · Revision check ↓</a>
+ </div>
+ <div class="wr-tip">
+  <p>第一次做？按上方例子，下載題目。在新視窗載入，算出每百次請求有幾次成功。先寫分子和分母，再填重算值。選「自測」可在第 3 步打開例題核對。<small lang="en">First try? Load the example, save the task and reopen it in a fresh window. Find successes per hundred requests. Enter the numerator, denominator and result. In Self-check, reveal the example in step 3.</small></p>
+  <p>用自己的題目時勾選下方方格。只填組員應先知道的事，保留答案。<small lang="en">For your own project tick the box below. Include only information a reviewer should see before calculating. Keep the answer private.</small></p>
+ </div>
+ <label class="wr-check"><input id="wr-team-mode" type="checkbox"/>把以下任務書連同第 1 步題目交給覆核者。 · Include the brief below with the task in step 1.</label>
+ <div class="wp-grid">
+  <label>題名 · Project<input type="text" id="wr-team-project" maxlength="120"/></label>
+  <label>待核對的版本 · Version under review<input type="text" id="wr-team-version" maxlength="50" placeholder="v1"/></label>
+ </div>
+ <label>誰作決定？比較甚麼？哪項限制不能改？ · Who decides, by what measure and under which constraint?<textarea rows="2" id="wr-team-question" maxlength="900"></textarea></label>
+ <label>原表或檔名、版本、欄位單位及缺值處理 · Source, version, units and missing data rule<textarea rows="2" id="wr-team-source" maxlength="900"></textarea></label>
+ <label>依次選 M、P、W 三個主責 · Choose the M, P and W leads in that order
+  <select id="wr-team-order">{['ABC','BCA','CAB','ACB','CBA','BAC'].map(order=><option value={order}>M {order[0]}　·　P {order[1]}　·　W {order[2]}</option>)}</select>
+ </label>
+ <div class="role-cards">
+  {roles.map(([key,zh,en,job,translation])=><div>
+    <b>{zh} · {en}</b><output data-responsibility={key}></output>
+    <p>{job}<small lang="en">{translation}</small></p>
+  </div>)}
+ </div>
+ <p>先按 ABC、BCA、CAB 輪換三道短題，每題另存一份紀錄。正式練習按試作表現分工。這一行由 P 出題，W 盲算。M 檢查 W 的結論，P 亦要覆核 M 的假設。<small lang="en">For three short rounds rotate ABC, BCA, CAB. Save a record per round. Use the trials to assign roles. P sets the numerical check, W recomputes it, M checks W’s conclusion and P examines M’s assumptions.</small></p>
+ <div class="wr-links">
+  <a href="#wr-rerun">填第 1 步並下載題目 · Prepare and save the task ↓</a>
+  <a href={url('core/unit/14.2/')}>14.2 分工 · Roles ↗</a>
+  <a href={url('core/unit/15.1/#task-15.1-capstone')}>15.1 模擬賽 · Mock contest ↗</a>
+ </div>
+ <fieldset>
+  <legend>離開前保存 · Save before leaving</legend>
+  <p>本站不會代傳或自動保存。私人備份含任務書、重算欄和下方修訂紀錄。全文在合稿區另存。只把第 1 步題檔或第 2 步回覆交給對方。<small lang="en">Nothing is sent or saved automatically. A private backup contains the brief, calculation fields and revision notes below. Back up the paper separately. Share only the step 1 task or step 2 reply.</small></p>
+  <div class="wr-links">
+   <button id="wr-team-save" type="button">私人備份 · Private backup JSON ↓</button>
+   <label>還原備份 · Restore backup<input type="file" id="wr-team-restore" accept=".json,application/json"/></label>
+   <button id="wr-team-reset" type="button">清空本輪交接欄 · Clear this handoff</button>
+  </div>
+  <output id="wr-team-status" role="status"></output>
+ </fieldset>
+</details>
 <details id="wr-rerun">
  <summary>交換一行重算題 · Check one row with a teammate</summary>
+ <div class="wr-links"><a href="#wr-team">先分工或還原備份 · Assign roles or restore ↑</a><a href="#wr-team-sync">對照修訂 · Follow up ↓</a></div>
+ <output id="wr-team-context"></output>
  <p>先約定要核對哪一格。主筆保留自己的數值，只交輸入和步驟。覆核者另算後交回紀錄。沒有同伴時選「自測」，不要代填他人意見。<small lang="en">Agree on one value. Keep the original result private. Send only inputs and steps. A reviewer returns an independent calculation. If working alone, mark a self-check.</small></p>
  <p class="wr-tip">練習情境　6 張桌每張 4 位，有 21 人。要核對的是空位數，單位是席。先求總位數，才扣除使用量。座位要剛好對上，容差填 0。<small lang="en">Practice with six tables of four and 21 guests. Find the unused seats by computing capacity first. Use seats as the unit and zero tolerance for an exact count.</small></p>
  <p>想試模擬賽，可下載下方題目，在第 2 步載入。先保留四欄人數，最後才核對淨分。<small lang="en">For a mock contest, download the task below and load it in step 2. Record all four counts before comparing net scores.</small></p>
@@ -13,17 +74,20 @@
    <label>容許的絕對差 · Absolute tolerance<input type="text" id="wr-tolerance" maxlength="48" inputmode="decimal" value="0"/></label>
   </div>
   <div class="wr-links"><button id="wr-issue" type="button">下載題目 · Save task JSON</button></div>
-  <small>題目只含本框的四欄。保留同一檔案，待收到回覆時再次載入。<span lang="en">Only these four fields go into the task. Keep a copy to reopen when the reply arrives.</span></small>
+  <small>題檔含本框四欄及你選擇附上的任務書。給隊友前重讀一次，刪去答案。保留同一檔案，收到回覆時再次載入。<span lang="en">The file includes these four fields and the optional brief. Check for accidental answers before sharing. Keep a copy to reopen when the reply arrives.</span></small>
   <output id="wr-issue-status" role="status"></output>
  </fieldset>
  <fieldset>
   <legend>2　覆核者獨立重算 · Recompute independently</legend>
   <label>載入題目 · Load task JSON<input type="file" id="wr-open-task" accept=".json,application/json"/></label>
   <output id="wr-task-status" role="status"></output>
+  <p id="wr-team-instructions" hidden></p>
   <label>本次身分 · Working as<select id="wr-role">
-   <option value="self">自測，待同伴覆核 · Self-check, peer check pending</option>
-   <option value="peer">我在覆核隊友的計算 · Reviewing a teammate’s work</option>
+   <option value="self">自測 · Self-check</option>
+   <option value="peer">覆核隊友 · Peer review</option>
   </select></label>
+  <small>自測後仍待同伴覆核。 · A self-check leaves peer review pending.</small>
+  <label id="wr-team-checker-label" hidden>覆核者代號 · Your reviewer alias<select id="wr-team-checker"><option value="">請選擇 · Choose</option><option>A</option><option>B</option><option>C</option></select></label>
   <label>計算過程及中間值 · Working and intermediate values<textarea rows="3" id="wr-working" maxlength="2500"></textarea></label>
   <label>本次重算值 · Recomputed value<input type="text" id="wr-observed" maxlength="48" inputmode="decimal"/></label>
   <div class="wr-links"><button type="button" id="wr-reply">下載回覆 · Save reply JSON</button></div>
@@ -35,11 +99,71 @@
   <p>主筆在第 2 步載入自己保存的題目，再在這裏載入回覆。自測可直接用上方重算值。<small lang="en">The writer reopens the saved task in step 2 and loads the reply here. For a self-check use your calculation above.</small></p>
   <label>載入回覆 · Load reply JSON<input type="file" id="wr-open-reply" accept=".json,application/json"/></label>
   <output id="wr-load-status" role="status"></output>
+  <details id="wr-team-benchmark" hidden>
+   <summary>14.2　自測後核對兩個分母 · Check the two denominators</summary>
+   <p>按請求計，成功共 80 + 8 次，分母是 80 + 20 次，所以每百次有 88 次成功。若兩天各佔一半，平均日成功率是 (100% + 40%) ÷ 2 = 70%。日數與請求數回答不同問題。<small lang="en">For requests, divide 80 + 8 successes by 80 + 20 requests to obtain 88 per hundred. Giving each day equal weight yields (100% + 40%) ÷ 2 = 70%. The two denominators answer different questions.</small></p>
+   <p>假設主筆誤用了 70。原值填 70，保留第一個分歧，再把原值修正為 88，重新核對並更新稿件。百分數只填數字。<small lang="en">Suppose the writer used 70. Enter 70 below and keep the disagreement. Then correct it to 88, compare again and update the paper. Enter numbers without the percent sign.</small></p>
+  </details>
   <label>主筆原值 · Original value<input type="text" id="wr-expected" maxlength="48" inputmode="decimal"/></label>
   <button id="wr-compare-row" type="button">核對差距 · Compare values</button>
   <output id="wr-rerun-status" role="status"></output>
   <label>記下第一個差異、修改或待核對處 · First difference, action or pending check<textarea id="wr-action" rows="3" maxlength="2500"></textarea></label>
   <button type="button" id="wr-row-log" disabled>另存重算紀錄 · Save separate TXT log</button>
+  <div class="wr-links"><a href="#wr-team-sync">保留分歧，跟進修改 · Record the discrepancy and follow up ↓</a></div>
   <small>本頁不自動儲存，離開前先下載。重算紀錄不進論文。<span lang="en">Save before leaving. The rerun log stays separate from the paper.</span></small>
  </fieldset>
 </details>
+<details id="wr-team-sync" class="handover">
+ <summary>改完一行，還要改哪裏？ · Trace a correction through the paper</summary>
+ <p>先保留原來的分歧。若超出容差，與同伴分開重算，核對輸入與單位後才修正。改動題設、方法或數據時請重發新版本。<small lang="en">Keep the first disagreement. If the gap is too large, recalculate separately and check inputs and units before correcting. Issue a new task version if the inputs or method change.</small></p>
+ <div class="wr-links">
+  <a href="#wr-team">任務書與備份 · Brief and backup ↑</a>
+  <a href="#wr-rerun">重算及記錄原因 · Compare and explain ↑</a>
+  <a href="#wr-paper-editor">回到圖文稿 · Open paper ↑</a>
+ </div>
+ <button type="button" id="wr-team-retain">保留第 3 步這次比較 · Keep this comparison</button>
+ <output role="status" id="wr-team-kept"></output>
+ <details id="wr-team-history"><summary>已保留的比較 · Comparison history</summary><pre id="wr-team-trail"></pre></details>
+ <fieldset>
+  <legend>三個角色留下甚麼證據？ · Evidence from each role</legend>
+  <p>按實際情況記下位置、檢查和待解決處。獨自練習只記自己的三次試作。<small lang="en">Record the location, checks and remaining questions. In solo practice record only your own three attempts.</small></p>
+  {roles.map(([key,zh,en])=><label>{zh} · {en}<textarea rows="2" id={'wr-team-'+key} maxlength="600"></textarea></label>)}
+ </fieldset>
+ <fieldset>
+  <legend>打開匯出稿逐項對照 · Inspect the exported paper</legend>
+  <label>最後核對的稿件版本 · Paper version checked<input type="text" id="wr-team-revision" maxlength="50" placeholder="v2"/></label>
+  <p>每欄寫實際頁碼或段落及最終說法。沒有這項要求時，填寫不適用的理由。即使只改一項輸入或重算結果，也要重新確認各處。<small lang="en">Give each location and final wording or value. Explain any item that does not apply. After a change to the calculation, confirm these locations again.</small></p>
+  {items.map(([key,zh,en,hint])=><div class="check-place">
+    <label>{zh} · {en}<input id={'wr-team-'+key} type="text" maxlength="350" placeholder={hint}/></label>
+    <label class="wr-check"><input type="checkbox" data-confirm={key}/>已對照 · Checked</label>
+  </div>)}
+  <label>其餘未答小問或待辦項目 · Other open questions or actions<textarea id="wr-team-open" maxlength="800" rows="2"></textarea></label>
+ </fieldset>
+ <output id="wr-team-progress" role="status"></output>
+ <p>系統只列出尚欠的紀錄，無法判斷內容是否正確或誰完成了覆核。即使未做完，也可下載待辦清單。<small lang="en">This lists missing records. It cannot judge correctness or verify identity. You can save a log of unfinished work.</small></p>
+ <button id="wr-team-log" type="button">下載交接紀錄 · Save handoff log TXT ↓</button>
+ <a href="#wr-team-save">另存可編輯備份 · Save editable backup ↑</a>
+</details>
+<style>
+.handover{margin:1.5rem 0;border-top:1px solid var(--rule);padding-top:1rem}
+.handover :is(fieldset,legend,input,label,button){min-width:0;max-width:100%;overflow-wrap:anywhere}
+.handover fieldset{padding:1rem;border:1px solid var(--rule);margin:1.2rem 0}
+.handover legend{font-weight:650;padding:0 .4rem}
+.handover label{margin:.65rem 0}
+.handover .role-cards,.handover .check-place{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;align-items:start}
+.role-cards>div{padding:.8rem;border-top:2px solid var(--second);background:#f0f5f3}
+.role-cards p{margin:.45rem 0;font-size:.94rem}
+.handover .check-place{grid-template-columns:minmax(0,1fr) auto;align-items:end;border-top:1px solid var(--rule)}
+.handover .check-place .wr-check{margin:.45rem 0}
+.handover output,#wr-team-instructions,.handover pre{white-space:pre-wrap;overflow-wrap:anywhere}
+.handover output{font-weight:600;color:var(--second)}
+.handover output[data-problem]{color:#8a2435}
+.handover input[type=file]{display:block;width:100%;font-size:.93rem}
+#wr-team-progress,#wr-team-instructions{background:#f0f5f3;padding:1rem;border-left:3px solid var(--second)}
+@media(max-width:720px){
+ .handover .role-cards,.handover .check-place{grid-template-columns:minmax(0,1fr);gap:.4rem}
+ .handover .check-place .wr-check{margin:0;padding-top:0}
+ .handover fieldset{padding:.6rem}
+}
+@media print{.handover{display:none!important}}
+</style>

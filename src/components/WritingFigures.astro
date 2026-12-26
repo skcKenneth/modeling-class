@@ -1,8 +1,10 @@
 ---
 import Chart from './WritingChart.astro'
+import Manuscript from './WritingManuscript.astro'
 import {dataset} from '../lib/writing.mjs'
 const {solo}=Astro.props
 ---
+<Manuscript/>
 <section id="wr-figures" aria-labelledby="wr-figure-title">
  <h3 id="wr-figure-title">圖表與正文<small lang="en">Figures in the manuscript</small></h3>
  {!solo&&<details id="wr-worked">

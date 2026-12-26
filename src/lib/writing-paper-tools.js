@@ -1,4 +1,5 @@
 import {mountRerun} from './writing-rerun.js'
+import {mountManuscript,manuscriptStyle} from './writing-manuscript.js'
 
 function download(name,content,type='application/json'){
   const a=document.createElement('a')
@@ -31,7 +32,7 @@ async function raster(file){
   }finally{URL.revokeObjectURL(url)}
 }
 
-const printable='body{max-width:42em;margin:2em auto;padding:0 1em;color:#1c2d39;overflow-wrap:anywhere;font:12pt/1.55 Georgia,serif}h1,h2{line-height:1.3;break-after:avoid}h1{font-size:20pt}h2{font-size:15pt}p,pre{white-space:pre-wrap}figure{margin:1.5em auto;break-inside:avoid}img{display:block;max-width:100%;max-height:115mm;margin:auto}figcaption{margin:.5em 0}cite{display:block;font-style:normal}@media print{body{margin:0 auto;padding:0}}'
+const printable='@media screen{body{max-width:42em;margin:2em auto;padding:0 1em}}'+manuscriptStyle
 export function mountPaperTools($,redraw,setDirty){
   mountRerun($,say,download)
   function openPanel(){
@@ -42,6 +43,7 @@ export function mountPaperTools($,redraw,setDirty){
   openPanel()
   window.addEventListener('hashchange',openPanel)
   const paper=$('article'),preview=$('reading'),list=$('image-list')
+  const format=mountManuscript($,paper,preview,say)
   let images=[],busy=false
   const used=()=>images.reduce((n,image)=>n+image.src.length,0)
   const changed=()=>{
@@ -127,7 +129,7 @@ export function mountPaperTools($,redraw,setDirty){
     })
   }
   function illustrate(){
-    const problems=[]
+    const problems=format()
     const paragraphs=[...preview.querySelectorAll('p')]
     const refs=new Map()
     for(const p of paragraphs)for(const match of p.textContent.matchAll(/\bFigure\s+(\d+)\b/gi)){
@@ -162,7 +164,8 @@ export function mountPaperTools($,redraw,setDirty){
   $('html').onclick=()=>{
     if(busy)return
     // Only the generated text nodes and raster images are included, never private notes or forms.
-    const doc=document.implementation.createHTMLDocument('Manuscript')
+    const doc=document.implementation.createHTMLDocument(preview.querySelector('h1')?.textContent||'Manuscript')
+    doc.body.className='wm-sheet'
     doc.documentElement.lang='en'
     const meta=doc.createElement('meta')
     meta.charset='utf-8'

@@ -7,6 +7,7 @@
     "dev": "astro dev",
     "build": "node scripts/runtime.mjs && astro build && node scripts/audit.mjs && node scripts/verify-notes.mjs",
     "test": "node scripts/audit.mjs",
+    "test:contest": "node scripts/contest-check.mjs && node scripts/team-rehearsal.mjs && node scripts/writing/paper-tools.mjs",
     "test:writing": "node scripts/writing/audit.mjs && node scripts/writing/browser.mjs",
     "test:inquiry": "node scripts/writing/inquiry-browser.mjs",
     "test:electives": "node scripts/elective-browser.mjs",

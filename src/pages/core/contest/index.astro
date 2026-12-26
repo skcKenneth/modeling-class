@@ -1,0 +1,148 @@
+---
+import Shell from '../../../components/Shell.astro'
+import {url} from '../../../lib/course.mjs'
+import '../../../styles/contest.css'
+const steps=[['read','拆題','Read'],['rows','核對原表','Audit'],['chance','重複機會','Repeat'],['choice','選方案','Choose'],['deliver','交件','Deliver']]
+const examples=[
+ ['read','我替誰決定？每小問的動詞、要交的東西、限制和最後頁碼','Who decides? For each part, list the verb, output, limit and page.'],
+ ['rows','來源、版本、頁數、第一及最後一行、排除原因、計數單位和模型選擇','Source, version, pages, first and last rows, exclusions, unit and model choice'],
+ ['chance','列出一個假設、一次手算和一個足以改變決定的條件','One assumption, a hand calculation and a condition that could change the decision'],
+ ['choice','我的基準、替代方案、最壞情境及上限。甚麼觀察會令我換方法？','My baseline, alternative, worst case and cap. What finding would change my method?'],
+ ['deliver','英文決策句、主結果、限制、交接版本和尚欠的證據','Decision sentence in English, main result, limit, handoff version and missing evidence']
+]
+const inputs=[['base','過往次數','Past trials',10],['hits','發生次數','Hits',2],['loss','每次發生的代價','Cost per hit',60],['times','未來次數','Future trials',3],['extra','在平均成本上加幾 %','Uplift (%)',25],['cash','每期可用上限','Cap per trial',40]]
+const raw='period,use,A,B\n1,0,1,1\n2,1,0,0\n3,1,1,0\n4,1,0,0\n5,1,0,1\n6,1,1,1\n7,1,0,0\n8,1,0,0\n9,1,0,0'
+const cases='group,count,max,rate,fee\nA,2,60,10,10\nB,2,100,5,15'
+---
+<Shell title="第一次獨立解題 · Contest workshop">
+<div class="ct">
+ <div class="crumb"><a href={url('core/start/#trail')}>← 六步自學 · First project</a><span>進階自學　/　CONTEST WORKSHOP</span></div>
+ <div class="ct-head">
+  <div>
+   <h1>第一次獨立解題<small lang="en">Your first independent paper</small></h1>
+   <p>拿一份未看過的賽題。先只讀原題和附件，寫下自己的做法。如果卡住了，選下面相應的一步。練習數據是虛構的，換題時要用自己的資料。<small lang="en">Start with an unseen problem and its attachments. Write your plan before opening an example. Pick the step you need. Replace the simulated practice data with your own.</small></p>
+   <a href={url('transfer/contest-workbook.pdf')}>雙語實作冊 · Print workbook ↓</a>
+  </div>
+  <div class="ct-question">
+   <b>先想一想　/　Before calculating</b>
+   <p>兩個房間各漏雨一次，一共要叫維修員幾次？<small lang="en">Two rooms each leak once. How many call-outs are needed?</small></p>
+   <div class="ct-pairs" aria-hidden="true">
+    {[[1,0,0,1],[1,1,0,0]].map(row=><div>{row.map(v=><i class:list={{wet:v}}></i>)}</div>)}
+   </div>
+   <details><summary>少了甚麼資料？ · What is missing?</summary>
+    <p>每對格代表一天，斜線代表漏雨。第一組分兩天，第二組在同一天。如果一天只上門一次，答案分別是兩次和一次。<small lang="en">Each pair is one day, one square per room. Stripes mark leaks. The first pattern spans two days. Both leaks in the second happen on one day. At one visit per affected day the counts are two and one.</small></p>
+   </details>
+  </div>
+ </div>
+ <nav class="ct-nav" aria-label="實作步驟 · Steps">{steps.map(([id,z,e],i)=><a href={'#'+id}><span>0{i+1}</span>{z}<small lang="en">{e}</small></a>)}</nav>
+ <p class="ct-save"><span id="ct-state" role="status">只存本機，不輸入姓名。 · Stored locally. Omit names.</span><button type="button" data-ct-export>下載紀錄 · Save TXT</button></p>
+ {steps.map(([id,z,e],i)=><section id={id} class="ct-section">
+  <header><b>0{i+1}</b><h2>{z}<small lang="en">{e}</small></h2></header>
+  {id==='read'&&<>
+   <h3>第一句先寫決定，暫時不選公式<small lang="en">Name the decision before choosing a formula</small></h3>
+   <p>把每個小問另寫一行。圈出「估算、解釋、比較、建議」等動詞。若同一題問兩個人的決定，分開寫出各自能改甚麼、最怕甚麼。<small lang="en">Use one line per part. Mark verbs such as estimate, explain, compare and recommend. Separate the choices and risks of different decision makers.</small></p>
+   <table><thead><tr><th>題中句子 · Statement</th><th>角色 · Role</th><th>可否直接用？ · How to use it</th></tr></thead>
+    <tbody>
+     <tr><td>每箱 6 件 · Six per box</td><td>已知 · Given</td><td>記頁碼及單位 · Record page and unit</td></tr>
+     <tr><td>例如有十箱 · For example, ten boxes</td><td>例子 · Illustration</td><td>驗算方法，實際箱數仍未知 · Check the rule. Actual count unknown.</td></tr>
+     <tr><td>假設明天一樣 · Tomorrow is similar</td><td>假設 · Assumed</td><td>改一次再算 · Vary it and compare</td></tr>
+    </tbody>
+   </table>
+   <details><summary>選哪一類模型？ · Which kind of model?</summary>
+    <p>一批有幾次發生，可用下面的兩欄紀錄。若關心連續測量值，回到 <a href={url('core/unit/3.2/')}>3.2 預測</a>。若關心先後次序，試 <a href={url('core/unit/9.3/')}>9.3 排程</a>。比較路線時試 <a href={url('core/transfer/#route-risk')}>地圖</a>。每種方法先寫一個它無法回答的問題。<small lang="en">Use the two-flag tool for occurrences. For continuous measurements try 3.2, for order try 9.3, for paths use the map. State a question your method cannot answer.</small></p>
+   </details>
+  </>}
+  {id==='rows'&&<>
+   <h3>一行是一個時段，一個 1 是一次標記<small lang="en">One row per period, one flag per category</small></h3>
+   <p>例表中 A、B 是房間。第一期是灑水測試，不能當下雨。從原表抄錄時先找圖例和腳註，記下每一欄的意思。遇到缺值寫 NA，不要改成 0。<small lang="en">A and B are rooms. Exclude the first period, a sprinkler test. Check the legend and footnotes before transcribing. Use NA for unknown values. A zero means a known absence.</small></p>
+   <div class="ct-grid">
+    <div>
+     <label>時段、採用、A、B · period,use,A,B<textarea id="ct-raw" rows="10" data-entry maxlength="24000" spellcheck="false">{raw}</textarea></label>
+     <small>用連續整數表示時段。採用填 1，整行排除填 0。只看一類時，另一欄填 0 並說明它不適用。可貼上逗號或定位鍵分隔的數字。<span lang="en">Use consecutive integer periods. Set use to 1 to include, 0 to exclude. For one category code the unused column 0 and mark it inapplicable. Paste comma or tab separated values.</span></small>
+     <label>要預測哪件事？ · Target<select id="ct-unit" data-entry><option value="any">任何一間 · Either or both</option><option value="A">只看 A 的標記 · A flag</option><option value="B">只看 B 的標記 · B flag</option></select></label>
+    </div>
+    <div>
+     <p>用最後幾期測試。每次只用當期之前的資料預測，揭曉後才移到下一期。先記下你偏好的方法，再比較三個誤差。<small lang="en">Keep the last periods for testing. Forecast each using earlier rows only. Reveal it before moving on. Note your preferred method before comparing three errors.</small></p>
+     <div class="ct-fields">{[['hold','測試幾期','Test periods',3],['window','只看最近幾期','Lookback',3],['fixed','固定猜測 %','Fixed guess (%)',25]].map(([key,label,en,v])=><label>{label}<small lang="en">{en}</small><input data-entry id={'ct-'+key} value={v} inputmode="decimal"/></label>)}</div>
+     <details><summary>怎樣算誤差？ · Score a forecast</summary><p>預測 25%，用 0.25。如果結果為 1，誤差平方為 (0.25 − 1)² = 0.5625。逐期相加再除以測試期數，越低越好。如果只測到幾個 0，不能證明零風險。<small lang="en">For a forecast of 0.25 and outcome 1 the squared error is 0.5625. Average these errors across test periods. Lower is better. A few zeros do not establish zero risk.</small></p></details>
+    </div>
+   </div>
+   <p>先選要預測的事件。若測試期剛好沒有事件，哪個方法會佔優？換另一段測試期，看看排名有沒有變。<small lang="en">Choose the trigger first. Which rule benefits if the test happens to contain no hits? Change the test length and check the ranking again.</small></p>
+   <div class="ct-tools"><button type="button" data-calc="rows">核對及比較 · Compare</button><button type="button" data-sample="rows">還原例表 · Reset example</button></div>
+   <div class="ct-result" role="status"></div>
+   <details><summary>自己先試一行 · Work one period first</summary>
+    <p>第 6 期兩間漏雨，按房間算 2，按上門日算 1。總上門日數是 A 加 B 再減同時發生的日數。預測第 7 期時，前五個可用時段有三期漏雨，最近三期有兩期。<small lang="en">Period 6 has two rooms but one visit day. Count A plus B minus joint days. Before period 7 there were three wet days in five eligible periods and two in the last three.</small></p>
+   </details>
+   <a href={url('core/unit/6.4/')}>6.4　留出資料 · Holdout checks ↗</a>
+  </>}
+  {id==='chance'&&<>
+   <h3>平均等多久？至少一次的機會有多大？<small lang="en">How long on average? How likely at least once?</small></h3>
+   <p>另一個例子。十次運送有兩次要重包，每次重包 60 點。下一次可照付實際成本，或預付定額換取全包。先假設各次獨立、機會不變。<small lang="en">A separate example. Two of ten deliveries needed repacking at 60 points each. Next time pay per incident or choose a fixed all-inclusive fee. Start with independent trials and a constant chance.</small></p>
+   <details><summary>用五張卡理解等待 · Reason with five cards</summary>
+    <p>一張有星，四張空白。每次抽完放回。第一次一定花一抽，若空白，仍要從頭等。設平均抽數為 W，便有 W = 1 + (4/5) × W。移項得 W/5 = 1，所以平均 5 抽，包括成功那一抽。<small lang="en">One star, four blanks. Replace each draw. You spend one draw and a blank starts the wait again. The mean W satisfies W = 1 + (4/5) × W. Hence W/5 = 1, giving five draws including the hit.</small></p>
+    <p>三抽全空白是 0.8 × 0.8 × 0.8 = 0.512，所以至少一次有星是 0.488。期望次數卻是 3 × 0.2 = 0.6。若三次都受同一場雨影響，獨立假設便要重想。<small lang="en">All three blank has probability 0.512, so at least one hit has probability 0.488. The expected count is 0.6. Shared weather may invalidate independence.</small></p>
+   </details>
+   <div class="ct-tools"><button type="button" id="ct-bring" disabled>帶入上步的全期次數 · Use full history</button><span id="ct-moved"></span></div>
+   <p>下面只計每期最多付一次。若按房間收費，同一天可付兩次，要分開計算。<small lang="en">The calculator pays at most once per period. A charge for each room can fall due twice on one day. Check that case separately.</small></p>
+   <details><summary>同時發生的反例 · When both happen at once</summary>
+    <p>兩天的標記為 00、11。只有一天要上門，平均每兩天一次。每次上門 60 點，平均每天 30 點。若按房間收費，兩個標記合共 120 點，平均每天 60 點，單日最高 120 點。用「有發生的期數」算等候，用「總標記 × 單價 ÷ 期數」算逐項平均支出。<small lang="en">Two days marked 00 and 11 give one visit day. At 60 per visit the daily mean is 30. Charging 60 per room gives a mean of 60 and peak of 120. Use affected days for waiting time. For separate charges use total flags × unit cost ÷ days.</small></p>
+   </details>
+   <div class="ct-fields">{inputs.map(([key,label,en,v])=><label>{label}<small lang="en">{en}</small><input data-entry id={'ct-'+key} value={v} inputmode="decimal"/></label>)}</div>
+   <label>沿用原定額（可留空）<small lang="en">Original fee, if held fixed</small><input id="ct-fee" data-entry inputmode="decimal" maxlength="24" /></label>
+   <p>留空會按新平均成本重算定額。試試先保留原來的試算，再在這欄填 15，將發生次數改為 3。平均成本升至 18，原定額仍是 15。清空這欄才會再用加幅。<small lang="en">Leave blank to reprice each time. Save the first run, enter 15 here and change hits to 3. The mean rises to 18 while the fee stays at 15. Clear the fee to use the uplift again.</small></p>
+   <div class="ct-tools"><button type="button" data-calc="chance">計算 · Calculate</button><button type="button" data-sample="chance">還原例子 · Reset example</button></div>
+   <div class="ct-result" role="status"></div>
+   <details><summary>定額多收的部分從何而來？ · Explain the extra fee</summary><p>60 × 2/10 = 12 點。加 25% 即多 3 點，合計 15 點。例如處理費 2 點、預留 1 點，各佔加額的三分之二及三分之一。若實際費用固定，搬到另一個規模時要重算百分比。<small lang="en">The mean is 12. A 25% increase adds 3 for a total of 15. Handling 2 and a buffer of 1 split the increase two to one. If costs are fixed, recalculate percentages at a different scale.</small></p></details>
+   <p>每期上限假設每次開始時資金補足。若共用一筆不會補回的錢，請逐期寫下「期初餘額 − 當期支出」。例如原有 100 點，首兩次都要付 60，第二次就差 20 點。<small lang="en">The per-trial cap assumes funds reset. With a single fund, subtract the actual cost after each trial. Two costs of 60 against an initial 100 leave a shortfall of 20 on the second trial.</small></p>
+   <a href={url('core/unit/7.1/')}>7.1　概率及期望 · Probability and expectation ↗</a>
+  </>}
+  {id==='choice'&&<>
+   <h3>分開最便宜，合起來可行嗎？<small lang="en">Can we afford all the cheapest choices together?</small></h3>
+   <p>美術社同時寄出四箱作品。每箱選一種付款方法。按次付只會是 0 或整筆，定額全包則只付一個固定費。社團先要求即使全部要重包仍夠錢，再在可行方案中找平均成本最低者。<small lang="en">An art club ships four boxes. For each box choose either zero or the full cost if repacking is needed, or a fixed fee covering it in full. First require enough cash even if every box needs repacking. Then minimise average cost.</small></p>
+   <div class="ct-grid">
+    <div>
+     <label>組名、件數、每件最大成本、發生率 %、每件定額<small lang="en">Group, count, maximum each, rate (%), fee each</small>
+      <textarea id="ct-groups" data-entry maxlength="2000" rows="5" spellcheck="false">{cases}</textarea></label>
+     <label>共用現金上限 · Shared cap<input id="ct-limit" data-entry value="140" inputmode="decimal"/></label>
+    </div>
+    <div>
+     <p>同一組每件的資料必須相同。組內按次付的件數由 0 試到全部，其餘付定額。每組有兩件就有三種選法，兩組合計 3 × 3 = 9 種。超過 250,000 種會自動改用下面的逐組比較法。<small lang="en">Group identical items only. Try zero to all units on variable cost. The rest pay a fee. Two groups of two give 3 × 3 = 9 count combinations. Above 250,000 the tool switches to the stepwise method below.</small></p>
+     <details><summary>先手算一個組合 · Check one plan</summary><p>A 兩件付定額，B 一件按次、一件付定額。平均為 2 × 10 + 100 × 5% + 15 = 40。最壞為 20 + 100 + 15 = 135。若上限降至 130 呢？<small lang="en">Pay both A fees and one B fee. Leave one B variable. Mean cost is 40 and peak cost is 135. What if only 130 is available?</small></p></details>
+    </div>
+   </div>
+   <details><summary>項目各有不同，怎樣逐組比較？ · Different items, one cash limit</summary>
+    <p>每件填一行，組名各異，件數填 1。每行先試兩個選擇。定額的平均和最高支出都是定額。按次的平均是發生率乘以單價，最高支出是單價。每多一行，就在保留的方案加上這兩個選擇。<small lang="en">Enter a unique group and count 1 for each item. The fee gives the same mean and peak. Variable cost has mean rate × cost and peak equal to the full cost. Extend each surviving plan with both choices for the next row.</small></p>
+    <p>刪去超支的方案。若甲的平均和最高支出分別是 10、50，乙是 12、55，保留甲就夠了。兩邊加上相同的下一件後，乙仍然沒有優勢。若乙改成 12、40，兩個都要保留。條件是每件可以分開選，沒有捆綁折扣。<small lang="en">Drop plans above the cap. A plan with mean 10 and peak 50 covers every later choice open to one with 12 and 55 at lower cost. Discard the latter. Keep both if the latter has 12 and 40. Choices must be separate with no package discounts.</small></p>
+    <p>若組合仍太多，先逐行選最高支出較低的一邊並加總。若仍超支，沒有可行方案。否則保留這個可行起點，每次試換一行，只有平均下降又不超支才接受。這個簡化方法可能錯過需要同時換兩行的最佳方案。<small lang="en">If the tool stops, choose the smaller peak in every row and add them. If this exceeds the cap, no plan fits. Otherwise start there and try changing one row at a time. Accept a lower mean only if the cap still holds. This fallback can miss a better combination requiring several changes.</small></p>
+   </details>
+   <div class="ct-tools"><button type="button" data-calc="choice">比較組合 · Compare plans</button><button type="button" data-sample="choice">還原例子 · Reset example</button></div>
+   <div class="ct-result" role="status"></div>
+   <details><summary>用甚麼權重？ · What counts most?</summary><p>此處上限不可違反。可行方案每節省 1 點就少 1 點成本。若平均相同，選最高支出較低的，再平手就保留先列到的。這套做法保守。改變上限或發生率再試一次。若費用有折扣、部分賠付或多次支出，先重寫支出規則。<small lang="en">The cap is binding. Every point saved has equal value. Break equal means by lower peak cost, then by first listed. Try another cap or rate. Discounts, partial coverage and repeated costs need revised rules.</small></p></details>
+   <details><summary>沒有每項資料時怎樣辦？ · What if item data are missing?</summary>
+    <p>先列出需要的資料欄，再另造一份清楚標明「假設」的小表測試方法。不要把某一項的比率搬到全部項目。把其中一組的發生率提高至「定額 ÷ 最大成本」，再略為提高，定額和按次的平均成本在哪裏打和？<small lang="en">List the missing fields. Use a clearly labelled hypothetical table to test the procedure. Avoid assigning a single rate to unrelated items. Try a rate of fee divided by maximum cost, then a slightly higher rate. Where do the two expected costs tie?</small></p>
+   </details>
+   <div class="ct-tools"><a href={url('core/unit/9.3/')}>9.3　整數選擇 · Integer choices ↗</a><a href={url('core/unit/11.1/')}>11.1　風險偏好 · Risk preferences ↗</a></div>
+  </>}
+  {id==='deliver'&&<>
+   <h3>用同一份結果寫給兩種讀者<small lang="en">Use one result for two readers</small></h3>
+   <p>給評審寫資料、算式、驗證和局限。給決策者寫可執行的步驟、何時會改選，以及資料不夠時怎樣做。末段回到第一句問題。<small lang="en">Show a judge your evidence, calculation, checks and limitations. Give the decision maker actions, switch conditions and a fallback for missing data. Answer the opening question at the end.</small></p>
+   <ol>
+    <li><a href={url('writing/solo/c01/?case=other#wr-first-draft')}>C01　寫英文決策句 · Draft in English ↗</a>　沿用同一題名。 · Keep one title.</li>
+    <li><a href={url('writing/solo/competition/?case=other#wr-paper-editor')}>整篇圖文稿 · Assemble the full paper ↗</a>　按原題決定摘要、正文和附件頁數。 · Check the prompt for page limits.</li>
+    <li><a href={url('writing/solo/competition/?case=other#wr-team')}>交換角色及核對版本 · Rotate roles and review ↗</a>　先交題設，保留答案。 · Share inputs first. Withhold the answer.</li>
+   </ol>
+   <p>匯出後重開檔案。在摘要、正文、圖、建議逐處圈起同一個主結果。若一處不同，先找原表，再改稿和重印。獨自重算時保留「待同伴覆核」。<small lang="en">Reopen the export. Mark the same result in the summary, text, figure and advice. Resolve any mismatch at the source and print again. Keep peer review pending when working alone.</small></p>
+  </>}
+  {i>0&&i<4&&<div class="ct-compare">
+    <button type="button" data-pin disabled>保留本次比較 · Keep this run</button>
+    <small>改一個輸入再算。紀錄會包括保留的一次試算。<span lang="en">Change one input and run again. Your download includes the saved comparison.</span></small>
+    <details hidden><summary>對照上次 · Compare with saved run</summary><pre></pre><button type="button" data-unpin>清除對照 · Clear comparison</button></details>
+  </div>}
+  <label class="ct-notes">{examples[i][1]}<small lang="en">{examples[i][2]}</small><textarea data-entry rows="3" maxlength="5000" id={'ct-note-'+id}></textarea></label>
+  {i<4?<a class="ct-next" href={'#'+steps[i+1][0]}>{steps[i+1][1]} · {steps[i+1][2]} ↓</a>:<button type="button" data-ct-export>下載紀錄與試算 · Save notes and checks</button>}
+ </section>)}
+</div>
+</Shell>
+<script>
+ import '../../../lib/contest.js'
+</script>

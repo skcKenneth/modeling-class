@@ -1,0 +1,106 @@
+---
+const starter=`# […]
+
+## Summary Sheet
+
+[…]
+
+[page]
+
+[contents]
+
+[page]
+
+## 1. Decision and constraints
+
+[…]
+
+## 2. Evidence and assumptions
+
+[…]
+
+## 3. Method and alternatives
+
+[…]
+
+## 4. Results and checks
+
+[…]
+
+## 5. Sensitivity and limitations
+
+[…]
+
+## 6. Recommendation
+
+[…]
+
+[page]
+
+## References
+
+[1] […]`
+const inserts=[
+ ['分頁','Page break','[page]'],
+ ['目錄','Contents','[contents]'],
+ ['小節','Subsection','### 1.1 […]'],
+ ['表格','Table','Table 1. […]\n\n| Option | […] |\n|---|---|\n| A | […] |\n| B | […] |\n\nSource [1]. […]'],
+ ['操作步驟','Procedure','## How to use the model\n\n1. […]\n\n2. […]\n\n3. […]'],
+ ['書信','Letter','[page]\n\n## Letter to […]\n\nDear […],\n\n[…]\n\nSincerely,\nThe modeling team'],
+ ['文獻','Reference','[1] […]. […]. […].']
+]
+---
+<details id="wr-structure">
+ <summary>第一次寫整篇論文 · Build a full paper</summary>
+ <p>讀題後先列出每小問要交甚麼。用下方骨架起稿，或保留現稿自行加節。逐項替換 […]，按題本調整次序、書信與附件。最後才寫摘要。
+  <small lang="en">List the deliverables for every part. Start with a blank outline or add sections to your own draft. Replace each […]. Follow the brief for order, letters and attachments. Write the summary last.</small>
+ </p>
+ <button type="button" id="wr-insert-outline" data-text={starter}>在空白稿加入骨架 · Start an empty draft</button>
+ <h4>把游標放在段末，再插入一項 · Place the cursor at a paragraph end, then insert</h4>
+ <div class="wr-links">{inserts.map(([z,e,value])=><button type="button" data-block={value}>{z} · {e}</button>)}</div>
+ <output id="wr-block-status" role="status"></output>
+ <div class="wm-guidance">
+  <div><b>先交代決定 · Start with the decision</b>
+   <p>第一頁摘要寫清楚建議、關鍵數字、單位和限制。正文先比較一個簡單方案，保留一行手算，再改一個條件，解釋甚麼情況要改選。
+   <small lang="en">Summarise the recommendation, decisive numbers, units and limits on page one. In the body, compare a simple baseline, show one worked row, vary one condition and report when you would switch.</small></p>
+  </div>
+  <div><b>讓人覆算 · Make a result checkable</b>
+   <p>各段之間留空行。表格的每一行欄數要相同。在正文提及 Table 1，列名寫單位，表下交代數據行號和出處 [1]。把 [1] 的作者、標題、版本或日期、網址或附件名寫入 References。
+   <small lang="en">Separate blocks with blank lines. Give each row the same number of cells. Refer to Table 1 in a paragraph and include units in headings. Below it, cite rows and source [1]. Give the author, title, version or date and URL or attachment name in References.</small></p>
+  </div>
+  <div><b>寫給收件人 · Address the reader</b>
+   <p>若要求一般人也能使用的方法，寫清楚需要讀取甚麼、按甚麼次序計算、結果如何決定行動。用一筆新資料試做。資料不足時，說明何時要停下來。
+   <small lang="en">When asked for a procedure that anyone can use, list the inputs, steps and action for each possible result. Try one fresh input. Tell the reader when missing data should stop the calculation.</small></p>
+   <p>若要求書信，按題本放置。先講建議及原因，指出何時要改變行動，最後請收件人採取具體下一步。在信內解釋必要數字。
+   <small lang="en">If a letter is required, place it where the brief specifies. Give advice and reasons, explain when to change course and request a concrete action. Explain the key numbers within the letter.</small></p>
+  </div>
+  <div><b>核對頁碼 · Check pages</b>
+   <p><code>[page]</code> 強制下一段另起一頁。<code>[contents]</code> 列出之後的 ## 節標題。先另存 PDF，讀出每一節的首頁，再按順序填入頁碼，例如 <code>[contents 3,3,5]</code>。重新匯出並核對。
+   <small lang="en">Use [page] for a new sheet and [contents] to list later ## headings. Save a PDF first. Enter the first page of each section in order, e.g. [contents 3,3,5]. Export again and check.</small></p>
+  </div>
+ </div>
+ <p>建議用 Edge 或 Chrome，A4、100% 比例，關閉瀏覽器頁首和頁尾。核對每頁底部的頁碼及總頁數。換裝置後版面或會改變。先下載可編輯圖文稿留底。
+  <small lang="en">For numbered pages use Edge or Chrome, A4, 100% scale and browser headers and footers off. Check page numbers and total pages. Layout may vary by device. Save the editable JSON first.</small>
+ </p>
+ <a href="#wr-backup-paper">儲存可編輯稿及預覽 · Save and preview ↓</a>
+</details>
+<div id="wr-nav-paper" class="wr-links" hidden>
+ <label>前往 · Jump to <select id="wr-go-section"></select></label>
+ <button type="button" id="wr-next-gap">下一個待填位置 · Next gap</button>
+ <button type="button" id="wr-save-copy">下載圖文稿 · Save editable JSON</button>
+ <a href="#wr-reading">預覽 · Preview ↓</a>
+</div>
+<output id="wr-structure-status" role="status"></output>
+<style is:global>
+ #wr-structure{border-block:1px solid var(--rule);margin-block:1.1rem;padding:.65rem 0}
+ #wr-structure .wm-guidance{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,20rem),1fr));gap:1.1rem;margin-block:.95rem}
+ #wr-structure .wm-guidance>div{border-top:2px solid var(--second);padding-top:.6rem}
+ #wr-structure p{margin:.55rem 0 .9rem}
+ #wr-structure h4{margin:1.1rem 0 .4rem}
+ #wr-structure code{font:600 .98em Consolas,monospace;overflow-wrap:anywhere;color:var(--ink)}
+ #wr-nav-paper[hidden]{display:none}
+ #wr-nav-paper label{max-width:100%;min-width:0;font-weight:600}
+ #wr-nav-paper select{max-width:min(24rem,100%);font-size:1rem}
+ #wr-structure-status,#wr-block-status{color:var(--second);font-size:.94rem}
+ #wr-structure-status[data-problem],#wr-block-status[data-problem]{color:#862439}
+</style>

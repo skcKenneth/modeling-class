@@ -10,6 +10,10 @@ After regenerating the foundation review PDFs, run `python scripts/review-pages.
 
 ## 論文寫作 · Paper writing
 
+[第一次獨立解題](https://skckenneth.github.io/modeling-class/core/contest/)附[雙語實作冊](public/transfer/contest-workbook.pdf)。先選一份未看過的題目，核對資料和假設，再到[圖文編輯器](https://skckenneth.github.io/modeling-class/writing/solo/competition/?case=other#wr-paper-editor)整理全文，經[交接練習](https://skckenneth.github.io/modeling-class/writing/solo/competition/?case=other#wr-team)追蹤每次修訂。
+
+The contest workshop uses simulated examples. Audit a fresh problem, compare forecasts and decisions, then export the illustrated manuscript and a separate check request. A self-check leaves human review pending. Run `node scripts/contest-book.mjs` to rebuild the workbook and `npm run test:contest` after the site build with Chromium available.
+
 [課程指南及 58 課對照表 · Course guide and lesson map](public/writing/course-guide.pdf) · [教材建置與驗收 · Build and checks](docs/writing.md)
 
 由 C01 學寫第一句英文，C21–C24 合寫比賽論文。R01 可延伸賽題或另開研究，已有成果可由 R17 起稿。進入課程首頁的「論文寫作」，或從建模課直接開始。完整個人論文在第 13 章屬選修。

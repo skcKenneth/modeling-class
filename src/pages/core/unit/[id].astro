@@ -113,6 +113,7 @@ const labels=['模型與假設 · Model & assumptions','初稿或預測 · First
  <a href={url('core/start/#trail')}>初三自學路線 · First project ↗</a>
  {bridge&&<a href={url('core/start/#'+bridge.id)}>手算起步　{bridge.title[0]} · {bridge.title[1]} ↗</a>}
  {unit.chapter>=12&&<a href={url('core/transfer/')}>自己選方法 · New challenges ↗</a>}
+  {['3.1','6.4','7.1','7.2','7.3','8.4','9.3','11.1','12.1','12.2','12.3','14.2','15.1','15.2'].includes(id)&&<a href={url('core/contest/#'+(['3.1','6.4','12.2'].includes(id)?'rows':id.startsWith('7.')?'chance':['8.4','9.3','11.1','12.3'].includes(id)?'choice':id==='12.1'?'read':'deliver'))}>歷屆題實作 · Contest workshop ↗</a>}
 </div>
 <Pair pair={l.lead}/>
 {mainPractice&&<a class="practice-link" href={practiceUnit(id)}>同課改編題 · Related textbook practice →</a>}

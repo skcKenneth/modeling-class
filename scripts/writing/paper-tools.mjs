@@ -3,6 +3,7 @@ import {chromium} from 'playwright-core'
 import {readFile, mkdir} from 'node:fs/promises'
 import {resolve,extname,sep} from 'node:path'
 import {base} from '../../src/lib/course.mjs'
+import {PDFDocument} from 'pdf-lib'
 import assert from 'node:assert/strict'
 const root=resolve(process.env.WRITING_DIST||'dist')
 const browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH})
@@ -113,6 +114,85 @@ try{
     await offline.setContent(model)
     await offline.pdf({format:'A4',path:resolve(process.env.ARTIFACTS,'planetarium.pdf')})
   }
+  // A synthetic article verifies full-document tools independently of draft retrieval.
+  const long=await page(375)
+  await long.goto(home+'writing/solo/competition/?case=other#wr-paper-editor')
+  await long.click('#wr-structure summary')
+  await long.click('#wr-insert-outline')
+  const draft=await long.inputValue('#wr-article')
+  assert.match(draft,/## Summary/)
+  assert(await long.isDisabled('#wr-html'))
+  await long.click('#wr-next-gap')
+  assert.equal(await long.locator('#wr-article').evaluate(e=>e.selectionStart),draft.indexOf('[…]',draft.indexOf('[…]')+1))
+  await long.click('#wr-insert-outline')
+  assert.equal(await long.inputValue('#wr-article'),draft)
+  await long.locator('#wr-article').press('Control+End')
+  await long.locator('#wr-structure [data-block]').filter({hasText:'Letter'}).click()
+  assert.match(await long.inputValue('#wr-article'),/## Letter to/)
+  const text=[
+    '# How many umbrellas should the library lend?',
+    '## Summary Sheet',
+    'We recommend keeping ten umbrellas ready. Two trial days suggest this would cover both groups. A longer test should include the busiest rainstorms.',
+    '[page]','[contents 3,3,4,5]','[page]',
+    '## 1. Decision and method','### 1.1 A fixed stock',
+    'Our test assumes that all umbrellas return before the next day. Count the largest number requested on a single day.',
+    '## 2. Comparison','Table 1 shows how the larger stock reduces shortages. The counts are illustrative.',
+    'Table 1. Requests and unmet demand (umbrellas per day).',
+    '| Day | Requests | Unmet at 8 | Unmet at 10 |\n|---|---|---|---|\n| Monday | 8 | 0 | 0 |\n| Tuesday | 10 | 2 | 0 |',
+    'Source [1]. Synthetic records, rows 1 and 2.',
+    'On Tuesday, ten requests minus eight available leaves two unmet. A delayed return could still cause a shortage with ten umbrellas.',
+    '[page]','## Letter to the librarian','Dear Librarian,',
+    'Please set aside ten umbrellas and check how many return each evening. A stock of eight left two people without an umbrella on Tuesday. Record requests even when the stand is empty.',
+    'Sincerely,\nThe modeling team','[page]','## References',
+    '[1] Library trial. Simulated loan counts, version 1. Two school days.',
+    'Practice materials available at https://example.org/materials.'
+  ].join('\n\n')
+  await long.fill('#wr-article',text.replace('3,3,4,5','3,5'))
+  assert(await long.isDisabled('#wr-print'))
+  assert.match(await long.innerText('#wr-structure-status'),/Enter 4 page numbers/)
+  await long.fill('#wr-article',text.replace('Tuesday | 10','Tuesday'))
+  assert.match(await long.innerText('#wr-structure-status'),/cell counts/)
+  await long.fill('#wr-article',text)
+  assert(await long.isEnabled('#wr-html'))
+  assert.equal(await long.locator('#wr-reading .wm-contents a').count(),4)
+  assert.equal(await long.locator('#wr-reading h3').count(),1)
+  assert.equal(await long.locator('#wr-reading table tbody td').count(),8)
+  await long.selectOption('#wr-go-section',{label:'2. Comparison'})
+  assert.equal(await long.locator('#wr-article').evaluate(e=>e.selectionStart),text.indexOf('## 2. Comparison'))
+  await fit(long)
+  const fullJSON=await down(long,'save-copy')
+  const restored=await page()
+  await restored.goto(home+'writing/solo/competition/#wr-paper-editor')
+  await use(restored,'open-paper',fullJSON)
+  await restored.waitForSelector('#wr-reading .wm-contents')
+  assert.equal(await restored.inputValue('#wr-article'),text)
+  const exported=(await down(restored,'html')).toString()
+  assert.doesNotMatch(exported,/<script|<form|<textarea|wr-article|\[contents|\[page\]/i)
+  await offline.setContent(exported)
+  assert.equal(await offline.locator('.wm-contents a').first().getAttribute('href'),'#wm-section-1')
+  assert.equal(await offline.locator('p a').getAttribute('href'),'https://example.org/materials')
+  assert.match(await offline.locator('caption').innerText(),/umbrellas per day/)
+  const pdf=await offline.pdf({format:'A4',preferCSSPageSize:true,printBackground:true})
+  assert.equal((await PDFDocument.load(pdf)).getPageCount(),5)
+  await restored.evaluate(()=>{
+    let copy
+    window.print=()=>{copy=document.getElementById('wr-printed').cloneNode(true)}
+    document.getElementById('wr-print').click()
+    document.body.append(copy)
+    document.body.classList.add('wr-printing')
+  })
+  const direct=await restored.pdf({format:'A4',preferCSSPageSize:true,printBackground:true})
+  assert.equal((await PDFDocument.load(direct)).getPageCount(),5)
+  if(process.env.ARTIFACTS){
+    const {writeFile}=await import('node:fs/promises')
+    await writeFile(resolve(process.env.ARTIFACTS,'complete.pdf'),pdf)
+    await writeFile(resolve(process.env.ARTIFACTS,'direct.pdf'),direct)
+    await writeFile(resolve(process.env.ARTIFACTS,'complete.html'),exported)
+    await writeFile(resolve(process.env.ARTIFACTS,'complete.json'),fullJSON)
+    await long.locator('#wr-structure').evaluate(el=>el.scrollIntoView())
+    await long.screenshot({path:resolve(process.env.ARTIFACTS,'guide-mobile.png')})
+  }
+  console.log('Full manuscript passed. Outline, contents, subsection, table, letter, reference, page breaks, JSON restore, 375px and five-page offline PDF.')
   for(const [id,text] of [['row-id','Sample v1'],['unit','seats'],['method','Six tables with four seats each. Remove the seats used by 21 people.'],['expected','3'],['action','PRIVATE']])await a.fill('#wr-'+id,text)
   const task=await down(a,'issue')
   assert.doesNotMatch(task.toString(),/expected|PRIVATE|observed/)
