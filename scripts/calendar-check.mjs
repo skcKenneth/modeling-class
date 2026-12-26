@@ -1,11 +1,20 @@
 import assert from 'node:assert/strict'
-import {calendar,solve,sweep} from '../src/lib/calendar-lab.mjs'
+import {calendar,solve,sweep,extend} from '../src/lib/calendar-lab.mjs'
 const tasks='A 2 T - 0\nB 1 T+P - 0\nC 1 T A+B 0', days='T *\nP 2 4 6'
 const model=calendar(7,tasks,days)
 const b=solve(model)
 assert.deepEqual([b.finish,b.choice,b.count,b.earliest],[5,[1,4,5],17,3])
 assert.equal(solve(model,null,1).status,'limit')
 assert.equal(sweep(model,b,1,true,2).status,'limit')
+assert.equal(extend(model,b,1).status,'limit')
+assert.equal(extend(model,b).rows[1].delay,null)
+for(const late of [true,false]){
+ const s=sweep(model,b,1,late)
+ assert.equal(s.alreadyOff,4)
+ assert.equal(s.cases.length,14)
+ assert.equal(s.bins.reduce((a,v)=>a+v,0)+s.failures,14)
+ assert.equal(s.cases.filter(r=>r.delay===null).length,late?1:0)
+}
 const repair=(notice,resource='P',start=4)=>solve(model,{resource,notice,start,length:1,plan:b.choice})
 assert.equal(repair(1).finish,5)
 assert.deepEqual(repair(3).choice,[1,6,7])

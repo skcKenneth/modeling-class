@@ -86,7 +86,8 @@ export function solve(model,change=null,limit=400000){
 export function sweep(model,base,length,late=false,budget=2200000){
  const k=+length
  check(base.status==='ok'&&nat(length,1,model.end),'先核對原表及停用日數','Check the baseline and duration')
- const rows=[]
+ const rows=[],cases=[],bins=new Array(model.end-base.finish+1).fill(0)
+ let failures=0,alreadyOff=0
  for(const resource of model.resources){
   let delay=null,worst=[],impossible=[],examined=0
   for(let start=1;start<=model.end-k+1;start++){
@@ -94,14 +95,32 @@ export function sweep(model,base,length,late=false,budget=2200000){
    budget-=r.trials
    if(r.status==='limit')return {status:'limit'}
    examined++
-   if(r.status==='none')impossible.push(start)
+   const off=!(model.masks[model.resources.indexOf(resource)]&span(start,k))
+   if(off)alreadyOff++
+   cases.push({resource,start,off,finish:r.finish,delay:r.finish===null?null:r.finish-base.finish,moves:r.moves,choice:r.choice})
+   if(r.status==='none'){impossible.push(start);failures++}
    else{
     const d=r.finish-base.finish
+    bins[d]++
     if(delay===null||d>delay){delay=d;worst=[]}
     if(d===delay)worst.push(start)
    }
   }
   rows.push({resource,delay,worst,impossible,examined})
+ }
+ return {status:'ok',rows,cases,bins,failures,alreadyOff}
+}
+
+// An extra workday uses the original resources. Rebuild the calendar from day one.
+export function extend(model,base,budget=2200000){
+ check(base.status==='ok','要先有原表','A baseline is required')
+ const rows=[]
+ for(const job of model.tasks){
+  const tasks=model.tasks.map(t=>t===job?{...t,len:t.len+1}:t)
+  const r=solve({...model,tasks},null,Math.min(400000,budget))
+  if(r.status==='limit')return {status:'limit'}
+  budget-=r.trials
+  rows.push({job:job.name,length:job.len+1,finish:r.finish,delay:r.finish===null?null:r.finish-base.finish,choice:r.choice})
  }
  return {status:'ok',rows}
 }

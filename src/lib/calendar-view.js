@@ -1,4 +1,4 @@
-import {calendar,solve,sweep} from './calendar-lab.mjs'
+import {calendar,solve,sweep,extend} from './calendar-lab.mjs'
 
 export function mount(){
  const el=k=>document.getElementById('cal-'+k)
@@ -39,7 +39,7 @@ export function mount(){
  const lock=()=>{el('save').disabled=true}
  const clear=key=>{el(key).replaceChildren();el(key).classList.remove('ct-error')}
  function invalidate(){
-  for(const k of ['base','new','risk'])clear(k)
+  for(const k of ['base','new','risk','longer'])clear(k)
   model=base=record=null
   el('item').replaceChildren()
   lock()
@@ -97,10 +97,27 @@ export function mount(){
   const k=val('k'),late=val('policy')==='late',s=sweep(model,base,k,late)
   if(s.status!=='ok')throw Error('未試完全部情境，請縮小規模。 · Incomplete comparison. Use fewer jobs or days.')
   root.append(make('p','試驗次數 Trials　'+s.rows.length+' × '+s.rows[0].examined+' = '+s.rows.length*s.rows[0].examined))
+  root.append(make('p','整段原已休息 Already off throughout '+s.alreadyOff+'　／　'+s.cases.length))
+  table(root,['準時 On time',...s.bins.slice(1).map((_,i)=>'+'+(i+1)+' 日 days'),'無解 X'],[[...s.bins,s.failures]])
+  root.append(make('p','核算 Check　'+[...s.bins,s.failures].join(' + ')+' = '+s.cases.length+'　（含無解 · includes X）'))
   table(root,['資源 Item','最長可行延誤 Worst feasible (days)','對應停用首日 Starts','無解首日 Infeasible starts'],s.rows.map(r=>[r.resource,r.delay??'—',r.worst.join(', ')||'—',r.impossible.join(', ')||'—']))
   if(s.rows.some(r=>r.impossible.length))root.append(make('p','有無解日子。決策前先處理這些日期，不能單靠最大可行延誤排名。 · Address failures before ranking by feasible delays.'))
-  record.comparison={duration:+k,notice:late?'first lost day':'day 1',rows:s.rows}
+  const list=make('details','')
+  list.append(make('summary','逐次覆算，開始日按工作輸入次序排列 · Audit each trial in job order'))
+  table(list,['資源 Item','停用首日 Start','延誤 Delay','改動 Moves',model.tasks.map(t=>t.name).join(' · ')],
+   s.cases.map(r=>[r.resource,r.start,r.delay??'X',r.moves??'—',r.choice?.join(' · ')??'—']))
+  root.append(list)
+  record.comparison={duration:+k,notice:late?'first lost day':'day 1',...s}
   el('save').disabled=false
+ })
+ act('extend','longer',root=>{
+  setup()
+  delete record.longer
+  const report=extend(model,base)
+  if(report.status!=='ok')throw Error('未全部排完，請減少工作。 · Incomplete. Reduce the number of jobs.')
+  table(root,['工作 Job','新長度 Days','完工日 Finish','延誤 Delay',model.tasks.map(t=>t.name).join(' · ')],
+   report.rows.map(r=>[r.job,r.length,r.finish??'X',r.delay??'X',r.choice?.join(' · ')??'—']))
+  record.longer=report.rows
  })
  el('save').onclick=()=>{
   const f=URL.createObjectURL(new Blob([JSON.stringify(record,null,2)],{type:'application/json'}))

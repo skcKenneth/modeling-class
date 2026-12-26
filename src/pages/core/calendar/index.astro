@@ -16,9 +16,9 @@ const nav=[['hand','紙上試排','By hand'],['lab','核對原表','Baseline'],[
 <div class="ct cal">
  <div class="crumb"><a href={url('core/team/')}>← 三人工作室 · Team workshop</a><span>9.3　/　9.5</span></div>
  <div class="ct-head">
-  <div><h1>同一天停工，<br/>為何有時不遲交？<small lang="en">When does a day off cost a deadline?</small></h1>
+  <div><h1>同一天停工，<br/>為何有時不遲交？<small lang="en">Will a one-day closure delay delivery?</small></h1>
   <p>學生會印製展板。全組 T 製作底板 A 要連續兩天，印圖 B 要一天，另需印機 P。兩件做好，下一天起可用一天裝嵌 C。每件工作都要全組到齊。<small lang="en">Team T needs two consecutive days for board A and one day with printer P for graphic B. Assembly C takes one day after both jobs. Every job needs the whole team.</small></p>
-  <a href="#hand">先拿紙試排 · Try on paper →</a>　<a href={url('transfer/calendar-workbook.pdf')}>雙語練習冊 · Workbook ↓</a></div>
+  <div class="cal-links"><a href="#hand">先拿紙試排 · Try on paper →</a><a href={url('transfer/calendar-workbook.pdf')}>雙語練習冊 · Workbook ↓</a></div></div>
   <div class="ct-question"><b>最早哪一天可交？ · Earliest finish?</b>
   <p>全組七天都在。印機只在第 2、4、6 天可用。下面是一張可行表。<small lang="en">The team is free all week. The printer is available on days 2, 4 and 6. Here is one plan.</small></p>
   <div class="cal-strip">{['A','A','·','B','C','·','·'].map((v,i)=><span class:list={{ink:v==='B',work:v!=='·'}}><small>D{i+1}</small>{v}</span>)}</div>
@@ -79,9 +79,16 @@ const nav=[['hand','紙上試排','By hand'],['lab','核對原表','Baseline'],[
  <p>逐行圈出工作要用的人、場地、工具。清單有沒有只寫特別設備，漏掉每一行都要用的人？在第 3 步填停用日數 k，這裏每次只停用一項，遍試所有起點，覆蓋所有列出的資源。<small lang="en">Circle the people, places and tools on every row. Did you miss a shared crew? Set k in step 3. Test one resource at a time, at every start, for every listed resource.</small></p>
  <label>統一消息規則 · Notice for all trials<select id="cal-policy"><option value="early">第一天已知 · Before any work</option><option value="late">停用當朝才知 · On the first lost day</option></select></label>
  <p>每份資源試「期限 − k ＋ 1」次，連原本已休息的日子也計。每次先找最早完工日，再減原表完工日。只比較有解的最大延誤，無解另列，不能填 0 或當作明天完成。<small lang="en">For each resource use horizon − k + 1 trials, including days already off. Subtract the baseline finish from each new earliest finish. Separate failures from the worst feasible delay. Never give a failure a date or zero.</small></p>
- <div class="ct-tools"><button data-calc id="cal-compare">逐項比較 · Compare all</button><button id="cal-save" disabled>保存試算 · Save record ↓</button></div>
+ <p>若期限是第 7 天，原表第 5 天交，延誤只可為 0、1 或 2 天，另留 X 表示無解。換例子就用「期限減原完工日」重算上限。所有欄加起來要等於試驗總數。<small lang="en">With a D7 deadline and D5 finish, count delays of 0, 1 and 2 days plus X for no plan. Recompute the maximum as deadline minus finish. The counts must sum to all trials.</small></p>
+ <div class="ct-tools"><button data-calc id="cal-compare">逐項比較 · Compare all</button></div>
  <div role="status" class="ct-result" id="cal-risk"></div>
- <p>同樣長的停用期，不代表同樣常發生。逐次試驗也沒有測兩項同時出事。另寫明沒試的情境。<small lang="en">Equal durations do not imply equal likelihood. Separate tests do not cover combined failures. Name an omitted case.</small></p>
+ <p>原已休息的日子也會算進準時欄。試驗次數不等於事故機率。逐次試驗也沒有測兩項同時出事。另寫明沒試的情境。<small lang="en">Days already off count toward on-time tests. Trial counts do not give accident probabilities. Separate tests do not cover combined failures. Name an omitted case.</small></p>
+ <h3>多做一天和停用一天一樣嗎？<small lang="en">Is a longer job the same as a closure?</small></h3>
+ <p>假設開始前已知道。從原表出發，每次只加長一件工作一天，佔用原來的人手和設備，重新列舉。這次不扣除任何停用日。例子中印圖要連做兩天，能找到相連的印機日期嗎？<small lang="en">Assume advance notice. Add one working day to just one job at a time. Keep its resource needs and rebuild the plan without closures. Could the printer serve two consecutive days?</small></p>
+ <div class="ct-tools"><button id="cal-extend" data-calc>逐件加長一天 · Extend each job</button></div>
+ <div role="status" class="ct-result" id="cal-longer"></div>
+ <p>按「逐項比較」後可保存輸入、原表及當前試算。換通知日規則前先存一份。若兩類風險都要防，每個備案都要重做兩組測試。分列各組的無解次數、最長可行延誤和準時次數，再看建議會否改變。<small lang="en">Save the inputs, baseline and tests before switching notice rules. If both types of risk matter, repeat both tests for every alternative. Compare failures, worst feasible delay and on-time counts separately before deciding.</small></p>
+ <div class="ct-tools"><button id="cal-save" disabled>保存試算 · Save record ↓</button></div>
  </section>
  <section id="write" class="ct-section"><header><b>05</b><h2>讓隊友只看論文重排一次<small lang="en">Can a teammate repeat it from your paper?</small></h2></header>
  <ol>

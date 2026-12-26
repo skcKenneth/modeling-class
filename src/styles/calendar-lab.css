@@ -9,6 +9,9 @@
 .cal pre,.cal textarea{font:1rem/1.5 Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere}
 .cal pre{padding:.9rem;background:#e6efec;color:#102f32}
 .cal .cal-number{max-width:15rem}
+.cal .cal-links{display:flex;flex-wrap:wrap;gap:.5rem 1.3rem}
+.cal .ct-section>header small{display:block}
+.cal .ct-table:focus-visible{outline:2px solid var(--lake)}
 .cal .ct-result{min-width:0;overflow-wrap:anywhere}
 .cal .ct-table :is(td,th){min-width:2rem;text-align:center}
 .cal #cal-risk .ct-table td{white-space:normal}
