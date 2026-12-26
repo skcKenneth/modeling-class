@@ -156,5 +156,5 @@ $('range').onclick=()=>guard('bounds',out=>{
  out.append(el('strong','若每人至少有一天可參與 · If everyone needs at least one day'))
  table(out,['方案 · Plan','是否符合 · Status','確定沒有的行號 · Zero rows','未確定的行號 · Pending rows'],scores.map((r,i)=>['XY'[i],state(r),r.no.join(', ')||'—',r.pending.join(', ')||'—']))
  out.append(el('strong','只比較人日合計 · Comparing total person-days alone'))
- out.append(el('p',x.low>y.high?'X 較高 · X wins':y.low>x.high?'Y 較高 · Y wins':x.low===x.high&&y.low===y.high&&x.low===y.low?'同分 · Tie':'範圍相交，未能確定誰嚴格較高。 · Ranges overlap. No strict winner established.'))
+ out.append(el('p',x.low>y.high?'X 的總人日較多 · X has more person-days':y.low>x.high?'Y 的總人日較多 · Y has more person-days':x.low===x.high&&y.low===y.high&&x.low===y.low?'兩者總人日相同 · Equal person-days':'人日範圍相交，未能確定誰嚴格較高。 · Person-day ranges overlap. No strict winner established.'))
 })
