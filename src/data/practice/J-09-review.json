@@ -23,8 +23,8 @@
       "Reuse the 32 simulated print rows in J-09.01-Q01. Start from the five main terms and intercept. The original pool also contains a batch contrast $g=bcd$. Then allow $af$ as well. In both searches add or drop one term per step, retain the intercept and require a and f whenever $af$ is present. Use $BIC=n\\ln(SSE/n)+p\\ln n$ with p counting all coefficients. Take the lowest strictly improving neighbour. Compare models and interpret each coefficient. Repeat both searches on the rows retained in the previous exercise and check stability."
     ],
     "hint": [
-      "先把 f 固定為 0，再固定為 1，分別讀出速度斜率。只在相同列間比較 BIC。",
-      "Read the speed slope with f fixed first at 0 and then at 1. Compare BIC only across identical rows."
+      "先把 f 固定為 0，再固定為 1，分別讀出速度斜率。比較 BIC 時，各模型須用同一批觀測資料擬合。",
+      "Read the speed slope with f fixed first at 0 and then at 1. Compare BIC only for models fitted to the same observations."
     ]
   },
   {
@@ -177,7 +177,7 @@
       "Regress original residuals $e_t$ on $e_{t-1}$ through the origin to obtain r. Fit a line with intercept to $y_t-r y_{t-1}$ against $x_t-r x_{t-1}$ and return to original units. Compute D-W on the new residuals and explain limitations. Run the parent holdout test for both models and compare mean absolute errors."
     ],
     "hint": [
-      "變換後少一行。用前 16 季測試時，r 也要重估。",
+      "變換後少一行。用前 16 季訓練時，r 也要重新估計，再按時間順序預測末四季。",
       "Transformation loses a row. Re-estimate r on the 16 training quarters too."
     ]
   },

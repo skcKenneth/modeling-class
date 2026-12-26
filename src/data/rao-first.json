@@ -1972,12 +1972,12 @@
     ],
     "steps": [
       [
-        "依次考慮左四分點 u、中點 m、右四分點 v。若 $f(u)<f(m)$，保留 [a,m]。否則再查右側。",
-        "Consider left quarter u, midpoint m and right quarter v. If $f(u)<f(m)$ keep [a,m]. Otherwise check the right."
+        "假設函數嚴格單峰。取左四分點 u、中點 m、右四分點 v。若 $f(u)<f(m)$，保留 [a,m]。",
+        "Assume strict unimodality. Take the left quarter point u, midpoint m and right quarter point v. If $f(u)<f(m)$, keep [a,m]."
       ],
       [
-        "若 $f(v)<f(m)$ 則保留 [m,b]，其餘保留 [u,v]。新的中點是舊試點之一，毋須重算。",
-        "If $f(v)<f(m)$ keep [m,b], otherwise keep [u,v]. The new midpoint reuses a previous trial."
+        "否則，若 $f(v)<f(m)$，保留 [m,b]，其餘情況保留 [u,v]。保留舊試點作新中點，把它的函數值存入 fm。每輪都量度兩個四分點，三輪共求值 $1+2\\times3=7$ 次。",
+        "Otherwise keep [m,b] if $f(v)<f(m)$ and [u,v] in all other cases. Save the value at the new midpoint in fm. With both quarter points evaluated each round, three rounds take $1+2\\times3=7$ evaluations."
       ]
     ],
     "sub": [],
@@ -1985,7 +1985,7 @@
       "區間 [0,8]、$f=(x-5.5)^2$，在 2、4、6 的值為 12.25、2.25、0.25，故保留 [4,8]，重用 6。",
       "On [0,8] with $f=(x-5.5)^2$, the values at 2, 4 and 6 are 12.25, 2.25 and 0.25. Retain [4,8] and reuse 6."
     ],
-    "code": "p = 5.5\n# p · 谷底位置 · valley location\n# 輪次與剩餘寬度 · round vs bracket width\nf=lambda x:(x-p)**2\na,b=0,8\nfor i in range(3):\n    m=(a+b)/2\n    u,v=(a+m)/2,(m+b)/2\n    a,b=(a,m) if f(u)<f(m) else (m,b) if f(v)<f(m) else (u,v)\n    print(a,b)\n    print('xy',i+1,b-a)",
+    "code": "p = 5.5\n# p · 谷底位置 · valley location\n# 輪次與剩餘寬度 · round vs bracket width\nf=lambda x:(x-p)**2\na,b=0,8\nfm=f((a+b)/2)\nfor i in range(3):\n    m=(a+b)/2\n    u,v=(a+m)/2,(m+b)/2\n    fu,fv=f(u),f(v)\n    if fu<fm: b,fm=m,fu\n    elif fv<fm: a,fm=m,fv\n    else: a,b=u,v\n    print(a,b)\n    print('xy',i+1,b-a)",
     "exercise": [
       "若三個量測依次是 4、1、2，保留哪一半？",
       "With readings 4, 1 and 2 which half survives?"
@@ -2046,8 +2046,8 @@
         "Let r be the retained fraction, with positions $1-r,r$. To reuse the left trial as the new right trial when retaining the left interval require $1-r=r^2$."
       ],
       [
-        "解得 $r=(\\sqrt5-1)/2\\approx0.618$。每比較一次寬度乘 r，首輪兩次求值，之後每輪只加一次。",
-        "This yields $r=(\\sqrt5-1)/2\\approx0.618$. Each comparison multiplies width by r. Evaluate twice initially, then once per further comparison."
+        "解得 $r=(\\sqrt5-1)/2\\approx0.618$。每輪保留原寬度的 r 倍。首輪求值兩次，之後每輪只計算標為 None 的新試點。最後一次比較後便停止，五輪共求值六次。",
+        "This gives $r=(\\sqrt5-1)/2\\approx0.618$. Each round retains a fraction r of the width. Evaluate both points initially, then only the new point marked None. Stop after the last comparison. Five rounds take six evaluations."
       ]
     ],
     "sub": [],
@@ -2055,10 +2055,10 @@
       "[0,10] 先試 3.820 及 6.180。左值低時保留 [0,6.180]，重用 3.820，新增 2.361。",
       "On [0,10] try 3.820 and 6.180. A lower left value keeps [0,6.180], reusing 3.820 and adding 2.361."
     ],
-    "code": "p = 3\n# p · 谷底位置 · valley location\n# 輪次與剩餘寬度 · round vs bracket width\nr=(5**.5-1)/2\na,b=0,10\nu,v=10*(1-r),10*r\nf=lambda x:(x-p)**2\nfu,fv=f(u),f(v)\nfor i in range(5):\n    if fu<fv:\n        b,v,fv=v,u,fu\n        u=a+(1-r)*(b-a)\n        fu=f(u)\n    else:\n        a,u,fu=u,v,fv\n        v=a+r*(b-a)\n        fv=f(v)\n    print(a,b)\n    print('xy',i+1,b-a)",
+    "code": "p = 3\n# p · 谷底位置 · valley location\n# 輪次與剩餘寬度 · round vs bracket width\nr=(5**.5-1)/2\na,b=0,10\nf=lambda x:(x-p)**2\nfu=fv=None\nfor i in range(5):\n    if fu is None:\n        u=a+(1-r)*(b-a); fu=f(u)\n    if fv is None:\n        v=a+r*(b-a); fv=f(v)\n    if fu<fv: b,v,fv,fu=v,u,fu,None\n    else: a,u,fu,fv=u,v,fv,None\n    print(a,b)\n    print('xy',i+1,b-a)",
     "exercise": [
-      "初始寬度 10，至少幾次比較能令寬度小於 1？",
-      "From initial width 10 how many comparisons make the width less than 1?"
+      "由寬度 10 開始，每輪都保留固定比例 r。至少幾次比較可保證寬度小於 1？共需多少次函數求值？",
+      "Starting at width 10 and retaining the fixed fraction r each round, how many comparisons guarantee a width below 1? How many function evaluations are needed?"
     ],
     "hint": [
       "比較 r 的整數次冪。",
@@ -2635,8 +2635,8 @@
     ],
     "code": "p = 3\n# p · 每軸格點數 · nodes per axis\nm=max(2,min(100,int(p)))\na=[i/(m-1) for i in range(m)]\nprint(m*m,min(((x-.4)**2+(y-.8)**2,x,y) for x in a for y in a))",
     "exercise": [
-      "每軸從 3 點增至 5 點，四維需要多做多少次求值？",
-      "Increasing from three to five nodes per axis in four dimensions adds how many evaluations?"
+      "在四維分別計算兩張完整網格，不重用求值。每軸 5 點比每軸 3 點多做多少次求值？",
+      "Evaluate two full four-dimensional grids separately, without reuse. How many more evaluations does five nodes per axis require than three?"
     ],
     "hint": [
       "分別計算兩張完整網格的大小，假定不重用。",
@@ -2882,8 +2882,8 @@
       "Gradient of a Function"
     ],
     "lead": [
-      "每個偏導數表示只改變一個變量時的局部斜率。把它們排成一列就是梯度。",
-      "Each partial gives local slope when only one variable changes. Stack these derivatives into the gradient."
+      "本節假定函數在所討論的點可微。每個偏導數表示只改變一個變量時的局部斜率。把它們排成一列就是梯度。",
+      "Assume the function is differentiable at the point being studied. Each partial derivative gives the local slope when only one variable changes. Stack these derivatives to form the gradient."
     ],
     "steps": [
       [

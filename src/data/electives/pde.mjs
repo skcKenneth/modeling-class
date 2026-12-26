@@ -47,7 +47,7 @@ lesson`
 每個子格繼承母格的濃度。 ｜ Each child inherits its parent’s concentration.
 `,
 `p = 3
-# 末格寬度（m） / Last width in metres, p > 0
+# 末格寬度（m），p > 0 / Last width in metres, p > 0
 import numpy as np
 w = np.array([1., 2., p])
 c = np.array([8., 5., 2.])
@@ -91,7 +91,7 @@ lesson`
 用後半段陣列求平均。 ｜ Average the second half of the array.
 `,
 `p = 0.1
-# 擴散係數 / Diffusivity, try 0.02 to 0.3
+# 擴散係數，可試 0.02 至 0.3 / Diffusivity, try 0.02 to 0.3
 import numpy as np
 for n in (2,16):
     h = 1/n
@@ -137,7 +137,7 @@ $h=0.05$、$p=4$ 時，初始換熱通量為 $40/(0.025+0.25)\approx145.45$。 �
 比較初始熱量與末態熱量加上累積外流。 ｜ Compare initial heat with final heat plus accumulated loss.
 `,
 `p = 4
-# 表面換熱係數 / Surface transfer coefficient, p > 0
+# 表面換熱係數，p > 0 / Surface transfer coefficient, p > 0
 import numpy as np
 h, dt, air = 0.05, 0.0005, 20.
 for label,R in [("fixed",h/2),("sealed",np.inf),("exchange",h/2+1/p)]:
@@ -177,12 +177,12 @@ lesson`
 以粗格 $r=p$ 跑八步。細格各跑一次原步長及四分之一步長，總時間保持相同。 ｜ Take eight coarse steps at $r=p$. On the fine grid try the original and quarter steps over that same duration.
 比較最小值、最大值、負值格數及總量誤差。圖顯示每步剖面絕對峰值的常用對數。 ｜ Compare minima, maxima, negative cell counts and mass errors. Plot the base-ten logarithm of the absolute peak after each step.
 細格保留原步長使 $r$ 放大四倍。先判斷哪些結果可信，再比較兩個穩定解的形狀。 ｜ Retaining the step quadruples $r$. Decide which runs are credible before comparing the shapes of stable solutions.
-由 $p=0.35$ 得細格兩個比值 1.4 與 0.35。前者的中央權重為 $-1.8$。 ｜ At $p=0.35$ the fine ratios are 1.4 and 0.35. The former has centre weight $-1.8$.
+由 $p=0.35$ 得細格兩個比值 1.4 與 0.35。前者的中央權重為 $-1.8$，後者為 $1-2(0.35)=0.30$。 ｜ At $p=0.35$ the fine ratios are 1.4 and 0.35. The centre weights are $-1.8$ and $1-2(0.35)=0.30$, respectively.
 試 $p=0.12$，預測再核對三次試算的極值。 ｜ Try $p=0.12$. Predict then check the extrema of all three runs.
 逐組計算 $r$，不要只看格數。 ｜ Calculate $r$ for each run using both spacings.
 `,
 `p = 0.35
-# 粗格步長比 / Coarse ratio, try 0.1 to 0.5
+# 粗格步長比，可試 0.1 至 0.5 / Coarse ratio, try 0.1 to 0.5
 import numpy as np
 for n,m,label in [(20,8,"base"),(40,8,"same"),(40,32,"quarter")]:
     x = (np.arange(n)+0.5)/n
@@ -228,7 +228,7 @@ lesson`
 先比較總熱阻，再比較左段熱阻。 ｜ Compare total resistance, then left resistance.
 `,
 `p = 4
-# 右半熱導率 / Right conductivity in W/(m K), p > 0
+# 右半熱導率，單位 W/(m K)，p > 0 / Right conductivity in W/(m K), p > 0
 import numpy as np
 for n in (8,16,32):
     h, j = 1/n, n//2
@@ -276,7 +276,7 @@ lesson`
 比較被捨去的首個模態的衰減。 ｜ Compare decay in the first omitted mode.
 `,
 `p = 3
-# 保留模態數 / Retained modes, integer 1 to 8
+# 保留模態數，取 1 至 8 的整數 / Retained modes, integer 1 to 8
 import numpy as np
 T = 0.01
 def exact(x,t,m):
@@ -333,7 +333,7 @@ lesson`
 固定終點時間並重算兩個步長比。 ｜ Keep the final time fixed and recompute both step ratios.
 `,
 `p = 0.002
-# 物理擴散率 / Physical diffusivity, 0 to 0.005
+# 物理擴散率，範圍 0 至 0.005 / Physical diffusivity, 0 to 0.005
 import numpy as np
 n, steps, T = 80, 40, 0.2
 x = np.arange(n)/n
@@ -391,7 +391,7 @@ lesson`
 把反射路徑拆為來回兩段。 ｜ Split the reflected path at the boundary.
 `,
 `p = 0.9
-# 另試的波速步長比 / Extra Courant number, try 0.7 to 1.05
+# 另試的波速步長比，可試 0.7 至 1.05 / Extra Courant number, try 0.7 to 1.05
 import numpy as np
 n = 80
 h = 1/n
@@ -452,7 +452,7 @@ $p=0.25$ 時真實橫座標約 0.525。八等分的最近節點在 0.5，即使�
 另記錄第 50 步的殘差，保留原來的收斂測試。 ｜ Log the step-50 residual separately while retaining the convergence check.
 `,
 `p = 0.25
-# 邊緣斜率 / Edge slope, 0 < p < 3
+# 邊緣斜率，0 < p < 3 / Edge slope, 0 < p < 3
 import numpy as np
 for n in (8,16,32):
     z = np.linspace(0,1,n+1)
@@ -501,13 +501,13 @@ lesson`
 每次只量一種誤差 ｜ Measuring one error at a time
 單一模態可直接把 $G$ 連乘，等價於在這個模態上逐步求解。固定 48 格，與空間離散後的精確時間解比較。 ｜ For one mode, repeated multiplication by $G$ solves the scheme on that mode. Hold 48 cells fixed and compare to exact time evolution on that grid.
 時間誤差以步數加倍前後的 $\log_2(E_M/E_{2M})$ 估階。再用精確時間演化與連續解比較，單獨量空間誤差。 ｜ Estimate temporal order by $\log_2(E_M/E_{2M})$ as step counts double. Next compare exact time evolution on each grid against the continuum to isolate spatial error.
-圖示最高頻模態在大步長比 $p$ 下的振幅。穩定仍可能讓本應迅速消失的高頻反覆改變符號。 ｜ The plot tracks the highest frequency at large step ratio $p$. A stable scheme can alternate a high-frequency component that ought to vanish rapidly.
+圖示最高頻模態的振幅，步長比為 $p=D\Delta t/h^2$。穩定仍可能讓本應迅速消失的高頻反覆改變符號。 ｜ The plot tracks the highest-frequency mode at diffusion ratio $p=D\Delta t/h^2$. A stable scheme can alternate a high-frequency component that ought to vanish rapidly.
 若誤差由 0.004 減至 0.001，估計階數為 $\log_2(4)=2$。 ｜ An error drop from 0.004 to 0.001 gives an observed order of $\log_2(4)=2$.
 找出圖中 Crank–Nicolson 首次反號所需的 $p$ 範圍，再用兩個數值夾住界線。 ｜ Find the range of $p$ producing a sign flip for Crank–Nicolson. Bracket the threshold with two runs.
 最高頻率滿足 $\sin^2(\xi/2)=1$。 ｜ The highest frequency has $\sin^2(\xi/2)=1$.
 `,
 `p = 2
-# 高頻測試的步長比 / Diffusion ratio in high-frequency test, p > 0
+# 高頻測試的步長比，p > 0 / Diffusion ratio in high-frequency test, p > 0
 from math import exp, sin, pi, log2
 def G(z,w):
     return (1-(1-w)*z)/(1+w*z)
@@ -559,7 +559,7 @@ lesson`
 保留線性場測試，另比較四次場。 ｜ Retain the affine test and compare the quartic field separately.
 `,
 `p = 1
-# 四次項強度 / Quartic strength, try 0.5 to 2
+# 四次項強度，可試 0.5 至 2 / Quartic strength, try 0.5 to 2
 import numpy as np
 for n in (4,8,12,16):
     pts = [(i,j) for i in range(n+1) for j in range(n+1-i)]
@@ -635,7 +635,7 @@ lesson`
 將其中一個陣列的欄序反轉後逐格相減。 ｜ Reverse the column order of one array before subtracting.
 `,
 `p = 0.1
-# 達標濃度 / Clearance threshold, try 0.05 to 0.2
+# 達標濃度，可試 0.05 至 0.2 / Clearance threshold, try 0.05 to 0.2
 import numpy as np
 def run(nx,ny,v,D,flush):
     dx,dy,dt = 1/nx,1/ny,1/80
@@ -708,10 +708,10 @@ lesson`
 將 $u-1$ 投影到餘弦，量 $\log|A(T)/A(0)|/T$。逐次只改格數、步長、初幅或環長。圖中是相對初幅的對數，斜率可直接比較。 ｜ Project $u-1$ onto the cosine and measure $\log|A(T)/A(0)|/T$. Change grid count, step, amplitude or length one at a time. Compare slopes in the log-relative-amplitude plot.
 $L=0.65$ 時第一個 $q$ 約為 93.44，在預設參數的增長帶之外。即使連續波數中有增長區，這個環也放不下相應波長。 ｜ At $L=0.65$ the first $q$ is about 93.44, outside the default growth band. A continuous band of unstable wavenumbers need not contain a mode that fits the ring.
 將初幅放大十倍並延長觀察，找出何時偏離直線。提出兩個圖樣形成的替代解釋及排查方法。 ｜ Increase the seed tenfold and observe longer. Locate departures from a straight line. Give two alternative explanations for a pattern and tests to distinguish them.
-分開檢查高頻數值失穩、邊界選模及後期非線性。 ｜ Check high-frequency numerical instability, boundary selection and late nonlinear effects separately.
+例如只跑 base 組，將 0.4/M 改為 24/M，設 M=60000、eps=0.001。把 M//40 改為 3750，每次取樣檢查 abs(logamp - k*dt*pred) 是否超過 0.01。分開檢查高頻數值失穩、邊界選模及後期非線性。 ｜ For example, run only the base case. Replace 0.4/M with 24/M and set M=60000 and eps=0.001. Replace M//40 with 3750. At each sample, check whether abs(logamp - k*dt*pred) exceeds 0.01. Check high-frequency numerical instability, boundary selection and late nonlinear effects separately.
 `,
 `p = 0.2
-# 第二成分擴散率 / Second diffusivity, try 0.16 to 0.24
+# 第二成分擴散率，可試 0.16 至 0.24 / Second diffusivity, try 0.16 to 0.24
 import numpy as np
 D = np.array([0.01,p])
 J = np.array([[0.8,1.],[-1.8,-1.]])

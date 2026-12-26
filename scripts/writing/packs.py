@@ -14,6 +14,8 @@ CONTEXT = read('context')
 LESSONS = {u['id']:u for track in ('competition','research') for u in read(track)}
 STEPS = {**read('competition-steps'), **read('research-steps')}
 EXHIBITS = read('exhibits')
+REVISION = read('revision-map')
+FIRST_STEPS = read('first-steps')
 CHECKPOINTS = read('milestones')
 TEXT = {'%':r'\%', '&':r'\&', '#':r'\#','_':r'\_', '{':r'\{','}':r'\}', '\\':r'\textbackslash{}',
         '~':r'\textasciitilde{}','^':r'\textasciicircum{}','$':r'\$', '−':r'\(-\)','×':r'\(\times\)',
@@ -51,21 +53,60 @@ COMMON = r"""
 \newcommand{\linespace}{\par\vspace{8mm}{\color{line}\hrule height 0.45pt}}
 """
 SLIDES = r"""
+% !TeX program = xelatex
+% Each spread uses millimetres, measured from the upper left corner.
+% Edit the wording in the individual spreads below. Keep the 20-page sequence.
 \documentclass[aspectratio=169,11pt]{beamer}
 @@COMMON@@
 \usefonttheme{professionalfonts}
 \setbeamertemplate{navigation symbols}{}
 \setbeamercolor{normal text}{fg=ink,bg=white}
-\setbeamersize{text margin left=10mm,text margin right=10mm}
-\setbeamercolor{structure}{fg=accent}
-\setbeamertemplate{footline}{\hspace{10mm}\hbox to 140mm{\color{slate}\small \CID\quad / \quad \CTitle\hfill \insertframenumber}\vspace{4mm}}
-\newcommand{\entry}[4]{
- \begin{frame}[t]\raggedright
- \vspace{4mm}\noindent\pill{#1}\hfill{\small\color{slate}#2}\par
- \vspace{1mm}\noindent{\color{accent}\rule{\linewidth}{1pt}}\par
- \vspace{3mm}{\large\bfseries #3\par}\vfill
- \begin{minipage}{\linewidth}\raggedright #4\end{minipage}
- \vfill\vspace{2mm}\end{frame}}
+\setbeamersize{text margin left=0pt,text margin right=0pt}
+\definecolor{navy}{HTML}{172D49}
+\definecolor{mist}{HTML}{EFF4F7}
+\definecolor{blush}{HTML}{F9EFF1}
+\definecolor{amber}{HTML}{924113}
+\definecolor{peach}{HTML}{F2C893}
+\colorlet{shadow}{navy!72!white}
+\newcommand{\type}[1]{\fontsize{#1}{\fpeval{1.31*#1}}\selectfont}
+\newcommand{\zh}[2]{{\sffamily\type{#1}#2\par}}
+\newcommand{\en}[2]{{\rmfamily\type{#1}#2\par}}
+\newcommand{\duo}[4]{\zh{#1}{#3}\vspace{1.7mm}\en{#2}{#4}}
+\newcommand{\captionline}[1]{{\sffamily\bfseries\type{9}#1\par}}
+\newcommand{\markphrase}[2]{{\color{#1}\bfseries #2}}
+\newcommand{\fillin}{{\color{wine}\bfseries[\ldots{}]}}
+\newsavebox{\fieldbox}
+% x, centre y, width, height, colour, material. Limit heights on longer activities.
+\newcommand{\field}[6]{%
+ \begin{pgfinterruptpicture}\sbox{\fieldbox}{\begin{minipage}{#3mm}\normalfont\normalsize\raggedright\color{#5}#6\end{minipage}}%
+ \ifdim\dimexpr\ht\fieldbox+\dp\fieldbox\relax>#4mm%
+   \typeout{FieldFit page \insertframenumber: #1 #2 #3 #4, height \the\dimexpr\ht\fieldbox+\dp\fieldbox\relax}%
+   \sbox{\fieldbox}{\resizebox*{!}{#4mm}{\usebox{\fieldbox}}}%
+ \fi
+ \global\setbox\fieldbox=\copy\fieldbox\end{pgfinterruptpicture}\node[anchor=west] at (#1,#2){\usebox{\fieldbox}};}
+\newcommand{\labelat}[5]{\node[anchor=#1,text=#4,font=\sffamily\bfseries\type{8.7}] at (#2,#3){#5};}
+\newcommand{\band}[5]{\fill[#5] (#1,#2) rectangle (#3,#4);}
+\newcommand{\hairline}[4]{\draw[line,line width=.42pt] (#1,#2)--(#3,#4);}
+\newcommand{\spread}[1]{%
+ \begin{frame}[plain]\nointerlineskip%
+ \begin{tikzpicture}[x=1mm,y=-1mm,inner sep=0pt,outer sep=0pt]
+ \useasboundingbox (0,0) rectangle (160,89.8);
+ #1
+ \end{tikzpicture}%
+ \end{frame}}
+\newcommand{\folio}[4]{
+ \hairline{8}{81}{152}{81}
+ \band{8}{80.65}{#3}{81.35}{wine}
+ \labelat{west}{8}{85.4}{wine}{#1\quad /\quad #2}
+ \labelat{west}{33}{85.4}{slate}{#4}
+ \labelat{east}{152}{85.4}{slate}{\CID\quad /\quad \CTitle\hspace{4mm}\textcolor{navy}{\insertframenumber}}}
+\newcommand{\heading}[2]{
+ \band{8}{6}{9.5}{15}{wine}
+ \field{12}{10.6}{138}{10}{navy}{\sffamily\bfseries\type{16}#1\hspace{3mm}{\rmfamily\mdseries\type{13}\color{wine}#2}}}
+\newcommand{\stone}[4]{
+ \fill[#3] (#1,#2) circle (4.35);
+ \node[text=white,font=\sffamily\bfseries\type{11}] at (#1,#2){#4};}
+\newcommand{\connector}[2]{\draw[->,>=stealth,line width=.8pt,shadow] (#1,#2)--++(5.2,0);}
 \begin{document}
 @@BODY@@
 \end{document}
@@ -168,6 +209,176 @@ def paragraphs(text):
     parts=re.split(r'(\n+)',text)
     return ''.join((r'\par\smallskip ' if len(s)>1 else r'\par ') if s.startswith('\n') else esc(s) for s in parts)
 
+def teaching_slides(u, checkpoint, revise):
+    """Sequence diagrams and editable text share the same lesson data as the notes."""
+    uid, step = u['id'], u['step']
+    options = step['options']
+    answer = 'AB'[step['correct']]
+    zh_title, en_title = map(esc, u['title'])
+    parts = []
+    def add(name, *args):
+        return cmd(name, *map(str, args))
+    def box(x, y, w, ht, color, body):
+        return add('field', x, y, w, ht, color, body)
+    def band(x, y, end, bottom, color):
+        return add('band', x, y, end, bottom, color)
+    def line(x, y, end, bottom):
+        return add('hairline', x, y, end, bottom)
+    def label(x, y, color, text):
+        return add('labelat', 'west', x, y, color, text)
+    def duo(p, zh=12, en=12.5):
+        return add('duo', zh, en, *map(esc, p))
+    def english(size, text):
+        return add('en', size, text)
+    def english_frame(v):
+        return english(13.5, r'\fillin{}'.join(esc(t) for t in v.split('[…]')))
+    def slide(n, title, body):
+        assert len(parts) == n-1
+        stage = ['起步 · Start', '細讀 · Read', '改寫 · Revise', '寫作 · Draft', '覆核 · Review', '應用 · Apply']
+        idx = sum(n > limit for limit in (4, 9, 12, 15, 19))
+        header = add('heading', *title) if title else ''
+        footer = add('folio', uid, f'{n:02}', round(8+7.2*n,1), stage[idx])
+        parts.append(f'% {uid}   /   {n:02}\n'+add('spread', '\n'+header+body+footer))
+
+    # Open with the goal and the intended reader, not a list of chapter headings.
+    slide(1, None, band(0, 0, 160, 29, 'wine')
+          +box(8, 14.6, 107, 24, 'white', r'\bfseries'+add('zh', 18, zh_title)
+               +r'\vspace{1.6mm}\mdseries'+english(14, en_title))
+          +add('labelat', 'east', 152, 14.6, 'white', r'\rmfamily\type{32}'+uid)
+          +band(8, 28.5, 29, 29.7, 'peach')
+          +label(8, 35, 'wine', '寫作目標 · Aim')+label(85, 35, 'wine', '寫給誰？ · Audience')
+          +line(79.5, 34, 79.5, 76)
+          +box(8, 58.7, 67, 38.4, 'ink', duo(u['aim'], 11.5, 11.8))
+          +box(85, 58.7, 67, 38.4, 'ink', duo(u['context'], 11.5, 11.8)))
+
+    starters = FIRST_STEPS[uid]
+    width = (144 - 6*(len(starters)-1)) / len(starters)
+    first = ''
+    for i,entry in enumerate(starters):
+        x=8+i*(width+6)
+        last = i==len(starters)-1
+        first += band(x, 19, x+width, 33, 'wine' if last else 'mist')
+        first += box(x+1, 26, width-2, 12, 'white' if last else 'navy',
+                     r'\bfseries\centering'+english(11.2, esc(entry)))
+        if not last and uid != 'R14':
+            first += add('connector', x+width+0.4,26)
+    slide(2, ('先試一步', 'A first step'), first
+          +box(8, 44.5, 144, 19, 'navy',add('zh', 12.5, esc(step['start'][0])))
+          +line(8,55.5,152,55.5)+box(8, 67.5, 144, 21.5, 'ink',english(12.9, esc(step['start'][1]))))
+    choices = box(8, 30, 144, 24, 'navy', duo(step['quiz'], 11.5, 12))
+    for x, letter, option in zip([8, 82], 'AB', options):
+        choices += band(x, 46, x+70, 77, 'mist')+add('stone', x+7.5, 53.5, 'navy', letter)
+        choices += box(x+15, 61.5, 52, 27, 'ink', duo(option, 11.3, 11.7))
+    slide(3, ('選一項，再說理由', 'Choose and explain'), choices)
+    if len(options[step['correct']][1]) <= 60:
+        slide(4, ('答案 '+answer, 'Why '+answer+' works'),
+          band(8, 21, 64, 76, 'wine')
+          +box(13, 32, 46, 16, 'peach', r'\bfseries'+english(25, answer))
+          +box(13, 57, 46, 30, 'white', duo(options[step['correct']], 11.5, 11.8))
+          +box(71, 48.5, 81, 54, 'navy', duo(step['explain'], 12.8, 13.4)))
+    else:
+        slide(4, ('答案 '+answer, 'Why '+answer+' works'),
+              band(8, 19, 152, 41, 'wine')
+              +box(13, 30, 14, 17, 'peach', r'\bfseries'+english(22, answer))
+              +box(30, 30, 119, 19, 'white', duo(options[step['correct']], 11.5,12))
+              +box(9, 60, 142, 33, 'navy', duo(step['explain'],12.3,13)))
+    # The reading instruction remains intact. Sources open directly from the slide.
+    sources = [p for p in PAPERS if uid in p['units']]
+    read = band(8, 22, 9, 67, 'line')+band(8, 22, 9, 30, 'wine')
+    read += box(15, 44.5, 134, 43, 'navy', duo(u['read'], 13, 14))
+    if sources:
+        refs = [cmd('href', p['href'].replace('#',r'\#'), esc(p['label'])+(' (preprint)' if p.get('preprint') else '')).strip()
+                for p in sources]
+        read += box(15, 73, 137, 10, 'wine', add('captionline',r'\qquad '.join(refs)))
+    slide(5, ('帶著問題讀', 'Read with a purpose'), read)
+
+    # Reuse the same path in all three frames to signal where the reasoning changes.
+    for i, idea in enumerate(u['ideas']):
+        ribbon = ''
+        for j,(x,caption) in enumerate(zip([8, 58, 108], ['辨認問題 · Identify','分析證據 · Examine','組織表達 · Apply'])):
+            active = i==j
+            ribbon += band(x, 19, x+44, 28.3, 'wine' if active else 'mist')
+            ribbon += add('labelat','center',x+22,23.7,'white' if active else 'slate',f'0{j+1}  '+caption)
+            if j<2: ribbon += add('connector',x+44.4,23.7)
+        slide(6+i, (zh_title, 'Close reading'),
+              ribbon+box(8, 40.4, 144, 20.5, 'navy', add('zh', 12.3, esc(idea[0])))
+              +line(8,52,152,52)+box(8, 65.5, 144, 23.8, 'ink', english(12.8, esc(idea[1]))))
+
+    # Extract exact English language cues from the Chinese teaching note.
+    terms = re.findall(r'[A-Za-z]+(?:[ .-]+[A-Za-z0-9]+)*', u['focus'][0])
+    terms = {'R17':['We split', 'stayed'], 'C21':['will', 'verify'], 'R22':['Draft', 'pending']}.get(uid, terms)
+    assert terms, uid
+    language = band(0,20,160,35,'navy')
+    language += box(9, 27.5, 142, 12, 'white', r'\bfseries'+english(14.2, r'\quad{\color{peach}/}\quad '.join(map(esc, terms))))
+    language += box(9, 56.5, 142, 37, 'ink', duo(u['focus'], 13.2, 13.7))
+    slide(9, ('英文表達', 'Language focus'), language)
+
+    before, after = esc(u['before']), u['after']
+    slide(10, ('試改這一句', 'Revise before revealing'),
+          band(0, 21, 160, 48, 'blush')+box(10, 34.5, 140, 23, 'wine', english(18, before))
+          +box(10, 61, 140, 19, 'navy', duo(['指出一處含糊的地方，先寫自己的修訂。','Identify an ambiguity and draft your own revision.'],12,12.6))
+          +line(10, 74, 150, 74))
+    revised, tags = '', ''
+    for i, ((meaning, phrase), color) in enumerate(zip(REVISION[uid], ['wine','sea','amber'], strict=True)):
+        lead, after = after.split(phrase, 1)
+        revised += esc(lead)+add('markphrase',color,esc(phrase)).rstrip()
+        x=8+50*i
+        tags += band(x, 21, x+44, 22, color)+label(x, 27, color, esc(meaning))
+        tags += box(x, 38, 44, 15, color, r'\bfseries'+english(12.6,esc(phrase)))
+        if i<2: tags += add('connector',x+44.4,37.5)
+    revised += esc(after)
+    slide(11, ('修訂示例', 'One possible revision'),
+          label(8, 24, 'slate', '原句 · Draft')+box(8, 33, 144, 13, 'slate', english(13, before))
+          +line(8, 41, 152, 41)+label(8, 47, 'wine','改寫 · Revision')
+          +box(8, 64, 144, 27, 'navy',english(14.6, revised)))
+    slide(12, ('修訂理由', 'Why it works'),
+          tags+band(0, 49, 160, 78, 'mist')+box(9, 63.5, 142, 26, 'navy', duo(u['why'], 11.6, 12.1)))
+    slide(13, ('獨立寫作', 'Draft in English'),
+          band(0, 20, 160, 78, 'navy')+band(8, 20, 29, 21, 'peach')
+          +box(8, 48.5, 144, 50, 'white', duo(u['task'], 13.2, 13.4)))
+    slide(14, ('有需要才看', 'A hint'),
+          band(8, 21, 34, 76, 'blush')
+          +add('labelat','center',21,48,'wine',r'\rmfamily\type{37}?')
+          +box(41, 48, 111, 52, 'navy', duo(u['hint'],14,14.4)))
+    slide(15, ('英文句框', 'Try this structure'),
+          band(0, 19, 160, 41.5, 'blush')+box(8, 30, 144, 20, 'navy', english_frame(step['frame']))
+          +box(8, 60, 144, 34, 'ink', duo(step['coach'], 11.5, 12.1)))
+    checks=''
+    for j,check in enumerate(u['checks']):
+        y=28+20*j
+        if j: checks+=line(22,y-10,152,y-10)
+        checks+=add('stone',13,y,'wine',j+1)+box(22, y, 130, 17.8, 'navy', duo(check,12.2,12.7))
+    slide(16, ('互評', 'Read a partner’s draft'), checks)
+    slide(17, ('修改紀錄', 'Record your revision'),
+          box(8, 28.4, 144, 21, 'navy', duo(revise,11.3,11.8))
+          +band(0, 41, 160, 78, 'mist')+label(8, 45.5, 'wine', '章末 · '+' · '.join(map(esc,checkpoint['title'])))
+          +box(8, 63, 144, 27.3, 'ink', duo(checkpoint['test'], 11.3,11.6)))
+    if u['exhibit']:
+        exhibit = u['exhibit']
+        title = tuple(map(esc,exhibit['title']))
+        if exhibit.get('plot') == 'fish':
+            title = (r'{\type{13}'+title[0]+'}',r'{\type{11.4}'+title[1]+'}')
+        slide(18, title,
+              box(8, 48, 144, 56, 'navy', r'\centering\type{13}'+exhibit_body(exhibit)))
+    else:
+        mark=''
+        for i,(zh,en) in enumerate([('遮住句框','Cover the frame'),('說出主張','Name the claim'),('圈出證據','Circle the evidence')]):
+            x=8+50*i
+            mark+=band(x,21,x+44,41,['mist','blush','mist'][i])
+            mark+=box(x+2,31,40,17,'navy',r'\centering\bfseries'+duo([zh,en],12.5,11.4))
+            if i<2: mark+=add('connector',x+44.4,31)
+        slide(18, ('再讀一次', 'Read once more'), mark+box(8,60,144,32,'ink',
+              duo(['遮住提示和句框，讀一次修訂稿。請讀者說出最重要的一點，圈起支持它的資料或理由。','Cover the hint and sentence frame. Read your revision. Ask a reader for the main point and circle the evidence or reason that supports it.'],12,12.7)))
+    size=14.5 if len(u['model'])<210 else 13
+    slide(19, ('參考寫法','Compare after revising'),
+          band(8, 21, 9, 76, 'wine')+box(15, 48.5, 135, 55, 'navy', english(size,paragraphs(u['model']))))
+    slide(20, ('帶回專題', 'Apply it to your paper'),
+          box(8, 35.5, 144, 35, 'navy', duo(step['build'],12.5,12.7))
+          +band(0,55,160,78,'blush')+label(8,60,'wine','專題句框 · Project writing')
+          +box(8,70,144,14,'navy',english_frame(step['projectFrame'])))
+    return '\n'.join(parts)
+
+
 def pages(u,checkpoint):
     uid,step=u['id'],u['step']
     options=step['options']
@@ -175,10 +386,6 @@ def pages(u,checkpoint):
     exhibit=u['exhibit']
     milestone=' · '.join(map(esc,checkpoint['title']))
     model=paragraphs(u['model'])
-    def frame(n,topic,s):
-        return cmd('entry',uid+'   /   '+f'{n:02}',esc(u['title'][0]),topic,s)
-    def sl(p):
-        return r'{\large '+pair('twotext',p)+'}'
     def option(letter,text):
         return cmd('act',letter)+pair('twotext',text)
     def prompt():
@@ -187,31 +394,8 @@ def pages(u,checkpoint):
         return pair('twotext',step['quiz'])+r'\vspace{3mm}\noindent '+r'\hfill '.join(cols)
     revise=['保留初稿，記錄同伴意見，另寫修訂稿並交代理由。未收到回覆時標示自測。',
             'Keep your draft, record peer comments and explain the changes in a separate revision. Label a self-check if feedback is pending.']
-    slides = frame(1,esc(u['title'][1]),pair('twotext',u['aim'])+r'\vspace{4mm}'+pair('twotext',u['context']))
-    slides += frame(2,'先試一步 · A first step',sl(step['start']))
-    quiz_size=r'\small ' if max(len(p[1]) for p in options)>65 else ''
-    slides += frame(3,'選一項，再說理由 · Choose and explain',quiz_size+prompt())
-    slides += frame(4,'答案 '+answer+' · Why '+answer+' works',sl(step['explain']))
-    slides += frame(5,'帶著問題讀 · Read with a purpose',sl(u['read']))
-    for n,idea in enumerate(u['ideas'],1):
-        slides += frame(5+n,'拆解寫法 · Close reading   /   '+str(n),sl(idea))
-    slides += frame(9,'英文表達 · Language focus',sl(u['focus']))
-    slides += frame(10,'試改這一句 · Revise before revealing',r'{\Large '+cmd('pen',esc(u['before']))+r'}\vspace{4mm}'+pair('twotext',['指出一處含糊的地方，先寫自己的修訂。','Identify an ambiguity and draft your own revision.']))
-    slides += frame(11,'修訂示例 · One possible revision',r'{\Large '+cmd('pen',esc(u['after']))+r'}')
-    slides += frame(12,'修訂理由 · Why it works',sl(u['why']))
-    slides += frame(13,'獨立寫作 · Draft in English',sl(u['task']))
-    slides += frame(14,'有需要才看 · A hint',sl(u['hint']))
-    slides += frame(15,'英文句框 · Try this structure',r'{\large '+cmd('pen',esc(step['frame']))+r'}\vspace{3mm}'+pair('twotext',step['coach']))
-    slides += frame(16,'互評 · Read a partner’s draft',''.join(pair('twotext',p)+r'\vspace{2mm}' for p in u['checks']))
-    slides += frame(17,'修改紀錄 · Record your revision',r'\small '+pair('twotext',revise)+r'\vspace{3mm}'+cmd('act','章末 · '+milestone)+pair('twotext',checkpoint['test']))
-    if exhibit:
-        slides += frame(18,' · '.join(map(esc,exhibit['title'])),exhibit_body(exhibit))
-    else:
-        slides += frame(18,'再讀一次 · Read once more',sl(['遮住提示和句框，讀一次修訂稿。請讀者說出最重要的一點，圈起支持它的資料或理由。','Cover the hint and sentence frame. Read your revision. Ask a reader for the main point and circle the evidence or reason that supports it.']))
-    size=r'\normalsize ' if len(u['model'])>240 or '\n' in u['model'] else r'\large '
-    slides += frame(19,'參考寫法 · Compare after revising','{'+size+cmd('pen',model)+'}')
+    slides = teaching_slides(u, checkpoint, revise)
     transfer=esc(step['projectFrame'])
-    slides += frame(20,'帶回專題 · Apply it to your paper',pair('twotext',step['build'])+r'\vspace{4mm}'+cmd('act','專題句框 · Project writing')+cmd('pen',transfer))
 
     def head(n,t):
         return cmd('pagetitle',uid+'   /   '+n,*map(esc,t))

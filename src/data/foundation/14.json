@@ -83,7 +83,7 @@
         },
         "stretch": {
           "prompt": [
-            "選題前用五張短卡試方法。① 同一不分岔步道，兩天在相同時段連續地往返各一次，證明某刻位置相同。② 23 隊單淘汰，每輪盡量配對、奇數輪空一隊，求總場次與輪數並推廣。③ 兩線車各隔 12 分鐘到站，隨機均勻到站者先見甲的機會為 3/4，構造時刻表。④ 乘客早到 36 分鐘步行迎向準時接送的車，車立即折返使到家早 14 分鐘，汽車來回同路同速，求步行時間。⑤ 兩人同時從家兩側 3、1.5 公里處以時速 6、3 回家，機械狗以時速 9 在兩人間折返至會合，求路程。若三者同時從家反向出發，只說一直折返，終點是否唯一？每卡寫一個關鍵假設。",
+            "選題前用五張短卡試方法。① 沿同一不分岔步道，首日去程、次日回程，兩天在相同時段連續行走，證明某刻位置相同。② 23 隊單淘汰，每輪盡量配對、奇數輪空一隊，求總場次與輪數並推廣。③ 兩線車各隔 12 分鐘到站，隨機均勻到站者先見甲的機會為 3/4，構造時刻表。④ 乘客早到 36 分鐘步行迎向準時接送的車，車立即折返使到家早 14 分鐘，汽車來回同路同速，求步行時間。⑤ 兩人同時從家兩側 3、1.5 公里處以時速 6、3 回家，機械狗以時速 9 在兩人間折返至會合，求路程。若三者同時從家反向出發，只說一直折返，終點是否唯一？每卡寫一個關鍵假設。",
             "Use five method cards before choosing. (1) On a single path travel continuously out and back on separate days in identical time windows. Prove coincident positions at some clock time. (2) With 23 teams in single elimination, pair as many as possible and give one bye if odd. Count matches and rounds and generalise. (3) Two routes arrive every 12 minutes. Uniform arrivals see A first with probability 3/4. Construct a timetable. (4) A passenger arrives 36 minutes early and walks towards the usual punctual pickup car. An immediate turn saves 14 minutes home, same road and car speed. Find walking time. (5) Two people start 3 and 1.5 km on opposite sides of home and return at 6 and 3 km/h. A robot dog shuttles between them at 9 km/h until they meet. Find its distance. Is the endpoint unique if all three start together from home in reverse with only a shuttling rule? Give a key assumption per card."
           ],
           "hint": [

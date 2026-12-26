@@ -48,7 +48,16 @@ const labels=['模型與假設 · Model & assumptions','初稿或預測 · First
 <div id="readviz"></div>
 <div class="practice"><h3>獨立練習 · Independent practice</h3><Pair pair={l.exercise}/><details><summary>需要提示 · Show a hint</summary><Pair pair={l.hint}/></details></div>
 {id.endsWith('.review')&&<p>用原書重溫方法並自選習題。Choose further reading and practice in your book.<br/>參考文獻 · References　p. {index[chapter+'.references'].page} / PDF {index[chapter+'.references'].pdf}　練習 · Problems　p. {index[chapter+'.problems'].page} / PDF {index[chapter+'.problems'].pdf}</p>}
-{book&&<section><h3>原檔 · Original files</h3><div class="actions">{Object.entries(book.documents).map(([k,d])=><a href={url('resources/mathematical-modeling-lecture-materials/'+d.file)}>{({notes_en:'English notes',notes_zh_hant:'繁中講義',slides_en:'English slides'})[k]} · {d.pages} pp. ↓</a>)}</div>
+{book&&<section>
+<h3>討論版投影片 · Study slides</h3>
+<p>每節先讀問題，寫下預測，再用接下來的例子核對。<small lang="en">Pause at each section question. Write a prediction and check it against the examples that follow.</small></p>
+<div class="actions"><a href={url('study-slides/'+id+'-slides-en.pdf')}>英文討論版 · Study slides · {book.documents.slides_en.pages} pp. ↓</a></div>
+{['supplementary-03','supplementary-05','supplementary-08'].includes(id) && <>
+<h3>修訂講義 · Revised notes</h3>
+<p>{id==='supplementary-03'?'釐清漸近線與曲線可否相交。':id==='supplementary-05'?'重畫圖 4 和圖 7。對照三個原點附近的斜率，再找出與割線平行的切線。':'補充獨立試驗和正態近似的條件。'}<small lang="en">{id==='supplementary-03'?'Check when a graph can cross an asymptote.':id==='supplementary-05'?'Figures 4 and 7 compare slopes near the origin and locate a tangent parallel to the secant.':'Review the independence and normal approximation assumptions.'}</small></p>
+<div class="actions"><a href={url('study-slides/'+id+'-notes-zh-hant.pdf')}>修訂繁中講義 ↓</a><a href={url('study-slides/'+id+'-notes-en.pdf')}>Revised English notes ↓</a></div>
+</>}
+<h3>原檔 · Original files</h3><div class="actions">{Object.entries(book.documents).map(([k,d])=><a href={url('resources/mathematical-modeling-lecture-materials/'+d.file)}>{({notes_en:'English notes',notes_zh_hant:'繁中講義',slides_en:'English slides'})[k]} · {d.pages} pp. ↓</a>)}</div>
 <p>原冊與網頁可能用不同例子。寫下共用的方法，再分別標明資料、單位及假設。<small lang="en">The examples may differ. Identify the shared method and keep each example’s data, units and assumptions separate.</small></p>
 {book.further_reading.map(r=><p><a href={r.url}>{r.title['zh-Hant']} · {r.title.en} ↗</a></p>)}</section>}
 <button class="btn" data-switch="lab">動手實驗 · Open the lab →</button>

@@ -9,8 +9,8 @@
       "A school broadcast team picks live or recorded audio. A photography team picks the main or side venue. Can changing the order of play help the broadcasters? In this simulation each side chooses simultaneously to maximise its own score. Rows R1, R2 and columns C1, C2 follow the order given. Each pair lists row then column. R1 (4,6) (6,1) / R2 (1,8) (9,4). Draw each unilateral improvement. List all stable cells and find the pair of pure security choices separately. Let each player lead visibly in turn. Then let either side bind itself to one fixed pure response for each opposing action. Check every branch in both orders. For threats, promises and combinations show which outcomes are replaced and whether the change works. Can row improve on the security pair or each stable cell? Explain credibility and verify with Python."
     ],
     "hint": [
-      "先固定廣播組的一行，逐行比較第二個分數。再反過來固定場地。",
-      "Fix a row and compare the second score across venues. Then hold the venue fixed."
+      "先固定廣播組的一行，逐欄比較攝影組的第二個分數。再固定一欄，逐行比較廣播組的第一個分數。",
+      "Fix a broadcast row and compare the photography team’s second entries across columns. Then fix a venue column and compare the broadcasters’ first entries down the rows."
     ]
   },
   {

@@ -89,8 +89,8 @@
     "unit": "9.4",
     "type": "practice",
     "prompt": [
-      "三個補給站分別距離倉庫 1、2、3 公里，單程派送箱數為 $r_1=5, r_2=2, r_3=6$。每箱直接由倉庫運到所屬車站。把下列和式逐項展開、計算及解釋。",
-      "Three supply stops are 1, 2 and 3 km from a depot. Their one-way delivery counts are $r_1=5, r_2=2, r_3=6$. Each crate goes directly from the depot to its stop. Expand, evaluate and interpret the sums."
+      "三個補給站分別距離倉庫 1、2、3 公里，各站單程收到的箱數依次為 $r_1=5, r_2=2, r_3=6$。每箱直接由倉庫運到所屬車站。把下列和式逐項展開、計算及解釋。",
+      "Three supply stops are 1, 2 and 3 km from a depot. The numbers of crates delivered to them on the outward journey are $r_1=5, r_2=2, r_3=6$. Each crate goes directly from the depot to its stop. Expand, evaluate and interpret the sums."
     ],
     "hint": [
       "先列三欄，分別放站號、箱數和距離。",

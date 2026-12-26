@@ -1,13 +1,13 @@
 {
   "unit": "2.2",
-  "source": "68f454a5fe58b12fc3777b506516297c4cf4cec0a3e38ca600c87ace71474ddc",
+  "source": "305b6d59a25dbf329a9de818c9e9489e81910a0ec255129ec53bea7aeaeed6c4",
   "pages": {
     "beamer": 31,
     "lecture-notes": 8
   },
   "files": {
-    "latex-2.2.zip": "f893355e4b81c1e088c0bd700c9142648173e3448333666365e590b21bb52ca9",
-    "beamer-2.2.pdf": "7f0547c0bdbf490f85b5cba1eaf4bc49f3de570b22fd84731cc16de3271f247a",
-    "lecture-notes-2.2.pdf": "b25bee4d90654f7a51743036aeee3905fc500f14409b18a8b296991b1b92fbfc"
+    "latex-2.2.zip": "7b9bc64bdcdbcf4775d489b5ac639ccc760eda986517869bbb702bdee28c8738",
+    "beamer-2.2.pdf": "a1b9610cba439f123cad4964af6040f12ae85007a8882713fa007dc067ca6ffb",
+    "lecture-notes-2.2.pdf": "dfdcd6cc9e4478d3a0ea2f08c3ce926ef3380cb99029574c3239dd773e3d64cf"
   }
 }

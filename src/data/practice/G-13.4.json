@@ -5,8 +5,8 @@
     "unit": "12.3",
     "type": "open",
     "prompt": [
-      "校園設計庫以百張為庫存單位，庫存 $x$ 可視作連續量。舊設計啟發新投稿，審核能力有限。每月自然淨增加量為 $g_K(x)=0.25x(1-x/K)$。平常容量 $K=100$，停機月只餘 $70$。比較起始庫存 $36,56,84$ 在兩種情境的每單位淨增率與總增量。若停機時仍要保留至少兩成容量，每月另交付 $3$ 單位而不減庫存，建議選哪個水平？用另一個可量度的服務指標覆核，討論假設。",
-      "A school catalogue measures stock $x$ in hundreds of designs and treats it as continuous. Published designs prompt submissions but review capacity is limited. Monthly natural net additions are $g_K(x)=0.25x(1-x/K)$. Normal capacity is $K=100$ and falls to $70$ in an outage. Compare net additions per unit and in total at starts $36,56,84$ in both regimes. Keep at least one fifth of capacity spare during an outage and release $3$ units per month without reducing stock. Which start would you choose? Check another measurable service indicator and discuss assumptions."
+      "校園設計庫以百張為庫存單位，庫存 $x$ 可視作連續量。舊設計啟發新投稿，審核能力有限。每月自然淨增加量為 $g_K(x)=0.25x(1-x/K)$。平常容量 $K=100$，停機月只餘 $70$。比較起始庫存 $36,56,84$ 在兩種情境的每單位淨增率與總增量。若停機月的期初庫存須預留至少兩成空間，每月另交付 $3$ 單位而不減庫存，建議選哪個水平？用另一個可量度的服務指標覆核，討論假設。",
+      "A school catalogue measures stock $x$ in hundreds of designs and treats it as continuous. Published designs prompt submissions but review capacity is limited. Monthly natural net additions are $g_K(x)=0.25x(1-x/K)$. Normal capacity is $K=100$ and falls to $70$ in an outage. Compare net additions per unit and in total at starts $36,56,84$ in both regimes. Leave at least one fifth of capacity free at the start of the outage month and release $3$ units per month without reducing stock. Which start would you choose? Check another measurable service indicator and discuss assumptions."
     ],
     "hint": [
       "分開計算一張設計平均帶來的淨增量與全庫總量。交付後另做一次收支表。",
@@ -33,8 +33,8 @@
     "unit": "12.3",
     "type": "practice",
     "prompt": [
-      "延續第 1 題。假定作品太少會失去投稿動力。提出兩個類似例子，建立最簡三次淨增量函數，使零、$20$ 及容量 $K$ 都是平衡點，且 $K=80$ 時有 $g(40)=8$。分析各區間方向，畫圖比較停機令容量降至 $50$ 的情況。用本月起點 $18,35,55$ 重做第 1 題的容量及交付判斷。比較沒有低存量門檻的模型。",
-      "Continue Problem 1. Too few works may discourage submissions. Give two analogous examples and build a minimal cubic with equilibria at zero, $20$ and capacity $K$. When $K=80$ require $g(40)=8$. Classify directions and graph an outage reducing capacity to $50$. With starts $18,35,55$ repeat the reserve and release tests of Problem 1. Compare a model without a lower threshold."
+      "延續第 1 題。假定作品太少會失去投稿動力。提出兩個類似例子，建立最簡三次淨增量函數，使零、$20$ 及容量 $K$ 都是平衡點，且 $K=80$ 時有 $g(40)=8$。改變容量時，先固定三次式的整體比例常數。分析各區間方向，畫圖比較停機令容量降至 $50$ 的情況。用本月起點 $18,35,55$ 重做第 1 題的容量及交付判斷。比較沒有低存量門檻的模型。",
+      "Continue Problem 1. Too few works may discourage submissions. Give two analogous examples and build a minimal cubic with equilibria at zero, $20$ and capacity $K$. When $K=80$ require $g(40)=8$. Keep the overall coefficient of the cubic fixed when changing capacity. Classify directions and graph an outage reducing capacity to $50$. With starts $18,35,55$ repeat the reserve and release tests of Problem 1. Compare a model without a lower threshold."
     ],
     "hint": [
       "先畫數線，逐段標出增長或收縮，再決定三個一次因子的排列和符號。",
@@ -79,8 +79,8 @@
       "A display service has an annual quota of $120$ batches. Each identical station can finish $5$ batches per month. There are $10$ stations costing $18$ credits each per year. Production can be concentrated or spread over the year. Compare at least two ways to control capacity while meeting a deadline of $10$ months. What changes if one station is unavailable throughout? Discuss permits, upgrades and fairness."
     ],
     "hint": [
-      "先把年度需求換算為工位月。分別計算最早完成時間及一整年的閒置量。",
-      "Convert annual work into station-months. Separate earliest completion from annual idle capacity."
+      "先把年度需求換算為工位月。計算最早完成時間和全年閒置量，再分清停用、交還牌照和毋須繳付維護費的條件。",
+      "Convert annual demand to station-months. Calculate the earliest finish and idle capacity. State when an idle station still incurs maintenance costs and when a permit can be surrendered."
     ]
   },
   {

@@ -188,7 +188,7 @@
     "type": "practice",
     "prompt": [
       "乙組歷屆紀錄 C 依次為 39、47、53、62、69、73 g。重排三榜，檢查甲組結論能否直接沿用。",
-      "Division C records are 39, 47, 53, 62, 69, 73 g. Rank under all rules and check whether the conclusion for A transfers."
+      "The all-time records for Division B (list C) are 39, 47, 53, 62, 69, 73 g. Rank under all rules and check whether the conclusion for Division A transfers."
     ],
     "hint": [
       "逐級保留原始克數和折算後分數。",
@@ -272,7 +272,7 @@
     "type": "open",
     "prompt": [
       "澳門月報的食物、煙酒、衣履、住屋、家居、醫療、運輸、資訊通訊、康樂文化、教育、雜項權重依次為 29.47、0.77、1.91、34.47、3.43、4.39、8.33、3.54、3.04、3.30、7.35%。姜書表 4 的 2011 年八類為食品、煙酒及用品、衣著、家庭設備及服務、醫療保健個人用品、交通通信、娛樂教育文化、居住，依次佔 31.79、3.49、8.52、5.64、9.64、9.95、13.75、17.22%。試合併可比類別，標出無法直接配對的項目。另假設只有住屋上升 2%，比較全體與住屋佔一半的家庭。",
-      "Macao weights for food, tobacco and alcohol, clothing, housing, household goods, health, transport, communications, recreation and culture, education and miscellaneous are 29.47, 0.77, 1.91, 34.47, 3.43, 4.39, 8.33, 3.54, 3.04, 3.30, 7.35 percent. Jiang Table 4 gives the 2011 weights for food, tobacco and alcohol, clothing, household equipment and services, health and personal goods, transport and communications, recreation with education and culture, and housing as 31.79, 3.49, 8.52, 5.64, 9.64, 9.95, 13.75, 17.22 percent. Combine plausible matches and flag unmatched items. If only housing rises by 2%, compare the aggregate with a household spending half on housing."
+      "Macao weights for food, tobacco and alcohol, clothing, housing, household goods, health, transport, information and communication, recreation and culture, education and miscellaneous are 29.47, 0.77, 1.91, 34.47, 3.43, 4.39, 8.33, 3.54, 3.04, 3.30, 7.35 percent. Jiang Table 4 gives the 2011 weights for food, tobacco and alcohol including related supplies, clothing, household equipment and services, health and personal goods, transport and communications, recreation with education and culture, and housing as 31.79, 3.49, 8.52, 5.64, 9.64, 9.95, 13.75, 17.22 percent. Combine plausible matches and flag unmatched items. If only housing rises by 2%, compare the aggregate with a household spending half on housing."
     ],
     "hint": [
       "先核對兩邊的分類年份和總權重。不要把所有雜項硬塞進一類。",
@@ -509,8 +509,8 @@
     "unit": "6.2",
     "type": "open",
     "prompt": [
-      "不同質量的相似裝置靠脈衝維持展品溫度。每次輸入能量正比於質量 $m$，散熱功率正比於面積。推導每分鐘脈衝數 $f$ 的尺度律，再用模擬質量 1、2、4、8、16、32、64、128 和頻率 96、79、65、50、41、34、26、22 比較自由冪次擬合。",
-      "Geometrically similar devices use pulses to maintain exhibit temperature. Each pulse supplies energy proportional to mass $m$ and heat loss per minute is proportional to surface area. Derive a scaling law for pulses per minute $f$ and compare with a fitted free exponent using simulated masses 1, 2, 4, 8, 16, 32, 64, 128 and rates 96, 79, 65, 50, 41, 34, 26, 22."
+      "密度相同、質量不同的幾何相似裝置靠脈衝維持展品溫度。每次輸入能量正比於質量 $m$，散熱功率正比於面積。推導每分鐘脈衝數 $f$ 的尺度律，再用模擬質量 1、2、4、8、16、32、64、128 和頻率 96、79、65、50、41、34、26、22 比較自由冪次擬合。",
+      "Geometrically similar devices of the same density use pulses to maintain exhibit temperature. Each pulse supplies energy proportional to mass $m$ and heat loss per minute is proportional to surface area. Derive a scaling law for pulses per minute $f$ and compare with a fitted free exponent using simulated masses 1, 2, 4, 8, 16, 32, 64, 128 and rates 96, 79, 65, 50, 41, 34, 26, 22."
     ],
     "hint": [
       "固定密度下先用質量表示面積。將每次能量乘頻率，才是單位時間的輸入。",

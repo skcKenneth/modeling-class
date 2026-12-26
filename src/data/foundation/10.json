@@ -635,7 +635,7 @@
         },
         "later": {
           "prompt": [
-            "擴散簡化成濃度差 $D'=-1.5D$、$D(0)=8$。時間以分鐘計。找出不反號及幅度嚴格收縮的兩個步長範圍，試 $h=1$ 至 2 分鐘，判斷符號是否可信。",
+            "擴散簡化成濃度差 $D'=-1.5D$、$D(0)=8$。時間以分鐘計。找出不反號及幅度嚴格收縮的兩個步長範圍，用 $h=1$ 分鐘算到第 2 分鐘，判斷符號是否可信。",
             "Model a concentration gap by $D'=-1.5D$ from $D(0)=8$ in minutes. Find step ranges for no sign reversal and for strict magnitude contraction. Try $h=1$ to minute 2. Are the signs credible?"
           ],
           "hint": [

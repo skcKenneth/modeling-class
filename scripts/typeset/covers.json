@@ -1,0 +1,17 @@
+{
+  "1": "\\foreach \\j in {-1.2,1.2}{\\foreach \\i in {0,...,4}{\\fill[Foam] (-4.6+.96*\\i,\\j) circle (1.7mm);} \\draw[white,very thick] (0,\\j)--(1.7,0);} \\draw[white,very thick,->] (1.7,0)--(3.4,0);\\fill[Amber] (4.3,0) circle (2.4mm);",
+  "2": "\\foreach \\i in {1,2,3,4,5,6,7,8}{\\draw[Foam,thick] (-4,-4) rectangle (-4+\\i,-4+\\i);} \\draw[white,very thick,->] (-4,-4)--(4.4,4.4); \\foreach \\i in {-4,-2,0,2,4}{\\fill[Amber] (\\i,\\i) circle (1.25mm);}",
+  "3": "\\foreach \\i/\\v in {-4/1,-3/4,-2/2,-1/5,0/3,1/6,2/5,3/7}{\\fill[Foam,opacity=.76] (\\i,-3.5) rectangle ++(.65,\\v);} \\draw[Amber,very thick] (-4.5,-2.2)--(4,3.3); \\draw[white] (-4.7,-3.5)--(4.4,-3.5);",
+  "4": "\\foreach \\i/\\j in {-4/-3.3,-3/-1.2,-2/.15,-1/1,0/1.65,1/2,2/2.22,3/2.38,4/2.46}{\\draw[white,thick] (\\i,-3.9)--(\\i,\\j);\\fill[Foam] (\\i,\\j) circle (1.5mm);} \\draw[Amber,thick,dashed] (-5,2.6)--(5,2.6);",
+  "5": "\\draw[Foam,line width=2pt,domain=-4.4:4.4,samples=80] plot(\\x,{.33*\\x*\\x-3}); \\draw[white,very thick] (-1,-4.25)--(5,3.67); \\fill[Amber] (2,-1.68) circle (2mm); \\draw[Amber,dashed] (2,-1.7)--(2,4);",
+  "6": "\\draw[white,very thick] (-4.6,-3.4)--(4.6,3.5); \\foreach \\i/\\j in {-4/-1.5,-3/-3.5,-2/-1,-1/-2,0/2,1/.4,2/2.7,3/1,4/3.5}{\\draw[Amber,thick] (\\i,\\j)--(\\i,{.75*\\i+.05});\\fill[Foam] (\\i,\\j) circle(1.45mm);}",
+  "7": "\\foreach \\i in {-4,...,4}{\\pgfmathsetmacro{\\hh}{6.8*exp(-\\i*\\i/6)}\\fill[Foam,opacity=.72] (\\i-.37,-3.45) rectangle ++(.74,\\hh);} \\draw[Amber,very thick,samples=60,domain=-4.8:4.8] plot(\\x,{6.8*exp(-\\x*\\x/6)-3.45});",
+  "8": "\\draw[white,very thick,dashed] (-3.7,4)--(3.7,-4); \\foreach \\x/\\y in {-4/1,-3/-2,-2/.5,-1.7/-3.1,-1/-1.6,.7/-2,-3.2/2.1}{\\fill[Foam] (\\x,\\y) circle (1.8mm); \\fill[Amber] (-\\x,-\\y) rectangle ++(.6,.6);}",
+  "9": "\\fill[Foam,opacity=.45] (-4,-3)--(-4,1)--(0,3)--(3,1)--(4,-3)--cycle;\\draw[white,thick] (-4,-3)--(-4,1)--(0,3)--(3,1)--(4,-3)--cycle; \\foreach \\k in {-4,-2,0,2,4}{\\draw[Amber,thick,dashed] (\\k-2,3)--(\\k+2,-3);} \\fill[Amber] (3,1) circle (2mm);",
+  "10": "\\foreach \\j in {-3,...,3}{\\foreach \\i in {-4,...,4}{\\draw[Foam,thick,->] (\\i,\\j)--++({-.15*\\j},{.15*\\i});}}\\draw[Amber,very thick,->] (3,0) arc(0:315:3);",
+  "11": "\\foreach \\s in {-1,1}{\\draw[white,thick] (-4,0)--(0,2*\\s); \\foreach \\t in {-1,1}{\\draw[white,thick] (0,2*\\s)--(4,2*\\s+\\t); \\fill[Amber] (4,2*\\s+\\t) circle(1.45mm);}\\fill[Foam] (0,2*\\s) circle(1.8mm);} \\fill[Amber] (-4,0) circle(2mm);",
+  "12": "\\foreach \\j in {0,...,4}{\\foreach \\i in {0,...,4}{\\draw[Foam,thick] (-4+1.5*\\i,-3+1.35*\\j) rectangle ++(1.5,1.35);}}\\draw[Amber,line width=2pt] (-1,-3) rectangle ++(1.5,6.75);\\draw[white,very thick] (-4,-.3) rectangle ++(7.5,1.35);",
+  "13": "\\foreach \\s in {1,...,6}{\\draw[Foam,thick] (-3.5,4.7-1.4*\\s)--(3.5,4.7-1.4*\\s); \\fill[Amber] ({2.5*sin(65*\\s)},4.7-1.4*\\s) circle (1.5mm);} \\draw[white,dashed,thick] (0,-4.2)--(0,4.3);",
+  "14": "\\draw[Foam,very thick,->] (-3.46,-2)--(0,4)--(3.46,-2)--cycle; \\foreach \\k in {90,210,330}{\\fill[Amber] (\\k:4) circle(2.3mm);\\draw[white,thick] (\\k:3.4)--(0,0);} \\fill[Foam] (0,0) circle(2mm);",
+  "15": "\\foreach \\k in {1,2,3,4}{\\draw[Foam,thick] (0,0) circle(\\k);} \\draw[Amber,line width=2pt,->] (-4,-3)--(-2,-1.7)--(-1,-2)--(0,0)--(1,.25)--(3,3.6);"
+}

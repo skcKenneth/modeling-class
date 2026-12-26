@@ -149,7 +149,7 @@
       "Add D with scores identical to A. Recompute both references in both modes. Has the relative order among the original three changed? Report ties."
     ],
     "hint": [
-      "把舊方案當作固定的比較對象，只改評分表的列數。",
+      "保持原有三項的評分不變，在表中加上 D 的評分，再重算兩個指標的基準。",
       "Keep the original options as the comparison group and change only the number of rows."
     ]
   },

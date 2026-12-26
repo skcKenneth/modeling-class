@@ -233,7 +233,7 @@
       "A school archive holds at most 300 thousand books. Simulated pairs are (years t since opening,stock y in thousands). First ten rows (0,6) (2,10) (4,17) (6,30) (8,52) (10,79) (12,114) (14,157) (16,193) (18,231). Fit least-squares lines against t separately for $y$, $\\ln y$ and $\\ln[y/(300-y)]$. Invert to the original scale and plot. Save predictions for years 19 and 20 before checking (19,247) (20,260). Assess by two-case mean absolute error and capacity. Then label a separate refit on all rows, compare errors and project to year 25. Is a single line or exponential appropriate?"
     ],
     "hint": [
-      "設 z 是第三個式子的預測值。先同乘分母，把所有含 y 的項移到同一邊。注意時間間距的改變。",
+      "設 z 是對數比的預測值。先將等式兩邊取指數，再同乘分母，把所有含 y 的項移到同一邊。注意時間間距的改變。",
       "Call the third fitted value z. After exponentiating, clear the denominator and bring all terms containing y together. Notice the change in time spacing."
     ]
   },

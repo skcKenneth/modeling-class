@@ -257,7 +257,7 @@
     "unit": "4.2",
     "type": "comprehensive",
     "prompt": [
-      "四十所學校正試行共用圖書標籤。以下為自編模擬資料。由第 0 至第 7 週，已採用校數依次為 4、6、9、13、18、23、27、31。假設校數固定且沒有退出。協調員要判斷第 10 週能否達到 39 校的規劃目標。建立兩個差分模型，一個只靠尚未採用的學校，一個也受已採用比例影響。以第 0 至 4 週的四個增量作過原點最小平方擬合，解釋預測為何不超出範圍。由第 4 週一次預報至第 10 週，以第 5 至 7 週平均絕對誤差比較。若第 4 至 5 週暫停一次推廣，或各模型的參數各自調高、調低一成，決定會改變嗎？提交可重跑數表、兩語短論文及有條件的建議。另指出還要蒐集甚麼資料，才能判斷交流有沒有作用。",
+      "四十所學校正試行共用圖書標籤。以下為自編模擬資料。由第 0 至第 7 週，已採用校數依次為 4、6、9、13、18、23、27、31。假設校數固定且沒有退出。協調員要判斷第 10 週能否達到 39 校的規劃目標。建立兩個差分模型，一個只靠尚未採用的學校，一個也受已採用比例影響。以第 0 至 4 週的四個增量作過原點最小平方擬合，解釋預測為何不超出範圍。由第 4 週一次預報至第 10 週，以第 5 至 7 週平均絕對誤差比較。若第 4 至 5 週暫停推廣，假定該週沒有新學校採用，之後恢復原規則，決定會改變嗎？另從原情境出發，分別把各模型的參數調高、調低一成，再檢查決定。提交可重跑數表、兩語短論文及有條件的建議。另指出還要蒐集甚麼資料，才能判斷交流有沒有作用。",
       "Forty schools are considering a shared library label. Simulated cumulative adoption in weeks 0 to 7 is 4, 6, 9, 13, 18, 23, 27 and 31 schools. Membership is fixed and adoption is permanent. Can the coordinator plan for 39 schools by week 10? Compare two difference models. One uses only remaining schools and the other also uses the fraction already participating. Fit each to the first four increments through week 4 by least squares through the origin. Justify the bounds. Forecast from week 4 through week 10 without updating and compare mean absolute errors on weeks 5 to 7. Test a pause with zero new adoptions from week 4 to 5 and, separately, each coefficient 10% above and below its estimate. Submit reproducible tables, papers in both languages and a conditional recommendation. What further evidence could test whether communication matters?"
     ],
     "hint": [

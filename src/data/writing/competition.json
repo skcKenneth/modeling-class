@@ -344,8 +344,8 @@
     "before": "There were 43,825 tonnes of fish in the sea.",
     "after": "The AFCD reply EEB(F)054(a), p. 121, reports 43,825 tonnes of throughput at Fish Marketing Organization markets in 2018.",
     "why": [
-      "修訂保留年份和單位，並把結論限於該表可量度的市場交易。",
-      "The revision keeps the year and unit and limits the claim to market activity captured by the table."
+      "修訂補上年份，保留單位，並把結論限於該表可量度的市場交易。",
+      "The revision adds the year, keeps the unit and limits the claim to market activity recorded in the table."
     ],
     "task": [
       "建模 3.1 的模擬計時卡 W1 有四行，分別是 0 秒、1 分鐘、空白和 120 秒。寫英文來源卡和短段，解釋換算、缺值處理及平均數。",
@@ -1154,7 +1154,7 @@
       "The revision gives an action, a saving and a switching rule that readers can use without learning how the solver works."
     ],
     "task": [
-      "模擬圖書館校長要決定是否試行第二個櫃枱。按同一批來訪者模擬，平均等候由 9 分鐘減至 6 分鐘。額外工資未明。寫一封英文短信，提出行動和覆核條件。",
+      "模擬情境中，校長要決定是否在圖書館試開第二個櫃枱。按同一批來訪者模擬，平均等候由 9 分鐘減至 6 分鐘。額外工資未明。寫一封英文短信，提出行動和覆核條件。",
       "A principal is considering a trial of a second library desk. With the same simulated visitors, mean waiting time falls from 9 to 6 minutes. Extra wages are unknown. Write a short English letter proposing an action and a review condition."
     ],
     "hint": [

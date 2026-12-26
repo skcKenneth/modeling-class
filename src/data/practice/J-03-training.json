@@ -65,8 +65,8 @@
       "A simulated exhibit cart moves 600 m along positive $x$ at constant $0.8\\le v\\le4$ m/s. The box is $h=1.2$ m high, $w=0.6$ m across and $l=0.3$ m front to back. Its base stays dry. Uniform drops travel at $U=5$ m/s. A stationary surface perpendicular to the stream receives 15 mm of water depth per hour. Ignore splash, shielding and runoff. Compare uniform wetting with a relative-speed model. The four planning cases are vertical, 30 degrees from ahead, 30 degrees from behind and the crosswind in part 4. Which single speed minimises worst-case collection if chosen before departure? Submit a bilingual short paper, speed graph and reproducible data. Also test 5 and 60 degrees from behind."
     ],
     "hint": [
-      "一立方米為 1000 公升。先把每小時水深轉成米每秒，再按垂直於各面的相對速度調整。每對相反面只會有一面迎雨。",
-      "One cubic metre is 1000 litres. Convert depth per hour to metres per second, then scale by the relative speed normal to each face. Only one face of an opposing pair receives incoming drops."
+      "一立方米為 1000 公升。先把每小時水深轉成米每秒，再按垂直於各面的相對速度調整。每對相反面至多有一面迎雨。相對速度的法向分量為零時，兩面均不接水。",
+      "One cubic metre is 1000 litres. Convert depth per hour to metres per second, then scale by the relative speed normal to each face. At most one face of each opposing pair receives incoming drops. If the relative normal velocity is zero, neither does."
     ]
   },
   {

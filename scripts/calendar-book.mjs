@@ -28,7 +28,7 @@ function page(zh, en, ...blocks) {
     <header><b>數學建模　/　校刊編輯室</b><span lang="en">SCHOOL MAGAZINE</span>
       <a href="${site}">網上活動 · Online activity</a></header>
     <main><h1>${bi(zh,en)}</h1>${blocks.join('')}</main>
-    <footer>${num===6?'參考答案 · Answer key':'模擬資料 · Fictional data　 /　 第 6 頁另印 · Print p. 6 separately'}
+    <footer>${num===6?'參考答案 · Answer key':'模擬資料 · Fictional data　 /　 答案另印 · Print answers separately'}
       <b>0${num}　/　06</b></footer>
   </section>`)
 }
@@ -120,14 +120,14 @@ page('換手重算，再給編輯建議', 'Swap, check and advise the editor',
   note('限四天，每項一天，每間房和每人每天只接一項。M 是同一人。先排原表，再試預知 Q 室第 1 天關閉。先求最早交齊，再盡量少改開始日。',
     'Four days, one day per job. Each room can host one job per day. M can check one job per day. Try no closure, then a known day 1 closure of Q. Finish earliest, then move as few starts as possible.'),
   table(['情況 · Case','A','B','C',bi('交齊日','Finish')],[['原表 · Baseline',...blank(4)],['Q · 1',...blank(4)]]),
-  writing('若要在第 3 天或之前交齊，B 和 C 各剩哪天？寫下覆核人代號或「自查」。',
-    'To finish by day 3, which date is left for B and C? Add a reviewer code or “self-check”.', 1),
+  writing('若 Q 第 1 天停用，要在第 3 天或之前交齊，B 和 C 各剩哪天？寫下覆核人代號或「自查」。',
+    'Q closed on day 1. Which day can B and C use by day 3? Add reviewer ID or “self-check”.', 1),
   '<div class="fold">對照原稿才打開　/　Uncover to compare with the first draft</div>',
   writing('對照第 4 頁，記下首個分歧或一致的理由。漏查 M 怎樣影響選擇？',
     'Note the first difference from page 4 or explain the match. Why does M matter?',2),
   heading('用英文向編輯提出建議', 'Write to the editor in English'),
   writing('寫出通知時間、試驗總數、兩間房的最長延誤和建議。如果只可能第 2 天停用呢？',
-    'With … notice, we tested … . We recommend … because … . If only day 2 is at risk, …', 4))
+    'Give notice time, trial count, worst delays and choice. What if only day 2 is at risk?', 4))
 
 // Independently enumerate the tiny paper case, including the deliberately flawed model.
 function schedule(room, day, ignoreM = false, base = []) {
@@ -166,7 +166,7 @@ page('做完再核對', 'Check after completing the exercises',
   note('漏查 M，原交齊日仍是 2。依表序延誤 0、1、0、0 天，會誤選 P。Q 在第 1 天停用時，若要在第 3 天前或當天交齊，B、C 都只剩第 2 天，M 撞期。保留 C2，將 B 移到第 4 天只改一項。',
     'Ignoring M keeps the baseline at day 2. Delays of 0, 1, 0, 0 days wrongly favour P. With Q closed on day 1, finishing by day 3 forces B and C onto day 2 together. Keeping C2 and moving B to day 4 changes just one start.'),
   heading('05　給編輯的建議', 'A note to the editor'),
-  note('覆核結果應與原表及 Q · 1 行相符。有差異先查 M。只考慮第 2 天時，P 延誤一天，Q 沒有延誤。',
+  note('開工前收到通知，四次停用中 Q 最多延誤兩天，P 最多一天，建議保住 Q。若只可能第 2 天停用，只有 P 會延誤，應保住 P。',
     'With advance notice, we tested four closures. We recommend protecting Q because its longest delay was two days, compared with one day for P. If only day 2 is at risk, protect P. Only its closure causes a delay.'))
 
 const css = `

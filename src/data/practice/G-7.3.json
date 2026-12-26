@@ -9,8 +9,8 @@
       "A display workshop makes $x,y$ metres of standard and wide trim weekly. Timber in metres, cutting and finishing in hours give $x+2y\\le20, 2x+y\\le16, x+2y\\le17$. Maximise weekly profit $7x+8y$ in credits. Which resource alone could be increased without helping? Use nonnegative real decisions in this simulation. Add nonnegative slacks or surpluses. Algebraically set each pair to zero, list singular, infeasible and feasible cases, remove duplicates and compare with a graph."
     ],
     "hint": [
-      "把木料與修飾兩行相減。",
-      "Subtract the finishing row from the timber row."
+      "先把木料和修飾的限制各加上餘量，寫成等式。比較兩行相同的數值部分，哪些餘量不可能同時為零？",
+      "Add a slack to each of the timber and finishing constraints to form equations. Compare their common numerical terms. Which slacks cannot both be zero?"
     ]
   },
   {

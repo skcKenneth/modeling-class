@@ -261,8 +261,8 @@
       "Set $\\gamma$ to 0.4, 0.48 and 0.6. For both models find the fraction ever reached after 120 rounds and the peak forwarding fraction so far. Bound possible further reach and discuss the case just below threshold."
     ],
     "hint": [
-      "估算餘下各輪的轉發比例最多會如何按比例遞減。",
-      "Bound the ratio by which active forwarding can decay in the remaining rounds."
+      "從第 120 輪起，未見比例還會增加嗎？利用這點，為下一輪轉發比例與本輪轉發比例的比值找一個上界。",
+      "From round 120 onward, can the unseen fraction grow? Use your answer to bound the next forwarding fraction divided by the current one from above."
     ]
   },
   {

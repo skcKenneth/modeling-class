@@ -14,7 +14,7 @@ export default {
     project([2, 4, 6, 12],
       t`同量清水的沖洗決策¦Flushing with a fixed water budget`,
       t`清水只流經第一室。把大流量安排在前段或後段，能否令兩室更早同時達標？¦Clean water passes only through chamber one. Can an early or late high-flow interval bring both chambers below target sooner?`,
-      t`先以兩個 10 L 水室核對封閉交換的總質量。再在第一室加入等量清水流入和混合液流出，兩室初濃度均為 1 g/L。基準為每分鐘 2 L，持續 20 分鐘。¦Check mass in two sealed 10 L chambers with exchange. Add equal clean inflow and mixed outflow to chamber one, starting both at 1 g/L. Use 2 L/min for 20 minutes as baseline.`,
+      t`先以兩個 10 L 水室核對封閉交換的總質量。列明雙向交換流量，例如每個方向 1 L/min。再在第一室加入等量清水流入和混合液流出，兩室初濃度均為 1 g/L。基準清水流量為每分鐘 2 L，持續 20 分鐘。¦Check mass in two sealed 10 L chambers with exchange. State the exchange rate in each direction, for example 1 L/min each way. Add equal clean inflow and mixed outflow to chamber one, starting both at 1 g/L. Use a baseline clean inflow of 2 L/min for 20 minutes.`,
       t`每段 10 分鐘，比較先 3 後 1 和先 1 後 3 L/min。把交換流量減半，另與完全混勻的 20 L 單室對照。¦Use ten-minute intervals and compare 3 then 1 against 1 then 3 L/min. Halve the exchange rate and compare with a fully mixed 20 L tank.`,
       t`列出用水量、質量殘差、最慢水室和兩室均低於 0.25 g/L 至終點的最早時間。保留逾時方案，檢查改變門檻會否反轉排序。¦Tabulate water use, mass residual, slower chamber and earliest time both stay under 0.25 g/L until the end. Retain missed deadlines and check for rank reversal under a new threshold.`),
     project([5, 11],

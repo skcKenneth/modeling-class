@@ -402,7 +402,7 @@
       "把某一組所有案例重複一次。該組平均及各組等重平均應不變，但個別勝和負次數可能改變。",
       "Duplicate every case within one group. Its mean and the equal-group mean should stay fixed while win, tie or loss counts may change."
     ],
-    "frame": "Across […] matched cases in […] groups, […] reduced mean […] by […] when we weighted […] equally.",
+    "frame": "Across […] matched cases in […] groups, mean time [rose/fell] by […] minutes when we weighted […] equally.",
     "writing": [
       "C14",
       "C22",

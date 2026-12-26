@@ -79,8 +79,8 @@
       "Narrow bridge. Matrix of net points (3,1), (5,7). Compare guaranteed outcomes with and without mixing routes."
     ],
     "hint": [
-      "一條直線一直下降時，另一條線在交點兩旁的斜率如何？",
-      "When one line falls throughout, how does the other slope on either side of their crossing?"
+      "以選 R1 的概率為橫軸，對兩種障礙各畫一條期望得分線。比較兩條線的斜率，再查交點和端點的保證分。",
+      "Put the probability of R1 on the horizontal axis. Draw one expected score line per obstacle. Compare their slopes, then check the guaranteed score at the crossing and both endpoints."
     ]
   },
   {

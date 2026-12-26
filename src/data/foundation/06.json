@@ -221,8 +221,8 @@
     ],
     "extension": [
       [
-        "同一資料和模型族，設 $C$ 為能達到的最小最大絕對誤差。最小二乘的 $S_*$ 不大於達到 C 的模型平方和，後者不超過 $nC^2$。故 $D_*\\le C\\le M_*$。右界來自最小二乘直線也是一個可選方案。",
-        "Within one model family and data set let C be the smallest achievable maximum absolute error. Least-squares $S_*$ cannot exceed the squared sum of a model attaining C, which is at most $nC^2$. Hence $D_*\\le C\\le M_*$. The upper bound follows because the least-squares line is available too."
+        "同一資料和模型族中，令 $C$ 為最小可達的最大絕對誤差。用 $S_*,D_*,M_*$ 記最小二乘解的三項誤差。達到 $C$ 的模型滿足 $S_*\\le S\\le nC^2$。又最小二乘解可供選擇，故 $D_*\\le C\\le M_*$。",
+        "For the same data and model family, let $C$ be the least possible maximum absolute error. Use $S_*,D_*,M_*$ for the least-squares fit. A fit attaining $C$ has $S_*\\le S\\le nC^2$. Since the least-squares fit is available too, $D_*\\le C\\le M_*$."
       ]
     ],
     "concepts": [
@@ -340,7 +340,7 @@
     "code": "x = [1, 2, 3]\ny = [3, 7, 8]\nmx, my = sum(x)/len(x), sum(y)/len(y)\nu, v = 0, 0\nfor xi, yi in zip(x, y):\n    u += (xi - mx)**2\n    v += (xi - mx)*(yi - my)\nif u > 0:\n    b = v/u\n    a = my - b*mx\n    print(\"a b\", a, b)\n    s = 0\n    for xi, yi in zip(x, y):\n        e = yi - (a + b*xi)\n        print(\"xy\", xi, e)\n        s += e**2\n    print(\"S\", s)\nelse:\n    print(\"same x\")",
     "lab": [
       "兩個清單要等長且非空。u、v 累加出 U、V。圖的橫軸為公里，縱軸為殘差（元）。將最後一筆升至 11，再試三個 x 都相同。記下哪一步開始影響結果。",
-      "Use nonempty lists of equal length. Variables u and v accumulate U and V. Plot distance in kilometres against residual on the vertical axis in currency units. Raise the last fee to 11. Then try three identical distances. Locate the first change in each run."
+      "Use nonempty lists of equal length. Variables u and v accumulate U and V. Plot residual (currency units) against distance (km). Raise the last fee to 11. Then try three identical distances. Locate the first change in each run."
     ],
     "check": [
       "我能由配方找最小二乘直線，核對兩條方程，並說明誤差準則如何改變選擇。",
@@ -605,7 +605,7 @@
             "To forecast July from January through June, someone includes July when taking the mean. Identify and fix the error."
           ],
           "hint": [
-            "報價當刻有甚麼資料？",
+            "預測當刻有甚麼資料？",
             "What was known at forecast time?"
           ]
         },

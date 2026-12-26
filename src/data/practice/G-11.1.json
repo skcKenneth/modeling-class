@@ -289,8 +289,8 @@
       "Plot $x'$ against $x$, then plot $x(t)$ for starts of 10, 40 and 100. When does the smallest start first stop?"
     ],
     "hint": [
-      "令新變量為 $x-m$，並在首次碰零時截斷。",
-      "Use $x-m$ as a new variable and truncate at the first zero."
+      "可令 $u=x-m$。截斷時看原來的活躍人數 $x$ 何時首次達到零。此時 $u$ 等於多少？",
+      "Try $u=x-m$. Stop when the original activity $x$ first reaches zero. What is $u$ at that point?"
     ]
   },
   {

@@ -137,8 +137,8 @@
         },
         "stretch": {
           "prompt": [
-            "每次沖洗後留下 2 L。原有 90 g 可溶污漬，混合均勻。比較 8 L 一次沖洗與 4 L 兩次，並證明若分兩次共用 8 L，平分留下最少污漬。",
-            "A tub retains 2 L after each rinse, initially with 90 g of soluble residue. Compare one 8 L rinse with two 4 L rinses under perfect mixing. Prove that splitting 8 L equally minimises residue over two rinses."
+            "初有 2 L 水，含 90 g 可溶污漬。每次加清水混勻後排水至餘 2 L。比較 8 L 一次沖洗與 4 L 兩次，並證明若分兩次共用 8 L，平分留下最少污漬。",
+            "Start with 90 g of soluble residue in 2 L of water. Add clean water, mix and drain to 2 L after each rinse. Compare one 8 L rinse with two 4 L rinses under perfect mixing. Prove that splitting 8 L equally minimises residue over two rinses."
           ],
           "hint": [
             "設首輪用 x 升，把兩個分母乘起來。",

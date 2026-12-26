@@ -191,8 +191,8 @@
       "For $x\\mapsto 1.5x-6$ find all equilibria and classify their stability. Start two units above and below equilibrium. Predict both positions after two steps."
     ],
     "hint": [
-      "減量只作用一次。分開比較兩個起點與平衡的差。",
-      "Subtract the offset only once. Compare the two starts with equilibrium separately."
+      "每次更新都先乘 1.5 再減 6。分開追蹤兩個起點與平衡的差。",
+      "Multiply by 1.5 and then subtract 6 on each update. Track the two deviations from equilibrium separately."
     ]
   },
   {

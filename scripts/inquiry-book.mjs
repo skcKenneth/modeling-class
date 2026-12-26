@@ -33,7 +33,8 @@ const menu=groups.map(([zh,en,ids])=>label(zh,en)+ids.split(' ').map(id=>{
  const t=route.find(item=>item.id===id)
  return '<div class="row '+id[0]+'"><b>'+id+'</b>'+link(site+inquiryLink(id),t.title.join('　·　'))+'<span>'+number(lessonPage(id))+'</span></div>'
 }).join('')).join('')
-const inputs=readings.map((t,i)=>link(site+inquiryLink()+'#reading-'+t.id,t.id+'　'+t.title[0]+'　'+number(2+2*route.length+i))).join('')
+const shortTitles={C:'Brownie pan',R:'Missing data',D:'CSV',L:'Reading',V:'Venue rules'}
+const inputs=readings.map((t,i)=>link(site+inquiryLink()+'#reading-'+t.id,t.id+'　'+t.title[0]+' · '+shortTitles[t.id]+'　'+number(2+2*route.length+i))).join('')
 page('index','建模基礎　 /　 FOUNDATIONS',link(site+inquiryLink(),'網上課程 · Open course ↗'),
  heading('從手算到獨立研究','From a hand calculation to an independent study')+
  duo(['每課先讀左頁，再遮住例子，獨立完成右頁。按課題可開網上實驗室。記下每次嘗試和用過的課號。','Read the left page, cover the example and work on the right. Open the online lab from any lesson title. Log each attempt and the lessons you used.'])+
@@ -175,6 +176,11 @@ try{
    }
   }
   return mains.map((m,n)=>{
+   // A check moved across the spread still belongs to the practice task.
+   if(m.parentNode.classList.contains('study')){
+    const check=m.querySelector('aside h2')
+    if(check)check.innerHTML='第 '+(n+2)+' 頁練習核對<span lang="en">Check the task on p. '+(n+2)+'</span>'
+   }
    const px=fit(m)
    if(!px)throw Error('Overflow on page '+(n+1)+' by '+-gap(m)+' px')
    const answer=m.querySelector('.answer')

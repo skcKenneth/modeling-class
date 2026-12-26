@@ -33,8 +33,8 @@
     "unit": "9.4",
     "type": "practice",
     "prompt": [
-      "四人 A、B、C、D 各可帶一個活動，每個活動只需一人。資格為 A(1,3,4,5)、B(2,6)、C(1,2)、D(1,2)。由源點 s 到各人、各活動到匯點 t 的容量均為 1。由人指向合資格活動的容量無上限。從已安排 A 帶 1、B 帶 2 開始，沿剩餘網絡逐次增流，先嘗試 C 再嘗試 D。列出每條增流路、可增加的量和最後安排，以切割網絡證明最大值。",
-      "Each of A, B, C and D can lead one activity. Each activity needs at most one leader. Eligibility is A(1,3,4,5), B(2,6), C(1,2), D(1,2). Arcs from source s to people and from activities to sink t each have capacity 1. Eligible person-to-activity arcs are unbounded. Begin with A on 1 and B on 2. Augment through the residual network, trying C then D. Give each augmenting path, its possible increase and the final assignment. Prove maximality with a cut."
+      "四人 A、B、C、D 每人最多帶一個活動，每個活動最多安排一人，活動可留空。資格為 A(1,3,4,5)、B(2,6)、C(1,2)、D(1,2)。由源點 s 到各人、各活動到匯點 t 的容量均為 1。由人指向合資格活動的容量無上限。從已安排 A 帶 1、B 帶 2 開始，沿剩餘網絡逐次增流，先嘗試 C 再嘗試 D。列出每條增流路、可增加的量和最後安排，以切割網絡證明最大值。",
+      "Each of A, B, C and D may lead at most one activity. Each activity may have one leader or remain unassigned. Eligibility is A(1,3,4,5), B(2,6), C(1,2), D(1,2). Arcs from source s to people and from activities to sink t each have capacity 1. Eligible person-to-activity arcs are unbounded. Begin with A on 1 and B on 2. Augment through the residual network, trying C then D. Give each augmenting path, its possible increase and the final assignment. Prove maximality with a cut."
     ],
     "hint": [
       "已派人的活動也可進入搜尋。沿已用邊的反向走一步，想想哪一個舊安排會被取消。",
@@ -61,8 +61,8 @@
     "unit": "9.4",
     "type": "practice",
     "prompt": [
-      "攝影隊從 O 出發，A、B、C、D 各拍一次後回到 O。只用表中直達路段。列出發地的順序和每行目的地順序均為 O、A、B、C、D。五行分鐘數為 O(–,10,14,12,15)、A(11,–,12,9,8)、B(15,11,–,8,12)、C(14,9,10,–,6)、D(10,12,14,15,–)。用排列逐一驗證最快巡迴，與每步去最近未訪點的做法比較，再檢查最快巡迴倒轉方向需時多少。",
-      "A camera crew starts at O, visits A, B, C and D exactly once each and returns to O. Use only direct legs from the table. Origin rows and destination columns both follow O, A, B, C, D. Times in minutes are O(–,10,14,12,15), A(11,–,12,9,8), B(15,11,–,8,12), C(14,9,10,–,6), D(10,12,14,15,–). Verify the fastest tour by enumerating permutations. Compare with visiting the nearest unvisited point each time and check the time of the fastest tour in reverse."
+      "攝影隊從 O 出發，A、B、C、D 各拍一次後回到 O。只用表中直達路段。每行代表出發地，每欄代表目的地，兩者順序均為 O、A、B、C、D。五行分鐘數為 O(–,10,14,12,15)、A(11,–,12,9,8)、B(15,11,–,8,12)、C(14,9,10,–,6)、D(10,12,14,15,–)。用排列逐一驗證最快巡迴，與每步去最近未訪點的做法比較，再檢查最快巡迴倒轉方向需時多少。",
+      "A camera crew starts at O, visits A, B, C and D exactly once each and returns to O. Use only direct legs from the table. Rows give origins and columns give destinations, both in the order O, A, B, C, D. Times in minutes are O(–,10,14,12,15), A(11,–,12,9,8), B(15,11,–,8,12), C(14,9,10,–,6), D(10,12,14,15,–). Verify the fastest tour by enumerating permutations. Compare with visiting the nearest unvisited point each time and check the time of the fastest tour in reverse."
     ],
     "hint": [
       "固定兩端為 O，把四張地點卡排在中間。每一段先找出發地那一行，最後一段也要記帳。",

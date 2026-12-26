@@ -285,7 +285,7 @@
       "把 C01、C05、C06 組成三段英文引言。先寫席位限制，再寫館長要平衡的淨分和退補人數，最後寫如何比較全退補與先改期一人的方案。",
       "Use C01, C05 and C06 to draft three English paragraphs on seat capacity, the director’s score and compensation concerns, and a plan to compare full compensation with rebooking up to one person first."
     ],
-    "projectFrame": "The director must balance […] against […]. We compare […] under […]."
+    "projectFrame": "The director must balance […] against […]. We plan to compare […] under […]."
   },
   "C09": {
     "gap": "從口語直接跳到限制式，初學者未必分清件數與分鐘，亦可能把可用上限誤作必須用盡的數量。",
@@ -393,7 +393,7 @@
       "續寫 C10 英文方法。先替最多一名超額者改期，花 6 點，其餘每人退補 18 點。逐一試各售票量及缺席人數，記兩方案淨分、退補、改期及入座人數。",
       "Extend C10 in English. Rebook one excess arrival if any for 6 points. Pay 18 per remaining excess arrival. For all sales and absences, log both scores and counts seated, rebooked and compensated."
     ],
-    "projectFrame": "For each sales limit, we first […]. We then charged […] points for each […]."
+    "projectFrame": "For each sales limit, we first […]. We then deducted […] points for each […]."
   },
   "C12": {
     "gap": "通過一項算術核對便宣稱整個模型正確，或由不符的結果直接斷定程式哪一行有錯。",
@@ -470,8 +470,8 @@
   "C14": {
     "gap": "負誤差取絕對值和各列求平均是兩步。移到天象館還要懂得按不同機會加權，否則會平分三種情況。",
     "start": [
-      "估重 8 g、實重 10 g，誤差 −2 g，絕對誤差 2 g。若得 2 和 6 分的機會是 ¼ 和 ¾，平均為 ¼ × 2 + ¾ × 6 = 5 分。",
-      "An estimate of 8 g for a 10 g fish gives an error of −2 g and an absolute error of 2 g. Give equal cases equal weight. Scores of 2 and 6 with chances ¼ and ¾ average ¼ × 2 + ¾ × 6 = 5."
+      "估重 8 g、實重 10 g，按估重減實重得 −2 g，絕對誤差 2 g。等機會時用相同權重。若得 2 和 6 分的機會是 ¼ 和 ¾，平均為 ¼ × 2 + ¾ × 6 = 5 分。",
+      "Estimate minus actual gives 8 g − 10 g = −2 g. The absolute error is 2 g. Weight equally likely outcomes equally. Scores of 2 and 6 with chances ¼ and ¾ average ¼ × 2 + ¾ × 6 = 5."
     ],
     "quiz": [
       "同樣重要的兩筆預測誤差為 −2 g 和 +4 g。平均絕對誤差是多少？",

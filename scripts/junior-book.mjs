@@ -14,7 +14,7 @@ function page(heading,en,body,route='core/start/'){
 page('從一個決定到一份建議','From one decision to a recommendation',
  para(['用紙筆試算，網站可讓你重做、寫程式、核對數字和交接。先記下自己的做法，再對照課後版。所有小練習均採用模擬數據。','Try each case on paper. Use the site for code, checks and handover. Keep your first attempt before comparing. All practice data are simulated.'])+
  milestones.map(([id,z,e,t,s,r])=>'<h3>'+a(r,id+'　'+z+' · '+e+' ↗')+'</h3>'+para([t,s])).join('')+
- para(['第 2 至 9 頁可按需選做。第 10 頁是共同檢核，第 11 至 13 頁才核對答案。','Choose pages 2–9 as needed. Try the common check on page 10. Compare answers on pages 11–13.']))
+ para(['第 2 至 9 頁可按需選做。第 10 頁是共同檢核，完成後才看原冊第 11 至 13 頁的答案。','Choose pages 2–9 as needed. Try the common check on page 10. Then check pages 11–13 in the full book.']))
 for(const [i,b] of bridges.entries()){
  page((i+1)+'　'+b.title[0],b.title[1],
   para(b.scene)+'<table>'+b.rows.map((r,k)=>'<tr>'+r.map(c=>k?'<td>'+c+'</td>':'<th>'+c+'</th>').join('')+'</tr>').join('')+'</table>'+
@@ -25,7 +25,7 @@ for(const [i,b] of bridges.entries()){
   '<p>繼續學習 · Next　'+b.units.map(id=>a('core/unit/'+id+'/',id)).join('　')+'</p>','core/start/#'+b.id)
 }
 page('不看提示，再作一次決定','Independent check and handover',
- para(['學校印製場刊。兩台機器各跑一日。表列當天實際收到的訂單與交付量。','Two printers ran on separate days. These are actual orders and deliveries within this simulated school case.'])+
+ para(['模擬學校印製場刊。兩台機器各在不同日子運作一天。表列當天實際收到的訂單與交付量。','Two printers ran on separate days. These are actual orders and deliveries within this simulated school case.'])+
  '<table><tr><th>機器 · Printer</th><th>訂單 · Ordered</th><th>交付 · Delivered</th></tr><tr><td>A</td><td>40</td><td>36</td></tr><tr><td>B</td><td>60</td><td>48</td></tr></table>'+
  para(['校長說 B 較好。寫出一個支持和一個反對的指標，附計算、單位和決策者。','The principal prefers B. Give one measure for and one against, with calculations, units and the decision maker.'])+line(3)+
  para(['如 B 的訂單原來只有 50 份，交付仍是 48 份，你的選擇怎樣變？怎樣公平驗證機器效能？','What changes if B had 50 orders but delivered 48? How would you compare the machines fairly?'])+line(3)+

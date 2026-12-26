@@ -303,8 +303,8 @@
       "Draw the phase line with y′ and y″ signs. How does the magnitude of the rate change near the boundary?"
     ],
     "hint": [
-      "把平方根的變化率寫成其倒數的一半。",
-      "The derivative of the square root is half its reciprocal."
+      "先對 $y$ 求 $\\sqrt y$ 的導數。再用鏈式法則求速率對時間的導數。",
+      "First differentiate $\\sqrt y$ with respect to $y$. Then use the chain rule to differentiate the rate with respect to time."
     ]
   },
   {

@@ -75,7 +75,7 @@
     "unit": "6.3",
     "type": "open",
     "prompt": [
-      "沿用閃光計數器每種轉速的一筆模擬記錄（每分鐘轉數，一分鐘內閃光次數）(20,42) (23,49) (26,59) (27,57) (29,64) (31,70) (32,76) (33,74) (34,81) (35,79) (36,87) (37,89) (38,94) (39,97) (41,100) (43,108) (45,111) (47,120) (50,121)。畫散點，說明趨勢及哪些點值得覆核。列差商表，每階以相鄰差值除以整段橫軸跨度。用最小二乘擬合兩式，令殘差（觀測減預測）的平方和最小。畫出數據、兩式及殘差圖。比較均方根誤差和最大絕對誤差，判斷是否宜用低次式平滑。比較直線和二次式。若兩者每筆相差都不超過 5 次，選較簡單者。估計轉速 21 和 49 時的次數，建議在哪裏覆測。",
+      "沿用閃光計數器每種轉速的一筆模擬記錄（每分鐘轉數，一分鐘內閃光次數）(20,42) (23,49) (26,59) (27,57) (29,64) (31,70) (32,76) (33,74) (34,81) (35,79) (36,87) (37,89) (38,94) (39,97) (41,100) (43,108) (45,111) (47,120) (50,121)。畫散點，說明趨勢及哪些點值得覆核。列差商表，每階以相鄰差值除以整段橫軸跨度。用最小二乘擬合兩式，令殘差（觀測減預測）的平方和最小。畫出數據、兩式及殘差圖。比較均方根誤差和最大絕對誤差，判斷是否宜用低次式平滑。比較直線和二次式。若兩個模型各自在每個觀測點的絕對殘差都不超過 5 次，選較簡單者。估計轉速 21 和 49 時的次數，建議在哪裏覆測。",
       "Use one simulated record per speed from the flash counter (rpm, flashes in one minute) (20,42) (23,49) (26,59) (27,57) (29,64) (31,70) (32,76) (33,74) (34,81) (35,79) (36,87) (37,89) (38,94) (39,97) (41,100) (43,108) (45,111) (47,120) (50,121). Plot the scatter, describe the trend and flag any suspect points. Tabulate divided differences using the full input span at each order. Fit both models by least squares, minimising the sum of squared residuals (observed minus fitted). Plot data, fits and residuals. Compare root mean square and worst absolute errors and judge low-degree smoothing. Compare a line and a quadratic. Prefer the simpler rule if each model misses every reading by at most five flashes. Estimate at 21 and 49 rpm and suggest where to repeat a measurement."
     ],
     "hint": [
@@ -107,7 +107,7 @@
       "A school archive calls its first recording date week zero. Simulated pairs of week and cumulative pages scanned are (0,48) (1,75) (2,111) (3,167) (4,224) (5,318) (6,422) (7,536) (8,680) (9,828) (10,1000) (11,1186) (12,1386) (13,1619) (14,1844) (15,2106) (16,2390) (17,2690) (18,3004) (19,3338) (20,3688) (21,4060). First fit a line and a quadratic to weeks 0 through 17 only. Forecast the four later weeks in one batch. All four errors must be within 50 pages. Give the signed errors. Only then refit to all weeks. Plot the scatter, describe the trend and flag any suspect points. Tabulate divided differences using the full input span at each order. Fit both models by least squares, minimising the sum of squared residuals (observed minus fitted). Plot data, fits and residuals. Compare root mean square and worst absolute errors and judge low-degree smoothing. Discuss long-term use."
     ],
     "hint": [
-      "把最後四欄蓋住。分開記錄預測誤差和重算全表後的殘差。每週新增頁數可以跌，累計值呢？",
+      "先遮住第 18 至 21 週的累計頁數。分開記錄預測誤差和重算全表後的殘差。每週新增頁數可以跌，累計值呢？",
       "Cover the last four observations. Keep forecast errors separate from residuals after refitting. Weekly additions can fall. Can the cumulative count?"
     ]
   },

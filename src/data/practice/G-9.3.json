@@ -103,8 +103,8 @@
     "unit": "11.2",
     "type": "practice",
     "prompt": [
-      "沿用 650 個模擬計時器。有偏差的紅、綠數為 36、4，正常的紅、綠數為 24、586。全檢時每個付檢查費 1 點及中斷費 1 點，紅燈停用，綠燈保留。不檢時全部保留且不收費。停用有偏差的得 28 點，誤停正常的扣 16 點，保留有偏差的扣 15 點，保留正常的得 0。用決策樹比較兩政策的總淨分及平均淨分。",
-      "Use the simulated 650 timers. Faulty counts by red and green are 36 and 4, sound counts 24 and 586. Checking all costs 1 point per timer for inspection and 1 for interruption. Retire red and keep green. Without inspection keep all and pay no fees. Retiring a faulty unit earns 28. Retiring a sound one costs 16. Keeping a faulty one costs 15. Keeping a sound one pays zero. Compare total and mean net scores by decision tree."
+      "沿用 650 個模擬計時器。有偏差的紅、綠數為 36、4，正常的紅、綠數為 24、586。全檢時每個計時器均須付檢查費 1 點和中斷費 1 點，紅燈停用，綠燈保留。不檢時全部保留且不收費。停用有偏差的得 28 點，誤停正常的扣 16 點，保留有偏差的扣 15 點，保留正常的得 0。用決策樹比較兩政策的總淨分及平均淨分。",
+      "Use the simulated 650 timers. Faulty counts by red and green are 36 and 4, sound counts 24 and 586. Under full inspection each timer incurs 1 point for checking and 1 point for interruption. Retire red and keep green. Without inspection keep all and pay no fees. Retiring a faulty unit earns 28. Retiring a sound one costs 16. Keeping a faulty one costs 15. Keeping a sound one pays zero. Compare total and mean net scores by decision tree."
     ],
     "hint": [
       "兩個政策都要計算保留有偏差計時器的代價。",
@@ -187,8 +187,8 @@
     "unit": "11.2",
     "type": "comprehensive",
     "prompt": [
-      "替機械人賽會寫一篇雙語建模報告。使用 650 個計時器的模擬資料。有偏差的紅、綠數為 36、4，正常的紅、綠數為 24、586。初檢全體時每件付 1 點及中斷費 1 點，不檢則免費保留全部。正確停用的收益 B 初值為 28，誤停扣 16，漏掉偏差扣 15，保留正常件得 0。用兩種模型核對並提供可重跑的 Python 程式、分支表及一項令建議失效的情境。每個決定都以淨分最高為目標。",
-      "Write a bilingual modelling report for a robot competition with 650 simulated timers. Red and green counts are 36 and 4 for faulty timers and 24 and 586 for sound ones. Initial checking of everyone costs 1 per unit plus 1 for interruption. No checks means keeping all at no fee. The reward B for correctly retiring a fault starts at 28. False retirement costs 16, keeping a fault costs 15 and keeping a sound unit scores zero. Use two models and supply rerunnable Python, branch tables and a scenario that defeats the recommendation. Maximise net points at every policy choice."
+      "替機械人賽會寫一篇雙語建模報告。使用 650 個計時器的模擬資料。有偏差的紅、綠數為 36、4，正常的紅、綠數為 24、586。初檢全體時每個計時器均須付檢查費 1 點和中斷費 1 點，不檢則免費保留全部。正確停用的收益 B 初值為 28，誤停扣 16，漏掉偏差扣 15，保留正常件得 0。用兩種模型核對並提供可重跑的 Python 程式、分支表及一項令建議失效的情境。每個決定都以淨分最高為目標。",
+      "Write a bilingual modelling report for a robot competition with 650 simulated timers. Red and green counts are 36 and 4 for faulty timers and 24 and 586 for sound ones. At the initial inspection each timer incurs 1 point for checking and 1 point for interruption. No checks means keeping all at no fee. The reward B for correctly retiring a fault starts at 28. False retirement costs 16, keeping a fault costs 15 and keeping a sound unit scores zero. Use two models and supply rerunnable Python, branch tables and a scenario that defeats the recommendation. Maximise net points at every policy choice."
     ],
     "hint": [
       "先鎖定同一張表和同一組權重，再比較初檢、複檢和不檢。",

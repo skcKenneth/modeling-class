@@ -156,7 +156,7 @@
     "code": "x = [2, 3, 6]\nmass = [8, 15, 23]\nA = sum(v*v for v in x)\nB = sum(v*w for v, w in zip(x, mass))\nif A == 0:\n    raise ValueError(\"No variation from zero\")\nfit = B / A\nprint(\"coefficient\", fit)\nfor level in [fit - 1, fit - 0.5, fit, fit + 0.5, fit + 1]:\n    loss = sum((w-level*v)**2 for v, w in zip(x, mass))\n    print(\"xy\", round(level, 4), round(loss, 4))",
     "lab": [
       "模擬體積指標的單位為立方厘米，重量為克。橫軸為係數，縱軸為訓練平方和（平方克）。先預測最低點，再改最後一筆重量。若把輸入全改為零，應有甚麼訊息？",
-      "Simulated proxies are in cubic centimetres and mass in grams. Plot coefficient against training squared error in square grams. Predict the minimum and then change the final mass. What message should appear for all-zero inputs?"
+      "Simulated proxies are in cubic centimetres and mass in grams. Plot training squared error (square grams) against the coefficient. Predict the minimum and then change the final mass. What message should appear for all-zero inputs?"
     ],
     "check": [
       "把第 12 章個人計劃加上求解、手算核對、預留情境與一項反轉條件。記錄模型與輸入版本，另寫哪項結論仍然缺乏獨立證據。",
@@ -208,8 +208,8 @@
     "concepts": [
       {
         "name": [
-          "讓圖表能單獨讀懂",
-          "Make a figure stand alone"
+          "另繪一張能單獨讀懂的圖",
+          "Draw a new, self-contained figure"
         ],
         "example": [
           "三個模擬時段的預測殘差為 (−3,2,−1) 公斤。圖 1 以時段為橫軸，殘差為縱軸，畫水平零線。圖說可寫「模擬到貨量的逐段殘差（實測減預測，公斤）。首段高估最多，幅度 3 公斤。」",

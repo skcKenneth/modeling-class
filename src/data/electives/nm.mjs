@@ -41,7 +41,7 @@ $b$ 是比例。¦$b$ is dimensionless.
 不要用已格式化的誤差做比較。¦Compare before formatting the error.
 `, `
 p = 2
-# 小數位 / decimal places (0–8)
+# 小數位（0 至 8 的整數） / decimal places (0–8)
 d = int(p)
 assert 0 <= d <= 8
 for r in [0, 0.004, 0.016, 2.348, 20.038]:
@@ -128,7 +128,7 @@ $n+1$ 個不同節點決定哪一類多項式？¦What polynomial is determined 
 留意全域多項式的最大誤差。¦Watch the maximum error of the global polynomial.
 `, `
 p = 8
-# 分段數 / intervals (3–18)
+# 分段數（3 至 18 的整數） / intervals (3–18)
 import numpy as np
 n = int(p)
 assert 3 <= n <= 18

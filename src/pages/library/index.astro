@@ -20,6 +20,9 @@ import {collections,legacy,names,url} from '../../lib/course.mjs'
 <StudyLibrary/>
 <WorkshopIndex/>
 <h2 id="original">原有講座及補充<small lang="en">Lecture series and supplements</small></h2>
+<p>討論版保留原來頁序，加入 245 條分節問題，方便課前預測和小組討論。各課另附原版。<small lang="en">The study edition keeps the original page order and adds 245 questions for prediction and discussion. Each lesson also links to the original files.</small></p>
+<div class="actions"><a href={url('study-slides/study-slides-en.pdf')}>英文討論版合冊 · Study slides · 1,368 pp. ↓</a></div>
+<p>查閱補充第 3、5、8 講時，請先用課節頁的修訂講義，核對漸近線、導數圖解和抽樣條件。<small lang="en">Start with the revised notes on the lesson pages for Supplements 3, 5 and 8. They cover asymptotes, derivative diagrams and sampling assumptions.</small></p>
 {['lecture','supplementary','writing'].map(k=><section><h2>{names[k][0]} <small>{names[k][1]}</small></h2><List items={collections[k]}/></section>)}
 <section id="archive"><h2>原有教材與工坊 <small>Original resources & workshops</small></h2>
 <div class="archive">{legacy.map(s=><div><a href={url(s.zhPath)}>{s.zh} ↗</a><a lang="en" href={url(s.enPath)}>{s.en} ↗</a></div>)}</div></section>

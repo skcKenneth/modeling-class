@@ -173,8 +173,8 @@
     "unit": "5.1",
     "type": "comprehensive",
     "prompt": [
-      "博物館要標示合成模型鳥的質量。新模型組甲的支柱圍長為 50、100、150、200 mm，質量為 25、200、675、1600 g。假設相似、同密度，改用 cm 推導甲組的立方模型。另一組乙已有公式 M=0.28c³，c 用 cm，M 用 g。目標模型的圍長為 180 mm，讀數最多相差 2 mm。兩式各給甚麼質量及區間？同系列另一件保留樣本圍長 120 mm，質量 458 g，另有量度誤差上限 5 g。用它作決定，再討論若該樣本其實屬於其他系列會怎樣。以附圖表和程式的短論文提出建議。所有數據均為課堂設定。",
-      "A museum wants a mass label for a model bird. In set A support girths of 50, 100, 150 and 200 mm correspond to masses 25, 200, 675 and 1600 g. Under similarity and constant density derive a cubic model for A using cm. Set B uses M=0.28c³ with c in cm and M in g. The target girth reads 180 mm with error bounded by 2 mm. Give both mass estimates and intervals. A separate check from the target family has girth 120 mm and mass 458 g with mass error at most 5 g. Use it to decide. What if the check came from another family? Write a recommendation as a short paper with a plot, table and code. All data are constructed."
+      "博物館要標示合成模型鳥的質量。新模型組甲的支柱圍長為 50、100、150、200 mm，質量為 25、200、675、1600 g。假設相似、同密度，改用 cm 推導甲組的立方模型。另一組乙已有公式 M=0.28c³，c 用 cm，M 用 g。目標模型的圍長為 180 mm，讀數最多相差 2 mm。兩式各給甚麼質量及區間？同系列另一件保留樣本的圍長為 120 mm，視為準確。量得質量 458 g，質量誤差最多 5 g。判斷哪個模型與量測區間相容，也可判定兩者均不相容。若該樣本其實屬於其他系列，結論會怎樣改變？以附圖表和程式的短論文提出建議。所有數據均為課堂設定。",
+      "A museum wants a mass label for a model bird. In set A support girths of 50, 100, 150 and 200 mm correspond to masses 25, 200, 675 and 1600 g. Under similarity and constant density derive a cubic model for A using cm. Set B uses M=0.28c³ with c in cm and M in g. The target girth reads 180 mm with error bounded by 2 mm. Give both mass estimates and intervals. A separate check from the target family has a girth of 120 mm, taken as exact. Its measured mass is 458 g with an error of at most 5 g. Decide which models are compatible with this mass interval. Both may fail. What if the check came from another family? Write a recommendation as a short paper with a plot, table and code. All data are constructed."
     ],
     "hint": [
       "先把全部圍長寫成同一單位。分開圍長的讀數誤差與選錯模型的影響。",

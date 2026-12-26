@@ -9,6 +9,8 @@ MAP = json.loads((SOURCE/'foundation-map.json').read_text(encoding='utf-8-sig'))
 COLORS = json.loads((SOURCE/'colors.json').read_text(encoding='utf-8-sig'))
 URL = 'https://skckenneth.github.io/modeling-class/core/unit/'
 TEX = Path(__file__).with_name('typeset')
+COVERS = json.loads((TEX/'covers.json').read_text(encoding='utf8'))
+PREDICTIONS = json.loads((TEX/'predictions.json').read_text(encoding='utf8'))
 groups = dict(now=('即時練習','Try it'),later=('延後變式','Revisit'),repair=('補底練習','Extra support'),stretch=('挑戰','Stretch'))
 def escape(s):
     s=s.replace('’',"'").replace('“','"').replace('”','"').translate({0x2460+i:f'({i+1})' for i in range(20)})
@@ -56,7 +58,7 @@ def identity(l):
     main,sub,accent,light,paper=COLORS[i][2].split()
     return dict(UNIT=l['id'],CHAPTER=str(i+1),ZH=escape(l['title'][0]),EN=escape(l['title'][1]),MAIN=main,
                 TEXTTONE=legible(main,paper,4.6),SECOND=legible(accent,'FFFFFF',4.5),
-                LIGHT=paper,MUTED=sub,URL=URL+l['id']+'/',STAGE=str(MAP['chapters'][i]['stage']))
+                LIGHT=paper,MUTED=sub,URL=URL+l['id']+'/',STAGE=str(MAP['chapters'][i]['stage']),COVER=COVERS[str(i+1)])
 def split_pair(v):
     # Keep translations paired at legitimate sentence boundaries.
     if len(v[1])<=372 and len(v[0])<=166:
@@ -75,22 +77,59 @@ def figure(l):
     if f.exists():return f.read_text(encoding='utf-8')
     return r'\begin{tikzpicture}[font=\sffamily,align=center]'+'\n'+''.join(
         r'\node[fill=Paper,text=Ink,text width=36mm,minimum height=18mm] at ('+str(k*4.35)+',0) {\\small '+escape(c['name'][0])+r'\\[-1pt]{\footnotesize '+escape(c['name'][1])+'}};\n' for k,c in enumerate(l['concepts']))+r'\end{tikzpicture}'
+def typeset_prose(uid, source):
+    # Typeset paired quotations, but keep code quotes and data cells literal.
+    lines=source.splitlines(keepends=True)
+    for i,text in enumerate(lines):
+        if not text.startswith((r'\Topic',r'\Pair',r'\Hint',r'\Statement')) or 'CodeLine' in text:continue
+        if uid in ('2.2','6.4'):
+            text=re.sub(r'print\("(stock|x)", (stock|x)\)',r'\\mbox{\\texttt{print(\\char34{}\1\\char34{}, \2)}}',text)
+            text=text.replace('"old"',r'\texttt{\char34{}old\char34{}}')
+        if uid!='12.2':
+            text=re.sub(r'"([^"]+)"|“([^”]+)”',lambda m:chr(96)*2+(m[1] or m[2])+"''",text)
+        lines[i]=text
+    return ''.join(lines)
+
+def focus_equation(text):
+    """Emphasise an existing relation. Keep isolated cases in their original context."""
+    skip={"f''=0","a=-1/2","a=-1","k^3=p","2u=3v","u=s-y","a_s\\ge0","e^u=b","f_x=f_y=0"}
+    options=[expr for expr in re.findall(r'\$([^$]+)\$',text.split('}{',1)[0])
+             if 4<=len(expr)<78 and expr not in skip
+             and any(op in expr for op in ('=',r'\le',r'\ge',r'\min',r'\max',r'\frac'))]
+    return cmd('RuleOfThumb',max(options,key=len)) if options else ''
+
 def slides(l):
     frames=[]
-    def show(num,z,en,v,extra=''):
+    def show(num,z,en,v,steps=None):
+        role={'01':'PREDICT','02':'EXPLORE','03':'MODEL','04':'VERIFY','05':'WORKED SOLUTION',
+              '06':'PRACTICE','PY':'PYTHON','+':'EXTENSION','✓':'REFLECT'}[num]
+        shape={'01':'Ask','03':'Two','04':'Two'}.get(num,'Try')
+        if z=='需要提示時才翻頁':role,shape='HINT','PauseHere'
+        if z=='單元綜合題':role,shape='CHALLENGE','Two'
         parts=split_pair(v)
         for i,q in enumerate(parts):
             line=' ('+str(i+1)+'/'+str(len(parts))+')' if len(parts)>1 else ''
-            frames.append(cmd('Topic',num,escape(z),escape(en+line),pair(q)+ (extra if i==len(parts)-1 else '')))
+            body=pair(q)
+            macro=cmd('Walk',*steps).strip() if steps else '\\'+shape
+            lead=focus_equation(body) if num in ('03','04') else ''
+            frames.append(cmd('Topic',role,escape(z),escape(en+line),lead+body.replace(r'\Pair',macro,1)))
     show('01','引入','Make a prediction',l['lead'])
     show('02','探索','Try it before calculating',l['explore'])
-    frames.append(cmd('Topic','02','一起觀察','Look closely',r'\centering\resizebox{0.84\linewidth}{!}{'+figure(l)+'}'))
+    frames.append(cmd('Topic','OBSERVE','一起觀察','Look closely',r'\centering\resizebox{0.993\linewidth}{!}{'+figure(l)+'}'))
     for k,p in enumerate(l['theory']):show('03','建立模型','Develop the model  /  '+str(k+1),p)
     for k,p in enumerate(l['proof']):show('04','簡單證明與檢驗','Justify the reasoning  /  '+str(k+1),p)
     for k,c in enumerate(l['concepts'],1):
         label=f"{l['id']}-{k}"
-        frames.append(cmd('Topic','05',f'例題 {k}',f'Worked example {k}',cmd('Concept',*map(escape,c['name']))))
-        show('05',f'例題 {k}　推演',f'Worked example {k}',c['example'])
+        example=PREDICTIONS[label]
+        a,b=example['left']
+        x,y=example['right']
+        task=cmd('PredictTask',*map(escape,c['name']),*example['question'])
+        task+=cmd('Steps',a,'?',x,'?').strip()
+        frames.append(cmd('Topic','PREDICT',f'例題 {k}',f'Worked example {k}',task))
+        if label=='13.2-1':
+            show('05','例題 1　另繪新圖','Worked example 1 / Draw a new figure',c['example'],(a,b,x,y))
+        else:
+            show('05',f'例題 {k}　推演',f'Worked example {k}',c['example'],(a,b,x,y))
         show('06','即時練習',f'Try it  /  {label}-now',c['now']['prompt'])
         show('06','需要提示時才翻頁',f'Hint  /  {label}-now',c['now']['hint'])
     show('PY','先預測再執行','Predict, then run',l['lab'])
@@ -99,13 +138,13 @@ def slides(l):
     size=(len(lines)+blocks-1)//blocks
     for pos in range(0,len(lines),size):
         body=''.join(code_line(j,s,single_line=(l['id']=='13.3')) for j,s in enumerate(lines[pos:pos+size],pos))
-        frames.append(cmd('Topic','PY','實驗室',f'Python  /  L{pos+1}–{min(pos+size,len(lines))}',cmd('Program',body)))
+        frames.append(cmd('Topic','PYTHON','實驗室',f'Python  /  L{pos+1}–{min(pos+size,len(lines))}',cmd('Program',body)))
     for k,c in enumerate(l['concepts'],1):
         show('06','延後變式',f"Revisit  /  {l['id']}-{k}-later",c['later']['prompt'])
     show('06','單元綜合題',f"Unit challenge  /  {l['id']}-capstone",l['capstone']['prompt'])
     for p in l.get('extension',[]):show('+','延伸','Extension',p)
     show('✓','自我檢查','Check your reasoning',l['check'])
-    return ''.join(frames).replace('{✓}',r'{\(\checkmark\)}')
+    return typeset_prose(l['id'],'\n'.join(frames))
 def notes(l):
     # These notes have a separate, hand-authored mathematical development.
     # Shared examples and task IDs preserve the correspondence with the web reader.
@@ -185,7 +224,7 @@ def notes(l):
         for k,c in enumerate(l['concepts'],1):
             add(cmd('Hint',l['id']+'-'+str(k)+'-'+typ,*map(escape,c[typ]['hint'])))
     add(cmd('Hint',l['id']+'-capstone',*map(escape,l['capstone']['hint'])))
-    return ''.join(content)
+    return typeset_prose(l['id'],''.join(content))
 
 def compile_one(l,args):
     uid=l['id']
@@ -233,7 +272,7 @@ def compile_one(l,args):
         for label,(tex,pdf,count) in compiled.items():
             z.write(tex,tex.name)
             shutil.copyfile(pdf,target/pdf.name)
-        z.writestr('README.txt','使用 XeLaTeX 分別編譯兩份 .tex。建議使用 Microsoft JhengHei 或 Noto Sans CJK TC。兩個檔案已包含圖像程式。\\nCompile each standalone .tex with XeLaTeX and a Traditional Chinese font. No external graphics are needed.\\n'.replace('\\n','\n'))
+        z.writestr('README.txt','使用 XeLaTeX 分別編譯兩份 .tex，每份執行兩次以更新頁碼及封面。建議使用 Microsoft JhengHei 或 Noto Sans CJK TC。兩個檔案已包含圖像程式。\\nCompile each standalone .tex twice with XeLaTeX and a Traditional Chinese font. No external graphics are needed.\\n'.replace('\\n','\n'))
         z.writestr(uid+'.py',l['code'].strip()+'\n')
     key=hashlib.sha256(json.dumps(l,ensure_ascii=False,separators=(',',':')).encode()).hexdigest()
     files={f.name:hashlib.sha256(f.read_bytes()).hexdigest() for f in [archive,*[target/p[1].name for p in compiled.values()]]}

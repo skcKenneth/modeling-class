@@ -121,8 +121,8 @@
       "Separate variables and solve using integration by parts. $\\sec(2x)\\,dy+4x\\cos^2 y\\,dx=0$. Find equilibria and varying branches. How far can a branch through $x=0$ extend? Give the domain and verify by substitution."
     ],
     "hint": [
-      "先辨認割線無定義的位置。分部時對 $x$ 求導。",
-      "Locate the poles of secant first. Differentiate the factor $x$ in integration by parts."
+      "先找正割函數 $\\sec(2x)$ 無定義的位置。分部積分時對因子 $x$ 求導。",
+      "First locate the points where the secant function $\\sec(2x)$ is undefined. Differentiate the factor $x$ in integration by parts."
     ]
   },
   {
@@ -177,8 +177,8 @@
       "Separate variables and solve using integration by parts. $y'=e^{-y}\\ln(4/x)$. At $x=1$ the reading is 0. Obtain the family, predict the highest point and locate the actual interval on the positive axis. Give the domain and verify by substitution."
     ],
     "hint": [
-      "把對數視作乘以 1，分部時求對數的導數。",
-      "View the logarithm as multiplied by 1 and differentiate it in the product rule."
+      "把 $\\ln(4/x)$ 寫成它與 1 的乘積，分部積分時對對數求導。",
+      "Write $\\ln(4/x)$ as a product with 1. In integration by parts, differentiate the logarithm."
     ]
   },
   {
@@ -275,8 +275,8 @@
       "Separate variables and solve using partial fractions. $y'=\\frac{(y+2)^2}{x^2+x-6}$. A student integrates the left side to a logarithm. Diagnose the mistake and state the restrictions on the family. Give the domain and verify by substitution."
     ],
     "hint": [
-      "區分一次倒數與二次倒數。右側有兩個不同根。",
-      "Distinguish reciprocal and reciprocal square. The right side has distinct roots."
+      "區分一次倒數與二次倒數。分離後，右側分母 $x^2+x-6$ 有兩個不同的根。",
+      "Distinguish a reciprocal from a reciprocal square. After separation the denominator $x^2+x-6$ on the right has two distinct roots."
     ]
   },
   {
@@ -303,8 +303,8 @@
       "Separate variables and solve using partial fractions. $e^{2x}\\,dy+2(y^3-y^2)\\,dx=0$. List the equilibria. Can a start with $0<y<1$ reach an equilibrium in finite time? Give the domain and verify by substitution."
     ],
     "hint": [
-      "先分解 $y^2(y-1)$，每個分式的分子都是常數。",
-      "Factor $y^2(y-1)$ first. Each numerator is constant."
+      "先保留平衡解。分離變量後，對 $1/[y^2(y-1)]$ 作部分分式分解，注意重因子。",
+      "Keep the equilibria first. After separating variables, expand $1/[y^2(y-1)]$ in partial fractions, remembering the repeated factor."
     ]
   },
   {
@@ -327,8 +327,8 @@
     "unit": "10.3",
     "type": "practice",
     "prompt": [
-      "分離變量，用部分分式求解。 $(4x-x^2)\\,dy+4e^{-y}\\,dx=0$。先求通解，在 $0<x<4$ 考察曲線，再以 $y(2)=0$ 判斷哪裏先失去實數值。交代定義域並代回驗算。",
-      "Separate variables and solve using partial fractions. $(4x-x^2)\\,dy+4e^{-y}\\,dx=0$. Find the family and study it for $0<x<4$. With $y(2)=0$ find where the real branch first fails as $x$ increases. Give the domain and verify by substitution."
+      "分離變量，用部分分式求解。 $(4x-x^2)\\,dy+4e^{-y}\\,dx=0$。先求通解，在 $0<x<4$ 考察曲線，再以 $y(2)=0$ 為起點，判斷 $x$ 增加時解在哪裏首次失去實數值。交代定義域並代回驗算。",
+      "Separate variables and solve using partial fractions. $(4x-x^2)\\,dy+4e^{-y}\\,dx=0$. Find the family and study it for $0<x<4$. Starting from $y(2)=0$, find the first point where the real branch fails as $x$ increases. Give the domain and verify by substitution."
     ],
     "hint": [
       "先解出正量 $e^y$。留意 $4-x$ 的導數為負。",
@@ -383,8 +383,8 @@
     "unit": "10.3",
     "type": "practice",
     "prompt": [
-      "選擇方法分離變量並求解。 $y e^x\\,dy-(2e^{-y}+e^{2x-y})\\,dx=0$。求一個隱式量，找出在同一個 $x$ 可取兩個合法高度的條件。交代定義域並代回驗算。",
-      "Choose a method to separate variables and solve. $y e^x\\,dy-(2e^{-y}+e^{2x-y})\\,dx=0$. Obtain an implicit relation. Find when two valid heights are possible at the same $x$ for a fixed constant. Give the domain and verify by substitution."
+      "選擇方法分離變量並求解。 $y e^x\\,dy-(2e^{-y}+e^{2x-y})\\,dx=0$。求一個隱式關係。固定積分常數後，找出同一個 $x$ 可取兩個合法高度的條件。交代定義域並代回驗算。",
+      "Choose a method to separate variables and solve. $y e^x\\,dy-(2e^{-y}+e^{2x-y})\\,dx=0$. Obtain an implicit relation. With the integration constant fixed, when are two valid heights possible at the same $x$? Give the domain and verify by substitution."
     ],
     "hint": [
       "先乘 $e^{y-x}$。留意左側原函數的最小值和兩端極限。",

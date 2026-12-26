@@ -191,8 +191,8 @@
       "Before redemption, formulate and solve the two rate equations. Check initial and limiting values. Explain why a rising individual value need not raise total value."
     ],
     "hint": [
-      "以每枚分值的立方根代表圖章邊長，研究它的變化。",
-      "Use the cube root of individual value as a stamp side length and study its change."
+      "令新變量 u 為每枚分值的立方根，研究 u 隨時間的變化。",
+      "Let u be the cube root of the value of one stamp. Study how u changes with time."
     ]
   },
   {
@@ -233,7 +233,7 @@
       "Measure angles from OA. Prove the possible joining points lie on one circle. Use radial and tangential speeds to derive the polar equation, draw one path and justify completion in finite time."
     ],
     "hint": [
-      "到達 P 的時間同時決定了 OP 和 AP。畫一個極小的直角三角形，把弧長分成兩個方向。",
+      "到達 P 的時間同時決定了 OP 和 AP。畫一個極小的直角三角形，把位移分解為徑向和切向分量。",
       "The same arrival time sets OP and AP. Sketch a small right triangle to resolve the displacement into two components."
     ]
   },

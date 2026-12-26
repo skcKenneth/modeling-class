@@ -88,7 +88,7 @@
         "stretch": {
           "prompt": [
             "以連號車證 31 至 36 測試起號未知時的估計。均勻抽三張不放回。比較張數估計 $R+1$ 與 $2R-1$，$R$ 是樣本最大減最小。列舉所有組合求平均估計及 MAE。全號加 100 會怎樣？",
-            "Test estimators for an unknown starting ID on six passes 31 to 36. Draw three uniformly without replacement. For range $R$, compare $R+1$ and $2R-1$. Enumerate all triples for mean estimates and MAEs. What if every ID rises by 100?"
+            "Estimate the total number of consecutive passes when the starting ID is unknown. Test on IDs 31 to 36. Draw three uniformly without replacement. For range $R$, compare $R+1$ and $2R-1$. Enumerate all triples for mean estimates and MAEs. What if every ID rises by 100?"
           ],
           "hint": [
             "固定首尾號碼，數可選的中間號碼。第二式在兩端各補一個平均內部空隙。",

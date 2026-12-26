@@ -11,7 +11,7 @@ function page(z,e,step,body){
  pages.push('<section><header>數學建模　／　TEAM WORKSHOP　　 <a href="'+site+'#'+step+'">站內工具 · Open the activity ↗</a></header><main><h1>'+z+'<small lang="en">'+e+'</small></h1>'+body+'</main><footer>三人一隊　／　保留原稿　·　Keep your first draft<span>0'+num+' / 08</span></footer></section>')
 }
 page('先分開做，一人一張','One proposal each','ideas',
-p('影印本頁三份。各人先用同一份題目，獨自寫好才交換。可用自己的題目或以下練習。最後一頁有對照。','Make three copies. Each person starts from the same brief and writes alone before sharing. Use your own problem or the exercise below. Checks are on the last page.')+
+p('影印本頁三份。各人先用同一份題目，獨自寫好才交換。可用自己的題目或以下練習。完成後才看原冊第 8 頁。','Make three copies. Each person starts from the same brief and writes alone before sharing. Use your own problem or the exercise below. Check page 8 of the full book after writing.')+
 p('四人合唱團排練兩日。甲安排的預計出席人數是 4 和 0，乙是 2 和 2。指揮應怎樣選？','Four singers rehearse twice. Plan X has four singers on one day and none on the other. Plan Y has two each day. What should the conductor choose?')+
 q('代號 A、B 或 C，題名和版本','Alias A, B or C, title and brief version',1)+
 q('誰要作決定？成功是甚麼意思？','Who decides? What would count as success?')+

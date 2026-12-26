@@ -131,8 +131,8 @@
     "unit": "5.1",
     "type": "practice",
     "prompt": [
-      "戲劇社模擬一台升降展示架。升高量 $h$ 由負載質量 $m$、捲軸半徑 $R$、運行時間 $t$、平均輸入功率 $P$、彈簧常數 $k$ 及重力加速度 $g$ 決定，各量皆正。功率是每秒輸入的能量，彈簧常數是力除以長度。以 $m,R,t$ 為基準構造四個獨立無量綱群，說明為何足夠。以國際單位制讀數 $(h,m,R,t,P,k,g)=(0.08,0.5,0.2,0.4,1.25,15,10)$ 檢查，並提出一個能量限制。",
-      "The drama club simulates a lifting display stand. Its rise $h$ depends on payload mass $m$, spool radius $R$, run time $t$, mean input power $P$, spring stiffness $k$ and gravitational acceleration $g$. All quantities are positive. Power is energy per time and stiffness is force per length. Use $m,R,t$ as references to form four independent dimensionless groups and justify completeness. Check on the SI readings $(h,m,R,t,P,k,g)=(0.08,0.5,0.2,0.4,1.25,15,10)$ and propose an energy constraint."
+      "戲劇社模擬一台升降展示架。升高量 $h$ 由負載質量 $m$、捲軸半徑 $R$、運行時間 $t$、平均輸入功率 $P$、彈簧常數 $k$ 及重力加速度 $g$ 決定，各量皆正。功率是每秒輸入的能量，彈簧常數是力除以長度。以 $m,R,t$ 為基準構造四個獨立無量綱群，說明為何足夠。以國際單位制讀數 $(h,m,R,t,P,k,g)=(0.08,0.5,0.2,0.4,1.25,15,10)$ 檢查，並提出一個能量限制。說明彈簧的初始狀態、伸長量與升高量的關係，以及有沒有其他能量來源。",
+      "The drama club simulates a lifting display stand. Its rise $h$ depends on payload mass $m$, spool radius $R$, run time $t$, mean input power $P$, spring stiffness $k$ and gravitational acceleration $g$. All quantities are positive. Power is energy per time and stiffness is force per length. Use $m,R,t$ as references to form four independent dimensionless groups and justify completeness. Check on the SI readings $(h,m,R,t,P,k,g)=(0.08,0.5,0.2,0.4,1.25,15,10)$ and propose an energy constraint. State the initial spring condition, how extension relates to rise and whether any other source supplies energy."
     ],
     "hint": [
       "把其他每個物理量除以同量綱的基準組合，並盡量把輸出獨立放在一群。",

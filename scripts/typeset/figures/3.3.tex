@@ -1,9 +1,9 @@
 \begin{tikzpicture}[x=1cm,y=.56cm,font=\small\sffamily,text=Ink]
-\draw[->,Rule](-.5,0)--(10.4,0)node[right]{日 / Day};
-\draw[->,Rule](0,-2.6)--(0,3)node[left]{\(e_i\)};
-\foreach \x/\v in {1/-2,2/2,3/-1,4/1}{
+\draw[->,Ink,semithick](0,0)--(10.4,0)node[right]{日 / Day};
+\draw[->,Ink,semithick](0,-2.6)--(0,3.25)node[right]{殘差 \(e_i\)（本）/ Residual (books)};
+\node[anchor=east] at (0,0){0};\node[anchor=east] at (10.25,3.25){圖 1 / Figure 1};\foreach \x/\v in {1/-2,2/2,3/-1,4/1}{
 \draw[very thick,Tone](2.3*\x,0)--(2.3*\x,\v);
 \fill[Accent](2.3*\x,\v)circle (1.6mm);
 \node[anchor=west] at (2.3*\x+.15,\v){\v};
-\node at (2.3*\x,-2.9){\x};}
+\node at (2.3*\x,-3.15){\x};}
 \end{tikzpicture}

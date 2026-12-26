@@ -191,7 +191,7 @@
       "Start at $(45,30)$. Work out round one by hand, plot and mark the values at round 50."
     ],
     "hint": [
-      "用第一輪系數的正負判斷兩量初期方向。",
+      "用第一輪相對增幅的正負判斷兩量初期方向。",
       "Use the signs of the first fractional changes to anticipate directions."
     ]
   },

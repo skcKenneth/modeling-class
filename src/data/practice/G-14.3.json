@@ -23,8 +23,8 @@
       "Infer the units of $k$ from force. Use $r,g,m$ to remove units and express $T$ as a time scale times an unknown function. Explain how the initial angle enters and count the independent dimensionless groups."
     ],
     "hint": [
-      "先假想阻力係數加倍，哪個用來描述幾何的量不應改變單位？",
-      "Imagine doubling the drag coefficient. Which geometric quantity should keep its units?"
+      "把力的單位除以速率平方的單位。再找一個由擺長和質量組成的量，消去阻力係數餘下的單位。",
+      "Divide the units of force by those of speed squared. Which combination of length and mass cancels the remaining units of the drag coefficient?"
     ]
   },
   {
@@ -33,12 +33,12 @@
     "unit": "10.5",
     "type": "open",
     "prompt": [
-      "固定 $k=0.024$。以 $r=0.25,1,2.25$ 米和首個質量 $0.05$ 公斤設計一組相似試驗，再只改中間一組的質量至 $0.05$ 公斤。四次模擬的首圈時間依次為 $1.00,1.99,2.99,2.05$ 秒，每個讀數誤差最多 $0.01$ 秒。比較忽略阻力和保留阻力兩種預測。下一次應改甚麼？",
-      "Fix $k=0.024$. Design a matched set at lengths $r=0.25,1,2.25$ metres starting with mass $0.05$ kg. Repeat the middle length with just its mass changed to $0.05$ kg. Synthetic first returns are $1.00,1.99,2.99,2.05$ seconds with absolute errors at most $0.01$ seconds. Compare predictions with and without drag. What would you vary next?"
+      "固定 $k=0.024$。以 $r=0.25,1,2.25$ 米和首個質量 $0.05$ 公斤設計一組相似試驗，再只改中間一組的質量至 $0.05$ 公斤。四次模擬的首圈時間依次為 $1.00,1.99,2.99,2.05$ 秒，每個讀數誤差最多 $0.01$ 秒。這些合成讀數用來檢驗模型，未假定由任何候選方程產生。分別說明忽略阻力和保留阻力時，相似性在哪幾次試驗能預測周期比。能否只靠這些比值確認阻力定律？下一次應改甚麼？",
+      "Fix $k=0.024$. Design a matched set at lengths $r=0.25,1,2.25$ metres starting with mass $0.05$ kg. Repeat the middle length with just its mass changed to $0.05$ kg. Synthetic first returns are $1.00,1.99,2.99,2.05$ seconds with absolute errors at most $0.01$ seconds. Treat the synthetic readings as tests, without assuming either equation generated them. With and without drag, identify which period ratios similarity predicts. Can these ratios alone establish the drag law? What would you vary next?"
     ],
     "hint": [
-      "同一真值能否落在數個測量區間內？",
-      "Could one true value lie inside several measurement intervals?"
+      "先把周期及其誤差除以同一時間尺度，再檢查區間有沒有交集。若無量綱輸入改變，還能沿用同一個函數值嗎？",
+      "Scale each period and its uncertainty by the same time scale. Check for overlapping intervals. If a dimensionless input changes, can you assume the function value is unchanged?"
     ]
   },
   {

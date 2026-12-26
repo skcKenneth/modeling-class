@@ -233,8 +233,8 @@
       "Solve $y'+6x^2y=12x^2$ with $y(0)=-1$. Does the zero initial slope mean the reading will stay fixed? Give the standard form interval containing the start, check the initial value and substitute into the equation."
     ],
     "hint": [
-      "將右邊看成積分因子導數的倍數，勿除以 $x^2$。",
-      "After weighting, look for a multiple of the derivative of the factor. Avoid dividing by $x^2$."
+      "先將方程兩邊乘以積分因子，再將新的右側與積分因子的導數比較。勿除以 $x^2$。",
+      "Multiply both sides by the integrating factor first. Compare the new right side with the derivative of that factor. Avoid dividing by $x^2$."
     ]
   },
   {

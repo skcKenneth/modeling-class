@@ -465,7 +465,7 @@
         },
         "repair": {
           "prompt": [
-            "兩位同學各值三節，其中一位第二節休息，另一位第三節休息。列每節當值人數。若需求為 (2,2,1)，哪節不足？",
+            "兩位同學共同覆蓋三節，其中一位第二節休息，另一位第三節休息。列每節當值人數。若需求為 (2,2,1)，哪節不足？",
             "Two students cover three periods, one resting in period two and the other in period three. List active counts. Where does demand (2,2,1) fail?"
           ],
           "hint": [

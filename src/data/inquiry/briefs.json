@@ -60,8 +60,8 @@
         "The course extract uses six US stations in NOAA GHCN-Daily 3.35-upd-2026122118 for 2002–2006, retrieved 2026-12-23. Rows are ordered by station and month. Read site,month,days,values with space-separated daily readings in the last field."
       ],
       [
-        "PRCP 原值除以十，單位為毫米，包含固態降水的水當量。NA 表示不能使用，微量保留原報的 0。課程排除品質旗標、來源空白或 S 或 2、多日累計及其他量度旗標，只保留非負值，微量須報 0。",
-        "PRCP is divided by ten into millimetres including water equivalent of frozen precipitation. NA is unusable. Retain traces reported as 0. The course excludes quality flags, missing sources, S or 2 sources, multiday totals and other measurement flags. Require nonnegative values and zero for traces."
+        "CSV 已把 PRCP 原值除以十，單位為毫米，包含固態降水的水當量。勿再除十。NA 表示不能使用，微量保留原報的 0。課程排除品質旗標、來源空白或 S 或 2、多日累計及其他量度旗標，只保留非負值，微量須報 0。",
+        "The CSV already gives PRCP in millimetres, including the water equivalent of frozen precipitation. The raw values were divided by ten. Use the CSV values directly. NA is unusable. Retain traces reported as 0. The course excludes quality flags, missing sources, S or 2 sources, multiday totals and other measurement flags. Require nonnegative values and zero for traces."
       ],
       [
         "選「載入觀測」後，OBS 是整個 CSV 的文字。先印出標題及第一行，核對月份和日數，再逐行讀取。保留原檔。預期站號為 USW000 加上 12839、12960、14739、14922、23183、24233 其中之一，月份格式為 YYYY-MM。不要將同站同月的重疊視窗當獨立樣本。",

@@ -348,8 +348,8 @@
       "The draft claims experimental work on the basis of reading a table. The revision credits the authors, names the table and separates sources."
     ],
     "task": [
-      "用上述表 3 數字寫一列英文比較紀錄，算出兩者相差多少個百分點，補上一項不能推出的結論。再用相同欄位記錄自己的代表文獻。",
-      "Use the Table 3 values above to write a comparison row. Give the gap in percentage points and one unsupported inference. Repeat with a study from your project."
+      "Bravata 等（2020）表 3 中，單張影像估重與九張預測取平均的測試 MAPE 分別為 28.6% 和 26.9%。用英文列比較行，算百分點差，寫一項不能推出的結論。再用相同欄位記錄自己的代表文獻。",
+      "Bravata et al. (2020, Table 3) report test MAPE of 28.6% for weight from one image and 26.9% for an average of nine predictions. Tabulate the comparison, give the gap in percentage points and name one unsupported inference. Repeat for a study in your project."
     ],
     "hint": [
       "列出目標、測試集、方法、指標、原文數值和自行計算的差。",
@@ -789,7 +789,7 @@
       "差值的正負如何連到「誤差較低」？保留原表出處。",
       "How does the sign identify the lower error? Cite the table."
     ],
-    "model": "DLinear had lower MAE on Electricity, whereas Repeat had lower MAE on Exchange at 96 steps (Zeng et al., 2023, Table 2). We calculated these differences from the published values.",
+    "model": "At 96 steps, DLinear minus Repeat MAE was −0.709 on Electricity and +0.007 on Exchange. DLinear had lower MAE on Electricity, whereas Repeat had lower MAE on Exchange. We calculated both differences from Zeng et al. (2023, Table 2).",
     "checks": [
       [
         "取對了 MAE 欄嗎？",
@@ -1210,7 +1210,7 @@
       "Use “may reflect” for a possible explanation and “further tests are needed” for the next check. Report observed numbers directly."
     ],
     "before": "Our model will save energy in every school.",
-    "after": "Method B had lower mean error on four simulated days. Its effect on actual energy use remains unknown.",
+    "after": "Method B had lower mean absolute error on four simulated days. Its effect on actual energy use remains unknown.",
     "why": [
       "預測誤差和節省用電是不同結果。修訂句保留已核對的數據，沒有作出未量度的承諾。",
       "Forecast error and energy savings are different outcomes. The revision keeps the verified finding and avoids promising an unmeasured benefit."

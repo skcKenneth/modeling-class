@@ -707,8 +707,8 @@
         "A Pareto improvement helps at least one participant while harming none. A higher sum alone need not suffice. Rule design should separate total physical time, private burden and charges transferred to an organiser."
       ],
       [
-        "若一條路已有 $n$ 人，每人花 $c(n)$ 分鐘，有人離開後其餘人會更快。新來者決策時應看加入後的時間。對同一策略配搭，檢查已在路上的人和想轉過來的人，兩個人數不同。",
-        "If a route serves $n$ people, each takes $c(n)$ minutes. One departure may speed up those remaining. A new entrant must consider the time after joining. Check incumbents and potential entrants at their respective counts."
+        "若一條路已有 $n$ 人，每人花 $c(n)$ 分鐘，若 $c(n)$ 隨人數嚴格遞增，有人離開後其餘人會更快。新來者決策時應看加入後的時間。對同一策略配搭，檢查已在路上的人和想轉過來的人，兩個人數不同。",
+        "If a route serves $n$ people, each takes $c(n)$ minutes. If $c(n)$ increases strictly with group size, one departure speeds up those remaining. A new entrant must consider the time after joining. Check incumbents and potential entrants at their respective counts."
       ],
       [
         "公平也可進入個人目標。若 $x_i$ 是自己的點數，$U_i=x_i-a\\sum_{j\\ne i}\\max(x_j-x_i,0)$ 會扣去落後他人的不滿，$a\\ge0$。需要先說明誰在乎哪一種差距。",

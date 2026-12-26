@@ -19,8 +19,8 @@
     "unit": "11.4",
     "type": "practice",
     "prompt": [
-      "校慶兩個攤位的代幣值依次為 12 和 6。尋寶隊只能選一攤拿代幣，守方只能封一攤。雙方同時暗選。若同攤就沒有轉帳，否則守方按所選代幣值付給尋寶隊。建構尋寶隊得分表，找出純解或最優混合、每輪平均轉帳及雙方可以保證的界。以 Python 核對。若守方先見到實際選擇才決定，答案有何變化？",
-      "Two fair booths offer tokens worth 12 and 6. The hunters choose one booth. The guard can close one. They choose secretly and simultaneously. If the booths coincide nothing changes hands. Otherwise the guard pays the hunters the selected token value. Build the hunters’ table, solve for pure or optimal mixed play, expected transfer and each side’s guarantee. Check in Python. What changes if the guard observes the actual choice before acting?"
+      "校慶兩個攤位的代幣值依次為 12 和 6。尋寶隊只能選一攤拿代幣，守方只能封一攤。雙方同時暗選。若同攤就沒有轉帳，否則守方按尋寶隊所選攤位的代幣值付款給尋寶隊。建構尋寶隊得分表，找出純解或最優混合、每輪平均轉帳及雙方可以保證的界。以 Python 核對。若守方先見到實際選擇才決定，答案有何變化？",
+      "Two fair booths offer tokens worth 12 and 6. The hunters choose one booth. The guard can close one. They choose secretly and simultaneously. If the booths coincide nothing changes hands. Otherwise the guard pays the hunters the token value at the booth they chose to collect from. Build the hunters’ table, solve for pure or optimal mixed play, expected transfer and each side’s guarantee. Check in Python. What changes if the guard observes the actual choice before acting?"
     ],
     "hint": [
       "兩個概率屬於不同玩家。固定對方的純選擇，分別寫出兩條期望線。",

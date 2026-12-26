@@ -47,7 +47,7 @@
     "unit": "14.1",
     "type": "practice",
     "prompt": [
-      "兩盞訊號燈各每 20 秒閃一下。紅燈在時間 0、20、40 秒等閃亮，藍燈相對紅燈延後固定秒數，兩燈不同時。觀察者在一個週期內均勻隨機開始觀看，首先看見紅燈的概率為 65%。求藍燈的延後秒數及首分鐘內的閃燈時刻。若只在週期的首 10 秒內均勻開始觀看，概率如何改變？",
+      "兩盞訊號燈各每 20 秒閃一下。紅燈在時間 0、20、40 秒等閃亮，藍燈相對紅燈延後固定秒數，延後時間大於 0 秒且小於 20 秒。觀察者在一個週期內均勻隨機開始觀看，首先看見紅燈的概率為 65%。求藍燈的延後秒數及首分鐘內的閃燈時刻。若只在週期的首 10 秒內均勻開始觀看，概率如何改變？",
       "Two beacons each flash every 20 seconds. Red flashes at 0, 20, 40 seconds and so on. Blue follows each red flash after the same delay strictly between 0 and 20 seconds. With a uniformly random starting phase, the first flash seen is red with probability 65%. Find the blue delay and its flash times in the first minute. Recompute the probability if starts are uniform only over the first ten seconds of a cycle."
     ],
     "hint": [

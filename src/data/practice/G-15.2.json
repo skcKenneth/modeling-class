@@ -33,8 +33,8 @@
     "unit": "10.2",
     "type": "practice",
     "prompt": [
-      "求一對代回後兩數都不變的平衡時數。從指定起點出發，精確到達平衡嗎？比較兩位小數首次顯示相同的週次，和兩社各自距離平衡都不超過 $0.001$ 小時的首次週次。",
-      "Find a pair of equilibrium hours that leaves both entries unchanged. Does the given path reach it exactly? Compare the first displayed match at two decimal places with the first week when each club lies within $0.001$ hour of its own equilibrium."
+      "求一對代回後兩數都不變的平衡時數。從指定起點出發，精確到達平衡嗎？比較兩社的申請量四捨五入至兩位小數後首次各自與平衡值相符的週次，和兩社各自距離平衡都不超過 $0.001$ 小時的首次週次。",
+      "Find a pair of equilibrium hours that leaves both entries unchanged. Does the given path reach it exactly? Compare the first week when both entries, rounded to two decimal places, match their respective equilibrium values with the first week when each club lies within $0.001$ hour of its own equilibrium."
     ],
     "hint": [
       "先解兩條聯立方程，再把每個讀數減去對應平衡值。試把更新做兩次。",
@@ -89,8 +89,8 @@
     "unit": "10.2",
     "type": "comprehensive",
     "prompt": [
-      "圖書館把每月 $80$ 小時錄音間使用權分給十個社團。模擬時數由少至多為 $(1,3,4,4,6,8,9,11,14,20)$。館方可把 $t$ 個整小時由原來最多的社團轉到原來最少的社團，$0\\le t\\le5$。每次重新排序。 洛倫茲曲線以累積社團比例為橫軸、累積時數比例為縱軸，從原點起逐點直線相連。比較完整資料與每兩個相鄰名次合併後的曲線。用斜率解釋每組相對平均用量，按梯形面積 $S$ 計算堅尼指數 $G=1-2S$。用另一算法或幾何分解檢查差異。 要求 $G\\le0.30$ 且最低兩個名次合共至少佔 $8\\%$。找最少轉移量。若可能有一小時未轉成，仍由原社團保留，建議如何安排？交兩模型報告、圖、可重跑計算及課堂摘要，說明衡量公平的限制。",
-      "A library divides $80$ monthly recording booth hours among ten clubs. Simulated allocations in increasing order are $(1,3,4,4,6,8,9,11,14,20)$. The library can move $t$ whole hours from the original largest user to the original smallest, with $0\\le t\\le5$. Rank again after every transfer. The Lorenz curve joins cumulative club shares on the horizontal axis to cumulative hour shares on the vertical axis, starting at the origin. Compare individual data with adjacent pairs pooled into groups. Interpret segment slopes relative to average use. From trapezoid area $S$ compute the Gini index $G=1-2S$. Check discrepancies by another method or geometric decomposition. Require $G\\le0.30$ and at least $8\\%$ for the two lowest ranks combined. Find the smallest transfer. What if one scheduled hour could remain with the original holder? Submit a two-model paper with a graph, reproducible calculations and a class summary discussing the limits of this fairness test."
+      "圖書館把每月 $80$ 小時錄音間使用權分給十個社團。模擬時數由少至多為 $(1,3,4,4,6,8,9,11,14,20)$。館方可把 $t$ 個整小時由原來最多的社團轉到原來最少的社團，$0\\le t\\le5$。每次重新排序。 洛倫茲曲線以累積社團比例為橫軸、累積時數比例為縱軸，從原點起逐點直線相連。比較完整資料與每兩個相鄰名次合併後的曲線。用斜率解釋每組相對平均用量，按梯形面積 $S$ 計算堅尼指數 $G=1-2S$。用另一算法或幾何分解檢查差異。 要求 $G\\le0.30$ 且最低兩個名次合共至少佔 $8\\%$。分別用兩條曲線找最少轉移量，最後以十個社團的完整資料決定。若可能有一小時未轉成，仍由原社團保留，建議如何安排？交兩模型報告、圖、可重跑計算及課堂摘要，說明衡量公平的限制。",
+      "A library divides $80$ monthly recording booth hours among ten clubs. Simulated allocations in increasing order are $(1,3,4,4,6,8,9,11,14,20)$. The library can move $t$ whole hours from the original largest user to the original smallest, with $0\\le t\\le5$. Rank again after every transfer. The Lorenz curve joins cumulative club shares on the horizontal axis to cumulative hour shares on the vertical axis, starting at the origin. Compare individual data with adjacent pairs pooled into groups. Interpret segment slopes relative to average use. From trapezoid area $S$ compute the Gini index $G=1-2S$. Check discrepancies by another method or geometric decomposition. Require $G\\le0.30$ and at least $8\\%$ for the two lowest ranks combined. Find the smallest transfer under each curve. Base the final decision on the ten individual allocations. What if one scheduled hour could remain with the original holder? Submit a two-model paper with a graph, reproducible calculations and a class summary discussing the limits of this fairness test."
     ],
     "hint": [
       "試把一對相鄰的累積折線換成一段直線。中間那個點在直線上方還是下方？",

@@ -241,7 +241,7 @@
         "Give the first score weight p between 0 and 1 and the second weight 1 − p. The combined score is S = p × X + (1 − p) × Y. At p = 0 only Y counts. At p = 1 only X counts. The weight expresses a preference."
       ],
       [
-        "把括號乘開，得 S = Y + p × (X − Y)。記 m = X − Y。若兩方案 A、B 同分，把 p 項移到左邊，得 p × (mA − mB) = YB − YA。只有 mA ≠ mB 時才可在兩邊除以 mA − mB 即可求 p。",
+        "把括號乘開，得 S = Y + p × (X − Y)。記 m = X − Y。若兩方案 A、B 同分，把 p 項移到左邊，得 p × (mA − mB) = YB − YA。只有 mA ≠ mB 時，才可把兩邊同除以 mA − mB 求出 p。",
         "Expand to get S = Y + p × (X − Y). Write m = X − Y. For a tie between A and B, gather the terms containing p on the left to get p × (mA − mB) = YB − YA. Only if the slopes differ, divide by mA − mB to find p."
       ],
       [
@@ -314,12 +314,12 @@
       "Switches A and B control two lamps and one lamp respectively. Total 2 × A + B gives 0, 1, 2, 3 in row order. Checking A leaves {0,1} or {2,3}, both of width 1. Checking B leaves {0,2} or {1,3}, both of width 2. The two choices exhaust this problem."
     ],
     "practice": [
-      "訊號盒有三個開關 A、B、C。依 000、001、010、011、100、101、110、111 的次序，輸出為 0、1、2、3、2、4、5、5。查一個開關，列三種查法的兩支寬度、最大值和等權平均。預先訂同分取字母較前者。先選，再假設實際狀態為 101，核對選擇。",
-      "A signal box has switches A, B and C. For rows 000, 001, 010, 011, 100, 101, 110 and 111 the outputs are 0, 1, 2, 3, 2, 4, 5 and 5. For each possible query give both widths, their maximum and their equal-weight mean. Break ties alphabetically. Choose first, then evaluate the choice on state 101."
+      "訊號盒有三個開關 A、B、C。依 000、001、010、011、100、101、110、111 的次序，輸出為 0、1、2、3、2、4、5、5。查一個開關，列三種查法的兩支寬度、最大值和等權平均。預先訂同分取字母較前者。先遮住核對欄，寫下最壞損失最小的查法，再揭曉實際狀態。",
+      "A signal box has switches A, B and C. For rows 000, 001, 010, 011, 100, 101, 110 and 111 the outputs are 0, 1, 2, 3, 2, 4, 5 and 5. For each possible query give both widths, their maximum and their equal-weight mean. Break ties alphabetically. Cover the check below. Record the query with the smallest worst loss before revealing the state."
     ],
     "check": [
-      "每一種查法的兩支合起來要剛好覆蓋原表一次。分支寬度不能大於原寬度。另試把例子兩個開關改為各控制一盞燈，檢查兩種不同查法能否同分。",
-      "The branches of each query must cover the original table exactly once. No branch can have greater width than the original. In the worked example, try one lamp per switch and check whether distinct queries can tie."
+      "選好才看。假設實際狀態為 101，算出剩餘寬度。每種查法的兩支合計須覆蓋原表一次。分支寬度不能大於原寬度。另試把例子兩個開關改為各控制一盞燈，檢查兩種不同查法能否同分。",
+      "After choosing, use state 101 to find the remaining width. The two branches must cover each row once. No branch can have greater width than the original. In the worked example, try one lamp per switch and check whether distinct queries can tie."
     ],
     "frame": "Before observing […], we compared […] across all feasible replies. The worst remaining loss was […], while the observed loss was […].",
     "writing": [

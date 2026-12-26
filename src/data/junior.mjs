@@ -7,7 +7,7 @@ export const bridges = [
  example:['A 有 16 人借到，覆蓋率 16 ÷ 20 = 80%。若目標是讓更多人借到，就先比較人數。','A served 16 people, or 16 ÷ 20 = 80%. To reach more people, compare counts first.'],
  q:['B 的覆蓋率是多少？','What percentage did B serve?'],unit:'%',value:70,
  hint:['把 21 除以當日申請人數，再乘 100。','Divide 21 by the requests that day and multiply by 100.'],
- why:['B 借出較多，但 A 的比例較高。人數與比例可以給出相反排序。','B served more people but A had higher coverage. The rankings disagree.'],
+ why:['B 的覆蓋率為 21 ÷ 30 = 70%。B 借出較多，但 A 的覆蓋率較高。','B served 21 ÷ 30 = 70% of applicants. B served more people, but A had higher coverage.'],
  again:['B 仍借出 21 本，申請人改成 25 人。新的覆蓋率是多少？','B still lends 21 books but receives 25 requests. What is its new coverage?'],result:84,
  verify:['21 ÷ 25 = 84%。兩種目標都選 B。','21 ÷ 25 = 84%. Both objectives now favour B.'],
  extend:['若 A 覆蓋率仍是 80%，B 仍借出 21 本，B 最多有多少名申請人仍可在覆蓋率上勝出？','With A at 80% coverage and B serving 21, how many requests can B have and still beat A on coverage?'],
@@ -44,10 +44,10 @@ export const bridges = [
  q:['轉移後 A 的期望車數是多少？','What is the expected count at A?'],unit:'輛 · bikes',value:70,
  hint:['A 留下的車加 B 送來的車。','Add bikes staying at A and bikes arriving from B.'],
  why:['60 + 10 = 70，B 有 30。矩陣第一行 (0.75, 0.5) 正是 A 從兩站收到的比例。','60 + 10 = 70. B has 30. The first matrix row (0.75, 0.5) gives the shares ending at A.'],
- again:['由新的 70 和 30 再更新一次。A 的期望車數是多少？','Repeat with 70 and 30. What is the expected count at A?'],result:67.5,
+ again:['用上一題算出的兩站期望車數再更新一次。A 的期望車數是多少？','Use your expected counts at both stations for the next update. What is the new expected count at A?'],result:67.5,
  verify:['0.75 × 70 + 0.5 × 30 = 67.5。期望值是重複情境的平均，毋須立即取整。','0.75 × 70 + 0.5 × 30 = 67.5. This is an average over repeats. Do not round yet.'],
- extend:['怎樣分配才會令兩邊的期望車數不變？','Which split keeps both expected counts unchanged?'],
- reasoning:['雙向期望轉移量相等。0.25A = 0.5B，A 是 B 的兩倍。100 輛的平衡期望為 200/3、100/3。某一天的實際車數必為整數。','Equal expected flows mean 0.25A = 0.5B. Split 100 in a 2 to 1 ratio to obtain 200/3 and 100/3. Real counts on any day are integers.']},
+ extend:['哪一對期望車數在更新後不變？可用分數表示。100 輛實車可否剛好這樣分配？','Which expected counts stay unchanged after an update? Fractions are allowed. Can 100 actual bikes be split that way?'],
+ reasoning:['雙向期望轉移量相等。0.25A = 0.5B，A 是 B 的兩倍。100 輛的平衡期望為 200/3、100/3。實車數必為整數，100 輛不能剛好按此比例分配。','Equal expected flows mean 0.25A = 0.5B. Split 100 in a 2 to 1 ratio to obtain 200/3 and 100/3. Actual bike counts are whole numbers, so 100 bikes cannot be split exactly that way.']},
  {id:'area',units:['5.1','5.2','5.3','5.4','5.5'],title:['用面積檢驗近似值','Check an approximation'],
  scene:['正方形邊長 10 cm。把邊長增加 h cm，面積增量最多可接受 21 cm²。','A square has side 10 cm. Increase its side by h cm. The allowed area increase is at most 21 cm².'],
  rows:[['部分 · Region','面積 · Area'],['兩條長邊 · Two strips','2 × 10 × h'],['小角 · Corner','h × h']],
@@ -81,7 +81,7 @@ export const bridges = [
  hint:['兩方案都要用相同的速度權重。','Use the same speed weight for both plans.'],
  why:['6 × 0.7 + 8 × 0.3 = 6.6，所以 A 較高。','6 × 0.7 + 8 × 0.3 = 6.6. A ranks higher.'],
  again:['速度只佔 20% 時，B 比 A 高多少分？','With 20% for speed, by how many points does B beat A?'],result:1.8,
- verify:['B 得 7.6，A 得 5.8。更改權重可改變建議。','B scores 7.6 and A scores 5.8. The decision reverses.'],
+ verify:['B 比 A 高 7.6 − 5.8 = 1.8 分。改變權重後，建議由 A 轉為 B。','B beats A by 7.6 − 5.8 = 1.8 points. Changing the weights shifts the recommendation from A to B.'],
  extend:['速度佔多少，兩者剛好同分？若精度必須達 6 呢？','Which speed weight gives a tie? What if precision must reach 6?'],
  reasoning:['5 + 4p = 8 − 2p，p = 0.5。精度必須達 6 時，只剩 B。','5 + 4p = 8 − 2p gives p = 0.5. Only B meets the precision limit.']},
  {id:'rate',units:['10.1','10.2','10.4','12.3'],title:['把變化率變成下一個數','From a rate to the next value'],
@@ -94,8 +94,8 @@ export const bridges = [
  why:['35 ÷ 4 = 8.75 L/h。這是速率，並非半小時流出的體積。','35 ÷ 4 = 8.75 L/h. A rate is not the amount lost in half an hour.'],
  again:['兩個半小時步長完成後，估計餘量是多少？','What volume is left after both half-hour steps?'],result:30.625,unit2:'L',
  verify:['35 − 8.75 × 0.5 = 30.625 L。比較兩個估計要用相同終點。','35 − 8.75 × 0.5 = 30.625 L. Compare estimates at the same end time.'],
- extend:['兩個估計差 0.625 L，是否等於實際誤差？','The estimates differ by 0.625 L. Is this the actual error?'],
- reasoning:['不能這樣判定。還要用更細步長或已知解核對計算，另用實測水量檢查假設。','No. Check calculations with smaller steps or a known solution. Test assumptions separately with observations.']}
+ extend:['兩個估計相差多少升？這個差是否等於實際誤差？','How many litres apart are the two estimates? Is this difference the actual error?'],
+ reasoning:['兩個估計相差 30.625 − 30 = 0.625 L。這還不能確定實際誤差。要用更細步長或已知解核對計算，另用實測水量檢查假設。','The estimates differ by 30.625 − 30 = 0.625 L. This does not establish the actual error. Check calculations with smaller steps or a known solution. Test assumptions separately with observations.']}
 ]
 export const milestones=[
  ['1.1','辨認決策','Frame the decision','保留名牌題初稿，核對兩台、三台的產量，再試 16 份。','Keep your first name-tag attempt. Check both capacities, then try 16 tags.','core/unit/1.1/#task-1.1-1-now','share'],

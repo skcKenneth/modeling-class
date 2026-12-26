@@ -1,6 +1,6 @@
 // Run from the repository root with CHROMIUM_PATH set. Originals stay intact.
 import {readFileSync,writeFileSync,mkdirSync} from 'node:fs'
-import {PDFDocument,StandardFonts,rgb} from 'pdf-lib'
+import {PDFDocument,PDFName,PDFString,StandardFonts,rgb} from 'pdf-lib'
 import {chromium} from 'playwright-core'
 import assert from 'node:assert/strict'
 import {pocket,totalSheets,pathBooks} from '../src/data/study-path.mjs'
@@ -45,6 +45,12 @@ for(const b of pathBooks){
  assert.ok(b.pages.every(n=>b.pick.includes(n)))
  if(b.check)assert.equal(b.pick.length,parseInt(b.check)-1)
  for(const p of await extract.copyPages(src,b.pick.map(n=>n-1)))extract.addPage(p)
+ // Keep the printed page and its references intact. PDF readers can show both
+ // the position in this extract and the corresponding original page.
+ const nums=b.pick.flatMap((sourcePage,i)=>[
+  i,{P:PDFString.of((i+1)+'/'+b.pick.length+' - original p.'+sourcePage)}
+ ])
+ extract.catalog.set(PDFName.of('PageLabels'),extract.context.obj({Nums:nums}))
  writeFileSync('public/'+b.extract,await extract.save())
  const sheets=await book.copyPages(src,b.pages.map(n=>n-1))
  for(const [i,p] of sheets.entries()){

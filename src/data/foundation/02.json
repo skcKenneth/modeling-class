@@ -317,8 +317,8 @@
         ],
         "now": {
           "prompt": [
-            "每日有 6 份。把實驗室程式的需求依次改為 0、6、9，先預測會執行哪一條分支，再列實售與欠供。",
-            "There are 6 portions each day. Change demand in the lab to 0, 6 and 9. Predict the branch first, then report sales and unmet demand."
+            "先在實驗室設定 stock = 6，再將 demand 依次改為 0、6、9。先預測會執行哪一條分支，再列實售與欠供。",
+            "In the lab, set stock = 6, then try demand = 0, 6 and 9 in separate runs. Predict the branch first, then report sales and unmet demand."
           ],
           "hint": [
             "把等號恰好成立的一行獨立標示。",
