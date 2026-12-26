@@ -1,0 +1,15 @@
+.tw .singers,.tw .tc-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.6rem}
+.tw .singers div{display:flex;gap:.25rem;min-width:0}
+.tw .singers i{width:1.24rem;height:1.24rem;border:1px solid var(--lake);border-radius:50%}
+.tw .singers .present{background:var(--lake);box-shadow:inset 0 0 0 2px #fff}
+.tw .ct-grid>*{min-width:0}
+.tw :is(output,td,th,pre,textarea,.ct-result){overflow-wrap:anywhere}
+.tw pre{font:inherit;white-space:pre-wrap}
+.tw .ct-table{background:#fff}
+.tw #tc-cards td{white-space:pre-wrap;vertical-align:top;min-width:13rem}
+.tw .tc-warn{background:#f6eadf;border-left:4px solid #86431c;padding:.75rem 1rem}
+.tw #tc-scores summary{padding:.35rem 0}
+.tw .ct-table th{font-weight:600}
+.tw .ct-table tr:hover{background:#f4eee7}
+.tw h3{margin-top:1.5rem}
+.tw [hidden]{display:none!important}

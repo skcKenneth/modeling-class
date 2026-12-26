@@ -10,6 +10,10 @@ After regenerating the foundation review PDFs, run `python scripts/review-pages.
 
 ## 論文寫作 · Paper writing
 
+在[三人建模工作室](https://skckenneth.github.io/modeling-class/core/team/)各自寫一份提案，交換三個檔案，先議定主指標再做試算。下載[三人雙語實作冊](public/transfer/team-workbook.pdf)練習用第二種算法核對。最後一頁有參考答案。
+
+The team workshop compares three local proposal files. Its optional world clock activity uses browser time-zone rules. Scores describe time windows only. Run `node scripts/team-book.mjs` to regenerate the workbook and `node scripts/team-clock-check.mjs` to verify the exercises.
+
 [第一次獨立解題](https://skckenneth.github.io/modeling-class/core/contest/)附[雙語實作冊](public/transfer/contest-workbook.pdf)。先選一份未看過的題目，核對資料和假設，再到[圖文編輯器](https://skckenneth.github.io/modeling-class/writing/solo/competition/?case=other#wr-paper-editor)整理全文，經[交接練習](https://skckenneth.github.io/modeling-class/writing/solo/competition/?case=other#wr-team)追蹤每次修訂。
 
 The contest workshop uses simulated examples. Audit a fresh problem, compare forecasts and decisions, then export the illustrated manuscript and a separate check request. A self-check leaves human review pending. Run `node scripts/contest-book.mjs` to rebuild the workbook and `npm run test:contest` after the site build with Chromium available.
