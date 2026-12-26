@@ -152,5 +152,9 @@ $('range').onclick=()=>guard('bounds',out=>{
  const scores=['X','Y'].map(k=>attendance(v(k),v('size')))
  table(out,['方案 · Plan','1','2','3','人日 · Total','最低日 · Least'],scores.map((r,i)=>['XY'[i],...r.lo.map((x,j)=>x+'–'+r.hi[j]),r.low+'–'+r.high,r.minLo+'–'+r.minHi]))
  const [x,y]=scores
+ const state=r=>r.no.length?'未能符合 · Fails':r.pending.length?'仍待確認 · Unresolved':'肯定符合 · Confirmed'
+ out.append(el('strong','若每人至少有一天可參與 · If everyone needs at least one day'))
+ table(out,['方案 · Plan','是否符合 · Status','確定沒有的行號 · Zero rows','未確定的行號 · Pending rows'],scores.map((r,i)=>['XY'[i],state(r),r.no.join(', ')||'—',r.pending.join(', ')||'—']))
+ out.append(el('strong','只比較人日合計 · Comparing total person-days alone'))
  out.append(el('p',x.low>y.high?'X 較高 · X wins':y.low>x.high?'Y 較高 · Y wins':x.low===x.high&&y.low===y.high&&x.low===y.low?'同分 · Tie':'範圍相交，未能確定誰嚴格較高。 · Ranges overlap. No strict winner established.'))
 })

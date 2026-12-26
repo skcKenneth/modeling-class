@@ -104,11 +104,12 @@ export function sessions(rows,date,hosts,starts,begin,end){
 export function attendance(raw,expected){
  const lines=raw.trim().split(/\r?\n/).map(s=>s.replace(/[,， \t]/g,'')).filter(Boolean)
  if(!lines.length||lines.length>1000||lines.length!==Number(expected)||!/^[1-9]\d*$/.test(String(expected)))throw Error('每人一行，請核對人數 · Use one row per person and check the total')
- const lo=[0,0,0],hi=[0,0,0]
+ const lo=[0,0,0],hi=[0,0,0],no=[],pending=[]
  lines.forEach((line,i)=>{
   if(!/^[01?]{3}$/.test(line))throw Error('第 '+(i+1)+' 行填三格，未知填 ? · Row '+(i+1)+' needs three marks, 0 1 or ?')
+  if(!line.includes('1'))(line.includes('?')?pending:no).push(i+1)
   for(let d=0;d<3;d++){if(line[d]==='1')lo[d]++;if(line[d]!=='0')hi[d]++}
  })
  const sum=v=>v.reduce((s,n)=>s+n,0)
- return {lo,hi,low:sum(lo),high:sum(hi),minLo:Math.min(...lo),minHi:Math.min(...hi)}
+ return {lo,hi,low:sum(lo),high:sum(hi),minLo:Math.min(...lo),minHi:Math.min(...hi),no,pending}
 }

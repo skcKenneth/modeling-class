@@ -116,6 +116,9 @@ const inputs=[
   <div class="ct-grid">{['X','Y'].map(k=><label>{k}　每日一格 · One mark per day<textarea id={'tc-'+k} rows="5" maxlength="7500">{k==='X'?'11?\n?11\n010\n010':'110\n011\n101\n00?'}</textarea></label>)}</div>
   <button data-calc id="tc-range">比較上下限 · Compare ranges</button>
   <div class="ct-result" id="tc-bounds" role="status"></div>
+  <details><summary>總分贏了，人人都能參與嗎？ · A higher total, but does everyone qualify?</summary>
+   <p>兩人三日，X 填 111 和 00?，Y 填 100 和 010。X 至少三人日，仍不知道第二個人能否參與。Y 只有兩人日，但兩人都能參與。若條件是人人至少一天，就要追問 X 的第二人。若回覆為 000，X 肯定不符合。<small lang="en">Try X with 111 and 00? against Y with 100 and 010. X has at least three person-days, yet its second person is uncertain. Both people can take part in Y despite only two person-days. If everyone needs a day, ask the second person in X. An answer of 000 rules X out.</small></p>
+  </details>
  </section>
  <section class="ct-section" id="combine">
   <header><b>05</b><h2>三份初稿，一個決定<small lang="en">Three drafts, one decision</small></h2></header>
