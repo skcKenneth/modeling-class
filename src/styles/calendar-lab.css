@@ -1,0 +1,16 @@
+.cal .cal-strip{display:grid;grid-template-columns:repeat(7,1fr);text-align:center;gap:3px;margin:1.3rem 0}
+.cal-strip span{padding:.5rem 0;font:bold 1.35rem/1.5 Georgia,serif;background:#fff}
+.cal-strip span.work{background:#185450;color:white}
+.cal-strip span.ink{background:#76213d}
+.cal-strip small{display:block;color:inherit;font:normal .85rem/1.3 Arial}
+.cal .pairs td,.cal .pairs th{text-align:center}
+.cal .pairs button{background:white;color:#175854;border:1px solid #175854;width:100%;padding:.4rem}
+.cal .pairs button[aria-pressed=true]{background:#f6e6e4;color:#76213d;text-decoration:line-through 2px}
+.cal pre,.cal textarea{font:1rem/1.5 Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+.cal pre{padding:.9rem;background:#e6efec;color:#102f32}
+.cal .cal-number{max-width:15rem}
+.cal .ct-result{min-width:0;overflow-wrap:anywhere}
+.cal .ct-table :is(td,th){min-width:2rem;text-align:center}
+.cal #cal-risk .ct-table td{white-space:normal}
+.cal .ct-head>*{min-width:0}
+@media(max-width:520px){.cal .ct-fields{grid-template-columns:minmax(0,1fr)}.cal .ct-nav{grid-template-columns:repeat(2,minmax(0,1fr))}.cal .ct-table table{font-size:.86rem}.cal .ct-result:not(:empty){padding:.35rem .5rem}}

@@ -1,0 +1,102 @@
+---
+import Shell from '../../../components/Shell.astro'
+import {url} from '../../../lib/course.mjs'
+import '../../../styles/contest.css'
+import '../../../styles/calendar-lab.css'
+const jobs='A 2 T - 0\nB 1 T+P - 0\nC 1 T A+B 0'
+const days='T *\nP 2 4 6'
+const hand=`for a in range(1, 4):
+    for b in [2, 4, 6]:
+        if b > 4 or b in [a, a + 1]:
+            continue
+        print(a, b)`
+const nav=[['hand','紙上試排','By hand'],['lab','核對原表','Baseline'],['repair','收到消息','Repair'],['risk','找遺漏','Compare'],['write','交給隊友','Report']]
+---
+<Shell title="排程實驗室 · Calendar lab">
+<div class="ct cal">
+ <div class="crumb"><a href={url('core/team/')}>← 三人工作室 · Team workshop</a><span>9.3　/　9.5</span></div>
+ <div class="ct-head">
+  <div><h1>同一天停工，<br/>為何有時不遲交？<small lang="en">When does a day off cost a deadline?</small></h1>
+  <p>學生會印製展板。全組 T 製作底板 A 要連續兩天，印圖 B 要一天，另需印機 P。兩件做好，下一天起可用一天裝嵌 C。每件工作都要全組到齊。<small lang="en">Team T needs two consecutive days for board A and one day with printer P for graphic B. Assembly C takes one day after both jobs. Every job needs the whole team.</small></p>
+  <a href="#hand">先拿紙試排 · Try on paper →</a>　<a href={url('transfer/calendar-workbook.pdf')}>雙語練習冊 · Workbook ↓</a></div>
+  <div class="ct-question"><b>最早哪一天可交？ · Earliest finish?</b>
+  <p>全組七天都在。印機只在第 2、4、6 天可用。下面是一張可行表。<small lang="en">The team is free all week. The printer is available on days 2, 4 and 6. Here is one plan.</small></p>
+  <div class="cal-strip">{['A','A','·','B','C','·','·'].map((v,i)=><span class:list={{ink:v==='B',work:v!=='·'}}><small>D{i+1}</small>{v}</span>)}</div>
+  <p>第 4 天印機停用。第一天就知道，跟第三天早上才知道，結果會一樣嗎？<small lang="en">The printer fails on D4. What changes if you hear on D1 or on the morning of D3?</small></p></div>
+ </div>
+ <nav class="ct-nav" aria-label="實驗步驟 · Steps">{nav.map(([id,z,e],i)=><a href={'#'+id}><span>0{i+1}</span>{z}<small lang="en">{e}</small></a>)}</nav>
+ <section id="hand" class="ct-section"><header><b>01</b><h2>先只排兩件工作<small lang="en">Try two jobs in four days</small></h2></header>
+ <p>先遮住 C 和第 5 天起的日子。A 由 a 開始，佔用 a 及 a＋1。B 由 b 開始。每格代表一種選擇。按一下格子劃掉不合規的排法，再核對。<small lang="en">Hide C and days after D4. A uses a and a + 1. B starts on b. Cross out every impossible pair, then check.</small></p>
+ <div class="ct-grid">
+  <div><table class="pairs"><thead><tr><th>a ＼ b</th>{[2,4,6].map(b=><th>D{b}</th>)}</tr></thead>
+  <tbody>{[1,2,3].map(a=><tr><th>D{a}</th>{[2,4,6].map(b=><td><button data-pair={a+','+b} aria-pressed="false">{a}, {b}</button></td>)}</tr>)}</tbody></table>
+  <div class="ct-tools"><button data-calc id="cal-check">查一格 · Check one cell</button></div><div role="status" id="cal-hint" class="ct-result"></div></div>
+  <div><p>長 d 天，最後一天為 a＋d−1。起點和終點合規仍要查中間每一天。限期改短後，要重查每一份可用日期。<small lang="en">For d days the last date is a + d − 1. Check every day in between too. A shorter deadline applies to every calendar.</small></p>
+  <details><summary>手算後才看 · From cells to loops</summary>
+  <p>剩 (1,4)、(2,4)、(3,2)。每個 a 試齊所有 b。遇到逾期或同日用人，continue 就跳過該格。<small lang="en">Only (1,4), (2,4) and (3,2) survive. For each a, try every b. Skip dates outside the window or already occupied.</small></p>
+  <pre>{hand}</pre>
+  <a href={url('core/unit/2.3/#lab')}>試改期限和迴圈 · Try the code →</a></details></div>
+ </div>
+ </section>
+ <section id="lab" class="ct-section"><header><b>02</b><h2>加回裝嵌，三人用同一張表<small lang="en">Add assembly and agree on the inputs</small></h2></header>
+ <p>七天內找最早完工日。先估有幾個最快排法，再按核對。每件工作必須連續，同一份資源同日只能供一件工作用。不同人手可並行。<small lang="en">Predict how many plans finish earliest within seven days. Jobs cannot split. Each resource serves one job per day. Separate teams can work in parallel.</small></p>
+ <div id="cal-inputs">
+ <div class="ct-grid">
+  <label>工作表 · Jobs<textarea id="cal-jobs" rows="5" maxlength="1200" spellcheck="false">{jobs}</textarea>
+  <small>代號　連續日數　所需資源　前置工作　額外等待日數</small><small lang="en">ID　days　resources　prerequisites　extra wait</small></label>
+  <label>可用日 · Available dates<textarea id="cal-days" rows="5" maxlength="1200" spellcheck="false">{days}</textarea>
+  <small>資源代號後填日子。* 代表天天可用。</small><small lang="en">Code then dates. * means every day.</small></label>
+ </div>
+ <details><summary>換成自己的題目 · Enter another problem</summary>
+ <p>先寫出每件事需要誰、甚麼地方和工具。每份人手也要一個資源代號。用英文字母開頭的英數代號，最多 12 字，大小寫有別。欄與欄用空格。T+P 表示兩者同時要有。沒前置填「-」，等待填 0。<small lang="en">Give each crew, place and tool its own code. Start with a letter and use up to 12 letters or digits, case sensitive. Separate fields by spaces. T+P requires both. Use - and 0 for no prerequisites.</small></p>
+ <p>先列前置工作。A+B 表示兩者都要完成。若最後一項 D4 完成，等待 0 最早 D5，等待 1 最早 D6。等待不佔人手。需要人檢查或重做？另開一行，填回實際需要的資源和前置工作。用得上的日子才算預留。<small lang="en">List parents first. A+B means both must finish. If the last ends on D4, wait 0 permits D5 and wait 1 permits D6. Waiting uses no staff. Give checks and repeat work their own rows with real resources and dependencies.</small></p>
+ <p>最多 8 項工作、12 份資源、14 日。超出所選期限的日子會自動排除。只計完成全部工作的排法。若要分段，先縮小問題，說明尚未排到的部分。<small lang="en">Up to 8 tasks, 12 resources and 14 days. Dates past the deadline are ignored. Only full plans count. If you split a larger problem, state what remains untested.</small></p>
+ </details>
+ <label class="cal-number">最後一天 · Last day<input type="number" min="1" max="14" value="7" id="cal-end"/></label>
+ </div>
+ <div class="ct-tools"><button data-calc id="cal-run">核對原表 · Check baseline</button><button id="cal-reset">還原例子 · Restore example</button></div>
+ <div role="status" class="ct-result" id="cal-base"></div>
+ <details><summary>怎知道排盡了？ · How do we know?</summary>
+ <p>按輸入行序逐件試，由早至晚試所有開始日。每次劃去已用的格子，撞期便另試一天。去到死路，退回上一行，還原該行的格子再試。記下每張完整表的最後一天。最快有幾張就數幾張，平手展示最先找到的。<small lang="en">Try each start in order for each row. Mark all occupied days. If stuck, undo the last row and try its next start. Count every complete plan, keep the smallest finish and count ties. Show the first tied plan.</small></p>
+ <p>本例要在 D5 裝嵌，A、B 最遲 D4 做完。若要 D4 交，B 只能在 D2，A 就找不到兩個相連日。第 1 步剩下的三格各加 C 在 D5，剛好三個最快排法。<small lang="en">To finish on D4, B must use D2, leaving no consecutive pair for A before assembly. Each of the three pairs in step 1 permits C on D5, giving exactly three earliest plans.</small></p>
+ </details>
+ </section>
+ <section id="repair" class="ct-section"><header><b>03</b><h2>收到消息時，甚麼已經做了？<small lang="en">Repair the plan without rewriting the past</small></h2></header>
+ <p>通知當天開工前收到消息。已開始的連續工作鎖定全段，其餘由通知日起重排。先比完工日，平手才比改動了開始日的工作數，再平手取首個。<small lang="en">News arrives before work on the notice day. Lock every job already started, including its remaining days. Reschedule the rest from that morning. Minimize finish first, then the number of changed starts, then take the first tie.</small></p>
+ <div id="cal-shock" class="ct-fields">
+ <label>停用資源 · Resource<select id="cal-item" aria-label="停用資源 Resource"><option>P</option><option>T</option></select></label>
+ <label>停用首日 · Loss starts<input id="cal-from" type="number" value="4" min="1" max="14"/></label>
+ <label>連續停幾天 · Days lost<input id="cal-k" type="number" value="1" min="1" max="14"/></label>
+ <label>通知日 · Notice day<input id="cal-news" type="number" value="3" min="1" max="14"/></label>
+ </div>
+ <div class="ct-tools"><button data-calc id="cal-fix">只改未做工作 · Repair</button></div>
+ <div role="status" class="ct-result" id="cal-new"></div>
+ <details><summary>先試通知日 1 和 3，再對照 · Compare D1 with D3</summary>
+ <p>早知道就 D2 印，D3、4 做底板，D5 仍可交。D3 才知就不能回去用 D2，最快 D6 印、D7 交。同樣一天停機，延誤相差兩天。若連續工作做到一半被迫停下，本規則無解。要重開或分段，先跟隊友改假設再算。<small lang="en">With warning, print on D2, make A on D3–4 and deliver on D5. On D3 the earlier slot has gone. Print on D6 and deliver on D7. If a locked job is interrupted, agree on a restart or split rule before revising.</small></p>
+ </details>
+ </section>
+ <section id="risk" class="ct-section"><header><b>04</b><h2>哪一項漏測了？<small lang="en">Which constraint did you leave out?</small></h2></header>
+ <p>逐行圈出工作要用的人、場地、工具。清單有沒有只寫特別設備，漏掉每一行都要用的人？在第 3 步填停用日數 k，這裏每次只停用一項，遍試所有起點，覆蓋所有列出的資源。<small lang="en">Circle the people, places and tools on every row. Did you miss a shared crew? Set k in step 3. Test one resource at a time, at every start, for every listed resource.</small></p>
+ <label>統一消息規則 · Notice for all trials<select id="cal-policy"><option value="early">第一天已知 · Before any work</option><option value="late">停用當朝才知 · On the first lost day</option></select></label>
+ <p>每份資源試「期限 − k ＋ 1」次，連原本已休息的日子也計。每次先找最早完工日，再減原表完工日。只比較有解的最大延誤，無解另列，不能填 0 或當作明天完成。<small lang="en">For each resource use horizon − k + 1 trials, including days already off. Subtract the baseline finish from each new earliest finish. Separate failures from the worst feasible delay. Never give a failure a date or zero.</small></p>
+ <div class="ct-tools"><button data-calc id="cal-compare">逐項比較 · Compare all</button><button id="cal-save" disabled>保存試算 · Save record ↓</button></div>
+ <div role="status" class="ct-result" id="cal-risk"></div>
+ <p>同樣長的停用期，不代表同樣常發生。逐次試驗也沒有測兩項同時出事。另寫明沒試的情境。<small lang="en">Equal durations do not imply equal likelihood. Separate tests do not cover combined failures. Name an omitted case.</small></p>
+ </section>
+ <section id="write" class="ct-section"><header><b>05</b><h2>讓隊友只看論文重排一次<small lang="en">Can a teammate repeat it from your paper?</small></h2></header>
+ <ol>
+ <li>一人只給工作表、日期表和規則。第二人遮住答案重排。第三人專查共用人手、期限、改動數及無解。<small lang="en">Share inputs and rules only. A second reader rebuilds the timetable. A third checks shared staff, dates, changed starts and failures.</small></li>
+ <li>同一個數字要說清楚是全部可行、最快、還是測試次數。先寫兩句英文，收一句質疑，保留初稿和修訂理由。<small lang="en">Distinguish feasible plans, fastest plans and trials. Write two sentences, request a challenge, and keep the first draft and reason for revising.</small></li>
+ </ol>
+ <details><summary>比較英文寫法 · Compare two claims</summary>
+ <p lang="en">“The printer is safe.”</p><p>收到消息時間不明，亦沒有說試過甚麼。<small lang="en">When was the team warned? Which failures were tested?</small></p>
+ <p lang="en">“We could still deliver on day 5 in all seven one-day printer tests with advance notice. Learning on day 3 about the day 4 closure moved delivery to day 7. We would confirm the booking before work starts.”</p>
+ </details>
+ <div class="ct-tools"><a href={url('core/unit/9.3/')}>整數排程 · Scheduling →</a><a href={url('core/unit/9.5/')}>改變條件 · Sensitivity →</a><a href={url('writing/solo/competition/?case=other#wr-paper-editor')}>合寫英文論文 · Write the paper →</a></div>
+ </section>
+</div>
+</Shell>
+<script>
+ import {mount} from '../../../lib/calendar-view.js'
+ mount()
+</script>
