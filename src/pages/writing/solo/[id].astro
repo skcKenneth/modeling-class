@@ -74,8 +74,12 @@ const projects=key==='C'?[['team','天象館 · Team draft'],['other','自選賽
     <Portfolio track={track} solo/>
     <a href={soloBook(key==='C'?'R':'C')}>{key==='C'?'開始科研 · Research →':'回到賽題 · Competition →'}</a>
   </>}
+ <div class="actions" id="trail-finish" hidden>
+   <a class="btn" href={url('core/start/#step-6')}>完成六步　記下修訂依據 · Finish and log your revision →</a>
+ </div>
  </article>
 </Shell>
 <script>
+ if(new URLSearchParams(location.search).get('track')==='first')document.getElementById('trail-finish')!.hidden=false
  if(document.getElementById('practice'))import('../../../lib/writing-studio.js')
 </script>

@@ -41,13 +41,19 @@ const description=brief?title+'　'+summary(brief[0],76)+' '+summary(brief[1],13
 <a class="skip-main" href="#main">跳至主要內容 · Skip to content</a>
 <header><nav aria-label="主要導覽 · Main navigation">
 <a class="brand" href={base}><img src={url('images/kc-fold.svg')} width="40" height="40" alt=""/><span>數學建模班<small>Mathematical Modeling</small></span></a>
-<div class="navlinks"><a href={url('core/')}>共同課程<small>Core</small></a><a href={url('#tracks')}>進階方向<small>Tracks</small></a><a href={url('library/')}>教材庫<small>Library</small></a></div>
+<div class="navlinks">{[['core/','課程目錄','Course'],['core/papers/','比賽練習','Contests'],['advanced/','進階閱讀','Advanced'],['library/','教材庫','Library']].map(([path,zh,en])=>
+ <a href={url(path)} aria-current={canonical.pathname===url(path)?'page':undefined}><span lang="zh-Hant">{zh}</span><small lang="en">{en}</small></a>)}</div>
 <div class="kc-tools">
+  <select id="display-language" aria-label="教材語言 · Lesson language"><option value="both">雙語 · Both</option><option value="zh">中文</option><option value="en">English</option></select>
   <div><a href="/zh/">主站</a><a lang="en" href="/">Main site</a></div>
   <div><a href="/zh/search/?site=modeling-class">搜尋</a><a lang="en" href="/search/?site=modeling-class">Search</a></div>
 </div>
 </nav></header>
-<main id="main" tabindex="-1"><slot /></main>
-<footer><div>數學建模班　 /　 Mathematical Modeling</div><a href={url('library/')}>原有教材及工坊 · Archive & workshops ↗</a><a href="https://github.com/skcKenneth/modeling-class">GitHub ↗</a></footer>
+<main id="main" tabindex="-1"><a hidden id="course-back"></a><slot /></main>
+<footer><div>數學建模班　 /　 Mathematical Modeling</div><a href={url('library/')}>原有教材及工坊 · Archive & workshops ↗</a><a href="/zh/">主站 · Main site</a><a href="/zh/search/?site=modeling-class">搜尋 · Search</a><a href={url('writing/')}>英文寫作 · Writing</a><a href="https://github.com/skcKenneth/modeling-class">GitHub ↗</a></footer>
+<script>
+ import {initNavigation} from '../lib/navigation.js'
+ initNavigation()
+</script>
 </body>
 </html>

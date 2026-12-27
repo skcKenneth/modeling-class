@@ -4,6 +4,7 @@ import {preview} from 'astro'
 import {chromium} from 'playwright-core'
 import {PDFDocument} from 'pdf-lib'
 import {readFile,writeFile} from 'node:fs/promises'
+import {resolve,sep} from 'node:path'
 import assert from 'node:assert/strict'
 import {base} from '../src/lib/course.mjs'
 
@@ -38,6 +39,17 @@ try{
   const p=await browser.newPage({viewport:{width,height},acceptDownloads:true,hasTouch:width<800})
   p.setDefaultTimeout(live?50000:18000)
   p.on('pageerror',e=>{errors.push(String(e));console.error(e)})
+  // Serve exact built bytes for isolated local tests. Keep every outbound
+  // request observable, including non-GET requests and requests for PDFs.
+  if(!live&&process.env.NOTES_OFFLINE){
+   const root=resolve(process.env.NOTES_DIST||'dist')
+   await p.route(address+'**',async route=>{
+    const u=new URL(route.request().url())
+    const file=resolve(root,decodeURIComponent(u.pathname.slice(base.length))+(u.pathname.endsWith('/')?'index.html':''))
+    if(!file.startsWith(root+sep)||route.request().method()!=='GET')return route.abort()
+    await route.fulfill({path:file})
+   })
+  }
   p.on('console',m=>{if(m.type()==='error'||m.text().includes('Lecture reader'))console.log('Reader log',m.text())})
   if(fixture)await p.route('**/notes-files/**',async route=>{
    const url=new URL(route.request().url())

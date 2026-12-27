@@ -16,6 +16,10 @@ split.onclick=()=>{split.setAttribute('aria-pressed',String(split.getAttribute('
 showQueue()
 function jump(){
  const target=document.getElementById(location.hash.slice(1))
+ if(target?.matches('.jr-path li')){
+  const log=target.querySelector('[data-jr]')?.closest('details')
+  if(log)log.open=true
+ }
  if(target?.matches('.jr-bridge')){
    target.open=true
    requestAnimationFrame(()=>target.scrollIntoView({block:'start'}))

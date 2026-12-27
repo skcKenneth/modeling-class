@@ -1,0 +1,46 @@
+---
+import Shell from '../../../components/Shell.astro'
+import T from '../../../components/PaperText.astro'
+import {url} from '../../../lib/course.mjs'
+import {pathways} from '../../../lib/pathway.mjs'
+import {selectPaper,paperLink} from '../../../lib/papers.mjs'
+import '../../../styles/papers.css'
+const entries=pathways.filter(p=>p.paper && selectPaper(p.key))
+---
+<Shell title="比賽練習 · Past papers">
+<div class="pp pp-index">
+ <div class="crumb"><a href={url('core/')}>← 課程目錄 · Course</a><span>PAST PAPERS</span></div>
+ <h1>比賽練習<small lang="en">Past papers</small></h1>
+ <p><T value={['先跟一題做一次，再獨立讀另一題。每次留下一行可重算的結果和一段英文。','Work through one brief, then tackle another on your own. Keep a reproducible calculation and an English paragraph each time.']}/></p>
+ <nav class="pp-row" aria-label="練習範圍 · Scope">
+  <a class="btn" href={url('core/papers/independent/')}>按代碼獨立選模 · Open by code →</a>
+  {entries.some(p=>p.key==='m1')&&<a href="#m1">分題練習 · Excerpts</a>}
+  {entries.some(p=>p.key==='report')&&<a href="#report">短報告 · Report</a>}
+  {entries.some(p=>p.key==='team')&&<a href="#team">三人限時賽 · Team trial</a>}
+ </nav>
+ {entries.map(({key,title})=>{
+  const demo=selectPaper(key,'demo'), solo=selectPaper(key)
+  return <section id={key} class="pp-station">
+   <div>
+    <a class="eyebrow" href={url('core/#'+key)}>{key.toUpperCase()} · 回課程 / COURSE ↗</a>
+    <h2><T value={title}/></h2>
+   </div>
+   <div class="pp-actions">
+    {demo&&<a href={paperLink(demo.id)}><b>01 · {demo.ref}</b><T value={['分拆示範 · '+demo.title[0],'Guided · '+demo.title[1]]}/></a>}
+    <a href={paperLink(solo.id)}><b>{demo?'02 · ':''}{solo.id.toUpperCase()}</b>
+     <T value={key==='team'?['先定時限，再開原題','Set the clock, then open the brief']:key==='report'?['比較兩種方法，交英文短報告','Compare two approaches in English']:['獨立選模與英文建議','Choose a method and write in English']}/>
+    </a>
+   </div>
+  </section>
+ })}
+ <details><summary>如何保留未見題？ · Keeping a paper unseen</summary>
+  <p><T value={['老師可直接複製獨立題的四碼連結，毋須分享整頁。讀過改述、附件、同年其他題目或示範解答時，請先申報接觸情況。','Teachers can share a four-character link directly. Report any exposure to paraphrases, files, other questions on a shared page or worked solutions.']}/></p>
+  <p><T value={['主辦方的原題和附件在站外。每個節選會標明本次範圍，請依原卷核對該年的要求。所有草稿只存本機。','Official briefs and files are external. Check each excerpt against that year’s original. Drafts stay on this device.']}/></p>
+ </details>
+ <details><summary>另找練習工具 · Other practice tools</summary><div class="pp-row">
+ {['r4wk','q6zf'].map(id=><a href={paperLink(id)}>14.1 重練 · Review {id.toUpperCase()} →</a>)}
+ <a href={url('core/contest/')}>課內解題練習 · Workshop</a><a href={url('core/team/')}>三人工作室 · Team studio</a>
+ <a href={url('writing/solo/competition/?case=other#wr-paper-editor')}>英文論文編輯器 · Paper editor</a>
+ </div></details>
+</div>
+</Shell>

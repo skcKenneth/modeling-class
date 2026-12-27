@@ -32,5 +32,16 @@ const {t,index}=Astro.props
  <div class="actions">{t.writing.map(id=><a href={soloLink(id)+'?case='+(id[0]==='C'?'other':'new')}>{id} · {id[0]==='C'?'自選賽題 · Contest':'新研究 · Research'} ↗</a>)}</div>
  <nav class="iq-end">{index>0&&<a href={inquiryLink(route[index-1].id)}>← {route[index-1].id}　{route[index-1].title[0]}<small lang="en">{route[index-1].title[1]}</small></a>}
  {index<route.length-1?<a href={inquiryLink(route[index+1].id)}>{route[index+1].id}　{route[index+1].title[0]} →<small lang="en">{route[index+1].title[1]}</small></a>:<a href={inquiryLink()+'#sources'}>選題 · Choose a brief →</a>}</nav>
+ {t.id==='P1'&&<div class="actions" id="first-progress" hidden>
+  <a class="btn" href={unitPath('3.1')+'?track=first#task-3.1-capstone'}>下一步　3.1 由原表做決定 · Next, use the data →</a>
+  <a href={url('core/start/#step-2')}>記下試算 · Record your calculation</a>
+ </div>}
  </div>
 </Shell>
+<script>
+ const progress=document.getElementById('first-progress')
+ if(progress&&new URLSearchParams(location.search).get('track')==='first'){
+  progress.hidden=false
+  document.querySelector<HTMLElement>('.iq-end')!.hidden=true
+ }
+</script>

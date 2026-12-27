@@ -9,11 +9,17 @@ export function checkElectives(get,pair) {
   const labs=new Set(), refs=new Set(), catalog=[]
   for(const dest of ['index.html','core/index.html','core/unit/15.3/index.html']){
     const page=get(dest)
-    assert(page.includes(url('cases/flushing/')),dest+' common case')
-    for(const t of allTracks)assert(page.includes('href="'+url(t.route)+'"'),dest+' '+t.key)
+    assert(page.includes('href="'+url('advanced/')+'"'),dest+' advanced directory')
+  }
+  const directory=get('advanced/index.html')
+  assert(directory.includes(url('cases/flushing/')),'advanced common case')
+  for(const t of allTracks){
+    assert(directory.includes('href="'+url(t.route)+'"'),t.key)
+    assert(get(t.route+'index.html').includes('href="'+url('advanced/')+'"'),t.key+' return')
   }
   for(const [id,targets] of Object.entries(connections)){
     const body=get('core/unit/'+id+'/index.html')
+    assert(directory.includes(url('core/unit/'+id+'/')),'missing foundation return '+id)
     for(const k of targets)assert(byId[k]&&body.includes('href="'+link(k)+'"'),id+' → '+k)
   }
   for(const t of tracks){

@@ -1,4 +1,5 @@
 import {existsSync, readFileSync, readdirSync} from 'node:fs'
+import {createHash} from 'node:crypto'
 import {url,byId} from './course.mjs'
 const data = p => JSON.parse(readFileSync('src/data/'+p,'utf8').replace(/^\uFEFF/,''))
 export const {chapters,refs,old}=data('foundation-map.json')
@@ -13,16 +14,25 @@ const files=existsSync('src/data/foundation') ? readdirSync('src/data/foundation
 export const content=files.flatMap(f=>data('foundation/'+f))
 export const byUnit=Object.fromEntries(content.map(l=>[l.id,l]))
 export const available=units.filter(u=>byUnit[u.id])
+// Class, self-study and library share these additions. Preserve the old bundles.
+const activities={
+ '9.2':[{role:'notebook',step:'check',label:['木工核對','Workshop check'],ext:'IPYNB',file:'workshop.ipynb',folder:'activities/9.2/'}]
+}
 export function handouts(id){
  const root='foundation/'+id+'/',manifest='public/'+root+'pack.json'
  if(!existsSync(manifest))return []
  const pack=JSON.parse(readFileSync(manifest,'utf8'))
  return [
-  {label:['課堂投影片','Beamer'],ext:'PDF',pages:pack.pages.beamer,file:'beamer-'+id+'.pdf'},
-  {label:['大學式講義','Lecture Notes'],ext:'PDF',pages:pack.pages['lecture-notes'],file:'lecture-notes-'+id+'.pdf'},
-  {label:['導學實驗','Jupyter Notebook'],ext:'IPYNB',file:'guided-'+id+'.ipynb'},
-  {label:['可編輯原檔','LaTeX + Python'],ext:'ZIP',file:'latex-'+id+'.zip'}
- ].map(doc=>({...doc,href:url(root+doc.file)}))
+  {role:'slides',step:'present',label:['課堂投影片','Beamer'],ext:'PDF',pages:pack.pages.beamer,file:'beamer-'+id+'.pdf'},
+  {role:'lecture',step:'example',label:['大學式講義','Lecture Notes'],ext:'PDF',pages:pack.pages['lecture-notes'],file:'lecture-notes-'+id+'.pdf'},
+  {role:'notebook',step:'lab',label:['導學實驗','Jupyter Notebook'],ext:'IPYNB',file:'guided-'+id+'.ipynb'},
+  {role:'source',step:'lab',label:['可編輯原檔','LaTeX + Python'],ext:'ZIP',file:'latex-'+id+'.zip'},
+  ...(activities[id]??[])
+ ].map(doc=>{
+   const path=(doc.folder??root)+doc.file
+   const version=pack.files[doc.file]??createHash('sha256').update(readFileSync('public/'+path)).digest('hex')
+   return {...doc,unit:id,lang:'bilingual',optional:true,version,href:url(path)}
+ })
 }
 export const unitPath=id=>url('core/unit/'+id+'/')
 export const keyFor=id=>'foundation-'+id

@@ -104,7 +104,7 @@ const labels=['模型與假設 · Model & assumptions','初稿或預測 · First
 <input type="number" id="p" step="any" aria-label="數值 Value" value={p}/>
 </div><div class="visual"><svg id="diagram" viewBox="0 0 340 180" role="img" aria-label="模型圖 Model plot"></svg><output id="values"></output></div>
 </div>}
-<nav class="adjacent">{prev?<a href={link(prev.id)}>← {prev.id}　{prev.title[0]}<small>{prev.title[1]}</small></a>:<span/>}{next?<a href={link(next.id)}>{next.id}　{next.title[0]} →<small>{next.title[1]}</small></a>:<a href={url('#tracks')}>學習路線 · Tracks →</a>}</nav>
+<nav class="adjacent">{prev?<a href={link(prev.id)}>← {prev.id}　{prev.title[0]}<small>{prev.title[1]}</small></a>:<span/>}{next?<a href={link(next.id)}>{next.id}　{next.title[0]} →<small>{next.title[1]}</small></a>:<a href={url('advanced/')}>進階閱讀 · Advanced →</a>}</nav>
 <script id="routes" type="application/json" set:html={JSON.stringify(Object.fromEntries(lessons.map(x=>[x.id,link(x.id)])))}/>
 </div>
 </Shell>

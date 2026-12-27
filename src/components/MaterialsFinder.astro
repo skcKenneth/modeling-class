@@ -13,6 +13,16 @@ import {sections,sectionCounts} from '../lib/materials.mjs'
    <option value="zh-class">中文上堂版 · Class</option><option value="zh-study">中文課後版 · Review</option>
    <option value="en-class">English · In class</option><option value="en-study">English · Review</option>
   </select></label>
+  <label>用途 · Use<select id="mat-purpose">
+   <option value="">不限 · All</option>
+   <option value="slides">上堂投影 · Slides</option>
+   <option value="lecture">跟讀講義 · Lecture PDF</option>
+   <option value="notebook">程式核對 · Notebook</option>
+   <option value="source">編輯原檔 · Source</option>
+   <option value="notes">手寫 · Annotation</option>
+   <option value="practice">選做練習 · Practice</option>
+   <option value="papers">獨立真題 · Past papers</option>
+  </select></label>
   <button type="reset">重設 · Reset</button>
  </form>
  <div id="mat-picks">
@@ -32,7 +42,7 @@ import {sections,sectionCounts} from '../lib/materials.mjs'
 <style>
  #catalogue{border-block:1px solid var(--line);padding:1.6rem 0;scroll-margin-top:1rem}
  h2{margin:0}
- #mat-controls{display:grid;grid-template-columns:1.05fr 1.2fr .83fr auto;align-items:end;gap:1rem;background:#f3f1ea;padding:1rem}
+ #mat-controls{display:grid;grid-template-columns:1fr 1fr .9fr .9fr auto;align-items:end;gap:.7rem;background:#f3f1ea;padding:1rem}
  input,select,button{font:inherit;color:inherit;box-sizing:border-box;border:1px solid #85867b;border-radius:3px;padding:.56rem;background:white}
  input,select{display:block;width:100%;min-width:0;margin-top:.3rem;font-size:1rem}
  label{min-width:0;font-size:.9rem}

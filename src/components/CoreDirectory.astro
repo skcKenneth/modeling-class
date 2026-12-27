@@ -1,68 +1,215 @@
 ---
 import {palette,url} from '../lib/course.mjs'
-import {available,chapters,stages,byUnit,unitPath,refs,legacyItems} from '../lib/foundation.mjs'
-import {chaptersOnly} from '../lib/practice.mjs'
+import {available,chapters,byUnit,refs} from '../lib/foundation.mjs'
+import {groups} from '../lib/practice.mjs'
+import {pathways,courseLesson,afterPaper} from '../lib/pathway.mjs'
+import {supportFor} from '../lib/pathway-support.mjs'
+import CourseWarmup from './CourseWarmup.astro'
 import '../styles/foundation.css'
+
+const sections=[
+ ['stage-1','共同先修','Essentials','先讀題和估算，再處理資料、微積分、線性代數與概率。','Frame a decision, estimate quantities, then study data, calculus, linear algebra and probability.','f1 f2 f3 f4'],
+ ['stage-2','六大核心模型','Six core models','每個單元先拆解一問，再換一題獨立選模。留下計算和一段英文建議。','In each unit, unpack one past question and choose a method independently for another. Keep a calculation and a recommendation in English.','m1 m2 m3 m4 m5 m6'],
+ ['stage-3','跨模型寫作','Comparing models','用一份英文短報告把決策、方法、數據與限制連起來。','Connect the decision, methods, data and limitations in a short report in English.','report'],
+ ['stage-4','團隊備賽','Team rehearsal','三人先獨立讀題，再分工、交接、重算並合寫英文論文。','Read independently, then divide tasks, exchange work, rerun and co-author a paper in English.','team'],
+ ['options','選修專題','Optional topics','可從相關模型進入，完成後返回原單元。跳過亦可繼續主線。','Return to the original unit after either topic, or skip both and continue the main course.','e1 e2']
+].map(([id,zh,en,goal,aim,keys],i)=>({id,zh,en,goal,aim,order:i<4?'0'+(i+1):'＋',units:keys.split(' ').map(k=>pathways.find(p=>p.key===k))}))
+const searchText=(p,id)=>{
+ const info=byUnit[id],ch=chapters.find(ch=>ch.units.some(u=>u.id===id))
+ return [id,...p.title,...ch.title,...info.title,...info.lead,...info.concepts.flatMap(c=>c.name),...info.capstone.prompt,...refs.filter(r=>r.unit===id).flatMap(r=>[r.book+r.section,...r.title])].join(' ')
+}
+const activity={
+ report:['跨模型真題短報告','Short report on a past paper'],
+ team:['三人限時演練','Timed team rehearsal']
+}
 ---
 <section class="foundation" id="foundations">
-<div class="course-intro">
- <div>
- <h1>建模共同基礎<small lang="en">Foundations of mathematical modeling</small></h1>
- <p>第一次學建模，從 1.1 開始。跟著四個階段，從校園問題學會選模型、寫程式和核對結果。無需微積分或編程經驗。
- <small lang="en">Begin with 1.1. Follow four stages from a school decision to a tested model. No calculus or coding experience needed.</small></p>
- <div class="actions">{available[0]&&<a href={unitPath(available[0].id)} class="btn">開始 1.1 · Start →</a>}
- <a href={url('core/inquiry/')}>準備寫論文？先做實作 · Guided practice →</a></div>
- <a id="last-core" hidden></a>
- <div class="actions"><a href={url('core/start/#path')}>按需要選起點 · Choose a task →</a><a href={url('library/#packs')}>學生分冊 · Workbooks →</a></div>
- <details><summary>已有題目 · Work on your project</summary>
-  <div class="actions"><a href={url('core/transfer/')}>試新題 · New challenges →</a><a href={url('core/contest/')}>完整賽題 · Contest workshop →</a></div>
-  <div class="actions"><a href={url('core/team/')}>三人合作 · Teams →</a><a href={url('core/team/#atlas')}>世界時鐘 · World clocks →</a><a href={url('core/calendar/')}>排程改期 · Calendar lab →</a></div>
- </details>
- <div class="actions"><a href="#resources">全部下載 · Downloads ↓</a><a href="#archive">原有八課與舊稿 · Previous lessons ↓</a></div>
+ <div class="course-intro">
+  <div>
+   <div class="eyebrow">共同基礎　 /　 {available.length} LESSONS</div>
+   <h1><span lang="zh-Hant">課程目錄</span><small lang="en">Course map</small></h1>
+   <p><span lang="zh-Hant">初學由 1.1 開始，依照下列次序學習。課號沿用原講義，方便對照。每課可切換上堂和自學。</span><small lang="en">Start with 1.1 and follow the order below. Numbers match the original notes. Switch between class and self-study in any lesson.</small></p>
+   <div class="actions">
+    <a class="btn" data-course-open href={courseLesson('1.1')}>由這裏開始　1.1 · Start here →</a>
+    <a href={url('core/start/#trail')}>先試六步 · Try a short project ↗</a>
+   </div>
+   <a id="last-core" hidden></a>
+  </div>
+  <nav aria-label="跳到學習階段 · Jump to a stage" class="stage-chart">
+   {sections.map(s=><a href={'#'+s.id}><b>{s.order}</b><span><span lang="zh-Hant">{s.zh}</span><small lang="en">{s.en}</small></span><span aria-hidden="true">↓</span></a>)}
+  </nav>
  </div>
- <nav aria-label="四階段 Four stages" class="stage-chart">
- {stages.map(([z,en],i)=><a href={'#stage-'+(i+1)} style={palette(chapters.find(c=>c.stage===i+1).id-1)}>
- <b>{'ABCD'[i]}</b><span>{z}<small lang="en">{en}</small></span><span aria-hidden="true">↓</span></a>)}
- </nav>
-</div>
-<p>已有任務？搜尋情境或方法，例如「水缸」、「排程」或「殘差」。每課開首可重溫先備例題，或直接試做綜合題。
-<small lang="en">Search for a setting or method such as tank, scheduling or residuals. Each lesson lets you review earlier examples or try the challenge directly.</small></p>
-<div class="filters"><label class="search">⌕ <input type="search" id="unit-filter" aria-label="搜尋課程 Search units" placeholder="情境、方法或節號 · Search units"/></label>
-<a href={url('core/books/')}>按原書找課 · Book index ({refs.length}) ↗</a>
-<a href={url('core/practice/')}>改編題 · Practice ({chaptersOnly.length}) ↗</a>
-<a href={url('writing/')}>論文寫作 · Writing →</a></div>
-<output aria-live="polite" id="unit-status">{available.length} / 58 個單元可閱讀 · Units available</output>
-{stages.map(([zh,en,out,goal],i)=><section class="stage-block" id={'stage-'+(i+1)}>
- <h2><span class="eyebrow">STAGE　{'ABCD'[i]}</span>{zh} <small lang="en">{en}</small></h2>
- <p>{out}<small lang="en">{goal}</small></p>
- {chapters.filter(ch=>ch.stage===i+1).map(ch=><section class="course-section" style={palette(ch.id-1)}>
- <h3><b>{String(ch.id).padStart(2,'0')}</b>{ch.title[0]}<small lang="en">{ch.title[1]}</small></h3>
- <div>{ch.units.map(u=>{
- const info=byUnit[u.id],links=legacyItems(u.id)
- const find=[...ch.title,u.id,...u.title,...(info?[...info.title,...info.lead,...info.concepts.flatMap(c=>c.name),...info.capstone.prompt]:[]),...refs.filter(r=>r.unit===u.id).flatMap(r=>[r.book+r.section,...r.title])].join(' ')
- return <div data-unit-search={find} id={'unit-'+u.id} class="unit-row">
- {info?<a href={unitPath(u.id)} class="unit-link"><b>{u.id}</b><span>{info.title[0]}<small lang="en">{info.title[1]}</small></span><span>→</span></a>:
- <div class="unit-link pending"><b>{u.id}</b><span>{u.title[0]}<small lang="en">{u.title[1]}</small></span><small>編寫中<br/>In progress</small></div>}
- {!info&&links.length>0&&<div class="unit-old">可先重溫 · Review　{links.map(l=><a href={l.href}>{l.name} ↗</a>)}</div>}
- </div>})}</div>
+ <div class="filters">
+  <label class="search">⌕ <input type="search" id="unit-filter" aria-label="搜尋共同基礎課程 · Search foundation lessons" placeholder="課號、情境或方法 · Search lessons"/></label>
+  <fieldset hidden id="open-mode">
+   <legend>開課模式 · Open in</legend>
+   <label><input type="radio" name="lesson-mode" value="study" checked/> 自學 · Study</label>
+   <label><input type="radio" name="lesson-mode" value="class"/> 上堂 · Class</label>
+  </fieldset>
+ </div>
+ <div class="lookup-tools">
+  <output aria-live="polite" id="unit-status">{available.length} 課 · Lessons</output>
+  <button type="button" hidden id="clear-search">清除搜尋 · Clear</button>
+  <a href="#resources">教材下載 · Downloads ↓</a>
+  <a href="#archive">原有八課與舊稿 · Previous lessons ↓</a>
+ </div>
+ <p id="no-match" hidden><span lang="zh-Hant">找不到這一課。可輸入課號，例如 9.2，或到教材庫搜尋其他科目。</span><small lang="en">No match. Try a number such as 9.2, or search all subjects in the library.</small><a href={url('library/#catalogue')}>教材庫 · Library →</a></p>
+ {sections.map(s=><section id={s.id} class="stage-block">
+  <h2><span class="eyebrow">{s.order}</span><span lang="zh-Hant">{s.zh}</span> <small lang="en">{s.en}</small></h2>
+  <p class="stage-goal"><span lang="zh-Hant">{s.goal}</span><small lang="en">{s.aim}</small></p>
+  {s.units.map((p,i)=>{
+   const back=p.optional&&afterPaper(p.key)
+   const action=activity[p.key]||['歷屆真題練習','Past paper practice']
+   return <section class="course-section" id={p.key} style={palette(available.find(u=>u.id===p.ids[0]).chapter-1)}>
+    <div>
+     <h3>{s.units.length>1&&<b>{i+1} / {s.units.length}</b>}<span lang="zh-Hant">{p.title[0]}</span><small lang="en">{p.title[1]}</small></h3>
+     <p><span lang="zh-Hant">{p.goal[0]}</span><small lang="en">{p.goal[1]}</small></p>
+     <p class="output"><span lang="zh-Hant"><b>完成時留下　</b>{p.output[0]}</span><small lang="en"><b>Keep　</b>{p.output[1]}</small></p>
+     {back&&<a data-course-open href={back.href}>↩ 返回主線 · Return to {back.title[0].split(' ')[0]}</a>}
+    </div>
+    <div class="lessons">
+     <CourseWarmup id={p.ids[0]}/>
+     {p.ids.map(id=><div data-unit-search={searchText(p,id)} data-unit-number={id} id={'unit-'+id} class="unit-row">
+      <a href={courseLesson(id)} data-course-open class="unit-link">
+       <b>{id}</b>
+       <span><span lang="zh-Hant">{byUnit[id].title[0]}</span><small lang="en">{byUnit[id].title[1]}</small></span>
+       <span aria-hidden="true">→</span>
+      </a>
+     </div>)}
+     {p.paper&&<a class="paper" href={p.paper}><span><span lang="zh-Hant">{action[0]}</span><small lang="en">{action[1]}</small></span><span aria-hidden="true">→</span></a>}
+     <details class="support">
+      <summary>選讀與寫作 · Optional reading and writing</summary>
+      {p.key==='f4'&&<p><span lang="zh-Hant">7.5 先做速率、面積和梯形法，隨機撒點留待 7.2。用補充 9 做矩陣乘法。補充 8 先讀概率與期望，天氣轉移留待 4.3。</span><small lang="en">Start 7.5 with rates, area and the trapezoidal rule. Save random sampling for 7.2. Use Maths 9 for matrix multiplication and Maths 8 for probability and expectation. Study weather transitions in 4.3.</small></p>}
+      {p.key==='m2'&&<p><span lang="zh-Hant">先用圖解核對 9.2。到 5.4 再選讀補充 10 的偏導部分。單純形法、對偶與拉格朗日乘子留作進階。</span><small lang="en">Check 9.2 graphically. At 5.4, use Maths 10 for partial derivatives. Simplex, duality and Lagrange multipliers are optional extensions.</small></p>}
+      {p.key==='m4'&&<CourseWarmup id="4.3"/>}
+      {supportFor(p.key).map((group,index)=><div class="support-group">
+       <h4><span lang="zh-Hant">{group.label[0]}</span><small lang="en">{group.label[1]}</small></h4>
+       <div>{group.items.map(item=><a href={item.href}>
+        {index!==0&&<b>{item.id}　</b>}<span lang="zh-Hant">{item.title[0]}</span>
+        <small lang="en">{item.title[1]}</small>
+       </a>)}</div>
+      </div>)}
+     </details>
+    </div>
+   </section>
+  })}
+  <a class="top" href="#foundations">返回課程目錄 · Back to course map ↑</a>
  </section>)}
- </section>)}
+ <section id="electives" class="aside">
+  <h2><span lang="zh-Hant">延伸閱讀</span> <small lang="en">Further study</small></h2>
+  <div class="actions">
+   <a href={url('advanced/')}>五科進階 · Advanced courses ↗</a>
+   <a href={url('core/books/')}>按原書找課 · Book index ({refs.length}) ↗</a>
+   <a href={url('core/practice/')}>選做改編題 · Optional practice ({groups.length}) ↗</a>
+   <a href={url('writing/')}>論文寫作 · Writing ↗</a>
+  </div>
+ </section>
 </section>
-<script is:inline>
-const input=document.getElementById('unit-filter'), status=document.getElementById('unit-status'),originalCount=status.textContent
-input.oninput=()=>{
- const q=input.value.trim().toLowerCase()
- let n=0
- for(const el of document.querySelectorAll('[data-unit-search]')){
-   el.hidden=!el.dataset.unitSearch.toLowerCase().includes(q)
+<script>
+ const input=document.querySelector<HTMLInputElement>('#unit-filter')!
+ const status=document.querySelector<HTMLOutputElement>('#unit-status')!
+ const clear=document.querySelector<HTMLButtonElement>('#clear-search')!
+ const empty=document.getElementById('no-match')!
+ const original=status.textContent
+ const setFilter=()=>{
+  const q=input.value.trim().toLowerCase()
+  let n=0
+  for(const el of document.querySelectorAll<HTMLElement>('[data-unit-search]')){
+   el.hidden=/^\d+\.\d+$/.test(q)?el.dataset.unitNumber!==q:!el.dataset.unitSearch!.toLowerCase().includes(q)
    if(!el.hidden)n++
+  }
+  for(const row of document.querySelectorAll<HTMLElement>('.course-section,.stage-block'))row.hidden=!row.querySelector('[data-unit-search]:not([hidden])')
+  status.textContent=q?n+' 課符合 · Matching lessons':original
+  clear.hidden=!q
+  empty.hidden=n!==0
  }
- for(const row of document.querySelectorAll('.course-section,.stage-block'))row.hidden=!row.querySelector('[data-unit-search]:not([hidden])')
- status.textContent=q?n+' 個單元 · Matching units':originalCount
-}
-try{
- const item=JSON.parse(localStorage.getItem('mc:foundation:last'))
- const a=document.querySelector('#last-core'),link=item&&Array.from(document.querySelectorAll('a.unit-link')).find(el=>el.pathname===item.path)
- if(link){a.href=link.href;a.textContent='繼續 · Resume　'+link.textContent;a.hidden=false}
-}catch{}
+ input.addEventListener('input',setFilter)
+ function reset(){
+  input.value=''
+  setFilter()
+ }
+ clear.onclick=()=>{reset();input.focus()}
+ // A jump to another section should not point into a hidden search result.
+ for(const a of document.querySelectorAll<HTMLAnchorElement>('.stage-chart a,.top,#archive a[href="#foundations"]')){
+  a.addEventListener('click',reset)
+ }
+ window.addEventListener('hashchange',()=>{
+  const target=document.getElementById(location.hash.slice(1))
+  if(target?.closest('[hidden]')){reset();target.scrollIntoView()}
+ })
+ const modes=document.getElementById('open-mode')!
+ modes.hidden=false
+ function changeMode(mode:string){
+  for(const link of document.querySelectorAll<HTMLAnchorElement>('[data-course-open]')){
+   const target=new URL(link.href)
+   target.searchParams.set('mode',mode)
+   link.href=target.href
+  }
+ }
+ if(new URL(location.href).searchParams.get('mode')==='class')modes.querySelector<HTMLInputElement>('[value="class"]')!.checked=true
+ modes.onchange=()=>{
+  const mode=modes.querySelector<HTMLInputElement>('input:checked')!.value
+  changeMode(mode)
+  const url=new URL(location.href)
+  url.searchParams.set('mode',mode)
+  history.replaceState(history.state,'',url)
+ }
+ window.addEventListener('pageshow',()=>{
+  setFilter()
+  changeMode(modes.querySelector<HTMLInputElement>('input:checked')!.value)
+ })
+ try{
+  const saved=JSON.parse(localStorage.getItem('mc:resume:v2')||'null')
+  const last=JSON.parse(localStorage.getItem('mc:foundation:last')||'null')
+  const path=saved?.path||last?.path
+  const target=new URL(path,location.origin)
+  const link=Array.from(document.querySelectorAll<HTMLAnchorElement>('a.unit-link')).find(el=>el.pathname===target.pathname)
+  if(link&&target.origin===location.origin){
+   const anchor=document.querySelector<HTMLAnchorElement>('#last-core')!
+   anchor.href=target.href
+   anchor.textContent='繼續 · Resume　'+link.textContent
+   anchor.hidden=false
+  }
+ }catch{}
 </script>
+<style>
+ .course-intro{padding:clamp(1.4rem,4vw,3rem) 0;gap:clamp(1.3rem,6vw,4rem)}
+ h1{margin-top:.55rem}
+ .stage-chart a{grid-template-columns:3.2rem 1fr auto;padding:.65rem .4rem}
+ .course-section{grid-template-columns:minmax(0, .9fr) minmax(0, 1.15fr);gap:clamp(1.4rem,5vw,4rem);padding-block:1.4rem 1.9rem}
+ .course-section h3 b{font-size:1.05rem;color:var(--sub)}
+ .course-section h3 small{font-size:.85em}
+ .course-section p{font-size:.94rem}
+ .course-section p.output{padding-left:.85rem;border-left:3px solid var(--tone);margin-bottom:.65rem}
+ .stage-block h2{margin-block:1.7rem .55rem}
+ .stage-block h2 .eyebrow{font-size:1rem;margin-bottom:.35rem}
+ .stage-goal{margin-block:.2rem 1.3rem}
+ .lessons :global(.warmup){margin:0 0 .75rem}
+ .lessons :global(.warmup .pair){grid-template-columns:1fr;gap:.15rem}
+ .paper{display:flex;justify-content:space-between;align-items:center;gap:.6rem;font-weight:600;background:color-mix(in srgb,var(--paper) 42%,transparent);padding:.7rem .65rem}
+ .support{font-size:.9rem;margin:.45rem 0 0}
+ .support-group{display:grid;grid-template-columns:minmax(6rem,.45fr) minmax(0,1fr);gap:.8rem;padding-block:.65rem;border-top:1px solid var(--line)}
+ .support-group h4{margin:0}
+ .support-group a{display:block;padding-bottom:.5rem}
+ .support-group a:last-child{padding-bottom:0}
+ .top{font-size:.88rem;display:block;text-align:right}
+ .unit-row:target,.course-section:target h3{background:color-mix(in srgb,var(--paper) 60%,transparent)}
+ .lookup-tools,fieldset{display:flex;flex-wrap:wrap;align-items:center;font-size:.88rem;gap:.65rem 1rem}
+ .lookup-tools{color:var(--sub);border-bottom:1px solid var(--line);padding-bottom:.95rem}
+ .lookup-tools output{margin-right:auto}
+ fieldset{border:0;padding:0;margin:0;min-width:0}
+ fieldset legend{float:left;padding:0}
+ fieldset label{cursor:pointer;padding-block:.45rem}
+ @media(max-width:810px){
+  .course-section{grid-template-columns:1fr;gap:.65rem}
+  .course-intro,.filters{gap:.75rem}
+  .stage-chart{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:.75rem}
+  .stage-chart a{grid-template-columns:auto 1fr;gap:.4rem;align-self:stretch;font-size:.95rem}
+  .stage-chart b{font-size:1.05rem;padding-left:.2rem}
+  .stage-chart a>span:last-child{display:none}
+  .stage-chart a:last-child{grid-column:1 / -1}
+  .lookup-tools,fieldset{gap:.4rem .8rem}
+  fieldset legend{float:none}
+  .support-group{grid-template-columns:1fr}
+ }
+</style>

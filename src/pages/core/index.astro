@@ -4,32 +4,44 @@ import List from '../../components/List.astro'
 import CoreDirectory from '../../components/CoreDirectory.astro'
 import CoursePath from '../../components/CoursePath.astro'
 import {collections,url} from '../../lib/course.mjs'
-import TrackDirectory from '../../components/TrackDirectory.astro'
 import {available} from '../../lib/foundation.mjs'
 import {groups,chaptersOnly} from '../../lib/practice.mjs'
 const notebookCount=1+available.length+groups.filter(t=>t.notebook).length
 const mainCount=1+available.length+chaptersOnly.filter(t=>t.notebook).length
 ---
-<Shell title="共同課程 · Core">
-<CoursePath current="core"/>
+<Shell title="課程目錄 · Course map">
 <CoreDirectory/>
+<CoursePath current="core"/>
 <section class="aside" id="resources">
-<h2>教材與下載<small lang="en">Resources and downloads</small></h2>
+<h2><span lang="zh-Hant">教材與下載</span> <small lang="en">Resources and downloads</small></h2>
 <div class="actions">
  <a href={url('foundation/start/guided-start.ipynb')} download="guided-start.ipynb">第一次用 Jupyter · First notebook ↓</a>
  <a id="download-main" download="foundation-notebooks.zip" href={url('foundation/foundation-notebooks.zip')}>正文課程 {mainCount} 份實驗 · {mainCount} course notebooks ↓</a>
  <a href={url('inquiry/practice-book.pdf')}>推導、程式與研究實作 · Practice book ↓</a>
+ <a href={url('library/#packs')}>學生分冊 · Workbooks ↗</a>
+ <a href={url('core/papers/independent/')}>按代碼獨立選模 · Choose by code →</a>
 </div>
+<details><summary>課堂練習與工具 · Classroom activities and tools</summary>
+ <div class="actions">
+  <a href={url('core/inquiry/')}>建模實作 · Guided practice →</a>
+  <a href={url('core/transfer/')}>課內遷移題 · Classroom challenges →</a>
+  <a href={url('core/contest/')}>交卷工作坊 · Submission workshop →</a>
+  <a href={url('core/team/')}>三人協作 · Teams →</a>
+  <a href={url('core/team/#atlas')}>世界時鐘 · World clocks →</a>
+  <a href={url('core/calendar/')}>排程改期 · Calendar lab →</a>
+ </div>
+</details>
 </section>
 <div class="aside" id="archive">
-<h2>原有八課與舊稿<small lang="en">Previous lessons and saved work</small></h2>
-<p>在下方選回當時的課節匯入舊稿。<small lang="en">Select your original lesson below to import saved work.</small></p>
+<h2><span lang="zh-Hant">原有八課與舊稿</span> <small lang="en">Previous lessons and saved work</small></h2>
+<p><span lang="zh-Hant">在下方選回當時的課節匯入舊稿。雨水儲存是課堂例子。</span><small lang="en">Select your original lesson below to import saved work. Rainwater storage is a classroom example.</small></p>
 <a href="#foundations">返回 {available.length} 課 · Back to foundations ↑</a>
 <details class="extra"><summary>另存含選讀附錄的舊版 · Optional archive with appendices</summary>
  <a id="download-notebooks" download="modeling-notebooks.zip" href={url('foundation/modeling-notebooks.zip')}>下載 {notebookCount} 份實驗 · Jupyter ZIP ↓</a>
 </details>
 </div>
 <List items={collections.core}/>
-<section class="aside"><h2>整理參賽作品 <small>Build your portfolio</small></h2>
-<p>個人保留模型圖、假設表、手算核對、程式與圖表、修改前後的結論。團隊另交完整論文、來源清單、分工與重跑記錄。<small>Keep your model sketch, assumptions, hand check, code, plot and two drafts. Teams add a paper, sources, responsibilities and a rerun log.</small></p>
-</section><TrackDirectory/></Shell>
+<section class="aside"><h2><span lang="zh-Hant">整理參賽作品</span> <small lang="en">Build your portfolio</small></h2>
+<p><span lang="zh-Hant">個人保留模型圖、假設表、手算核對、程式與圖表、修改前後的結論。團隊另交完整論文、來源清單、分工與重跑記錄。</span><small lang="en">Keep your model sketch, assumptions, hand check, code, plot and two drafts. Teams add a paper, sources, responsibilities and a rerun log.</small></p>
+<a href={url('core/papers/#team')}>三人限時演練 · Team rehearsal →</a>
+</section></Shell>

@@ -1,0 +1,28 @@
+---
+import Shell from '../../components/Shell.astro'
+import TrackDirectory from '../../components/TrackDirectory.astro'
+import {unitPath,byUnit} from '../../lib/foundation.mjs'
+import {url,link,byId} from '../../lib/course.mjs'
+import {connections} from '../../lib/electives.mjs'
+---
+<Shell title="進階閱讀 · Advanced study">
+<div class="heading">
+ <div class="eyebrow">選讀　 /　 OPTIONAL</div>
+ <h1><span lang="zh-Hant">進階閱讀</span><small lang="en">Advanced study</small></h1>
+ <p><span lang="zh-Hant">想深究一條方程、一個算法，或驗證一項假設？選一科延伸閱讀，或從下面的課號接續。可以隨時返回主線。</span><small lang="en">Follow a question into its theory or start from a lesson number below. Return to the course at any time.</small></p>
+ <div class="actions"><a href={url('core/')}>← 課程目錄 · Course</a><a href="#by-unit">按共同課號找進階課 · By lesson ↓</a></div>
+</div>
+<TrackDirectory id="tracks"/>
+<section id="by-unit">
+<h2>由共同課程延伸 <small lang="en">Continue from a lesson</small></h2>
+{Object.entries(connections).map(([id,targets])=><article>
+ <a href={unitPath(id)+'?track=course&mode=study'}>↩ {id}　{byUnit[id].title[0]}<small lang="en">{byUnit[id].title[1]}</small></a>
+ <div>{targets.map(dest=><a href={link(dest)+'?fromUnit='+id}>{dest}　{byId[dest].title[0]} ↗<small lang="en">{byId[dest].title[1]}</small></a>)}</div>
+</article>)}
+</section>
+</Shell>
+<style>
+ article{display:grid;grid-template-columns:1fr 1.6fr;gap:.8rem;border-top:1px solid var(--line);padding:1rem 0}
+ article a{display:block}article a+a{margin-top:1rem}
+ @media(max-width:650px){article{grid-template-columns:1fr}article div{margin-inline-start:1rem}}
+</style>

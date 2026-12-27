@@ -6,9 +6,11 @@ import {groups,practicePath,kinds} from './practice.mjs'
 import {route,inquiryLink} from './inquiry.mjs'
 import {chapterList,packLink,soloLink,unitLink} from './writing.mjs'
 import {pathBooks} from '../data/study-path.mjs'
+import {paperCatalogue} from './papers.mjs'
 const notes=JSON.parse(readFileSync('public/notes-files/index.json','utf8'))
 export const sections={start:['自學及比賽','Independent work & contests'],core:notes.courses.core,iq:['建模實作','Modeling practice'],problems:['課本改編題','Textbook practice'],C:['比賽論文','Competition writing'],R:['科研論文','Research writing'],opt:notes.courses.opt,ode:notes.courses.ode,ds:notes.courses.ds,nm:notes.courses.nm,pde:notes.courses.pde,reading:['講座、補充及原有基礎','Lectures & earlier lessons'],workshop:['原有工坊及實驗','Workshops & labs']}
 const rows=[]
+sections.papers=['正式歷屆真題','Official past problems']
 const plain=s=>s.replaceAll('$','').replace(/\s+/g,' ').trim()
 const brief=(s,n)=>s.length>n?s.slice(0,n).trim()+'…':s
 function add(section,id,title,href,extra=[],tags=[],note=''){
@@ -25,9 +27,11 @@ for(const t of notes.items){
  const core=t.course==='core'
  const v=core?byUnit[t.number]:lessons.find(l=>l.route===t.route)
  if(!v||v.title[0]!==t.title[0])throw Error('Unmatched note '+t.id)
- const extra=core?handouts(t.number).slice(0,3).map((x,i)=>[['投影片 · Slides','講義 · Lecture PDF','導學 · Jupyter'][i],x.href]):[]
+ const docs=core?handouts(t.number):[]
+ const extra=docs.map(doc=>[doc.label.join(' · '),doc.href])
  const sub=v.sub?.flatMap(s=>[s.id,...s.title])||[]
  add(t.course,t.number,t.title,url(t.route),extra,[t.id,...sub,...(v.lead||[]),'手寫講義 notes 課後 上堂',core?'beamer python ipynb 投影片':''],t.id)
+ if(core)rows.at(-1).resources=docs.map(({role,step,version,lang,optional,href})=>({role,step,version,lang,optional,href}))
 }
 for(const [i,t] of route.entries()){
  add('iq',t.id,t.title,inquiryLink(t.id),[['基礎 · Unit '+t.unit,unitPath(t.unit)],['實作冊 · PDF p. '+(2+2*i),url('inquiry/practice-book.pdf#page='+(2+2*i))]],[...t.goal,...t.practice,t.id[0]==='P'?'python 程式':''])
@@ -51,6 +55,9 @@ for(const t of groups){
  const links=[['基礎 · Unit '+t.unit,unitPath(t.unit)]]
  if(t.notebook)links.push(['導學 · Jupyter',t.notebook])
  add('problems',t.id,t.prompt.map((s,i)=>brief(plain(s),i?114:44)),practicePath(t),links,[kinds[t.type],t.unit,t.notebook?'python jupyter ipynb 實驗':'',...t.parts.map(x=>x.id)])
+ if(t.parts.length)rows.at(-1).parts=t.parts.map(x=>x.id)
 }
+for(const row of rows)if(row.resources)row.tags+=' '+row.extra.map(x=>x[0]).join(' ')
+for(const p of paperCatalogue)add('papers',p.id,p.title,p.href,[],['真題 past paper'])
 export const catalogue=rows
 export const sectionCounts=Object.fromEntries(Object.keys(sections).map(k=>[k,rows.filter(t=>t.section===k).length]))

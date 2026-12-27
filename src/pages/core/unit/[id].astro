@@ -7,7 +7,12 @@ import Projection from '../../../components/projection/Projection.astro'
 import Revisit from '../../../components/Revisit.astro'
 import ReviewStep from '../../../components/ReviewStep.astro'
 import {bridges} from '../../../data/junior.mjs'
-import {reviewLinks} from '../../../data/core-review.mjs'
+import CourseWarmup from '../../../components/CourseWarmup.astro'
+import Guide from '../../../components/lesson/Guide.astro'
+import Workshop from '../../../components/lesson/Workshop.astro'
+import {lessonTasks,firstProject,firstRow,firstCheck,neighbour} from '../../../components/lesson/guide.mjs'
+import {pathwayFor} from '../../../lib/pathway.mjs'
+import '../../../components/lesson/lesson.css'
 import {groups,practicePath,practiceUnit} from '../../../lib/practice.mjs'
 import {url,link,lessons,byId} from '../../../lib/course.mjs'
 import TrackDirectory from '../../../components/TrackDirectory.astro'
@@ -21,13 +26,23 @@ const extraLabs=groups.filter(t=>t.unit===id&&t.notebook)
 const related=groups.filter(t=>t.unit===id)
 const mainPractice=related.filter(t=>!t.appendix).length
 const archivePractice=related.length-mainPractice
-const unit=available[pos],ch=chapters[unit.chapter-1],all=tasks(l),n=l.concepts.length
+const unit=available[pos],ch=chapters[unit.chapter-1],all=lessonTasks(id,tasks(l)),n=l.concepts.length
 const links=legacyItems(id),readings=refs.filter(r=>r.unit===id)
 const lessonKey=keyFor(id)
 const writing=sources[id]
 const drills=forUnit(id)
 const dynamicView=({'10.1':'rate','10.2':'field','10.3':'mix','10.4':'euler','10.5':'flow'})[id]
 const docs=handouts(id)
+const pathway=pathwayFor(id)
+const first=firstProject(id)
+const next=neighbour(available[pos+1])
+const sample=related.find(t=>!t.appendix)??related[0]
+const pilot=id==='9.2'
+const integration=id==='7.5'
+const outcome=integration?[
+ '用速率乘時長來解釋面積。列出每段寬度、左右和、梯形估計和單位，分清哪些推論需要單調或線性假設。',
+ 'Interpret area as rate times duration. Give interval widths, both endpoint sums, the trapezoidal estimate and units. Identify which conclusions assume monotonicity or linearity.'
+]:l.check
 const optima=({'5.3':'batch','5.4':'descent','5.5':'budget','12.3':'stock'})[id]
 const scaleView=({'2.1':'units','5.1':'balance','10.5':'swing'})[id]
 const marketView=({'10.2':'feedback','11.1':'levy'})[id]
@@ -37,24 +52,82 @@ const routes=Object.fromEntries([...lessons.map(x=>[x.id,link(x.id)]), ...availa
 const labels=['模型與假設 · Model & assumptions','初稿或預測 · First draft or prediction','同儕回饋與證據 · Peer feedback & evidence','修訂稿與限制 · Revision & limitations']
 ---
 <Shell title={id+'　'+l.title.join(' · ')} chapter={ch.id-1} brief={l.lead}>
-<div class="lesson foundation" data-id={lessonKey} data-flavor="foundation">
-<div class="crumb"><a href={url('core/#unit-'+id)}>← {ch.title.join(' · ')}</a><a id="return" hidden></a><span>STAGE {unit.stage}　/　{id}</span></div>
-<div class="heading compact"><h1>{l.title[0]}<small lang="en">{l.title[1]}</small></h1></div>
-<div class="lesson-route">
- {reviewLinks[id].length>0&&<div><b>需要溫習？ · Review</b>
-  {reviewLinks[id].map(r=><a href={r.href}>{r.unit}　{r.title[0]} · <span lang="en">{r.title[1]}</span></a>)}
- </div>}
- <div><b>試做 · Try</b>
-  <a href="#predict">先預測 · Predict</a>
-  <a href="#example">跟例題做 · Worked examples</a>
-  <a href={'#task-'+id+'-capstone'}>獨立做綜合題 · Unit challenge</a>
- </div>
- <details><summary>完成前要核對甚麼？ · What should I check?</summary><Pair pair={l.check}/></details>
+<div class="lesson foundation" data-id={lessonKey} data-flavor="foundation" data-first-task={first?.task} data-lesson-mode="study" data-track="chapter">
+<div class="crumb">
+ <a href={url('core/#unit-'+id)}>← <span lang="zh-Hant">共同基礎</span> <span lang="en">Foundations</span>　{id}</a>
+ <a id="return" hidden></a>
+ <span><span lang="zh-Hant">{ch.title[0]}</span> <span lang="en">{ch.title[1]}</span></span>
 </div>
-<a class="btn" href={url('notes/?id=core-'+id+'&edition=class')}>手寫講義 · Class notes ↗</a>
+<div class="heading compact"><h1><span lang="zh-Hant">{l.title[0]}</span><small lang="en">{l.title[1]}</small></h1></div>
+{id==='1.1'&&<p data-first-only>名牌題的「做好 22 份」指一輪至少可做 22 份。 · A single run must have capacity for at least 22 name tags.</p>}
+<Guide id={id} docs={docs} lesson={{check:outcome}} pathway={pathway} first={first}/>
+<nav class="tabs" aria-label="學習模式 Study mode">{[['read','電子教科書','Read'],['present','課堂投影','Present'],['lab','實驗室','Lab']].map(([mode,z,e],i)=><button data-mode={mode} aria-pressed={i===0?'true':'false'}><span lang="zh-Hant">{z}</span><small lang="en">{e}</small></button>)}</nav>
+<section id="read" class="panel">
+{first&&<div id="first-work" data-first-only></div>}
+<CourseWarmup id={id}/>
+<div id="predict"><Pair pair={l.lead}/></div>
+<div class="study-nav">
+  {bridge&&<a href={url('core/start/#'+bridge.id)}>手算起步　{bridge.title[0]} · {bridge.title[1]} ↗</a>}
+  <a href={url('notes/?id=core-'+id+'&edition=class')} target="_blank" rel="noopener"><span lang="zh-Hant">手寫講義</span> <span lang="en">Class notes</span> ↗</a>
+ </div>
+<section class="inquiry"><h2><span lang="zh-Hant">先試一試</span> <small lang="en">Explore first</small></h2><Pair pair={l.explore}/></section>
+<h2><span lang="zh-Hant">建立模型</span> <small lang="en">Explain the model</small></h2>
+{integration&&<p><span lang="zh-Hant">先學速率、面積和梯形法，試做第一組。學完 7.2 的抽樣和隨機種子，再回來做第二組。</span> <span lang="en">Start with rates, area and the trapezoidal rule in set 1. Return to set 2 after sampling and random seeds in 7.2.</span></p>}
+{(integration?l.theory.slice(0,3):l.theory).map((p,i)=><div class="step"><b>0{i+1}</b><Pair pair={pilot&&i===3?[
+ '供水或貨運可把每條路線當一個變數。每個來源列總流出上限。每個地點的需求等式可消去一個運量，只有剩下兩個自由變數時，才可直接畫在平面。兩來源供應三地，六個運量消去三個後仍有三個。',
+ 'Use a variable per route and bound each source’s outflow. Each independent demand equation eliminates one shipment. Draw a plane graph when two free variables remain. With two sources serving three sites, six shipments minus three demand equations still leave three variables.'
+ ]:p}/></div>)}
+{pilot&&<small>紙本補註　消元後先數剩餘變數，才決定能否畫平面圖。 · Print clarification · Count the remaining variables before graphing.</small>}
+{id==='1.3'&&<p><a href={url('core/arrivals.html')} target="_blank" rel="noopener">固定十二人的到達時間，再改成隨機到達。哪一項分類改變了？<small lang="en">Switch from fixed to random arrivals. Which classification changes? ↗</small></a></p>}
+<div class="reason"><h3><span lang="zh-Hant">為何成立？</span><small lang="en">Justify each step</small></h3>{l.proof.map(p=><Pair pair={p}/>)}</div>
+{l.extension?.length>0&&<details id={pilot?"advanced-simplex":"extension"} class="extra"><summary>{pilot?"進階選讀 · 單純形代換 · Optional simplex substitution":"延伸閱讀 · Explore further"}</summary>{l.extension.map(p=><Pair pair={p}/>)}</details>}
+<h2 id="example"><span lang="zh-Hant">例題與練習</span> <small lang="en">Examples and practice</small></h2>
+{docs.filter(d=>d.role==='lecture').map(d=><a href={d.href} data-doc={d.role} target="_blank" rel="noopener"><span lang="zh-Hant">跟讀講義</span> <span lang="en">Lecture notes</span> · {d.pages} pp. ↗</a>)}
+
+<p>先寫下判斷，再打開「對照課後版，再修訂」。找出第一次不同的地方，保留錯因。自查紀錄不代表老師已評分。
+ <small lang="en">Write your attempt first. Open Compare and revise. Find the first difference and keep your correction. Self-review is not a grade.</small></p>
+{l.concepts.map((c,i)=>{
+ const deferred=integration&&i===1
+ const Group=deferred?'details':'section'
+ return <Group class:list={['concept-block',{extra:deferred}]} id={'concept-'+(i+1)}>
+ {deferred&&<>
+  <summary><span lang="zh-Hant">學完 7.2 再做 · 隨機撒點與種子</span> <span lang="en">After 7.2 · Random sampling and seeds</span></summary>
+  <Pair pair={l.theory[3]}/>
+ </>}
+ <div class="example"><h3>{i+1}　<span lang="zh-Hant">{c.name[0]}</span><small lang="en">{c.name[1]}</small></h3><Pair pair={c.example}/></div>
+ <div data-slot={all[i].id}></div>
+ {i===(integration?1:0)&&sample&&<details class="optional-practice">
+ <summary><span lang="zh-Hant">選做 · {pilot?'畫可行域，檢查餘量':'試一道同課改編題'}</span> <span lang="en">Optional · {pilot?'Graph the region and check slacks':'Try a related problem'}</span>　{sample.id}</summary>
+ <Pair pair={sample.prompt}/>
+ <a class="btn" href={practicePath(sample)} target="_blank" rel="noopener">{sample.id} · 試做 · Try ↗</a>
+ {mainPractice>0&&<a class="practice-link" href={practiceUnit(id)}>同課改編題 · Related textbook practice ({mainPractice}) →</a>}
+{archivePractice>0&&<a class="practice-link" href={practiceUnit(id)+'&collection=archive'}>選讀附錄 · Optional practice ({archivePractice}) →</a>}
+
+ </details>}
+ {deferred&&<details class="extra"><summary>延後、補底與挑戰 · Revisit and extra practice</summary>
+  {all.filter(t=>t.n===2&&t.type!=='now').map(t=><div data-slot={t.id}></div>)}
+ </details>}
+ </Group>
+})}
+<h2 id="independent"><span lang="zh-Hant">獨立試做</span> <small lang="en">Try it independently</small></h2>
+{id==='9.1'&&<details class="extra">
+ <summary>怎樣證明沒有更便宜的配方？ · How can I rule out a cheaper blend?</summary>
+ <Pair pair={['先試另一組單價。假設每升甲 5 元、乙 4 元，兩條下限左方是 $2x+y$ 和 $x+2y$。把第一條乘 2，第二條乘 1，相加正好是 $5x+4y$。兩個倍數都非負，下限方向不變。','Try prices of 5 and 4 per litre. Multiply the bound on $2x+y$ by 2 and the bound on $x+2y$ by 1. Their sum bounds $5x+4y$ below. Both multipliers are nonnegative, so the direction is unchanged.']}/>
+ <Pair pair={['換回題目單價。設兩倍數為 $a,b$，把 $2a+b$ 和 $a+2b$ 分別對準甲、乙單價。若可行配方能取到下限，就證明已最便宜。整桶另試甲桶數 0、1、2，乙桶數補足兩桶，逐行代回三條限制。','For the actual prices match $2a+b$ and $a+2b$ to the two unit prices. A feasible blend attaining the bound proves optimality. For two whole drums, try 0, 1 and 2 drums of A and fill the rest with B. Check all three constraints in each row.']}/>
+</details>}
+<div data-slot={id+'-capstone'}></div>
+<section class="checks" id="check">
+ <h3><span lang="zh-Hant">核對結果</span> <small lang="en">Check your work</small></h3>
+ <Pair pair={outcome}/>
+ {pilot&&<Pair pair={['瀏覽器程式示範義賣的五個角點。把限制、角點和收益式換成木工作坊的數據，或直接下載「木工核對」實驗。重算兩個打磨上限，對照手算表。','The browser example uses the five bake-sale vertices. Replace its constraints, vertices and profit formula or download the workshop notebook below. Check both finishing limits against your table.']}/>}
+ {id==='7.2'&&<p><a data-review-unit="7.5" data-chapter-review="true" data-course-review="true" href={unitPath('7.5')+'#concept-2'}>
+  <span lang="zh-Hant">試用本課的抽樣方法，回到 7.5 第二組估計面積</span> <span lang="en">Apply sampling to area in 7.5, set 2</span> ↗
+ </a></p>}
+ <button type="button" data-switch="lab">試跑程式 · Run in Python ↗</button>
+</section>
 {docs.length>0&&<nav class="lesson-docs" aria-label="下載課堂教材 Download class materials">
- {docs.map(doc=><a href={doc.href} download={doc.file}>
- <span>{doc.label[0]} <small lang="en">{doc.label[1]}</small></span>
+ {docs.map(doc=><a href={doc.href} download={doc.file} data-doc={doc.role} data-version={doc.version}>
+ <span><span lang="zh-Hant">{doc.label[0]}</span> <small lang="en">{doc.label[1]}</small></span>
  <span>{doc.ext}{doc.pages?' · '+doc.pages+' pp.':''} ↓</span></a>)}
 </nav>}
 {['2.3','9.3','9.5'].includes(id)&&<p><a href={url('core/calendar/')}>先用九格手算，再排程、改期和比較最壞延誤 · Calendar lab and worst delays →</a></p>}
@@ -118,40 +191,22 @@ const labels=['模型與假設 · Model & assumptions','初稿或預測 · First
  <a href={url('core/decisions.html')+'#'+roomView} target="_blank" rel="noopener">決策教室 · Five decision demos ↗</a>
  <a href={url('core/decisions.html')} download="Decision-classroom.html">離線教室 · Save offline ↓</a>
 </nav>}
-<style>
- .lesson-route{border-block:1px solid var(--line);padding:.6rem 0;margin-bottom:1rem}
- .lesson-route>div{display:flex;flex-wrap:wrap;gap:.2rem 1rem;margin-bottom:.45rem;align-items:baseline}
- .lesson-route{font-size:.96rem}
- .lesson-route summary{cursor:pointer}
- .room-entry{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.55em 1.1em;margin:1em 0}
- .room-entry a{color:inherit;font-size:.94rem;font-weight:650;text-underline-offset:.22em}
-</style>
-<nav class="tabs" aria-label="學習模式 Study mode">{[['read','電子教科書','Read'],['present','課堂投影','Present'],['lab','實驗室','Lab']].map(([mode,z,e],i)=><button data-mode={mode} aria-pressed={i===0?'true':'false'}>{z}<small lang="en">{e}</small></button>)}</nav>
-<section id="read" class="panel">
+
+<h3><span lang="zh-Hant">延後練習</span> <small lang="en">Revisit after a break</small></h3>
+<output id="progress" aria-live="polite"></output>
+{all.slice(n,n*2).filter(t=>!integration||t.n!==2).map(t=><div data-slot={t.id}></div>)}
+<details class="extra"><summary>補底與挑戰 · Extra practice ({integration?2:2*n})</summary>
+ {all.slice(n*2+1).filter(t=>!integration||t.n!==2).map(t=><div data-slot={t.id}></div>)}
+</details>
 <div class="actions">
  <a href={url('core/start/#trail')}>建模自學路線 · First project ↗</a>
- {bridge&&<a href={url('core/start/#'+bridge.id)}>手算起步　{bridge.title[0]} · {bridge.title[1]} ↗</a>}
+ <a href={url('core/papers/independent/')}>按代碼獨立選模 · Choose by code ↗</a>
+
  {unit.chapter>=12&&<a href={url('core/transfer/')}>自己選方法 · New challenges ↗</a>}
   {['3.1','6.4','7.1','7.2','7.3','8.4','9.3','11.1','12.1','12.2','12.3','14.2','15.1','15.2'].includes(id)&&<a href={url('core/contest/#'+(['3.1','6.4','12.2'].includes(id)?'rows':id.startsWith('7.')?'chance':['8.4','9.3','11.1','12.3'].includes(id)?'choice':id==='12.1'?'read':'deliver'))}>歷屆題實作 · Contest workshop ↗</a>}
   {['3.1','8.4','11.1','12.1','12.2','14.2','15.1'].includes(id)&&<a href={url('core/team/')}>三人實作 · Team workshop ↗</a>}
 </div>
-<div id="predict"><Pair pair={l.lead}/></div>
-{mainPractice>0&&<a class="practice-link" href={practiceUnit(id)}>同課改編題 · Related textbook practice ({mainPractice}) →</a>}
-{archivePractice>0&&<a class="practice-link" href={practiceUnit(id)+'&collection=archive'}>選讀附錄 · Optional practice ({archivePractice}) →</a>}
-<div class="study-nav"><a href="#example">例題與練習 · Examples ↓</a><a href="#independent">獨立練習 · Practice ↓</a>{drills.length>0&&<a href="#fieldwork">研究實作 · Apply ↓</a>}<a href="#writing">英文寫作 · Writing ↓</a><button data-switch="lab">Python ↗</button></div>
-<section class="inquiry"><h2>先試一試 <small>Explore first</small></h2><Pair pair={l.explore}/></section>
-<h2>建立模型 <small>Explain the model</small></h2>
-{l.theory.map((p,i)=><div class="step"><b>0{i+1}</b><Pair pair={p}/></div>)}
-{id==='1.3'&&<p><a href={url('core/arrivals.html')} target="_blank" rel="noopener">固定十二人的到達時間，再改成隨機到達。哪一項分類改變了？<small lang="en">Switch from fixed to random arrivals. Which classification changes? ↗</small></a></p>}
-<div class="reason"><h3>為何成立？<small>Justify each step</small></h3>{l.proof.map(p=><Pair pair={p}/>)}</div>
-{l.extension?.length>0&&<details class="extra"><summary>延伸閱讀 · Explore further</summary>{l.extension.map(p=><Pair pair={p}/>)}</details>}
-<h2 id="example">例題與練習 <small>Examples and practice</small></h2>
-<p>先寫下判斷，再打開「對照課後版，再修訂」。找出第一次不同的地方，保留錯因。自查紀錄不代表老師已評分。
- <small lang="en">Write your attempt first. Open Compare and revise. Find the first difference and keep your correction. Self-review is not a grade.</small></p>
-{l.concepts.map((c,i)=><section class="concept-block" id={'concept-'+(i+1)}>
- <div class="example"><h3>{i+1}　{c.name[0]}<small lang="en">{c.name[1]}</small></h3><Pair pair={c.example}/></div>
- <div data-slot={all[i].id}></div>
-</section>)}
+
 {drills.length>0&&<section id="fieldwork" class="inquiry">
  <div class="eyebrow">由手算到獨立研究　/　APPLY THE METHOD</div>
  {drills.map(t=><article>
@@ -169,26 +224,21 @@ const labels=['模型與假設 · Model & assumptions','初稿或預測 · First
 <aside class="inquiry" id="writing">
  <div class="eyebrow">PAPER WRITING　/　{id}</div>
  <h3>用這一課的結果練習英文 <small lang="en">Write about this lesson</small></h3>
- <Pair pair={writing.bridge}/>
+ {id==='9.1'?<Pair pair={['用剛才的配料量寫英文建議。交代桶數、節省款額和單價假設，再用 C09 的格式整理符號。','Use your blend to recommend drum counts in English. State the saving and the price assumption. Adapt the C09 notation table to your ingredients.']}/>:<Pair pair={writing.bridge}/>}
  {unit.chapter===13&&<p>必修只需交分章稿、驗證與互評修訂。完整個人論文屬選修。<small lang="en">Submit individual sections, verification and peer revisions. A full individual paper is optional.</small></p>}
  <div class="actions">{writing.units.map((code,i)=><a class={i===0?'btn':''} href={fromCore(code,id)}>{code} · {lookup[code]?.title.join(' · ')} →</a>)}</div>
  <a href={url('writing/')}>所有寫作單元及範本 · All writing units and templates ↗</a>
 </aside>
 <Revisit index={pos}/>
-<h2 id="independent">獨立練習 <small>Independent work</small></h2>
-<p>隔一段時間再做延後變式。嘗試先寫做法，然後才開提示。綜合題可跨堂完成。<small lang="en">Come back to the variations after a break. Record your approach before opening a hint. The unit challenge can span several sessions.</small></p>
-<output id="progress" aria-live="polite"></output>
-{all.slice(n,n*2+1).map(t=><div data-slot={t.id}></div>)}
-<details class="extra"><summary>補底與挑戰 · Extra practice ({2*n})</summary>
- {all.slice(n*2+1).map(t=><div data-slot={t.id}></div>)}
-</details>
-<div class="checks"><h3>自我檢查 · Self-check</h3><Pair pair={l.check}/></div>
 {id==='15.3'&&<TrackDirectory/>}
 {id==='10.5'&&<div class="see"><a href={url('cases/flushing/')}>由兩室交換到沖洗決策 · The flushing challenge across five electives →</a></div>}
+{pathway.branches.length>0&&<div class="see">{pathway.branches.map(([z,e,href])=>
+ <a href={href}><span lang="zh-Hant">{z}</span> <span lang="en">{e}</span> ↗</a>)}</div>}
 {connections[id]&&<div class="see">接着選讀 · Continue into an elective
  {connections[id].map(k=><a href={link(k)}>{byId[k].label[0]}　·　{byId[k].title[0]} ↗<small lang="en">{byId[k].label[1]} · {byId[k].title[1]}</small></a>)}
 </div>}
 {id==='14.1'&&<details class="extra"><summary>情境來源 · Scenario background</summary>
+ <a href={url('core/papers/q6zf/')}>重練 A · Review A</a>　<a href={url('core/papers/r4wk/')}>重練 B · Review B</a>
 <p>葉片與露營的選題情境取材自 Giordano 等第五版附錄 A 收錄的 2012 年題材。練習使用自編資料，可直接按本課條件完成。<small lang="en">The leaf and camping themes draw on 2012 topics listed in Appendix A of Giordano et al., fifth edition. This self-contained activity uses original simulated data.</small></p></details>}
 {(readings.length>0||links.length>0)&&<div class="cross-reading"><h3>延伸閱讀 <small>Further reading</small></h3>
 {readings.map(r=><a href={url('core/books/?ref='+r.book+r.section)}>{r.book} §{r.section}　{r.title.join(' · ')}　{r.extension?'延伸 · Extension':'必修 · Core'} ↗</a>)}
@@ -196,6 +246,8 @@ const labels=['模型與假設 · Model & assumptions','初稿或預測 · First
 </section>
 <Projection id={id} l={l} all={all} taskNames={taskNames}/>
 <section id="lab" class="panel" hidden>
+<div data-for-mode="class"><h2>課堂程式 · Classroom code</h2><pre><code>{l.code}</code></pre>
+ <p>切換至自學才可編輯個人程式。 · Switch to self-study to edit personal code.</p></div>
 <h2>實驗與紀錄 <small>Experiment and record</small></h2>
 <Pair pair={l.lab}/>
   {id==='9.4'&&<button data-network>試運貨　最短路徑與最大流 · Try shortest paths and maximum flow</button>}
@@ -232,10 +284,20 @@ const labels=['模型與假設 · Model & assumptions','初稿或預測 · First
 </section>
 <div id="draft-bank" hidden>
 {all.map(t=><section class="exercise-card" id={'task-'+t.id} data-task={t.id} data-type={t.type}>
- <div class="task-heading"><b>{taskNames[t.type].join(' · ')}</b><span class="small-id">{t.id}</span></div>
- <Pair pair={t.prompt}/>
- <label>先寫低你的判斷 · Record your first attempt<textarea rows="3" data-attempt="initial"></textarea></label>
+ <div class="task-heading">
+  <b data-full-lesson><span lang="zh-Hant">{taskNames[t.type][0]}</span> <span lang="en">{taskNames[t.type][1]}</span></b>
+  {first?.task===t.id&&<b data-first-only><span lang="zh-Hant">{first.title[0]}</span> <span lang="en">{first.title[1]}</span></b>}
+  <span class="small-id">{t.id}</span>
+ </div>
+ {pilot&&t.type==='capstone'&&<h3><span lang="zh-Hant">木工作坊</span> <small lang="en">Wood workshop</small></h3>}
+ {id==='15.1'&&t.type==='capstone'?<>
+  <div data-first-only><Pair pair={firstRow}/></div>
+  <div data-full-lesson><Pair pair={t.prompt}/></div>
+ </>:<Pair pair={t.prompt}/>}
+ <label><span lang="zh-Hant">先寫低你的判斷</span> <span lang="en">Record your first attempt</span><textarea rows="3" data-attempt="initial"></textarea></label>
  <details class="task-hint"><summary>提示 · Hint</summary><Pair pair={t.hint}/></details>
+ {pilot&&t.type==='capstone'&&<Workshop original={l.capstone.prompt}/>}
+ {id==='15.1'&&t.type==='capstone'&&<details data-first-only><summary>寫好後核對這一行 · Check your row after writing</summary><Pair pair={firstCheck}/></details>}
  <ReviewStep unit={id} task={t.id}/>
 </section>)}
 </div>
@@ -243,8 +305,14 @@ const labels=['模型與假設 · Model & assumptions','初稿或預測 · First
 <p>草稿儲存在這個瀏覽器。轉換裝置前匯出整個單元，只匯入自己信任的備份。<small lang="en">Drafts stay in this browser. Export the unit before switching devices. Only import trusted backups.</small></p>
 <div class="control"><button data-down="md">報告 · Report ↓</button><button data-down="json">單元備份 · JSON ↓</button><label class="upload">重開 · Import ↑<input type="file" id="upload" accept=".json"/></label><output id="save" aria-live="polite"></output></div>
 </section>
-<nav class="adjacent">{pos>0?<a href={unitPath(available[pos-1].id)}>← {available[pos-1].id}　{available[pos-1].title[0]}<small>{available[pos-1].title[1]}</small></a>:<a href={url('core/')}>← 課程目錄 · Course</a>}
-{available[pos+1]?<a href={unitPath(available[pos+1].id)}>{available[pos+1].id}　{available[pos+1].title[0]} →<small>{available[pos+1].title[1]}</small></a>:<a href={url('core/')}>課程目錄 · Course →</a>}</nav>
+{first&&<a class="log-step" data-first-only href={url('core/start/#step-'+first.index)}>↩ 把結果記入第 {first.index} 步 · Record evidence for step {first.index}</a>}
+<a class="btn" data-return-next hidden></a>
+<nav class="adjacent" aria-label="下一步 · Continue">
+ <a href={url('core/#'+pathway.key)}>← 課程目錄 · Course</a>
+ <a data-chapter-next href={next.href}><span lang="zh-Hant">{next.title[0]}</span> <small lang="en">{next.title[1]}</small> →</a>
+ <a data-course-next href={pathway.next}><span lang="zh-Hant">{pathway.nextTitle[0]}</span> <small lang="en">{pathway.nextTitle[1]}</small> →</a>
+ {first&&<a data-first-only href={first.next}><span lang="zh-Hant">{first.nextTitle[0]}</span> <small lang="en">{first.nextTitle[1]}</small> →</a>}
+</nav>
 <script id="routes" type="application/json" set:html={JSON.stringify(routes)}/>
 </div>
 </Shell>

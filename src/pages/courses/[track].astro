@@ -15,7 +15,7 @@ const words=(ch,n,l,i)=>[lessonID(key,n,i+1),n+'.'+(i+1),...ch.title,...ch.prep,
 const fields=[['question','研究問題','Question'],['baseline','基準模型','Baseline'],['test','對照與壓力測試','Comparison and stress test'],['evidence','提交證據','Evidence to submit']]
 ---
 <Shell title={t.title.join(' · ')} chapter={t.color}>
-<div class="crumb"><a href={url('#tracks')}>← 五大選修 · Electives</a><span>{key.toUpperCase()}　/　13 CHAPTERS</span></div>
+<div class="crumb"><a href={url('advanced/')}>← 進階閱讀 · Advanced</a><span>{key.toUpperCase()}　/　13 CHAPTERS</span></div>
 <div class="course-top">
  <div class="heading compact">
   <h1>{t.title[0]}<small lang="en">{t.title[1]}</small></h1>

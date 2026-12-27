@@ -101,7 +101,7 @@ export const milestones=[
  ['1.1','辨認決策','Frame the decision','保留名牌題初稿，核對兩台、三台的產量，再試 16 份。','Keep your first name-tag attempt. Check both capacities, then try 16 tags.','core/unit/1.1/#task-1.1-1-now','share'],
  ['P1','讓程式說明手算','Check your arithmetic in Python','先算一個圓環用量。在瀏覽器內跑兩種長度，毋須安裝。','Calculate one loop. Run both ribbon lengths in your browser, no installation needed.','core/inquiry/p1/','stock'],
  ['3.1','由原表做決定','Decide from data','指出一個有效零值、一個缺值和令決策改變的界限。','Find a valid zero, a missing value and a threshold that would change the decision.','core/unit/3.1/#task-3.1-capstone','data'],
- ['15.1','演練天象館模擬賽','Rehearse the planetarium contest','先算一行。再比較所有售量，分開測試取消改期和改變缺席概率。','Work one row first. Then compare all sales levels. Test cancellation and changed absence probabilities separately.','core/unit/15.1/#task-15.1-capstone','expect'],
+ ['15.1','試算天象館的一行','Check one planetarium scenario','售 12 張，全部到場。比較全退補和先改期一人的淨分。留下算式便可以繼續。','Sell 12 tickets with no absences. Compare compensating all extras with rebooking one first. Keep the calculations and move on.','core/unit/15.1/#task-15.1-capstone','expect'],
  ['N1 / B1','試一道新題','Tackle an unfamiliar brief','先寫自己的方法。提出另一種合理做法，找出會令建議改變的條件。','Start with your own method. Try a rival rule and find when the advice changes.','core/transfer/','compare'],
  ['C01','寫作與交接','Write and hand over','寫一句決策問題，再做一頁有圖和來源的稿件。獨自重算一行，標記「自測，待同伴覆核」。','Write a decision question. Make a one-page draft with a figure and source. Reproduce a row on your own and mark peer review pending.','writing/solo/c01/?case=other#wr-first-draft','']
 ]

@@ -1,0 +1,157 @@
+---
+import Shell from '../../../components/Shell.astro'
+import T from '../../../components/PaperText.astro'
+import {url} from '../../../lib/course.mjs'
+import {papers,selectPaper,paperLink,paperPath} from '../../../lib/papers.mjs'
+import '../../../styles/papers.css'
+export const getStaticPaths=()=>papers.map(p=>({params:{id:p.id},props:{p}}))
+const {p}=Astro.props
+const demo=p.stage==='demo', team=p.key==='team', report=p.key==='report'
+const type=p.stage==='repeat'?['重練','Review only']:demo?['分拆示範','Guided excerpt']:team?['三人限時賽','Timed team paper']:report?['英文短報告','Short report']:['獨立練習','Independent paper']
+const alt=p.stage==='solo'?selectPaper(p.key,'alternate'):null
+const ref=team?p.id.toUpperCase():p.ref
+const fields=[
+ ['brief','問題理解、限制、每問交件及資料來源','Decision, limits, deliverables for each part and sources'],
+ ['methods','寫兩種可行做法。為何選這一種？','Propose two approaches. Why choose this one?'],
+ ['trial','試算一行。寫明輸入、假設、單位和結果。數值量級有何依據？缺少數據時，說明排序和範圍能否成立。','Check one row with inputs, assumptions, units and result. Justify magnitudes. With missing data, explain which rankings and ranges are defensible.']
+]
+const later=[
+ ['audit','獨立覆算原結果。另改一項模型關係，重算所薦方案，指出改選條件。','Independently verify the result. Change one model relationship, recompute the recommended plan and state what would change the advice.'],
+ ['english',team?'英文論文初稿及各問頁碼':report?'英文短報告初稿，附比較表及分歧個案':'英文初稿，向決策者交代建議、比較數字和限制',
+   team?'Initial English paper and page map':report?'First report in English, comparison table and conflicting cases':'First paragraph in English with a recommendation, comparison and limitation'],
+ ['revision','修訂後的英文及修改依據，保留原稿','Revised English and reasons for changes. Keep the original above.'],
+ ['handoff','覆核者代號、輸入版本、獨立重算結果、差異及待辦。獨做請標明自測。','Checker alias, input version, independent result, differences and open issues. Label solo checks as self-tests.']
+]
+---
+<Shell title={type.join(' · ')+' · '+ref}>
+<article class="pp" data-paper={p.id} data-kind={demo?'demo':team?'team':'solo'}>
+ <div class="crumb">
+  <a href={url('core/papers/')}>← 比賽練習 · Past papers</a>
+  <span>{p.id.toUpperCase()}</span>
+ </div>
+ <div class="pp-row pp-tools">
+  <div role="group" aria-label="模式 · Mode"><button data-view="study" aria-pressed="true">自學 · Study</button><button data-view="class" aria-pressed="false">上堂 · Class</button></div>
+ </div>
+ <p class="eyebrow">{ref}　/　{type.join(' · ')}</p>
+ <h1><T value={team?type:p.title}/></h1>
+ {p.stage==='repeat'&&<p class="pp-band"><T value={['14.1 和寫作課曾用這個情境。這裏只作重練。','This scenario appears in 14.1 and in writing exercises. Use it for review only.']}/></p>}
+ <noscript>請開啟 JavaScript 以記錄草稿、開題及核對。 · Enable JavaScript for the workspace, timed brief and checks.</noscript>
+ {team&&<section class="pp-band">
+  <p><T value={['先約定校內時限和資料範圍，三人同時開題，各自讀題和提案。確認分工前不交換模型。獨做請標明自測。','Agree on a time limit and allowed sources. Start together and read independently. Write a proposal before sharing methods. Mark any solo run as a self-test.']}/></p>
+  <form id="pp-start" class="pp-row">
+   <label><T value={['計時方式','Timing']}/><select name="timing">
+    <option value="length">個人時長 · Duration</option><option value="deadline">全隊截止 · Team deadline</option>
+   </select></label>
+   <label id="pp-length"><T value={['時限（分鐘）','Minutes']}/> <input required name="minutes" type="number" min="1" max="43200" step="1"/></label>
+   <label id="pp-fixed" hidden><T value={['本機日期與時間','Date and time on this device']}/><input type="datetime-local" name="due" step="1" disabled/></label>
+   <button class="btn">開始並開題 · Start and open</button>
+  </form>
+  <div id="pp-share" hidden>
+   <p id="pp-deadline"></p>
+   <label><T value={['全隊用同一連結，先核對 UTC 時間。只分享題號和截止時間，各人另存草稿。','Share this link and verify the UTC deadline together. Only the code and deadline travel with the link. Drafts stay on each device.']}/><input id="pp-team-link" readonly/></label>
+   <button type="button" id="pp-copy">複製連結 · Copy link</button>
+   <output role="status" id="pp-copied"></output>
+  </div>
+  <p id="pp-conflict" role="alert"></p>
+  <small><T value={['倒數按本機時鐘計算。到時仍可完成草稿，遲交會有標記。完賽後可下載紀錄。','This practice clock uses device time. Work can continue after time runs out. Late finishes are labelled and the record remains downloadable.']}/></small>
+  <output id="pp-clock"></output>
+  <p id="pp-alert" role="alert"></p>
+  <button id="pp-retry" hidden>重讀題本 · Retry brief</button>
+ </section>}
+ <div id="pp-work" hidden={team}>
+  <section id="brief">
+   {team&&<h2 id="pp-title"></h2>}
+   {!demo&&<details id="pp-seen">
+    <summary>以前見過這題？ · Seen this before?</summary>
+    <p><T value={['讀過任何一問、改述或同題文章，即算重練。若替換題也看過，請從主辦方題庫另選經核實的原題。','A prior excerpt, paraphrase or paper on this problem counts as review. If you know the replacement too, choose another verified official brief.']}/></p>
+    <div class="pp-row">
+     {alt?<a data-seen href={paperLink(alt.id)}>改做另一題 · Switch papers →</a>:<a data-seen href="https://contest.comap.com/undergraduate/contests/matrix/index.html" target="_blank" rel="noopener noreferrer">主辦方題庫 · Official archive ↗</a>}
+     <button data-seen>這次作重練 · Mark as review</button>
+    </div>
+   </details>}
+   <p id="pp-status" role="status"></p>
+   <p id="pp-scope">{!team&&<T value={p.scope}/>}</p>
+   <div class="pp-row">
+    <a class="btn" id="pp-source" hidden={!!p.rows} href={team?undefined:p.source} target="_blank" rel="noopener noreferrer">原題 · {team?'Official brief':p.ref} ↗</a>
+    {p.file&&<a href={p.file} target="_blank" rel="noopener noreferrer">原題附表 · Official XLSX ↗</a>}
+    {p.figure&&<a href={p.figure} target="_blank" rel="noopener noreferrer">機艙圖 · Official figures PDF ↗</a>}
+   </div>
+   {!team&&p.source.endsWith('/problems/')&&<p class="pp-note"><T value={['年度頁含其他題。用頁內搜尋只找 PROBLEM '+p.ref.at(-1)+'。如曾讀其他題，下次遇到它請標為重練。','The annual page contains other papers. Find only PROBLEM '+p.ref.at(-1)+'. If you see another question, treat it as review when it comes up.']}/></p>}
+   <p id="pp-data">{!team&&<T value={p.data}/>}</p>
+   {p.rows&&<pre class="pp-rows">{p.rows}</pre>}
+   {team&&<p class="pp-band" id="pp-delivery"></p>}
+   {team&&<section hidden id="pp-records">
+    <h3><T value={['校內演練補充資料 · 全球 2022','Practice data · World, 2022']}/></h3>
+    <p><T value={['本次校內演練用 2022 作共同基準年。以下資料由課程另行整理。原卷沒有指定數據表。可自行取捨，引用時列明來源、年份、單位及任何另設假設。','Use 2022 as the reference year for this classroom run. The course provides these optional records separately from the original brief. Identify the source, year, units and any additional assumptions.']}/></p>
+    <ul></ul>
+   </section>}
+  </section>
+  {demo&&<section class="pp-steps">
+   <h2><T value={['課堂分拆','Guided steps']}/></h2>
+   <ol>{p.steps.map(s=><li><T value={s}/></li>)}</ol>
+   <details>
+    <summary>試算後核對 · Check your calculation</summary>
+    <p><T value={p.check}/></p>
+    <blockquote lang="en">{p.sentence}</blockquote>
+   </details>
+  </section>}
+  <section id="draft">
+   <h2><T value={['先獨立寫下做法','Your first attempt']}/></h2>
+   <p><T value={['先寫三項，再保留初稿。任何有依據的方法都可以。','Complete all three prompts, then keep a first draft. Any justified approach is welcome.']}/></p>
+   <div class="pp-private" hidden>
+    <p class="pp-note"><T value={['只存這個瀏覽器。請用代號，離開前下載備份。','Saved in this browser only. Use aliases and download a backup before leaving.']}/></p>
+    {fields.map(([id,zh,en])=><label><T value={[zh,en]}/><textarea rows="3" data-field={id} maxlength="12000"></textarea></label>)}
+    <div class="pp-row">
+     <button id="pp-freeze" class="btn">保留初稿 · Keep first draft</button>
+     <button id="pp-hint" hidden>開啟核對提示 · Show hint</button>
+    </div>
+    <p id="pp-frozen"></p>
+    <p id="pp-hint-text" class="pp-band" hidden></p>
+    <p id="pp-error" role="alert"></p>
+   </div>
+   <div class="pp-project" hidden>
+    <ol>{fields.map(([,zh,en])=><li><T value={[zh,en]}/></li>)}</ol>
+    <p><T value={['投影時只顯示題目和任務。請在自己的裝置切到自學作答。','Class view shows public prompts only. Switch to Study on a private device to write.']}/></p>
+   </div>
+  </section>
+  <section id="write">
+   <h2><T value={team?['英文論文和三人交接','English paper and team handoff']:report?['比較和修訂','Comparison and revision']:['用英文交代決定','Explain your decision in English']}/></h2>
+   {team&&<details>
+    <summary>交接及交卷前覆核 · Handoff and final checks</summary>
+    <ol>
+     <li><T value={['每人先寫一份獨立提案，才交換初稿。一人記下分歧、最後取捨及時間。','Write separate proposals before sharing first drafts. Record one disagreement, the decision and the time.']}/></li>
+     <li><T value={['每個重要輸入旁寫來源、年份、單位。將題本數據、量度、自設假設分欄。遇到缺值，寫可接受範圍及甚麼觀察會推翻建議。','List source, year and unit beside every important input. Separate packet data, observations and assumptions. For gaps give bounds and identify evidence that could reverse the advice.']}/></li>
+     <li><T value={['用同一份輸入比較原有做法及建議。分別報告整體及最差情況。用另一組資料核對預測，若沒有實測，說明日後怎樣檢驗及何時要停用。','Compare existing practice and the proposal on the same inputs. Report both overall and worst outcomes. Test a prediction on separate data. If observations are missing, specify a future check and a stop rule.']}/></li>
+     <li><T value={['圈出「至少」「最多」「最佳」。每次在摘要、正文或信件引用，都要寫出比較範圍和固定條件。請同伴只放寬一項限制，找一個能推翻原句的例子，然後收窄結論。','Circle every claim of a minimum, maximum or best choice. Carry the comparison set and fixed conditions into the summary, body and letter. Ask a teammate to relax one constraint and look for a counterexample. Then narrow the claim.']}/></li>
+     <li><T value={['逐問對照原卷、段落、表格、附件和頁碼。給決策者的信要核對所薦方案的同一批數字、上限和改選條件。三人各重開一次最終 PDF，核查字級、圖表、單位、引文及該年披露要求。','Map each task to a section, table, attachment and page. Match letter figures, limits and action triggers to the recommended option. Each teammate should reopen the final PDF to check type size, exhibits, units, citations and the applicable disclosure rules.']}/></li>
+    </ol>
+    <a href={url('activities/team-check.csv')} download>下載空白交接表 · Blank handoff sheet ↓</a>
+   </details>}
+   {team?<p><T value={['三份提案合併成逐問清單。三人分管模型、數據重算、英文及圖表。輪流只傳輸入和規則，重算後再對照。逐問填入結論、圖表及頁碼，核對摘要、正文與附件一致。','Merge three proposals into a checklist. Assign methods, data checks, and writing with figures. Pass only inputs and rules around the team, then compare independent results. Map each part to a conclusion, exhibit and page. Reconcile the summary, body and attachments.']}/></p>
+    :<p><T value={['先寫誰要做甚麼，再用同一條件下的數字比較。最後說明一個令建議失效的條件。','State who should do what. Compare numbers under identical conditions. End with a condition that would overturn your advice.']}/></p>}
+   {!team&&<blockquote lang="en">We recommend ___ for ___. Under ___, the result changes from ___ to ___ [units]. This advice may change if ___.</blockquote>}
+   <div class="pp-private" hidden>
+    {later.map(([id,zh,en])=><label><T value={[zh,en]}/><textarea rows={id==='english'||id==='revision'?6:3} data-field={id} maxlength="160000"></textarea></label>)}
+    <div id="pp-tools" hidden class="pp-row">
+     <a href={url('writing/solo/competition/?case=other#wr-paper-editor')}>論文編輯器 · Paper editor ↗</a>
+     <a href={url('core/team/#board')}>分工工作室 · Team studio ↗</a>
+     <a href={url('core/contest/#deliver')}>交件清單 · Delivery checks ↗</a>
+    </div>
+   </div>
+  </section>
+  <section class="pp-private" id="pp-save" hidden>
+   <div class="pp-row">
+    <button data-download="txt">下載交接紀錄 · Export TXT</button>
+    <button data-download="json">備份 · JSON</button>
+    <label class="upload">還原到空白頁 · Restore to blank<input type="file" accept=".json" id="pp-import"/></label>
+   </div>
+   <p id="pp-save-state" role="status"></p>
+   {team&&<><button id="pp-finish">鎖定本機完賽稿 · Finish and lock this draft</button>
+   <p><T value={['本站不代交。交接紀錄不能取代原題指定的英文 PDF 和附件。','No submission is sent. Deliver the required English PDF and attachments alongside the local handoff.']}/></p></>}
+  </section>
+  {demo?<a class="btn" href={paperPath(p.key)}>下一題獨立試 · Try another independently →</a>:
+   <a id="pp-continue" class="btn" hidden>繼續課程 · Continue course →</a>}
+ </div>
+</article>
+<script>import '../../../lib/paper-workspace.js'</script>
+</Shell>

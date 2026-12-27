@@ -1,0 +1,46 @@
+---
+import Pair from '../Pair.astro'
+const {original}=Astro.props
+---
+<details class="workshop-check">
+ <summary><span lang="zh-Hant">試算後核對木工表</span> <span lang="en">Check the workshop table after your attempt</span></summary>
+ <Pair pair={['先逐項代回三個上限。兩條邊界的交點如果超額便要剔除。從原點沿邊走一圈，最後返回原點。','Substitute each intersection into all three limits. Discard any that fail. Trace the boundary from the origin and back.']}/>
+ <div class="workshop-rows">
+  <table>
+   <caption><span lang="zh-Hant">打磨上限為 7 時的可行角點</span> <span lang="en">Feasible vertices with finishing limit 7</span></caption>
+   <thead><tr>
+    <th scope="col">(x, y)</th>
+    <th scope="col"><span lang="zh-Hant">木料</span> <span lang="en">Wood</span><small>2x + y</small></th>
+    <th scope="col"><span lang="zh-Hant">木工</span> <span lang="en">Labour</span><small>x + 2y</small></th>
+    <th scope="col"><span lang="zh-Hant">批量</span> <span lang="en">Volume</span><small>x + y</small></th>
+    <th scope="col"><span lang="zh-Hant">收益</span> <span lang="en">Profit</span><small>5x + 4y</small></th>
+   </tr></thead>
+   <tbody>{[[0,0],[4,0],[2,4],[0,5]].map(([x,y])=>
+    <tr><th scope="row">({x}, {y})</th><td>{2*x+y}</td><td>{x+2*y}</td><td>{x+y}</td><td>{5*x+4*y}</td></tr>
+   )}</tbody>
+  </table>
+ </div>
+ <Pair pair={[
+  '把木料、木工兩式相加，得 $3(x+y)\\le18$，所以批量最多是 6，打磨還餘 1。收益也有上界，$5x+4y=2(2x+y)+(x+2y)\\le26$。在 $(2,4)$ 兩個上界都達到，且批數為整數。',
+  'Add the wood and labour constraints to get $3(x+y)\\le18$. At most six batches are possible, with one finishing unit left. Also $5x+4y=2(2x+y)+(x+2y)\\le26$. The whole-batch plan $(2,4)$ attains both bounds.'
+ ]}/>
+ <Pair pair={[
+  '打磨改為 5，舊交點變得不可行。沿 $x+y=5$，木料限制給 $x\\le3$，木工給 $x\\ge0$。從 $(0,5)$ 到 $(3,2)$ 都達最多批量。收益 $5x+4y=3(x+y)+(2x+y)\\le23$，只有 $(3,2)$ 達到。整批時保留線段上的四個整點。',
+  'With a cap of five the old intersection fails. On $x+y=5$, wood gives $x\\le3$ and labour gives $x\\ge0$. The entire segment from $(0,5)$ to $(3,2)$ maximises volume. Profit satisfies $5x+4y=3(x+y)+(2x+y)\\le23$, attained only at $(3,2)$. For whole batches keep the four integer points on that segment.'
+ ]}/>
+ <p><span lang="zh-Hant">紙本另有進階要求。主線到此可記下修訂，毋須做單純形代換。</span> <span lang="en">Record your revision here. The simplex step in the print edition is optional.</span></p>
+</details>
+<details class="workshop-extra">
+ <summary><span lang="zh-Hant">進階選讀 · 原題的單純形代換</span> <span lang="en">Optional extension · Original simplex task</span></summary>
+ <Pair pair={original}/>
+ <a href="#advanced-simplex"><span lang="zh-Hant">先看代換示例</span> <span lang="en">Read the substitution example</span> ↗</a>
+</details>
+<style>
+ .workshop-rows{overflow:auto}
+ table{width:100%;font-variant-numeric:tabular-nums;border-collapse:collapse}
+ caption{text-align:start;font-weight:600}
+ th,td{padding:.55rem;text-align:center;border-bottom:1px solid var(--line);white-space:nowrap}
+ th span{display:block}
+ thead,tr:nth-child(3){background:color-mix(in srgb,var(--paper) 35%,white)}
+ @media(max-width:600px){th,td{font-size:.79rem;padding:.35rem .19rem}}
+</style>

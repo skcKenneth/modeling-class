@@ -126,7 +126,7 @@ export function journal({code,save,stale}){
    },
    report(){
      return tasks.map(t=>'## '+t.id+' '+(t.mark.checked?'[x]':'[ ]')+'\n\n'+
-       t.card.querySelector('.pair').textContent+'\n\n'+t.initial.value+'\n\n'+
+       (t.card.querySelector(q('.lesson')?.dataset.track==='first'?'[data-first-only] .pair':'[data-full-lesson] .pair')??t.card.querySelector('.pair')).textContent+'\n\n'+t.initial.value+'\n\n'+
        (t.usedHint?'已查看提示 · Hint opened\n\n':'')+
        (t.previous?'舊自評 · Previous self-mark\n\n':'')+
        t.fields.map(f=>f.parentElement.textContent.trim()+' '+f.value+'\n\n').join('')+t.revision.value+

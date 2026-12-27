@@ -1,0 +1,17 @@
+---
+import Shell from '../../../../components/Shell.astro'
+import {url} from '../../../../lib/course.mjs'
+import {paperCatalogue} from '../../../../lib/papers.mjs'
+import T from '../../../../components/PaperText.astro'
+import '../../../../styles/papers.css'
+---
+<Shell title="獨立選模 · Independent practice">
+<section class="pp">
+ <h1><T value={['獨立選模','Independent practice']}/></h1>
+ <p><T value={['有指定代碼便直接開題。沒有指定代碼，可揀一題未讀過的原題。先自行決定做法，寫下理由及試算。','Open your assigned code or choose a brief you have never read. Decide how to approach it and record your reasoning and a trial calculation.']}/></p>
+ <p><T value={['若已看過同一題的改述、任何一問或同題作品，請用題頁的換題功能。','Use the replacement option if you recognise any part of a brief, a paraphrase or a paper on it.']}/></p>
+ <ul>{paperCatalogue.map(p=><li><a href={p.href}><T value={p.title}/> →</a></li>)}</ul>
+ <a href={url('core/papers/')}>返回練習目錄 · Back to the directory</a>
+</section>
+</Shell>
+<style>ul{list-style:none;padding:0}li a{display:block;border-top:1px solid var(--line);padding:.7rem .3rem}</style>

@@ -48,7 +48,7 @@ try{
   await go('')
   await p.keyboard.press('Tab')
   assert(await p.locator('.skip-main:focus').count())
-  await p.click('.hero a[href$="/core/start/"]')
+  await p.click('.waypoints a[href$="/core/start/#trail"]')
   await p.waitForSelector('#path [aria-current]')
   assert.doesNotMatch(await p.title(),/初三|中三|grade 9|form 3/i)
   await snap('#path')

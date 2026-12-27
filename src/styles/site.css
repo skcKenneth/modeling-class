@@ -192,4 +192,26 @@ header a:focus-visible,.skip-main:focus-visible{outline-color:#195c49}
  .kc-tools a[lang=en]{font-size:.75rem}
 }
 @media(pointer:coarse){.kc-tools a{min-height:44px}}
+header .navlinks{gap:clamp(12px,2.8vw,44px)}
+header [aria-current=page]{box-shadow:0 2px #195c49}
+#display-language{font-size:.82rem;background:transparent;align-self:center;padding:.35rem}
+#course-back{display:block;margin-block:1rem;padding:.5rem;border-left:3px solid var(--ink)}
+html[data-display=zh] :has(>[lang=zh-Hant])>[lang=en],
+html[data-display=en] :has(>[lang=en])>[lang=zh-Hant],
+html[data-display=zh] :is(.pair,.wr-duo)>[lang=en],
+html[data-display=en] :is(.pair,.wr-duo):has(>[lang=en])>:first-child{display:none!important}
+html:not([data-display=both]) :is(.pair,.wr-duo):has(>[lang=en]){grid-template-columns:minmax(0,1fr)}
+html[data-display=en] :is(h1,h2,h3,.navlinks a):has(>[lang=zh-Hant])>small[lang=en]{color:inherit;font-size:inherit;font-weight:inherit;line-height:1.3}
+@media(max-width:960px){
+ header nav{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.6rem}
+ header .navlinks{grid-area:2/1/3/3;justify-content:space-between;border-top:1px solid var(--line);padding-top:.55rem;gap:.4rem}
+}
+@media(max-width:535px){
+ header nav{grid-template-columns:minmax(0,1fr) auto}
+ header .navlinks{font-size:.84rem;gap:.25rem}
+ header .navlinks small{font-size:.7rem}
+ .kc-tools{display:contents}
+ .kc-tools>div{display:none}
+ #display-language{grid-column:2;grid-row:1}
+}
 @media print{header,footer,.tabs,.control,.adjacent,.btn,.crumb,#viz input,.skip-main{display:none}main{width:100%}.pair,.step,.example{break-inside:avoid}body{background:white}textarea{height:auto}}

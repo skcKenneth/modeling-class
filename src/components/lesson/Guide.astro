@@ -1,0 +1,68 @@
+---
+import {url} from '../../lib/course.mjs'
+import {reviewLinks} from '../../data/core-review.mjs'
+import Pair from '../Pair.astro'
+const {id,docs,pathway,first,lesson}=Astro.props
+const assignment=id==='9.2'?['木工作坊','Wood workshop']:['綜合題','Unit challenge']
+const challenge='task-'+id+'-capstone'
+const outcome=id==='9.2'?
+ ['畫出可行域，逐一代回限制。交一張角點表，說明哪個方案收益最高，改動打磨上限再比較。','Draw the feasible region and check every constraint. Keep a table of vertices, name the most profitable plan and test a new finishing limit.']:
+ lesson.check
+const menu=[
+ ['predict','預測','Predict'],['example','跟例題做','Examples'],[challenge,'獨立試做','Try it'],['check','核對結果','Check']
+]
+const review=[...pathway.reviewLinks,...reviewLinks[id].filter(r=>!pathway.review.includes(r.unit))]
+---
+<div class="lesson-view" id="lesson">
+ <div class="lesson-selector" role="group" aria-label="課堂與自學 · Lesson format">
+  {Object.entries({study:['自學','Self-study'],class:['上堂','In class']}).map(([mode,label])=>
+    <button type="button" data-lesson-view={mode} aria-pressed={mode==='study'?'true':'false'}>
+     <span lang="zh-Hant">{label[0]}</span> <span lang="en">{label[1]}</span>
+    </button>)}
+ </div>
+ <a href={url('core/#'+pathway.key)} class="unit-path"><span lang="zh-Hant">{pathway.title[0]}</span> <span lang="en">{pathway.title[1]}</span> · {pathway.index+1}/{pathway.ids.length}</a>
+</div>
+<section class="class-guide" data-for-mode="class">
+ <p><span lang="zh-Hant">上堂只顯示公用教材。個人試做請切換至自學，原稿會保留。</span> <span lang="en">Class view shows public material. Switch to self-study to work on your saved draft.</span></p>
+ <div class="class-files">
+  <button class="btn" data-switch="present" type="button"><span lang="zh-Hant">開啟互動投影</span> <span lang="en">Start presentation</span> →</button>
+  {docs.filter(d=>d.role==='slides'||d.role==='lecture').map(d=>
+   <a href={d.href} target="_blank" rel="noopener" data-doc={d.role}>
+    <span lang="zh-Hant">{d.label[0]}</span> <span lang="en">{d.label[1]}</span><small>{d.ext} · {d.pages} pp. ↗</small>
+   </a>)}
+  <a href={url('notes/?id=core-'+id+'&edition=class')} target="_blank" rel="noopener">
+   <span lang="zh-Hant">上堂手寫講義</span> <span lang="en">Class notes</span> ↗
+  </a>
+ </div>
+
+ <nav class="guide-steps" aria-label="課堂環節 · In-class steps">
+  <a href="#example"><span lang="zh-Hant">例題示範</span> <span lang="en">Example</span></a>
+  <a href={'#'+challenge} data-assign><span lang="zh-Hant">{assignment[0]}</span> <span lang="en">{assignment[1]}</span></a>
+  <a href="#check"><span lang="zh-Hant">程式示範</span> <span lang="en">Code demo</span></a>
+  <button type="button" data-copy><span lang="zh-Hant">複製題目連結</span> <span lang="en">Copy task link</span></button>
+ </nav>
+ <output data-copied aria-live="polite"></output>
+</section>
+<section data-for-mode="study" class="study-guide">
+ <div class="guide-outcome" data-full-lesson>
+  <div class="eyebrow"><span lang="zh-Hant">本課成果</span> <span lang="en">YOUR TASK</span></div>
+  <Pair pair={outcome}/>
+ </div>
+ {first&&<div data-first-only>
+  <div class="eyebrow"><span lang="zh-Hant">自學六步</span> <span lang="en">FIRST PROJECT</span>　{first.index} / 6</div>
+  <Pair pair={first.action}/>
+  <a class="btn" href={'#task-'+first.task}><span lang="zh-Hant">{first.title[0]}</span> <span lang="en">{first.title[1]}</span> ↓</a>
+ </div>}
+ <nav class="guide-steps" data-full-lesson aria-label="自學步驟 · Study steps">
+  {menu.map(([target,z,e],i)=><a href={'#'+target} data-step={target}>
+   <b aria-hidden="true">0{i+1}</b><span lang="zh-Hant">{z}</span> <span lang="en">{e}</span>
+  </a>)}
+ </nav>
+</section>
+{review.length>0&&<div class="review-row" data-full-lesson>
+ <b><span lang="zh-Hant">按需溫習</span> <span lang="en">Review</span></b>
+ {review.map(r=>
+  <a href={r.href} data-review-unit={r.unit} data-course-review={pathway.review.includes(r.unit)} data-chapter-review={reviewLinks[id].some(t=>t.unit===r.unit)}>
+   {r.unit}　<span lang="zh-Hant">{r.title[0]}</span> <span lang="en">{r.title[1]}</span> ↗
+  </a>)}
+</div>}

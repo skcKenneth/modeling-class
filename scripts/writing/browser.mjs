@@ -84,7 +84,7 @@ try{
   await cold.close()
   console.log('Delayed module load and case restoration OK')
   await go(p,'')
-  await p.click('main a[href$="/writing/"]')
+  await p.click('footer a[href$="/writing/"]')
   await shot(p,'directory')
   await p.fill('#wr-search','9.5')
   assert.equal(await p.locator('[data-u]:visible').count(),connections.find(c=>c.id==='9.5').units.length)

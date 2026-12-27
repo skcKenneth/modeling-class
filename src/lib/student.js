@@ -1,3 +1,4 @@
+import {lessonModes} from '../components/lesson/modes.js'
 import {journal} from './task-journal.js'
 import {plotExperiment} from './elective-plot.js'
 import {explainPython} from './python-feedback.mjs'
@@ -111,9 +112,6 @@ function restore(s){
  stale();sync()
 }
 try{
- const last=JSON.stringify({title:id+' '+$('h1').firstChild.textContent,path:location.pathname})
- localStorage.setItem('mc:v1:last',last)
- if(work)localStorage.setItem('mc:foundation:last',last)
  if(localStorage.getItem(key))restore(JSON.parse(localStorage.getItem(key)))
 }catch{$('#save').textContent='請檢查本機儲存或備份 · Check local storage or your backup'}
 $('#upload').onchange=async e=>{const f=e.target.files[0];if(!f)return
@@ -190,3 +188,4 @@ if(work){
   if(location.hash==='#task-'+task)requestAnimationFrame(()=>card.scrollIntoView({block:'start'}))
  }
 }
+if(work)lessonModes({choose,routes})

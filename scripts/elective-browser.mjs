@@ -54,6 +54,8 @@ try {
     await checkWidth()
     for(const entry of ['#tracks','core/','core/unit/15.3/']){
       await visit(base+entry)
+      if(entry!=='#tracks')await page.locator('header a[href="'+url('advanced/')+'"]').click()
+      await page.waitForURL('**/advanced/')
       for(const t of allTracks){
         const a=page.locator('[data-track="'+t.key+'"]')
         assert(await a.isVisible(),entry+' '+t.key)
@@ -94,7 +96,7 @@ try {
       assert.equal(result.id,l.id)
       assert.equal(result.error,false,l.id)
       const seq=electiveLessons.filter(x=>x.group===l.group), i=seq.indexOf(l)
-      const expected=[i?link(seq[i-1].id):null,seq[i+1]?link(seq[i+1].id):base+'#tracks'].filter(Boolean)
+      const expected=[i?link(seq[i-1].id):null,seq[i+1]?link(seq[i+1].id):url('advanced/')].filter(Boolean)
       assert.deepEqual(result.next,expected,l.id)
       await checkWidth()
     }

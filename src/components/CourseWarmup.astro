@@ -1,0 +1,46 @@
+---
+import {warmups} from '../data/course-warmups.mjs'
+import {byId,url} from '../lib/course.mjs'
+import Pair from './Pair.astro'
+const {id}=Astro.props
+const exercise=warmups[id]
+// Supplement numbers are fixed, but translations need not share a page.
+const readings={
+ '5.2':[['04',2,2,'極限','Limits'],['05',2,2,'割線斜率','Secant slope']],
+ '5.3':[['06',2,2,'邊界與最值','Boundaries and extrema']],
+ '5.4':[['10',2,2,'偏導數','Partial derivatives']],
+ '7.5':[['07',2,2,'累積量','Accumulation']],
+ '4.4':[['09',3,3,'矩陣乘法','Matrix multiplication']],
+ '7.1':[['08',3,3,'條件概率','Conditional probability']],
+ '4.3':[['09',3,3,'矩陣乘法','Matrix multiplication'],['08',8,9,'天氣轉移','Weather transitions']]
+}
+const supplements=readings[id]||[]
+const pageLink=(number,key,page)=>{
+ const doc=byId['supplementary-'+number].book.documents[key]
+ if(!doc||page<1||page>doc.pages)throw Error('Missing mathematics reference '+number)
+ return url('resources/mathematical-modeling-lecture-materials/'+doc.file)+'#page='+page
+}
+---
+{(exercise||supplements.length>0)&&<details class="warmup" id={'warmup-'+id}>
+ <summary><span lang="zh-Hant">{exercise?'課前試做 · '+exercise.topic[0]:'需要溫習？'+supplements[0][3]}</span><small lang="en">{exercise?'Warm-up · '+exercise.topic[1]:'Review · '+supplements[0][4]}</small></summary>
+ {exercise&&<>
+ <Pair pair={exercise.ask}/>
+ <details>
+  <summary>試過再核對 · Check your reasoning</summary>
+  <Pair pair={exercise.check}/>
+ </details>
+ </>}
+ {supplements.map(([number,zh,en,topic,subject])=><div class="actions">
+  <a href={pageLink(number,'notes_zh_hant',zh)} lang="zh-Hant">補充 {number} · {topic} · PDF 第 {zh} 頁 ↗</a>
+  <a href={pageLink(number,'notes_en',en)} lang="en">Maths {number} · {subject} · PDF p. {en} ↗</a>
+ </div>)}
+</details>}
+<style>
+ .warmup{border-left:3px solid var(--tone);padding:0 .9rem;background:color-mix(in srgb,var(--paper) 34%,white);scroll-margin-top:1rem}
+ .warmup>summary{line-height:1.5}
+ .warmup>summary small{padding-left:1.1em}
+ .warmup details{margin:0;border-top:1px solid var(--line)}
+ .warmup :global(.pair){margin:.6rem 0;gap:1rem}
+ .warmup :global(.pair>div){padding-bottom:.5rem}
+ .warmup .actions{padding-bottom:1rem}
+</style>

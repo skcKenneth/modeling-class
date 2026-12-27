@@ -69,6 +69,11 @@ try{
     for(const path of ['','core/','writing/','core/inquiry/']){
       await go(page,path)
       await fit(page)
+      if(path===''){
+        assert.equal(await page.locator('#resume').count(),1)
+        assert.equal(await page.locator('header .navlinks a[href="'+base+'core/"]').count(),1)
+        continue
+      }
       const steps=await page.locator('.course-path a').evaluateAll(links=>links.map(a=>a.pathname+a.hash))
       assert.deepEqual(steps,['core/#foundations','core/inquiry/','writing/#competition','writing/#research'].map(route=>base+route))
       if(path==='core/'){

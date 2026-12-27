@@ -4,9 +4,9 @@ import {allTracks} from '../lib/electives.mjs'
 import {palette,url} from '../lib/course.mjs'
 const {id='electives'}=Astro.props
 ---
-<section class="directory" id={id} aria-label="五大選修 Five electives">
- <div class="eyebrow">ELECTIVES　 /　 01 — 05</div>
- <h2>由問題選一門課 <small lang="en">Five electives</small></h2>
+<section class="directory" id={id} aria-label="進階閱讀 Advanced study">
+ <div class="eyebrow">ADVANCED STUDY　 /　 01 — 05</div>
+ <h2>由問題選一門課 <small lang="en">Five advanced courses</small></h2>
  <p>五科可以獨立選讀。由熟悉的情境出發，遇到需要的工具再補讀先修。<small lang="en">Start with a question you recognise. Each course has its own optional prerequisites.</small></p>
  <a class="case" href={url('cases/flushing/')}>試做共用案例　·　沖洗二十分鐘，兩室都達標嗎？ ↗<small lang="en">Try one problem across five courses · The flushing challenge</small></a>
  {allTracks.map((t,i)=><a class="track" style={palette(t.color)} data-track={t.key} href={url(t.route)}>

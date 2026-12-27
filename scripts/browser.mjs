@@ -1,6 +1,7 @@
 // node scripts/legacy-browser.mjs <hub/dist> [course/dist | public]
 // Uses the existing Playwright Chromium install, or set CHROMIUM_PATH.
 import {chromium} from 'playwright-core'
+import {handouts} from '../src/lib/foundation.mjs'
 import {createServer} from 'node:http'
 import {readFile, readdir, stat} from 'node:fs/promises'
 import {resolve, sep, extname} from 'node:path'
@@ -404,7 +405,7 @@ if(process.env.FULL){
  await page.waitForURL('**/core/unit/1.2/')
  await go('core/unit/1.1/');await check();await snap('foundation-read')
  const downloads=page.locator('.lesson-docs [download]')
- assert.equal(await downloads.count(),4)
+ assert.equal(await downloads.count(),handouts('1.1').length)
  for(const link of await downloads.all()){
    const [saved]=await Promise.all([page.waitForEvent('download'),link.click()])
    const name=saved.suggestedFilename()
@@ -442,7 +443,7 @@ if(process.env.FULL){
  assert.match(await page.textContent('#number'),/^2 /)
  assert.equal(await page.locator('textarea:visible').count(),0)
  await snap('foundation-present');await tab('read');assert.equal(await page.inputValue(initial),'初稿 A')
- await go('core/');await page.click('#last-core');await page.waitForURL('**/core/unit/1.1/')
+ await go('core/');await page.click('#last-core');await page.waitForURL(u=>u.pathname.endsWith('/core/unit/1.1/'))
  await go('core/unit/2.3/#lab');await page.click('#run');assert.match(await result(),/Current output/)
  assert(await page.isVisible('#chart'));await snap('foundation-lab')
  for(const width of [768,375]){
@@ -472,14 +473,15 @@ if(process.env.FULL){
   assert(u.path.startsWith(base))
   await go(u.path.slice(base.length))
   const docs=page.locator('.lesson-docs [download]')
-  assert.equal(await docs.count(),4,id)
+  const expectedFiles=handouts(id)
+  assert.equal(await docs.count(),expectedFiles.length,id)
   const extra=await page.locator('#lab .practice-lab').evaluateAll(cards=>cards.map(c=>
     [...c.querySelectorAll('a')].map(a=>a.href)))
   assert.deepEqual(extra.sort(),[...labs].filter(([,unit])=>unit===id).map(([key])=>
     [origin+'core/practice/'+key+'/',origin+'foundation/practice/'+key+'.ipynb']).sort(),id)
   const files=await docs.evaluateAll(links=>links.map(a=>[a.download,a.href]))
   assert(files.some(([name])=>name==='guided-'+id+'.ipynb'),id)
-  for(const [filename,url] of files)assert.equal(url,origin+'foundation/'+id+'/'+filename)
+  for(const {file,href} of expectedFiles)assert(files.some(([filename,url])=>filename===file&&url===origin+href.slice(base.length)),id+' missing '+file)
   for(const width of [375,768,1366]){
    await page.setViewportSize({width,height:850})
    for(const m of ['read','present','lab']){

@@ -15,6 +15,17 @@ export async function initMaterials(){
   return a
  }
  const params=new URLSearchParams(location.search)
+ const purpose=by('purpose')
+ if([...purpose.options].some(o=>o.value===params.get('use')))purpose.value=params.get('use')
+ function supports(t){
+  const use=purpose.value
+  if(!use)return true
+  if(use==='notes')return !!t.note
+  if(use==='papers'||use==='practice')return t.section===(use==='papers'?'papers':'problems')
+  return t.resources?.some(d=>d.role===use)||t.extra.some(([label,path])=>
+   (use==='notebook'&&path.endsWith('.ipynb'))||(use==='slides'&&label.includes('Slides'))||
+   (use==='lecture'&&label.includes('講義')))
+ }
  q.value=(params.get('q')||'').slice(0,100)
  if(Object.hasOwn(labels,params.get('subject')))area.value=params.get('subject')
  if(Array.from(notes.options).some(o=>o.value===params.get('notes')))notes.value=params.get('notes')
@@ -30,7 +41,9 @@ export async function initMaterials(){
    const el=element('article','')
    const tag=element('div',t.id)
    tag.append(element('small',labels[t.section]))
-   const main=link(t.title[0],t.href)
+   const part=t.parts?.find(id=>tidy(q.value)===tidy(id))
+   const main=link(t.title[0],t.href+(part?'#'+part:''))
+   if(part)tag.append(element('small',part))
    const en=element('small',t.title[1])
    en.lang='en';main.append(en)
    const tools=element('div','')
@@ -38,7 +51,17 @@ export async function initMaterials(){
     const path=base+'notes/?id='+t.note+'&edition='+edition+'&lang='+lang
     tools.append(link(notes.selectedOptions[0].textContent+' ↗',path),link('PDF ↓',base+'notes-files/'+notes.value+'/'+t.note+'.pdf'))
    }
-   for(const [label,path] of t.extra)tools.append(link(label,path))
+   if(t.section==='core')tools.append(link('上堂 · Class',t.href+'?mode=class'),link('自學 · Study',t.href+'?mode=study'))
+   for(const [label,path] of t.extra){
+    const doc=t.resources?.find(d=>d.href===path)
+    const a=link(label,path)
+    if(doc){
+     a.dataset.version=doc.version
+     a.title='版本 · Version '+doc.version.slice(0,12)
+     if(purpose.value&&purpose.value!==doc.role)continue
+    }
+    tools.append(a)
+   }
    el.append(tag,main,tools)
    results.append(el)
   }
@@ -53,7 +76,7 @@ export async function initMaterials(){
   const key=tidy(q.value)
   const words=key.split(/\s+/)
   const score=t=>!key?0:tidy(t.id)===key||tidy(t.note||'')===key?0:t.title.some(v=>tidy(v).includes(key))?1:2
-  rows=data.filter(t=>(!area.value||area.value===t.section)&&words.every(w=>t.terms.includes(w)))
+  rows=data.filter(t=>(!area.value||area.value===t.section)&&supports(t)&&words.every(w=>t.terms.includes(w)))
   if(key)rows.sort((a,b)=>score(a)-score(b))
   show()
  }
@@ -61,12 +84,12 @@ export async function initMaterials(){
   page+=change;show()
   status.tabIndex=-1;status.focus({preventScroll:true});status.scrollIntoView({block:'start'})
  }
- q.oninput=area.onchange=search
+ q.oninput=area.onchange=purpose.onchange=search
  notes.onchange=()=>{if(rows)show()}
  by('controls').onsubmit=e=>{e.preventDefault();search()}
- by('controls').onreset=e=>{e.preventDefault();q.value=area.value='';notes.selectedIndex=0;search();q.focus()}
+ by('controls').onreset=e=>{e.preventDefault();purpose.value=q.value=area.value='';notes.selectedIndex=0;search();q.focus()}
  for(const b of by('picks').querySelectorAll('button'))b.onclick=()=>{
-  area.value=b.dataset.group;q.value=b.dataset.word;search()
+  purpose.value='';area.value=b.dataset.group;q.value=b.dataset.word;search()
   status.scrollIntoView({block:'nearest'})
  }
  try{

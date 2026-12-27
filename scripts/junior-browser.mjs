@@ -36,7 +36,7 @@ try{
  const snap=async name=>{if(out)await p.screenshot({path:resolve(out,name+'.png')})}
  const fit=async label=>assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),label)
  await p.goto(url)
- await p.locator('.hero a[href$="/core/start/"]').click()
+ await p.locator('.waypoints a[href$="/core/start/#trail"]').click()
  await p.waitForSelector('#jr-count:not(:empty)')
  await snap('start')
  assert(!(await p.isVisible('#waiting')))
@@ -79,7 +79,7 @@ try{
  await p.waitForSelector('#area[open]')
  await snap('area')
  await p.locator('.jr-path a.jr-go').first().click()
- await p.waitForURL('**/core/unit/1.1/#task-1.1-1-now')
+ await p.waitForURL(u=>u.pathname.endsWith('/core/unit/1.1/')&&u.searchParams.get('track')==='first'&&u.hash==='#task-1.1-1-now')
  const task=p.locator('[data-task="1.1-1-now"]')
  const mark=task.locator('[data-attempt=complete]')
  assert(await mark.isDisabled())

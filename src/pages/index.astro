@@ -1,20 +1,20 @@
 ---
 import Shell from '../components/Shell.astro'
-import CoursePath from '../components/CoursePath.astro'
-import TrackDirectory from '../components/TrackDirectory.astro'
 import {link,url} from '../lib/course.mjs'
-import {byUnit,unitPath} from '../lib/foundation.mjs'
+import {available,unitPath} from '../lib/foundation.mjs'
 ---
 <Shell title="建模課程 · Modeling courses">
 <section class="hero">
 <div>
-<div class="eyebrow">MODELING　 /　 01 — ∞</div>
-<h1>從問題出發<br/>用數學作決定。</h1>
-<p class="intro">Start with a question.<br/>Make a decision with mathematics.</p>
-<p>先用紙筆做一個校園決定。再試程式、換題和三人覆核，把結果寫成一篇英文論文。<small>Start with a school decision on paper. Try code, tackle a new problem and check a teammate’s work before writing in English.</small></p>
-<div class="actions"><a class="btn" href={url('core/start/')}>建模自學路線 · First project →</a><a href={url('library/#packs')}>學生練習冊 · Workbooks ↓</a></div>
-<div class="actions"><a href={url('library/#catalogue')}>全站找教材 · Find materials →</a><a href={url('core/team/')}>三人合作 · Teams →</a><a href={url('writing/#evidence')}>由數字到英文 · Writing →</a></div>
-<a hidden id="resume"></a>
+<div class="eyebrow">建模班　 /　 MATHEMATICAL MODELING</div>
+<h1><span lang="zh-Hant">由一個問題<br/>到一篇英文論文</span><small lang="en">From a question to a modeling paper</small></h1>
+<p id="entry-copy"><span lang="zh-Hant">先用紙筆試做第一課。找出誰要作決定、有哪些選擇，寫下一條可以核對的限制。</span><small lang="en">Start on paper. Identify the decision maker, the options and one constraint you can check.</small></p>
+<div class="actions"><a class="btn" id="resume" href={unitPath('1.1')+'?track=course&mode=study'}>由這裏開始　1.1 · Start here →</a></div>
+<form class="find" action={url('library/')} id="jump">
+<label for="quick-unit">按課號找課 · Find a lesson</label>
+<div><select name="q" id="quick-unit">{available.map(u=><option value={u.id}>{u.id}　{u.title.join(' · ')}</option>)}</select>
+<button type="submit">開課 · Open</button></div>
+</form>
 </div>
 <a class="plate" href={link('0.8')} aria-label="閱讀圍欄例子 · Read the garden example">
 <svg viewBox="0 0 480 410" role="img" aria-label="面積曲線和長方形菜圃 Area curve and rectangular garden">
@@ -36,24 +36,34 @@ import {byUnit,unitPath} from '../lib/foundation.mjs'
 <div><b>FIG. 01</b>　20 米圍欄 · The garden problem　↗</div>
 </a>
 </section>
-<section aria-label="學習次序 · Learning path">
- <div class="eyebrow">由建模到論文　/　LEARNING PATH</div>
- <CoursePath/>
+<section class="waypoints" aria-label="學習選項 · Study options">
+ {[
+  ['core/start/#trail','先試一次','Try a short project','六步體驗讀題、試算、換題和寫作。','Try the modeling process in six steps.'],
+  ['core/','跟課程學','Follow the course','共同先修、六大模型、短報告和團隊備賽。','Learn the essentials, practise six models and write as a team.'],
+  ['core/papers/','用真題練習','Past papers','由一問開始，再獨立選模和限時演練。','Work through one task, then choose your own method.']
+ ].map(([path,z,e,detail,en])=><a href={url(path)}><h2><span lang="zh-Hant">{z}</span> <small lang="en">{e}</small></h2><span lang="zh-Hant">{detail}</span><small lang="en">{en}</small></a>)}
 </section>
-<TrackDirectory id="tracks"/>
-<section class="paths"><div class="eyebrow">RESOURCES</div><h2>共同基礎與教材 <small>Foundations and resources</small></h2>
-{[
-['01','建模共同基礎','Foundations','四階段由校園問題到團隊模擬賽，按能力或課本找課。','Four stages from school decisions to a team contest. Browse by topic or textbook.','core/'],
-['02','雙語教材庫','Bilingual library','按課題、課號或題號找講義、投影片、程式與習題。','Find lessons, notes, slides, code and exercises by topic or ID.','library/#catalogue'],
-['03','手寫講義','Lecture notes','選擇課節、章冊或合訂本。上堂跟寫，課後重溫。','Write on a lesson, chapter or whole book. Save your work locally.','notes/'],
-['04','論文寫作','Paper writing','先練習英文段落，再完成比賽論文或研究稿。','From first drafts to competition papers and research articles.','writing/']
-].map(([n,z,en,d,s,r])=><a href={url(r)}><b>{n}</b><h3>{z}<small>{en}</small></h3><span>{d}<small>{s}</small></span><strong>↗</strong></a>)}
-</section>
-<section class="aside"><h2>由基礎課出發 <small>Start with a core lesson</small></h2>
-<div class="twoup"><a href={byUnit['6.3']?unitPath('6.3'):link('lecture-04')}>插值與估計 · Interpolation ↗<small>用少量觀測估計中間值。Estimate between observations.</small></a>
-<a href={byUnit['11.4']?unitPath('11.4'):link('lecture-08')}>博弈論 · Game Theory ↗<small>當其他人也在決策。When others make decisions too.</small></a></div></section>
+<div class="actions" id="tracks"><a href={url('advanced/')}>五科進階閱讀 · Advanced study →</a><a href={url('library/#catalogue')}>按科目找教材 · Search resources →</a></div>
 </Shell>
-<script is:inline>
-try{const l=JSON.parse(localStorage.getItem('mc:v1:last')),r=document.querySelector('#resume')
-if(l&&/^\/modeling-class\/[a-z0-9./-]+\/$/i.test(l.path)){r.href=l.path;r.textContent='繼續 · Resume　'+l.title+' →';r.hidden=false}}catch{}
+<script>
+ document.querySelector<HTMLFormElement>('#jump')!.onsubmit=e=>{
+  e.preventDefault()
+  const id=document.querySelector<HTMLSelectElement>('#quick-unit')!.value
+  location.assign(document.body.dataset.base+'core/unit/'+id+'/')
+ }
+ if(location.hash==='#tracks')location.replace(document.body.dataset.base+'advanced/')
 </script>
+<style>
+ .hero h1{font-size:clamp(2rem,3.85vw,3.4rem);line-height:1.35}
+ .hero h1 small{font-size:clamp(1.15rem,2vw,1.55rem);margin-block:.5rem 1rem}
+ .hero p{line-height:1.85}
+ .find{margin-top:1.8rem;font-size:.9rem;color:var(--sub)}
+ .find div{display:flex;gap:.5rem;margin-top:.3rem}
+ .find select{min-width:0;flex:1;text-overflow:ellipsis}
+ .find button{flex-shrink:0;background:none}
+ .waypoints{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-block:1px solid var(--line);gap:2rem;padding-block:1.8rem}
+ .waypoints h2{font-size:1.35rem;margin:0 0 .7rem}
+ .waypoints h2 small{font-size:1rem}
+ .waypoints a{color:#293936}
+ @media(max-width:760px){.waypoints{grid-template-columns:1fr;gap:1rem}.find div{flex-wrap:wrap}.find button{padding:.5rem}.hero{padding:1.6rem 0}.hero>div{min-width:0}}
+</style>

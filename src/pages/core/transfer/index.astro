@@ -146,10 +146,17 @@ const revisions=[
   </section>
   <div class="adjacent">
     <a href="#demo">↑ 重看小例 · Review example</a>
-    <a href={url('core/unit/15.1/#task-15.1-capstone')}>天象館團隊模擬賽 · Team contest →</a>
+    <a href={url('core/unit/15.1/#task-15.1-capstone')}>天象館課內例子 · Planetarium classroom case →</a>
   </div>
 </div>
 <script>
   import '../../../lib/transfer.js'
 </script>
+<div id="first-writing" class="actions" hidden>
+ <a class="btn" href={url('writing/solo/c01/?case=other&track=first#wr-first-draft')}>下一步　C01 寫英文初稿 · Next, draft in English →</a>
+ <a href={url('core/start/#step-5')}>記下比較 · Record your comparison</a>
+</div>
 </Shell>
+<script>
+ if(new URLSearchParams(location.search).get('track')==='first')document.getElementById('first-writing')!.hidden=false
+</script>
