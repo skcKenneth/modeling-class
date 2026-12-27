@@ -116,6 +116,16 @@ const later=[
   </section>
   <section id="write">
    <h2><T value={team?['英文論文和三人交接','English paper and team handoff']:report?['比較和修訂','Comparison and revision']:['用英文交代決定','Explain your decision in English']}/></h2>
+   {team&&<details id="pp-claims" hidden>
+    <summary>初稿互評｜數字答到原題嗎？ · Does the estimate answer the brief?</summary>
+    <p><T value={['請另一位隊友讀摘要，指着第一個數字，按以下三步追問。把改好的句子放入英文修訂欄。','Ask a teammate to challenge the first number in the summary. Use the three checks below and save the improved sentence in the revision field.']}/></p>
+    <ol>
+     <li><T value={['並排寫出原題要估的量、實際量到的量、模型算出的量。對象、單位、時段和適用條件是否相同？若用了替代指標，偏差會朝哪個方向？','Compare the requested quantity, observation and model output. Match population, units, period and conditions. How might a proxy bias the estimate?']}/></li>
+     <li><T value={['保留同一筆觀察，換個合理解釋再算。長期推論須列出每期增減與延續條件。把假設的上下限用在起點、中途和最終方案，檢查行動次序會否改變。','Keep the observation fixed and try another explanation. State recurring gains, losses and conditions for persistence. Test both ends of the assumption range at the start, halfway and at the final plan. Does the action order change?']}/></li>
+     <li><T value={['誰先做甚麼，付出多少資源，多久後量度成效，何時改選？把取整後的門檻代回不等式，確保仍達標。未有成本或實測時，寫出試行方案及停止條件。','Name an owner, action, resources and review date. Check that the rounded threshold still satisfies the inequality. Without cost or field data, propose a pilot with a stopping rule.']}/></li>
+    </ol>
+    <blockquote lang="en">We observed ___. Under ___, our estimate is ___ [units, period]. The same observation also fits ___, which gives ___. Before expanding, ___ should measure ___ and stop if ___.</blockquote>
+   </details>}
    {team&&<details>
     <summary>交接及交卷前覆核 · Handoff and final checks</summary>
     <ol>
@@ -131,7 +141,7 @@ const later=[
     :<p><T value={['先寫誰要做甚麼，再用同一條件下的數字比較。最後說明一個令建議失效的條件。','State who should do what. Compare numbers under identical conditions. End with a condition that would overturn your advice.']}/></p>}
    {!team&&<blockquote lang="en">We recommend ___ for ___. Under ___, the result changes from ___ to ___ [units]. This advice may change if ___.</blockquote>}
    <div class="pp-private" hidden>
-    {later.map(([id,zh,en])=><label><T value={[zh,en]}/><textarea rows={id==='english'||id==='revision'?6:3} data-field={id} maxlength="160000"></textarea></label>)}
+    {later.map(([id,zh,en],i)=><label><T value={[String(i+1)+' / 4　'+zh,String(i+1)+' / 4　'+en]}/><textarea rows={id==='english'||id==='revision'?6:3} data-field={id} maxlength="160000"></textarea></label>)}
     <div id="pp-tools" hidden class="pp-row">
      <a href={url('writing/solo/competition/?case=other#wr-paper-editor')}>論文編輯器 · Paper editor ↗</a>
      <a href={url('core/team/#board')}>分工工作室 · Team studio ↗</a>
@@ -147,7 +157,7 @@ const later=[
    </div>
    <p id="pp-save-state" role="status"></p>
    {team&&<><button id="pp-finish">鎖定本機完賽稿 · Finish and lock this draft</button>
-   <p><T value={['本站不代交。交接紀錄不能取代原題指定的英文 PDF 和附件。','No submission is sent. Deliver the required English PDF and attachments alongside the local handoff.']}/></p></>}
+   <p><T value={['鎖定只記錄個人完成時間。全隊另行交換同一份英文 PDF 和附件，在交接表記下檔名、版本、頁數和團隊收件時間。若之後改稿，另記變更並重新核對。本站不代交。','Locking records individual completion only. Exchange the same English PDF and attachments separately. Record the filename, version, page count and team receipt time on the handoff sheet. Log and check later edits. Nothing is submitted here.']}/></p></>}
   </section>
   {demo?<a class="btn" href={paperPath(p.key)}>下一題獨立試 · Try another independently →</a>:
    <a id="pp-continue" class="btn" hidden>繼續課程 · Continue course →</a>}

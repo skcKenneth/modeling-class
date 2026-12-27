@@ -100,6 +100,7 @@ function restore(){
  prompts.forEach(c=>c.readOnly=!!state.first)
  q('#pp-freeze').hidden=!!state.first
  q('#pp-tools').hidden=!state.first
+ if(team)q('#pp-claims').hidden=!state.first
  q('#pp-hint').hidden=!state.first||kind==='demo'||!!state.hint
  q('#pp-frozen').textContent=state.first?message('已保留初稿，可在下方另寫修訂','First draft kept. Write your revision below.')+' · '+state.first:''
  status()
@@ -156,7 +157,8 @@ q('#pp-import').onchange=async event=>{
 }
 function tick(){
  const seconds=Math.ceil((state.end-Date.now())/1000)
- const label=state.finish?message('完賽','Finished')+' '+state.finish+(Date.parse(state.finish)>state.end?' · 逾時 / Late':''):
+ const partial=state.finish&&(!state.first||controls.some(c=>!state.values[c.dataset.field]?.trim()))
+ const label=state.finish?message('個人完賽','Finished locally')+' '+state.finish+(partial?' · 有未完成項目 / Incomplete':'')+(Date.parse(state.finish)>state.end?' · 逾時 / Late':''):
   seconds>0?message('尚餘','Remaining')+' '+Math.floor(seconds/60)+'m '+seconds%60+'s':message('時限已到，請記錄未完成項目。','Time is up. Record any gaps.')
  q('#pp-clock').textContent=label+' · '+message('截止','Due')+' '+new Date(state.end).toLocaleString()
  if(state.finish||seconds<=0)clearInterval(timer)
@@ -258,7 +260,16 @@ if(team){
  q('#pp-finish').disabled=!state.start||!!state.finish
  q('#pp-finish').onclick=()=>{
   if(!state.start||state.finish)return
-  if(!window.confirm(message('確定完賽？這份本機草稿將轉為唯讀。','Finish now? This local draft will become read-only.')))return
+  const gaps=controls.filter(c=>!c.value.trim())
+  const missing=gaps.map(c=>c.parentNode.querySelector('[lang=zh-Hant]').textContent+' / '+c.parentNode.querySelector('[lang=en]').textContent)
+  if(!state.first)missing.unshift(message('尚未保留初稿','First draft not kept'))
+  const warning=missing.length?[message('未完成項目','Incomplete items'),...missing,message('取消可補填，確定則按未完成鎖定。','Cancel to complete them or confirm to lock as incomplete.')].join('\n')+'\n\n':''
+  if(!window.confirm(warning+message('鎖定個人紀錄？草稿將轉為唯讀。','Lock this individual record? Your draft will become read-only.'))){
+   gaps[0]?.focus()
+   return
+  }
+  state.incomplete=gaps.map(c=>c.dataset.field)
+  if(!state.first)state.incomplete.unshift('first')
   state.finish=new Date().toISOString()
   state.finishCopy={...state.values}
   save()
