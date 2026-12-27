@@ -60,7 +60,8 @@ export function initNavigation(){
   const saved=read(key)
   if(saved&&typeof saved.path==='string'&&saved.path.startsWith(base)){
    const u=new URL(saved.path,location.origin)
-   if(u.origin===location.origin&&valid(u.pathname.slice(base.length))&&u.pathname.startsWith(base)){
+   const relative=u.pathname.slice(base.length)
+   if(u.origin===location.origin&&u.pathname.startsWith(base)&&(valid(relative)||/^core\/maths\/[bdclp]\d{2}\/$/.test(relative))){
     home.href=u.href
     home.textContent='繼續學習 · Resume →'
     document.getElementById('entry-copy').textContent=saved.title

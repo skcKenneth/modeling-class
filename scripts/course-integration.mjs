@@ -121,6 +121,8 @@ try{
  await page.click('[data-review-unit="4.4"]')
  await page.click('#return')
  await page.waitForFunction(()=>location.hash==='#task-9.2-capstone')
+ // The fragment is present before the lesson has restored its journal and selected the saved track.
+ await page.waitForSelector('.lesson[data-track="course"][data-lesson-mode="study"]')
  assert.equal(await page.inputValue(initial),'compare all corners')
  await page.click('main a[href$="/optimization/3.9/"]')
  await page.click('#course-back')

@@ -1,0 +1,120 @@
+---
+import Shell from '../../../components/Shell.astro'
+import PrintLink from '../../../components/PrintLink.astro'
+import MathsBar from '../../../components/MathsBar.astro'
+import MathsCheck from '../../../components/MathsCheck.astro'
+import MathsFigure from '../../../components/MathsFigure.astro'
+import retests from '../../../lib/bridge/retest.mjs'
+import Pair from '../../../components/Pair.astro'
+import {subjects,rows,map,maths,sections} from '../../../lib/bridge/map.mjs'
+import {getLesson} from '../../../lib/bridge/content.mjs'
+import {url} from '../../../lib/course.mjs'
+import {handouts,byUnit} from '../../../lib/foundation.mjs'
+import {groups,practiceUnit} from '../../../lib/practice.mjs'
+import '../../../styles/maths.css'
+export function getStaticPaths(){return rows.map(([id])=>({params:{id}}))}
+const {id}=Astro.params
+const t=map[id],subject=subjects[t.subject],b=t.subject==='b'
+const l=getLesson(id)
+const block=sections.find(s=>s.lessons.includes(t))
+const recallKey=id==='p21'?'p18':block.id===id?sections[sections.indexOf(block)-1]?.id:null
+const recall=retests[recallKey]
+const next=rows[b?10:t.index+1]?.[0]
+const resources=t.refs.map(key=>{
+ if(key.startsWith('s'))return {href:url('library/supplementary-'+key.slice(1)+'/'),label:['數學補充 '+key.slice(1),'Maths '+key.slice(1)]}
+ return {href:url('core/unit/'+key+'/?track=course&back=maths'),label:byUnit[key].title.map(x=>key+'　'+x)}
+})
+const core=t.refs.find(k=>byUnit[k])
+if(core){
+ for(const d of handouts(core).filter(x=>['notebook','lecture','slides'].includes(x.role)))resources.push({href:d.href,label:d.label.map(x=>core+' · '+x+' ('+d.ext+')')})
+ if(groups.some(g=>g.unit===core))resources.push({href:practiceUnit(core),label:['選做練習 '+core,'Optional practice '+core]})
+}
+const heading=id.toUpperCase()+'　'+t.title.join(' · ')
+---
+<Shell title={heading} chapter={subject[2]} brief={l.ask}>
+<article class="maths" data-maths data-lesson={id}>
+ <MathsBar id={id}/>
+ <div class="m-head" id="title">
+  <PrintLink lesson={'maths-'+id.toUpperCase()}/>
+  <div class="eyebrow">{id.toUpperCase()}　/　<span lang="zh-Hant">{subject[0]}　·　{block.label[0]}</span> <span lang="en">{subject[1]}　·　{block.label[1]}</span></div>
+  <h1><span lang="zh-Hant">{t.title[0]}</span><small lang="en">{t.title[1]}</small></h1>
+  <div class="prelinks">
+   {t.pre.length>0&&<span><span lang="zh-Hant">先備</span> <span lang="en">Review</span></span>}
+   {t.pre.map(k=>{
+     const title=k==='b07'&&['d07','d11','c06'].includes(id)?['只需整數次冪','Integer powers only']:map[k].title
+     return <a data-detour href={url(maths(k))}><b>{k.toUpperCase()}</b> <span lang="zh-Hant">{title[0]}</span> <span lang="en">{title[1]}</span></a>
+   })}
+  </div>
+ </div>
+ <nav class="stepbar">
+  {[['predict','先估','Predict'],['derive','推算','Derive'],['python','覆核','Check'],['apply','獨立試','Apply']].map(([part,z,e],i)=><a href={'#'+part}>0{i+1}　<span lang="zh-Hant">{z}</span> <span lang="en">{e}</span></a>)}
+ </nav>
+ {!b&&<div id="diagnose"><MathsCheck ids={t.pre}/></div>}
+ {recall&&<section id="retest">
+  <details data-reveal>
+   <summary><span lang="zh-Hant">{id==='p21'?'完成後另日再試':'先試上一組的陌生題'}</span> <span lang="en">{id==='p21'?'Return another day for a final check':'Recall the previous topic'}</span></summary>
+   <Pair pair={recall.q.split('|')}/>
+   <label class="learner">我的推理 · My reasoning<textarea rows="3" data-draft="recall"></textarea></label>
+   <details data-reveal><summary>核對 · Check</summary><Pair pair={recall.a.split('|')}/><a data-detour href={url(maths(recall.review))}>重溫 · Review {recall.review.toUpperCase()} →</a></details>
+  </details>
+ </section>}
+ <section id="predict" class="problem">
+  <h2><span lang="zh-Hant">{b?'先試基礎題':'先估方向和數量'}</span><small lang="en">{b?'Check your starting point':'Predict the direction and size'}</small></h2>
+  <Pair pair={l.ask}/>
+  <p class="note"><span lang="zh-Hant">除另有來源標示外，數據均為教學示例。</span> <span lang="en">Unless sourced, data are illustrative.</span></p>
+  <label class="learner"><span lang="zh-Hant">我預計……因為……</span> <span lang="en">I expect … because …</span><textarea rows="2" data-draft="prediction"></textarea></label>
+  <details data-reveal><summary><span lang="zh-Hant">第一步提示</span> <span lang="en">First hint</span></summary><Pair pair={l.hint}/></details>
+  <a class="learner jump" href="#apply"><span lang="zh-Hant">已懂這個方法？直接試另一個情境</span> <span lang="en">Already familiar? Try a new case</span> ↓</a>
+ </section>
+ <section id="derive">
+  <h2><span lang="zh-Hant">從概念到手算</span><small lang="en">From idea to calculation</small></h2>
+  <details data-reveal><summary><span lang="zh-Hant">先看為甚麼</span> <span lang="en">Explain the idea</span></summary><Pair pair={l.idea}/><MathsFigure id={id}/></details>
+  <details data-reveal><summary><span lang="zh-Hant">展開逐步計算</span> <span lang="en">Work through the numbers</span></summary><Pair pair={l.work}/></details>
+  <details data-reveal><summary><span lang="zh-Hant">哪一步最容易出錯？</span> <span lang="en">Where could this go wrong?</span></summary><Pair pair={l.pitfall}/></details>
+ </section>
+ <section id="python">
+  <h2><span lang="zh-Hant">改一個輸入驗算</span><small lang="en">Check one change with Python</small></h2>
+  <Pair pair={l.change}/>
+  <details class="how"><summary><span lang="zh-Hant">第一次用 Python？</span> <span lang="en">New to Python?</span></summary>
+    <Pair pair={['先看等號右邊的值，print 會顯示結果。先預測，執行原例，然後只改一個輸入再執行。每次執行都從第一行開始。','Read the values to the right of =. The print function shows results. Predict, run the example, then edit one input and run again. Each run starts at line one.']}/>
+    {id!=='b10'&&<a data-detour href={url(maths('b10'))}>B10 · 逐行練習 / Trace a loop →</a>}
+  </details>
+  <textarea rows={Math.min(16,l.code.split('\n').length+1)} id="math-code" aria-label="Python" spellcheck="false" autocapitalize="off" autocomplete="off">{l.code}</textarea>
+  <div class="actions"><button class="btn" id="math-run">▶ <span lang="zh-Hant">執行</span> <span lang="en">Run</span></button>
+   <button id="math-stop" hidden>■ 停止 · Stop</button>
+   <button id="math-reset">↺ 原例 · Original</button>
+   <a href={url('core/maths/'+id+'.ipynb')} download>Jupyter ↓</a>
+  </div>
+  <pre class="results" id="math-result" aria-live="polite" hidden></pre>
+ </section>
+ <section id="apply">
+  <h2><span lang="zh-Hant">換一個情境</span><small lang="en">Try it independently</small></h2>
+  <Pair pair={l.try}/>
+  <label class="learner"><span lang="zh-Hant">初稿 · 方法、條件、算式和結論</span> <span lang="en">Draft · Method, conditions, working and conclusion</span><textarea rows="4" data-draft="first"></textarea></label>
+  <details data-reveal id="solution"><summary><span lang="zh-Hant">完成後核對思路</span> <span lang="en">Compare after trying</span></summary><Pair pair={l.answer}/></details>
+  <div class="learner">
+   <label><span lang="zh-Hant">修訂 · 哪個假設改變會影響答案？</span> <span lang="en">Revision · Which change in assumptions could affect your result?</span><textarea rows="3" data-draft="revision"></textarea></label>
+   <fieldset id="evidence">
+    <legend><span lang="zh-Hant">自評 · 紙上完成也可以</span> <span lang="en">Self-check · Paper work counts</span></legend>
+    {[['我能解釋用法和條件','I can explain the choice and conditions'],['我獨立算過，並核對單位或範圍','I worked it out and checked units or bounds'],['我能解釋結果、限制和覆核方法','I can explain the result, a limitation and my check']].map(([z,e],i)=><label><input type="checkbox" data-check={i}/> <span lang="zh-Hant">{z}</span> <span lang="en">{e}</span></label>)}
+    <output id="marked" aria-live="polite"></output>
+   </fieldset>
+   <p class="note"><span lang="zh-Hant">草稿和自評只保留在此瀏覽器。共用裝置請勿輸入個人資料。</span> <span lang="en">Notes and self-checks stay in this browser. Avoid personal data on shared devices.</span></p>
+  </div>
+ </section>
+ <details class="m-resources">
+  <summary><span lang="zh-Hant">原課、講義與選做練習</span> <span lang="en">Original lessons and optional resources</span></summary>
+  <div class="prelinks">
+   {resources.map(r=><a href={r.href} target="_blank" rel="noopener"><span lang="zh-Hant">{r.label[0]}</span> <span lang="en">{r.label[1]}</span> ↗</a>)}
+   {['l04','c12','c13','l08'].includes(id)&&<a href={url('library/supplementary-10/')} target="_blank" rel="noopener">選讀 · 梯度與乘子 / Optional · Gradients ↗</a>}
+  </div>
+ </details>
+ <nav class="m-exit">
+  <a hidden data-back></a>
+  <a href={url(maths()+'#'+id)} data-maths-home>← <span lang="zh-Hant">先修目錄</span> <span lang="en">Maths map</span></a>
+  <a id="advance" data-go href={url(next?maths(next):'core/unit/6.1/?track=course')}>
+   <span lang="zh-Hant">{next?map[next].title[0]:'模型一 · 擬合與預測'}</span> <span lang="en">{next?map[next].title[1]:'Model 1 · Fitting and prediction'}</span> →
+  </a>
+ </nav>
+</article>
+</Shell>

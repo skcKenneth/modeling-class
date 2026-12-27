@@ -1,0 +1,7 @@
+---
+import {pageFor} from '../lib/handouts.mjs'
+const paper=pageFor(Astro.props.lesson)
+---
+{paper && <a class="handout-link" href={paper.href} target="_blank" rel="noopener">
+ <span lang="zh-Hant">雙語留白講義</span> <span lang="en">Print notes</span> · PDF p. {paper.page} ↗
+</a>}

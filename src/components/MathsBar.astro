@@ -1,0 +1,19 @@
+---
+import {url} from '../lib/course.mjs'
+const {id}=Astro.props
+---
+<div class="mathbar">
+ <nav>
+  <a href={url(id?'core/maths/#'+id:'core/#f4')} data-maths-home>← <span lang="zh-Hant">{id?'數學先修':'課程目錄'}</span> <span lang="en">{id?'Maths':'Course map'}</span></a>
+  <a hidden data-back></a>
+ </nav>
+ <div class="toggle" role="group" aria-label="學習模式 · Lesson mode">
+  <button data-view="study" aria-pressed="true"><span lang="zh-Hant">自學</span> <span lang="en">Study</span></button>
+  <button data-view="class" aria-pressed="false"><span lang="zh-Hant">上堂</span> <span lang="en">Class</span></button>
+ </div>
+</div>
+<output id="math-notice" role="status"></output>
+<script>
+ import {initMaths} from '../lib/bridge/learn.js'
+ initMaths()
+</script>

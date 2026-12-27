@@ -1,0 +1,41 @@
+---
+import {url} from '../lib/course.mjs'
+import {map,maths} from '../lib/bridge/map.mjs'
+const {ids}=Astro.props
+const items={
+ b01:['每小時 360 公升，5 分鐘有多少公升？','360 L per hour. How many litres in 5 minutes?',30,'先找一分鐘的流量，再乘時長。','Convert to litres per minute before multiplying.'],
+ b02:['f(t)=2+t²，f(−3) 是多少？','For f(t)=2+t², find f(−3).',11,'用括號包住整個負數才平方。','Square the whole negative input.'],
+ b03:['直線通過 (1,8) 和 (4,2)，斜率是多少？','Find the slope through (1,8) and (4,2).',-2,'兩個坐標要按相同次序相減。','Subtract both coordinates in matching order.'],
+ b04:['展開 (x+4)²，x 的一次項係數是多少？','In (x+4)² what is the coefficient of x?',8,'兩個括號各提供一個交叉項。','Count both cross terms.'],
+ b05:['x+y=7，x+2y=10，求 y。','If x+y=7 and x+2y=10, find y.',3,'用第二條式減第一條式。','Subtract the first equation from the second.'],
+ b06:['30−2t ≥ 14，t 最大可以是多少？','Find the largest t with 30−2t ≥ 14.',8,'除以負數時要反轉不等號。','Reverse the inequality when dividing by a negative.'],
+ b07:['2 的多少次方等於 32？','Which power of 2 equals 32?',5,'由 1 開始，每次乘 2，記下次數。','Start from 1 and count the doublings.'],
+ b08:['梯形兩底為 3、7 米，高 4 米。面積是多少平方米？','A trapezoid has bases 3 and 7 m and height 4 m. Area in m²?',20,'兩底平均長度乘垂直高度。','Multiply the mean base length by the perpendicular height.'],
+ b09:['等候分鐘為 0、4、漏記、8。已知數值的平均是多少？','Minutes recorded are 0, 4, missing and 8. Mean of observed times?',4,'零計入，漏記不能作零。','Include zero and omit the missing observation.'],
+ b10:['n=5，依次從 [3,4,2] 取 x，只在 n≥x 時執行 n=n−x。最後 n 是多少？','Start n=5. For x in [3,4,2], set n=n−x only when n≥x. Final n?',0,'每步以最新值比較，條件不符便保留原值。','Test the current value each time. Keep it when the test fails.']
+}
+const checks=ids.filter(k=>items[k])
+---
+{checks.length>0&&<details class="quick-check" data-reveal>
+ <summary><span lang="zh-Hant">先試一題，找出要補的步驟</span> <span lang="en">Check a prerequisite</span></summary>
+ <p class="note"><span lang="zh-Hant">只試你不肯定的項目。答對後再說明理由，便可繼續。</span> <span lang="en">Choose any uncertain topic. Explain a correct answer before moving on.</span></p>
+ {checks.map(k=>{
+  const [z,e,result,hint,help]=items[k]
+  return <form data-quick={k} data-result={result}>
+    <label for={'quick-'+k}><b>{k.toUpperCase()}</b>　<span lang="zh-Hant">{z}</span> <span lang="en">{e}</span></label>
+    <div class="entry"><input id={'quick-'+k} type="text" inputmode="text" required autocomplete="off" size="7"/><button type="submit">核對 · Check</button></div>
+    <div aria-live="polite">
+     <span data-good hidden><span lang="zh-Hant">數值正確。試解釋理由，再繼續。</span> <span lang="en">Correct value. Explain your reasoning, then continue.</span></span>
+     <span data-again hidden><span lang="zh-Hant">{hint}</span> <span lang="en">{help}</span>　<a data-detour href={url(maths(k))}><span lang="zh-Hant">重溫 · {map[k].title[0]}</span> <span lang="en">Review · {map[k].title[1]}</span> →</a></span>
+    </div>
+   </form>
+ })}
+</details>}
+<style>
+ .quick-check{border-block:1px solid var(--edge)}
+ .quick-check form{border-top:1px solid var(--line);padding:.8rem 0}
+ .entry{display:flex;gap:.55rem;margin:.5rem 0}
+ input{padding:.35rem .65rem;border:1px solid var(--edge)}
+ [data-good]{color:#17633b}
+ [data-again] a{text-decoration:underline}
+</style>

@@ -1,6 +1,8 @@
 ---
 import {forUnit,inquiryLink} from '../../../lib/inquiry.mjs'
 import Shell from '../../../components/Shell.astro'
+import PrintLink from '../../../components/PrintLink.astro'
+import MathsReturn from '../../../components/MathsReturn.astro'
 import {sources,lookup,fromCore} from '../../../lib/writing.mjs'
 import Pair from '../../../components/Pair.astro'
 import Projection from '../../../components/projection/Projection.astro'
@@ -59,6 +61,7 @@ const labels=['模型與假設 · Model & assumptions','初稿或預測 · First
  <span><span lang="zh-Hant">{ch.title[0]}</span> <span lang="en">{ch.title[1]}</span></span>
 </div>
 <div class="heading compact"><h1><span lang="zh-Hant">{l.title[0]}</span><small lang="en">{l.title[1]}</small></h1></div>
+<MathsReturn id={id}/>
 {id==='1.1'&&<p data-first-only>名牌題的「做好 22 份」指一輪至少可做 22 份。 · A single run must have capacity for at least 22 name tags.</p>}
 <Guide id={id} docs={docs} lesson={{check:outcome}} pathway={pathway} first={first}/>
 <nav class="tabs" aria-label="學習模式 Study mode">{[['read','電子教科書','Read'],['present','課堂投影','Present'],['lab','實驗室','Lab']].map(([mode,z,e],i)=><button data-mode={mode} aria-pressed={i===0?'true':'false'}><span lang="zh-Hant">{z}</span><small lang="en">{e}</small></button>)}</nav>
@@ -68,6 +71,7 @@ const labels=['模型與假設 · Model & assumptions','初稿或預測 · First
 <div id="predict"><Pair pair={l.lead}/></div>
 <div class="study-nav">
   {bridge&&<a href={url('core/start/#'+bridge.id)}>手算起步　{bridge.title[0]} · {bridge.title[1]} ↗</a>}
+  <PrintLink lesson={'core-'+id}/>
   <a href={url('notes/?id=core-'+id+'&edition=class')} target="_blank" rel="noopener"><span lang="zh-Hant">手寫講義</span> <span lang="en">Class notes</span> ↗</a>
  </div>
 <section class="inquiry"><h2><span lang="zh-Hant">先試一試</span> <small lang="en">Explore first</small></h2><Pair pair={l.explore}/></section>

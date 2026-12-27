@@ -68,6 +68,7 @@ const activity={
      {back&&<a data-course-open href={back.href}>↩ 返回主線 · Return to {back.title[0].split(' ')[0]}</a>}
     </div>
     <div class="lessons">
+     {p.key==='f4'&&<a href={url('core/maths/')} data-course-open class="btn"><span lang="zh-Hant">數學先修 · 診斷及四科課程</span> <span lang="en">Maths checks and four courses</span> →</a>}
      <CourseWarmup id={p.ids[0]}/>
      {p.ids.map(id=><div data-unit-search={searchText(p,id)} data-unit-number={id} id={'unit-'+id} class="unit-row">
       <a href={courseLesson(id)} data-course-open class="unit-link">

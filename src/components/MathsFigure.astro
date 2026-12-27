@@ -1,0 +1,193 @@
+---
+interface Props { id: string }
+const {id} = Astro.props
+type Pair = [string,string]
+type Panel = {range: [number,number,number,number], title: Pair, label: Pair, guide: Pair}
+const panels: Record<string, Panel> = {
+  c04: {
+    range: [-1.5,1.5,0.1,1],
+    title: ['割線如何靠近切線？','How does a secant approach a tangent?'],
+    label: ['時間增量 h（分鐘）','Time step h (min)'],
+    guide: ['固定 (2, 4)，把空心點從左右移近它。虛線是切線，實線直線是割線。','Keep (2, 4) fixed and approach it from either side with the open dot. The dashed line is the tangent. The straight solid line is the secant.']
+  },
+  c15: {
+    range: [0,10,0.5,2],
+    title: ['相同讀數能圍出不同面積嗎？','Can the same readings enclose different areas?'],
+    label: ['假設第 1 分鐘的流量（L/min）','Assumed flow at minute 1 (L/min)'],
+    guide: ['三個實心點是原讀數。移動空心點，假設相鄰點間仍按直線變化。試把流量調至 8。','Solid dots mark the three readings. Move the open dot, keeping straight segments between points. Try a flow of 8.']
+  },
+  d13: {
+    range: [0,8,1,2],
+    title: ['交換次序，差距怎樣累積？','How does a change of order add up?'],
+    label: ['已完成的天數 n','Days completed n'],
+    guide: ['每天由上一點更新一次。甲（實線）先漏後補，乙（虛線）先補後漏。只在顯示時四捨五入至最多三位小數。','Update once per day. A (solid) leaks first. B (dashed) refills first. Only displayed values are rounded to at most three decimal places.']
+  },
+  l06: {
+    range: [0,5,1,3],
+    title: ['換一個包，哪一行改變？','Swap a pack. Which row changes?'],
+    label: ['五包中的大包數','Large packs out of five'],
+    guide: ['每欄是一個包，每格重 1 kg。小包 S 一格，大包 L 兩格。對照矩陣兩行的乘加結果。','Each column is one pack. Each square weighs 1 kg. A small pack S fills one square, a large pack L two. Compare both matrix rows.']
+  },
+  p12: {
+    range: [0,9,1,4],
+    title: ['同一期望，哪個方案較易達標？','Same mean. Which is more likely to meet the target?'],
+    label: ['最低達標分數','Minimum qualifying score'],
+    guide: ['柱高表示各分數的概率。甲固定得 4 分，乙得 0 或 8 分。填色柱達標，空心柱未達標。','Bar height shows probability. A scores 4. B scores 0 or 8. Filled bars meet the target. Outlined bars miss it.']
+  }
+}
+const panel = panels[id]
+---
+{panel && <figure hidden class="maths-figure" data-maths-figure={id}>
+  <figcaption><span lang="zh-Hant">{panel.title[0]}</span> <span lang="en">{panel.title[1]}</span></figcaption>
+  <div class="mf-body">
+    <svg viewBox="0 0 340 216" role="img" aria-label={panel.title.join(' · ')} aria-describedby={'mf-values-'+id}></svg>
+    <div class="mf-controls">
+      <p><span lang="zh-Hant">{panel.guide[0]}</span> <span lang="en">{panel.guide[1]}</span></p>
+      <label for={'mf-range-'+id}><span lang="zh-Hant">{panel.label[0]}</span> <span lang="en">{panel.label[1]}</span></label>
+      <div class="mf-row">
+        <input id={'mf-range-'+id} type="range" min={panel.range[0]} max={panel.range[1]} step={panel.range[2]} value={panel.range[3]}/>
+        <b data-value aria-hidden="true">{panel.range[3]}</b>
+      </div>
+      <output id={'mf-values-'+id} for={'mf-range-'+id} aria-live="polite" aria-atomic="true"><span lang="zh-Hant"></span> <span lang="en"></span></output>
+    </div>
+  </div>
+</figure>}
+
+<style>
+.maths-figure{padding:1rem 0;border-top:1px solid var(--line);font-variant-numeric:tabular-nums;color:color-mix(in srgb,var(--ink) 75%,black)}
+.maths-figure figcaption{font-weight:700;line-height:1.45;margin-bottom:.6rem}
+.mf-body{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr));gap:.8rem 1.25rem;align-items:center}
+.mf-body svg{display:block;width:100%;max-width:26rem;margin:auto;background:#fff;fill:currentColor;font:16px "Segoe UI",sans-serif}
+.mf-controls p{font-size:.92rem;color:var(--sub);margin:0 0 .7rem;line-height:1.55}
+.mf-controls label{display:block;font-weight:600;line-height:1.45}
+.mf-row{display:flex;align-items:center;gap:.6rem}
+.mf-row input[type=range]{flex:1;width:100%;height:40px;margin:0;cursor:pointer;touch-action:pan-y}
+.mf-row b{min-width:2.5rem;text-align:right}
+.mf-controls output{display:block;line-height:1.5;border-left:3px solid var(--tone);padding:.22rem .72rem;background:color-mix(in srgb,var(--paper) 42%,white)}
+.mf-controls output span{display:block;white-space:pre-line}
+@media print{.mf-row input{display:none}.mf-body{break-inside:avoid}.mf-body svg{max-width:17rem}}
+</style>
+<script>
+const ns = 'http://www.w3.org/2000/svg'
+const ink = 'var(--ink)', soft = 'var(--sub)', grid = 'var(--line)'
+const accent = 'var(--tone)'
+const num = (n:number) => String(Number(n.toFixed(3)))
+for(const figure of document.querySelectorAll<HTMLElement>('[data-maths-figure]')){
+  const input = figure.querySelector('input')!
+  const svg = figure.querySelector('svg')!
+  const value = figure.querySelector<HTMLElement>('[data-value]')!
+  const zh = figure.querySelector('output [lang=zh-Hant]')!
+  const en = figure.querySelector('output [lang=en]')!
+  const id = figure.dataset.mathsFigure
+  const add = (tag:string, attrs:Record<string,number|string>) => {
+    const node=document.createElementNS(ns,tag)
+    for(const [name,val] of Object.entries(attrs)) node.setAttribute(name,String(val))
+    svg.append(node)
+    return node
+  }
+  const text = (x:number,y:number,s:string|number,anchor='middle') =>
+    add('text',{x,y,'text-anchor':anchor}).textContent = String(s)
+  const line = (x1:number,y1:number,x2:number,y2:number,stroke=soft,w=1,dash='none') =>
+    add('line',{x1,y1,x2,y2,stroke,'stroke-width':w,'stroke-dasharray':dash})
+  const dot = (cx:number,cy:number,open=false,r=4) =>
+    add('circle',{cx,cy,r,stroke:ink,'stroke-width':2,fill:open?'white':ink})
+  const axes = (xt:number[],yt:number[],xu:string,yu:string,inset=0) => {
+    const x=(t:number)=>42+inset+(262-inset)*t/xt[xt.length-1]
+    const y=(v:number)=>182-148*(v-yt[0])/(yt[yt.length-1]-yt[0])
+    for(const v of yt){
+      line(42,y(v),304,y(v),grid)
+      text(33,y(v)+5,v,'end')
+    }
+    for(const t of xt){
+      line(x(t),182,x(t),186)
+      text(x(t),204,t)
+    }
+    line(42,31,42,182)
+    line(42,182,307,182)
+    text(13,21,yu,'start')
+    text(305,21,xu,'end')
+    return {x,y}
+  }
+  const display=(z:string,e:string)=>{zh.textContent=z;en.textContent=e}
+  function update(){
+    const v=input.valueAsNumber
+    value.textContent=num(v)
+    svg.replaceChildren()
+    if(id==='c04'){
+      const {x,y}=axes([0,1,2,3,4],[0,4,8,12,16],'t (min)','V (L)')
+      // The quadratic control point gives exactly V = t² after scaling.
+      add('path',{d:'M'+x(0)+' '+y(0)+' Q'+x(2)+' '+y(0)+' '+x(4)+' '+y(16),fill:'none',stroke:ink,'stroke-width':3})
+      const slope=4+v, t=2+v
+      line(x(1),y(0),x(4),y(12),soft,2.5,'7 4')
+      if(v!==0){
+        line(x(2),y(4),x(t),y(4),soft,1.3,'3 3')
+        line(x(t),y(4),x(t),y(t*t),soft,1.3,'3 3')
+        line(x(2-4/slope),y(0),x(4),y(4+2*slope),accent,2.5)
+        dot(x(t),y(t*t),true,5)
+      }
+      dot(x(2),y(4))
+      const ratio = num(t*t-4)+' ÷ ('+num(v)+') = '+num(slope)+' L/min'
+      if(v===0) display('h = 0 時差商無定義。兩側極限為 4 L/min。','At h = 0 the quotient is undefined. Its two-sided limit is 4 L/min.')
+      else display('割線斜率 '+ratio,'Secant slope '+ratio)
+    }
+    if(id==='c15'){
+      const {x,y}=axes([0,1,2,3,4,5],[0,2,4,6,8,10],'t (min)','q (L/min)')
+      const points = [[0,1],[1,v],[2,3],[5,4]]
+      const path=points.map(([t,q])=>x(t)+','+y(q)).join(' ')
+      add('polygon',{points:x(0)+','+y(0)+' '+path+' '+x(5)+','+y(0),fill:accent,opacity:0.15})
+      for(const t of [1,2,5]) line(x(t),y(0),x(t),y(t===1?v:t===2?3:4),soft,1.2,'3 3')
+      add('polyline',{points:path,stroke:ink,'stroke-width':2.5,fill:'none'})
+      line(x(0),y(1),x(2),y(3),soft,2,'6 4')
+      for(const [t,q] of points) dot(x(t),y(q),t===1,t===1?5:3.5)
+      const total = num((1+v)/2)+' + '+num((v+3)/2)+' + 10.5 = '+num(12.5+v)+' L'
+      display('原估計 14.5 L。加入假設點後\n'+total,'Original estimate 14.5 L. With the assumed point\n'+total)
+    }
+    if(id==='d13'){
+      const {x,y}=axes([0,1,2,3,4,5,6,7,8],[40,42,44,46],'n','V (L)')
+      let a=40,b=40
+      for(let i=1;i<=v;i++){
+        const nextA=0.9*a+5, nextB=0.9*(b+5)
+        line(x(i-1),y(a),x(i),y(nextA),ink,2.4)
+        line(x(i-1),y(b),x(i),y(nextB),soft,2.4,'5 4')
+        dot(x(i),y(nextA),false,3)
+        dot(x(i),y(nextB),true,3.6)
+        a=nextA
+        b=nextB
+      }
+      dot(x(0),y(40))
+      const diff=num(a-b)+' L'
+      display('甲 '+num(a)+' L　乙 '+num(b)+' L\n差額 '+diff,'A '+num(a)+' L　B '+num(b)+' L\nDifference '+diff)
+    }
+    if(id==='l06'){
+      const small=5-v
+      for(let i=0;i<5;i++){
+        const left=26+59*i, count=i<small?1:2
+        text(left+23,29,count===1?'S':'L')
+        for(let j=0;j<count;j++){
+          const top=106-50*j
+          add('rect',{x:left,y:top,width:46,height:46,rx:3,fill:count===1?'white':'var(--paper)',stroke:ink,'stroke-width':1.8})
+          text(left+23,top+29,'1')
+        }
+        text(left+23,181,count+' kg')
+      }
+      const first='1 × '+small+' + 1 × '+v+' = 5'
+      const second='1 × '+small+' + 2 × '+v+' = '+(small+2*v)+' kg'
+      display('包數　'+first+'\n重量　'+second,'Count　'+first+'\nMass　'+second)
+    }
+    if(id==='p12'){
+      const {x,y}=axes([0,1,2,3,4,5,6,7,8,9],[0,0.5,1],'x','P(X = x)',17)
+      add('rect',{x:x(v)-12,y:y(1),width:x(9)-x(v)+24,height:y(0)-y(1),fill:accent,opacity:0.1})
+      for(const [score,prob] of [[0,0.5],[4,1],[8,0.5]]){
+        const pass=score>=v
+        add('rect',{x:x(score)-10,y:y(prob),width:20,height:y(0)-y(prob),stroke:ink,'stroke-width':2,fill:pass?accent:'white','stroke-dasharray':pass?'none':'4 2'})
+        text(x(score),y(prob)-8,score===4?'A':'B')
+      }
+      const a=v<=4?'100%':'0%', b=v===0?'100%':v<=8?'50%':'0%'
+      display('達標概率　甲 '+a+'　乙 '+b,'Chance of success　A '+a+'　B '+b)
+    }
+  }
+  input.addEventListener('input',update)
+  update()
+  figure.hidden=false
+}
+</script>

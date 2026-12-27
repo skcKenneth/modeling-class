@@ -50,7 +50,7 @@ export function lessonModes({choose,routes}){
    next.textContent=back.textContent
   }
   for(const a of all('[data-chapter-next],[data-course-next]')){
-   if(!a.pathname.includes('/core/unit/'))continue
+   if(!a.pathname.includes('/core/unit/')&&!a.pathname.includes('/core/maths/'))continue
    const link=new URL(a.href)
    link.searchParams.set('mode',mode)
    a.href=link

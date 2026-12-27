@@ -5,8 +5,9 @@
   "private": true,
   "scripts": {
     "dev": "astro dev",
-    "build": "node scripts/runtime.mjs && astro build && node scripts/audit.mjs && node scripts/verify-notes.mjs",
+    "build": "node scripts/runtime.mjs && astro build && python scripts/student-pack.py && node scripts/audit.mjs && node scripts/verify-notes.mjs",
     "test": "node scripts/audit.mjs",
+    "test:maths": "node scripts/maths-test.mjs",
     "book:path": "node scripts/study-book.mjs",
     "test:catalogue": "node scripts/catalogue-check.mjs",
     "test:course": "node scripts/course-integration.mjs && node scripts/papers-test.mjs",

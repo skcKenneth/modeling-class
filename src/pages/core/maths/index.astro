@@ -1,0 +1,76 @@
+---
+import Shell from '../../../components/Shell.astro'
+import MathsBar from '../../../components/MathsBar.astro'
+import MathsCheck from '../../../components/MathsCheck.astro'
+import {url} from '../../../lib/course.mjs'
+import {sections,subjects,maths,map} from '../../../lib/bridge/map.mjs'
+import {pathways} from '../../../lib/pathway.mjs'
+import '../../../styles/maths.css'
+const purpose={
+ b:['只補眼前用到的一步','Review just the step you need'],
+ d:['數清每個安排，預測下一期的存量。','Count arrangements and predict stock.'],
+ c:['由水量找流速，再由流速還原水量。','Go from volume to flow and back.'],
+ l:['由訂單算用料，再由用料反推訂單。','Use orders to find materials or work backwards.'],
+ p:['由觀察值估風險，解釋兩站的預期車數。','Estimate risk and explain expected bike counts.']
+}
+const transfer=[
+ ['c10 l04 p18 p19','用未參與擬合的資料比較預測誤差。','Compare prediction errors on held-out data.'],
+ ['d09 c12 l09 l14','檢查每項限制，資源有變時再選一次。','Check feasibility and reconsider the choice after a resource change.'],
+ ['d14 p08 p13 p15','先手算一次，再比較多次試驗的平均和極端結果。','Trace one trial, then compare typical and extreme outcomes.'],
+ ['d13 l06 p20','手算兩步，核對方向和總量，再研究長期變化。','Trace two updates. Verify direction and totals before studying the long run.'],
+ ['c04 c11 c17 c19','由初值出發，用兩個步長推至同一時刻。','Start from one initial value and reach the same time using two step sizes.'],
+ ['l04 p04 p10 p12','改變權重或風險準則，檢查排名是否穩定。','Change a weight or risk criterion and check the ranking.']
+]
+---
+<Shell title="數學先修 · Mathematics for modeling" chapter={4}>
+<div class="maths" data-maths>
+ <MathsBar/>
+ <div class="m-intro">
+  <div>
+   <div class="eyebrow">3.3　→　6.1　 ·　MATHEMATICS</div>
+   <h1><span lang="zh-Hant">數學先修</span><small lang="en">Mathematics for modeling</small></h1>
+   <a href={url('handouts/?group=01')}>數學先修留白講義 · Print notes →</a>
+   <p class="learner"><span lang="zh-Hant">第一次來，先試第一題。遇到陌生符號才補底。已熟悉一節，可直接試獨立題，核對後接續未完成的部分。</span><small lang="en">Start with one question. Review unfamiliar steps as they arise. Already familiar? Try the independent task first and check your reasoning before moving on.</small></p>
+   <p class="teacher"><span lang="zh-Hant">選一個課題投影。先收集預測，再分步展示解釋和計算。上堂模式不會顯示自學草稿或更改進度。</span><small lang="en">Choose a topic to project. Elicit predictions and reveal the reasoning in stages. Class mode keeps personal notes and study progress private.</small></p>
+   <div class="actions"><a class="btn" id="math-next" href={url(maths('d01'))} data-go><span lang="zh-Hant">開始 · 離散數學</span> <span lang="en">Start · Sets</span> →</a>
+    <a href="#diagnose"><span lang="zh-Hant">先查基礎</span> <span lang="en">Check prerequisites</span> ↓</a></div>
+   <p class="learner"><small id="tally"></small></p>
+  </div>
+  <nav class="m-index" aria-label="四科 · Subjects">
+   {['d','c','l','p'].map((k,i)=><a href={'#'+k}><b>0{i+1}</b><span><span lang="zh-Hant">{subjects[k][0]}</span><small lang="en">{subjects[k][1]}</small></span><span aria-hidden="true">↓</span></a>)}
+  </nav>
+ </div>
+ <div class="math-search"><label for="math-filter"><span lang="zh-Hant">找課題</span> <span lang="en">Find a topic</span></label><input id="math-filter" type="search" placeholder="C04　導數　Matrix　7.5"/><output id="matches"></output></div>
+ <div id="diagnose"><MathsCheck ids={Object.keys(map).filter(k=>k.startsWith('b'))}/></div>
+ {['d','c','l','p','b'].map((k,i)=><section id={k} class="m-section">
+  <div>
+   <div class="eyebrow">{i<4?'0'+(i+1):'＋'}　/　{sections.filter(g=>g.id[0]===k).reduce((n,g)=>n+g.lessons.length,0)}</div>
+   <h2><span lang="zh-Hant">{subjects[k][0]}</span><small lang="en">{subjects[k][1]}</small></h2>
+   <p><span lang="zh-Hant">{purpose[k][0]}</span><small lang="en">{purpose[k][1]}</small></p>
+   <a class="m-top" href="#main"><span lang="zh-Hant">回頁首</span> <span lang="en">Top</span> ↑</a>
+  </div>
+  <div>
+   {sections.filter(s=>s.id[0]===k).map((s,j)=><details class="m-group" open={i===0&&j===0}>
+    <summary><span lang="zh-Hant">{s.label[0]}</span> <span lang="en">{s.label[1]}</span> <small>{s.id.toUpperCase()}–{s.lessons.at(-1).id.toUpperCase()}</small></summary>
+    {s.lessons.map(t=><a class="m-row" id={t.id} data-go data-item={t.id} data-search={[t.id,...t.title,...t.refs,...subjects[k].slice(0,2)].join(' ')} href={url(maths(t.id))}>
+     <b>{t.id.toUpperCase()}</b><span><span lang="zh-Hant">{t.title[0]}</span><small lang="en">{t.title[1]}</small></span><span class="flag">→</span>
+    </a>)}
+   </details>)}
+  </div>
+ </section>)}
+ <details class="m-resources" id="models">
+  <summary><span lang="zh-Hant">六個模型會用到哪些數學？</span> <span lang="en">How do the six models use these ideas?</span></summary>
+  {transfer.map(([steps,zh,en],i)=>{
+   const path=pathways.find(p=>p.key==='m'+(i+1))
+   return <div class="m-connection">
+    <a href={url('core/#'+path.key)} data-go><b>0{i+1}　<span lang="zh-Hant">{path.title[0]}</span> <span lang="en">{path.title[1]}</span> →</b></a>
+    <p><span lang="zh-Hant">{zh}</span><small lang="en">{en}</small></p>
+    <div class="prelinks">{steps.split(' ').map(k=><a data-go href={url(maths(k))}>{k.toUpperCase()}　<span lang="zh-Hant">{map[k].title[0]}</span> <span lang="en">{map[k].title[1]}</span></a>)}</div>
+   </div>
+  })}
+  <p><a href={url('core/#options')}><span lang="zh-Hant">選修 · 圖論與博弈</span> <span lang="en">Options · Graphs and games</span> →</a>　<a href={url('advanced/')}><span lang="zh-Hant">進階理論</span> <span lang="en">Further theory</span> →</a></p>
+ </details>
+ <div class="m-exit"><a href={url('core/unit/3.3/?track=course')} data-go>← 3.3　<span lang="zh-Hant">資料與基準</span> <span lang="en">Data and baselines</span></a>
+ <a href={url('core/unit/6.1/?track=course')} data-go><span lang="zh-Hant">四科完成，進入模型一</span> <span lang="en">After all four subjects, start model 1</span>　6.1 →</a></div>
+</div>
+</Shell>

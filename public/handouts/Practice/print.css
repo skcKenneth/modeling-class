@@ -1,0 +1,17 @@
+body{max-width:57rem;padding:0 1.2rem 3rem;margin:auto;font:1.04rem/1.65 Georgia,"PMingLiU",serif;color:#142d3a}
+h1,h2,nav,b,summary{font-family:"Microsoft JhengHei",sans-serif}
+h1{font-size:1.55rem}h2{font-size:1rem;letter-spacing:.04em;color:#006f70;margin-top:1.8em}
+nav{display:flex;align-items:center;gap:.5rem;flex-wrap:wrap}input,select,button{padding:.6em .8em;background:white;border:1px solid #647f80;font:inherit}
+button{background:#006f70;color:white;cursor:pointer}
+output{margin-left:auto}
+article{border-top:1px solid #879797;margin-top:2rem;overflow-wrap:anywhere}
+p{margin:.5rem 0}section{margin:1.3em 0}summary{cursor:pointer;color:#006f70}
+aside{margin:1em 0;border-left:2px solid #006f70;padding:.3em .9em}
+.katex{font-size:1.06em}
+@media print{
+@page{size:A4;margin:20mm 19mm}header,details{display:none!important}
+body{font-size:11pt;line-height:1.38;padding:0;color:#000}
+article{border:0;margin:0;break-before:page}article:first-of-type{break-before:auto}
+h2,b{color:#000;break-after:avoid}h2{margin-top:0}
+p,aside{orphans:3;widows:3}section{break-inside:avoid}section:last-child{margin-bottom:0}
+.space{height:50mm} }

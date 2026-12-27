@@ -1,0 +1,81 @@
+.maths{--edge:color-mix(in srgb,var(--tone) 42%,var(--line));margin:auto;max-width:1060px}
+.maths:not([data-view=class]) .teacher,.maths[data-view=class] .learner{display:none!important}
+.maths[data-view=class]{font-size:1.15rem}
+.maths[data-view=class] .pair{font-size:1.13em}
+.maths[data-view=class] details[open]{border-left:3px solid var(--tone);padding-left:1rem}
+.mathbar,.mathbar nav,.maths .toggle,.m-exit,.prelinks,.math-search,.maths .actions,.stepbar{display:flex;align-items:center;gap:.65rem 1rem;flex-wrap:wrap}
+.mathbar,.m-exit{justify-content:space-between;padding:1.15rem 0;font-size:.93rem}
+.maths [data-back]{font-weight:bold;border-bottom:2px solid var(--tone)}
+.maths .toggle{gap:0}
+.maths .toggle button{background:transparent;border-radius:0;padding:.4rem .85rem;font-size:.88rem}
+.maths .toggle button[aria-pressed=true]{background:var(--ink);color:white;border-color:var(--ink)}
+.maths h1{font-size:clamp(2rem,3.4vw,3.05rem);margin:.5rem 0 .95rem}
+.maths h2{font-size:clamp(1.45rem,2.5vw,1.95rem);margin:.65rem 0 1rem}
+.maths h2 small{display:block;margin:.4rem 0}
+.maths .actions{margin-top:1rem}
+.maths .actions .btn{font-size:.94rem;padding:.65rem 1rem}
+.maths .note,.m-top{font-size:.86rem;color:var(--sub)}
+.m-intro,.m-section{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);align-items:start;gap:clamp(1.5rem,7vw,6rem);padding:2rem 0}
+.m-index{display:grid}
+.m-index a,.m-row{display:grid;grid-template-columns:3rem 1fr 1.3rem;gap:.65rem;align-items:center;padding:.8rem .2rem;border-top:1px solid var(--line)}
+.m-index b,.m-section .eyebrow{font:italic 1.55rem Georgia,serif;color:var(--tone)}
+.m-section{grid-template-columns:minmax(0,1fr) minmax(0,2fr);border-top:1px solid var(--edge)}
+.m-section .m-top{display:inline-block;margin-top:1.2rem}
+.math-search input{flex:1;min-width:min(12rem,100%);padding:.6rem;background:white;border:1px solid var(--line)}
+.math-search{margin-bottom:1.3rem}
+.m-section .m-group{margin:0;border-top:1px solid var(--line)}
+.m-section .m-group summary{padding:1rem 0}
+.m-section .m-group summary small{display:inline;margin-left:.65rem;font-size:.78rem}
+.m-section .m-row{padding:.68rem .6rem;font-size:.95rem}
+.m-section a.is-checked .flag{font-weight:bold;color:#146145}
+.m-section .m-row:target,.maths .m-row:hover,.m-index a:hover{background:color-mix(in srgb,var(--paper) 60%,transparent)}
+.m-section .m-group:first-child{border-top:none}
+.m-exit{border-top:1px solid var(--edge);margin-top:2rem}
+.m-exit a:last-child{font-weight:600}
+.m-head{padding:1.2rem 0}
+.m-head .eyebrow{letter-spacing:.07em}
+.prelinks{font-size:.9rem;gap:.45rem .9rem}
+.prelinks a,.maths a.jump,.maths #python a{border-bottom:1px solid var(--edge)}
+.prelinks b{font-size:.85em}
+.stepbar{margin:.5rem 0 1.6rem;padding:.72rem 0;border-block:1px solid var(--edge);justify-content:space-between;font-size:.94rem}
+.maths section{scroll-margin-top:1rem}
+.maths[data-lesson] section{padding:1.35rem 0;border-top:1px solid var(--line)}
+.maths[data-lesson] section.problem{background:color-mix(in srgb,var(--paper) 68%,white);padding:clamp(.85rem,3vw,1.75rem);border-top:3px solid var(--tone);margin-bottom:1.3rem}
+.maths .pair{gap:1.5rem;margin:.8rem 0}
+.maths .pair>div{white-space:pre-line;line-height:1.85}
+.maths .pair .katex{white-space:nowrap;font-size:1.08em}
+.maths .problem .pair{font-size:1.07em}
+.maths .problem .note{margin:.9rem 0}
+.maths :is(#derive,#apply) details{border-top:1px dashed var(--edge);margin:.25rem 0}
+.maths summary{padding:.8rem 0}
+.maths details[open]>summary{color:var(--tone)}
+.maths a.jump{font-size:.92em;display:inline-block}
+.maths textarea{min-width:0;font:inherit;line-height:1.6;padding:.8rem;margin:.35rem 0}
+.maths label{display:block;font-size:.95em}
+.maths #math-code,.maths .results{font:.95rem/1.6 Consolas,monospace;background:#152739;color:#f6f8f9;border:none;border-radius:0;white-space:pre;overflow:auto;tab-size:4}
+.maths .results{background:#eef2e9;color:#192d31;white-space:pre-wrap;max-height:19rem}
+.maths fieldset{margin:1.25rem 0 .75rem;min-width:0;border:1px solid var(--edge)}
+.maths fieldset label{padding:.32rem;cursor:pointer}
+.maths fieldset output{display:block;color:var(--ink);font-weight:bold}
+.maths .m-resources{border-top:1px solid var(--line)}
+.maths .m-connection{border-top:1px dashed var(--edge);padding:1rem 0}
+.maths .m-connection p{margin:.45rem 0}
+.maths #math-notice{display:block;color:#962f30}
+@media(max-width:760px){
+ .m-intro,.m-section,.maths .pair{grid-template-columns:minmax(0,1fr);gap:.8rem}
+ .m-intro,.m-section{padding:1rem 0}
+ .m-index{grid-template-columns:1fr 1fr;gap:0 1rem}
+ .m-index a{grid-template-columns:auto 1fr;font-size:.9rem}
+ .m-index a>span:last-child,.m-top{display:none!important}
+ .m-index a:last-child{border-bottom:0}
+ .maths .stepbar{display:grid;grid-template-columns:1fr 1fr;gap:.5rem}
+ .maths .mathbar{padding:.7rem 0}
+ .maths .toggle button{padding:.45rem .55rem}
+ .maths .pair .katex{font-size:1em}
+ .maths .m-head{padding:.65rem 0}
+}
+@media print{
+ .mathbar,.stepbar,.prelinks,.maths .actions,.maths .learner,.maths .m-exit,.maths .jump,.maths .m-resources{display:none!important}
+ .maths .pair>div,.maths textarea{overflow:visible}
+ .maths #math-code{background:white;color:black;white-space:pre-wrap}
+}

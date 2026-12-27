@@ -43,7 +43,7 @@ import {available,unitPath} from '../lib/foundation.mjs'
   ['core/papers/','用真題練習','Past papers','由一問開始，再獨立選模和限時演練。','Work through one task, then choose your own method.']
  ].map(([path,z,e,detail,en])=><a href={url(path)}><h2><span lang="zh-Hant">{z}</span> <small lang="en">{e}</small></h2><span lang="zh-Hant">{detail}</span><small lang="en">{en}</small></a>)}
 </section>
-<div class="actions" id="tracks"><a href={url('advanced/')}>五科進階閱讀 · Advanced study →</a><a href={url('library/#catalogue')}>按科目找教材 · Search resources →</a></div>
+<div class="actions" id="tracks"><a href={url('handouts/')}><span lang="zh-Hant">雙語留白講義</span> <span lang="en">Print notes</span> →</a><a href={url('core/maths/')}><span lang="zh-Hant">數學先修與診斷</span> <span lang="en">Maths foundations</span> →</a><a href={url('advanced/')}>五科進階閱讀 · Advanced study →</a><a href={url('library/#catalogue')}>按科目找教材 · Search resources →</a></div>
 </Shell>
 <script>
  document.querySelector<HTMLFormElement>('#jump')!.onsubmit=e=>{

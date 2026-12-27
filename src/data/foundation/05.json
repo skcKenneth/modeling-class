@@ -385,8 +385,8 @@
         "Around an interior minimum, $f(x+h)-f(x)$ is nonnegative. Dividing by positive $h$ gives a nonnegative quotient and by negative $h$ a nonpositive one. A common limit must be zero. An endpoint allows only one side and needs its own check."
       ],
       [
-        "當 $Q>0$，取非零小步 $h$。通分得 $[1/(Q+h)-1/Q]/h=-1/[Q(Q+h)]$。趨零後得 $-1/Q^2$，故 $C'=H/2-KD/Q^2$。令它為零得 $Q_*=\\sqrt{2KD/H}$。其左導數為負，右為正，故是正半軸全域最低點。",
-        "For $Q>0$ and a small nonzero $h$, combine fractions to get $[1/(Q+h)-1/Q]/h=-1/[Q(Q+h)]$. The limit is $-1/Q^2$, so $C'=H/2-KD/Q^2$. Its zero is $Q_*=\\sqrt{2KD/H}$. Negative slopes to the left and positive to the right give the global minimum on the positive axis."
+        "當 $Q>0$，取非零小步 $h$。通分得 $[1/(Q+h)-1/Q]/h=-1/[Q(Q+h)]$。趨零後得 $-1/Q^2$，故 $C'=H/2-KD/Q^2$。令它為零得 $Q_*=\\sqrt{2KD/H}$。當 $0<Q<Q_*$ 時導數為負，當 $Q>Q_*$ 時導數為正。在 $Q_*$ 處左右導數均為零。成本先降後升，故在此取得正半軸上的全域最小值。",
+        "For $Q>0$ and a small nonzero $h$, combine fractions to get $[1/(Q+h)-1/Q]/h=-1/[Q(Q+h)]$. The limit is $-1/Q^2$, so $C'=H/2-KD/Q^2$. Its zero is $Q_*=\\sqrt{2KD/H}$. The derivative is negative for $0<Q<Q_*$ and positive for $Q>Q_*$. At $Q_*$ both one-sided derivatives are zero. Cost falls and then rises, so this is the global minimum for positive quantities."
       ]
     ],
     "concepts": [

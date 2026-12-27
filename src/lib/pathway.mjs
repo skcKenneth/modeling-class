@@ -19,7 +19,7 @@ export const pathways=[
   ['一張標明來源、單位和誤差的比較圖。','A comparison plot with sources, units and errors.']],
  ['f4','5.2 7.5 4.4 7.1',
   ['共用數學工具','Shared mathematics'],
-  ['從斜率與面積理解極限、導數與積分，再用向量、矩陣、條件概率和期望描述系統。','Use slopes and areas to understand limits, derivatives and integrals. Describe systems with vectors, matrices, conditional probability and expectation.'],
+  ['先按需要補底，依次學離散數學、微積分、線性代數和概率統計。以下四課可作重溫。','Check prerequisites as needed. Study discrete maths, calculus, linear algebra and statistics with probability. Use the four original lessons below for review.'],
   ['變化率和累積量的單位、一組方程的代回結果及一個期望值。','Units of a rate and its integral, a substitution check for a linear system and an expected value.']],
  ['m1','6.1 6.2 6.3 6.4 8.1 8.2 8.3',
   ['數據擬合與預測','Fitting and prediction'],
@@ -95,7 +95,8 @@ export function pathwayFor(id){
  const before=main[main.indexOf(p)-1]
  const previous=index?unit(p.ids[index-1]):p.optional?unit(electives[p.key]):
   !before?directory(p.key):before.paper?practice(before):unit(before.ids.at(-1))
- const next=p.ids[index+1]?unit(p.ids[index+1]):p.paper?practice(p):afterPaper(p.key)
+ const next=id==='3.3'?{href:url('core/maths/'),title:['數學先修','Mathematics for modeling']}:
+  p.ids[index+1]?unit(p.ids[index+1]):p.paper?practice(p):afterPaper(p.key)
  const links=reviewOrder[id]?.map(unit=>reviewLinks[id].find(r=>r.unit===unit)||
   {unit,href:unitPath(unit)+'#concept-1',title:byUnit[unit].concepts[0].name})||reviewLinks[id]
  const branches=[]

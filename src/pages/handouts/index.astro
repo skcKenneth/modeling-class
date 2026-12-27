@@ -1,0 +1,81 @@
+---
+import Shell from '../../components/Shell.astro'
+import {collections,bookUrl} from '../../lib/handouts.mjs'
+import {url} from '../../lib/course.mjs'
+---
+<Shell title="雙語留白講義 · Printable lecture notes" chapter={1}>
+ <div class="heading">
+  <div class="eyebrow">A4　/　PDF</div>
+  <h1><span lang="zh-Hant">雙語留白講義</span><small lang="en">Printable lecture notes</small></h1>
+  <p><span lang="zh-Hant">每冊中英對照，適合黑白雙面列印。輸入課號或題名，例如 5.2、C14、線性代數。展開課號可直接跳到該課。</span>
+  <small lang="en">Each booklet has bilingual text and space for working. Print in black and white. Search by topic or lesson code and expand a booklet to jump to a lesson.</small></p>
+  <div class="actions">
+   <a href={url('handouts/Student.zip')} download><span lang="zh-Hant">下載全套</span> <span lang="en">Offline pack</span> · ZIP 80 MB ↓</a>
+   <a href={url('handouts/Practice/student.html')}><span lang="zh-Hant">選做題庫</span> <span lang="en">Optional exercises</span> →</a>
+   <a href={url('handouts/Data/')}><span lang="zh-Hant">寫作資料與真題來源</span> <span lang="en">Data and original problems</span> →</a>
+  </div>
+ </div>
+ <div class="filters" role="search">
+  <select id="collection" aria-label="系列 · Collection">
+   <option value="">全部系列 · All collections</option>
+   {collections.map(c=><option value={c.id}>{c.id}　{c.title.join(' · ')}</option>)}
+  </select>
+  <input id="query" type="search" aria-label="搜尋講義 · Search handouts" placeholder="課號或題名 · Lesson, topic or year"/>
+  <output id="matches" aria-live="polite">143 PDF</output>
+ </div>
+ <p id="none" hidden>試試其他課號或關鍵詞。 · Try another lesson code or keyword.</p>
+ {collections.map(c=><section data-collection={c.id}>
+  <h2><span lang="zh-Hant">{c.title[0]}</span> <small lang="en">{c.title[1]}</small></h2>
+  {c.books.map(b=><article data-book={b.id}>
+    <div>
+     <h3><a href={bookUrl(b)}><span lang="zh-Hant">{b.title[0]}</span> <small lang="en">{b.title[1]}</small></a></h3>
+     <details><summary><span lang="zh-Hant">課號及頁碼</span> <span lang="en">Lessons and pages</span></summary>
+      {b.lessons.map(([key,p,name])=><a class="jump" data-key={key} href={bookUrl(b)+'#page='+p}><b>{key}</b> {name}　<small>p. {p}</small></a>)}
+     </details>
+    </div>
+    <a class="get" href={bookUrl(b)} download>PDF ↓　{b.pages} <span lang="zh-Hant">頁</span><span lang="en"> pp.</span></a>
+  </article>)}
+ </section>)}
+</Shell>
+<script>
+ const search=document.querySelector<HTMLInputElement>('#query')!
+ const select=document.querySelector<HTMLSelectElement>('#collection')!
+ const sections=[...document.querySelectorAll<HTMLElement>('[data-collection]')]
+ const books=[...document.querySelectorAll<HTMLElement>('[data-book]')].map(node=>({
+   node, group:node.closest<HTMLElement>('[data-collection]')!.dataset.collection,
+   words:(node.dataset.book+' '+node.textContent).toLowerCase(),
+   keys:[...node.querySelectorAll<HTMLElement>('[data-key]')].flatMap(a=>{const id=a.dataset.key!.toLowerCase();return [id,id.replace(/^(core|opt)-(?=\d+\.)/,'')]})
+ }))
+ const update=()=>{
+   const q=search.value.trim().toLowerCase()
+   const exact=books.some(b=>b.keys.includes(q))
+   let n=0
+   for(const b of books){
+     b.node.hidden=!!(select.value&&select.value!==b.group)||!(exact?b.keys.includes(q):b.words.includes(q))
+     if(!b.node.hidden)n++
+     b.node.querySelector('details')!.open=!!q&&exact&&!b.node.hidden
+   }
+   for(const node of sections)node.hidden=!node.querySelector('[data-book]:not([hidden])')
+   document.getElementById('matches')!.textContent=n+' PDF'
+   document.getElementById('none')!.hidden=!!n
+ }
+ const params=new URLSearchParams(location.search)
+ select.value=params.get('group')||''
+ search.value=params.get('q')||''
+ search.addEventListener('input',update)
+ select.addEventListener('change',update)
+ update()
+</script>
+<style>
+ .filters{display:flex;align-items:center;gap:1rem;flex-wrap:wrap;margin-block:1.5rem}
+ .filters :is(input,select){min-width:0;max-width:100%;padding:.7rem;font:inherit;color:var(--ink);background:white;border:1px solid var(--tone)}
+ .filters input{flex:1 1 15rem}
+ output{min-width:5rem;font-variant-numeric:tabular-nums}
+ article{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:baseline;padding:1rem 0;gap:1.1rem;border-top:1px solid var(--muted)}
+ h3{margin:0;line-height:1.5;font-size:1.14rem}h3 small{font-weight:400;display:block}
+ summary{margin-top:.45rem;cursor:pointer;font-size:.93rem}
+ .jump{display:block;overflow-wrap:anywhere;padding:.4em 0}.get{white-space:nowrap}
+ section{margin-bottom:2rem}
+ [hidden]{display:none!important}
+ @media(max-width:620px){.filters select{width:100%}article{grid-template-columns:1fr;gap:.5rem}h3{font-size:1.05rem}}
+</style>
