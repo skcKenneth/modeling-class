@@ -31,6 +31,7 @@ export function bindLectures(doc){
   const screen=el('screen'),subs=el('subs'),mode=el('mode'),en=el('en'),zh=el('zh'),note=el('player-note')
   const links=Array.from(detail.querySelectorAll('a[data-time]'))
   let started=false,player,timer,cues=[],current,ready=false,fail=false
+  const blocked='已跳到所選章節，請按影片上的播放鍵。 Press Play in the video to start this chapter.'
   function report(message){note.hidden=false;note.textContent=message}
   function refresh(){
     if(!ready||!detail.open||fail)return
@@ -85,7 +86,8 @@ export function bindLectures(doc){
     u.searchParams.set('origin',location.origin)
     u.searchParams.set('playsinline','1')
     iframe.title=detail.querySelector('summary').textContent.trim()
-    iframe.allow='encrypted-media; picture-in-picture; fullscreen'
+    // Delegate playback for chapter clicks. Expanding the lesson alone never starts it.
+    iframe.allow='autoplay; encrypted-media; picture-in-picture; fullscreen'
     iframe.referrerPolicy='strict-origin-when-cross-origin'
     iframe.allowFullscreen=true
     iframe.src=u.href
@@ -95,7 +97,11 @@ export function bindLectures(doc){
       const yt=await youtube()
       player=new yt.Player(iframe,{events:{
         onReady(ev){player=ev.target;ready=true;run()},
-        onStateChange(){refresh()},
+        onStateChange(ev){
+          if(ev.data===1&&note.textContent===blocked)note.hidden=true
+          refresh()
+        },
+        onAutoplayBlocked(){if(!fail&&note.hidden)report(blocked)},
         onError(){broken()}
       }})
     }catch{broken()}
