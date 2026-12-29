@@ -1,0 +1,70 @@
+---
+import catalog from '../data/open-lectures.json'
+import {url} from '../lib/course.mjs'
+const {lesson}=Astro.props
+const films=catalog.filter(item=>item.lessons.includes(lesson))
+function time(seconds){return Math.floor(seconds/60)+':'+String(Math.floor(seconds%60)).padStart(2,'0')}
+---
+{films.map(film=>(
+ <details class="open-lecture" data-film={film.youtube} data-cues={url('lectures/'+film.code+'.json')} data-lesson-key={lesson}>
+  <summary><span lang="zh-Hant">看公開課　{film.title[0]}</span> <span lang="en">Watch the lecture · {film.title[1]}</span> <small>{time(film.seconds)}</small></summary>
+  <div class="screen" data-screen></div>
+  <div data-subs class="spoken" hidden>
+   <div data-en lang="en"></div>
+   <div data-zh lang="zh-Hant"></div>
+  </div>
+  <div class="switch">
+    <label>字幕 · Captions
+     <select data-mode>
+      <option value="both">雙語 · Both</option>
+      <option value="zh">繁體中文</option>
+      <option value="en">English</option>
+      <option value="off">關閉 · Off</option>
+     </select>
+    </label>
+    <a href={'https://www.youtube.com/watch?v='+film.youtube} rel="noopener" target="_blank">YouTube ↗</a>
+    <a href={url(film.handout)}>講義 · Notes</a>
+    {(film.further ?? []).map((path,i) => <a data-more-notes href={url(path)}>補充講義 · Supplement{film.further.length > 1 ? ' '+(i+1) : ''}</a>)}
+  </div>
+  <p data-player-note role="status" hidden></p>
+  <ol class="jumps">
+   {film.sections.map(({start,title,lessons})=>(
+    <li><a data-time={start} href={'https://www.youtube.com/watch?v='+film.youtube+'&t='+start+'s'} class:list={{related:lessons.includes(lesson)}}>
+     <time>{time(start)}</time>
+     <span><span lang="zh-Hant">{title[0]}</span> <span lang="en">{title[1]}</span></span>
+    </a></li>
+   ))}
+  </ol>
+ </details>
+))}
+<script>
+ import {bindLectures} from '../lib/open-lectures.mjs'
+ bindLectures(document)
+</script>
+<style>
+.open-lecture{margin-bottom:1.5rem;border-bottom:1px solid var(--line);color:var(--ink)}
+.open-lecture summary{cursor:pointer;color:var(--tone);font-weight:600}
+.open-lecture summary span{margin-right:.55rem}
+.open-lecture small{display:inline-block;white-space:nowrap;font-variant-numeric:tabular-nums}
+.screen{width:100%;aspect-ratio:16/9;min-height:200px;background:#fbf6e9}
+.screen:empty{display:none}
+.screen :global(iframe){width:100%;height:100%;display:block;border:0;min-height:200px}
+.spoken{color:#fffdf5;background:#203634;text-align:center;padding:.85rem 1rem;font-size:clamp(1rem,1.55vw,1.24rem);line-height:1.5;text-wrap:balance;min-height:7.9em;display:flex;flex-direction:column;justify-content:center}
+.spoken [data-zh]{color:#beebe0;margin-top:.25rem}
+.open-lecture .spoken[hidden],.open-lecture .spoken [hidden]{display:none!important}
+details.open-lecture .spoken div[data-en]:not([hidden]),details.open-lecture .spoken div[data-zh]:not([hidden]){display:block!important}
+.switch{display:flex;gap:.55rem 1.2rem;align-items:center;flex-wrap:wrap;margin:1rem 0;font-size:.91rem}
+.switch label{margin:0;margin-right:auto;font-weight:400}
+.switch select{font:inherit;width:auto;color:var(--ink);background:transparent;border:1px solid var(--line);padding:.35em}
+.jumps{margin:0 0 1.5rem;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:2rem;list-style:none}
+.jumps li{margin:0;border-top:1px solid var(--line)}
+.jumps a{display:flex;gap:1rem;text-decoration:none;padding:.7em 0;color:var(--ink);line-height:1.45}
+.jumps .related{font-weight:600}
+.jumps a:hover,.jumps [aria-current]{color:var(--tone);text-decoration:underline;text-underline-offset:.18em}
+.jumps [aria-current] time{font-weight:bold}
+.jumps time{font-variant-numeric:tabular-nums;min-width:3.3em}
+.jumps a>span span{display:block}
+.jumps [lang=en]{font-size:.92em}
+@media(max-width:760px){.jumps{grid-template-columns:1fr}.spoken{min-height:11.7em;text-align:left}}
+@media print{.open-lecture{display:none}}
+</style>

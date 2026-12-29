@@ -1,6 +1,7 @@
 ---
 import PrintLink from '../../components/PrintLink.astro'
 import Shell from '../../components/Shell.astro'
+import OpenLecture from '../../components/OpenLecture.astro'
 import Duo from '../../components/WritingPair.astro'
 import Exhibit from '../../components/WritingExhibit.astro'
 import variants from '../../data/writing/transfer.json'
@@ -46,6 +47,7 @@ const slides=[
    <Duo v={u.aim}/>
    <div class="actions"><PrintLink lesson={id}/><a class="btn" href="#practice">動筆 · Write ↓</a><button type="button" data-present disabled>課堂投影 · Present</button><a href="#edit">改句 · Revise ↓</a><a href={soloLink(id)} data-solo>不看答案試做 · Work without answers →</a></div>
  </section>
+ <OpenLecture lesson={'writing-'+id.toLowerCase()}/>
  <div class="wr-layout">
   <aside class="wr-rail">
    <h3>本章教材<small lang="en">Chapter materials</small></h3>

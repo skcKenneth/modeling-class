@@ -1,6 +1,7 @@
 ---
 import {forUnit,inquiryLink} from '../../../lib/inquiry.mjs'
 import Shell from '../../../components/Shell.astro'
+import OpenLecture from '../../../components/OpenLecture.astro'
 import PrintLink from '../../../components/PrintLink.astro'
 import MathsReturn from '../../../components/MathsReturn.astro'
 import {sources,lookup,fromCore} from '../../../lib/writing.mjs'
@@ -62,6 +63,7 @@ const labels=['模型與假設 · Model & assumptions','初稿或預測 · First
 </div>
 <div class="heading compact"><h1><span lang="zh-Hant">{l.title[0]}</span><small lang="en">{l.title[1]}</small></h1></div>
 <MathsReturn id={id}/>
+<OpenLecture lesson={'core-'+id}/>
 {id==='1.1'&&<p data-first-only>名牌題的「做好 22 份」指一輪至少可做 22 份。 · A single run must have capacity for at least 22 name tags.</p>}
 <Guide id={id} docs={docs} lesson={{check:outcome}} pathway={pathway} first={first}/>
 <nav class="tabs" aria-label="學習模式 Study mode">{[['read','電子教科書','Read'],['present','課堂投影','Present'],['lab','實驗室','Lab']].map(([mode,z,e],i)=><button data-mode={mode} aria-pressed={i===0?'true':'false'}><span lang="zh-Hant">{z}</span><small lang="en">{e}</small></button>)}</nav>

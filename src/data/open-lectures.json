@@ -1,0 +1,95 @@
+[
+  {
+    "code": "B01",
+    "title": [
+      "從水量讀出變化率",
+      "Reading rates from water levels"
+    ],
+    "seconds": 2674,
+    "handout": "handouts/01/b01.pdf",
+    "further": [
+      "handouts/06/review-supplementary-1.pdf#page=3"
+    ],
+    "lessons": [
+      "b01",
+      "b02",
+      "b03",
+      "b04",
+      "b05"
+    ],
+    "sections": [
+      {
+        "start": 0,
+        "title": [
+          "時間、單位與水量",
+          "Water, time and units"
+        ],
+        "lessons": [
+          "b01"
+        ]
+      },
+      {
+        "start": 453,
+        "title": [
+          "函數與容許的輸入",
+          "Functions and admissible inputs"
+        ],
+        "lessons": [
+          "b02"
+        ]
+      },
+      {
+        "start": 862,
+        "title": [
+          "斜率與預測",
+          "Slope and prediction"
+        ],
+        "lessons": [
+          "b03"
+        ]
+      },
+      {
+        "start": 1256,
+        "title": [
+          "如何量度距離",
+          "Measuring distance"
+        ],
+        "lessons": [
+          "b03"
+        ]
+      },
+      {
+        "start": 1476,
+        "title": [
+          "展開與配方",
+          "Expansion and completing the square"
+        ],
+        "lessons": [
+          "b04"
+        ]
+      },
+      {
+        "start": 1891,
+        "title": [
+          "方程與可行解",
+          "Equations and feasible solutions"
+        ],
+        "lessons": [
+          "b05"
+        ]
+      },
+      {
+        "start": 2325,
+        "title": [
+          "郵費與單車租金",
+          "Postage and the cost of a ride"
+        ],
+        "lessons": [
+          "b01",
+          "b02"
+        ]
+      }
+    ],
+    "youtube": "rm2wsiz_KIk"
+  }
+]

@@ -1,5 +1,6 @@
 ---
 import Shell from '../../../components/Shell.astro'
+import OpenLecture from '../../../components/OpenLecture.astro'
 import PrintLink from '../../../components/PrintLink.astro'
 import MathsBar from '../../../components/MathsBar.astro'
 import MathsCheck from '../../../components/MathsCheck.astro'
@@ -46,6 +47,7 @@ const heading=id.toUpperCase()+'　'+t.title.join(' · ')
    })}
   </div>
  </div>
+ <OpenLecture lesson={id}/>
  <nav class="stepbar">
   {[['predict','先估','Predict'],['derive','推算','Derive'],['python','覆核','Check'],['apply','獨立試','Apply']].map(([part,z,e],i)=><a href={'#'+part}>0{i+1}　<span lang="zh-Hant">{z}</span> <span lang="en">{e}</span></a>)}
  </nav>
