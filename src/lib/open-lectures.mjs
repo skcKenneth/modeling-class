@@ -30,9 +30,21 @@ export function bindLectures(doc){
   const el=key=>detail.querySelector('[data-'+key+']')
   const screen=el('screen'),subs=el('subs'),mode=el('mode'),en=el('en'),zh=el('zh'),note=el('player-note')
   const links=Array.from(detail.querySelectorAll('a[data-time]'))
+  const watch=el('watch')
+  const loading='影片仍在載入。可按上方 YouTube 連結直接看這一節。 Still loading? Open this chapter on YouTube above.'
+  let jumpTimer
   let started=false,player,timer,cues=[],current,ready=false,fail=false
   const blocked='已跳到所選章節，請按影片上的播放鍵。 Press Play in the video to start this chapter.'
   function report(message){note.hidden=false;note.textContent=message}
+  function clearJump(){
+    clearTimeout(jumpTimer)
+    if(note.textContent===blocked||note.textContent===loading)note.hidden=true
+  }
+  function watchFrom(link){
+    if(!link||link.href===watch.href)return
+    watch.href=link.href
+    watch.textContent='YouTube · '+link.querySelector('time').textContent+' ↗'
+  }
   function refresh(){
     if(!ready||!detail.open||fail)return
     const t=player.getCurrentTime()
@@ -68,15 +80,15 @@ export function bindLectures(doc){
     }
   }
   function broken(){
-    fail=true;ready=false;clearInterval(timer);subs.hidden=true
-    report('未能在本頁播放，請用下方的 YouTube 連結。 Open the YouTube link below to watch.')
+    fail=true;ready=false;clearInterval(timer);clearJump();subs.hidden=true
+    report('未能在本頁播放，請按上方的 YouTube 連結。 Open the YouTube link above to watch.')
   }
   function run(){
     clearInterval(timer)
     if(detail.open&&ready&&!fail){refresh();timer=setInterval(refresh,125)}
   }
   async function init(){
-    if(!detail.open){if(ready)player.pauseVideo();clearInterval(timer);return}
+    if(!detail.open){if(ready)player.pauseVideo();clearInterval(timer);clearJump();return}
     if(started){run();return}
     started=true
     if(!/^[A-Za-z0-9_-]{11}$/.test(id)){broken();return}
@@ -98,7 +110,7 @@ export function bindLectures(doc){
       player=new yt.Player(iframe,{events:{
         onReady(ev){player=ev.target;ready=true;run()},
         onStateChange(ev){
-          if(ev.data===1&&note.textContent===blocked)note.hidden=true
+          if(ev.data===1)clearJump()
           refresh()
         },
         onAutoplayBlocked(){if(!fail&&note.hidden)report(blocked)},
@@ -109,6 +121,11 @@ export function bindLectures(doc){
   for(const link of links)link.addEventListener('click',e=>{
     if(!ready||fail||e.metaKey||e.shiftKey||e.ctrlKey||e.altKey||e.button!==0)return
     e.preventDefault()
+    clearJump()
+    watchFrom(link)
+    jumpTimer=setTimeout(()=>{
+      if(ready&&detail.open&&note.hidden&&player.getPlayerState()===3)report(loading)
+    },8000)
     player.seekTo(Number(link.dataset.time),true)
     player.playVideo()
     screen.scrollIntoView({block:'nearest'})
